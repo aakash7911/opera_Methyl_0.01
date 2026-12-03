@@ -25,6 +25,10 @@ class TestWebUI(unittest.TestCase):
         self.assertEqual(home.status_code, 200)
         self.assertIn("Opera Methyl", home.text)
 
+        b_status = self.client.get("/api/browser/status")
+        self.assertEqual(b_status.status_code, 200)
+        self.assertEqual(b_status.json(), {"open": False, "logged_in": False, "url": ""})
+
     def test_demo_job_flow_preview_and_zip_download(self) -> None:
         res = self.client.post(
             "/api/jobs",

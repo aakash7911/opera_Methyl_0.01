@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 import time
 from typing import Literal
 
@@ -128,9 +129,15 @@ EXTRACT_RESPONSE_JS = r"""
 class GeminiBrowserClient:
     """Controls a visible logged-in browser session on gemini.google.com."""
 
-    def __init__(self, config: WorkflowConfig, mode: BrowserMode = "persistent") -> None:
+    def __init__(
+        self,
+        config: WorkflowConfig,
+        mode: BrowserMode = "persistent",
+        interactive: bool = True,
+    ) -> None:
         self.config = config
         self.mode = mode
+        self.interactive = interactive
         self._playwright: Playwright | None = None
         self._browser: Browser | None = None
         self._context: BrowserContext | None = None
@@ -145,8 +152,11 @@ class GeminiBrowserClient:
 
     @property
     def page(self) -> Page:
-        if self._page is None:
-            raise GeminiBrowserError("Browser page is not initialized. Call connect() first.")
+        if self._page is None or self._page.is_closed():
+            if self._context is not None and self._context.pages:
+                self._page = self._find_or_open_gemini_page(self._context)
+            else:
+                raise GeminiBrowserError("Browser page is not initialized. Call connect() first.")
         return self._page
 
     def connect(self) -> None:
@@ -169,14 +179,18 @@ class GeminiBrowserClient:
             self._page = self._find_or_open_gemini_page(self._context)
         else:
             self.config.profile_dir.mkdir(parents=True, exist_ok=True)
+            browser_args = ["--disable-blink-features=AutomationControlled"]
+            if sys.platform.startswith("linux"):
+                browser_args.extend(["--no-sandbox", "--disable-dev-shm-usage"])
+
             launch_kwargs = {
                 "user_data_dir": str(self.config.profile_dir),
                 "headless": self.config.headless,
                 "viewport": {"width": 1360, "height": 900},
-                "args": ["--disable-blink-features=AutomationControlled"],
+                "args": browser_args,
             }
             try:
-                if self.config.browser_channel:
+                if self.config.browser_channel and not sys.platform.startswith("linux"):
                     self._context = self._playwright.chromium.launch_persistent_context(
                         channel=self.config.browser_channel,
                         **launch_kwargs,
@@ -212,13 +226,23 @@ class GeminiBrowserClient:
                 self._playwright.stop()
                 self._playwright = None
 
+    def is_logged_in(self, timeout_ms: int = 2000) -> bool:
+        """Return True if Gemini chat prompt input is visible and user is not on Google login."""
+        url = self.page.url or ""
+        if "accounts.google.com" in url:
+            return False
+        return self._find_first_visible(INPUT_SELECTORS, timeout_ms=timeout_ms) is not None
+
     def ensure_ready(self) -> None:
         """Ensure user is logged in and Gemini prompt input is visible."""
         while True:
-            url = self.page.url or ""
-            input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=4000)
-            if input_loc is not None and "accounts.google.com" not in url:
+            if self.is_logged_in(timeout_ms=4000):
                 return
+
+            if not self.interactive:
+                raise GeminiBrowserError(
+                    "Gemini chat box ready nahi hai. Pehle 'Open Browser Screen' par jaakar apne Google account se login karein aur Pro model select karein."
+                )
 
             print("\n[ACTION REQUIRED] Browser window me check karein:")
             print("1) Apne Google account se Gemini me login karein.")

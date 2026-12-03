@@ -1,9 +1,8 @@
-"""Basic FastAPI Web UI for testing the Gemini Code Generator locally or on Render."""
+"""FastAPI Web UI with integrated noVNC browser login + modular Gemini code generation."""
 
 from __future__ import annotations
 
 import io
-import os
 import threading
 import uuid
 import zipfile
@@ -14,22 +13,25 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse, StreamingResponse
 from pydantic import BaseModel
 
-from api_client import DemoTestClient, GeminiAPIClient
-from browser_client import GeminiBrowserClient
+from api_client import DemoTestClient
+from browser_worker import BrowserWorker
 from code_utils import resolve_safe_path
 from config import WorkflowConfig
 from workflow import CodeGenerationWorkflow
 
 
-app = FastAPI(title="Opera Methyl Code Generator UI", version="0.1.0")
+app = FastAPI(title="Opera Methyl — Gemini Browser Code Generator", version="0.2.0")
+BROWSER_WORKER = BrowserWorker()
 
 
 class JobRequest(BaseModel):
     prompt: str
     project_name: str | None = None
-    mode: str = "demo"  # demo | api | browser_persistent | browser_cdp
-    api_key: str | None = None
-    model: str = "gemini-2.5-pro"
+    mode: str = "browser_persistent"  # browser_persistent | browser_cdp | demo
+
+
+class BrowserOpenRequest(BaseModel):
+    mode: str = "browser_persistent"
 
 
 @dataclass
@@ -50,7 +52,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Opera Methyl — Code Generator Test UI</title>
+  <title>Opera Methyl — Gemini Browser Code Generator</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -61,6 +63,7 @@ HTML_PAGE = """<!DOCTYPE html>
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
       --ok: #22c55e;
+      --warn: #f59e0b;
       --err: #ef4444;
     }
     * { box-sizing: border-box; }
@@ -71,17 +74,19 @@ HTML_PAGE = """<!DOCTYPE html>
       color: var(--text);
       line-height: 1.5;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
-    h1 { margin: 0 0 6px; font-size: 1.5rem; }
-    .sub { color: var(--muted); margin-bottom: 20px; font-size: 0.92rem; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
+    h1 { margin: 0 0 4px; font-size: 1.45rem; }
+    .sub { color: var(--muted); margin-bottom: 16px; font-size: 0.9rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
+      margin-bottom: 16px;
     }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
     input, select, textarea {
       width: 100%;
@@ -93,33 +98,37 @@ HTML_PAGE = """<!DOCTYPE html>
       font-size: 0.92rem;
       font-family: inherit;
     }
-    textarea { min-height: 130px; resize: vertical; }
-    .btn-row { display: flex; gap: 10px; margin-top: 14px; align-items: center; flex-wrap: wrap; }
+    textarea { min-height: 135px; resize: vertical; }
     button, .btn-link {
       background: var(--accent);
       color: #082f49;
       font-weight: 600;
       border: none;
       border-radius: 8px;
-      padding: 10px 16px;
+      padding: 9px 15px;
       cursor: pointer;
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: inline-block;
     }
     button:hover, .btn-link:hover { background: var(--accent-hover); }
+    button.secondary, .btn-link.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    button.secondary:hover, .btn-link.secondary:hover { background: #475569; }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     .badge {
       display: inline-block;
-      padding: 2px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
       background: #334155;
     }
-    .badge.completed { background: #14532d; color: #86efac; }
+    .badge.completed, .badge.ready { background: #14532d; color: #86efac; }
     .badge.failed { background: #7f1d1d; color: #fecaca; }
-    .badge.running { background: #0c4a6e; color: #7dd3fc; }
+    .badge.running, .badge.waiting { background: #0c4a6e; color: #7dd3fc; }
     pre {
       background: #0b1220;
       border: 1px solid var(--border);
@@ -145,32 +154,47 @@ HTML_PAGE = """<!DOCTYPE html>
       font-size: 0.82rem;
     }
     .file-list li button:hover { border-color: var(--accent); }
-    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+    .vnc-frame {
+      width: 100%;
+      height: 560px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #000;
+      margin-top: 12px;
+      display: none;
+    }
+    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Opera Methyl — Code Generator Test UI</h1>
+    <h1>Opera Methyl — No-API Browser Gemini Code Generator</h1>
     <div class="sub">
-      Test modular project generation via Demo Mode, Gemini API (Render cloud), or Local Browser (Gemini Pro web login).
+      Browser khol kar apni Google Email &amp; Gemini Pro se login karein — bina kisi API key ke modular code generate karein.
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <button id="openBrowserBtn" onclick="openBrowser()">1. Open Browser</button>
+        <button class="secondary" onclick="toggleVncEmbed()">2. Show / Hide Browser Screen (Login Here)</button>
+        <a class="btn-link secondary" href="/vnc/vnc.html?autoconnect=true&resize=scale&path=vnc/websockify" target="_blank">Open Screen in Full Tab ↗</a>
+        <button class="secondary" onclick="checkBrowserStatus()">3. Check Login Status</button>
+        <span id="browserBadge" class="badge">browser: closed</span>
+      </div>
+      <div class="hint" id="browserHint">
+        Step 1 dabayein -> Step 2 me dikh rahe browser me apni email se Gemini login &amp; Pro model select karein -> phir neeche prompt chalayein.
+      </div>
+      <iframe id="vncFrame" class="vnc-frame" src=""></iframe>
     </div>
 
     <div class="grid">
       <div class="card">
         <label for="mode">Execution Mode</label>
-        <select id="mode" onchange="toggleApiKey()">
-          <option value="demo">Demo / Dry-Run Mode (Best for quick Render UI test)</option>
-          <option value="api">Gemini API Mode (Works on Render with GEMINI_API_KEY)</option>
-          <option value="browser_persistent">Local Browser Mode (Persistent Chrome — Mac/Local only)</option>
-          <option value="browser_cdp">Local Browser CDP (Opera/Chrome port 9222 — Local only)</option>
+        <select id="mode">
+          <option value="browser_persistent">Logged-in Browser (Docker / Local Chromium — No API)</option>
+          <option value="demo">Demo / Dry-Run Mode (Offline UI Test)</option>
+          <option value="browser_cdp">Local Opera / Chrome CDP (Port 9222)</option>
         </select>
-
-        <div id="apiFields" style="display:none;">
-          <label for="apiKey">Gemini API Key (optional if set in Render Env)</label>
-          <input id="apiKey" type="password" placeholder="AIza..." />
-          <label for="model">Gemini Model</label>
-          <input id="model" type="text" value="gemini-2.5-pro" />
-        </div>
 
         <label for="projectName">Project Name (optional)</label>
         <input id="projectName" type="text" placeholder="my_awesome_app" />
@@ -178,12 +202,9 @@ HTML_PAGE = """<!DOCTYPE html>
         <label for="prompt">Kya banana hai? (Project Prompt)</label>
         <textarea id="prompt" placeholder="Example: Ek Python FastAPI todo app bnao JWT auth aur SQLite ke saath..."></textarea>
 
-        <div class="btn-row">
+        <div class="toolbar" style="margin-top:14px;">
           <button id="startBtn" onclick="startJob()">Generate Project</button>
           <span id="statusBadge" class="badge">idle</span>
-        </div>
-        <div class="hint">
-          Note: Render cloud par interactive Google web login blocked hota hai, isliye Render test ke liye <b>Demo Mode</b> ya <b>Gemini API Mode</b> use karein.
         </div>
       </div>
 
@@ -192,14 +213,14 @@ HTML_PAGE = """<!DOCTYPE html>
           <strong>Live Workflow Logs</strong>
           <a id="downloadLink" class="btn-link" href="#" style="display:none;">Download ZIP</a>
         </div>
-        <pre id="logsBox">Ready. Prompt likh kar "Generate Project" dabayein.</pre>
+        <pre id="logsBox">Ready. Pehle browser login karein ya Demo mode test karein.</pre>
 
         <strong>Generated Files</strong>
         <ul id="filesList" class="file-list"></ul>
       </div>
     </div>
 
-    <div class="card" style="margin-top:16px;">
+    <div class="card">
       <strong id="previewTitle">File Preview</strong>
       <pre id="filePreview">Kisi generated file par click karke code dekhein.</pre>
     </div>
@@ -208,10 +229,71 @@ HTML_PAGE = """<!DOCTYPE html>
   <script>
     let activeJobId = null;
     let pollTimer = null;
+    let vncVisible = false;
 
-    function toggleApiKey() {
-      const mode = document.getElementById("mode").value;
-      document.getElementById("apiFields").style.display = (mode === "api") ? "block" : "none";
+    async function openBrowser() {
+      const btn = document.getElementById("openBrowserBtn");
+      btn.disabled = true;
+      btn.textContent = "Opening Browser...";
+      try {
+        const mode = document.getElementById("mode").value;
+        const res = await fetch("/api/browser/open", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mode: mode === "browser_cdp" ? "browser_cdp" : "browser_persistent" })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Failed to open browser");
+        updateBrowserBadge(data);
+        if (!vncVisible) toggleVncEmbed(true);
+      } catch (err) {
+        alert("Browser open error: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "1. Open Browser";
+      }
+    }
+
+    function toggleVncEmbed(forceShow = null) {
+      const frame = document.getElementById("vncFrame");
+      vncVisible = (forceShow !== null) ? forceShow : !vncVisible;
+      if (vncVisible) {
+        if (!frame.getAttribute("src")) {
+          frame.setAttribute("src", "/vnc/vnc.html?autoconnect=true&resize=scale&path=vnc/websockify");
+        }
+        frame.style.display = "block";
+      } else {
+        frame.style.display = "none";
+      }
+    }
+
+    async function checkBrowserStatus() {
+      try {
+        const res = await fetch("/api/browser/status");
+        const data = await res.json();
+        updateBrowserBadge(data);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function updateBrowserBadge(data) {
+      const b = document.getElementById("browserBadge");
+      const hint = document.getElementById("browserHint");
+      if (!data.open) {
+        b.textContent = "browser: closed";
+        b.className = "badge";
+        return;
+      }
+      if (data.logged_in) {
+        b.textContent = "browser: Gemini Ready";
+        b.className = "badge ready";
+        hint.textContent = "Gemini logged in & ready! Ab neeche prompt daal kar Generate Project dabayein.";
+      } else {
+        b.textContent = "browser: waiting for login";
+        b.className = "badge waiting";
+        hint.textContent = "Browser screen khuli hai (" + (data.url || "gemini.google.com") + "). Apne email se login karein aur phir 'Check Login Status' dabayein.";
+      }
     }
 
     async function startJob() {
@@ -222,8 +304,6 @@ HTML_PAGE = """<!DOCTYPE html>
       }
       const mode = document.getElementById("mode").value;
       const projectName = document.getElementById("projectName").value.trim() || null;
-      const apiKey = document.getElementById("apiKey").value.trim() || null;
-      const model = document.getElementById("model").value.trim() || "gemini-2.5-pro";
 
       document.getElementById("startBtn").disabled = true;
       document.getElementById("downloadLink").style.display = "none";
@@ -236,7 +316,7 @@ HTML_PAGE = """<!DOCTYPE html>
         const res = await fetch("/api/jobs", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt, project_name: projectName, mode, api_key: apiKey, model })
+          body: JSON.stringify({ prompt, project_name: projectName, mode })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Request failed");
@@ -293,6 +373,8 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById("previewTitle").textContent = "Preview: " + filePath;
       document.getElementById("filePreview").textContent = data.content || "";
     }
+
+    checkBrowserStatus();
   </script>
 </body>
 </html>
@@ -313,29 +395,18 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
     def log(msg: str) -> None:
         _append_log(job_id, msg)
 
-    is_cloud = bool(os.getenv("RENDER"))
-    config = WorkflowConfig(headless=is_cloud)
-
     try:
         if req.mode == "demo":
             client = DemoTestClient()
-            workflow = CodeGenerationWorkflow(client=client, config=config, log_fn=log)  # type: ignore[arg-type]
-            project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
-        elif req.mode == "api":
-            client = GeminiAPIClient(api_key=req.api_key, model=req.model)
-            workflow = CodeGenerationWorkflow(client=client, config=config, log_fn=log)  # type: ignore[arg-type]
+            workflow = CodeGenerationWorkflow(client=client, config=WorkflowConfig(), log_fn=log)  # type: ignore[arg-type]
             project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
         elif req.mode in ("browser_persistent", "browser_cdp"):
-            if is_cloud:
-                raise RuntimeError(
-                    "Interactive Google browser login cannot run on Render cloud containers. "
-                    "Use 'Demo Mode' or 'Gemini API Mode' on Render, or run locally on your Mac."
-                )
-            browser_mode = "cdp" if req.mode == "browser_cdp" else "persistent"
-            with GeminiBrowserClient(config=config, mode=browser_mode) as client:
-                client.ensure_ready()
-                workflow = CodeGenerationWorkflow(client=client, config=config, log_fn=log)
-                project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
+            project_dir = BROWSER_WORKER.run_project(
+                prompt=req.prompt,
+                project_name=req.project_name,
+                log_fn=log,
+                mode=req.mode,
+            )
         else:
             raise ValueError(f"Unsupported mode: {req.mode}")
 
@@ -357,6 +428,19 @@ def index() -> str:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/api/browser/open")
+def open_browser(req: BrowserOpenRequest) -> dict:
+    try:
+        return BROWSER_WORKER.open_browser(mode=req.mode)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
+
+
+@app.get("/api/browser/status")
+def browser_status() -> dict:
+    return BROWSER_WORKER.status()
 
 
 @app.post("/api/jobs")

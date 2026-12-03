@@ -1,0 +1,14 @@
+services:
+  opera-methyl:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: set VNC_PASSWORD if exposing publicly
+      # - VNC_PASSWORD=changeme
+    volumes:
+      - ./.browser_profile:/app/.browser_profile
+      - ./generated_projects:/app/generated_projects
+    shm_size: "1gb"
+    restart: unless-stopped

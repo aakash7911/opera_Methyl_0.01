@@ -1,0 +1,107 @@
+"""Dedicated single-thread Playwright worker so the Web UI can keep one persistent browser open."""
+
+from __future__ import annotations
+
+import queue
+import threading
+from collections.abc import Callable
+from concurrent.futures import Future
+from pathlib import Path
+from typing import Any
+
+from browser_client import GeminiBrowserClient
+from config import WorkflowConfig
+from workflow import CodeGenerationWorkflow
+
+
+class BrowserWorker:
+    """Runs all Playwright sync_api operations on a single persistent background thread."""
+
+    def __init__(self) -> None:
+        self._tasks: queue.Queue[tuple[Callable[[], Any], Future]] = queue.Queue()
+        self._thread = threading.Thread(target=self._loop, name="playwright-worker", daemon=True)
+        self._client: GeminiBrowserClient | None = None
+        self._thread.start()
+
+    def _loop(self) -> None:
+        while True:
+            fn, fut = self._tasks.get()
+            try:
+                result = fn()
+                fut.set_result(result)
+            except BaseException as exc:
+                fut.set_exception(exc)
+
+    def _submit(self, fn: Callable[[], Any]) -> Any:
+        fut: Future = Future()
+        self._tasks.put((fn, fut))
+        return fut.result()
+
+    def open_browser(self, mode: str = "persistent") -> dict[str, Any]:
+        """Launch or reuse the visible Chromium browser on Gemini."""
+
+        def _op() -> dict[str, Any]:
+            if self._client is None:
+                cfg = WorkflowConfig(headless=False)
+                b_mode = "cdp" if mode == "browser_cdp" else "persistent"
+                client = GeminiBrowserClient(config=cfg, mode=b_mode, interactive=False)
+                client.connect()
+                self._client = client
+            logged_in = self._client.is_logged_in(timeout_ms=1500)
+            return {
+                "open": True,
+                "logged_in": logged_in,
+                "url": self._client.page.url,
+            }
+
+        return self._submit(_op)
+
+    def status(self) -> dict[str, Any]:
+        """Return whether the browser is open and logged into Gemini."""
+
+        def _op() -> dict[str, Any]:
+            if self._client is None:
+                return {"open": False, "logged_in": False, "url": ""}
+            logged_in = self._client.is_logged_in(timeout_ms=1000)
+            return {
+                "open": True,
+                "logged_in": logged_in,
+                "url": self._client.page.url,
+            }
+
+        return self._submit(_op)
+
+    def close_browser(self) -> dict[str, bool]:
+        def _op() -> dict[str, bool]:
+            if self._client is not None:
+                self._client.close()
+                self._client = None
+            return {"open": False}
+
+        return self._submit(_op)
+
+    def run_project(
+        self,
+        prompt: str,
+        project_name: str | None,
+        log_fn: Callable[[str], None],
+        mode: str = "browser_persistent",
+    ) -> Path:
+        """Run the multi-step code generation workflow using the active browser session."""
+
+        def _op() -> Path:
+            if self._client is None:
+                cfg = WorkflowConfig(headless=False)
+                b_mode = "cdp" if mode == "browser_cdp" else "persistent"
+                client = GeminiBrowserClient(config=cfg, mode=b_mode, interactive=False)
+                client.connect()
+                self._client = client
+            self._client.ensure_ready()
+            workflow = CodeGenerationWorkflow(
+                client=self._client,
+                config=self._client.config,
+                log_fn=log_fn,
+            )
+            return workflow.run_new_project(prompt, project_name_override=project_name)
+
+        return self._submit(_op)
