@@ -5,11 +5,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HEADLESS=true \
     PORT=8000
 
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libatomic1 \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /app
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
-    && python -m playwright install chromium --with-deps
+    && python -m playwright install --with-deps chromium
 
 COPY . .
 
