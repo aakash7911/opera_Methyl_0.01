@@ -19,9 +19,9 @@ def default_headless() -> bool:
 
 
 def default_files_per_chat() -> int:
-    """Rotate chats more frequently on low-memory headless Linux containers."""
+    """Use 1 prompt per fresh tab on low-memory headless Linux containers to avoid OOM."""
     if default_headless():
-        return 2
+        return 1
     return 6
 
 
@@ -44,4 +44,5 @@ class WorkflowConfig:
     delay_between_prompts_sec: float = 2.5
     max_continuations_per_file: int = 4
     files_per_chat_session: int = field(default_factory=default_files_per_chat)  # Rotate to a fresh chat periodically to keep context sharp
+    rotate_after_blueprint: bool = field(default_factory=default_headless)
     auto_fix_python_syntax: bool = True

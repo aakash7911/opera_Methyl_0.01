@@ -212,14 +212,18 @@ class GeminiBrowserClient:
                         "--mute-audio",
                         "--no-first-run",
                         "--renderer-process-limit=1",
-                        "--js-flags=--max-old-space-size=192",
+                        "--disable-accelerated-2d-canvas",
+                        "--blink-settings=imagesEnabled=false",
+                        "--disk-cache-size=1",
+                        "--media-cache-size=1",
+                        "--js-flags=--max-old-space-size=160",
                     ]
                 )
 
             launch_kwargs = {
                 "user_data_dir": str(self.config.profile_dir),
                 "headless": self.config.headless,
-                "viewport": {"width": 1280, "height": 720},
+                "viewport": {"width": 1024, "height": 640},
                 "args": browser_args,
             }
             try:
@@ -330,12 +334,17 @@ class GeminiBrowserClient:
                 self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
 
     def new_chat(self) -> None:
-        """Open a fresh Gemini chat session to keep context clean and free DOM memory."""
-        if self.config.headless:
-            # Unload previous chat DOM completely on low-RAM containers
-            self.page.goto("about:blank", wait_until="domcontentloaded", timeout=15_000)
-            time.sleep(0.3)
-            self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+        """Open a fresh Gemini chat session and discard old DOM memory."""
+        if self.config.headless and self._context is not None:
+            old_page = self._page
+            fresh = self._context.new_page()
+            self._page = fresh
+            if old_page is not None and not old_page.is_closed():
+                try:
+                    old_page.close()
+                except Exception:
+                    pass
+            fresh.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
             self.ensure_ready()
             return
 
@@ -373,7 +382,6 @@ class GeminiBrowserClient:
         self._fill_rich_input(input_loc, prompt)
         time.sleep(0.5)
         self._submit_prompt(input_loc)
-        self._save_debug_screenshot()
 
         return self._wait_for_response(before_count)
 
@@ -466,7 +474,6 @@ class GeminiBrowserClient:
                     f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
                     f"| streaming={stop_visible} | chars={len(last_text)} | url={self.page.url}"
                 )
-                self._save_debug_screenshot()
                 last_heartbeat = now
 
             if current_count > before_count:
@@ -491,7 +498,6 @@ class GeminiBrowserClient:
                         last_text = current_text
 
                     if stable_hits >= self.config.stable_checks_required:
-                        self._save_debug_screenshot()
                         self.log_fn(f"[BROWSER DONE] Response complete ({len(current_text)} chars in {elapsed}s).")
                         time.sleep(self.config.delay_between_prompts_sec)
                         return current_text

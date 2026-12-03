@@ -44,7 +44,7 @@ class DemoTestClient:
             }
             return f"```json\n{json.dumps(plan, indent=2)}\n```"
 
-        if "Generate the COMPLETE file `utils.py`" in prompt:
+        if "`utils.py`" in prompt:
             return (
                 '```python\n"""Helper utilities generated in Demo Test Mode."""\n\n'
                 'def format_banner(title: str) -> str:\n'
@@ -53,7 +53,7 @@ class DemoTestClient:
                 "```\n"
             )
 
-        if "Generate the COMPLETE file `main.py`" in prompt:
+        if "`main.py`" in prompt:
             return (
                 '```python\n"""Entry point generated in Demo Test Mode."""\n\n'
                 "from utils import format_banner\n\n\n"

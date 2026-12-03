@@ -38,31 +38,22 @@ Respond with ONLY a valid JSON object (wrapped in ```json ... ```) using this ex
 }}
 
 Rules:
-- Keep the file count strictly proportional to the request: for simple HTML/CSS/JS or single-feature requests, use 1-4 clean files (do NOT add TypeScript, Vite, ESLint, Prettier, or E2E test boilerplate unless the user explicitly asks for them).
+- Keep the file count minimal: if the user asks for HTML/CSS/JS or a single script/component without explicitly asking for multiple files, use 1 self-contained file (e.g., `index.html` with clean embedded `<style>` and `<script>`) or at most 2-3 files.
+- Do NOT add TypeScript, Vite, ESLint, Prettier, or test/README boilerplate unless the user explicitly asks for them.
 - Order files so dependencies come BEFORE files that import them.
-- Only split into many files when building genuinely multi-module backend/full-stack applications.
 - Output ONLY the JSON object."""
 
 
-FILE_PROMPT_TEMPLATE = """Generate the COMPLETE file `{file_path}` for project `{project_name}`.
+FILE_PROMPT_TEMPLATE = """Generate `{file_path}` for `{project_name}`.
 
-PROJECT SUMMARY:
-{summary}
-
-ARCHITECTURE NOTES:
-{architecture_notes}
-
-TARGET FILE PURPOSE:
-{purpose}
-
-ALREADY IMPLEMENTED DEPENDENCIES / INTERFACES:
+PURPOSE: {purpose}
+DEPENDENCIES:
 {dependency_context}
 
-STRICT RULES:
-1. Output the FULL, working code for `{file_path}` inside a SINGLE fenced code block.
-2. NEVER abbreviate, summarize, or write placeholders like `# ... rest of code` or `// TODO: implement`.
-3. Match exact imports, function names, and signatures from the dependencies listed above.
-4. Add clean error handling and concise docstrings/comments."""
+STRICT OUTPUT RULES:
+1. Output ONLY ONE fenced code block containing the complete working code for `{file_path}`.
+2. ZERO prose, ZERO greeting, ZERO explanation, ZERO summary before or after the code block.
+3. NEVER use placeholders (`# ... rest of code` / `// TODO`)."""
 
 
 CONTINUATION_PROMPT_TEMPLATE = """Your previous code output for `{file_path}` got cut off before finishing.
@@ -123,6 +114,9 @@ class CodeGenerationWorkflow:
             f"({len(blueprint['files'])} files) -> {project_dir}"
         )
         self._log("[PLAN] Files: " + ", ".join(f["path"] for f in blueprint["files"]))
+        if self.config.rotate_after_blueprint:
+            self._log("[MEMORY] Rotating to fresh browser tab after blueprint...")
+            self.client.new_chat()
         self._execute_manifest(project_dir, manifest_path, manifest)
         return project_dir
 
@@ -213,8 +207,6 @@ class CodeGenerationWorkflow:
             prompt = FILE_PROMPT_TEMPLATE.format(
                 file_path=rel_path,
                 project_name=blueprint["project_name"],
-                summary=blueprint.get("summary", ""),
-                architecture_notes=blueprint.get("architecture_notes", ""),
                 purpose=file_spec.get("purpose", ""),
                 dependency_context=dep_context,
             )
