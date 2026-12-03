@@ -241,32 +241,45 @@ HTML_PAGE = """<!DOCTYPE html>
 
     async function pollJob() {
       if (!activeJobId) return;
-      const res = await fetch(`/api/jobs/${activeJobId}`);
-      const data = await res.json();
-      setBadge(data.status);
-      const logsEl = document.getElementById("logsBox");
-      logsEl.textContent = (data.logs || []).join("\\n") || "Waiting...";
-      logsEl.scrollTop = logsEl.scrollHeight;
-
-      const ul = document.getElementById("filesList");
-      ul.innerHTML = "";
-      (data.files || []).forEach((filePath) => {
-        const li = document.createElement("li");
-        const btn = document.createElement("button");
-        btn.textContent = filePath;
-        btn.onclick = () => previewFile(filePath);
-        li.appendChild(btn);
-        ul.appendChild(li);
-      });
-
-      if (data.status === "completed" || data.status === "failed") {
-        clearInterval(pollTimer);
-        document.getElementById("startBtn").disabled = false;
-        if (data.status === "completed") {
-          const dl = document.getElementById("downloadLink");
-          dl.href = `/api/jobs/${activeJobId}/download`;
-          dl.style.display = "inline-block";
+      try {
+        const res = await fetch(`/api/jobs/${activeJobId}`);
+        if (res.status === 404) {
+          clearInterval(pollTimer);
+          setBadge("failed");
+          document.getElementById("startBtn").disabled = false;
+          const logsEl = document.getElementById("logsBox");
+          logsEl.textContent += "\\n[ERROR] Server restarted mid-job (Render Free 512MB RAM limit ya new deploy). Please retry or use Demo Mode / local Mac.";
+          logsEl.scrollTop = logsEl.scrollHeight;
+          return;
         }
+        const data = await res.json();
+        setBadge(data.status);
+        const logsEl = document.getElementById("logsBox");
+        logsEl.textContent = (data.logs || []).join("\\n") || "Waiting...";
+        logsEl.scrollTop = logsEl.scrollHeight;
+
+        const ul = document.getElementById("filesList");
+        ul.innerHTML = "";
+        (data.files || []).forEach((filePath) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.textContent = filePath;
+          btn.onclick = () => previewFile(filePath);
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+
+        if (data.status === "completed" || data.status === "failed") {
+          clearInterval(pollTimer);
+          document.getElementById("startBtn").disabled = false;
+          if (data.status === "completed") {
+            const dl = document.getElementById("downloadLink");
+            dl.href = `/api/jobs/${activeJobId}/download`;
+            dl.style.display = "inline-block";
+          }
+        }
+      } catch (err) {
+        console.error(err);
       }
     }
 
@@ -329,7 +342,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
             JOBS[job_id].status = "failed"
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
 def index() -> str:
     return HTML_PAGE
 

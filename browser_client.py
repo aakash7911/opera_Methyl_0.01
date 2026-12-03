@@ -199,12 +199,27 @@ class GeminiBrowserClient:
             self.config.profile_dir.mkdir(parents=True, exist_ok=True)
             browser_args = ["--disable-blink-features=AutomationControlled"]
             if sys.platform.startswith("linux"):
-                browser_args.extend(["--no-sandbox", "--disable-dev-shm-usage"])
+                browser_args.extend(
+                    [
+                        "--no-sandbox",
+                        "--disable-dev-shm-usage",
+                        "--disable-gpu",
+                        "--disable-software-rasterizer",
+                        "--disable-extensions",
+                        "--disable-background-networking",
+                        "--disable-default-apps",
+                        "--disable-sync",
+                        "--mute-audio",
+                        "--no-first-run",
+                        "--renderer-process-limit=1",
+                        "--js-flags=--max-old-space-size=192",
+                    ]
+                )
 
             launch_kwargs = {
                 "user_data_dir": str(self.config.profile_dir),
                 "headless": self.config.headless,
-                "viewport": {"width": 1360, "height": 900},
+                "viewport": {"width": 1280, "height": 720},
                 "args": browser_args,
             }
             try:
