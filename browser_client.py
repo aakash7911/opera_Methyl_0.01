@@ -67,8 +67,17 @@ RATE_LIMIT_MARKERS = (
 # JS snippet that converts the latest Gemini response DOM into clean Markdown,
 # isolating <pre>/<code> blocks without UI chrome like "Copy code" labels.
 EXTRACT_RESPONSE_JS = r"""
-(el) => {
+(selectors) => {
+  let el = null;
+  for (const sel of selectors) {
+    const els = document.querySelectorAll(sel);
+    if (els.length > 0) {
+      el = els[els.length - 1];
+      break;
+    }
+  }
   if (!el) return "";
+  el = el.querySelector("message-content.model-response-text, message-content, .markdown") || el;
 
   function extractNode(node) {
     if (!node) return "";
@@ -338,8 +347,8 @@ class GeminiBrowserClient:
             current_val = ""
 
         if not current_val:
-            self.page.evaluate(
-                """([el, value]) => {
+            input_loc.evaluate(
+                """(el, value) => {
                     el.focus();
                     if (el.tagName && el.tagName.toLowerCase() === 'textarea') {
                         el.value = value;
@@ -349,7 +358,8 @@ class GeminiBrowserClient:
                     el.innerText = value;
                     el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText' }));
                 }""",
-                [input_loc.element_handle(), text],
+                text,
+                timeout=5000,
             )
 
     def _submit_prompt(self, input_loc: Locator) -> None:
@@ -446,33 +456,29 @@ class GeminiBrowserClient:
             f"Timed out after {self.config.response_timeout_sec}s waiting for Gemini response."
         )
 
-    def _active_response_selector(self) -> str:
-        for selector in RESPONSE_CONTAINER_SELECTORS:
-            try:
-                if self.page.locator(selector).count() > 0:
-                    return selector
-            except Exception:
-                continue
-        return RESPONSE_CONTAINER_SELECTORS[0]
-
     def _response_count(self) -> int:
-        selector = self._active_response_selector()
         try:
-            return self.page.locator(selector).count()
+            return int(
+                self.page.evaluate(
+                    """(sels) => {
+                        for (const s of sels) {
+                            const n = document.querySelectorAll(s).length;
+                            if (n > 0) return n;
+                        }
+                        return 0;
+                    }""",
+                    RESPONSE_CONTAINER_SELECTORS,
+                )
+                or 0
+            )
         except Exception:
             return 0
 
     def _extract_latest_response_text(self) -> str:
-        selector = self._active_response_selector()
-        loc = self.page.locator(selector)
-        count = loc.count()
-        if count == 0:
+        try:
+            return self.page.evaluate(EXTRACT_RESPONSE_JS, RESPONSE_CONTAINER_SELECTORS) or ""
+        except Exception:
             return ""
-        latest = loc.nth(count - 1)
-        handle = latest.element_handle()
-        if handle is None:
-            return ""
-        return self.page.evaluate(EXTRACT_RESPONSE_JS, handle) or ""
 
     def _find_first_visible(self, selectors: list[str], timeout_ms: int = 1000) -> Locator | None:
         end_time = time.monotonic() + (timeout_ms / 1000.0)
