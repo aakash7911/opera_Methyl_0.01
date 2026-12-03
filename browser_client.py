@@ -226,22 +226,45 @@ class GeminiBrowserClient:
                 self._playwright.stop()
                 self._playwright = None
 
+    def _dismiss_guest_popups(self) -> None:
+        """Dismiss standard cookie/guest welcome banners if shown on gemini.google.com."""
+        popup_selectors = [
+            'button:has-text("Accept all")',
+            'button:has-text("I agree")',
+            'button:has-text("Stay signed out")',
+            'button:has-text("Got it")',
+            'button:has-text("Try Gemini")',
+        ]
+        for selector in popup_selectors:
+            try:
+                loc = self.page.locator(selector).first
+                if loc.count() > 0 and loc.is_visible():
+                    loc.click(timeout=1500)
+                    time.sleep(0.5)
+            except Exception:
+                continue
+
     def is_logged_in(self, timeout_ms: int = 2000) -> bool:
-        """Return True if Gemini chat prompt input is visible and user is not on Google login."""
+        """Return True if Gemini chat prompt input is visible and not blocked on Google login."""
         url = self.page.url or ""
         if "accounts.google.com" in url:
             return False
+        if self._find_first_visible(INPUT_SELECTORS, timeout_ms=timeout_ms) is not None:
+            return True
+        self._dismiss_guest_popups()
         return self._find_first_visible(INPUT_SELECTORS, timeout_ms=timeout_ms) is not None
 
     def ensure_ready(self) -> None:
-        """Ensure user is logged in and Gemini prompt input is visible."""
+        """Ensure Gemini prompt input is visible (guest mode or saved session)."""
         while True:
             if self.is_logged_in(timeout_ms=4000):
                 return
 
             if not self.interactive:
                 raise GeminiBrowserError(
-                    "Gemini chat box ready nahi hai. Pehle 'Open Browser Screen' par jaakar apne Google account se login karein aur Pro model select karein."
+                    f"Gemini prompt box nahi mila (current URL: {self.page.url}). "
+                    "Google is IP/session par bina login ke Gemini allow nahi kar raha — "
+                    "local Mac par saved browser profile ya Demo mode try karein."
                 )
 
             print("\n[ACTION REQUIRED] Browser window me check karein:")

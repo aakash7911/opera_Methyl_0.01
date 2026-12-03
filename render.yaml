@@ -2,8 +2,5 @@ services:
   - type: web
     name: opera-methyl-code-generator
     runtime: docker
-    plan: starter
+    plan: free
     healthCheckPath: /health
-    envVars:
-      - key: VNC_PASSWORD
-        sync: false

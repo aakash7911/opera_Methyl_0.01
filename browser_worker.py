@@ -38,11 +38,11 @@ class BrowserWorker:
         return fut.result()
 
     def open_browser(self, mode: str = "persistent") -> dict[str, Any]:
-        """Launch or reuse the visible Chromium browser on Gemini."""
+        """Launch or reuse the Chromium browser on Gemini."""
 
         def _op() -> dict[str, Any]:
             if self._client is None:
-                cfg = WorkflowConfig(headless=False)
+                cfg = WorkflowConfig()
                 b_mode = "cdp" if mode == "browser_cdp" else "persistent"
                 client = GeminiBrowserClient(config=cfg, mode=b_mode, interactive=False)
                 client.connect()
@@ -91,7 +91,7 @@ class BrowserWorker:
 
         def _op() -> Path:
             if self._client is None:
-                cfg = WorkflowConfig(headless=False)
+                cfg = WorkflowConfig()
                 b_mode = "cdp" if mode == "browser_cdp" else "persistent"
                 client = GeminiBrowserClient(config=cfg, mode=b_mode, interactive=False)
                 client.connect()

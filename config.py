@@ -1,10 +1,21 @@
 """Configuration for the Gemini Browser Code Generator workflow."""
 
+import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
+def default_headless() -> bool:
+    """Use headless Chromium in Docker/cloud Linux containers without a display."""
+    if os.getenv("HEADLESS", "").lower() in ("1", "true", "yes"):
+        return True
+    if sys.platform.startswith("linux") and not os.getenv("DISPLAY"):
+        return True
+    return False
 
 
 @dataclass
@@ -16,7 +27,7 @@ class WorkflowConfig:
     profile_dir: Path = field(default_factory=lambda: BASE_DIR / ".browser_profile")
     output_root: Path = field(default_factory=lambda: BASE_DIR / "generated_projects")
     browser_channel: str | None = "chrome"  # Falls back to Playwright Chromium if missing
-    headless: bool = False  # Visible browser required for manual login & Gemini Pro selection
+    headless: bool = field(default_factory=default_headless)
 
     # Generation & reliability controls
     response_timeout_sec: int = 240

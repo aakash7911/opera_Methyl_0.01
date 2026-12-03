@@ -1,34 +1,25 @@
-# Opera Methyl — No-API Docker + Browser Gemini Code Generator
+# Opera Methyl — Code Generator (No API Key / Simple Web UI)
 
-Bina kisi API key ke — **Docker ke andar visible Chromium browser (noVNC)** khol kar apni Google Email & Gemini Pro account se login karein aur modular multi-file code generate karein.
-
----
-
-## Architecture (Single Port: UI + Browser Screen)
-- **`/`**: FastAPI Web UI (Prompt input, live logs, file preview, ZIP download)
-- **`/vnc/`**: Live noVNC Chromium browser screen (yahan aap khud apni Google Email se Gemini login & Pro model select karte hain)
-- **Playwright Worker**: Usi logged-in Chromium session ko use karke step-by-step saari files generate karta hai + truncated output ko auto-continue karke complete save karta hai.
+Bina API key aur bina alag login screen ke — simple Web UI jahan aap prompt daal kar modular multi-file projects generate, preview aur ZIP download kar sakte hain.
 
 ---
 
-## 1. Docker se Locally Chalayein (Recommended)
+## Kaise Chalayein
 
+### 1. Docker / Render.com par
+`Dockerfile` aur `render.yaml` ready hain:
+- Render Dashboard -> **New +** -> **Web Service** -> GitHub repo `aakash7911/opera_Methyl_0.01` connect karein.
+- **Runtime**: `Docker`
+- **Health Check Path**: `/health`
+- UI me 2 modes milenge:
+  - **Browser Mode (Gemini Web — Background Chromium)**: Headless Chromium se `gemini.google.com` try karta hai (ya mounted `.browser_profile` use karta hai).
+  - **Demo / Dry-Run Mode**: Offline instant test ke liye.
+
+> **Important Note:** Agar Google cloud/datacenter IP (jaise Render) par anonymous `gemini.google.com` ko sign-in wall par redirect kar de, to logs me clear message dikhega. Local Mac par agar aap apna `.browser_profile` ek baar save kar lein (`python3 main.py --mode persistent`), to wahi session bina login screen ke reuse hota rehta hai.
+
+### 2. Local Python se
 ```bash
-docker compose up --build
+pip3 install -r requirements.txt
+uvicorn web_ui:app --host 0.0.0.0 --port 8000
 ```
-Browser me kholein: `http://localhost:8000`
-1. UI me **1. Open Browser** dabayein.
-2. **2. Show / Hide Browser Screen** (ya **Open Screen in Full Tab**) par click karke apni Google Email se `gemini.google.com` me login karein aur **Pro** model select karein.
-3. **3. Check Login Status** dabayein -> jab **Gemini Ready** dikhe, to prompt likh kar **Generate Project** dabayein!
-
----
-
-## 2. Render.com par Docker Deploy Kaise Karein
-
-1. Render Dashboard -> **New +** -> **Web Service** (ya **Blueprint** `render.yaml` ke saath).
-2. GitHub repo `aakash7911/opera_Methyl_0.01` connect karein.
-3. **Language / Runtime**: `Docker` (`Dockerfile` automatically detect hoga).
-4. **Health Check Path**: `/health`
-5. **Environment Variable** (zaroori safety ke liye):
-   - `VNC_PASSWORD` = apna strong password set karein taaki aapka public `/vnc/` screen koi aur na khol sake.
-6. **Note about Render Plan**: Chromium + Xvfb + Python ko chalne ke liye ~700MB+ RAM chahiye hoti hai aur login cookies save rakhne ke liye persistent disk chahiye hota hai. Render **Free** tier (512MB RAM, ephemeral disk) par container out-of-memory ho sakta hai ya restart par login reset ho jayega — isliye Docker browser mode ke liye Render **Starter (2GB/disk)** ya apna local `docker compose up` best rahega.
+Browser me kholein: `http://127.0.0.1:8000`

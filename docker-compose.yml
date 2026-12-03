@@ -5,8 +5,7 @@ services:
       - "8000:8000"
     environment:
       - PORT=8000
-      # Optional: set VNC_PASSWORD if exposing publicly
-      # - VNC_PASSWORD=changeme
+      - HEADLESS=true
     volumes:
       - ./.browser_profile:/app/.browser_profile
       - ./generated_projects:/app/generated_projects

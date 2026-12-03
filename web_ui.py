@@ -1,4 +1,4 @@
-"""FastAPI Web UI with integrated noVNC browser login + modular Gemini code generation."""
+"""Simple FastAPI Web UI for modular Gemini code generation (no login/VNC screen)."""
 
 from __future__ import annotations
 
@@ -20,18 +20,14 @@ from config import WorkflowConfig
 from workflow import CodeGenerationWorkflow
 
 
-app = FastAPI(title="Opera Methyl — Gemini Browser Code Generator", version="0.2.0")
+app = FastAPI(title="Opera Methyl — Code Generator UI", version="0.3.0")
 BROWSER_WORKER = BrowserWorker()
 
 
 class JobRequest(BaseModel):
     prompt: str
     project_name: str | None = None
-    mode: str = "browser_persistent"  # browser_persistent | browser_cdp | demo
-
-
-class BrowserOpenRequest(BaseModel):
-    mode: str = "browser_persistent"
+    mode: str = "browser_persistent"  # browser_persistent | demo | browser_cdp
 
 
 @dataclass
@@ -52,7 +48,7 @@ HTML_PAGE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Opera Methyl — Gemini Browser Code Generator</title>
+  <title>Opera Methyl — Code Generator</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -62,9 +58,6 @@ HTML_PAGE = """<!DOCTYPE html>
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-hover: #0ea5e9;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
     }
     * { box-sizing: border-box; }
     body {
@@ -74,9 +67,9 @@ HTML_PAGE = """<!DOCTYPE html>
       color: var(--text);
       line-height: 1.5;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 48px; }
-    h1 { margin: 0 0 4px; font-size: 1.45rem; }
-    .sub { color: var(--muted); margin-bottom: 16px; font-size: 0.9rem; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .sub { color: var(--muted); margin-bottom: 18px; font-size: 0.9rem; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -85,7 +78,7 @@ HTML_PAGE = """<!DOCTYPE html>
       margin-bottom: 16px;
     }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 840px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
     input, select, textarea {
@@ -98,25 +91,20 @@ HTML_PAGE = """<!DOCTYPE html>
       font-size: 0.92rem;
       font-family: inherit;
     }
-    textarea { min-height: 135px; resize: vertical; }
+    textarea { min-height: 140px; resize: vertical; }
     button, .btn-link {
       background: var(--accent);
       color: #082f49;
       font-weight: 600;
       border: none;
       border-radius: 8px;
-      padding: 9px 15px;
+      padding: 10px 16px;
       cursor: pointer;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       display: inline-block;
     }
     button:hover, .btn-link:hover { background: var(--accent-hover); }
-    button.secondary, .btn-link.secondary {
-      background: #334155;
-      color: var(--text);
-    }
-    button.secondary:hover, .btn-link.secondary:hover { background: #475569; }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     .badge {
       display: inline-block;
@@ -126,9 +114,9 @@ HTML_PAGE = """<!DOCTYPE html>
       font-weight: 600;
       background: #334155;
     }
-    .badge.completed, .badge.ready { background: #14532d; color: #86efac; }
+    .badge.completed { background: #14532d; color: #86efac; }
     .badge.failed { background: #7f1d1d; color: #fecaca; }
-    .badge.running, .badge.waiting { background: #0c4a6e; color: #7dd3fc; }
+    .badge.running { background: #0c4a6e; color: #7dd3fc; }
     pre {
       background: #0b1220;
       border: 1px solid var(--border);
@@ -154,45 +142,21 @@ HTML_PAGE = """<!DOCTYPE html>
       font-size: 0.82rem;
     }
     .file-list li button:hover { border-color: var(--accent); }
-    .vnc-frame {
-      width: 100%;
-      height: 560px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #000;
-      margin-top: 12px;
-      display: none;
-    }
-    .hint { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Opera Methyl — No-API Browser Gemini Code Generator</h1>
+    <h1>Opera Methyl — Code Generator</h1>
     <div class="sub">
-      Browser khol kar apni Google Email &amp; Gemini Pro se login karein — bina kisi API key ke modular code generate karein.
-    </div>
-
-    <div class="card">
-      <div class="toolbar">
-        <button id="openBrowserBtn" onclick="openBrowser()">1. Open Browser</button>
-        <button class="secondary" onclick="toggleVncEmbed()">2. Show / Hide Browser Screen (Login Here)</button>
-        <a class="btn-link secondary" href="/vnc/vnc.html?autoconnect=true&resize=scale&path=vnc/websockify" target="_blank">Open Screen in Full Tab ↗</a>
-        <button class="secondary" onclick="checkBrowserStatus()">3. Check Login Status</button>
-        <span id="browserBadge" class="badge">browser: closed</span>
-      </div>
-      <div class="hint" id="browserHint">
-        Step 1 dabayein -> Step 2 me dikh rahe browser me apni email se Gemini login &amp; Pro model select karein -> phir neeche prompt chalayein.
-      </div>
-      <iframe id="vncFrame" class="vnc-frame" src=""></iframe>
+      Seedha prompt likhein aur modular code generate karein (bina API key aur bina login screen ke).
     </div>
 
     <div class="grid">
       <div class="card">
-        <label for="mode">Execution Mode</label>
+        <label for="mode">Mode</label>
         <select id="mode">
-          <option value="browser_persistent">Logged-in Browser (Docker / Local Chromium — No API)</option>
-          <option value="demo">Demo / Dry-Run Mode (Offline UI Test)</option>
+          <option value="browser_persistent">Browser Mode (Gemini Web — Background Chromium)</option>
+          <option value="demo">Demo / Dry-Run Mode (Instant Test)</option>
           <option value="browser_cdp">Local Opera / Chrome CDP (Port 9222)</option>
         </select>
 
@@ -200,7 +164,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <input id="projectName" type="text" placeholder="my_awesome_app" />
 
         <label for="prompt">Kya banana hai? (Project Prompt)</label>
-        <textarea id="prompt" placeholder="Example: Ek Python FastAPI todo app bnao JWT auth aur SQLite ke saath..."></textarea>
+        <textarea id="prompt" placeholder="Example: Ek Python FastAPI todo app bnao SQLite ke saath..."></textarea>
 
         <div class="toolbar" style="margin-top:14px;">
           <button id="startBtn" onclick="startJob()">Generate Project</button>
@@ -213,7 +177,7 @@ HTML_PAGE = """<!DOCTYPE html>
           <strong>Live Workflow Logs</strong>
           <a id="downloadLink" class="btn-link" href="#" style="display:none;">Download ZIP</a>
         </div>
-        <pre id="logsBox">Ready. Pehle browser login karein ya Demo mode test karein.</pre>
+        <pre id="logsBox">Ready. Prompt likh kar "Generate Project" dabayein.</pre>
 
         <strong>Generated Files</strong>
         <ul id="filesList" class="file-list"></ul>
@@ -229,72 +193,6 @@ HTML_PAGE = """<!DOCTYPE html>
   <script>
     let activeJobId = null;
     let pollTimer = null;
-    let vncVisible = false;
-
-    async function openBrowser() {
-      const btn = document.getElementById("openBrowserBtn");
-      btn.disabled = true;
-      btn.textContent = "Opening Browser...";
-      try {
-        const mode = document.getElementById("mode").value;
-        const res = await fetch("/api/browser/open", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: mode === "browser_cdp" ? "browser_cdp" : "browser_persistent" })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Failed to open browser");
-        updateBrowserBadge(data);
-        if (!vncVisible) toggleVncEmbed(true);
-      } catch (err) {
-        alert("Browser open error: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "1. Open Browser";
-      }
-    }
-
-    function toggleVncEmbed(forceShow = null) {
-      const frame = document.getElementById("vncFrame");
-      vncVisible = (forceShow !== null) ? forceShow : !vncVisible;
-      if (vncVisible) {
-        if (!frame.getAttribute("src")) {
-          frame.setAttribute("src", "/vnc/vnc.html?autoconnect=true&resize=scale&path=vnc/websockify");
-        }
-        frame.style.display = "block";
-      } else {
-        frame.style.display = "none";
-      }
-    }
-
-    async function checkBrowserStatus() {
-      try {
-        const res = await fetch("/api/browser/status");
-        const data = await res.json();
-        updateBrowserBadge(data);
-      } catch (err) {
-        console.error(err);
-      }
-    }
-
-    function updateBrowserBadge(data) {
-      const b = document.getElementById("browserBadge");
-      const hint = document.getElementById("browserHint");
-      if (!data.open) {
-        b.textContent = "browser: closed";
-        b.className = "badge";
-        return;
-      }
-      if (data.logged_in) {
-        b.textContent = "browser: Gemini Ready";
-        b.className = "badge ready";
-        hint.textContent = "Gemini logged in & ready! Ab neeche prompt daal kar Generate Project dabayein.";
-      } else {
-        b.textContent = "browser: waiting for login";
-        b.className = "badge waiting";
-        hint.textContent = "Browser screen khuli hai (" + (data.url || "gemini.google.com") + "). Apne email se login karein aur phir 'Check Login Status' dabayein.";
-      }
-    }
 
     async function startJob() {
       const prompt = document.getElementById("prompt").value.trim();
@@ -373,8 +271,6 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById("previewTitle").textContent = "Preview: " + filePath;
       document.getElementById("filePreview").textContent = data.content || "";
     }
-
-    checkBrowserStatus();
   </script>
 </body>
 </html>
@@ -428,19 +324,6 @@ def index() -> str:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
-
-
-@app.post("/api/browser/open")
-def open_browser(req: BrowserOpenRequest) -> dict:
-    try:
-        return BROWSER_WORKER.open_browser(mode=req.mode)
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc)) from exc
-
-
-@app.get("/api/browser/status")
-def browser_status() -> dict:
-    return BROWSER_WORKER.status()
 
 
 @app.post("/api/jobs")
