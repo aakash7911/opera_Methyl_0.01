@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from pathlib import Path
 import sys
 import time
 from typing import Literal
@@ -134,10 +136,12 @@ class GeminiBrowserClient:
         config: WorkflowConfig,
         mode: BrowserMode = "persistent",
         interactive: bool = True,
+        log_fn: Callable[[str], None] = print,
     ) -> None:
         self.config = config
         self.mode = mode
         self.interactive = interactive
+        self.log_fn = log_fn
         self._playwright: Playwright | None = None
         self._browser: Browser | None = None
         self._context: BrowserContext | None = None
@@ -161,6 +165,7 @@ class GeminiBrowserClient:
 
     def connect(self) -> None:
         """Connect over CDP to an existing Opera/Chrome or launch a persistent Chrome profile."""
+        self.log_fn("[BROWSER] Starting Chromium...")
         self._playwright = sync_playwright().start()
 
         if self.mode == "cdp":
@@ -177,6 +182,7 @@ class GeminiBrowserClient:
                 raise GeminiBrowserError("Connected over CDP, but no open browser context was found.")
             self._context = self._browser.contexts[0]
             self._page = self._find_or_open_gemini_page(self._context)
+            self._save_debug_screenshot()
         else:
             self.config.profile_dir.mkdir(parents=True, exist_ok=True)
             browser_args = ["--disable-blink-features=AutomationControlled"]
@@ -202,6 +208,7 @@ class GeminiBrowserClient:
                 self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
 
             self._page = self._find_or_open_gemini_page(self._context)
+            self._save_debug_screenshot()
 
     def _find_or_open_gemini_page(self, context: BrowserContext) -> Page:
         for existing in context.pages:
@@ -261,6 +268,7 @@ class GeminiBrowserClient:
                 return
 
             if not self.interactive:
+                self._save_debug_screenshot()
                 raise GeminiBrowserError(
                     f"Gemini prompt box nahi mila (current URL: {self.page.url}). "
                     "Google is IP/session par bina login ke Gemini allow nahi kar raha — "
@@ -286,58 +294,99 @@ class GeminiBrowserClient:
         self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
         self.ensure_ready()
 
+    def screenshot_bytes(self) -> bytes:
+        """Capture PNG bytes of the current browser page for diagnostics."""
+        return self.page.screenshot(type="png")
+
+    def _save_debug_screenshot(self) -> None:
+        try:
+            Path("/tmp/opera_methyl_last.png").write_bytes(self.page.screenshot(type="png"))
+        except Exception:
+            pass
+
     def ask(self, prompt: str) -> str:
         """Send a prompt to Gemini and wait for the complete response text."""
         self.ensure_ready()
         before_count = self._response_count()
+        self.log_fn(f"[BROWSER] Gemini page ready ({self.page.url}). Sending prompt ({len(prompt)} chars)...")
 
         input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=5000)
         if input_loc is None:
+            self._save_debug_screenshot()
             raise GeminiBrowserError("Gemini prompt input box was not found on the page.")
 
         self._fill_rich_input(input_loc, prompt)
-        time.sleep(0.4)
+        time.sleep(0.5)
         self._submit_prompt(input_loc)
+        self._save_debug_screenshot()
 
         return self._wait_for_response(before_count)
 
     def _fill_rich_input(self, input_loc: Locator, text: str) -> None:
         input_loc.click()
-        # Clear any leftover draft text cleanly
-        self.page.keyboard.press("Meta+a")
+        self.page.keyboard.press("ControlOrMeta+a")
         self.page.keyboard.press("Backspace")
+        time.sleep(0.15)
 
-        # Insert text via DOM execCommand/TextContent so multi-line prompts don't auto-submit on Enter
-        inserted = self.page.evaluate(
-            """([el, value]) => {
-                el.focus();
-                if (el.tagName && el.tagName.toLowerCase() === 'textarea') {
-                    el.value = value;
-                    el.dispatchEvent(new Event('input', { bubbles: true }));
-                    return true;
-                }
-                const ok = document.execCommand('insertText', false, value);
-                if (!ok) {
+        # Prefer Playwright CDP insert_text so Quill/Angular input state updates reliably on Linux & macOS
+        self.page.keyboard.insert_text(text)
+        time.sleep(0.2)
+
+        try:
+            current_val = (input_loc.inner_text() or "").strip()
+        except Exception:
+            current_val = ""
+
+        if not current_val:
+            self.page.evaluate(
+                """([el, value]) => {
+                    el.focus();
+                    if (el.tagName && el.tagName.toLowerCase() === 'textarea') {
+                        el.value = value;
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                        return;
+                    }
                     el.innerText = value;
-                }
-                el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText' }));
-                return true;
-            }""",
-            [input_loc.element_handle(), text],
-        )
-        if not inserted:
-            self.page.keyboard.insert_text(text)
+                    el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText' }));
+                }""",
+                [input_loc.element_handle(), text],
+            )
 
     def _submit_prompt(self, input_loc: Locator) -> None:
-        send_btn = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=2500)
-        if send_btn is not None and send_btn.is_enabled():
-            send_btn.click()
-            return
+        deadline = time.monotonic() + 3.0
+        while time.monotonic() < deadline:
+            send_btn = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=400)
+            if send_btn is not None:
+                aria_disabled = (send_btn.get_attribute("aria-disabled") or "").lower()
+                if send_btn.is_enabled() and aria_disabled != "true":
+                    send_btn.click()
+                    self.log_fn("[BROWSER] Clicked Send button. Waiting for Gemini...")
+                    return
+            time.sleep(0.2)
+
         # Fallback: Enter key inside prompt input
         input_loc.press("Enter")
+        self.log_fn("[BROWSER] Pressed Enter to submit. Waiting for Gemini...")
+
+    def _detect_sign_in_wall(self) -> str | None:
+        url = self.page.url or ""
+        if "accounts.google.com" in url:
+            return f"Redirected to Google Sign-In ({url})"
+        for sel in ('[role="dialog"]', "mat-dialog-container"):
+            try:
+                loc = self.page.locator(sel).first
+                if loc.count() > 0 and loc.is_visible():
+                    txt = (loc.inner_text() or "").strip().replace("\n", " ")[:180]
+                    if txt:
+                        return f"Dialog shown: {txt}"
+            except Exception:
+                continue
+        return None
 
     def _wait_for_response(self, before_count: int) -> str:
-        deadline = time.monotonic() + self.config.response_timeout_sec
+        start_time = time.monotonic()
+        deadline = start_time + self.config.response_timeout_sec
+        start_deadline = start_time + self.config.response_start_timeout_sec
         last_text = ""
         stable_hits = 0
         response_started = False
@@ -347,6 +396,8 @@ class GeminiBrowserClient:
             stop_visible = self._find_first_visible(STOP_BUTTON_SELECTORS, timeout_ms=200) is not None
 
             if current_count > before_count:
+                if not response_started:
+                    self.log_fn("[BROWSER] Gemini response started streaming...")
                 response_started = True
                 current_text = self._extract_latest_response_text()
 
@@ -371,6 +422,19 @@ class GeminiBrowserClient:
                     last_text = current_text
                     stable_hits = 0
             elif not response_started:
+                wall = self._detect_sign_in_wall()
+                if wall:
+                    self._save_debug_screenshot()
+                    raise GeminiBrowserError(
+                        f"Google ne bina login ke prompt block kar diya: {wall}. "
+                        "Inspect screenshot at /debug/screenshot."
+                    )
+                if time.monotonic() > start_deadline:
+                    self._save_debug_screenshot()
+                    raise GeminiBrowserError(
+                        f"Gemini did not start responding within {self.config.response_start_timeout_sec}s "
+                        f"(URL: {self.page.url}). Open /debug/screenshot to see what Chromium sees."
+                    )
                 time.sleep(0.5)
                 continue
 

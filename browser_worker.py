@@ -93,9 +93,16 @@ class BrowserWorker:
             if self._client is None:
                 cfg = WorkflowConfig()
                 b_mode = "cdp" if mode == "browser_cdp" else "persistent"
-                client = GeminiBrowserClient(config=cfg, mode=b_mode, interactive=False)
+                client = GeminiBrowserClient(
+                    config=cfg,
+                    mode=b_mode,
+                    interactive=False,
+                    log_fn=log_fn,
+                )
                 client.connect()
                 self._client = client
+            else:
+                self._client.log_fn = log_fn
             self._client.ensure_ready()
             workflow = CodeGenerationWorkflow(
                 client=self._client,

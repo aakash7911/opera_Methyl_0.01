@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 from api_client import DemoTestClient
@@ -173,9 +173,12 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
 
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <strong>Live Workflow Logs</strong>
-          <a id="downloadLink" class="btn-link" href="#" style="display:none;">Download ZIP</a>
+          <div>
+            <a class="btn-link" href="/debug/screenshot" target="_blank" style="background:#334155; color:#e2e8f0; margin-right:6px;">Screenshot</a>
+            <a id="downloadLink" class="btn-link" href="#" style="display:none;">Download ZIP</a>
+          </div>
         </div>
         <pre id="logsBox">Ready. Prompt likh kar "Generate Project" dabayein.</pre>
 
@@ -324,6 +327,14 @@ def index() -> str:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/debug/screenshot")
+def debug_screenshot() -> Response:
+    shot_path = Path("/tmp/opera_methyl_last.png")
+    if not shot_path.exists():
+        raise HTTPException(status_code=404, detail="No browser screenshot captured yet.")
+    return Response(content=shot_path.read_bytes(), media_type="image/png")
 
 
 @app.post("/api/jobs")
