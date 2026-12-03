@@ -86,6 +86,7 @@ class BrowserWorker:
         project_name: str | None,
         log_fn: Callable[[str], None],
         mode: str = "browser_persistent",
+        on_project_dir: Callable[[Path], None] | None = None,
     ) -> Path:
         """Run the multi-step code generation workflow using the active browser session."""
 
@@ -108,6 +109,7 @@ class BrowserWorker:
                 client=self._client,
                 config=self._client.config,
                 log_fn=log_fn,
+                on_project_dir=on_project_dir,
             )
             return workflow.run_new_project(prompt, project_name_override=project_name)
 

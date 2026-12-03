@@ -238,7 +238,24 @@ class GeminiBrowserClient:
             self._save_debug_screenshot()
             self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url}")
 
+    def _attach_low_ram_routes(self, context: BrowserContext) -> None:
+        """Block images/fonts/media on low-memory Linux headless containers."""
+        if not (self.config.headless and sys.platform.startswith("linux")):
+            return
+
+        def _handle_route(route) -> None:
+            if route.request.resource_type in ("image", "media", "font"):
+                route.abort()
+            else:
+                route.continue_()
+
+        try:
+            context.route("**/*", _handle_route)
+        except Exception:
+            pass
+
     def _find_or_open_gemini_page(self, context: BrowserContext) -> Page:
+        self._attach_low_ram_routes(context)
         for existing in context.pages:
             if "gemini.google.com" in (existing.url or ""):
                 existing.bring_to_front()
@@ -313,7 +330,15 @@ class GeminiBrowserClient:
                 self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
 
     def new_chat(self) -> None:
-        """Open a fresh Gemini chat session to keep context clean."""
+        """Open a fresh Gemini chat session to keep context clean and free DOM memory."""
+        if self.config.headless:
+            # Unload previous chat DOM completely on low-RAM containers
+            self.page.goto("about:blank", wait_until="domcontentloaded", timeout=15_000)
+            time.sleep(0.3)
+            self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+            self.ensure_ready()
+            return
+
         btn = self._find_first_visible(NEW_CHAT_SELECTORS, timeout_ms=2500)
         if btn is not None:
             btn.click()

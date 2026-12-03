@@ -269,14 +269,15 @@ HTML_PAGE = """<!DOCTYPE html>
           ul.appendChild(li);
         });
 
+        if ((data.files || []).length > 0) {
+          const dl = document.getElementById("downloadLink");
+          dl.href = `/api/jobs/${activeJobId}/download`;
+          dl.style.display = "inline-block";
+        }
+
         if (data.status === "completed" || data.status === "failed") {
           clearInterval(pollTimer);
           document.getElementById("startBtn").disabled = false;
-          if (data.status === "completed") {
-            const dl = document.getElementById("downloadLink");
-            dl.href = `/api/jobs/${activeJobId}/download`;
-            dl.style.display = "inline-block";
-          }
         }
       } catch (err) {
         console.error(err);
@@ -312,11 +313,21 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
     def log(msg: str) -> None:
         _append_log(job_id, msg)
 
+    def set_project_dir(p: Path) -> None:
+        with JOBS_LOCK:
+            if job_id in JOBS:
+                JOBS[job_id].project_dir = p
+
     log(f"[JOB] Starting mode={req.mode}, project_name={req.project_name or '(auto)'}")
     try:
         if req.mode == "demo":
             client = DemoTestClient()
-            workflow = CodeGenerationWorkflow(client=client, config=WorkflowConfig(), log_fn=log)  # type: ignore[arg-type]
+            workflow = CodeGenerationWorkflow(
+                client=client,  # type: ignore[arg-type]
+                config=WorkflowConfig(),
+                log_fn=log,
+                on_project_dir=set_project_dir,
+            )
             project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
         elif req.mode in ("browser_persistent", "browser_cdp"):
             project_dir = BROWSER_WORKER.run_project(
@@ -324,6 +335,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
                 project_name=req.project_name,
                 log_fn=log,
                 mode=req.mode,
+                on_project_dir=set_project_dir,
             )
         else:
             raise ValueError(f"Unsupported mode: {req.mode}")

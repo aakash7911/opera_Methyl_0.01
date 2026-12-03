@@ -38,9 +38,9 @@ Respond with ONLY a valid JSON object (wrapped in ```json ... ```) using this ex
 }}
 
 Rules:
+- Keep the file count strictly proportional to the request: for simple HTML/CSS/JS or single-feature requests, use 1-4 clean files (do NOT add TypeScript, Vite, ESLint, Prettier, or E2E test boilerplate unless the user explicitly asks for them).
 - Order files so dependencies come BEFORE files that import them.
-- Break large modules into clean, focused files so every file is complete and maintainable.
-- Include requirements/dependencies file and README.md.
+- Only split into many files when building genuinely multi-module backend/full-stack applications.
 - Output ONLY the JSON object."""
 
 
@@ -87,10 +87,12 @@ class CodeGenerationWorkflow:
         client: GeminiBrowserClient,
         config: WorkflowConfig,
         log_fn: Callable[[str], None] = print,
+        on_project_dir: Callable[[Path], None] | None = None,
     ) -> None:
         self.client = client
         self.config = config
         self._log = log_fn
+        self._on_project_dir = on_project_dir
 
     def run_new_project(self, user_prompt: str, project_name_override: str | None = None) -> Path:
         """Plan a full project via Gemini and generate every file to disk."""
@@ -113,6 +115,8 @@ class CodeGenerationWorkflow:
             "summaries": {},
         }
         self._save_manifest(manifest_path, manifest)
+        if self._on_project_dir is not None:
+            self._on_project_dir(project_dir)
 
         self._log(
             f"[2/3] Blueprint ready: '{blueprint['project_name']}' "

@@ -18,6 +18,13 @@ def default_headless() -> bool:
     return False
 
 
+def default_files_per_chat() -> int:
+    """Rotate chats more frequently on low-memory headless Linux containers."""
+    if default_headless():
+        return 2
+    return 6
+
+
 @dataclass
 class WorkflowConfig:
     """Runtime settings for browser connection and multi-step code generation."""
@@ -36,5 +43,5 @@ class WorkflowConfig:
     stable_checks_required: int = 3
     delay_between_prompts_sec: float = 2.5
     max_continuations_per_file: int = 4
-    files_per_chat_session: int = 6  # Rotate to a fresh chat periodically to keep context sharp
+    files_per_chat_session: int = field(default_factory=default_files_per_chat)  # Rotate to a fresh chat periodically to keep context sharp
     auto_fix_python_syntax: bool = True
