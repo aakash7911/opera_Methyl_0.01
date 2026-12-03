@@ -1,0 +1,298 @@
+"""Multi-stage Gemini browser workflow for unlimited modular code generation."""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from pathlib import Path
+
+from browser_client import GeminiBrowserClient, GeminiRateLimitError
+from code_utils import (
+    check_python_syntax,
+    extract_code_and_truncation,
+    parse_blueprint_json,
+    resolve_safe_path,
+    stitch_continuation,
+    summarize_code_file,
+)
+from config import WorkflowConfig
+
+
+ARCHITECT_PROMPT_TEMPLATE = """You are a principal software architect. Design a complete, clean, production-grade codebase for the following user request.
+
+USER REQUEST:
+{user_prompt}
+
+Respond with ONLY a valid JSON object (wrapped in ```json ... ```) using this exact schema:
+{{
+  "project_name": "short_snake_case_name",
+  "summary": "2-3 sentence technical overview of the application",
+  "architecture_notes": "Key libraries, data models, conventions, entrypoints, and folder structure",
+  "files": [
+    {{
+      "path": "relative/path/to/file.py",
+      "purpose": "Exact responsibility, classes/functions, and behavior of this file",
+      "depends_on": ["list/of/earlier_file_paths_if_any"]
+    }}
+  ]
+}}
+
+Rules:
+- Order files so dependencies come BEFORE files that import them.
+- Break large modules into clean, focused files so every file is complete and maintainable.
+- Include requirements/dependencies file and README.md.
+- Output ONLY the JSON object."""
+
+
+FILE_PROMPT_TEMPLATE = """Generate the COMPLETE file `{file_path}` for project `{project_name}`.
+
+PROJECT SUMMARY:
+{summary}
+
+ARCHITECTURE NOTES:
+{architecture_notes}
+
+TARGET FILE PURPOSE:
+{purpose}
+
+ALREADY IMPLEMENTED DEPENDENCIES / INTERFACES:
+{dependency_context}
+
+STRICT RULES:
+1. Output the FULL, working code for `{file_path}` inside a SINGLE fenced code block.
+2. NEVER abbreviate, summarize, or write placeholders like `# ... rest of code` or `// TODO: implement`.
+3. Match exact imports, function names, and signatures from the dependencies listed above.
+4. Add clean error handling and concise docstrings/comments."""
+
+
+CONTINUATION_PROMPT_TEMPLATE = """Your previous code output for `{file_path}` got cut off before finishing.
+Continue writing ONLY the remaining code starting right after these final lines (do NOT repeat earlier lines and do NOT explain):
+
+```
+{tail_snippet}
+```"""
+
+
+FIX_SYNTAX_PROMPT_TEMPLATE = """The generated Python file `{file_path}` failed syntax compilation with:
+{syntax_error}
+
+Fix the issue and return the COMPLETE corrected `{file_path}` inside a single ```python ... ``` block."""
+
+
+class CodeGenerationWorkflow:
+    """Orchestrates blueprint planning, per-file generation, continuation, and disk persistence."""
+
+    def __init__(
+        self,
+        client: GeminiBrowserClient,
+        config: WorkflowConfig,
+        log_fn: Callable[[str], None] = print,
+    ) -> None:
+        self.client = client
+        self.config = config
+        self._log = log_fn
+
+    def run_new_project(self, user_prompt: str, project_name_override: str | None = None) -> Path:
+        """Plan a full project via Gemini and generate every file to disk."""
+        self._log("\n[1/3] Gemini se project architecture blueprint banwaya ja raha hai...")
+        blueprint = self._generate_blueprint(user_prompt)
+
+        if project_name_override:
+            from code_utils import sanitize_project_name
+
+            blueprint["project_name"] = sanitize_project_name(project_name_override)
+
+        project_dir = self.config.output_root / blueprint["project_name"]
+        project_dir.mkdir(parents=True, exist_ok=True)
+        manifest_path = project_dir / ".gemini_manifest.json"
+
+        manifest = {
+            "user_prompt": user_prompt,
+            "blueprint": blueprint,
+            "completed_files": [],
+            "summaries": {},
+        }
+        self._save_manifest(manifest_path, manifest)
+
+        self._log(
+            f"[2/3] Blueprint ready: '{blueprint['project_name']}' "
+            f"({len(blueprint['files'])} files) -> {project_dir}"
+        )
+        self._execute_manifest(project_dir, manifest_path, manifest)
+        return project_dir
+
+    def resume_project(self, project_dir: Path) -> Path:
+        """Resume an interrupted or partially generated project from its manifest."""
+        manifest_path = project_dir / ".gemini_manifest.json"
+        if not manifest_path.exists():
+            raise FileNotFoundError(f"Manifest not found at {manifest_path}")
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        self._log(f"\n[RESUME] Resuming project in {project_dir}...")
+        self._execute_manifest(project_dir, manifest_path, manifest)
+        return project_dir
+
+    def run_batch_prompts(self, prompts: list[str], output_dir: Path) -> Path:
+        """Run an arbitrary list of custom prompts and save all responses + extracted code."""
+        output_dir.mkdir(parents=True, exist_ok=True)
+        for idx, prompt in enumerate(prompts, start=1):
+            if idx > 1 and (idx - 1) % self.config.files_per_chat_session == 0:
+                self._log(f"[INFO] Rotating to a fresh Gemini chat at prompt #{idx}...")
+                self.client.new_chat()
+
+            self._log(f"\n[Prompt {idx}/{len(prompts)}] Sending to Gemini...")
+            raw = self.client.ask(prompt)
+            code, is_truncated = extract_code_and_truncation(raw)
+
+            turns = 0
+            while is_truncated and turns < self.config.max_continuations_per_file:
+                turns += 1
+                self._log(f"  -> Response truncated, auto-continuing ({turns}/{self.config.max_continuations_per_file})...")
+                tail = "\n".join(code.splitlines()[-8:])
+                cont_raw = self.client.ask(
+                    CONTINUATION_PROMPT_TEMPLATE.format(file_path=f"prompt_{idx}", tail_snippet=tail)
+                )
+                code, is_truncated = stitch_continuation(code, cont_raw)
+
+            md_path = output_dir / f"response_{idx:03d}.md"
+            md_path.write_text(raw, encoding="utf-8")
+
+            if code.strip() and code.strip() != raw.strip():
+                code_path = output_dir / f"code_{idx:03d}.txt"
+                code_path.write_text(code, encoding="utf-8")
+                self._log(f"  -> Saved response ({md_path.name}) & extracted code ({code_path.name})")
+            else:
+                self._log(f"  -> Saved response ({md_path.name})")
+
+        return output_dir
+
+    def _generate_blueprint(self, user_prompt: str) -> dict:
+        prompt = ARCHITECT_PROMPT_TEMPLATE.format(user_prompt=user_prompt.strip())
+        last_error: Exception | None = None
+        for attempt in range(1, 4):
+            raw = self.client.ask(prompt)
+            try:
+                return parse_blueprint_json(raw)
+            except ValueError as exc:
+                last_error = exc
+                self._log(f"  [WARN] Blueprint JSON parse failed (attempt {attempt}/3): {exc}")
+                prompt = (
+                    "Your previous answer was not valid JSON matching the schema. "
+                    "Return ONLY a valid JSON object inside ```json ... ``` with keys "
+                    "'project_name', 'summary', 'architecture_notes', and 'files'."
+                )
+        raise RuntimeError(f"Failed to get valid project blueprint after 3 attempts: {last_error}")
+
+    def _execute_manifest(self, project_dir: Path, manifest_path: Path, manifest: dict) -> None:
+        blueprint = manifest["blueprint"]
+        files: list[dict] = blueprint["files"]
+        completed: set[str] = set(manifest.get("completed_files", []))
+        summaries: dict[str, str] = manifest.get("summaries", {})
+        files_generated_in_chat = 0
+
+        total = len(files)
+        for idx, file_spec in enumerate(files, start=1):
+            rel_path = file_spec["path"]
+            if rel_path in completed:
+                self._log(f"  [{idx}/{total}] Skipping already completed: {rel_path}")
+                continue
+
+            if files_generated_in_chat >= self.config.files_per_chat_session:
+                self._log(f"\n[CONTEXT ROTATION] Fresh Gemini chat khola ja raha hai ({files_generated_in_chat} files done)...")
+                self.client.new_chat()
+                files_generated_in_chat = 0
+
+            self._log(f"\n  [{idx}/{total}] Generating {rel_path} ...")
+            dep_context = self._build_dependency_context(file_spec, summaries, project_dir)
+            prompt = FILE_PROMPT_TEMPLATE.format(
+                file_path=rel_path,
+                project_name=blueprint["project_name"],
+                summary=blueprint.get("summary", ""),
+                architecture_notes=blueprint.get("architecture_notes", ""),
+                purpose=file_spec.get("purpose", ""),
+                dependency_context=dep_context,
+            )
+
+            try:
+                code = self._generate_complete_file(rel_path, prompt)
+            except GeminiRateLimitError as exc:
+                self._log(f"\n[PAUSED - RATE LIMIT] {exc}")
+                self._log(f"Progress saved in {manifest_path}. Thodi der baad '--resume' se continue karein.")
+                return
+
+            target_path = resolve_safe_path(project_dir, rel_path)
+            target_path.parent.mkdir(parents=True, exist_ok=True)
+            target_path.write_text(code, encoding="utf-8")
+
+            if self.config.auto_fix_python_syntax and target_path.suffix == ".py":
+                syntax_err = check_python_syntax(target_path)
+                if syntax_err:
+                    self._log(f"  [AUTO-FIX] {rel_path} me syntax error mila: {syntax_err}. Fixing...")
+                    fix_raw = self.client.ask(
+                        FIX_SYNTAX_PROMPT_TEMPLATE.format(file_path=rel_path, syntax_error=syntax_err)
+                    )
+                    fixed_code, _ = extract_code_and_truncation(fix_raw)
+                    if fixed_code.strip():
+                        target_path.write_text(fixed_code, encoding="utf-8")
+                        code = fixed_code
+
+            summaries[rel_path] = summarize_code_file(rel_path, code)
+            completed.add(rel_path)
+            manifest["completed_files"] = sorted(completed)
+            manifest["summaries"] = summaries
+            self._save_manifest(manifest_path, manifest)
+
+            files_generated_in_chat += 1
+            self._log(f"  [SAVED] {target_path} ({len(code.splitlines())} lines)")
+
+        self._log(f"\n[3/3] Project generation complete! Output folder: {project_dir}")
+
+    def _generate_complete_file(self, rel_path: str, prompt: str) -> str:
+        raw = self.client.ask(prompt)
+        code, is_truncated = extract_code_and_truncation(raw)
+
+        continuations = 0
+        while is_truncated and continuations < self.config.max_continuations_per_file:
+            continuations += 1
+            self._log(
+                f"    -> Output truncated, requesting continuation "
+                f"({continuations}/{self.config.max_continuations_per_file})..."
+            )
+            tail_lines = "\n".join(code.splitlines()[-8:])
+            cont_prompt = CONTINUATION_PROMPT_TEMPLATE.format(
+                file_path=rel_path,
+                tail_snippet=tail_lines,
+            )
+            cont_raw = self.client.ask(cont_prompt)
+            code, is_truncated = stitch_continuation(code, cont_raw)
+
+        return code
+
+    @staticmethod
+    def _build_dependency_context(
+        file_spec: dict,
+        summaries: dict[str, str],
+        project_dir: Path,
+    ) -> str:
+        deps = file_spec.get("depends_on") or []
+        lines: list[str] = []
+
+        for dep in deps:
+            if dep in summaries:
+                lines.append(f"- {summaries[dep]}")
+            try:
+                dep_path = resolve_safe_path(project_dir, dep)
+                if dep_path.exists() and dep_path.stat().st_size <= 4000:
+                    lines.append(f"  Full content of `{dep}`:\n```\n{dep_path.read_text(encoding='utf-8')}\n```")
+            except ValueError:
+                continue
+
+        # Also include brief summaries of other completed files (up to 15) for global consistency
+        for path, summary in list(summaries.items())[-15:]:
+            if path not in deps:
+                lines.append(f"- {summary}")
+
+        return "\n".join(lines) if lines else "None (this is a foundational file)."
+
+    @staticmethod
+    def _save_manifest(manifest_path: Path, manifest: dict) -> None:
+        manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

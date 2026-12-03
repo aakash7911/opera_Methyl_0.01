@@ -1,0 +1,377 @@
+"""Playwright browser client for interacting with logged-in Gemini web UI."""
+
+from __future__ import annotations
+
+import time
+from typing import Literal
+
+from playwright.sync_api import Browser, BrowserContext, Locator, Page, Playwright, sync_playwright
+
+from config import WorkflowConfig
+
+
+BrowserMode = Literal["cdp", "persistent"]
+
+
+class GeminiBrowserError(RuntimeError):
+    """Base error raised for browser automation issues."""
+
+
+class GeminiRateLimitError(GeminiBrowserError):
+    """Raised when Gemini web UI shows a rate-limit or temporary capacity message."""
+
+
+INPUT_SELECTORS = [
+    'rich-textarea div.ql-editor[contenteditable="true"]',
+    'div.ql-editor[contenteditable="true"]',
+    'div[role="textbox"][contenteditable="true"]',
+    'textarea[aria-label*="Enter a prompt" i]',
+]
+
+SEND_BUTTON_SELECTORS = [
+    'button[aria-label*="Send message" i]',
+    'button[aria-label="Send"]',
+    'button.send-button',
+    'button[mattooltip*="Send" i]',
+]
+
+STOP_BUTTON_SELECTORS = [
+    'button[aria-label*="Stop generating" i]',
+    'button[aria-label*="Stop response" i]',
+    'button[mattooltip*="Stop" i]',
+]
+
+NEW_CHAT_SELECTORS = [
+    'button[aria-label*="New chat" i]',
+    'a[aria-label*="New chat" i]',
+    '[data-test-id="new-chat-button"]',
+]
+
+RESPONSE_CONTAINER_SELECTORS = [
+    "model-response",
+    "message-content.model-response-text",
+    ".response-container-content",
+]
+
+RATE_LIMIT_MARKERS = (
+    "you've reached your limit",
+    "usage limit",
+    "too many requests",
+    "something went wrong",
+    "try again later",
+)
+
+# JS snippet that converts the latest Gemini response DOM into clean Markdown,
+# isolating <pre>/<code> blocks without UI chrome like "Copy code" labels.
+EXTRACT_RESPONSE_JS = r"""
+(el) => {
+  if (!el) return "";
+
+  function extractNode(node) {
+    if (!node) return "";
+    if (node.nodeType === Node.TEXT_NODE) {
+      return node.textContent || "";
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE) {
+      return "";
+    }
+
+    const tag = node.tagName.toLowerCase();
+
+    // Skip UI chrome buttons, icons, screen-reader labels, copy tooltips
+    if (
+      tag === "button" ||
+      tag === "mat-icon" ||
+      tag === "svg" ||
+      node.getAttribute("aria-hidden") === "true" ||
+      node.classList.contains("code-block-decoration") ||
+      node.classList.contains("header-formatted")
+    ) {
+      return "";
+    }
+
+    // Handle Gemini's <code-block> custom component or standard <pre>
+    if (tag === "code-block" || tag === "pre") {
+      const codeEl = node.querySelector("code") || node.querySelector("pre") || node;
+      let lang = "";
+      const langSpan = node.querySelector(".code-block-decoration span, [data-test-id='code-language']");
+      if (langSpan && langSpan.textContent) {
+        lang = langSpan.textContent.trim().toLowerCase().replace(/[^a-z0-9_+-]/g, "");
+      } else if (codeEl.className) {
+        const m = String(codeEl.className).match(/language-([a-z0-9_+-]+)/i);
+        if (m) lang = m[1].toLowerCase();
+      }
+      const codeText = codeEl.innerText || codeEl.textContent || "";
+      return `\n\`\`\`${lang}\n${codeText.replace(/\n+$/, "")}\n\`\`\`\n`;
+    }
+
+    if (tag === "code" && (!node.parentElement || node.parentElement.tagName.toLowerCase() !== "pre")) {
+      return "`" + (node.textContent || "") + "`";
+    }
+
+    let out = "";
+    for (const child of node.childNodes) {
+      out += extractNode(child);
+    }
+
+    if (tag === "p" || tag === "div" || tag === "li" || /^h[1-6]$/.test(tag)) {
+      if (!out.endsWith("\n")) out += "\n";
+    }
+    return out;
+  }
+
+  return extractNode(el).trim();
+}
+"""
+
+
+class GeminiBrowserClient:
+    """Controls a visible logged-in browser session on gemini.google.com."""
+
+    def __init__(self, config: WorkflowConfig, mode: BrowserMode = "persistent") -> None:
+        self.config = config
+        self.mode = mode
+        self._playwright: Playwright | None = None
+        self._browser: Browser | None = None
+        self._context: BrowserContext | None = None
+        self._page: Page | None = None
+
+    def __enter__(self) -> GeminiBrowserClient:
+        self.connect()
+        return self
+
+    def __exit__(self, exc_type, exc_val, exc_tb) -> None:
+        self.close()
+
+    @property
+    def page(self) -> Page:
+        if self._page is None:
+            raise GeminiBrowserError("Browser page is not initialized. Call connect() first.")
+        return self._page
+
+    def connect(self) -> None:
+        """Connect over CDP to an existing Opera/Chrome or launch a persistent Chrome profile."""
+        self._playwright = sync_playwright().start()
+
+        if self.mode == "cdp":
+            try:
+                self._browser = self._playwright.chromium.connect_over_cdp(self.config.cdp_url)
+            except Exception as exc:
+                raise GeminiBrowserError(
+                    f"Could not connect to browser at {self.config.cdp_url}. "
+                    "Start Opera or Chrome with --remote-debugging-port=9222 first, "
+                    "or use '--mode persistent'."
+                ) from exc
+
+            if not self._browser.contexts:
+                raise GeminiBrowserError("Connected over CDP, but no open browser context was found.")
+            self._context = self._browser.contexts[0]
+            self._page = self._find_or_open_gemini_page(self._context)
+        else:
+            self.config.profile_dir.mkdir(parents=True, exist_ok=True)
+            launch_kwargs = {
+                "user_data_dir": str(self.config.profile_dir),
+                "headless": self.config.headless,
+                "viewport": {"width": 1360, "height": 900},
+                "args": ["--disable-blink-features=AutomationControlled"],
+            }
+            try:
+                if self.config.browser_channel:
+                    self._context = self._playwright.chromium.launch_persistent_context(
+                        channel=self.config.browser_channel,
+                        **launch_kwargs,
+                    )
+                else:
+                    self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
+            except Exception:
+                # Fallback to bundled Playwright Chromium if system Chrome is unavailable
+                self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
+
+            self._page = self._find_or_open_gemini_page(self._context)
+
+    def _find_or_open_gemini_page(self, context: BrowserContext) -> Page:
+        for existing in context.pages:
+            if "gemini.google.com" in (existing.url or ""):
+                existing.bring_to_front()
+                return existing
+
+        page = context.pages[0] if context.pages else context.new_page()
+        page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+        return page
+
+    def close(self) -> None:
+        """Close managed browser resources (never closes user's own CDP browser window)."""
+        try:
+            if self.mode == "persistent" and self._context is not None:
+                self._context.close()
+        finally:
+            self._context = None
+            self._browser = None
+            self._page = None
+            if self._playwright is not None:
+                self._playwright.stop()
+                self._playwright = None
+
+    def ensure_ready(self) -> None:
+        """Ensure user is logged in and Gemini prompt input is visible."""
+        while True:
+            url = self.page.url or ""
+            input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=4000)
+            if input_loc is not None and "accounts.google.com" not in url:
+                return
+
+            print("\n[ACTION REQUIRED] Browser window me check karein:")
+            print("1) Apne Google account se Gemini me login karein.")
+            print("2) Top/model dropdown se apna 'Pro' model select karein.")
+            print("3) Agar koi captcha/verification aaye to khud complete karein.")
+            input("Jab Gemini chat box ready dikhe, tab yahan ENTER dabayein... ")
+            if "gemini.google.com" not in (self.page.url or ""):
+                self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+
+    def new_chat(self) -> None:
+        """Open a fresh Gemini chat session to keep context clean."""
+        btn = self._find_first_visible(NEW_CHAT_SELECTORS, timeout_ms=2500)
+        if btn is not None:
+            btn.click()
+            time.sleep(1.2)
+            if self._find_first_visible(INPUT_SELECTORS, timeout_ms=5000) is not None:
+                return
+        self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+        self.ensure_ready()
+
+    def ask(self, prompt: str) -> str:
+        """Send a prompt to Gemini and wait for the complete response text."""
+        self.ensure_ready()
+        before_count = self._response_count()
+
+        input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=5000)
+        if input_loc is None:
+            raise GeminiBrowserError("Gemini prompt input box was not found on the page.")
+
+        self._fill_rich_input(input_loc, prompt)
+        time.sleep(0.4)
+        self._submit_prompt(input_loc)
+
+        return self._wait_for_response(before_count)
+
+    def _fill_rich_input(self, input_loc: Locator, text: str) -> None:
+        input_loc.click()
+        # Clear any leftover draft text cleanly
+        self.page.keyboard.press("Meta+a")
+        self.page.keyboard.press("Backspace")
+
+        # Insert text via DOM execCommand/TextContent so multi-line prompts don't auto-submit on Enter
+        inserted = self.page.evaluate(
+            """([el, value]) => {
+                el.focus();
+                if (el.tagName && el.tagName.toLowerCase() === 'textarea') {
+                    el.value = value;
+                    el.dispatchEvent(new Event('input', { bubbles: true }));
+                    return true;
+                }
+                const ok = document.execCommand('insertText', false, value);
+                if (!ok) {
+                    el.innerText = value;
+                }
+                el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText' }));
+                return true;
+            }""",
+            [input_loc.element_handle(), text],
+        )
+        if not inserted:
+            self.page.keyboard.insert_text(text)
+
+    def _submit_prompt(self, input_loc: Locator) -> None:
+        send_btn = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=2500)
+        if send_btn is not None and send_btn.is_enabled():
+            send_btn.click()
+            return
+        # Fallback: Enter key inside prompt input
+        input_loc.press("Enter")
+
+    def _wait_for_response(self, before_count: int) -> str:
+        deadline = time.monotonic() + self.config.response_timeout_sec
+        last_text = ""
+        stable_hits = 0
+        response_started = False
+
+        while time.monotonic() < deadline:
+            current_count = self._response_count()
+            stop_visible = self._find_first_visible(STOP_BUTTON_SELECTORS, timeout_ms=200) is not None
+
+            if current_count > before_count:
+                response_started = True
+                current_text = self._extract_latest_response_text()
+
+                if current_text:
+                    lowered = current_text.lower()
+                    if len(current_text) < 350 and any(marker in lowered for marker in RATE_LIMIT_MARKERS):
+                        raise GeminiRateLimitError(
+                            f"Gemini returned a limit/error message: {current_text.strip()}"
+                        )
+
+                if not stop_visible and current_text:
+                    if current_text == last_text:
+                        stable_hits += 1
+                    else:
+                        stable_hits = 0
+                        last_text = current_text
+
+                    if stable_hits >= self.config.stable_checks_required:
+                        time.sleep(self.config.delay_between_prompts_sec)
+                        return current_text
+                else:
+                    last_text = current_text
+                    stable_hits = 0
+            elif not response_started:
+                time.sleep(0.5)
+                continue
+
+            time.sleep(self.config.poll_interval_sec)
+
+        if last_text.strip():
+            return last_text.strip()
+        raise GeminiBrowserError(
+            f"Timed out after {self.config.response_timeout_sec}s waiting for Gemini response."
+        )
+
+    def _active_response_selector(self) -> str:
+        for selector in RESPONSE_CONTAINER_SELECTORS:
+            try:
+                if self.page.locator(selector).count() > 0:
+                    return selector
+            except Exception:
+                continue
+        return RESPONSE_CONTAINER_SELECTORS[0]
+
+    def _response_count(self) -> int:
+        selector = self._active_response_selector()
+        try:
+            return self.page.locator(selector).count()
+        except Exception:
+            return 0
+
+    def _extract_latest_response_text(self) -> str:
+        selector = self._active_response_selector()
+        loc = self.page.locator(selector)
+        count = loc.count()
+        if count == 0:
+            return ""
+        latest = loc.nth(count - 1)
+        handle = latest.element_handle()
+        if handle is None:
+            return ""
+        return self.page.evaluate(EXTRACT_RESPONSE_JS, handle) or ""
+
+    def _find_first_visible(self, selectors: list[str], timeout_ms: int = 1000) -> Locator | None:
+        end_time = time.monotonic() + (timeout_ms / 1000.0)
+        while time.monotonic() <= end_time:
+            for selector in selectors:
+                loc = self.page.locator(selector).first
+                try:
+                    if loc.count() > 0 and loc.is_visible():
+                        return loc
+                except Exception:
+                    continue
+            time.sleep(0.15)
+        return None
