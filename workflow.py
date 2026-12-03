@@ -118,6 +118,7 @@ class CodeGenerationWorkflow:
             f"[2/3] Blueprint ready: '{blueprint['project_name']}' "
             f"({len(blueprint['files'])} files) -> {project_dir}"
         )
+        self._log("[PLAN] Files: " + ", ".join(f["path"] for f in blueprint["files"]))
         self._execute_manifest(project_dir, manifest_path, manifest)
         return project_dir
 
@@ -174,7 +175,9 @@ class CodeGenerationWorkflow:
                 return parse_blueprint_json(raw)
             except ValueError as exc:
                 last_error = exc
+                preview = raw.strip().replace("\n", " ")[:240]
                 self._log(f"  [WARN] Blueprint JSON parse failed (attempt {attempt}/3): {exc}")
+                self._log(f"  [WARN] Gemini raw preview: {preview!r}")
                 prompt = (
                     "Your previous answer was not valid JSON matching the schema. "
                     "Return ONLY a valid JSON object inside ```json ... ``` with keys "

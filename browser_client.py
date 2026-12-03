@@ -174,7 +174,9 @@ class GeminiBrowserClient:
 
     def connect(self) -> None:
         """Connect over CDP to an existing Opera/Chrome or launch a persistent Chrome profile."""
-        self.log_fn("[BROWSER] Starting Chromium...")
+        self.log_fn(
+            f"[BROWSER 1/4] Starting Chromium (mode={self.mode}, headless={self.config.headless})..."
+        )
         self._playwright = sync_playwright().start()
 
         if self.mode == "cdp":
@@ -192,6 +194,7 @@ class GeminiBrowserClient:
             self._context = self._browser.contexts[0]
             self._page = self._find_or_open_gemini_page(self._context)
             self._save_debug_screenshot()
+            self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url}")
         else:
             self.config.profile_dir.mkdir(parents=True, exist_ok=True)
             browser_args = ["--disable-blink-features=AutomationControlled"]
@@ -218,6 +221,7 @@ class GeminiBrowserClient:
 
             self._page = self._find_or_open_gemini_page(self._context)
             self._save_debug_screenshot()
+            self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url}")
 
     def _find_or_open_gemini_page(self, context: BrowserContext) -> Page:
         for existing in context.pages:
@@ -255,6 +259,7 @@ class GeminiBrowserClient:
             try:
                 loc = self.page.locator(selector).first
                 if loc.count() > 0 and loc.is_visible():
+                    self.log_fn(f"[BROWSER] Dismissing popup: {selector}")
                     loc.click(timeout=1500)
                     time.sleep(0.5)
             except Exception:
@@ -324,6 +329,7 @@ class GeminiBrowserClient:
             self._save_debug_screenshot()
             raise GeminiBrowserError("Gemini prompt input box was not found on the page.")
 
+        self.log_fn(f"[BROWSER 3/4] Typing prompt ({len(prompt)} chars)...")
         self._fill_rich_input(input_loc, prompt)
         time.sleep(0.5)
         self._submit_prompt(input_loc)
@@ -347,6 +353,7 @@ class GeminiBrowserClient:
             current_val = ""
 
         if not current_val:
+            self.log_fn("[BROWSER] insert_text empty, trying DOM input fallback...")
             input_loc.evaluate(
                 """(el, value) => {
                     el.focus();
@@ -361,6 +368,12 @@ class GeminiBrowserClient:
                 text,
                 timeout=5000,
             )
+            try:
+                current_val = (input_loc.inner_text() or "").strip()
+            except Exception:
+                current_val = ""
+
+        self.log_fn(f"[BROWSER] Editor verified ({len(current_val)} chars inside prompt box).")
 
     def _submit_prompt(self, input_loc: Locator) -> None:
         deadline = time.monotonic() + 3.0
@@ -400,20 +413,32 @@ class GeminiBrowserClient:
         last_text = ""
         stable_hits = 0
         response_started = False
+        last_heartbeat = start_time
 
         while time.monotonic() < deadline:
+            now = time.monotonic()
+            elapsed = int(now - start_time)
             current_count = self._response_count()
             stop_visible = self._find_first_visible(STOP_BUTTON_SELECTORS, timeout_ms=200) is not None
 
+            if now - last_heartbeat >= 5.0:
+                self.log_fn(
+                    f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
+                    f"| streaming={stop_visible} | chars={len(last_text)} | url={self.page.url}"
+                )
+                self._save_debug_screenshot()
+                last_heartbeat = now
+
             if current_count > before_count:
                 if not response_started:
-                    self.log_fn("[BROWSER] Gemini response started streaming...")
+                    self.log_fn(f"[BROWSER 4/4] Gemini response started streaming (after {elapsed}s)...")
                 response_started = True
                 current_text = self._extract_latest_response_text()
 
                 if current_text:
                     lowered = current_text.lower()
                     if len(current_text) < 350 and any(marker in lowered for marker in RATE_LIMIT_MARKERS):
+                        self._save_debug_screenshot()
                         raise GeminiRateLimitError(
                             f"Gemini returned a limit/error message: {current_text.strip()}"
                         )
@@ -426,6 +451,8 @@ class GeminiBrowserClient:
                         last_text = current_text
 
                     if stable_hits >= self.config.stable_checks_required:
+                        self._save_debug_screenshot()
+                        self.log_fn(f"[BROWSER DONE] Response complete ({len(current_text)} chars in {elapsed}s).")
                         time.sleep(self.config.delay_between_prompts_sec)
                         return current_text
                 else:
@@ -439,7 +466,7 @@ class GeminiBrowserClient:
                         f"Google ne bina login ke prompt block kar diya: {wall}. "
                         "Inspect screenshot at /debug/screenshot."
                     )
-                if time.monotonic() > start_deadline:
+                if now > start_deadline:
                     self._save_debug_screenshot()
                     raise GeminiBrowserError(
                         f"Gemini did not start responding within {self.config.response_start_timeout_sec}s "
@@ -450,7 +477,9 @@ class GeminiBrowserClient:
 
             time.sleep(self.config.poll_interval_sec)
 
+        self._save_debug_screenshot()
         if last_text.strip():
+            self.log_fn(f"[BROWSER WARN] Timeout reached, returning partial response ({len(last_text)} chars).")
             return last_text.strip()
         raise GeminiBrowserError(
             f"Timed out after {self.config.response_timeout_sec}s waiting for Gemini response."

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import threading
+import traceback
 import uuid
 import zipfile
 from dataclasses import dataclass, field
@@ -243,7 +244,9 @@ HTML_PAGE = """<!DOCTYPE html>
       const res = await fetch(`/api/jobs/${activeJobId}`);
       const data = await res.json();
       setBadge(data.status);
-      document.getElementById("logsBox").textContent = (data.logs || []).join("\\n") || "Waiting...";
+      const logsEl = document.getElementById("logsBox");
+      logsEl.textContent = (data.logs || []).join("\\n") || "Waiting...";
+      logsEl.scrollTop = logsEl.scrollHeight;
 
       const ul = document.getElementById("filesList");
       ul.innerHTML = "";
@@ -281,10 +284,12 @@ HTML_PAGE = """<!DOCTYPE html>
 
 
 def _append_log(job_id: str, message: str) -> None:
+    clean = message.rstrip("\n")
+    print(f"[JOB {job_id}] {clean}", flush=True)
     with JOBS_LOCK:
         job = JOBS.get(job_id)
         if job is not None:
-            job.logs.append(message)
+            job.logs.append(clean)
 
 
 def _run_job_thread(job_id: str, req: JobRequest) -> None:
@@ -294,6 +299,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
     def log(msg: str) -> None:
         _append_log(job_id, msg)
 
+    log(f"[JOB] Starting mode={req.mode}, project_name={req.project_name or '(auto)'}")
     try:
         if req.mode == "demo":
             client = DemoTestClient()
@@ -312,8 +318,12 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
         with JOBS_LOCK:
             JOBS[job_id].project_dir = project_dir
             JOBS[job_id].status = "completed"
+        log("[JOB] Completed successfully.")
     except Exception as exc:
-        log(f"[ERROR] {exc}")
+        log(f"[ERROR] {type(exc).__name__}: {exc}")
+        tb = traceback.format_exc().strip().splitlines()
+        for line in tb[-6:]:
+            log(f"[TRACE] {line}")
         with JOBS_LOCK:
             JOBS[job_id].error = str(exc)
             JOBS[job_id].status = "failed"
