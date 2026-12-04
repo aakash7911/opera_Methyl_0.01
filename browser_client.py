@@ -325,10 +325,10 @@ class GeminiBrowserClient:
         page = context.pages[0] if context.pages else context.new_page()
         page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
         try:
-            page.wait_for_load_state("load", timeout=5000)
+            page.wait_for_load_state("load", timeout=3500)
         except Exception:
             pass
-        time.sleep(1.2)
+        time.sleep(0.5)
         return page
 
     def close(self) -> None:

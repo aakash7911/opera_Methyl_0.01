@@ -39,9 +39,9 @@ class WorkflowConfig:
     # Generation & reliability controls
     response_timeout_sec: int = 240
     response_start_timeout_sec: int = 45
-    poll_interval_sec: float = 1.5
-    stable_checks_required: int = 3
-    delay_between_prompts_sec: float = 2.5
+    poll_interval_sec: float = 0.35
+    stable_checks_required: int = 2
+    delay_between_prompts_sec: float = 0.25
     max_continuations_per_file: int = 4
     files_per_chat_session: int = field(default_factory=default_files_per_chat)  # Rotate to a fresh chat periodically to keep context sharp
     rotate_after_blueprint: bool = field(default_factory=default_headless)

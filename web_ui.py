@@ -119,8 +119,19 @@ HTML_PAGE = """<!DOCTYPE html>
       --grad: linear-gradient(90deg, #38bdf8 0%, #8b5cf6 50%, #ec4899 100%);
       --grad-soft: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(168,85,247,0.16), rgba(236,72,153,0.16));
     }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; margin: 0; }
+    * {
+      box-sizing: border-box;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(168, 85, 247, 0.38) transparent;
+    }
+    *::-webkit-scrollbar { width: 7px; height: 7px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.35);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.65); }
+    html, body { height: 100%; margin: 0; background: var(--bg); }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
@@ -361,12 +372,13 @@ HTML_PAGE = """<!DOCTYPE html>
       background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.22));
       border: 1px solid rgba(168, 85, 247, 0.45);
       border-radius: 16px 16px 4px 16px;
-      padding: 12px 16px;
+      padding: 9px 14px;
       max-width: 78%;
-      white-space: pre-wrap;
       font-size: 0.94rem;
+      line-height: 1.45;
     }
-    .msg-meta { font-size: 0.7rem; color: var(--muted); margin-top: 5px; opacity: 0.8; }
+    .user-text { white-space: pre-wrap; word-break: break-word; }
+    .msg-meta { font-size: 0.68rem; color: var(--muted); margin-top: 4px; opacity: 0.72; }
     .bubble-ai {
       flex: 1;
       min-width: 0;
@@ -754,11 +766,8 @@ HTML_PAGE = """<!DOCTYPE html>
       row.className = "msg-row" + (role === "user" ? " user" : "");
 
       if (role === "user") {
-        row.innerHTML = `
-          <div class="bubble-user">
-            <div>${escapeHtml(content)}</div>
-            ${timestamp ? `<div class="msg-meta">${escapeHtml(timestamp)}</div>` : ""}
-          </div>`;
+        const meta = timestamp ? `<div class="msg-meta">${escapeHtml(timestamp)}</div>` : "";
+        row.innerHTML = `<div class="bubble-user"><div class="user-text">${escapeHtml(content)}</div>${meta}</div>`;
       } else {
         row.innerHTML = `
           <div class="avatar">M</div>
@@ -814,7 +823,7 @@ HTML_PAGE = """<!DOCTYPE html>
         renderFormattedReply(slice, contentEl);
         const scroll = document.getElementById("chatScroll");
         scroll.scrollTop = scroll.scrollHeight;
-      }, 30);
+      }, 18);
     }
 
     async function refreshChatList() {
@@ -949,7 +958,7 @@ HTML_PAGE = """<!DOCTYPE html>
         refreshChatList();
 
         if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(pollJob, 450);
+        pollTimer = setInterval(pollJob, 250);
         pollJob();
       } catch (err) {
         if (wordTimer) clearInterval(wordTimer);
