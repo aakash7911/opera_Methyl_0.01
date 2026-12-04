@@ -79,8 +79,9 @@ FAST_SINGLE_SHOT_PROMPT = """Write the complete, working code for this request:
 STRICT OUTPUT RULES:
 1. Output ONLY code blocks, each prefixed by `FILE: relative/path.ext` on the line right above its ``` fence.
 2. ZERO prose, ZERO intro, ZERO explanation, ZERO summary before or after code blocks.
-3. For HTML requests, prefer 1 self-contained `FILE: index.html` (with clean embedded CSS & JS) unless separate files are required.
-4. NEVER use placeholders (`# ... rest of code` / `// TODO`)."""
+3. For HTML requests, prefer 1 concise self-contained `FILE: index.html` (with clean embedded CSS & JS) unless separate files are required.
+4. Keep code concise and clean — no huge base64 assets or repetitive dummy data.
+5. NEVER use placeholders (`# ... rest of code` / `// TODO`)."""
 
 
 class CodeGenerationWorkflow:

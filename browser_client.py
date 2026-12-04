@@ -217,6 +217,11 @@ class GeminiBrowserClient:
                         "--disable-domain-reliability",
                         "--disable-site-isolation-trials",
                         "--disable-features=IsolateOrigins,site-per-process,BackForwardCache,AudioServiceOutOfProcess,Translate,OptimizationHints,MediaRouter",
+                        "--enable-low-end-device-mode",
+                        "--disable-gl-drawing-for-tests",
+                        "--disable-canvas-aa",
+                        "--disable-2d-canvas-clip-aa",
+                        "--disable-smooth-scrolling",
                         "--mute-audio",
                         "--no-first-run",
                         "--renderer-process-limit=1",
@@ -224,7 +229,7 @@ class GeminiBrowserClient:
                         "--blink-settings=imagesEnabled=false",
                         "--disk-cache-size=1",
                         "--media-cache-size=1",
-                        "--js-flags=--max-old-space-size=128",
+                        "--js-flags=--max-old-space-size=96 --optimize-for-size",
                     ]
                 )
 
@@ -233,14 +238,14 @@ class GeminiBrowserClient:
                 # Ephemeral context uses much less RAM/disk than a persistent Chrome profile
                 self._browser = self._playwright.chromium.launch(headless=True, args=browser_args)
                 self._context = self._browser.new_context(
-                    viewport={"width": 800, "height": 600},
+                    viewport={"width": 640, "height": 480},
                     service_workers="block",
                 )
             else:
                 launch_kwargs = {
                     "user_data_dir": str(self.config.profile_dir),
                     "headless": self.config.headless,
-                    "viewport": {"width": 800, "height": 600} if self.config.headless else {"width": 1280, "height": 800},
+                    "viewport": {"width": 640, "height": 480} if self.config.headless else {"width": 1280, "height": 800},
                     "args": browser_args,
                 }
                 if self.config.headless and sys.platform.startswith("linux"):
@@ -257,7 +262,6 @@ class GeminiBrowserClient:
                     self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
 
             self._page = self._find_or_open_gemini_page(self._context)
-            self._save_debug_screenshot()
             self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url} ({self._mem_label()})")
 
     def _mem_label(self) -> str:
@@ -526,6 +530,8 @@ class GeminiBrowserClient:
             stop_visible = self._find_first_visible(STOP_BUTTON_SELECTORS, timeout_ms=200) is not None
 
             if now - last_heartbeat >= 5.0:
+                if response_started and stop_visible:
+                    streamed_len = self._response_char_len()
                 self.log_fn(
                     f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
                     f"| streaming={stop_visible} | chars={len(last_text) or streamed_len} "
@@ -540,7 +546,6 @@ class GeminiBrowserClient:
 
                 # Avoid heavy DOM extraction while Gemini is actively streaming
                 if stop_visible:
-                    streamed_len = self._response_char_len()
                     stable_hits = 0
                     time.sleep(self.config.poll_interval_sec)
                     continue
