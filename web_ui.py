@@ -39,6 +39,7 @@ class JobState:
     job_id: str
     status: str = "queued"  # queued | running | completed | failed
     logs: list[str] = field(default_factory=list)
+    stream_text: str = ""
     project_dir: Path | None = None
     error: str | None = None
 
@@ -801,7 +802,7 @@ HTML_PAGE = """<!DOCTYPE html>
         saveHistory(activeJobId, prompt);
         promptEl.value = "";
         if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(pollJob, 1200);
+        pollTimer = setInterval(pollJob, 800);
         pollJob();
       } catch (err) {
         setBadge("failed");
@@ -853,6 +854,12 @@ HTML_PAGE = """<!DOCTYPE html>
               await previewFile(files[0]);
             }
           }
+        } else if (data.stream_text) {
+          document.getElementById("filesSection").style.display = "block";
+          document.getElementById("codeFileName").textContent = "⚡ Live Streaming from Methyl...";
+          const preEl = document.getElementById("filePreview");
+          preEl.textContent = data.stream_text;
+          preEl.scrollTop = preEl.scrollHeight;
         }
 
         if (data.status === "completed" || data.status === "failed") {
@@ -971,6 +978,11 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
                 JOBS[job_id].project_dir = p
                 _persist_job_locked(JOBS[job_id])
 
+    def on_stream(text: str) -> None:
+        with JOBS_LOCK:
+            if job_id in JOBS:
+                JOBS[job_id].stream_text = text
+
     log(f"[JOB] Starting mode={req.mode}, project_name={req.project_name or '(auto)'}")
     try:
         if req.mode == "demo":
@@ -989,6 +1001,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
                 log_fn=log,
                 mode=req.mode,
                 on_project_dir=set_project_dir,
+                on_stream_fn=on_stream,
             )
         else:
             raise ValueError(f"Unsupported mode: {req.mode}")
@@ -1071,6 +1084,7 @@ def get_job(job_id: str) -> dict:
         "job_id": job.job_id,
         "status": job.status,
         "logs": list(job.logs),
+        "stream_text": job.stream_text,
         "error": job.error,
         "files": files,
     }

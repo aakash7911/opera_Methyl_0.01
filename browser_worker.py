@@ -92,6 +92,7 @@ class BrowserWorker:
         log_fn: Callable[[str], None],
         mode: str = "browser_fast",
         on_project_dir: Callable[[Path], None] | None = None,
+        on_stream_fn: Callable[[str], None] | None = None,
     ) -> Path:
         """Run code generation workflow using the browser session, then free headless RAM."""
 
@@ -105,11 +106,13 @@ class BrowserWorker:
                         mode=b_mode,
                         interactive=False,
                         log_fn=log_fn,
+                        on_stream_fn=on_stream_fn,
                     )
                     client.connect()
                     self._client = client
                 else:
                     self._client.log_fn = log_fn
+                    self._client.on_stream_fn = on_stream_fn
 
                 try:
                     self._client.ensure_ready()

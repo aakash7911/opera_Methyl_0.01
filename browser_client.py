@@ -147,11 +147,13 @@ class GeminiBrowserClient:
         mode: BrowserMode = "persistent",
         interactive: bool = True,
         log_fn: Callable[[str], None] = print,
+        on_stream_fn: Callable[[str], None] | None = None,
     ) -> None:
         self.config = config
         self.mode = mode
         self.interactive = interactive
         self.log_fn = log_fn
+        self.on_stream_fn = on_stream_fn
         self._playwright: Playwright | None = None
         self._browser: Browser | None = None
         self._context: BrowserContext | None = None
@@ -524,6 +526,8 @@ class GeminiBrowserClient:
         start_deadline = start_time + self.config.response_start_timeout_sec
         last_text = ""
         streamed_len = 0
+        last_stream_len = -1
+        last_stream_change = start_time
         stable_hits = 0
         response_started = False
         last_heartbeat = start_time
@@ -534,26 +538,37 @@ class GeminiBrowserClient:
             current_count = self._response_count()
             stop_visible = self._find_first_visible(STOP_BUTTON_SELECTORS, timeout_ms=200) is not None
 
-            if now - last_heartbeat >= 5.0:
-                if response_started and stop_visible:
-                    streamed_len = self._response_char_len()
-                self.log_fn(
-                    f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
-                    f"| streaming={stop_visible} | chars={len(last_text) or streamed_len} "
-                    f"| {self._mem_label()} | url={self.page.url}"
-                )
-                last_heartbeat = now
-
             if current_count > before_count:
                 if not response_started:
                     self.log_fn(f"[BROWSER 4/4] Gemini response started streaming (after {elapsed}s)...")
                 response_started = True
 
-                # Avoid heavy DOM extraction while Gemini is actively streaming
                 if stop_visible:
-                    stable_hits = 0
-                    time.sleep(self.config.poll_interval_sec)
-                    continue
+                    preview = self._extract_fast_stream_preview()
+                    streamed_len = len(preview)
+                    if streamed_len != last_stream_len:
+                        last_stream_len = streamed_len
+                        last_stream_change = now
+                        if self.on_stream_fn is not None and preview:
+                            self.on_stream_fn(preview)
+
+                    if now - last_heartbeat >= 5.0:
+                        self.log_fn(
+                            f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
+                            f"| streaming={stop_visible} | chars={streamed_len} "
+                            f"| {self._mem_label()} | url={self.page.url}"
+                        )
+                        last_heartbeat = now
+
+                    # If Gemini UI stops advancing for 18s while stop button lingers, finalize with full extraction
+                    if streamed_len > 0 and (now - last_stream_change) < 18.0:
+                        stable_hits = 0
+                        time.sleep(self.config.poll_interval_sec)
+                        continue
+                    elif streamed_len == 0:
+                        stable_hits = 0
+                        time.sleep(self.config.poll_interval_sec)
+                        continue
 
                 current_text = self._extract_latest_response_text()
 
@@ -564,6 +579,16 @@ class GeminiBrowserClient:
                         raise GeminiRateLimitError(
                             f"Gemini returned a limit/error message: {current_text.strip()}"
                         )
+                    if self.on_stream_fn is not None:
+                        self.on_stream_fn(current_text)
+
+                if now - last_heartbeat >= 5.0:
+                    self.log_fn(
+                        f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
+                        f"| streaming={stop_visible} | chars={len(current_text) or streamed_len} "
+                        f"| {self._mem_label()} | url={self.page.url}"
+                    )
+                    last_heartbeat = now
 
                 if current_text:
                     if current_text == last_text:
@@ -580,6 +605,13 @@ class GeminiBrowserClient:
                     last_text = current_text
                     stable_hits = 0
             elif not response_started:
+                if now - last_heartbeat >= 5.0:
+                    self.log_fn(
+                        f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
+                        f"| streaming={stop_visible} | chars=0 "
+                        f"| {self._mem_label()} | url={self.page.url}"
+                    )
+                    last_heartbeat = now
                 wall = self._detect_sign_in_wall()
                 if wall:
                     self._save_debug_screenshot()
@@ -599,9 +631,10 @@ class GeminiBrowserClient:
             time.sleep(self.config.poll_interval_sec)
 
         self._save_debug_screenshot()
-        if last_text.strip():
-            self.log_fn(f"[BROWSER WARN] Timeout reached, returning partial response ({len(last_text)} chars).")
-            return last_text.strip()
+        fallback = (self._extract_latest_response_text() or last_text).strip()
+        if fallback:
+            self.log_fn(f"[BROWSER WARN] Timeout reached, returning partial response ({len(fallback)} chars).")
+            return fallback
         raise GeminiBrowserError(
             f"Timed out after {self.config.response_timeout_sec}s waiting for Gemini response."
         )
@@ -643,6 +676,29 @@ class GeminiBrowserClient:
             )
         except Exception:
             return 0
+
+    def _extract_fast_stream_preview(self) -> str:
+        """Lightweight single-call innerText read for live UI streaming without DOM tree walks."""
+        try:
+            return (
+                self.page.evaluate(
+                    """(sels) => {
+                        for (const s of sels) {
+                            const els = document.querySelectorAll(s);
+                            if (els.length > 0) {
+                                const root = els[els.length - 1];
+                                const target = root.querySelector("message-content.model-response-text, message-content, .markdown") || root;
+                                return target.innerText || target.textContent || "";
+                            }
+                        }
+                        return "";
+                    }""",
+                    RESPONSE_CONTAINER_SELECTORS,
+                )
+                or ""
+            )
+        except Exception:
+            return ""
 
     def _extract_latest_response_text(self) -> str:
         try:

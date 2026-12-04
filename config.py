@@ -37,7 +37,7 @@ class WorkflowConfig:
     headless: bool = field(default_factory=default_headless)
 
     # Generation & reliability controls
-    response_timeout_sec: int = 180
+    response_timeout_sec: int = 240
     response_start_timeout_sec: int = 45
     poll_interval_sec: float = 1.5
     stable_checks_required: int = 3

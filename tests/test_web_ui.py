@@ -49,6 +49,7 @@ class TestWebUI(unittest.TestCase):
             time.sleep(0.1)
 
         self.assertEqual(data["status"], "completed")
+        self.assertIn("stream_text", data)
         self.assertIn("main.py", data["files"])
         self.assertIn("utils.py", data["files"])
 
