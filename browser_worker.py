@@ -5,6 +5,7 @@ from __future__ import annotations
 import gc
 import queue
 import threading
+import time
 from collections.abc import Callable
 from concurrent.futures import Future
 from pathlib import Path
@@ -124,8 +125,10 @@ class BrowserWorker:
                 except Exception as exc:
                     msg = str(exc).lower()
                     is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
-                    if attempt == 1 and is_browser_crash:
-                        log_fn(f"[AUTO-RESTART] Browser interrupted ({exc}). Restarting fresh Chromium...")
+                    is_transient_gemini = "something went wrong" in msg or "try your request again" in msg
+                    if attempt == 1 and (is_browser_crash or is_transient_gemini):
+                        reason = "Browser interrupted" if is_browser_crash else "Gemini temporary error"
+                        log_fn(f"[AUTO-RETRY] {reason} ({exc}). Fresh session me 3s baad retry kar rahe hain...")
                         if self._client is not None:
                             try:
                                 self._client.close()
@@ -133,6 +136,7 @@ class BrowserWorker:
                                 pass
                             self._client = None
                         gc.collect()
+                        time.sleep(3.0)
                         continue
                     raise
                 finally:
