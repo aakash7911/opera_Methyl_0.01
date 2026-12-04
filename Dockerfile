@@ -17,7 +17,8 @@ RUN pip install --no-cache-dir -r requirements.txt \
     && python -m playwright install --with-deps chromium
 
 COPY . .
+RUN chmod +x /app/docker/run.sh
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "uvicorn web_ui:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["/app/docker/run.sh"]

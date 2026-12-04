@@ -34,6 +34,9 @@ class BrowserWorker:
                 fut.set_exception(exc)
 
     def _submit(self, fn: Callable[[], Any]) -> Any:
+        if not self._thread.is_alive():
+            self._thread = threading.Thread(target=self._loop, name="playwright-worker", daemon=True)
+            self._thread.start()
         fut: Future = Future()
         self._tasks.put((fn, fut))
         return fut.result()
@@ -93,35 +96,51 @@ class BrowserWorker:
 
         def _op() -> Path:
             cfg = WorkflowConfig()
-            if self._client is None:
-                b_mode = "cdp" if mode == "browser_cdp" else "persistent"
-                client = GeminiBrowserClient(
-                    config=cfg,
-                    mode=b_mode,
-                    interactive=False,
-                    log_fn=log_fn,
-                )
-                client.connect()
-                self._client = client
-            else:
-                self._client.log_fn = log_fn
+            for attempt in (1, 2):
+                if self._client is None:
+                    b_mode = "cdp" if mode == "browser_cdp" else "persistent"
+                    client = GeminiBrowserClient(
+                        config=cfg,
+                        mode=b_mode,
+                        interactive=False,
+                        log_fn=log_fn,
+                    )
+                    client.connect()
+                    self._client = client
+                else:
+                    self._client.log_fn = log_fn
 
-            try:
-                self._client.ensure_ready()
-                workflow = CodeGenerationWorkflow(
-                    client=self._client,
-                    config=self._client.config,
-                    log_fn=log_fn,
-                    on_project_dir=on_project_dir,
-                )
-                if mode == "browser_fast":
-                    return workflow.run_fast_single_shot(prompt, project_name_override=project_name)
-                return workflow.run_new_project(prompt, project_name_override=project_name)
-            finally:
-                if self._client is not None and self._client.config.headless:
-                    log_fn("[MEMORY] Closing headless Chromium to free RAM...")
-                    self._client.close()
-                    self._client = None
-                    gc.collect()
+                try:
+                    self._client.ensure_ready()
+                    workflow = CodeGenerationWorkflow(
+                        client=self._client,
+                        config=self._client.config,
+                        log_fn=log_fn,
+                        on_project_dir=on_project_dir,
+                    )
+                    if mode == "browser_fast":
+                        return workflow.run_fast_single_shot(prompt, project_name_override=project_name)
+                    return workflow.run_new_project(prompt, project_name_override=project_name)
+                except Exception as exc:
+                    msg = str(exc).lower()
+                    is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
+                    if attempt == 1 and is_browser_crash:
+                        log_fn(f"[AUTO-RESTART] Browser interrupted ({exc}). Restarting fresh Chromium...")
+                        if self._client is not None:
+                            try:
+                                self._client.close()
+                            except Exception:
+                                pass
+                            self._client = None
+                        gc.collect()
+                        continue
+                    raise
+                finally:
+                    if self._client is not None and self._client.config.headless:
+                        log_fn("[MEMORY] Closing headless Chromium to free RAM...")
+                        self._client.close()
+                        self._client = None
+                        gc.collect()
+            raise RuntimeError("Browser worker failed after auto-restart.")
 
         return self._submit(_op)

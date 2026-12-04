@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import io
+import os
+import signal
 import threading
 import traceback
 import uuid
@@ -170,6 +172,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
         <div class="toolbar" style="margin-top:14px;">
           <button id="startBtn" onclick="startJob()">Generate Project</button>
+          <button id="restartBtn" onclick="restartServer()" style="background:#334155; color:#e2e8f0;">Restart Server</button>
           <span id="statusBadge" class="badge">idle</span>
         </div>
       </div>
@@ -285,6 +288,36 @@ HTML_PAGE = """<!DOCTYPE html>
       }
     }
 
+    async function restartServer() {
+      const btn = document.getElementById("restartBtn");
+      btn.disabled = true;
+      btn.textContent = "Restarting...";
+      setBadge("running");
+      const logsEl = document.getElementById("logsBox");
+      logsEl.textContent = "Restarting server (auto-supervisor)...";
+      try {
+        await fetch("/api/server/restart", { method: "POST" });
+      } catch (e) {}
+
+      for (let i = 0; i < 20; i++) {
+        await new Promise((r) => setTimeout(r, 1000));
+        try {
+          const h = await fetch("/health");
+          if (h.ok) {
+            setBadge("idle");
+            logsEl.textContent = "Server restarted and ready!";
+            btn.disabled = false;
+            btn.textContent = "Restart Server";
+            document.getElementById("startBtn").disabled = false;
+            return;
+          }
+        } catch (e) {}
+      }
+      logsEl.textContent = "Server restart taking longer than expected — refresh page.";
+      btn.disabled = false;
+      btn.textContent = "Restart Server";
+    }
+
     async function previewFile(filePath) {
       if (!activeJobId) return;
       const res = await fetch(`/api/jobs/${activeJobId}/file?path=${encodeURIComponent(filePath)}`);
@@ -363,6 +396,20 @@ def index() -> str:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/api/server/restart")
+def restart_server() -> dict[str, bool]:
+    """Close browser and ask supervisor loop (docker/run.sh) to restart uvicorn cleanly."""
+    def _do_restart() -> None:
+        try:
+            BROWSER_WORKER.close_browser()
+        except Exception:
+            pass
+        os.kill(os.getpid(), signal.SIGTERM)
+
+    threading.Timer(0.25, _do_restart).start()
+    return {"restarting": True}
 
 
 @app.get("/debug/screenshot")
