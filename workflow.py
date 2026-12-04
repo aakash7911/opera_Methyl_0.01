@@ -41,6 +41,7 @@ Respond with ONLY a valid JSON object (wrapped in ```json ... ```) using this ex
 }}
 
 Rules:
+- Implement 100% of the exact features, languages/text (including Hindi/Unicode if given), visual style, and effects requested by the user — do NOT drop or simplify requested requirements.
 - Keep the file count minimal: if the user asks for HTML/CSS/JS or a single script/component without explicitly asking for multiple files, use 1 self-contained file (e.g., `index.html` with clean embedded `<style>` and `<script>`) or at most 2-3 files.
 - Do NOT add TypeScript, Vite, ESLint, Prettier, or test/README boilerplate unless the user explicitly asks for them.
 - Order files so dependencies come BEFORE files that import them.
@@ -53,10 +54,12 @@ PURPOSE: {purpose}
 DEPENDENCIES:
 {dependency_context}
 
-STRICT OUTPUT RULES:
-1. Output ONLY ONE fenced code block containing the complete working code for `{file_path}`.
+STRICT QUALITY & OUTPUT RULES:
+1. Output ONLY ONE fenced code block containing clean, complete, directly runnable code for `{file_path}`.
 2. ZERO prose, ZERO greeting, ZERO explanation, ZERO summary before or after the code block.
-3. NEVER use placeholders (`# ... rest of code` / `// TODO`)."""
+3. Follow the exact requirement accurately — include every requested feature, effect, animation, or text without shortcuts.
+4. For any UI / HTML / CSS / Canvas / visual output: make it vibrant, colorful, modern, and polished (rich gradients, crisp typography, responsive layout, smooth animations/transitions).
+5. NEVER use placeholders (`# ... rest of code` / `// TODO`), broken imports, or huge base64 blobs."""
 
 
 CONTINUATION_PROMPT_TEMPLATE = """Your previous code output for `{file_path}` got cut off before finishing.
@@ -73,15 +76,16 @@ FIX_SYNTAX_PROMPT_TEMPLATE = """The generated Python file `{file_path}` failed s
 Fix the issue and return the COMPLETE corrected `{file_path}` inside a single ```python ... ``` block."""
 
 
-FAST_SINGLE_SHOT_PROMPT = """Write the complete, working code for this request:
+FAST_SINGLE_SHOT_PROMPT = """Write the clean, accurate, complete, directly runnable code for this exact user request:
 {user_prompt}
 
-STRICT OUTPUT RULES:
-1. Output ONLY code blocks, each prefixed by `FILE: relative/path.ext` on the line right above its ``` fence.
-2. ZERO prose, ZERO intro, ZERO explanation, ZERO summary before or after code blocks.
-3. For HTML requests, prefer 1 concise self-contained `FILE: index.html` (with clean embedded CSS & JS) unless separate files are required.
-4. Keep code concise and clean — no huge base64 assets or repetitive dummy data.
-5. NEVER use placeholders (`# ... rest of code` / `// TODO`)."""
+STRICT QUALITY & OUTPUT RESTRICTIONS:
+1. ACCURACY FIRST: Build 100% of what the user asked for (exact topic, Hindi/custom text if provided, exact effects, controls, and behavior) — do NOT change the topic or leave out requested features.
+2. VISUAL POLISH (for HTML/CSS/JS/UI/Canvas/Animation): Make the design rich, colorful, modern, and eye-catching — use vibrant color palettes, smooth gradients, glowing accents, crisp typography, responsive layout, and fluid animations/transitions (e.g., After-Effects-style zoom, pan, cut, kinetic text if requested).
+3. CLEAN CODE ONLY: Output ONLY code blocks, each prefixed by `FILE: relative/path.ext` on the line right above its ``` fence.
+4. ZERO CHATTER: ZERO prose, ZERO intro, ZERO explanation, ZERO summary before or after code blocks.
+5. SELF-CONTAINED & CONCISE: For HTML/web requests, put everything cleanly in 1 self-contained `FILE: index.html` (embedded CSS & JS, no external broken assets or huge base64 blobs) unless separate files are strictly required.
+6. NO SHORTCUTS: NEVER write placeholders like `# ... rest of code` or `// TODO`, and ensure zero syntax or runtime errors."""
 
 
 class CodeGenerationWorkflow:
