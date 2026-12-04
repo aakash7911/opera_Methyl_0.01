@@ -28,9 +28,13 @@ class FakeChatClient:
 
 class TestStorageAndMemoryChat(unittest.TestCase):
     def test_extract_chat_reply_without_and_with_code(self) -> None:
-        prose_only, files_empty = extract_chat_reply_and_files("Bilkul! Main theek hun, batao kya banana hai?")
+        prose_only, files_empty = extract_chat_reply_and_files(
+            "Bilkul! Main theek hun, batao kya banana hai?\n\n"
+            "(Tip: Signing in to a Google Account lets you save your chat history and easily pick up right where you left off later.)"
+        )
         self.assertEqual(files_empty, [])
         self.assertIn("Bilkul", prose_only)
+        self.assertNotIn("Signing in to a Google Account", prose_only)
 
         with_code, files = extract_chat_reply_and_files(
             "Ye raha login page:\n\nFILE: index.html\n```html\n<h1>Login</h1>\n```"

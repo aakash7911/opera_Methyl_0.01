@@ -208,9 +208,20 @@ def parse_multi_file_response(raw_text: str) -> list[tuple[str, str]]:
     return []
 
 
+GOOGLE_GUEST_TIP_RE = re.compile(
+    r"\n*\(?Tip:\s*Signing in to a Google Account.*?\)?\s*$",
+    flags=re.IGNORECASE | re.DOTALL,
+)
+
+
+def clean_gemini_reply(raw_text: str) -> str:
+    """Remove Google's anonymous guest sign-in tip footer from Gemini responses."""
+    return GOOGLE_GUEST_TIP_RE.sub("", raw_text).strip()
+
+
 def extract_chat_reply_and_files(raw_text: str) -> tuple[str, list[tuple[str, str]]]:
     """Keep conversational prose for chat display and extract any fenced code blocks as files."""
-    reply = raw_text.strip()
+    reply = clean_gemini_reply(raw_text)
     if "```" not in reply:
         return reply, []
 

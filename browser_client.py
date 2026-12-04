@@ -269,16 +269,19 @@ class GeminiBrowserClient:
             self._page = self._find_or_open_gemini_page(self._context)
             self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url} ({self._mem_label()})")
 
-    def _mem_label(self) -> str:
+    def current_ram_mb(self) -> float | None:
         for path in ("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory/memory.usage_in_bytes"):
             p = Path(path)
             if p.exists():
                 try:
-                    mb = int(p.read_text().strip()) / (1024 * 1024)
-                    return f"ram={mb:.0f}MB"
+                    return int(p.read_text().strip()) / (1024 * 1024)
                 except Exception:
                     pass
-        return "ram=n/a"
+        return None
+
+    def _mem_label(self) -> str:
+        mb = self.current_ram_mb()
+        return f"ram={mb:.0f}MB" if mb is not None else "ram=n/a"
 
     def _attach_low_ram_routes(self, context: BrowserContext) -> None:
         """Block images/fonts/media/telemetry on low-memory Linux headless containers."""
@@ -538,8 +541,7 @@ class GeminiBrowserClient:
         while time.monotonic() < deadline:
             now = time.monotonic()
             elapsed = int(now - start_time)
-            current_count = self._response_count()
-            stop_visible = self._find_first_visible(STOP_BUTTON_SELECTORS, timeout_ms=200) is not None
+            current_count, stop_visible, preview = self._poll_response_state()
 
             if current_count > before_count:
                 if not response_started:
@@ -547,7 +549,6 @@ class GeminiBrowserClient:
                 response_started = True
 
                 if stop_visible:
-                    preview = self._extract_fast_stream_preview()
                     streamed_len = len(preview)
                     if streamed_len != last_stream_len:
                         last_stream_len = streamed_len
@@ -679,6 +680,42 @@ class GeminiBrowserClient:
             )
         except Exception:
             return 0
+
+    def _poll_response_state(self) -> tuple[int, bool, str]:
+        """Single atomic JS call returning (response_count, stop_visible, raw_preview)."""
+        try:
+            res = self.page.evaluate(
+                """([respSels, stopSels]) => {
+                    let count = 0;
+                    let preview = "";
+                    for (const s of respSels) {
+                        const els = document.querySelectorAll(s);
+                        if (els.length > 0) {
+                            count = els.length;
+                            const root = els[els.length - 1];
+                            const target = root.querySelector("message-content.model-response-text, message-content, .markdown") || root;
+                            preview = target.textContent || "";
+                            break;
+                        }
+                    }
+                    let stopVisible = false;
+                    for (const s of stopSels) {
+                        const btn = document.querySelector(s);
+                        if (btn && btn.offsetParent !== null) {
+                            stopVisible = true;
+                            break;
+                        }
+                    }
+                    preview = preview.replace(/\\n*\\(?Tip:\\s*Signing in to a Google Account[\\s\\S]*$/i, "").trim();
+                    return [count, stopVisible, preview];
+                }""",
+                [RESPONSE_CONTAINER_SELECTORS, STOP_BUTTON_SELECTORS],
+            )
+            if isinstance(res, list) and len(res) == 3:
+                return int(res[0] or 0), bool(res[1]), str(res[2] or "")
+        except Exception:
+            pass
+        return 0, False, ""
 
     def _extract_fast_stream_preview(self) -> str:
         """Zero-layout textContent read for live UI streaming without Blink CSS reflow."""

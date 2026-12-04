@@ -23,6 +23,8 @@ class BrowserWorker:
         self._tasks: queue.Queue[tuple[Callable[[], Any], Future]] = queue.Queue()
         self._thread = threading.Thread(target=self._loop, name="playwright-worker", daemon=True)
         self._client: GeminiBrowserClient | None = None
+        self._active_chat_id: str | None = None
+        self._turns_in_browser: int = 0
         self._thread.start()
 
     def _loop(self) -> None:
@@ -183,9 +185,15 @@ class BrowserWorker:
                     )
                     client.connect()
                     self._client = client
+                    self._turns_in_browser = 0
                 else:
                     self._client.log_fn = log_fn
                     self._client.on_stream_fn = on_stream_fn
+                    if self._active_chat_id != chat_id or self._turns_in_browser >= 3:
+                        self._client.page.goto("about:blank", wait_until="domcontentloaded", timeout=10_000)
+                        self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+                        self._turns_in_browser = 0
+                self._active_chat_id = chat_id
 
                 try:
                     self._client.ensure_ready()
@@ -195,13 +203,15 @@ class BrowserWorker:
                         log_fn=log_fn,
                         on_project_dir=on_project_dir,
                     )
-                    return workflow.run_chat_turn(
+                    result = workflow.run_chat_turn(
                         user_id=user_id,
                         chat_id=chat_id,
                         user_message=user_message,
                         storage=storage,
                         github_sync=github_sync,
                     )
+                    self._turns_in_browser += 1
+                    return result
                 except Exception as exc:
                     msg = str(exc).lower()
                     is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
@@ -224,11 +234,16 @@ class BrowserWorker:
                         continue
                     raise
                 finally:
+                    # Keep Chromium warm across turns for fast replies while RAM < 370MB
                     if self._client is not None and self._client.config.headless:
-                        log_fn("[MEMORY] Closing headless Chromium to free RAM...")
-                        self._client.close()
-                        self._client = None
-                        gc.collect()
+                        ram_mb = self._client.current_ram_mb()
+                        if ram_mb is not None and ram_mb >= 370.0:
+                            log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 370MB, closing Chromium to free memory...")
+                            self._client.close()
+                            self._client = None
+                            gc.collect()
+                        else:
+                            log_fn(f"[FAST] Keeping browser warm (ram={f'{ram_mb:.0f}MB' if ram_mb else 'n/a'}) for instant next reply.")
             raise RuntimeError("Chat worker failed after auto-retry.")
 
         return self._submit(_op)
