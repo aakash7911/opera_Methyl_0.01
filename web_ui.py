@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import json
 import os
 import signal
 import threading
@@ -44,6 +45,43 @@ class JobState:
 
 JOBS: dict[str, JobState] = {}
 JOBS_LOCK = threading.Lock()
+JOB_STORE_DIR = Path("/tmp/opera_methyl_jobs")
+
+
+def _persist_job_locked(job: JobState) -> None:
+    try:
+        JOB_STORE_DIR.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "job_id": job.job_id,
+            "status": job.status,
+            "logs": job.logs,
+            "project_dir": str(job.project_dir) if job.project_dir else None,
+            "error": job.error,
+        }
+        (JOB_STORE_DIR / f"{job.job_id}.json").write_text(json.dumps(payload), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _get_job_or_load(job_id: str) -> JobState | None:
+    with JOBS_LOCK:
+        job = JOBS.get(job_id)
+        if job is not None:
+            return job
+    disk_file = JOB_STORE_DIR / f"{job_id}.json"
+    if not disk_file.is_file():
+        return None
+    try:
+        raw = json.loads(disk_file.read_text(encoding="utf-8"))
+        return JobState(
+            job_id=raw["job_id"],
+            status=raw.get("status", "failed"),
+            logs=raw.get("logs", []),
+            project_dir=Path(raw["project_dir"]) if raw.get("project_dir") else None,
+            error=raw.get("error"),
+        )
+    except Exception:
+        return None
 
 
 HTML_PAGE = """<!DOCTYPE html>
@@ -338,11 +376,13 @@ def _append_log(job_id: str, message: str) -> None:
         job = JOBS.get(job_id)
         if job is not None:
             job.logs.append(clean)
+            _persist_job_locked(job)
 
 
 def _run_job_thread(job_id: str, req: JobRequest) -> None:
     with JOBS_LOCK:
         JOBS[job_id].status = "running"
+        _persist_job_locked(JOBS[job_id])
 
     def log(msg: str) -> None:
         _append_log(job_id, msg)
@@ -351,6 +391,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
         with JOBS_LOCK:
             if job_id in JOBS:
                 JOBS[job_id].project_dir = p
+                _persist_job_locked(JOBS[job_id])
 
     log(f"[JOB] Starting mode={req.mode}, project_name={req.project_name or '(auto)'}")
     try:
@@ -377,6 +418,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
         with JOBS_LOCK:
             JOBS[job_id].project_dir = project_dir
             JOBS[job_id].status = "completed"
+            _persist_job_locked(JOBS[job_id])
         log("[JOB] Completed successfully.")
     except Exception as exc:
         log(f"[ERROR] {type(exc).__name__}: {exc}")
@@ -386,6 +428,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
         with JOBS_LOCK:
             JOBS[job_id].error = str(exc)
             JOBS[job_id].status = "failed"
+            _persist_job_locked(JOBS[job_id])
 
 
 @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
@@ -427,6 +470,7 @@ def create_job(req: JobRequest) -> dict[str, str]:
     job_id = uuid.uuid4().hex[:10]
     with JOBS_LOCK:
         JOBS[job_id] = JobState(job_id=job_id)
+        _persist_job_locked(JOBS[job_id])
 
     thread = threading.Thread(target=_run_job_thread, args=(job_id, req), daemon=True)
     thread.start()
@@ -435,33 +479,31 @@ def create_job(req: JobRequest) -> dict[str, str]:
 
 @app.get("/api/jobs/{job_id}")
 def get_job(job_id: str) -> dict:
-    with JOBS_LOCK:
-        job = JOBS.get(job_id)
-        if job is None:
-            raise HTTPException(status_code=404, detail="Job not found")
-        files: list[str] = []
-        if job.project_dir and job.project_dir.exists():
-            files = sorted(
-                str(p.relative_to(job.project_dir))
-                for p in job.project_dir.rglob("*")
-                if p.is_file() and p.name != ".gemini_manifest.json"
-            )
-        return {
-            "job_id": job.job_id,
-            "status": job.status,
-            "logs": list(job.logs),
-            "error": job.error,
-            "files": files,
-        }
+    job = _get_job_or_load(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+    files: list[str] = []
+    if job.project_dir and job.project_dir.exists():
+        files = sorted(
+            str(p.relative_to(job.project_dir))
+            for p in job.project_dir.rglob("*")
+            if p.is_file() and p.name != ".gemini_manifest.json"
+        )
+    return {
+        "job_id": job.job_id,
+        "status": job.status,
+        "logs": list(job.logs),
+        "error": job.error,
+        "files": files,
+    }
 
 
 @app.get("/api/jobs/{job_id}/file")
 def read_generated_file(job_id: str, path: str = Query(...)) -> dict[str, str]:
-    with JOBS_LOCK:
-        job = JOBS.get(job_id)
-        if job is None or job.project_dir is None:
-            raise HTTPException(status_code=404, detail="Project not ready")
-        project_dir = job.project_dir
+    job = _get_job_or_load(job_id)
+    if job is None or job.project_dir is None:
+        raise HTTPException(status_code=404, detail="Project not ready")
+    project_dir = job.project_dir
 
     try:
         target = resolve_safe_path(project_dir, path)
@@ -475,11 +517,10 @@ def read_generated_file(job_id: str, path: str = Query(...)) -> dict[str, str]:
 
 @app.get("/api/jobs/{job_id}/download")
 def download_zip(job_id: str) -> StreamingResponse:
-    with JOBS_LOCK:
-        job = JOBS.get(job_id)
-        if job is None or job.project_dir is None:
-            raise HTTPException(status_code=404, detail="Project not ready")
-        project_dir = job.project_dir
+    job = _get_job_or_load(job_id)
+    if job is None or job.project_dir is None:
+        raise HTTPException(status_code=404, detail="Project not ready")
+    project_dir = job.project_dir
 
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:

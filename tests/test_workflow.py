@@ -180,6 +180,25 @@ class TestCodeGenerationWorkflow(unittest.TestCase):
             self.assertTrue((project_dir / "index.html").exists())
             self.assertTrue((project_dir / "styles.css").exists())
 
+    def test_large_prompt_auto_chunks_to_multi_file_workflow(self) -> None:
+        bp = json.dumps(
+            {
+                "project_name": "big_app",
+                "summary": "Big app",
+                "architecture_notes": "Python",
+                "files": [{"path": "app.py", "purpose": "Main", "depends_on": []}],
+            }
+        )
+        responses = [f"```json\n{bp}\n```", "```python\nprint('ok')\n```"]
+        huge_prompt = "Build feature X. " * 200  # > 2500 chars
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = WorkflowConfig(output_root=Path(tmp))
+            fake_client = FakeGeminiClient(responses)
+            workflow = CodeGenerationWorkflow(client=fake_client, config=cfg)  # type: ignore[arg-type]
+            project_dir = workflow.run_fast_single_shot(huge_prompt)
+            self.assertEqual(project_dir.name, "big_app")
+            self.assertTrue((project_dir / "app.py").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

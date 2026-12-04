@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+import gc
 from pathlib import Path
 import sys
 import time
@@ -227,29 +228,48 @@ class GeminiBrowserClient:
                     ]
                 )
 
-            launch_kwargs = {
-                "user_data_dir": str(self.config.profile_dir),
-                "headless": self.config.headless,
-                "viewport": {"width": 1024, "height": 640},
-                "args": browser_args,
-            }
-            if self.config.headless and sys.platform.startswith("linux"):
-                launch_kwargs["service_workers"] = "block"
-            try:
-                if self.config.browser_channel and not sys.platform.startswith("linux"):
-                    self._context = self._playwright.chromium.launch_persistent_context(
-                        channel=self.config.browser_channel,
-                        **launch_kwargs,
-                    )
-                else:
+            has_saved_cookies = (self.config.profile_dir / "Default" / "Cookies").exists()
+            if self.config.headless and sys.platform.startswith("linux") and not has_saved_cookies:
+                # Ephemeral context uses much less RAM/disk than a persistent Chrome profile
+                self._browser = self._playwright.chromium.launch(headless=True, args=browser_args)
+                self._context = self._browser.new_context(
+                    viewport={"width": 800, "height": 600},
+                    service_workers="block",
+                )
+            else:
+                launch_kwargs = {
+                    "user_data_dir": str(self.config.profile_dir),
+                    "headless": self.config.headless,
+                    "viewport": {"width": 800, "height": 600} if self.config.headless else {"width": 1280, "height": 800},
+                    "args": browser_args,
+                }
+                if self.config.headless and sys.platform.startswith("linux"):
+                    launch_kwargs["service_workers"] = "block"
+                try:
+                    if self.config.browser_channel and not sys.platform.startswith("linux"):
+                        self._context = self._playwright.chromium.launch_persistent_context(
+                            channel=self.config.browser_channel,
+                            **launch_kwargs,
+                        )
+                    else:
+                        self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
+                except Exception:
                     self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
-            except Exception:
-                # Fallback to bundled Playwright Chromium if system Chrome is unavailable
-                self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
 
             self._page = self._find_or_open_gemini_page(self._context)
             self._save_debug_screenshot()
-            self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url}")
+            self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url} ({self._mem_label()})")
+
+    def _mem_label(self) -> str:
+        for path in ("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory/memory.usage_in_bytes"):
+            p = Path(path)
+            if p.exists():
+                try:
+                    mb = int(p.read_text().strip()) / (1024 * 1024)
+                    return f"ram={mb:.0f}MB"
+                except Exception:
+                    pass
+        return "ram=n/a"
 
     def _attach_low_ram_routes(self, context: BrowserContext) -> None:
         """Block images/fonts/media/telemetry on low-memory Linux headless containers."""
@@ -278,6 +298,11 @@ class GeminiBrowserClient:
 
         try:
             context.route("**/*", _handle_route)
+            context.add_init_script(
+                "const s=document.createElement('style');"
+                "s.textContent='*,*::before,*::after{animation:none!important;transition:none!important;}';"
+                "document.documentElement.appendChild(s);"
+            )
         except Exception:
             pass
 
@@ -295,8 +320,11 @@ class GeminiBrowserClient:
     def close(self) -> None:
         """Close managed browser resources (never closes user's own CDP browser window)."""
         try:
-            if self.mode == "persistent" and self._context is not None:
-                self._context.close()
+            if self.mode == "persistent":
+                if self._context is not None:
+                    self._context.close()
+                if self._browser is not None:
+                    self._browser.close()
         finally:
             self._context = None
             self._browser = None
@@ -357,7 +385,15 @@ class GeminiBrowserClient:
                 self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
 
     def new_chat(self) -> None:
-        """Open a fresh Gemini chat session on the same tab after unloading old DOM."""
+        """Reset browser memory completely on Linux headless, or open a fresh chat tab."""
+        if self.config.headless and sys.platform.startswith("linux") and self.mode == "persistent":
+            self.log_fn("[MEMORY] Restarting Chromium between prompts to keep RAM under 512MB...")
+            self.close()
+            gc.collect()
+            self.connect()
+            self.ensure_ready()
+            return
+
         if self.config.headless:
             self.page.goto("about:blank", wait_until="domcontentloaded", timeout=15_000)
             time.sleep(0.2)
@@ -408,8 +444,10 @@ class GeminiBrowserClient:
         self.page.keyboard.press("Backspace")
         time.sleep(0.15)
 
-        # Prefer Playwright CDP insert_text so Quill/Angular input state updates reliably on Linux & macOS
-        self.page.keyboard.insert_text(text)
+        # Insert large prompts in 1500-char chunks so CDP never stalls on huge inputs
+        for i in range(0, len(text), 1500):
+            self.page.keyboard.insert_text(text[i : i + 1500])
+            time.sleep(0.05)
         time.sleep(0.2)
 
         try:
@@ -476,6 +514,7 @@ class GeminiBrowserClient:
         deadline = start_time + self.config.response_timeout_sec
         start_deadline = start_time + self.config.response_start_timeout_sec
         last_text = ""
+        streamed_len = 0
         stable_hits = 0
         response_started = False
         last_heartbeat = start_time
@@ -489,7 +528,8 @@ class GeminiBrowserClient:
             if now - last_heartbeat >= 5.0:
                 self.log_fn(
                     f"[BROWSER WAIT] {elapsed}s elapsed | responses={before_count}->{current_count} "
-                    f"| streaming={stop_visible} | chars={len(last_text)} | url={self.page.url}"
+                    f"| streaming={stop_visible} | chars={len(last_text) or streamed_len} "
+                    f"| {self._mem_label()} | url={self.page.url}"
                 )
                 last_heartbeat = now
 
@@ -497,6 +537,14 @@ class GeminiBrowserClient:
                 if not response_started:
                     self.log_fn(f"[BROWSER 4/4] Gemini response started streaming (after {elapsed}s)...")
                 response_started = True
+
+                # Avoid heavy DOM extraction while Gemini is actively streaming
+                if stop_visible:
+                    streamed_len = self._response_char_len()
+                    stable_hits = 0
+                    time.sleep(self.config.poll_interval_sec)
+                    continue
+
                 current_text = self._extract_latest_response_text()
 
                 if current_text:
@@ -507,7 +555,7 @@ class GeminiBrowserClient:
                             f"Gemini returned a limit/error message: {current_text.strip()}"
                         )
 
-                if not stop_visible and current_text:
+                if current_text:
                     if current_text == last_text:
                         stable_hits += 1
                     else:
@@ -556,6 +604,26 @@ class GeminiBrowserClient:
                         for (const s of sels) {
                             const n = document.querySelectorAll(s).length;
                             if (n > 0) return n;
+                        }
+                        return 0;
+                    }""",
+                    RESPONSE_CONTAINER_SELECTORS,
+                )
+                or 0
+            )
+        except Exception:
+            return 0
+
+    def _response_char_len(self) -> int:
+        try:
+            return int(
+                self.page.evaluate(
+                    """(sels) => {
+                        for (const s of sels) {
+                            const els = document.querySelectorAll(s);
+                            if (els.length > 0) {
+                                return (els[els.length - 1].textContent || "").length;
+                            }
                         }
                         return 0;
                     }""",

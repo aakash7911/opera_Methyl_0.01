@@ -134,7 +134,14 @@ class CodeGenerationWorkflow:
         return project_dir
 
     def run_fast_single_shot(self, user_prompt: str, project_name_override: str | None = None) -> Path:
-        """Generate code in a single prompt with zero prose (minimal RAM/time)."""
+        """Generate code in a single prompt with zero prose, or auto-chunk very large prompts."""
+        if len(user_prompt.strip()) > 2500:
+            self._log(
+                f"\n[INFO] Large prompt ({len(user_prompt.strip())} chars) detected — "
+                "chunked multi-file pipeline chala rahe hain taaki memory safe rahe..."
+            )
+            return self.run_new_project(user_prompt, project_name_override=project_name_override)
+
         self._log("\n[1/2] Fast Mode: Gemini se seedha code mangwaya ja raha hai (1-shot, only code)...")
         prompt = FAST_SINGLE_SHOT_PROMPT.format(user_prompt=user_prompt.strip())
         raw = self.client.ask(prompt)
