@@ -687,7 +687,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
     function renderFormattedReply(rawText, containerEl) {
       const parts = [];
-      const fenceRe = /```([a-zA-Z0-9_+-]*)\n([\\s\\S]*?)```/g;
+      const fenceRe = /```([a-zA-Z0-9_+-]*)\\n([\\s\\S]*?)```/g;
       let lastIdx = 0;
       let match;
       while ((match = fenceRe.exec(rawText)) !== null) {
@@ -699,7 +699,7 @@ HTML_PAGE = """<!DOCTYPE html>
       }
       if (lastIdx < rawText.length) {
         const tail = rawText.slice(lastIdx);
-        const openFence = tail.match(/```([a-zA-Z0-9_+-]*)\n([\\s\\S]*)$/);
+        const openFence = tail.match(/```([a-zA-Z0-9_+-]*)\\n([\\s\\S]*)$/);
         if (openFence) {
           const before = tail.slice(0, openFence.index);
           if (before) parts.push({ type: "prose", text: before });

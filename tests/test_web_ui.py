@@ -3,6 +3,10 @@
 from __future__ import annotations
 
 import io
+import re
+import shutil
+import subprocess
+import tempfile
 import time
 import unittest
 import zipfile
@@ -32,6 +36,16 @@ class TestWebUI(unittest.TestCase):
         chats_res = self.client.get("/api/chats", params={"user_id": "test_user"})
         self.assertEqual(chats_res.status_code, 200)
         self.assertEqual(chats_res.json()["user_id"], "test_user")
+
+        node_bin = shutil.which("node")
+        if node_bin:
+            match = re.search(r"<script>([\s\S]*)</script>", home.text)
+            self.assertIsNotNone(match)
+            with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as tmp:
+                tmp.write(match.group(1))
+                js_path = tmp.name
+            res = subprocess.run([node_bin, "--check", js_path], capture_output=True, text=True)
+            self.assertEqual(res.returncode, 0, msg=res.stderr)
 
     def test_demo_job_flow_preview_and_zip_download(self) -> None:
         res = self.client.post(
