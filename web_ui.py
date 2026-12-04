@@ -24,7 +24,7 @@ from config import WorkflowConfig
 from workflow import CodeGenerationWorkflow
 
 
-app = FastAPI(title="Opera Methyl — Code Generator UI", version="0.3.0")
+app = FastAPI(title="Methyl — AI Code Studio", version="0.4.0")
 BROWSER_WORKER = BrowserWorker()
 
 
@@ -89,182 +89,717 @@ HTML_PAGE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Opera Methyl — Code Generator</title>
+  <title>Methyl — AI Code Studio</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
+      --bg: #080514;
+      --bg-panel: rgba(19, 13, 38, 0.88);
+      --bg-card: rgba(24, 17, 48, 0.92);
+      --bg-input: #0e0920;
+      --border: rgba(168, 85, 247, 0.28);
+      --border-glow: rgba(168, 85, 247, 0.58);
+      --text: #f1f5f9;
+      --muted: #9ca3af;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --grad: linear-gradient(90deg, #38bdf8 0%, #8b5cf6 50%, #ec4899 100%);
+      --grad-soft: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(168,85,247,0.16), rgba(236,72,153,0.16));
     }
     * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      line-height: 1.5;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.16), transparent 42%),
+        radial-gradient(circle at 84% 82%, rgba(236, 72, 153, 0.12), transparent 44%),
+        linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
-    h1 { margin: 0 0 6px; font-size: 1.45rem; }
-    .sub { color: var(--muted); margin-bottom: 18px; font-size: 0.9rem; }
-    .card {
-      background: var(--card);
+
+    /* Top Header */
+    .topbar {
+      height: 60px;
+      margin: 10px 14px 0;
+      padding: 0 16px;
+      border-radius: 14px;
+      background: var(--bg-panel);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      backdrop-filter: blur(12px);
     }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
-    input, select, textarea {
-      width: 100%;
-      background: #0b1220;
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn {
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid var(--border);
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 0.92rem;
-      font-family: inherit;
-    }
-    textarea { min-height: 140px; resize: vertical; }
-    button, .btn-link {
-      background: var(--accent);
-      color: #082f49;
-      font-weight: 600;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
+      border-radius: 9px;
+      width: 36px;
+      height: 36px;
       cursor: pointer;
-      text-decoration: none;
-      font-size: 0.9rem;
-      display: inline-block;
+      font-size: 1.05rem;
+      display: grid;
+      place-items: center;
     }
-    button:hover, .btn-link:hover { background: var(--accent-hover); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
+    .brand-logo {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .pill {
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      background: #334155;
-    }
-    .badge.completed { background: #14532d; color: #86efac; }
-    .badge.failed { background: #7f1d1d; color: #fecaca; }
-    .badge.running { background: #0c4a6e; color: #7dd3fc; }
-    pre {
-      background: #0b1220;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      overflow: auto;
+      background: rgba(20, 14, 42, 0.9);
+      color: var(--text);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .pill:hover { border-color: var(--border-glow); transform: translateY(-1px); }
+    .pill.grad {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.38);
+    }
+    .pill.running { border-color: #38bdf8; color: #7dd3fc; }
+    .pill.completed { border-color: #22c55e; color: #86efac; }
+    .pill.failed { border-color: #ef4444; color: #fca5a5; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Workspace Layout */
+    .workspace {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+      padding: 12px 14px 14px;
+      min-height: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 270px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+      overflow-y: auto;
+      backdrop-filter: blur(12px);
+    }
+    .sidebar.collapsed { display: none; }
+    .new-chat-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--grad);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(168, 85, 247, 0.35);
+    }
+    .sec-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a78bfa;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .mode-chip {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .mode-chip.active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(236, 72, 153, 0.25));
+      border-color: #a855f7;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
+    }
+    .side-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .side-input:focus { border-color: #a855f7; }
+    .history-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; }
+    .hist-item {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(14, 9, 32, 0.65);
+      color: var(--muted);
       font-size: 0.82rem;
-      max-height: 290px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hist-item:hover, .hist-item.active {
+      border-color: var(--border);
+      color: var(--text);
+      background: rgba(139, 92, 246, 0.14);
+    }
+
+    /* Main Chat Area */
+    .chat-main {
+      flex: 1;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      backdrop-filter: blur(12px);
+    }
+    .chat-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Welcome Hero */
+    .hero {
+      max-width: 760px;
+      margin: auto;
+      text-align: center;
+      padding: 20px 10px;
+    }
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 24px; }
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      text-align: left;
+    }
+    @media (max-width: 760px) {
+      .starter-grid { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; left: 14px; top: 78px; bottom: 14px; z-index: 40; }
+    }
+    .starter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .starter-card:hover {
+      border-color: #a855f7;
+      transform: translateY(-2px);
+      background: var(--grad-soft);
+    }
+    .starter-card strong { display: block; font-size: 0.9rem; margin-bottom: 3px; color: #e9d5ff; }
+    .starter-card span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Chat Messages */
+    .msg-row {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .msg-row.user { justify-content: flex-end; }
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--grad);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.4);
+    }
+    .bubble-user {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(168, 85, 247, 0.22));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 16px 16px 4px 16px;
+      padding: 12px 16px;
+      max-width: 78%;
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+    }
+    .bubble-ai {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .steps-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: #c4b5fd;
+      cursor: pointer;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.16);
+      margin-bottom: 10px;
+    }
+    .logs-pre {
+      margin: 0 0 12px;
+      background: #080514;
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      max-height: 170px;
+      overflow: auto;
       white-space: pre-wrap;
       word-break: break-word;
     }
-    .file-list { list-style: none; padding: 0; margin: 8px 0 0; max-height: 180px; overflow-y: auto; }
-    .file-list li button {
-      width: 100%;
-      text-align: left;
-      background: #0b1220;
-      color: var(--text);
+    .file-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .file-tab {
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      margin-bottom: 6px;
-      padding: 7px 10px;
-      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
+      cursor: pointer;
     }
-    .file-list li button:hover { border-color: var(--accent); }
+    .file-tab.active {
+      border-color: #38bdf8;
+      color: #fff;
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .code-box-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #060311;
+    }
+    .code-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(30, 20, 60, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+    .code-pre {
+      margin: 0;
+      padding: 14px;
+      max-height: 400px;
+      overflow: auto;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre;
+    }
+
+    /* Bottom Composer */
+    .composer-wrap {
+      padding: 10px 18px 16px;
+      border-top: 1px solid rgba(168, 85, 247, 0.16);
+    }
+    .composer {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 10px 12px;
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .composer textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-family: inherit;
+      resize: none;
+      min-height: 46px;
+      max-height: 180px;
+      outline: none;
+      line-height: 1.45;
+    }
+    .composer-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .send-btn {
+      background: var(--grad);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
+    }
+    .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Live Preview Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 12, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+    .modal-card {
+      width: min(1020px, 100%);
+      height: min(84vh, 760px);
+      background: #0f0a22;
+      border: 1px solid var(--border-glow);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-frame { flex: 1; border: none; background: #fff; width: 100%; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Opera Methyl — Code Generator</h1>
-    <div class="sub">
-      Seedha prompt likhein aur modular code generate karein (bina API key aur bina login screen ke).
+  <header class="topbar">
+    <div class="brand-left">
+      <button class="menu-btn" onclick="toggleSidebar()" title="Menu">☰</button>
+      <div class="brand-logo">Methyl</div>
+      <span class="pill" style="cursor:default; color:#c4b5fd;">AI Code Studio</span>
     </div>
+    <div class="top-actions">
+      <span id="statusBadge" class="pill">idle</span>
+      <a class="pill" href="/debug/screenshot" target="_blank">Screenshot</a>
+      <button id="restartBtn" class="pill" onclick="restartServer()">Restart Server</button>
+      <a id="downloadLink" class="pill grad" href="#" style="display:none;">Download ZIP</a>
+    </div>
+  </header>
 
-    <div class="grid">
-      <div class="card">
-        <label for="mode">Mode</label>
-        <select id="mode">
-          <option value="browser_fast">Fast Browser Mode (1-Shot, Lowest RAM — Recommended)</option>
-          <option value="browser_persistent">Multi-File Architect Mode (Gemini Web)</option>
-          <option value="demo">Demo / Dry-Run Mode (Instant Test)</option>
-          <option value="browser_cdp">Local Opera / Chrome CDP (Port 9222)</option>
-        </select>
+  <div class="workspace">
+    <aside id="sidebar" class="sidebar">
+      <button class="new-chat-btn" onclick="newChat()">+ New Chat</button>
 
-        <label for="projectName">Project Name (optional)</label>
-        <input id="projectName" type="text" placeholder="my_awesome_app" />
-
-        <label for="prompt">Kya banana hai? (Project Prompt)</label>
-        <textarea id="prompt" placeholder="Example: Ek Python FastAPI todo app bnao SQLite ke saath..."></textarea>
-
-        <div class="toolbar" style="margin-top:14px;">
-          <button id="startBtn" onclick="startJob()">Generate Project</button>
-          <button id="restartBtn" onclick="restartServer()" style="background:#334155; color:#e2e8f0;">Restart Server</button>
-          <span id="statusBadge" class="badge">idle</span>
+      <div>
+        <div class="sec-label">Generation Mode</div>
+        <div class="mode-grid">
+          <button class="mode-chip active" data-mode="browser_fast" onclick="selectMode(this)">Fast 1-Shot</button>
+          <button class="mode-chip" data-mode="browser_persistent" onclick="selectMode(this)">Multi-File</button>
+          <button class="mode-chip" data-mode="demo" onclick="selectMode(this)">Demo Test</button>
+          <button class="mode-chip" data-mode="browser_cdp" onclick="selectMode(this)">Local CDP</button>
         </div>
       </div>
 
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-          <strong>Live Workflow Logs</strong>
-          <div>
-            <a class="btn-link" href="/debug/screenshot" target="_blank" style="background:#334155; color:#e2e8f0; margin-right:6px;">Screenshot</a>
-            <a id="downloadLink" class="btn-link" href="#" style="display:none;">Download ZIP</a>
+      <div>
+        <div class="sec-label">Project Folder (Optional)</div>
+        <input id="projectName" class="side-input" type="text" placeholder="my_methyl_app" />
+      </div>
+
+      <div style="display:flex; flex-direction:column; min-height:0; flex:1;">
+        <div class="sec-label">Recent Chats</div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </aside>
+
+    <main class="chat-main">
+      <div id="chatScroll" class="chat-scroll">
+        <div id="welcomeHero" class="hero">
+          <h1 class="hero-title">Hello, I'm Methyl</h1>
+          <div class="hero-sub">
+            Colorful, clean, aur exact runnable code banwayein — ChatGPT &amp; Gemini style workspace, bina kisi API key ke.
+          </div>
+          <div class="starter-grid">
+            <div class="starter-card" onclick="useStarter('Ek colorful neon dark login & signup page bnao HTML CSS JS me smooth animations ke saath')">
+              <strong>Colorful Login UI</strong>
+              <span>Neon dark HTML/CSS/JS login + signup animations</span>
+            </div>
+            <div class="starter-card" onclick="useStarter('Bermuda Triangle ke rahasya par ek After-Effects style zoom-in zoom-out animated Hindi story video canvas HTML me bnao')">
+              <strong>After-Effects Video Canvas</strong>
+              <span>Zoom-in/out kinetic Hindi story scene in HTML</span>
+            </div>
+            <div class="starter-card" onclick="useStarter('Ek complete Python FastAPI Todo REST API bnao SQLite aur clean endpoints ke saath')">
+              <strong>FastAPI Backend</strong>
+              <span>Python REST API with SQLite &amp; clean routes</span>
+            </div>
+            <div class="starter-card" onclick="useStarter('Ek modern crypto/analytics dashboard HTML me bnao charts aur dark glassmorphism UI ke saath')">
+              <strong>Analytics Dashboard</strong>
+              <span>Interactive colorful dark dashboard in HTML</span>
+            </div>
           </div>
         </div>
-        <pre id="logsBox">Ready. Prompt likh kar "Generate Project" dabayein.</pre>
-
-        <strong>Generated Files</strong>
-        <ul id="filesList" class="file-list"></ul>
       </div>
-    </div>
 
-    <div class="card">
-      <strong id="previewTitle">File Preview</strong>
-      <pre id="filePreview">Kisi generated file par click karke code dekhein.</pre>
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea
+            id="prompt"
+            placeholder="Ask Methyl to build anything... (Enter to send, Shift+Enter for new line)"
+            onkeydown="handleComposerKey(event)"
+          ></textarea>
+          <div class="composer-foot">
+            <span id="modeLabel" style="font-size:0.78rem; color:#a78bfa;">Mode: Fast 1-Shot (Lowest RAM)</span>
+            <button id="startBtn" class="send-btn" onclick="startJob()">Generate ✨</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="previewModal" class="modal-bg" onclick="if(event.target===this) closeHtmlModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modalTitle">Live HTML Preview</strong>
+        <button class="pill" onclick="closeHtmlModal()">Close ✕</button>
+      </div>
+      <iframe id="modalFrame" class="modal-frame" sandbox="allow-scripts"></iframe>
     </div>
   </div>
 
   <script>
+    let currentMode = "browser_fast";
     let activeJobId = null;
     let pollTimer = null;
+    let activeFiles = [];
+    let selectedFile = null;
+    let fileCache = {};
+    let logsExpanded = true;
+
+    const MODE_NAMES = {
+      browser_fast: "Fast 1-Shot (Lowest RAM)",
+      browser_persistent: "Multi-File Architect",
+      demo: "Demo / Dry-Run Test",
+      browser_cdp: "Local Opera / Chrome CDP"
+    };
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("collapsed");
+    }
+
+    function selectMode(btn) {
+      document.querySelectorAll(".mode-chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active");
+      currentMode = btn.dataset.mode;
+      document.getElementById("modeLabel").textContent = "Mode: " + (MODE_NAMES[currentMode] || currentMode);
+    }
+
+    function useStarter(text) {
+      const ta = document.getElementById("prompt");
+      ta.value = text;
+      ta.focus();
+    }
+
+    function handleComposerKey(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        startJob();
+      }
+    }
+
+    function setBadge(status) {
+      const b = document.getElementById("statusBadge");
+      b.textContent = status;
+      b.className = "pill " + status;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function saveHistory(jobId, promptText) {
+      const items = JSON.parse(localStorage.getItem("methyl_history") || "[]").filter((x) => x.jobId !== jobId);
+      items.unshift({ jobId, title: promptText.slice(0, 48), prompt: promptText });
+      localStorage.setItem("methyl_history", JSON.stringify(items.slice(0, 20)));
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      const items = JSON.parse(localStorage.getItem("methyl_history") || "[]");
+      list.innerHTML = "";
+      items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = "hist-item" + (item.jobId === activeJobId ? " active" : "");
+        btn.textContent = item.title;
+        btn.title = item.prompt;
+        btn.onclick = () => loadChat(item.jobId, item.prompt);
+        list.appendChild(btn);
+      });
+    }
+
+    function newChat() {
+      if (pollTimer) clearInterval(pollTimer);
+      activeJobId = null;
+      activeFiles = [];
+      selectedFile = null;
+      fileCache = {};
+      setBadge("idle");
+      document.getElementById("downloadLink").style.display = "none";
+      document.getElementById("startBtn").disabled = false;
+      const scroll = document.getElementById("chatScroll");
+      scroll.querySelectorAll(".msg-row").forEach((n) => n.remove());
+      document.getElementById("welcomeHero").style.display = "block";
+      renderHistory();
+    }
+
+    function renderConversationShell(promptText) {
+      document.getElementById("welcomeHero").style.display = "none";
+      const scroll = document.getElementById("chatScroll");
+      scroll.querySelectorAll(".msg-row").forEach((n) => n.remove());
+
+      const userRow = document.createElement("div");
+      userRow.className = "msg-row user";
+      userRow.innerHTML = `<div class="bubble-user">${escapeHtml(promptText)}</div>`;
+
+      const aiRow = document.createElement("div");
+      aiRow.className = "msg-row";
+      aiRow.innerHTML = `
+        <div class="avatar">M</div>
+        <div class="bubble-ai">
+          <div class="steps-toggle" onclick="toggleLogs()">
+            <span id="stepSummary">⚡ Methyl is working...</span>
+            <span id="toggleArrow">▾</span>
+          </div>
+          <pre id="logsBox" class="logs-pre">Starting job...</pre>
+          <div id="filesSection" style="display:none;">
+            <div id="fileTabs" class="file-tabs"></div>
+            <div class="code-box-wrap">
+              <div class="code-toolbar">
+                <strong id="codeFileName">file</strong>
+                <div style="display:flex; gap:8px;">
+                  <button id="liveRunBtn" class="pill" style="padding:4px 10px; display:none;" onclick="openHtmlModal()">▶ Live Preview</button>
+                  <button id="copyBtn" class="pill" style="padding:4px 10px;" onclick="copyActiveCode()">Copy Code</button>
+                </div>
+              </div>
+              <pre id="filePreview" class="code-pre"></pre>
+            </div>
+          </div>
+        </div>`;
+
+      scroll.appendChild(userRow);
+      scroll.appendChild(aiRow);
+      scroll.scrollTop = scroll.scrollHeight;
+    }
+
+    function toggleLogs() {
+      logsExpanded = !logsExpanded;
+      const el = document.getElementById("logsBox");
+      const arrow = document.getElementById("toggleArrow");
+      if (el) el.style.display = logsExpanded ? "block" : "none";
+      if (arrow) arrow.textContent = logsExpanded ? "▾" : "▸";
+    }
+
+    async function loadChat(jobId, promptText) {
+      if (pollTimer) clearInterval(pollTimer);
+      activeJobId = jobId;
+      activeFiles = [];
+      selectedFile = null;
+      fileCache = {};
+      renderConversationShell(promptText);
+      renderHistory();
+      await pollJob();
+      if (document.getElementById("statusBadge").textContent === "running") {
+        pollTimer = setInterval(pollJob, 1200);
+      }
+    }
 
     async function startJob() {
-      const prompt = document.getElementById("prompt").value.trim();
+      const promptEl = document.getElementById("prompt");
+      const prompt = promptEl.value.trim();
       if (!prompt) {
-        alert("Please enter a prompt first.");
+        promptEl.focus();
         return;
       }
-      const mode = document.getElementById("mode").value;
       const projectName = document.getElementById("projectName").value.trim() || null;
 
       document.getElementById("startBtn").disabled = true;
       document.getElementById("downloadLink").style.display = "none";
-      document.getElementById("filesList").innerHTML = "";
-      document.getElementById("filePreview").textContent = "Generating...";
-      document.getElementById("logsBox").textContent = "Starting job...";
+      activeFiles = [];
+      selectedFile = null;
+      fileCache = {};
+      logsExpanded = true;
       setBadge("running");
+      renderConversationShell(prompt);
 
       try {
         const res = await fetch("/api/jobs", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt, project_name: projectName, mode })
+          body: JSON.stringify({ prompt, project_name: projectName, mode: currentMode })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Request failed");
         activeJobId = data.job_id;
+        saveHistory(activeJobId, prompt);
+        promptEl.value = "";
         if (pollTimer) clearInterval(pollTimer);
         pollTimer = setInterval(pollJob, 1200);
         pollJob();
@@ -273,12 +808,6 @@ HTML_PAGE = """<!DOCTYPE html>
         document.getElementById("logsBox").textContent = "Error: " + err.message;
         document.getElementById("startBtn").disabled = false;
       }
-    }
-
-    function setBadge(status) {
-      const b = document.getElementById("statusBadge");
-      b.textContent = status;
-      b.className = "badge " + status;
     }
 
     async function pollJob() {
@@ -290,40 +819,99 @@ HTML_PAGE = """<!DOCTYPE html>
           setBadge("failed");
           document.getElementById("startBtn").disabled = false;
           const logsEl = document.getElementById("logsBox");
-          logsEl.textContent += "\\n[ERROR] Server restarted mid-job (Render Free 512MB RAM limit ya new deploy). Please retry or use Demo Mode / local Mac.";
-          logsEl.scrollTop = logsEl.scrollHeight;
+          if (logsEl) {
+            logsEl.textContent += "\\n[ERROR] Server restarted mid-job (Render 512MB RAM limit). Please retry.";
+            logsEl.scrollTop = logsEl.scrollHeight;
+          }
           return;
         }
         const data = await res.json();
         setBadge(data.status);
+
+        const logs = data.logs || [];
         const logsEl = document.getElementById("logsBox");
-        logsEl.textContent = (data.logs || []).join("\\n") || "Waiting...";
-        logsEl.scrollTop = logsEl.scrollHeight;
+        if (logsEl) {
+          logsEl.textContent = logs.join("\\n") || "Waiting...";
+          logsEl.scrollTop = logsEl.scrollHeight;
+        }
+        const sumEl = document.getElementById("stepSummary");
+        if (sumEl && logs.length > 0) {
+          sumEl.textContent = logs[logs.length - 1].slice(0, 95);
+        }
 
-        const ul = document.getElementById("filesList");
-        ul.innerHTML = "";
-        (data.files || []).forEach((filePath) => {
-          const li = document.createElement("li");
-          const btn = document.createElement("button");
-          btn.textContent = filePath;
-          btn.onclick = () => previewFile(filePath);
-          li.appendChild(btn);
-          ul.appendChild(li);
-        });
-
-        if ((data.files || []).length > 0) {
+        const files = data.files || [];
+        if (files.length > 0) {
+          document.getElementById("filesSection").style.display = "block";
           const dl = document.getElementById("downloadLink");
           dl.href = `/api/jobs/${activeJobId}/download`;
-          dl.style.display = "inline-block";
+          dl.style.display = "inline-flex";
+
+          if (JSON.stringify(files) !== JSON.stringify(activeFiles)) {
+            activeFiles = files;
+            renderFileTabs(files);
+            if (!selectedFile || !files.includes(selectedFile)) {
+              await previewFile(files[0]);
+            }
+          }
         }
 
         if (data.status === "completed" || data.status === "failed") {
           clearInterval(pollTimer);
           document.getElementById("startBtn").disabled = false;
+          if (data.status === "completed" && sumEl) {
+            sumEl.textContent = `✅ Generated ${files.length} file(s) ready!`;
+          }
         }
       } catch (err) {
         console.error(err);
       }
+    }
+
+    function renderFileTabs(files) {
+      const tabs = document.getElementById("fileTabs");
+      tabs.innerHTML = "";
+      files.forEach((fp) => {
+        const btn = document.createElement("button");
+        btn.className = "file-tab" + (fp === selectedFile ? " active" : "");
+        btn.textContent = fp;
+        btn.onclick = () => previewFile(fp);
+        tabs.appendChild(btn);
+      });
+    }
+
+    async function previewFile(filePath) {
+      if (!activeJobId) return;
+      selectedFile = filePath;
+      renderFileTabs(activeFiles);
+      const res = await fetch(`/api/jobs/${activeJobId}/file?path=${encodeURIComponent(filePath)}`);
+      const data = await res.json();
+      const content = data.content || "";
+      fileCache[filePath] = content;
+      document.getElementById("codeFileName").textContent = filePath;
+      document.getElementById("filePreview").textContent = content;
+      const runBtn = document.getElementById("liveRunBtn");
+      runBtn.style.display = filePath.toLowerCase().endsWith(".html") ? "inline-flex" : "none";
+    }
+
+    async function copyActiveCode() {
+      if (!selectedFile) return;
+      const text = fileCache[selectedFile] || "";
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy Code"; }, 1400);
+    }
+
+    function openHtmlModal() {
+      if (!selectedFile) return;
+      document.getElementById("modalTitle").textContent = "Live Preview — " + selectedFile;
+      document.getElementById("modalFrame").srcdoc = fileCache[selectedFile] || "";
+      document.getElementById("previewModal").style.display = "flex";
+    }
+
+    function closeHtmlModal() {
+      document.getElementById("previewModal").style.display = "none";
+      document.getElementById("modalFrame").srcdoc = "";
     }
 
     async function restartServer() {
@@ -331,8 +919,6 @@ HTML_PAGE = """<!DOCTYPE html>
       btn.disabled = true;
       btn.textContent = "Restarting...";
       setBadge("running");
-      const logsEl = document.getElementById("logsBox");
-      logsEl.textContent = "Restarting server (auto-supervisor)...";
       try {
         await fetch("/api/server/restart", { method: "POST" });
       } catch (e) {}
@@ -343,7 +929,6 @@ HTML_PAGE = """<!DOCTYPE html>
           const h = await fetch("/health");
           if (h.ok) {
             setBadge("idle");
-            logsEl.textContent = "Server restarted and ready!";
             btn.disabled = false;
             btn.textContent = "Restart Server";
             document.getElementById("startBtn").disabled = false;
@@ -351,18 +936,11 @@ HTML_PAGE = """<!DOCTYPE html>
           }
         } catch (e) {}
       }
-      logsEl.textContent = "Server restart taking longer than expected — refresh page.";
       btn.disabled = false;
       btn.textContent = "Restart Server";
     }
 
-    async function previewFile(filePath) {
-      if (!activeJobId) return;
-      const res = await fetch(`/api/jobs/${activeJobId}/file?path=${encodeURIComponent(filePath)}`);
-      const data = await res.json();
-      document.getElementById("previewTitle").textContent = "Preview: " + filePath;
-      document.getElementById("filePreview").textContent = data.content || "";
-    }
+    renderHistory();
   </script>
 </body>
 </html>

@@ -23,7 +23,8 @@ class TestWebUI(unittest.TestCase):
 
         home = self.client.get("/")
         self.assertEqual(home.status_code, 200)
-        self.assertIn("Opera Methyl", home.text)
+        self.assertIn("Methyl", home.text)
+        self.assertIn("Hello, I'm Methyl", home.text)
         self.assertNotIn("vncFrame", home.text)
 
     def test_demo_job_flow_preview_and_zip_download(self) -> None:
