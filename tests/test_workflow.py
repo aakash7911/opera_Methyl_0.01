@@ -11,6 +11,7 @@ from code_utils import (
     check_python_syntax,
     extract_code_and_truncation,
     parse_blueprint_json,
+    parse_multi_file_response,
     resolve_safe_path,
     stitch_continuation,
     summarize_code_file,
@@ -148,6 +149,36 @@ class TestCodeGenerationWorkflow(unittest.TestCase):
 
             manifest = json.loads((project_dir / ".gemini_manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["completed_files"], ["calc.py", "main.py"])
+
+    def test_fast_single_shot_parses_multi_file_output(self) -> None:
+        raw_reply = (
+            "FILE: index.html\n"
+            "```html\n"
+            "<!doctype html><html><body>Login</body></html>\n"
+            "```\n\n"
+            "FILE: styles.css\n"
+            "```css\n"
+            "body { margin: 0; }\n"
+            "```\n"
+        )
+        parsed = parse_multi_file_response(raw_reply)
+        self.assertEqual(len(parsed), 2)
+        self.assertEqual(parsed[0][0], "index.html")
+        self.assertEqual(parsed[1][0], "styles.css")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = WorkflowConfig(output_root=Path(tmp))
+            fake_client = FakeGeminiClient([raw_reply])
+            seen_dirs: list[Path] = []
+            workflow = CodeGenerationWorkflow(
+                client=fake_client,  # type: ignore[arg-type]
+                config=cfg,
+                on_project_dir=seen_dirs.append,
+            )
+            project_dir = workflow.run_fast_single_shot("login page", project_name_override="fast_login")
+            self.assertEqual(seen_dirs, [project_dir])
+            self.assertTrue((project_dir / "index.html").exists())
+            self.assertTrue((project_dir / "styles.css").exists())
 
 
 if __name__ == "__main__":

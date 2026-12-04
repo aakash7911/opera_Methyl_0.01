@@ -202,6 +202,7 @@ class GeminiBrowserClient:
                 browser_args.extend(
                     [
                         "--no-sandbox",
+                        "--no-zygote",
                         "--disable-dev-shm-usage",
                         "--disable-gpu",
                         "--disable-software-rasterizer",
@@ -209,6 +210,12 @@ class GeminiBrowserClient:
                         "--disable-background-networking",
                         "--disable-default-apps",
                         "--disable-sync",
+                        "--disable-breakpad",
+                        "--disable-crash-reporter",
+                        "--disable-component-update",
+                        "--disable-domain-reliability",
+                        "--disable-site-isolation-trials",
+                        "--disable-features=IsolateOrigins,site-per-process,BackForwardCache,AudioServiceOutOfProcess,Translate,OptimizationHints,MediaRouter",
                         "--mute-audio",
                         "--no-first-run",
                         "--renderer-process-limit=1",
@@ -216,7 +223,7 @@ class GeminiBrowserClient:
                         "--blink-settings=imagesEnabled=false",
                         "--disk-cache-size=1",
                         "--media-cache-size=1",
-                        "--js-flags=--max-old-space-size=160",
+                        "--js-flags=--max-old-space-size=128",
                     ]
                 )
 
@@ -226,6 +233,8 @@ class GeminiBrowserClient:
                 "viewport": {"width": 1024, "height": 640},
                 "args": browser_args,
             }
+            if self.config.headless and sys.platform.startswith("linux"):
+                launch_kwargs["service_workers"] = "block"
             try:
                 if self.config.browser_channel and not sys.platform.startswith("linux"):
                     self._context = self._playwright.chromium.launch_persistent_context(
@@ -243,15 +252,29 @@ class GeminiBrowserClient:
             self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url}")
 
     def _attach_low_ram_routes(self, context: BrowserContext) -> None:
-        """Block images/fonts/media on low-memory Linux headless containers."""
+        """Block images/fonts/media/telemetry on low-memory Linux headless containers."""
         if not (self.config.headless and sys.platform.startswith("linux")):
             return
 
+        blocked_hosts = (
+            "ogs.google.com",
+            "fonts.googleapis.com",
+            "fonts.gstatic.com",
+            "www.googletagmanager.com",
+            "www.google-analytics.com",
+            "play.google.com",
+        )
+
         def _handle_route(route) -> None:
-            if route.request.resource_type in ("image", "media", "font"):
+            req = route.request
+            if req.resource_type in ("image", "media", "font", "manifest", "ping"):
                 route.abort()
-            else:
-                route.continue_()
+                return
+            url = req.url or ""
+            if any(h in url for h in blocked_hosts):
+                route.abort()
+                return
+            route.continue_()
 
         try:
             context.route("**/*", _handle_route)
@@ -334,17 +357,11 @@ class GeminiBrowserClient:
                 self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
 
     def new_chat(self) -> None:
-        """Open a fresh Gemini chat session and discard old DOM memory."""
-        if self.config.headless and self._context is not None:
-            old_page = self._page
-            fresh = self._context.new_page()
-            self._page = fresh
-            if old_page is not None and not old_page.is_closed():
-                try:
-                    old_page.close()
-                except Exception:
-                    pass
-            fresh.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+        """Open a fresh Gemini chat session on the same tab after unloading old DOM."""
+        if self.config.headless:
+            self.page.goto("about:blank", wait_until="domcontentloaded", timeout=15_000)
+            time.sleep(0.2)
+            self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
             self.ensure_ready()
             return
 

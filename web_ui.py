@@ -28,7 +28,7 @@ BROWSER_WORKER = BrowserWorker()
 class JobRequest(BaseModel):
     prompt: str
     project_name: str | None = None
-    mode: str = "browser_persistent"  # browser_persistent | demo | browser_cdp
+    mode: str = "browser_fast"  # browser_fast | browser_persistent | demo | browser_cdp
 
 
 @dataclass
@@ -156,7 +156,8 @@ HTML_PAGE = """<!DOCTYPE html>
       <div class="card">
         <label for="mode">Mode</label>
         <select id="mode">
-          <option value="browser_persistent">Browser Mode (Gemini Web — Background Chromium)</option>
+          <option value="browser_fast">Fast Browser Mode (1-Shot, Lowest RAM — Recommended)</option>
+          <option value="browser_persistent">Multi-File Architect Mode (Gemini Web)</option>
           <option value="demo">Demo / Dry-Run Mode (Instant Test)</option>
           <option value="browser_cdp">Local Opera / Chrome CDP (Port 9222)</option>
         </select>
@@ -329,7 +330,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
                 on_project_dir=set_project_dir,
             )
             project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
-        elif req.mode in ("browser_persistent", "browser_cdp"):
+        elif req.mode in ("browser_fast", "browser_persistent", "browser_cdp"):
             project_dir = BROWSER_WORKER.run_project(
                 prompt=req.prompt,
                 project_name=req.project_name,

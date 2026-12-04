@@ -10,8 +10,11 @@ from browser_client import GeminiBrowserClient, GeminiRateLimitError
 from code_utils import (
     check_python_syntax,
     extract_code_and_truncation,
+    has_unclosed_fence,
     parse_blueprint_json,
+    parse_multi_file_response,
     resolve_safe_path,
+    sanitize_project_name,
     stitch_continuation,
     summarize_code_file,
 )
@@ -70,6 +73,16 @@ FIX_SYNTAX_PROMPT_TEMPLATE = """The generated Python file `{file_path}` failed s
 Fix the issue and return the COMPLETE corrected `{file_path}` inside a single ```python ... ``` block."""
 
 
+FAST_SINGLE_SHOT_PROMPT = """Write the complete, working code for this request:
+{user_prompt}
+
+STRICT OUTPUT RULES:
+1. Output ONLY code blocks, each prefixed by `FILE: relative/path.ext` on the line right above its ``` fence.
+2. ZERO prose, ZERO intro, ZERO explanation, ZERO summary before or after code blocks.
+3. For HTML requests, prefer 1 self-contained `FILE: index.html` (with clean embedded CSS & JS) unless separate files are required.
+4. NEVER use placeholders (`# ... rest of code` / `// TODO`)."""
+
+
 class CodeGenerationWorkflow:
     """Orchestrates blueprint planning, per-file generation, continuation, and disk persistence."""
 
@@ -118,6 +131,42 @@ class CodeGenerationWorkflow:
             self._log("[MEMORY] Rotating to fresh browser tab after blueprint...")
             self.client.new_chat()
         self._execute_manifest(project_dir, manifest_path, manifest)
+        return project_dir
+
+    def run_fast_single_shot(self, user_prompt: str, project_name_override: str | None = None) -> Path:
+        """Generate code in a single prompt with zero prose (minimal RAM/time)."""
+        self._log("\n[1/2] Fast Mode: Gemini se seedha code mangwaya ja raha hai (1-shot, only code)...")
+        prompt = FAST_SINGLE_SHOT_PROMPT.format(user_prompt=user_prompt.strip())
+        raw = self.client.ask(prompt)
+
+        turns = 0
+        while has_unclosed_fence(raw) and turns < self.config.max_continuations_per_file:
+            turns += 1
+            self._log(f"  -> Output cut off, continuing ({turns}/{self.config.max_continuations_per_file})...")
+            tail = "\n".join(raw.splitlines()[-8:])
+            cont = self.client.ask(
+                CONTINUATION_PROMPT_TEMPLATE.format(file_path="output", tail_snippet=tail)
+            )
+            raw = raw.rstrip() + "\n" + cont.lstrip()
+
+        parsed_files = parse_multi_file_response(raw)
+        if not parsed_files:
+            raise RuntimeError("Gemini response me koi code nahi mila.")
+
+        folder_name = sanitize_project_name(project_name_override or user_prompt[:40] or "fast_project")
+        project_dir = self.config.output_root / folder_name
+        project_dir.mkdir(parents=True, exist_ok=True)
+        if self._on_project_dir is not None:
+            self._on_project_dir(project_dir)
+
+        self._log(f"[2/2] Saving {len(parsed_files)} file(s) -> {project_dir}")
+        for rel_path, code in parsed_files:
+            target = resolve_safe_path(project_dir, rel_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(code, encoding="utf-8")
+            self._log(f"  [SAVED] {target} ({len(code.splitlines())} lines)")
+
+        self._log("\n[DONE] Fast code generation complete!")
         return project_dir
 
     def resume_project(self, project_dir: Path) -> Path:

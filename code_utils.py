@@ -143,6 +143,71 @@ def stitch_continuation(existing_code: str, next_chunk_raw: str) -> tuple[str, b
     return "\n".join(merged_lines).rstrip() + "\n", still_truncated
 
 
+LANG_DEFAULT_FILENAME = {
+    "html": "index.html",
+    "htm": "index.html",
+    "css": "styles.css",
+    "js": "app.js",
+    "javascript": "app.js",
+    "ts": "main.ts",
+    "typescript": "main.ts",
+    "py": "main.py",
+    "python": "main.py",
+    "json": "data.json",
+    "sql": "schema.sql",
+    "sh": "run.sh",
+    "bash": "run.sh",
+}
+
+
+def has_unclosed_fence(raw_text: str) -> bool:
+    """Return True if raw_text has an odd number of triple-backtick fences (truncated)."""
+    return raw_text.count("```") % 2 == 1
+
+
+def parse_multi_file_response(raw_text: str) -> list[tuple[str, str]]:
+    """Parse `FILE: path` + fenced code blocks from a single-shot Gemini response."""
+    pattern = re.compile(
+        r"(?:^|\n)\s*(?:#+\s*|\*\*)?FILE:\s*`?([^\n`*]+?)`?\s*\*?\*?\s*\n+```([a-zA-Z0-9_+-]*)\n(.*?)```",
+        flags=re.DOTALL,
+    )
+    results: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for match in pattern.finditer(raw_text):
+        rel_path = match.group(1).strip().strip("`\"'")
+        code = match.group(3).rstrip() + "\n"
+        if rel_path and rel_path not in seen and code.strip():
+            seen.add(rel_path)
+            results.append((rel_path, code))
+
+    if results:
+        return results
+
+    # Fallback: extract all fenced blocks and assign sensible filenames by language
+    block_re = re.compile(r"```([a-zA-Z0-9_+-]*)\n(.*?)```", flags=re.DOTALL)
+    for idx, m in enumerate(block_re.finditer(raw_text), start=1):
+        lang = m.group(1).strip().lower()
+        code = m.group(2).rstrip() + "\n"
+        if not code.strip():
+            continue
+        default_name = LANG_DEFAULT_FILENAME.get(lang, f"output_{idx}.txt")
+        if default_name in seen:
+            stem, dot, ext = default_name.partition(".")
+            default_name = f"{stem}_{idx}{dot}{ext}"
+        seen.add(default_name)
+        results.append((default_name, code))
+
+    if results:
+        return results
+
+    # Final fallback: if Gemini returned raw code without fences
+    cleaned = raw_text.strip()
+    if cleaned:
+        ext_name = "index.html" if "<html" in cleaned.lower() or "<!doctype" in cleaned.lower() else "output.txt"
+        return [(ext_name, cleaned + "\n")]
+    return []
+
+
 def summarize_code_file(rel_path: str, code: str, max_chars: int = 900) -> str:
     """Create a compact interface summary (classes/functions/exports) for downstream prompts."""
     if rel_path.endswith(".py"):

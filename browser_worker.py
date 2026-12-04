@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import queue
 import threading
 from collections.abc import Callable
@@ -85,14 +86,14 @@ class BrowserWorker:
         prompt: str,
         project_name: str | None,
         log_fn: Callable[[str], None],
-        mode: str = "browser_persistent",
+        mode: str = "browser_fast",
         on_project_dir: Callable[[Path], None] | None = None,
     ) -> Path:
-        """Run the multi-step code generation workflow using the active browser session."""
+        """Run code generation workflow using the browser session, then free headless RAM."""
 
         def _op() -> Path:
+            cfg = WorkflowConfig()
             if self._client is None:
-                cfg = WorkflowConfig()
                 b_mode = "cdp" if mode == "browser_cdp" else "persistent"
                 client = GeminiBrowserClient(
                     config=cfg,
@@ -104,13 +105,23 @@ class BrowserWorker:
                 self._client = client
             else:
                 self._client.log_fn = log_fn
-            self._client.ensure_ready()
-            workflow = CodeGenerationWorkflow(
-                client=self._client,
-                config=self._client.config,
-                log_fn=log_fn,
-                on_project_dir=on_project_dir,
-            )
-            return workflow.run_new_project(prompt, project_name_override=project_name)
+
+            try:
+                self._client.ensure_ready()
+                workflow = CodeGenerationWorkflow(
+                    client=self._client,
+                    config=self._client.config,
+                    log_fn=log_fn,
+                    on_project_dir=on_project_dir,
+                )
+                if mode == "browser_fast":
+                    return workflow.run_fast_single_shot(prompt, project_name_override=project_name)
+                return workflow.run_new_project(prompt, project_name_override=project_name)
+            finally:
+                if self._client is not None and self._client.config.headless:
+                    log_fn("[MEMORY] Closing headless Chromium to free RAM...")
+                    self._client.close()
+                    self._client = None
+                    gc.collect()
 
         return self._submit(_op)
