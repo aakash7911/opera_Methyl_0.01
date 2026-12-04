@@ -62,6 +62,8 @@ RATE_LIMIT_MARKERS = (
     "usage limit",
     "too many requests",
     "something went wrong",
+    "encountered an error",
+    "could you try again",
     "try again later",
 )
 
@@ -285,8 +287,6 @@ class GeminiBrowserClient:
 
         blocked_hosts = (
             "ogs.google.com",
-            "apis.google.com",
-            "www.gstatic.com/og",
             "fonts.googleapis.com",
             "fonts.gstatic.com",
             "www.googletagmanager.com",
@@ -300,7 +300,7 @@ class GeminiBrowserClient:
                 route.abort()
                 return
             url = req.url or ""
-            if url.endswith(".svg") or any(h in url for h in blocked_hosts):
+            if any(h in url for h in blocked_hosts):
                 route.abort()
                 return
             route.continue_()

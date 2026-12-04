@@ -128,7 +128,12 @@ class BrowserWorker:
                 except Exception as exc:
                     msg = str(exc).lower()
                     is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
-                    is_transient_gemini = "something went wrong" in msg or "try your request again" in msg
+                    is_transient_gemini = (
+                        "something went wrong" in msg
+                        or "try your request again" in msg
+                        or "encountered an error" in msg
+                        or "could you try again" in msg
+                    )
                     if attempt == 1 and (is_browser_crash or is_transient_gemini):
                         reason = "Browser interrupted" if is_browser_crash else "Gemini temporary error"
                         log_fn(f"[AUTO-RETRY] {reason} ({exc}). Fresh session me 3s baad retry kar rahe hain...")
@@ -200,7 +205,12 @@ class BrowserWorker:
                 except Exception as exc:
                     msg = str(exc).lower()
                     is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
-                    is_transient_gemini = "something went wrong" in msg or "try your request again" in msg
+                    is_transient_gemini = (
+                        "something went wrong" in msg
+                        or "try your request again" in msg
+                        or "encountered an error" in msg
+                        or "could you try again" in msg
+                    )
                     if attempt == 1 and (is_browser_crash or is_transient_gemini):
                         log_fn(f"[AUTO-RETRY] {exc}. Retrying cleanly in 2s...")
                         if self._client is not None:

@@ -193,7 +193,6 @@ class CodeGenerationWorkflow:
         """Run one conversational turn with memory, saving any generated code into the chat's single project."""
         storage.get_or_create_chat(user_id, chat_id, title=user_message.strip()[:52])
         prompt = storage.build_memory_prompt(user_id, chat_id, user_message)
-        storage.append_message(user_id, chat_id, role="user", content=user_message)
 
         raw = self.client.ask(prompt)
         turns = 0
@@ -212,6 +211,7 @@ class CodeGenerationWorkflow:
             if self._on_project_dir is not None:
                 self._on_project_dir(storage.files_dir(user_id, chat_id))
 
+        storage.append_message(user_id, chat_id, role="user", content=user_message)
         storage.append_message(user_id, chat_id, role="assistant", content=reply_text, files=saved_files)
         if github_sync is not None:
             github_sync.sync_chat_async(storage, user_id, chat_id)
