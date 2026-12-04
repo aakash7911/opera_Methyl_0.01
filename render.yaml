@@ -4,3 +4,8 @@ services:
     runtime: docker
     plan: free
     healthCheckPath: /health
+    envVars:
+      - key: GITHUB_REPO
+        value: aakash7911/opera_Methyl_0.01
+      - key: GITHUB_TOKEN
+        sync: false

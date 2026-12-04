@@ -9,6 +9,7 @@ from pathlib import Path
 from browser_client import GeminiBrowserClient, GeminiRateLimitError
 from code_utils import (
     check_python_syntax,
+    extract_chat_reply_and_files,
     extract_code_and_truncation,
     has_unclosed_fence,
     parse_blueprint_json,
@@ -180,6 +181,41 @@ class CodeGenerationWorkflow:
 
         self._log("\n[DONE] Fast code generation complete!")
         return project_dir
+
+    def run_chat_turn(
+        self,
+        user_id: str,
+        chat_id: str,
+        user_message: str,
+        storage,
+        github_sync=None,
+    ) -> tuple[str, list[str]]:
+        """Run one conversational turn with memory, saving any generated code into the chat's single project."""
+        storage.get_or_create_chat(user_id, chat_id, title=user_message.strip()[:52])
+        prompt = storage.build_memory_prompt(user_id, chat_id, user_message)
+        storage.append_message(user_id, chat_id, role="user", content=user_message)
+
+        raw = self.client.ask(prompt)
+        turns = 0
+        while has_unclosed_fence(raw) and turns < self.config.max_continuations_per_file:
+            turns += 1
+            tail = "\n".join(raw.splitlines()[-8:])
+            cont = self.client.ask(
+                CONTINUATION_PROMPT_TEMPLATE.format(file_path="response", tail_snippet=tail)
+            )
+            raw = raw.rstrip() + "\n" + cont.lstrip()
+
+        reply_text, parsed_files = extract_chat_reply_and_files(raw)
+        saved_files: list[str] = []
+        if parsed_files:
+            saved_files = storage.save_code_files(user_id, chat_id, parsed_files)
+            if self._on_project_dir is not None:
+                self._on_project_dir(storage.files_dir(user_id, chat_id))
+
+        storage.append_message(user_id, chat_id, role="assistant", content=reply_text, files=saved_files)
+        if github_sync is not None:
+            github_sync.sync_chat_async(storage, user_id, chat_id)
+        return reply_text, saved_files
 
     def resume_project(self, project_dir: Path) -> Path:
         """Resume an interrupted or partially generated project from its manifest."""

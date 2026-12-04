@@ -1,4 +1,4 @@
-"""Simple FastAPI Web UI for modular Gemini code generation (no login/VNC screen)."""
+"""Methyl AI Web UI — clean ChatGPT/Gemini conversational workspace with memory & GitHub sync."""
 
 from __future__ import annotations
 
@@ -21,25 +21,34 @@ from api_client import DemoTestClient
 from browser_worker import BrowserWorker
 from code_utils import resolve_safe_path
 from config import WorkflowConfig
+from github_sync import GitHubRepoSync
+from storage import UserProjectStorage, sanitize_id
 from workflow import CodeGenerationWorkflow
 
 
-app = FastAPI(title="Methyl — AI Code Studio", version="0.4.0")
+app = FastAPI(title="Methyl — AI Code Studio", version="1.0.0")
 BROWSER_WORKER = BrowserWorker()
+STORAGE = UserProjectStorage()
+GITHUB_SYNC = GitHubRepoSync()
 
 
 class JobRequest(BaseModel):
     prompt: str
+    user_id: str = "default"
+    chat_id: str | None = None
     project_name: str | None = None
-    mode: str = "browser_fast"  # browser_fast | browser_persistent | demo | browser_cdp
+    mode: str = "chat"  # chat | demo | browser_fast | browser_persistent | browser_cdp
 
 
 @dataclass
 class JobState:
     job_id: str
+    user_id: str = "default"
+    chat_id: str = ""
     status: str = "queued"  # queued | running | completed | failed
     logs: list[str] = field(default_factory=list)
     stream_text: str = ""
+    reply_text: str = ""
     project_dir: Path | None = None
     error: str | None = None
 
@@ -54,8 +63,11 @@ def _persist_job_locked(job: JobState) -> None:
         JOB_STORE_DIR.mkdir(parents=True, exist_ok=True)
         payload = {
             "job_id": job.job_id,
+            "user_id": job.user_id,
+            "chat_id": job.chat_id,
             "status": job.status,
             "logs": job.logs,
+            "reply_text": job.reply_text,
             "project_dir": str(job.project_dir) if job.project_dir else None,
             "error": job.error,
         }
@@ -76,8 +88,11 @@ def _get_job_or_load(job_id: str) -> JobState | None:
         raw = json.loads(disk_file.read_text(encoding="utf-8"))
         return JobState(
             job_id=raw["job_id"],
+            user_id=raw.get("user_id", "default"),
+            chat_id=raw.get("chat_id", ""),
             status=raw.get("status", "failed"),
             logs=raw.get("logs", []),
+            reply_text=raw.get("reply_text", ""),
             project_dir=Path(raw["project_dir"]) if raw.get("project_dir") else None,
             error=raw.get("error"),
         )
@@ -90,20 +105,17 @@ HTML_PAGE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Methyl — AI Code Studio</title>
+  <title>Methyl — AI Studio</title>
   <style>
     :root {
       --bg: #080514;
-      --bg-panel: rgba(19, 13, 38, 0.88);
+      --bg-panel: rgba(19, 13, 38, 0.90);
       --bg-card: rgba(24, 17, 48, 0.92);
       --bg-input: #0e0920;
       --border: rgba(168, 85, 247, 0.28);
-      --border-glow: rgba(168, 85, 247, 0.58);
+      --border-glow: rgba(168, 85, 247, 0.60);
       --text: #f1f5f9;
       --muted: #9ca3af;
-      --cyan: #38bdf8;
-      --purple: #a855f7;
-      --pink: #ec4899;
       --grad: linear-gradient(90deg, #38bdf8 0%, #8b5cf6 50%, #ec4899 100%);
       --grad-soft: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(168,85,247,0.16), rgba(236,72,153,0.16));
     }
@@ -124,9 +136,9 @@ HTML_PAGE = """<!DOCTYPE html>
       overflow: hidden;
     }
 
-    /* Top Header */
+    /* Header */
     .topbar {
-      height: 60px;
+      height: 58px;
       margin: 10px 14px 0;
       padding: 0 16px;
       border-radius: 14px;
@@ -140,7 +152,7 @@ HTML_PAGE = """<!DOCTYPE html>
       flex-shrink: 0;
       backdrop-filter: blur(12px);
     }
-    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .brand-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .menu-btn {
       background: rgba(139, 92, 246, 0.14);
       border: 1px solid var(--border);
@@ -152,6 +164,7 @@ HTML_PAGE = """<!DOCTYPE html>
       font-size: 1.05rem;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
     .brand-logo {
       font-size: 1.32rem;
@@ -160,9 +173,18 @@ HTML_PAGE = """<!DOCTYPE html>
       background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      flex-shrink: 0;
+    }
+    .chat-title-pill {
+      color: #c4b5fd;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 280px;
     }
     .pill {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -183,12 +205,9 @@ HTML_PAGE = """<!DOCTYPE html>
       border: none;
       box-shadow: 0 0 16px rgba(168, 85, 247, 0.38);
     }
-    .pill.running { border-color: #38bdf8; color: #7dd3fc; }
-    .pill.completed { border-color: #22c55e; color: #86efac; }
-    .pill.failed { border-color: #ef4444; color: #fca5a5; }
-    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
 
-    /* Workspace Layout */
+    /* Workspace */
     .workspace {
       flex: 1;
       display: flex;
@@ -199,7 +218,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
     /* Sidebar */
     .sidebar {
-      width: 270px;
+      width: 265px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -232,35 +251,6 @@ HTML_PAGE = """<!DOCTYPE html>
       font-weight: 700;
       margin-bottom: 6px;
     }
-    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .mode-chip {
-      padding: 8px 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--muted);
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .mode-chip.active {
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(236, 72, 153, 0.25));
-      border-color: #a855f7;
-      color: #fff;
-      box-shadow: 0 0 12px rgba(168, 85, 247, 0.25);
-    }
-    .side-input {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.84rem;
-      outline: none;
-    }
-    .side-input:focus { border-color: #a855f7; }
     .history-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; }
     .hist-item {
       padding: 9px 10px;
@@ -278,10 +268,19 @@ HTML_PAGE = """<!DOCTYPE html>
     .hist-item:hover, .hist-item.active {
       border-color: var(--border);
       color: var(--text);
-      background: rgba(139, 92, 246, 0.14);
+      background: rgba(139, 92, 246, 0.16);
+    }
+    .sync-card {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(168, 85, 247, 0.2);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    /* Main Chat Area */
+    /* Chat Area */
     .chat-main {
       flex: 1;
       background: var(--bg-panel);
@@ -303,14 +302,9 @@ HTML_PAGE = """<!DOCTYPE html>
     }
 
     /* Welcome Hero */
-    .hero {
-      max-width: 760px;
-      margin: auto;
-      text-align: center;
-      padding: 20px 10px;
-    }
+    .hero { max-width: 760px; margin: auto; text-align: center; padding: 20px 10px; }
     .hero-title {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 800;
       margin: 0 0 8px;
       background: var(--grad);
@@ -326,7 +320,8 @@ HTML_PAGE = """<!DOCTYPE html>
     }
     @media (max-width: 760px) {
       .starter-grid { grid-template-columns: 1fr; }
-      .sidebar { position: fixed; left: 14px; top: 78px; bottom: 14px; z-index: 40; }
+      .sidebar { position: fixed; left: 14px; top: 76px; bottom: 14px; z-index: 40; }
+      .chat-title-pill { display: none; }
     }
     .starter-card {
       background: var(--bg-card);
@@ -336,17 +331,13 @@ HTML_PAGE = """<!DOCTYPE html>
       cursor: pointer;
       transition: border-color 0.15s, transform 0.15s;
     }
-    .starter-card:hover {
-      border-color: #a855f7;
-      transform: translateY(-2px);
-      background: var(--grad-soft);
-    }
+    .starter-card:hover { border-color: #a855f7; transform: translateY(-2px); background: var(--grad-soft); }
     .starter-card strong { display: block; font-size: 0.9rem; margin-bottom: 3px; color: #e9d5ff; }
     .starter-card span { font-size: 0.8rem; color: var(--muted); }
 
-    /* Chat Messages */
+    /* Chat Bubbles */
     .msg-row {
-      max-width: 880px;
+      max-width: 860px;
       width: 100%;
       margin: 0 auto;
       display: flex;
@@ -375,6 +366,7 @@ HTML_PAGE = """<!DOCTYPE html>
       white-space: pre-wrap;
       font-size: 0.94rem;
     }
+    .msg-meta { font-size: 0.7rem; color: var(--muted); margin-top: 5px; opacity: 0.8; }
     .bubble-ai {
       flex: 1;
       min-width: 0;
@@ -383,47 +375,48 @@ HTML_PAGE = """<!DOCTYPE html>
       border-radius: 16px;
       padding: 14px 16px;
     }
-    .steps-toggle {
-      display: flex;
+
+    /* Gemini-style Thinking Shimmer */
+    .thinking-row {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
+      gap: 10px;
+      font-size: 0.92rem;
       color: #c4b5fd;
-      cursor: pointer;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(168, 85, 247, 0.16);
-      margin-bottom: 10px;
+      font-weight: 600;
     }
-    .logs-pre {
-      margin: 0 0 12px;
-      background: #080514;
-      border: 1px solid rgba(139, 92, 246, 0.22);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      max-height: 170px;
-      overflow: auto;
-      white-space: pre-wrap;
-      word-break: break-word;
+    .sparkle {
+      display: inline-block;
+      font-size: 1.15rem;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: pulseOrb 1.2s ease-in-out infinite;
     }
-    .file-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .file-tab {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      cursor: pointer;
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(0.9) rotate(0deg); opacity: 0.6; }
+      50% { transform: scale(1.25) rotate(20deg); opacity: 1; }
     }
-    .file-tab.active {
-      border-color: #38bdf8;
-      color: #fff;
-      background: rgba(56, 189, 248, 0.14);
+    .typing-dots span {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin: 0 2px;
+      border-radius: 50%;
+      background: #a855f7;
+      animation: bounceDot 1.1s infinite ease-in-out;
     }
-    .code-box-wrap {
+    .typing-dots span:nth-child(2) { animation-delay: 0.18s; background: #38bdf8; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.36s; background: #ec4899; }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    /* Prose & Code Rendering */
+    .ai-prose { font-size: 0.94rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .code-card {
+      margin: 12px 0 4px;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
@@ -433,74 +426,95 @@ HTML_PAGE = """<!DOCTYPE html>
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 12px;
+      padding: 7px 12px;
       background: rgba(30, 20, 60, 0.85);
       border-bottom: 1px solid var(--border);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      color: #c4b5fd;
     }
     .code-pre {
       margin: 0;
-      padding: 14px;
-      max-height: 400px;
+      padding: 13px;
+      max-height: 380px;
       overflow: auto;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.5;
       color: #e2e8f0;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       white-space: pre;
     }
 
-    /* Bottom Composer */
-    .composer-wrap {
-      padding: 10px 18px 16px;
-      border-top: 1px solid rgba(168, 85, 247, 0.16);
+    /* Unified Project Files Bar */
+    .project-bar {
+      max-width: 860px;
+      margin: 0 auto 8px;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: rgba(15, 10, 34, 0.9);
+      border: 1px solid var(--border);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
+    .file-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .file-tab {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.77rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+    }
+    .file-tab:hover { border-color: #38bdf8; color: #fff; }
+
+    /* Composer */
+    .composer-wrap { padding: 8px 18px 16px; }
     .composer {
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--bg-input);
       border: 1px solid var(--border-glow);
       border-radius: 16px;
-      padding: 10px 12px;
+      padding: 10px 14px;
       box-shadow: 0 0 22px rgba(139, 92, 246, 0.18);
       display: flex;
-      flex-direction: column;
-      gap: 8px;
+      align-items: flex-end;
+      gap: 10px;
     }
     .composer textarea {
-      width: 100%;
+      flex: 1;
       background: transparent;
       border: none;
       color: var(--text);
       font-size: 0.96rem;
       font-family: inherit;
       resize: none;
-      min-height: 46px;
-      max-height: 180px;
+      min-height: 26px;
+      max-height: 170px;
       outline: none;
       line-height: 1.45;
-    }
-    .composer-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      padding: 4px 0;
     }
     .send-btn {
       background: var(--grad);
       color: #fff;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 9px 18px;
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
+      flex-shrink: 0;
       box-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
     }
     .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* Live Preview Modal */
+    /* Modal */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -536,12 +550,10 @@ HTML_PAGE = """<!DOCTYPE html>
     <div class="brand-left">
       <button class="menu-btn" onclick="toggleSidebar()" title="Menu">☰</button>
       <div class="brand-logo">Methyl</div>
-      <span class="pill" style="cursor:default; color:#c4b5fd;">AI Code Studio</span>
+      <span id="chatTitlePill" class="chat-title-pill">New Chat</span>
     </div>
     <div class="top-actions">
-      <span id="statusBadge" class="pill">idle</span>
-      <a class="pill" href="/debug/screenshot" target="_blank">Screenshot</a>
-      <button id="restartBtn" class="pill" onclick="restartServer()">Restart Server</button>
+      <button class="pill" onclick="switchUser()" title="Switch User Profile">👤 <span id="userLabel">default</span></button>
       <a id="downloadLink" class="pill grad" href="#" style="display:none;">Download ZIP</a>
     </div>
   </header>
@@ -550,24 +562,14 @@ HTML_PAGE = """<!DOCTYPE html>
     <aside id="sidebar" class="sidebar">
       <button class="new-chat-btn" onclick="newChat()">+ New Chat</button>
 
-      <div>
-        <div class="sec-label">Generation Mode</div>
-        <div class="mode-grid">
-          <button class="mode-chip active" data-mode="browser_fast" onclick="selectMode(this)">Fast 1-Shot</button>
-          <button class="mode-chip" data-mode="browser_persistent" onclick="selectMode(this)">Multi-File</button>
-          <button class="mode-chip" data-mode="demo" onclick="selectMode(this)">Demo Test</button>
-          <button class="mode-chip" data-mode="browser_cdp" onclick="selectMode(this)">Local CDP</button>
-        </div>
-      </div>
-
-      <div>
-        <div class="sec-label">Project Folder (Optional)</div>
-        <input id="projectName" class="side-input" type="text" placeholder="my_methyl_app" />
-      </div>
-
       <div style="display:flex; flex-direction:column; min-height:0; flex:1;">
-        <div class="sec-label">Recent Chats</div>
+        <div class="sec-label">Your Chats &amp; Projects</div>
         <div id="historyList" class="history-list"></div>
+      </div>
+
+      <div class="sync-card">
+        <span id="syncStatus">Storage: Local</span>
+        <span style="color:#a78bfa;">Unified Memory ✓</span>
       </div>
     </aside>
 
@@ -576,26 +578,33 @@ HTML_PAGE = """<!DOCTYPE html>
         <div id="welcomeHero" class="hero">
           <h1 class="hero-title">Hello, I'm Methyl</h1>
           <div class="hero-sub">
-            Colorful, clean, aur exact runnable code banwayein — ChatGPT &amp; Gemini style workspace, bina kisi API key ke.
+            Insaan ki tarah baat karein ya koi bhi colorful code banwayein — poori chat memory aur ek hi project folder ke saath.
           </div>
           <div class="starter-grid">
-            <div class="starter-card" onclick="useStarter('Ek colorful neon dark login & signup page bnao HTML CSS JS me smooth animations ke saath')">
-              <strong>Colorful Login UI</strong>
-              <span>Neon dark HTML/CSS/JS login + signup animations</span>
+            <div class="starter-card" onclick="useStarter('Hi Methyl! Kaise ho?')">
+              <strong>Friendly Chat</strong>
+              <span>Baat cheet karein ya koi bhi sawal poochein</span>
             </div>
-            <div class="starter-card" onclick="useStarter('Bermuda Triangle ke rahasya par ek After-Effects style zoom-in zoom-out animated Hindi story video canvas HTML me bnao')">
+            <div class="starter-card" onclick="useStarter('Ek colorful neon dark login page bnao HTML me smooth animations ke saath')">
+              <strong>Colorful Login UI</strong>
+              <span>Neon dark HTML/CSS/JS login + animations</span>
+            </div>
+            <div class="starter-card" onclick="useStarter('Bermuda Triangle ke rahasya par ek After-Effects style zoom-in zoom-out animated Hindi story video HTML canvas me bnao')">
               <strong>After-Effects Video Canvas</strong>
               <span>Zoom-in/out kinetic Hindi story scene in HTML</span>
             </div>
-            <div class="starter-card" onclick="useStarter('Ek complete Python FastAPI Todo REST API bnao SQLite aur clean endpoints ke saath')">
-              <strong>FastAPI Backend</strong>
-              <span>Python REST API with SQLite &amp; clean routes</span>
-            </div>
-            <div class="starter-card" onclick="useStarter('Ek modern crypto/analytics dashboard HTML me bnao charts aur dark glassmorphism UI ke saath')">
-              <strong>Analytics Dashboard</strong>
-              <span>Interactive colorful dark dashboard in HTML</span>
+            <div class="starter-card" onclick="useStarter('Maine abhi tak is chat me kya bola aur kaunse project par baat chal rahi hai?')">
+              <strong>Test Memory</strong>
+              <span>Check karein ki Methyl ko pichli baatein yaad hain</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div id="projectBar" class="project-bar">
+        <div class="file-tabs" id="projectFileTabs"></div>
+        <div style="display:flex; gap:8px;">
+          <button id="barPreviewBtn" class="pill" style="display:none;" onclick="previewProjectHtml()">▶ Live Preview</button>
         </div>
       </div>
 
@@ -603,13 +612,12 @@ HTML_PAGE = """<!DOCTYPE html>
         <div class="composer">
           <textarea
             id="prompt"
-            placeholder="Ask Methyl to build anything... (Enter to send, Shift+Enter for new line)"
+            rows="1"
+            placeholder="Message Methyl... (Enter to send, Shift+Enter for new line)"
+            oninput="autoGrow(this)"
             onkeydown="handleComposerKey(event)"
           ></textarea>
-          <div class="composer-foot">
-            <span id="modeLabel" style="font-size:0.78rem; color:#a78bfa;">Mode: Fast 1-Shot (Lowest RAM)</span>
-            <button id="startBtn" class="send-btn" onclick="startJob()">Generate ✨</button>
-          </div>
+          <button id="startBtn" class="send-btn" onclick="sendMessage()">Send ✨</button>
         </div>
       </div>
     </main>
@@ -618,7 +626,7 @@ HTML_PAGE = """<!DOCTYPE html>
   <div id="previewModal" class="modal-bg" onclick="if(event.target===this) closeHtmlModal()">
     <div class="modal-card">
       <div class="modal-head">
-        <strong id="modalTitle">Live HTML Preview</strong>
+        <strong id="modalTitle">Live Preview</strong>
         <button class="pill" onclick="closeHtmlModal()">Close ✕</button>
       </div>
       <iframe id="modalFrame" class="modal-frame" sandbox="allow-scripts"></iframe>
@@ -626,187 +634,328 @@ HTML_PAGE = """<!DOCTYPE html>
   </div>
 
   <script>
-    let currentMode = "browser_fast";
+    let currentUser = localStorage.getItem("methyl_user") || "akash";
+    let activeChatId = null;
     let activeJobId = null;
     let pollTimer = null;
-    let activeFiles = [];
-    let selectedFile = null;
-    let fileCache = {};
-    let logsExpanded = true;
+    let wordTimer = null;
+    let targetStreamText = "";
+    let displayedWords = 0;
+    let currentStreamingBubble = null;
+    let projectFilesCache = {};
+    let activeHtmlFile = null;
 
-    const MODE_NAMES = {
-      browser_fast: "Fast 1-Shot (Lowest RAM)",
-      browser_persistent: "Multi-File Architect",
-      demo: "Demo / Dry-Run Test",
-      browser_cdp: "Local Opera / Chrome CDP"
-    };
+    document.getElementById("userLabel").textContent = currentUser;
 
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("collapsed");
     }
 
-    function selectMode(btn) {
-      document.querySelectorAll(".mode-chip").forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
-      currentMode = btn.dataset.mode;
-      document.getElementById("modeLabel").textContent = "Mode: " + (MODE_NAMES[currentMode] || currentMode);
+    function autoGrow(el) {
+      el.style.height = "auto";
+      el.style.height = Math.min(el.scrollHeight, 170) + "px";
     }
 
     function useStarter(text) {
       const ta = document.getElementById("prompt");
       ta.value = text;
+      autoGrow(ta);
       ta.focus();
     }
 
     function handleComposerKey(e) {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        startJob();
+        sendMessage();
       }
     }
 
-    function setBadge(status) {
-      const b = document.getElementById("statusBadge");
-      b.textContent = status;
-      b.className = "pill " + status;
+    function switchUser() {
+      const next = prompt("Apna User ID / Name likhein (aapka saara data isi user me save hoga):", currentUser);
+      if (next && next.trim()) {
+        currentUser = next.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_");
+        localStorage.setItem("methyl_user", currentUser);
+        document.getElementById("userLabel").textContent = currentUser;
+        newChat();
+        refreshChatList();
+      }
     }
 
     function escapeHtml(str) {
       return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function saveHistory(jobId, promptText) {
-      const items = JSON.parse(localStorage.getItem("methyl_history") || "[]").filter((x) => x.jobId !== jobId);
-      items.unshift({ jobId, title: promptText.slice(0, 48), prompt: promptText });
-      localStorage.setItem("methyl_history", JSON.stringify(items.slice(0, 20)));
-      renderHistory();
+    function renderFormattedReply(rawText, containerEl) {
+      const parts = [];
+      const fenceRe = /```([a-zA-Z0-9_+-]*)\n([\\s\\S]*?)```/g;
+      let lastIdx = 0;
+      let match;
+      while ((match = fenceRe.exec(rawText)) !== null) {
+        if (match.index > lastIdx) {
+          parts.push({ type: "prose", text: rawText.slice(lastIdx, match.index) });
+        }
+        parts.push({ type: "code", lang: match[1] || "code", code: match[2] });
+        lastIdx = fenceRe.lastIndex;
+      }
+      if (lastIdx < rawText.length) {
+        const tail = rawText.slice(lastIdx);
+        const openFence = tail.match(/```([a-zA-Z0-9_+-]*)\n([\\s\\S]*)$/);
+        if (openFence) {
+          const before = tail.slice(0, openFence.index);
+          if (before) parts.push({ type: "prose", text: before });
+          parts.push({ type: "code", lang: openFence[1] || "code", code: openFence[2] });
+        } else {
+          parts.push({ type: "prose", text: tail });
+        }
+      }
+
+      containerEl.innerHTML = "";
+      parts.forEach((part) => {
+        if (part.type === "prose") {
+          const clean = part.text.trim();
+          if (!clean) return;
+          const div = document.createElement("div");
+          div.className = "ai-prose";
+          div.textContent = clean;
+          containerEl.appendChild(div);
+        } else {
+          const card = document.createElement("div");
+          card.className = "code-card";
+          const bar = document.createElement("div");
+          bar.className = "code-toolbar";
+          const title = document.createElement("span");
+          title.textContent = part.lang;
+          const copyBtn = document.createElement("button");
+          copyBtn.className = "pill";
+          copyBtn.style.padding = "3px 10px";
+          copyBtn.textContent = "Copy";
+          copyBtn.onclick = async () => {
+            await navigator.clipboard.writeText(part.code);
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => { copyBtn.textContent = "Copy"; }, 1200);
+          };
+          bar.appendChild(title);
+          bar.appendChild(copyBtn);
+          const pre = document.createElement("pre");
+          pre.className = "code-pre";
+          pre.textContent = part.code;
+          card.appendChild(bar);
+          card.appendChild(pre);
+          containerEl.appendChild(card);
+        }
+      });
     }
 
-    function renderHistory() {
-      const list = document.getElementById("historyList");
-      const items = JSON.parse(localStorage.getItem("methyl_history") || "[]");
-      list.innerHTML = "";
-      items.forEach((item) => {
-        const btn = document.createElement("button");
-        btn.className = "hist-item" + (item.jobId === activeJobId ? " active" : "");
-        btn.textContent = item.title;
-        btn.title = item.prompt;
-        btn.onclick = () => loadChat(item.jobId, item.prompt);
-        list.appendChild(btn);
-      });
+    function appendMessageBubble(role, content, timestamp = "") {
+      document.getElementById("welcomeHero").style.display = "none";
+      const scroll = document.getElementById("chatScroll");
+
+      const row = document.createElement("div");
+      row.className = "msg-row" + (role === "user" ? " user" : "");
+
+      if (role === "user") {
+        row.innerHTML = `
+          <div class="bubble-user">
+            <div>${escapeHtml(content)}</div>
+            ${timestamp ? `<div class="msg-meta">${escapeHtml(timestamp)}</div>` : ""}
+          </div>`;
+      } else {
+        row.innerHTML = `
+          <div class="avatar">M</div>
+          <div class="bubble-ai">
+            <div class="ai-content"></div>
+            ${timestamp ? `<div class="msg-meta">${escapeHtml(timestamp)}</div>` : ""}
+          </div>`;
+        renderFormattedReply(content, row.querySelector(".ai-content"));
+      }
+      scroll.appendChild(row);
+      scroll.scrollTop = scroll.scrollHeight;
+      return row;
+    }
+
+    function appendThinkingBubble() {
+      document.getElementById("welcomeHero").style.display = "none";
+      const scroll = document.getElementById("chatScroll");
+      const row = document.createElement("div");
+      row.className = "msg-row";
+      row.innerHTML = `
+        <div class="avatar">M</div>
+        <div class="bubble-ai">
+          <div class="thinking-row">
+            <span class="sparkle">✦</span>
+            <span>Methyl is thinking</span>
+            <span class="typing-dots"><span></span><span></span><span></span></span>
+          </div>
+          <div class="ai-content" style="margin-top:8px;"></div>
+        </div>`;
+      scroll.appendChild(row);
+      scroll.scrollTop = scroll.scrollHeight;
+      return row;
+    }
+
+    function startWordStreamer(bubbleRow) {
+      currentStreamingBubble = bubbleRow;
+      displayedWords = 0;
+      targetStreamText = "";
+      if (wordTimer) clearInterval(wordTimer);
+
+      wordTimer = setInterval(() => {
+        if (!currentStreamingBubble || !targetStreamText) return;
+        const words = targetStreamText.split(/(\\s+)/);
+        if (displayedWords >= words.length) return;
+        const step = Math.max(2, Math.ceil((words.length - displayedWords) / 8));
+        displayedWords = Math.min(words.length, displayedWords + step);
+        const slice = words.slice(0, displayedWords).join("");
+
+        const thinking = currentStreamingBubble.querySelector(".thinking-row");
+        if (thinking) thinking.style.display = "none";
+
+        const contentEl = currentStreamingBubble.querySelector(".ai-content");
+        renderFormattedReply(slice, contentEl);
+        const scroll = document.getElementById("chatScroll");
+        scroll.scrollTop = scroll.scrollHeight;
+      }, 30);
+    }
+
+    async function refreshChatList() {
+      try {
+        const res = await fetch(`/api/chats?user_id=${encodeURIComponent(currentUser)}`);
+        const data = await res.json();
+        const syncEl = document.getElementById("syncStatus");
+        syncEl.textContent = data.github_sync ? "GitHub Auto-Sync: ON ✓" : "Storage: Local Repo";
+
+        const list = document.getElementById("historyList");
+        list.innerHTML = "";
+        (data.chats || []).forEach((chat) => {
+          const btn = document.createElement("button");
+          btn.className = "hist-item" + (chat.chat_id === activeChatId ? " active" : "");
+          btn.textContent = chat.title || "New Chat";
+          btn.onclick = () => loadChat(chat.chat_id);
+          list.appendChild(btn);
+        });
+      } catch (e) {
+        console.error(e);
+      }
     }
 
     function newChat() {
       if (pollTimer) clearInterval(pollTimer);
+      if (wordTimer) clearInterval(wordTimer);
+      activeChatId = null;
       activeJobId = null;
-      activeFiles = [];
-      selectedFile = null;
-      fileCache = {};
-      setBadge("idle");
+      projectFilesCache = {};
+      activeHtmlFile = null;
+      document.getElementById("chatTitlePill").textContent = "New Chat";
       document.getElementById("downloadLink").style.display = "none";
+      document.getElementById("projectBar").style.display = "none";
       document.getElementById("startBtn").disabled = false;
       const scroll = document.getElementById("chatScroll");
       scroll.querySelectorAll(".msg-row").forEach((n) => n.remove());
       document.getElementById("welcomeHero").style.display = "block";
-      renderHistory();
+      refreshChatList();
     }
 
-    function renderConversationShell(promptText) {
-      document.getElementById("welcomeHero").style.display = "none";
+    async function loadChat(chatId) {
+      if (pollTimer) clearInterval(pollTimer);
+      if (wordTimer) clearInterval(wordTimer);
+      activeChatId = chatId;
       const scroll = document.getElementById("chatScroll");
       scroll.querySelectorAll(".msg-row").forEach((n) => n.remove());
 
-      const userRow = document.createElement("div");
-      userRow.className = "msg-row user";
-      userRow.innerHTML = `<div class="bubble-user">${escapeHtml(promptText)}</div>`;
-
-      const aiRow = document.createElement("div");
-      aiRow.className = "msg-row";
-      aiRow.innerHTML = `
-        <div class="avatar">M</div>
-        <div class="bubble-ai">
-          <div class="steps-toggle" onclick="toggleLogs()">
-            <span id="stepSummary">⚡ Methyl is working...</span>
-            <span id="toggleArrow">▾</span>
-          </div>
-          <pre id="logsBox" class="logs-pre">Starting job...</pre>
-          <div id="filesSection" style="display:none;">
-            <div id="fileTabs" class="file-tabs"></div>
-            <div class="code-box-wrap">
-              <div class="code-toolbar">
-                <strong id="codeFileName">file</strong>
-                <div style="display:flex; gap:8px;">
-                  <button id="liveRunBtn" class="pill" style="padding:4px 10px; display:none;" onclick="openHtmlModal()">▶ Live Preview</button>
-                  <button id="copyBtn" class="pill" style="padding:4px 10px;" onclick="copyActiveCode()">Copy Code</button>
-                </div>
-              </div>
-              <pre id="filePreview" class="code-pre"></pre>
-            </div>
-          </div>
-        </div>`;
-
-      scroll.appendChild(userRow);
-      scroll.appendChild(aiRow);
-      scroll.scrollTop = scroll.scrollHeight;
+      const res = await fetch(`/api/chats/${chatId}?user_id=${encodeURIComponent(currentUser)}`);
+      if (!res.ok) return;
+      const data = await res.json();
+      document.getElementById("chatTitlePill").textContent = data.title || "Chat";
+      (data.messages || []).forEach((m) => appendMessageBubble(m.role, m.content, m.timestamp || ""));
+      updateProjectFilesBar(data.files || []);
+      refreshChatList();
     }
 
-    function toggleLogs() {
-      logsExpanded = !logsExpanded;
-      const el = document.getElementById("logsBox");
-      const arrow = document.getElementById("toggleArrow");
-      if (el) el.style.display = logsExpanded ? "block" : "none";
-      if (arrow) arrow.textContent = logsExpanded ? "▾" : "▸";
-    }
-
-    async function loadChat(jobId, promptText) {
-      if (pollTimer) clearInterval(pollTimer);
-      activeJobId = jobId;
-      activeFiles = [];
-      selectedFile = null;
-      fileCache = {};
-      renderConversationShell(promptText);
-      renderHistory();
-      await pollJob();
-      if (document.getElementById("statusBadge").textContent === "running") {
-        pollTimer = setInterval(pollJob, 1200);
-      }
-    }
-
-    async function startJob() {
-      const promptEl = document.getElementById("prompt");
-      const prompt = promptEl.value.trim();
-      if (!prompt) {
-        promptEl.focus();
+    async function updateProjectFilesBar(files) {
+      const bar = document.getElementById("projectBar");
+      const dl = document.getElementById("downloadLink");
+      if (!activeChatId || !files || files.length === 0) {
+        bar.style.display = "none";
+        dl.style.display = "none";
         return;
       }
-      const projectName = document.getElementById("projectName").value.trim() || null;
+
+      bar.style.display = "flex";
+      dl.href = `/api/chats/${activeChatId}/download?user_id=${encodeURIComponent(currentUser)}`;
+      dl.style.display = "inline-flex";
+
+      const tabs = document.getElementById("projectFileTabs");
+      tabs.innerHTML = `<span style="font-size:0.78rem; color:#a78bfa;">Project Files:</span>`;
+      activeHtmlFile = files.find((f) => f.toLowerCase().endsWith(".html")) || null;
+      document.getElementById("barPreviewBtn").style.display = activeHtmlFile ? "inline-flex" : "none";
+
+      files.forEach((fp) => {
+        const btn = document.createElement("button");
+        btn.className = "file-tab";
+        btn.textContent = fp;
+        btn.onclick = () => openProjectFileModal(fp);
+        tabs.appendChild(btn);
+      });
+    }
+
+    async function openProjectFileModal(filePath) {
+      if (!activeChatId) return;
+      const res = await fetch(`/api/chats/${activeChatId}/file?user_id=${encodeURIComponent(currentUser)}&path=${encodeURIComponent(filePath)}`);
+      const data = await res.json();
+      projectFilesCache[filePath] = data.content || "";
+      if (filePath.toLowerCase().endsWith(".html")) {
+        document.getElementById("modalTitle").textContent = "Live Preview — " + filePath;
+        document.getElementById("modalFrame").srcdoc = projectFilesCache[filePath];
+        document.getElementById("previewModal").style.display = "flex";
+      } else {
+        await navigator.clipboard.writeText(projectFilesCache[filePath]);
+        alert(`Copied ${filePath} to clipboard!`);
+      }
+    }
+
+    async function previewProjectHtml() {
+      if (activeHtmlFile) await openProjectFileModal(activeHtmlFile);
+    }
+
+    function closeHtmlModal() {
+      document.getElementById("previewModal").style.display = "none";
+      document.getElementById("modalFrame").srcdoc = "";
+    }
+
+    async function sendMessage() {
+      const promptEl = document.getElementById("prompt");
+      const text = promptEl.value.trim();
+      if (!text) return;
 
       document.getElementById("startBtn").disabled = true;
-      document.getElementById("downloadLink").style.display = "none";
-      activeFiles = [];
-      selectedFile = null;
-      fileCache = {};
-      logsExpanded = true;
-      setBadge("running");
-      renderConversationShell(prompt);
+      promptEl.value = "";
+      autoGrow(promptEl);
+
+      appendMessageBubble("user", text, "just now");
+      const thinkingRow = appendThinkingBubble();
+      startWordStreamer(thinkingRow);
 
       try {
         const res = await fetch("/api/jobs", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt, project_name: projectName, mode: currentMode })
+          body: JSON.stringify({ prompt: text, user_id: currentUser, chat_id: activeChatId, mode: "chat" })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Request failed");
         activeJobId = data.job_id;
-        saveHistory(activeJobId, prompt);
-        promptEl.value = "";
+        activeChatId = data.chat_id;
+        document.getElementById("chatTitlePill").textContent = text.slice(0, 42);
+        refreshChatList();
+
         if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(pollJob, 800);
+        pollTimer = setInterval(pollJob, 450);
         pollJob();
       } catch (err) {
-        setBadge("failed");
-        document.getElementById("logsBox").textContent = "Error: " + err.message;
+        if (wordTimer) clearInterval(wordTimer);
+        const thinking = thinkingRow.querySelector(".thinking-row");
+        if (thinking) thinking.style.display = "none";
+        thinkingRow.querySelector(".ai-content").textContent = "Error: " + err.message;
         document.getElementById("startBtn").disabled = false;
       }
     }
@@ -817,137 +966,44 @@ HTML_PAGE = """<!DOCTYPE html>
         const res = await fetch(`/api/jobs/${activeJobId}`);
         if (res.status === 404) {
           clearInterval(pollTimer);
-          setBadge("failed");
+          if (wordTimer) clearInterval(wordTimer);
           document.getElementById("startBtn").disabled = false;
-          const logsEl = document.getElementById("logsBox");
-          if (logsEl) {
-            logsEl.textContent += "\\n[ERROR] Server restarted mid-job (Render 512MB RAM limit). Please retry.";
-            logsEl.scrollTop = logsEl.scrollHeight;
+          if (currentStreamingBubble) {
+            const thinking = currentStreamingBubble.querySelector(".thinking-row");
+            if (thinking) thinking.style.display = "none";
+            currentStreamingBubble.querySelector(".ai-content").textContent = "Connection reset — please send again.";
           }
           return;
         }
         const data = await res.json();
-        setBadge(data.status);
-
-        const logs = data.logs || [];
-        const logsEl = document.getElementById("logsBox");
-        if (logsEl) {
-          logsEl.textContent = logs.join("\\n") || "Waiting...";
-          logsEl.scrollTop = logsEl.scrollHeight;
-        }
-        const sumEl = document.getElementById("stepSummary");
-        if (sumEl && logs.length > 0) {
-          sumEl.textContent = logs[logs.length - 1].slice(0, 95);
-        }
-
-        const files = data.files || [];
-        if (files.length > 0) {
-          document.getElementById("filesSection").style.display = "block";
-          const dl = document.getElementById("downloadLink");
-          dl.href = `/api/jobs/${activeJobId}/download`;
-          dl.style.display = "inline-flex";
-
-          if (JSON.stringify(files) !== JSON.stringify(activeFiles)) {
-            activeFiles = files;
-            renderFileTabs(files);
-            if (!selectedFile || !files.includes(selectedFile)) {
-              await previewFile(files[0]);
-            }
-          }
-        } else if (data.stream_text) {
-          document.getElementById("filesSection").style.display = "block";
-          document.getElementById("codeFileName").textContent = "⚡ Live Streaming from Methyl...";
-          const preEl = document.getElementById("filePreview");
-          preEl.textContent = data.stream_text;
-          preEl.scrollTop = preEl.scrollHeight;
+        if (data.stream_text) {
+          targetStreamText = data.stream_text;
         }
 
         if (data.status === "completed" || data.status === "failed") {
           clearInterval(pollTimer);
+          if (wordTimer) clearInterval(wordTimer);
           document.getElementById("startBtn").disabled = false;
-          if (data.status === "completed" && sumEl) {
-            sumEl.textContent = `✅ Generated ${files.length} file(s) ready!`;
+
+          if (currentStreamingBubble) {
+            const thinking = currentStreamingBubble.querySelector(".thinking-row");
+            if (thinking) thinking.style.display = "none";
+            const finalBody = data.status === "completed"
+              ? (data.reply_text || data.stream_text || "Done.")
+              : ("Sorry, error aaya: " + (data.error || "Unknown error"));
+            renderFormattedReply(finalBody, currentStreamingBubble.querySelector(".ai-content"));
           }
+          if (data.files && data.files.length > 0) {
+            await updateProjectFilesBar(data.files);
+          }
+          refreshChatList();
         }
       } catch (err) {
         console.error(err);
       }
     }
 
-    function renderFileTabs(files) {
-      const tabs = document.getElementById("fileTabs");
-      tabs.innerHTML = "";
-      files.forEach((fp) => {
-        const btn = document.createElement("button");
-        btn.className = "file-tab" + (fp === selectedFile ? " active" : "");
-        btn.textContent = fp;
-        btn.onclick = () => previewFile(fp);
-        tabs.appendChild(btn);
-      });
-    }
-
-    async function previewFile(filePath) {
-      if (!activeJobId) return;
-      selectedFile = filePath;
-      renderFileTabs(activeFiles);
-      const res = await fetch(`/api/jobs/${activeJobId}/file?path=${encodeURIComponent(filePath)}`);
-      const data = await res.json();
-      const content = data.content || "";
-      fileCache[filePath] = content;
-      document.getElementById("codeFileName").textContent = filePath;
-      document.getElementById("filePreview").textContent = content;
-      const runBtn = document.getElementById("liveRunBtn");
-      runBtn.style.display = filePath.toLowerCase().endsWith(".html") ? "inline-flex" : "none";
-    }
-
-    async function copyActiveCode() {
-      if (!selectedFile) return;
-      const text = fileCache[selectedFile] || "";
-      await navigator.clipboard.writeText(text);
-      const btn = document.getElementById("copyBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = "Copy Code"; }, 1400);
-    }
-
-    function openHtmlModal() {
-      if (!selectedFile) return;
-      document.getElementById("modalTitle").textContent = "Live Preview — " + selectedFile;
-      document.getElementById("modalFrame").srcdoc = fileCache[selectedFile] || "";
-      document.getElementById("previewModal").style.display = "flex";
-    }
-
-    function closeHtmlModal() {
-      document.getElementById("previewModal").style.display = "none";
-      document.getElementById("modalFrame").srcdoc = "";
-    }
-
-    async function restartServer() {
-      const btn = document.getElementById("restartBtn");
-      btn.disabled = true;
-      btn.textContent = "Restarting...";
-      setBadge("running");
-      try {
-        await fetch("/api/server/restart", { method: "POST" });
-      } catch (e) {}
-
-      for (let i = 0; i < 20; i++) {
-        await new Promise((r) => setTimeout(r, 1000));
-        try {
-          const h = await fetch("/health");
-          if (h.ok) {
-            setBadge("idle");
-            btn.disabled = false;
-            btn.textContent = "Restart Server";
-            document.getElementById("startBtn").disabled = false;
-            return;
-          }
-        } catch (e) {}
-      }
-      btn.disabled = false;
-      btn.textContent = "Restart Server";
-    }
-
-    renderHistory();
+    refreshChatList();
   </script>
 </body>
 </html>
@@ -964,7 +1020,7 @@ def _append_log(job_id: str, message: str) -> None:
             _persist_job_locked(job)
 
 
-def _run_job_thread(job_id: str, req: JobRequest) -> None:
+def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) -> None:
     with JOBS_LOCK:
         JOBS[job_id].status = "running"
         _persist_job_locked(JOBS[job_id])
@@ -983,7 +1039,7 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
             if job_id in JOBS:
                 JOBS[job_id].stream_text = text
 
-    log(f"[JOB] Starting mode={req.mode}, project_name={req.project_name or '(auto)'}")
+    log(f"[JOB] Starting mode={req.mode}, user={user_id}, chat={chat_id}")
     try:
         if req.mode == "demo":
             client = DemoTestClient()
@@ -994,6 +1050,19 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
                 on_project_dir=set_project_dir,
             )
             project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
+            reply_text = f"Generated demo project in {project_dir.name}."
+        elif req.mode == "chat":
+            reply_text, _ = BROWSER_WORKER.run_chat_turn(
+                user_id=user_id,
+                chat_id=chat_id,
+                user_message=req.prompt,
+                storage=STORAGE,
+                github_sync=GITHUB_SYNC,
+                log_fn=log,
+                on_project_dir=set_project_dir,
+                on_stream_fn=on_stream,
+            )
+            project_dir = STORAGE.files_dir(user_id, chat_id)
         elif req.mode in ("browser_fast", "browser_persistent", "browser_cdp"):
             project_dir = BROWSER_WORKER.run_project(
                 prompt=req.prompt,
@@ -1003,11 +1072,13 @@ def _run_job_thread(job_id: str, req: JobRequest) -> None:
                 on_project_dir=set_project_dir,
                 on_stream_fn=on_stream,
             )
+            reply_text = f"Generated code in {project_dir.name}."
         else:
             raise ValueError(f"Unsupported mode: {req.mode}")
 
         with JOBS_LOCK:
             JOBS[job_id].project_dir = project_dir
+            JOBS[job_id].reply_text = reply_text
             JOBS[job_id].status = "completed"
             _persist_job_locked(JOBS[job_id])
         log("[JOB] Completed successfully.")
@@ -1034,7 +1105,6 @@ def health() -> dict[str, str]:
 
 @app.post("/api/server/restart")
 def restart_server() -> dict[str, bool]:
-    """Close browser and ask supervisor loop (docker/run.sh) to restart uvicorn cleanly."""
     def _do_restart() -> None:
         try:
             BROWSER_WORKER.close_browser()
@@ -1054,18 +1124,85 @@ def debug_screenshot() -> Response:
     return Response(content=shot_path.read_bytes(), media_type="image/png")
 
 
+@app.get("/api/chats")
+def list_user_chats(user_id: str = Query("default")) -> dict:
+    uid = sanitize_id(user_id, "default")
+    if GITHUB_SYNC.enabled and not STORAGE.list_chats(uid):
+        try:
+            GITHUB_SYNC.restore_user_data(STORAGE, uid)
+        except Exception:
+            pass
+    return {
+        "user_id": uid,
+        "github_sync": GITHUB_SYNC.enabled,
+        "chats": STORAGE.list_chats(uid),
+    }
+
+
+@app.get("/api/chats/{chat_id}")
+def get_user_chat(chat_id: str, user_id: str = Query("default")) -> dict:
+    uid = sanitize_id(user_id, "default")
+    chat = STORAGE.get_chat(uid, chat_id)
+    if chat is None:
+        raise HTTPException(status_code=404, detail="Chat not found")
+    return {
+        **chat,
+        "files": STORAGE.list_project_files(uid, chat_id),
+    }
+
+
+@app.get("/api/chats/{chat_id}/file")
+def read_chat_project_file(
+    chat_id: str,
+    user_id: str = Query("default"),
+    path: str = Query(...),
+) -> dict[str, str]:
+    uid = sanitize_id(user_id, "default")
+    try:
+        content = STORAGE.read_project_file(uid, chat_id, path)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if content is None:
+        raise HTTPException(status_code=404, detail="File not found")
+    return {"path": path, "content": content}
+
+
+@app.get("/api/chats/{chat_id}/download")
+def download_chat_zip(chat_id: str, user_id: str = Query("default")) -> StreamingResponse:
+    uid = sanitize_id(user_id, "default")
+    fdir = STORAGE.files_dir(uid, chat_id)
+    if not fdir.is_dir():
+        raise HTTPException(status_code=404, detail="Project not found")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for file_path in sorted(fdir.rglob("*")):
+            if file_path.is_file():
+                zf.write(file_path, arcname=str(file_path.relative_to(fdir)))
+    buf.seek(0)
+    return StreamingResponse(
+        buf,
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="methyl_{chat_id}.zip"'},
+    )
+
+
 @app.post("/api/jobs")
 def create_job(req: JobRequest) -> dict[str, str]:
     if not req.prompt.strip():
         raise HTTPException(status_code=400, detail="Prompt cannot be empty.")
+    uid = sanitize_id(req.user_id, "default")
+    cid = sanitize_id(req.chat_id or uuid.uuid4().hex[:10], "chat")
+    if req.mode == "chat":
+        STORAGE.get_or_create_chat(uid, cid, title=req.prompt.strip()[:52])
+
     job_id = uuid.uuid4().hex[:10]
     with JOBS_LOCK:
-        JOBS[job_id] = JobState(job_id=job_id)
+        JOBS[job_id] = JobState(job_id=job_id, user_id=uid, chat_id=cid)
         _persist_job_locked(JOBS[job_id])
 
-    thread = threading.Thread(target=_run_job_thread, args=(job_id, req), daemon=True)
+    thread = threading.Thread(target=_run_job_thread, args=(job_id, req, uid, cid), daemon=True)
     thread.start()
-    return {"job_id": job_id}
+    return {"job_id": job_id, "chat_id": cid}
 
 
 @app.get("/api/jobs/{job_id}")
@@ -1082,9 +1219,11 @@ def get_job(job_id: str) -> dict:
         )
     return {
         "job_id": job.job_id,
+        "chat_id": job.chat_id,
         "status": job.status,
         "logs": list(job.logs),
         "stream_text": job.stream_text,
+        "reply_text": job.reply_text,
         "error": job.error,
         "files": files,
     }

@@ -208,6 +208,42 @@ def parse_multi_file_response(raw_text: str) -> list[tuple[str, str]]:
     return []
 
 
+def extract_chat_reply_and_files(raw_text: str) -> tuple[str, list[tuple[str, str]]]:
+    """Keep conversational prose for chat display and extract any fenced code blocks as files."""
+    reply = raw_text.strip()
+    if "```" not in reply:
+        return reply, []
+
+    pattern = re.compile(
+        r"(?:^|\n)\s*(?:#+\s*|\*\*)?FILE:\s*`?([^\n`*]+?)`?\s*\*?\*?\s*\n+```([a-zA-Z0-9_+-]*)\n(.*?)```",
+        flags=re.DOTALL,
+    )
+    files: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for match in pattern.finditer(reply):
+        rel_path = match.group(1).strip().strip("`\"'")
+        code = match.group(3).rstrip() + "\n"
+        if rel_path and rel_path not in seen and code.strip():
+            seen.add(rel_path)
+            files.append((rel_path, code))
+
+    if not files:
+        block_re = re.compile(r"```([a-zA-Z0-9_+-]*)\n(.*?)```", flags=re.DOTALL)
+        for idx, m in enumerate(block_re.finditer(reply), start=1):
+            lang = m.group(1).strip().lower()
+            code = m.group(2).rstrip() + "\n"
+            if not code.strip():
+                continue
+            default_name = LANG_DEFAULT_FILENAME.get(lang, f"snippet_{idx}.txt")
+            if default_name in seen:
+                stem, dot, ext = default_name.partition(".")
+                default_name = f"{stem}_{idx}{dot}{ext}"
+            seen.add(default_name)
+            files.append((default_name, code))
+
+    return reply, files
+
+
 def summarize_code_file(rel_path: str, code: str, max_chars: int = 900) -> str:
     """Create a compact interface summary (classes/functions/exports) for downstream prompts."""
     if rel_path.endswith(".py"):

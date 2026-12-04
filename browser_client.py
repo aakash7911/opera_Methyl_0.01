@@ -218,12 +218,13 @@ class GeminiBrowserClient:
                         "--disable-component-update",
                         "--disable-domain-reliability",
                         "--disable-site-isolation-trials",
-                        "--disable-features=IsolateOrigins,site-per-process,BackForwardCache,AudioServiceOutOfProcess,Translate,OptimizationHints,MediaRouter",
+                        "--disable-features=IsolateOrigins,site-per-process,BackForwardCache,AudioServiceOutOfProcess,Translate,OptimizationHints,MediaRouter,PaintHolding,LazyFrameLoading",
                         "--enable-low-end-device-mode",
                         "--disable-gl-drawing-for-tests",
                         "--disable-canvas-aa",
                         "--disable-2d-canvas-clip-aa",
                         "--disable-smooth-scrolling",
+                        "--disable-spellchecking",
                         "--mute-audio",
                         "--no-first-run",
                         "--renderer-process-limit=1",
@@ -231,7 +232,7 @@ class GeminiBrowserClient:
                         "--blink-settings=imagesEnabled=false",
                         "--disk-cache-size=1",
                         "--media-cache-size=1",
-                        "--js-flags=--max-old-space-size=96 --optimize-for-size",
+                        "--js-flags=--max-old-space-size=80 --optimize-for-size",
                     ]
                 )
 
@@ -284,6 +285,8 @@ class GeminiBrowserClient:
 
         blocked_hosts = (
             "ogs.google.com",
+            "apis.google.com",
+            "www.gstatic.com/og",
             "fonts.googleapis.com",
             "fonts.gstatic.com",
             "www.googletagmanager.com",
@@ -297,7 +300,7 @@ class GeminiBrowserClient:
                 route.abort()
                 return
             url = req.url or ""
-            if any(h in url for h in blocked_hosts):
+            if url.endswith(".svg") or any(h in url for h in blocked_hosts):
                 route.abort()
                 return
             route.continue_()
@@ -678,7 +681,7 @@ class GeminiBrowserClient:
             return 0
 
     def _extract_fast_stream_preview(self) -> str:
-        """Lightweight single-call innerText read for live UI streaming without DOM tree walks."""
+        """Zero-layout textContent read for live UI streaming without Blink CSS reflow."""
         try:
             return (
                 self.page.evaluate(
@@ -688,7 +691,7 @@ class GeminiBrowserClient:
                             if (els.length > 0) {
                                 const root = els[els.length - 1];
                                 const target = root.querySelector("message-content.model-response-text, message-content, .markdown") || root;
-                                return target.innerText || target.textContent || "";
+                                return target.textContent || "";
                             }
                         }
                         return "";

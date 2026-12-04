@@ -26,6 +26,12 @@ class TestWebUI(unittest.TestCase):
         self.assertIn("Methyl", home.text)
         self.assertIn("Hello, I'm Methyl", home.text)
         self.assertNotIn("vncFrame", home.text)
+        self.assertNotIn("logsBox", home.text)
+        self.assertNotIn("Restart Server", home.text)
+
+        chats_res = self.client.get("/api/chats", params={"user_id": "test_user"})
+        self.assertEqual(chats_res.status_code, 200)
+        self.assertEqual(chats_res.json()["user_id"], "test_user")
 
     def test_demo_job_flow_preview_and_zip_download(self) -> None:
         res = self.client.post(

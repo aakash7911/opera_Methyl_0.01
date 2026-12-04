@@ -151,3 +151,74 @@ class BrowserWorker:
             raise RuntimeError("Browser worker failed after auto-restart.")
 
         return self._submit(_op)
+
+    def run_chat_turn(
+        self,
+        user_id: str,
+        chat_id: str,
+        user_message: str,
+        storage,
+        github_sync,
+        log_fn: Callable[[str], None],
+        on_project_dir: Callable[[Path], None] | None = None,
+        on_stream_fn: Callable[[str], None] | None = None,
+    ) -> tuple[str, list[str]]:
+        """Run one conversational chat+code turn inside the dedicated Playwright worker."""
+
+        def _op() -> tuple[str, list[str]]:
+            cfg = WorkflowConfig()
+            for attempt in (1, 2):
+                if self._client is None:
+                    client = GeminiBrowserClient(
+                        config=cfg,
+                        mode="persistent",
+                        interactive=False,
+                        log_fn=log_fn,
+                        on_stream_fn=on_stream_fn,
+                    )
+                    client.connect()
+                    self._client = client
+                else:
+                    self._client.log_fn = log_fn
+                    self._client.on_stream_fn = on_stream_fn
+
+                try:
+                    self._client.ensure_ready()
+                    workflow = CodeGenerationWorkflow(
+                        client=self._client,
+                        config=self._client.config,
+                        log_fn=log_fn,
+                        on_project_dir=on_project_dir,
+                    )
+                    return workflow.run_chat_turn(
+                        user_id=user_id,
+                        chat_id=chat_id,
+                        user_message=user_message,
+                        storage=storage,
+                        github_sync=github_sync,
+                    )
+                except Exception as exc:
+                    msg = str(exc).lower()
+                    is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
+                    is_transient_gemini = "something went wrong" in msg or "try your request again" in msg
+                    if attempt == 1 and (is_browser_crash or is_transient_gemini):
+                        log_fn(f"[AUTO-RETRY] {exc}. Retrying cleanly in 2s...")
+                        if self._client is not None:
+                            try:
+                                self._client.close()
+                            except Exception:
+                                pass
+                            self._client = None
+                        gc.collect()
+                        time.sleep(2.0)
+                        continue
+                    raise
+                finally:
+                    if self._client is not None and self._client.config.headless:
+                        log_fn("[MEMORY] Closing headless Chromium to free RAM...")
+                        self._client.close()
+                        self._client = None
+                        gc.collect()
+            raise RuntimeError("Chat worker failed after auto-retry.")
+
+        return self._submit(_op)
