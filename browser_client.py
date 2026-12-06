@@ -407,30 +407,17 @@ class GeminiBrowserClient:
                 self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
 
     def new_chat(self) -> None:
-        """Reset browser memory completely on Linux headless, or open a fresh chat tab."""
-        if self.config.headless and sys.platform.startswith("linux") and self.mode == "persistent":
-            self.log_fn("[MEMORY] Restarting Chromium between prompts to keep RAM under 512MB...")
-            self.close()
-            gc.collect()
-            self.connect()
-            self.ensure_ready()
-            return
-
-        if self.config.headless:
-            self.page.goto("about:blank", wait_until="domcontentloaded", timeout=15_000)
-            time.sleep(0.2)
+        """Reset conversation cleanly inside the open Gemini tab without restarting Chromium."""
+        if "gemini.google.com" not in (self.page.url or ""):
             self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
             self.ensure_ready()
             return
 
-        btn = self._find_first_visible(NEW_CHAT_SELECTORS, timeout_ms=2500)
+        btn = self._find_first_visible(NEW_CHAT_SELECTORS, timeout_ms=1200)
         if btn is not None:
             btn.click()
-            time.sleep(1.2)
-            if self._find_first_visible(INPUT_SELECTORS, timeout_ms=5000) is not None:
-                return
-        self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
-        self.ensure_ready()
+            time.sleep(0.25)
+            self._find_first_visible(INPUT_SELECTORS, timeout_ms=2000)
 
     def screenshot_bytes(self) -> bytes:
         """Capture PNG bytes of the current browser page for diagnostics."""
@@ -510,55 +497,67 @@ class GeminiBrowserClient:
         return self._wait_for_response(before_count)
 
     def _fill_rich_input(self, input_loc: Locator, text: str) -> None:
-        input_loc.click()
-        if (input_loc.inner_text() or "").strip():
+        """Instant single-shot paste into Gemini's editor with keyboard fallback."""
+        current_val = 0
+        try:
+            input_loc.click()
+            current_val = int(
+                input_loc.evaluate(
+                    """(el, value) => {
+                        el.focus();
+                        if (el.tagName && el.tagName.toLowerCase() === 'textarea') {
+                            el.value = value;
+                            el.dispatchEvent(new Event('input', { bubbles: true }));
+                            return (el.value || '').trim().length;
+                        }
+                        if ((el.innerText || '').trim().length > 0) {
+                            const sel = window.getSelection();
+                            const range = document.createRange();
+                            range.selectNodeContents(el);
+                            sel.removeAllRanges();
+                            sel.addRange(range);
+                        }
+                        document.execCommand('insertText', false, value);
+                        if (!(el.innerText || '').trim()) {
+                            el.innerText = value;
+                            el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText' }));
+                        }
+                        return (el.innerText || '').trim().length;
+                    }""",
+                    text,
+                    timeout=5000,
+                )
+                or 0
+            )
+        except Exception:
+            current_val = 0
+
+        if current_val == 0:
+            self.log_fn("[BROWSER] Instant paste empty, falling back to keyboard insert_text...")
+            input_loc.click()
             self.page.keyboard.press("ControlOrMeta+a")
             self.page.keyboard.press("Backspace")
-
-        # Insert large prompts in 1500-char chunks so CDP never stalls on huge inputs
-        for i in range(0, len(text), 1500):
-            self.page.keyboard.insert_text(text[i : i + 1500])
-        time.sleep(0.08)
-
-        try:
-            current_val = (input_loc.inner_text() or "").strip()
-        except Exception:
-            current_val = ""
-
-        if not current_val:
-            self.log_fn("[BROWSER] insert_text empty, trying DOM input fallback...")
-            input_loc.evaluate(
-                """(el, value) => {
-                    el.focus();
-                    if (el.tagName && el.tagName.toLowerCase() === 'textarea') {
-                        el.value = value;
-                        el.dispatchEvent(new Event('input', { bubbles: true }));
-                        return;
-                    }
-                    el.innerText = value;
-                    el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText' }));
-                }""",
-                text,
-                timeout=5000,
-            )
+            for i in range(0, len(text), 1500):
+                self.page.keyboard.insert_text(text[i : i + 1500])
+            time.sleep(0.05)
             try:
-                current_val = (input_loc.inner_text() or "").strip()
+                current_val = len((input_loc.inner_text() or "").strip())
             except Exception:
-                current_val = ""
+                current_val = 0
 
-        self.log_fn(f"[BROWSER] Editor verified ({len(current_val)} chars inside prompt box).")
+        self.log_fn(f"[BROWSER] Pasted prompt ({current_val} chars) into Gemini box.")
 
     def _submit_prompt(self, input_loc: Locator) -> None:
-        deadline = time.monotonic() + 3.0
+        deadline = time.monotonic() + 2.5
         while time.monotonic() < deadline:
-            send_btn = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=400)
+            send_btn = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=250)
             if send_btn is not None:
                 aria_disabled = (send_btn.get_attribute("aria-disabled") or "").lower()
                 if send_btn.is_enabled() and aria_disabled != "true":
                     send_btn.click()
                     self.log_fn("[BROWSER] Clicked Send button. Waiting for Gemini...")
                     return
-            time.sleep(0.2)
+            time.sleep(0.1)
 
         # Fallback: Enter key inside prompt input
         input_loc.press("Enter")

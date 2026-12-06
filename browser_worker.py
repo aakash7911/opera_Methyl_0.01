@@ -88,7 +88,7 @@ class BrowserWorker:
         return self._submit(_op)
 
     def warmup(self) -> None:
-        """Pre-launch and warm Chromium on Gemini so the first message sends immediately."""
+        """Pre-launch and park Chromium permanently on Gemini so messages paste immediately."""
 
         def _op() -> None:
             if self._client is not None:
@@ -101,9 +101,10 @@ class BrowserWorker:
                 log_fn=lambda msg: print(f"[WARMUP] {msg}", flush=True),
             )
             client.connect()
+            client.ensure_ready()
             self._client = client
             self._turns_in_browser = 0
-            print("[WARMUP] Chromium pre-warmed and ready!", flush=True)
+            print("[WARMUP] Chromium parked on Gemini and ready for instant paste!", flush=True)
 
         try:
             self._submit(_op)
@@ -174,10 +175,14 @@ class BrowserWorker:
                     raise
                 finally:
                     if self._client is not None and self._client.config.headless:
-                        log_fn("[MEMORY] Closing headless Chromium to free RAM...")
-                        self._client.close()
-                        self._client = None
-                        gc.collect()
+                        ram_mb = self._client.current_ram_mb()
+                        if ram_mb is not None and ram_mb >= 455.0:
+                            log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 455MB, resetting Chromium...")
+                            self._client.close()
+                            self._client = None
+                            gc.collect()
+                        else:
+                            log_fn(f"[PARKED] Staying on Gemini ({f'ram={ram_mb:.0f}MB' if ram_mb else 'ram=n/a'}) for instant next prompt.")
             raise RuntimeError("Browser worker failed after auto-restart.")
 
         return self._submit(_op)
@@ -214,9 +219,12 @@ class BrowserWorker:
                 else:
                     self._client.log_fn = log_fn
                     self._client.on_stream_fn = on_stream_fn
-                    if self._active_chat_id != chat_id or self._turns_in_browser >= 3:
-                        self._client.page.goto("about:blank", wait_until="domcontentloaded", timeout=10_000)
+                    if "gemini.google.com" not in (self._client.page.url or ""):
                         self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+                        self._turns_in_browser = 0
+                    elif self._turns_in_browser >= 12:
+                        # Cleanly start a fresh in-page Gemini chat after 12 turns without leaving Google
+                        self._client.new_chat()
                         self._turns_in_browser = 0
                 self._active_chat_id = chat_id
 
@@ -263,16 +271,16 @@ class BrowserWorker:
                         continue
                     raise
                 finally:
-                    # Keep Chromium warm across turns for fast replies while RAM < 370MB
+                    # Keep Chromium parked permanently on Google Gemini unless RAM nears Render 512MB ceiling
                     if self._client is not None and self._client.config.headless:
                         ram_mb = self._client.current_ram_mb()
-                        if ram_mb is not None and ram_mb >= 370.0:
-                            log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 370MB, closing Chromium to free memory...")
+                        if ram_mb is not None and ram_mb >= 455.0:
+                            log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 455MB, restarting Chromium to stay safe...")
                             self._client.close()
                             self._client = None
                             gc.collect()
                         else:
-                            log_fn(f"[FAST] Keeping browser warm (ram={f'{ram_mb:.0f}MB' if ram_mb else 'n/a'}) for instant next reply.")
+                            log_fn(f"[PARKED] Browser stayed on Gemini (ram={f'{ram_mb:.0f}MB' if ram_mb else 'n/a'}) — instant paste/copy ready.")
             raise RuntimeError("Chat worker failed after auto-retry.")
 
         return self._submit(_op)
