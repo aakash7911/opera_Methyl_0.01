@@ -299,10 +299,13 @@ class GeminiBrowserClient:
 
         def _handle_route(route) -> None:
             req = route.request
+            url = req.url or ""
+            if url.startswith(("blob:", "data:")):
+                route.continue_()
+                return
             if req.resource_type in ("image", "media", "font", "manifest", "ping"):
                 route.abort()
                 return
-            url = req.url or ""
             if any(h in url for h in blocked_hosts):
                 route.abort()
                 return
@@ -439,8 +442,55 @@ class GeminiBrowserClient:
         except Exception:
             pass
 
-    def ask(self, prompt: str) -> str:
-        """Send a prompt to Gemini and wait for the complete response text."""
+    def _try_attach_images(self, image_paths: list[Path]) -> bool:
+        """Attempt to attach local photos inside Gemini prompt box when supported by the session."""
+        existing_paths = [str(p) for p in image_paths if p.exists()]
+        if not existing_paths:
+            return False
+        try:
+            file_inputs = self.page.locator('input[type="file"]')
+            if file_inputs.count() == 0:
+                upload_btn = self._find_first_visible(
+                    [
+                        'button[aria-label*="Upload" i]',
+                        'button[aria-label*="Add files" i]',
+                        'button[mattooltip*="Add files" i]',
+                        'button[aria-label*="Insert image" i]',
+                    ],
+                    timeout_ms=600,
+                )
+                if upload_btn is not None:
+                    upload_btn.click()
+                    time.sleep(0.25)
+                    if self._detect_sign_in_wall():
+                        try:
+                            self.page.keyboard.press("Escape")
+                        except Exception:
+                            pass
+                        self.log_fn("[BROWSER] Guest mode upload blocked by Google login; using Methyl local analysis + editor.")
+                        return False
+
+            if self.page.locator('input[type="file"]').count() == 0:
+                self.log_fn("[BROWSER] No Gemini file input in current session; using Methyl local analysis + editor.")
+                return False
+
+            self.page.locator('input[type="file"]').first.set_input_files(existing_paths)
+            time.sleep(0.6)
+            if self._detect_sign_in_wall():
+                try:
+                    self.page.keyboard.press("Escape")
+                except Exception:
+                    pass
+                self.log_fn("[BROWSER] Gemini requested sign-in for file upload; using Methyl local analysis + editor.")
+                return False
+            self.log_fn(f"[BROWSER] Attached {len(existing_paths)} photo(s) directly into Gemini.")
+            return True
+        except Exception as exc:
+            self.log_fn(f"[BROWSER] Native image attach skipped ({exc}); using Methyl local analysis + editor.")
+            return False
+
+    def ask(self, prompt: str, image_paths: list[Path] | None = None) -> str:
+        """Send a prompt (and optional images) to Gemini and wait for the complete response text."""
         input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=2500)
         if input_loc is None:
             self.ensure_ready()
@@ -448,6 +498,9 @@ class GeminiBrowserClient:
         if input_loc is None:
             self._save_debug_screenshot()
             raise GeminiBrowserError("Gemini prompt input box was not found on the page.")
+
+        if image_paths:
+            self._try_attach_images(image_paths)
 
         before_count = self._response_count()
         self.log_fn(f"[BROWSER] Sending prompt ({len(prompt)} chars)...")

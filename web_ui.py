@@ -2,26 +2,29 @@
 
 from __future__ import annotations
 
+import base64
 import io
 import json
 import os
 import signal
 import threading
 import traceback
+import urllib.parse
 import uuid
 import zipfile
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import HTMLResponse, Response, StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from api_client import DemoTestClient
 from browser_worker import BrowserWorker
 from code_utils import resolve_safe_path
 from config import WorkflowConfig
+from document_utils import guess_mime_type
 from github_sync import GitHubRepoSync
 from storage import UserProjectStorage, sanitize_id
 from workflow import CodeGenerationWorkflow
@@ -43,11 +46,18 @@ app = FastAPI(title="Methyl — AI Code Studio", version="1.0.0", lifespan=_life
 
 
 class JobRequest(BaseModel):
-    prompt: str
+    prompt: str = ""
     user_id: str = "default"
     chat_id: str | None = None
     project_name: str | None = None
     mode: str = "chat"  # chat | demo | browser_fast | browser_persistent | browser_cdp
+    attachments: list[str] = Field(default_factory=list)
+
+
+class SaveEditedImageRequest(BaseModel):
+    user_id: str = "default"
+    filename: str = "studio_edit.png"
+    data_url: str
 
 
 @dataclass
@@ -60,6 +70,7 @@ class JobState:
     stream_text: str = ""
     reply_text: str = ""
     project_dir: Path | None = None
+    output_attachments: list[dict] = field(default_factory=list)
     error: str | None = None
 
 
@@ -79,6 +90,7 @@ def _persist_job_locked(job: JobState) -> None:
             "logs": job.logs,
             "reply_text": job.reply_text,
             "project_dir": str(job.project_dir) if job.project_dir else None,
+            "output_attachments": job.output_attachments,
             "error": job.error,
         }
         (JOB_STORE_DIR / f"{job.job_id}.json").write_text(json.dumps(payload), encoding="utf-8")
@@ -104,6 +116,7 @@ def _get_job_or_load(job_id: str) -> JobState | None:
             logs=raw.get("logs", []),
             reply_text=raw.get("reply_text", ""),
             project_dir=Path(raw["project_dir"]) if raw.get("project_dir") else None,
+            output_attachments=raw.get("output_attachments", []),
             error=raw.get("error"),
         )
     except Exception:
@@ -494,9 +507,9 @@ HTML_PAGE = """<!DOCTYPE html>
     }
     .file-tab:hover { border-color: #38bdf8; color: #fff; }
 
-    /* Composer */
+    /* Composer & Attachments */
     .composer-wrap { padding: 8px 18px 16px; }
-    .composer {
+    .composer-shell {
       max-width: 860px;
       margin: 0 auto;
       background: var(--bg-input);
@@ -505,9 +518,74 @@ HTML_PAGE = """<!DOCTYPE html>
       padding: 10px 14px;
       box-shadow: 0 0 22px rgba(139, 92, 246, 0.18);
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .chat-main.drag-over {
+      border-color: #38bdf8;
+      box-shadow: inset 0 0 36px rgba(56, 189, 248, 0.16);
+    }
+    .pending-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+    }
+    .pending-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(24, 17, 48, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      color: #e9d5ff;
+      max-width: 240px;
+    }
+    .pending-chip img {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .pending-chip span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chip-remove {
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0 2px;
+      line-height: 1;
+    }
+    .chip-remove:hover { color: #f472b6; }
+    .composer {
+      display: flex;
       align-items: flex-end;
       gap: 10px;
     }
+    .attach-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(139, 92, 246, 0.14);
+      color: #e9d5ff;
+      cursor: pointer;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .attach-btn:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.18); }
     .composer textarea {
       flex: 1;
       background: transparent;
@@ -535,6 +613,106 @@ HTML_PAGE = """<!DOCTYPE html>
       box-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
     }
     .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Attachment Previews inside Bubbles */
+    .att-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .att-img-card {
+      background: rgba(10, 6, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 260px;
+    }
+    .att-img-card img {
+      max-width: 246px;
+      max-height: 220px;
+      border-radius: 8px;
+      object-fit: contain;
+      cursor: pointer;
+      background: #05030d;
+    }
+    .att-img-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .att-doc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(14, 9, 32, 0.85);
+      color: #c4b5fd;
+      font-size: 0.78rem;
+      text-decoration: none;
+    }
+    .att-doc-pill:hover { border-color: #38bdf8; color: #fff; }
+
+    /* Interactive Photo Studio Modal */
+    .studio-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      min-height: 0;
+    }
+    @media (max-width: 760px) {
+      .studio-body { grid-template-columns: 1fr; overflow-y: auto; }
+    }
+    .studio-canvas-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: #060311;
+      overflow: auto;
+    }
+    .studio-canvas-wrap canvas {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.65);
+    }
+    .studio-controls {
+      padding: 14px;
+      border-left: 1px solid var(--border);
+      background: rgba(16, 11, 34, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+    }
+    .studio-ctrl label {
+      display: flex;
+      justify-content: space-between;
+      color: #c4b5fd;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .studio-ctrl input[type="range"] { width: 100%; accent-color: #a855f7; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .studio-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      color: var(--text);
+      font-size: 0.82rem;
+    }
 
     /* Modal */
     .modal-bg {
@@ -595,29 +773,29 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
     </aside>
 
-    <main class="chat-main">
+    <main id="chatMain" class="chat-main" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDropFiles(event)">
       <div id="chatScroll" class="chat-scroll">
         <div id="welcomeHero" class="hero">
           <h1 class="hero-title">Hello, I'm Methyl</h1>
           <div class="hero-sub">
-            Insaan ki tarah baat karein ya koi bhi colorful code banwayein — poori chat memory aur ek hi project folder ke saath.
+            Baat karein, photo bhejkar edit karwayein, PDF/DOC/code read karwayein ya koi bhi project banwayein — poori memory ke saath.
           </div>
           <div class="starter-grid">
             <div class="starter-card" onclick="useStarter('Hi Methyl! Kaise ho?')">
               <strong>Friendly Chat</strong>
-              <span>Baat cheet karein ya koi bhi sawal poochein</span>
+              <span>Insaan ki tarah baat cheet ya koi bhi sawal poochein</span>
+            </div>
+            <div class="starter-card" onclick="document.getElementById('fileInput').click()">
+              <strong>Send Photo &amp; Edit</strong>
+              <span>Photo bhejein: B&amp;W, blur, sharpen, crop, text, Neon frame ya Studio Edit</span>
+            </div>
+            <div class="starter-card" onclick="document.getElementById('fileInput').click()">
+              <strong>Read PDF / Docs / Code</strong>
+              <span>PDF, Word (.docx), CSV, TXT, JSON ya code file samjhein &amp; summarize karein</span>
             </div>
             <div class="starter-card" onclick="useStarter('Ek colorful neon dark login page bnao HTML me smooth animations ke saath')">
-              <strong>Colorful Login UI</strong>
-              <span>Neon dark HTML/CSS/JS login + animations</span>
-            </div>
-            <div class="starter-card" onclick="useStarter('Bermuda Triangle ke rahasya par ek After-Effects style zoom-in zoom-out animated Hindi story video HTML canvas me bnao')">
-              <strong>After-Effects Video Canvas</strong>
-              <span>Zoom-in/out kinetic Hindi story scene in HTML</span>
-            </div>
-            <div class="starter-card" onclick="useStarter('Maine abhi tak is chat me kya bola aur kaunse project par baat chal rahi hai?')">
-              <strong>Test Memory</strong>
-              <span>Check karein ki Methyl ko pichli baatein yaad hain</span>
+              <strong>Colorful Code Studio</strong>
+              <span>HTML/CSS/Python/React projects + Live Preview</span>
             </div>
           </div>
         </div>
@@ -631,15 +809,28 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
 
       <div class="composer-wrap">
-        <div class="composer">
-          <textarea
-            id="prompt"
-            rows="1"
-            placeholder="Message Methyl... (Enter to send, Shift+Enter for new line)"
-            oninput="autoGrow(this)"
-            onkeydown="handleComposerKey(event)"
-          ></textarea>
-          <button id="startBtn" class="send-btn" onclick="sendMessage()">Send ✨</button>
+        <div class="composer-shell">
+          <div id="pendingBar" class="pending-bar"></div>
+          <div class="composer">
+            <input
+              id="fileInput"
+              type="file"
+              multiple
+              accept="image/*,.pdf,.docx,.txt,.md,.csv,.json,.py,.js,.ts,.tsx,.jsx,.html,.css,.xml,.yaml,.yml,.sql,.log"
+              style="display:none;"
+              onchange="handleFileSelect(this.files)"
+            />
+            <button class="attach-btn" onclick="document.getElementById('fileInput').click()" title="Attach Photo, PDF, Word, or Code file">+</button>
+            <textarea
+              id="prompt"
+              rows="1"
+              placeholder="Message Methyl, paste/drop photo or PDF... (Enter to send)"
+              oninput="autoGrow(this)"
+              onkeydown="handleComposerKey(event)"
+              onpaste="handleComposerPaste(event)"
+            ></textarea>
+            <button id="startBtn" class="send-btn" onclick="sendMessage()">Send ✨</button>
+          </div>
         </div>
       </div>
     </main>
@@ -655,6 +846,61 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
+  <div id="studioModal" class="modal-bg" onclick="if(event.target===this) closeStudioModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="studioTitle">Methyl Photo Studio</strong>
+        <div style="display:flex; gap:8px;">
+          <button class="pill" onclick="downloadStudioImage()">⬇ Download</button>
+          <button class="pill grad" onclick="saveStudioImageToChat()">💾 Save to Chat</button>
+          <button class="pill" onclick="closeStudioModal()">Close ✕</button>
+        </div>
+      </div>
+      <div class="studio-body">
+        <div class="studio-canvas-wrap">
+          <canvas id="studioCanvas"></canvas>
+        </div>
+        <div class="studio-controls">
+          <div class="preset-row">
+            <button class="pill" onclick="applyStudioPreset('reset')">Reset</button>
+            <button class="pill" onclick="applyStudioPreset('bw')">B&amp;W</button>
+            <button class="pill" onclick="applyStudioPreset('vintage')">Vintage</button>
+            <button class="pill" onclick="applyStudioPreset('pop')">Neon Pop</button>
+            <button class="pill" onclick="applyStudioPreset('warm')">Warm</button>
+          </div>
+          <div class="studio-ctrl">
+            <label><span>Brightness</span><span id="valBright">100%</span></label>
+            <input id="rngBright" type="range" min="40" max="200" value="100" oninput="renderStudio()" />
+          </div>
+          <div class="studio-ctrl">
+            <label><span>Contrast</span><span id="valContrast">100%</span></label>
+            <input id="rngContrast" type="range" min="40" max="220" value="100" oninput="renderStudio()" />
+          </div>
+          <div class="studio-ctrl">
+            <label><span>Saturation</span><span id="valSat">100%</span></label>
+            <input id="rngSat" type="range" min="0" max="220" value="100" oninput="renderStudio()" />
+          </div>
+          <div class="studio-ctrl">
+            <label><span>Blur</span><span id="valBlur">0px</span></label>
+            <input id="rngBlur" type="range" min="0" max="14" value="0" step="0.5" oninput="renderStudio()" />
+          </div>
+          <div class="studio-ctrl">
+            <label><span>Sepia</span><span id="valSepia">0%</span></label>
+            <input id="rngSepia" type="range" min="0" max="100" value="0" oninput="renderStudio()" />
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="pill" onclick="rotateStudio(90)">↻ Rotate 90°</button>
+            <button class="pill" onclick="flipStudio()">⇄ Flip H</button>
+          </div>
+          <div class="studio-ctrl">
+            <label><span>Text Overlay</span></label>
+            <input id="studioText" class="studio-input" type="text" placeholder="Photo par text likhein..." oninput="renderStudio()" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     let currentUser = localStorage.getItem("methyl_user") || "akash";
     let activeChatId = null;
@@ -666,6 +912,8 @@ HTML_PAGE = """<!DOCTYPE html>
     let currentStreamingBubble = null;
     let projectFilesCache = {};
     let activeHtmlFile = null;
+    let pendingAttachments = [];
+    let studioState = { img: null, name: "photo.png", rotate: 0, flipH: false };
 
     document.getElementById("userLabel").textContent = currentUser;
 
@@ -704,7 +952,158 @@ HTML_PAGE = """<!DOCTYPE html>
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function ensureChatId() {
+      if (!activeChatId) {
+        activeChatId = "chat_" + Math.random().toString(16).slice(2, 10);
+      }
+      return activeChatId;
+    }
+
+    function attachmentUrl(chatId, name) {
+      return `/api/chats/${encodeURIComponent(chatId)}/attachment?user_id=${encodeURIComponent(currentUser)}&path=${encodeURIComponent(name)}`;
+    }
+
+    function renderPendingBar() {
+      const bar = document.getElementById("pendingBar");
+      bar.innerHTML = "";
+      if (pendingAttachments.length === 0) {
+        bar.style.display = "none";
+        return;
+      }
+      bar.style.display = "flex";
+      pendingAttachments.forEach((att, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "pending-chip";
+        if (att.kind === "image") {
+          const im = document.createElement("img");
+          im.src = att.url;
+          im.alt = att.name;
+          chip.appendChild(im);
+        } else {
+          const icon = document.createElement("span");
+          icon.textContent = "📄";
+          chip.appendChild(icon);
+        }
+        const label = document.createElement("span");
+        label.textContent = att.name;
+        label.title = att.summary || att.name;
+        const rm = document.createElement("button");
+        rm.className = "chip-remove";
+        rm.textContent = "✕";
+        rm.onclick = () => {
+          pendingAttachments.splice(idx, 1);
+          renderPendingBar();
+        };
+        chip.appendChild(label);
+        chip.appendChild(rm);
+        bar.appendChild(chip);
+      });
+    }
+
+    async function uploadFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const cid = ensureChatId();
+      const form = new FormData();
+      form.append("user_id", currentUser);
+      files.forEach((f) => form.append("files", f));
+      try {
+        const res = await fetch(`/api/chats/${encodeURIComponent(cid)}/upload`, { method: "POST", body: form });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Upload failed");
+        (data.attachments || []).forEach((att) => pendingAttachments.push(att));
+        renderPendingBar();
+        refreshChatList();
+      } catch (err) {
+        alert("Upload error: " + err.message);
+      } finally {
+        document.getElementById("fileInput").value = "";
+      }
+    }
+
+    function handleFileSelect(files) {
+      uploadFiles(files);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      document.getElementById("chatMain").classList.add("drag-over");
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      document.getElementById("chatMain").classList.remove("drag-over");
+    }
+
+    function handleDropFiles(e) {
+      e.preventDefault();
+      document.getElementById("chatMain").classList.remove("drag-over");
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+        uploadFiles(e.dataTransfer.files);
+      }
+    }
+
+    function handleComposerPaste(e) {
+      const items = (e.clipboardData && e.clipboardData.items) || [];
+      const files = [];
+      for (const item of items) {
+        if (item.kind === "file") {
+          const f = item.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length) {
+        e.preventDefault();
+        uploadFiles(files);
+      }
+    }
+
+    function buildAttachmentStrip(attachments, chatId) {
+      if (!attachments || !attachments.length) return null;
+      const strip = document.createElement("div");
+      strip.className = "att-strip";
+      const cid = chatId || activeChatId;
+      attachments.forEach((att) => {
+        const url = att.url || (cid ? attachmentUrl(cid, att.name) : "");
+        if (att.kind === "image" && url) {
+          const card = document.createElement("div");
+          card.className = "att-img-card";
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = att.name;
+          img.onclick = () => openPhotoStudio(url, att.name);
+          const actions = document.createElement("div");
+          actions.className = "att-img-actions";
+          const editBtn = document.createElement("button");
+          editBtn.className = "pill";
+          editBtn.style.padding = "3px 8px";
+          editBtn.textContent = "🎨 Studio";
+          editBtn.onclick = () => openPhotoStudio(url, att.name);
+          const dl = document.createElement("a");
+          dl.className = "pill";
+          dl.style.padding = "3px 8px";
+          dl.href = url;
+          dl.download = att.name;
+          dl.textContent = "⬇";
+          actions.appendChild(editBtn);
+          actions.appendChild(dl);
+          card.appendChild(img);
+          card.appendChild(actions);
+          strip.appendChild(card);
+        } else {
+          const pill = document.createElement("a");
+          pill.className = "att-doc-pill";
+          pill.href = url || "#";
+          pill.target = "_blank";
+          pill.title = att.summary || att.name;
+          pill.textContent = "📄 " + att.name;
+          strip.appendChild(pill);
+        }
+      });
+      return strip;
     }
 
     function renderFormattedReply(rawText, containerEl) {
@@ -768,7 +1167,7 @@ HTML_PAGE = """<!DOCTYPE html>
       });
     }
 
-    function appendMessageBubble(role, content, timestamp = "") {
+    function appendMessageBubble(role, content, timestamp = "", attachments = []) {
       document.getElementById("welcomeHero").style.display = "none";
       const scroll = document.getElementById("chatScroll");
 
@@ -778,6 +1177,8 @@ HTML_PAGE = """<!DOCTYPE html>
       if (role === "user") {
         const meta = timestamp ? `<div class="msg-meta">${escapeHtml(timestamp)}</div>` : "";
         row.innerHTML = `<div class="bubble-user"><div class="user-text">${escapeHtml(content)}</div>${meta}</div>`;
+        const strip = buildAttachmentStrip(attachments, activeChatId);
+        if (strip) row.querySelector(".bubble-user").insertBefore(strip, row.querySelector(".msg-meta"));
       } else {
         row.innerHTML = `
           <div class="avatar">M</div>
@@ -786,6 +1187,8 @@ HTML_PAGE = """<!DOCTYPE html>
             ${timestamp ? `<div class="msg-meta">${escapeHtml(timestamp)}</div>` : ""}
           </div>`;
         renderFormattedReply(content, row.querySelector(".ai-content"));
+        const strip = buildAttachmentStrip(attachments, activeChatId);
+        if (strip) row.querySelector(".bubble-ai").insertBefore(strip, row.querySelector(".msg-meta"));
       }
       scroll.appendChild(row);
       scroll.scrollTop = scroll.scrollHeight;
@@ -864,6 +1267,8 @@ HTML_PAGE = """<!DOCTYPE html>
       activeJobId = null;
       projectFilesCache = {};
       activeHtmlFile = null;
+      pendingAttachments = [];
+      renderPendingBar();
       document.getElementById("chatTitlePill").textContent = "New Chat";
       document.getElementById("downloadLink").style.display = "none";
       document.getElementById("projectBar").style.display = "none";
@@ -878,6 +1283,8 @@ HTML_PAGE = """<!DOCTYPE html>
       if (pollTimer) clearInterval(pollTimer);
       if (wordTimer) clearInterval(wordTimer);
       activeChatId = chatId;
+      pendingAttachments = [];
+      renderPendingBar();
       const scroll = document.getElementById("chatScroll");
       scroll.querySelectorAll(".msg-row").forEach((n) => n.remove());
 
@@ -885,7 +1292,7 @@ HTML_PAGE = """<!DOCTYPE html>
       if (!res.ok) return;
       const data = await res.json();
       document.getElementById("chatTitlePill").textContent = data.title || "Chat";
-      (data.messages || []).forEach((m) => appendMessageBubble(m.role, m.content, m.timestamp || ""));
+      (data.messages || []).forEach((m) => appendMessageBubble(m.role, m.content, m.timestamp || "", m.attachments || []));
       updateProjectFilesBar(data.files || []);
       refreshChatList();
     }
@@ -941,16 +1348,146 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById("modalFrame").srcdoc = "";
     }
 
+    function openPhotoStudio(url, name) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        studioState = { img, name: name || "photo.png", rotate: 0, flipH: false };
+        document.getElementById("studioTitle").textContent = "Photo Studio — " + studioState.name;
+        document.getElementById("studioText").value = "";
+        applyStudioPreset("reset");
+        document.getElementById("studioModal").style.display = "flex";
+      };
+      img.src = url;
+    }
+
+    function closeStudioModal() {
+      document.getElementById("studioModal").style.display = "none";
+    }
+
+    function applyStudioPreset(preset) {
+      let b = 100, c = 100, s = 100, bl = 0, sp = 0;
+      if (preset === "bw") { s = 0; c = 120; }
+      else if (preset === "vintage") { sp = 65; c = 110; b = 105; s = 85; }
+      else if (preset === "pop") { s = 155; c = 125; b = 108; }
+      else if (preset === "warm") { sp = 25; s = 125; b = 106; }
+      document.getElementById("rngBright").value = b;
+      document.getElementById("rngContrast").value = c;
+      document.getElementById("rngSat").value = s;
+      document.getElementById("rngBlur").value = bl;
+      document.getElementById("rngSepia").value = sp;
+      if (preset === "reset") {
+        studioState.rotate = 0;
+        studioState.flipH = false;
+      }
+      renderStudio();
+    }
+
+    function rotateStudio(deg) {
+      studioState.rotate = (studioState.rotate + deg) % 360;
+      renderStudio();
+    }
+
+    function flipStudio() {
+      studioState.flipH = !studioState.flipH;
+      renderStudio();
+    }
+
+    function renderStudio() {
+      if (!studioState.img) return;
+      const b = document.getElementById("rngBright").value;
+      const c = document.getElementById("rngContrast").value;
+      const s = document.getElementById("rngSat").value;
+      const bl = document.getElementById("rngBlur").value;
+      const sp = document.getElementById("rngSepia").value;
+      document.getElementById("valBright").textContent = b + "%";
+      document.getElementById("valContrast").textContent = c + "%";
+      document.getElementById("valSat").textContent = s + "%";
+      document.getElementById("valBlur").textContent = bl + "px";
+      document.getElementById("valSepia").textContent = sp + "%";
+
+      const img = studioState.img;
+      const canvas = document.getElementById("studioCanvas");
+      const maxEdge = 1400;
+      const scale = Math.min(1, maxEdge / Math.max(img.width, img.height));
+      const dw = Math.max(1, Math.round(img.width * scale));
+      const dh = Math.max(1, Math.round(img.height * scale));
+      const rad = (studioState.rotate * Math.PI) / 180;
+      const swap = studioState.rotate === 90 || studioState.rotate === 270;
+      canvas.width = swap ? dh : dw;
+      canvas.height = swap ? dw : dh;
+
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) blur(${bl}px) sepia(${sp}%)`;
+      ctx.translate(canvas.width / 2, canvas.height / 2);
+      ctx.rotate(rad);
+      ctx.scale(studioState.flipH ? -1 : 1, 1);
+      ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
+
+      const overlay = document.getElementById("studioText").value.trim();
+      if (overlay) {
+        const fSize = Math.max(22, Math.round(canvas.width / 16));
+        ctx.save();
+        ctx.font = `700 ${fSize}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        ctx.fillText(overlay, canvas.width / 2 + 2, canvas.height - Math.max(20, fSize) + 2);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(overlay, canvas.width / 2, canvas.height - Math.max(20, fSize));
+        ctx.restore();
+      }
+    }
+
+    function downloadStudioImage() {
+      const canvas = document.getElementById("studioCanvas");
+      const a = document.createElement("a");
+      a.download = "studio_" + (studioState.name || "photo.png").replace(/\\.[^.]+$/, "") + ".png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    }
+
+    async function saveStudioImageToChat() {
+      if (!studioState.img) return;
+      const cid = ensureChatId();
+      const canvas = document.getElementById("studioCanvas");
+      const dataUrl = canvas.toDataURL("image/png");
+      const fname = "studio_" + (studioState.name || "photo.png").replace(/\\.[^.]+$/, "") + ".png";
+      try {
+        const res = await fetch(`/api/chats/${encodeURIComponent(cid)}/save-edited-image`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: currentUser, filename: fname, data_url: dataUrl })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Save failed");
+        pendingAttachments.push(data.attachment);
+        renderPendingBar();
+        appendMessageBubble("assistant", `Saved edited photo: ${data.attachment.name}`, "just now", [data.attachment]);
+        closeStudioModal();
+      } catch (err) {
+        alert("Save failed: " + err.message);
+      }
+    }
+
     async function sendMessage() {
       const promptEl = document.getElementById("prompt");
-      const text = promptEl.value.trim();
-      if (!text) return;
+      let text = promptEl.value.trim();
+      const attached = pendingAttachments.slice();
+      if (!text && attached.length === 0) return;
+      if (!text && attached.length > 0) {
+        text = "Is attached photo/document ko padhkar aur samajhkar batao.";
+      }
 
       document.getElementById("startBtn").disabled = true;
       promptEl.value = "";
       autoGrow(promptEl);
+      pendingAttachments = [];
+      renderPendingBar();
 
-      appendMessageBubble("user", text, "just now");
+      appendMessageBubble("user", text, "just now", attached);
       const thinkingRow = appendThinkingBubble();
       startWordStreamer(thinkingRow);
 
@@ -958,7 +1495,13 @@ HTML_PAGE = """<!DOCTYPE html>
         const res = await fetch("/api/jobs", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ prompt: text, user_id: currentUser, chat_id: activeChatId, mode: "chat" })
+          body: JSON.stringify({
+            prompt: text,
+            user_id: currentUser,
+            chat_id: activeChatId,
+            mode: "chat",
+            attachments: attached.map((a) => a.name)
+          })
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.detail || "Request failed");
@@ -1011,6 +1554,10 @@ HTML_PAGE = """<!DOCTYPE html>
               ? (data.reply_text || data.stream_text || "Done.")
               : ("Sorry, error aaya: " + (data.error || "Unknown error"));
             renderFormattedReply(finalBody, currentStreamingBubble.querySelector(".ai-content"));
+            if (data.output_attachments && data.output_attachments.length > 0) {
+              const strip = buildAttachmentStrip(data.output_attachments, activeChatId);
+              if (strip) currentStreamingBubble.querySelector(".bubble-ai").appendChild(strip);
+            }
           }
           if (data.files && data.files.length > 0) {
             await updateProjectFilesBar(data.files);
@@ -1058,6 +1605,12 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
             if job_id in JOBS:
                 JOBS[job_id].stream_text = text
 
+    def on_attachments(atts: list[dict]) -> None:
+        with JOBS_LOCK:
+            if job_id in JOBS:
+                JOBS[job_id].output_attachments = list(atts)
+                _persist_job_locked(JOBS[job_id])
+
     log(f"[JOB] Starting mode={req.mode}, user={user_id}, chat={chat_id}")
     try:
         if req.mode == "demo":
@@ -1080,6 +1633,8 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
                 log_fn=log,
                 on_project_dir=set_project_dir,
                 on_stream_fn=on_stream,
+                attachment_names=req.attachments,
+                on_attachments=on_attachments,
             )
             project_dir = STORAGE.files_dir(user_id, chat_id)
         elif req.mode in ("browser_fast", "browser_persistent", "browser_cdp"):
@@ -1205,14 +1760,98 @@ def download_chat_zip(chat_id: str, user_id: str = Query("default")) -> Streamin
     )
 
 
+MAX_UPLOAD_BYTES = 12 * 1024 * 1024
+
+
+@app.post("/api/chats/{chat_id}/upload")
+async def upload_chat_attachments(
+    chat_id: str,
+    user_id: str = Form("default"),
+    files: list[UploadFile] = File(...),
+) -> dict:
+    uid = sanitize_id(user_id, "default")
+    cid = sanitize_id(chat_id, "chat")
+    STORAGE.get_or_create_chat(uid, cid, title="Attachment Chat")
+    saved: list[dict] = []
+    for up in files:
+        raw_bytes = await up.read()
+        if not raw_bytes:
+            continue
+        if len(raw_bytes) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code=413, detail=f"{up.filename} exceeds 12MB limit.")
+        rec = STORAGE.save_attachment(uid, cid, up.filename or "upload.bin", raw_bytes, source="upload")
+        rec["url"] = (
+            f"/api/chats/{urllib.parse.quote(cid)}/attachment"
+            f"?user_id={urllib.parse.quote(uid)}&path={urllib.parse.quote(rec['name'])}"
+        )
+        saved.append(rec)
+    if saved and GITHUB_SYNC.enabled:
+        GITHUB_SYNC.sync_chat_async(STORAGE, uid, cid)
+    return {"chat_id": cid, "attachments": saved}
+
+
+@app.get("/api/chats/{chat_id}/attachment")
+def read_chat_attachment(
+    chat_id: str,
+    user_id: str = Query("default"),
+    path: str = Query(...),
+) -> Response:
+    uid = sanitize_id(user_id, "default")
+    cid = sanitize_id(chat_id, "chat")
+    try:
+        target = STORAGE.resolve_attachment_path(uid, cid, path)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    if target is None:
+        raise HTTPException(status_code=404, detail="Attachment not found")
+
+    mime = guess_mime_type(target.name)
+    # Serve HTML/SVG as attachment to prevent stored script execution on same origin
+    disposition = "attachment" if target.suffix.lower() in (".html", ".htm", ".svg") else "inline"
+    return Response(
+        content=target.read_bytes(),
+        media_type=mime,
+        headers={"Content-Disposition": f'{disposition}; filename="{target.name}"'},
+    )
+
+
+@app.post("/api/chats/{chat_id}/save-edited-image")
+def save_studio_edited_image(chat_id: str, req: SaveEditedImageRequest) -> dict:
+    uid = sanitize_id(req.user_id, "default")
+    cid = sanitize_id(chat_id, "chat")
+    raw_url = (req.data_url or "").strip()
+    if "," not in raw_url or not raw_url.startswith("data:image/"):
+        raise HTTPException(status_code=400, detail="Invalid image data URL.")
+    b64_part = raw_url.split(",", 1)[1]
+    try:
+        img_bytes = base64.b64decode(b64_part)
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail="Invalid base64 image payload.") from exc
+    if len(img_bytes) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Edited image exceeds 12MB limit.")
+    STORAGE.get_or_create_chat(uid, cid, title="Photo Studio")
+    rec = STORAGE.save_attachment(uid, cid, req.filename or "studio_edit.png", img_bytes, source="studio")
+    rec["url"] = (
+        f"/api/chats/{urllib.parse.quote(cid)}/attachment"
+        f"?user_id={urllib.parse.quote(uid)}&path={urllib.parse.quote(rec['name'])}"
+    )
+    if GITHUB_SYNC.enabled:
+        GITHUB_SYNC.sync_chat_async(STORAGE, uid, cid)
+    return {"chat_id": cid, "attachment": rec}
+
+
 @app.post("/api/jobs")
 def create_job(req: JobRequest) -> dict[str, str]:
-    if not req.prompt.strip():
+    prompt_text = (req.prompt or "").strip()
+    if not prompt_text and not req.attachments:
         raise HTTPException(status_code=400, detail="Prompt cannot be empty.")
+    if not prompt_text and req.attachments:
+        prompt_text = "Is attached photo/document ko padhkar aur samajhkar batao."
+        req.prompt = prompt_text
     uid = sanitize_id(req.user_id, "default")
     cid = sanitize_id(req.chat_id or uuid.uuid4().hex[:10], "chat")
     if req.mode == "chat":
-        STORAGE.get_or_create_chat(uid, cid, title=req.prompt.strip()[:52])
+        STORAGE.get_or_create_chat(uid, cid, title=prompt_text[:52])
 
     job_id = uuid.uuid4().hex[:10]
     with JOBS_LOCK:
@@ -1243,6 +1882,7 @@ def get_job(job_id: str) -> dict:
         "logs": list(job.logs),
         "stream_text": job.stream_text,
         "reply_text": job.reply_text,
+        "output_attachments": list(job.output_attachments),
         "error": job.error,
         "files": files,
     }

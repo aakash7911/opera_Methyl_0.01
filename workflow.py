@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -20,6 +21,7 @@ from code_utils import (
     summarize_code_file,
 )
 from config import WorkflowConfig
+from image_editor import apply_image_edits, extract_image_edit_blocks, parse_direct_edit_ops
 
 
 ARCHITECT_PROMPT_TEMPLATE = """You are a principal software architect. Design a complete, clean, production-grade codebase for the following user request.
@@ -182,6 +184,16 @@ class CodeGenerationWorkflow:
         self._log("\n[DONE] Fast code generation complete!")
         return project_dir
 
+    def _ask_client(self, prompt: str, image_paths: list[Path] | None = None) -> str:
+        if image_paths:
+            try:
+                sig = inspect.signature(self.client.ask)
+                if "image_paths" in sig.parameters:
+                    return self.client.ask(prompt, image_paths=image_paths)
+            except (TypeError, ValueError):
+                pass
+        return self.client.ask(prompt)
+
     def run_chat_turn(
         self,
         user_id: str,
@@ -189,30 +201,99 @@ class CodeGenerationWorkflow:
         user_message: str,
         storage,
         github_sync=None,
+        attachment_names: list[str] | None = None,
     ) -> tuple[str, list[str]]:
-        """Run one conversational turn with memory, saving any generated code into the chat's single project."""
-        storage.get_or_create_chat(user_id, chat_id, title=user_message.strip()[:52])
-        prompt = storage.build_memory_prompt(user_id, chat_id, user_message)
+        """Run one conversational turn with memory, attachments, photo editing, and unified project storage."""
+        storage.get_or_create_chat(user_id, chat_id, title=user_message.strip()[:52] or "Attachment Chat")
 
-        raw = self.client.ask(prompt)
+        all_att_records = {a.get("name"): a for a in storage.list_attachments(user_id, chat_id)}
+        user_attachments: list[dict] = []
+        image_paths: list[Path] = []
+        for raw_name in attachment_names or []:
+            clean_name = Path(raw_name).name
+            resolved = storage.resolve_attachment_path(user_id, chat_id, clean_name)
+            if resolved is not None:
+                rec = all_att_records.get(clean_name) or storage.register_attachment_file(
+                    user_id, chat_id, resolved, source="upload"
+                )
+                user_attachments.append({k: v for k, v in rec.items() if k != "extracted_text"})
+                if rec.get("kind") == "image":
+                    image_paths.append(resolved)
+
+        # If no photo attached in this turn, find the latest image in the chat in case user says "is photo ko..."
+        latest_chat_image: Path | None = image_paths[-1] if image_paths else None
+        if latest_chat_image is None:
+            for rec in reversed(list(all_att_records.values())):
+                if rec.get("kind") == "image":
+                    cand = storage.resolve_attachment_path(user_id, chat_id, rec["name"])
+                    if cand is not None:
+                        latest_chat_image = cand
+                        break
+
+        prompt = storage.build_memory_prompt(
+            user_id,
+            chat_id,
+            user_message,
+            current_attachment_names=attachment_names,
+        )
+
+        raw = self._ask_client(prompt, image_paths=image_paths or None)
         turns = 0
         while has_unclosed_fence(raw) and turns < self.config.max_continuations_per_file:
             turns += 1
             tail = "\n".join(raw.splitlines()[-8:])
-            cont = self.client.ask(
+            cont = self._ask_client(
                 CONTINUATION_PROMPT_TEMPLATE.format(file_path="response", tail_snippet=tail)
             )
             raw = raw.rstrip() + "\n" + cont.lstrip()
 
-        reply_text, parsed_files = extract_chat_reply_and_files(raw)
+        raw_no_img_tags, edit_requests = extract_image_edit_blocks(raw)
+        reply_text, parsed_files = extract_chat_reply_and_files(raw_no_img_tags)
+
         saved_files: list[str] = []
         if parsed_files:
             saved_files = storage.save_code_files(user_id, chat_id, parsed_files)
             if self._on_project_dir is not None:
                 self._on_project_dir(storage.files_dir(user_id, chat_id))
 
-        storage.append_message(user_id, chat_id, role="user", content=user_message)
-        storage.append_message(user_id, chat_id, role="assistant", content=reply_text, files=saved_files)
+        # Apply image edits if requested by Gemini OR directly parsed from user's edit instruction
+        output_attachments: list[dict] = []
+        if not edit_requests and latest_chat_image is not None:
+            fallback_ops = parse_direct_edit_ops(user_message)
+            if fallback_ops:
+                edit_requests = [(latest_chat_image.name, fallback_ops)]
+
+        if edit_requests:
+            adir = storage.attachments_dir(user_id, chat_id)
+            edit_notes: list[str] = []
+            for target_name, ops in edit_requests:
+                src = storage.resolve_attachment_path(user_id, chat_id, target_name) or latest_chat_image
+                if src is None or not src.exists():
+                    continue
+                edited_path, applied = apply_image_edits(src, adir, ops)
+                rec = storage.register_attachment_file(user_id, chat_id, edited_path, source="edited")
+                output_attachments.append(rec)
+                edit_notes.append(f"{edited_path.name} ({', '.join(applied)})")
+            if edit_notes:
+                note_line = "Photo edit ready: " + "; ".join(edit_notes)
+                reply_text = f"{reply_text}\n\n{note_line}".strip() if reply_text else note_line
+
+        self.last_output_attachments = output_attachments  # exposed cleanly without breaking tuple return
+        storage.append_message(
+            user_id,
+            chat_id,
+            role="user",
+            content=user_message,
+            attachments=user_attachments or None,
+        )
+        storage.append_message(
+            user_id,
+            chat_id,
+            role="assistant",
+            content=reply_text,
+            files=saved_files,
+            attachments=output_attachments or None,
+        )
         if github_sync is not None:
             github_sync.sync_chat_async(storage, user_id, chat_id)
         return reply_text, saved_files

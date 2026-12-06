@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import io
 import re
 import shutil
@@ -10,10 +11,13 @@ import tempfile
 import time
 import unittest
 import zipfile
+from pathlib import Path
 
 from fastapi.testclient import TestClient
+from PIL import Image
 
 import web_ui
+from storage import UserProjectStorage
 
 
 class TestWebUI(unittest.TestCase):
@@ -84,6 +88,47 @@ class TestWebUI(unittest.TestCase):
             self.assertIn("main.py", names)
             self.assertIn("utils.py", names)
             self.assertIn("README.md", names)
+
+    def test_attachment_upload_fetch_and_studio_save(self) -> None:
+        orig_storage = web_ui.STORAGE
+        with tempfile.TemporaryDirectory() as tmp:
+            web_ui.STORAGE = UserProjectStorage(root=Path(tmp))
+            try:
+                img_buf = io.BytesIO()
+                Image.new("RGB", (64, 64), color=(56, 189, 248)).save(img_buf, format="PNG")
+                img_bytes = img_buf.getvalue()
+
+                up = self.client.post(
+                    "/api/chats/c_media/upload",
+                    data={"user_id": "akash"},
+                    files=[
+                        ("files", ("avatar.png", img_bytes, "image/png")),
+                        ("files", ("notes.txt", b"Important invoice #9942 total 500 USD", "text/plain")),
+                    ],
+                )
+                self.assertEqual(up.status_code, 200)
+                atts = up.json()["attachments"]
+                self.assertEqual(len(atts), 2)
+                self.assertEqual(atts[0]["kind"], "image")
+                self.assertEqual(atts[1]["kind"], "document")
+
+                fetched = self.client.get(atts[0]["url"])
+                self.assertEqual(fetched.status_code, 200)
+                self.assertEqual(fetched.content, img_bytes)
+
+                b64_img = base64.b64encode(img_bytes).decode("ascii")
+                saved = self.client.post(
+                    "/api/chats/c_media/save-edited-image",
+                    json={
+                        "user_id": "akash",
+                        "filename": "studio_avatar.png",
+                        "data_url": f"data:image/png;base64,{b64_img}",
+                    },
+                )
+                self.assertEqual(saved.status_code, 200)
+                self.assertEqual(saved.json()["attachment"]["source"], "studio")
+            finally:
+                web_ui.STORAGE = orig_storage
 
 
 if __name__ == "__main__":

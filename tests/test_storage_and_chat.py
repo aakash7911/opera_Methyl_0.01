@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import io
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
+
+from PIL import Image
 
 from code_utils import extract_chat_reply_and_files
 from config import WorkflowConfig
@@ -85,6 +89,67 @@ class TestStorageAndMemoryChat(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             storage = UserProjectStorage(root=Path(tmp))
             self.assertFalse(sync.sync_chat(storage, "akash", "c1"))
+
+    def test_document_reading_and_photo_editing_in_chat_turn(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(root=Path(tmp))
+            cfg = WorkflowConfig(output_root=Path(tmp))
+
+            # Build a tiny DOCX document in memory
+            docx_buf = io.BytesIO()
+            with zipfile.ZipFile(docx_buf, "w") as zf:
+                zf.writestr(
+                    "word/document.xml",
+                    '<?xml version="1.0" encoding="UTF-8"?>'
+                    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                    "<w:body><w:p><w:r><w:t>Methyl Secret Project Roadmap 2026</w:t></w:r></w:p></w:body>"
+                    "</w:document>",
+                )
+            doc_rec = storage.save_attachment("akash", "media_chat", "roadmap.docx", docx_buf.getvalue())
+            self.assertEqual(doc_rec["kind"], "document")
+
+            # Build a tiny PNG photo in memory
+            img_buf = io.BytesIO()
+            Image.new("RGB", (120, 80), color=(220, 60, 140)).save(img_buf, format="PNG")
+            img_rec = storage.save_attachment("akash", "media_chat", "banner.png", img_buf.getvalue())
+            self.assertEqual(img_rec["kind"], "image")
+
+            client = FakeChatClient(
+                [
+                    "Maine roadmap.docx padh liya aur aapki photo ko 90 degree rotate + B&W kar diya.\n\n"
+                    'IMAGE_EDIT: banner.png\n```json\n{"grayscale": true, "rotate": 90, "text_overlay": {"text": "METHYL"}}\n```',
+                    "Maine photo par dubara neon border laga diya (fallback engine ke saath).",
+                ]
+            )
+            wf = CodeGenerationWorkflow(client=client, config=cfg)  # type: ignore[arg-type]
+
+            r1, _ = wf.run_chat_turn(
+                "akash",
+                "media_chat",
+                "Is docx ko padho aur photo ko B&W rotate karke METHYL likho",
+                storage,
+                attachment_names=["roadmap.docx", "banner.png"],
+            )
+            self.assertIn("roadmap.docx", client.prompts[0])
+            self.assertIn("Methyl Secret Project Roadmap 2026", client.prompts[0])
+            self.assertIn("120x80", client.prompts[0])
+            self.assertIn("Photo edit ready:", r1)
+            self.assertEqual(len(wf.last_output_attachments), 1)
+            edited_path = storage.resolve_attachment_path("akash", "media_chat", wf.last_output_attachments[0]["name"])
+            self.assertIsNotNone(edited_path)
+            with Image.open(edited_path) as out_im:
+                # 120x80 rotated 90 degrees -> 80x120
+                self.assertEqual(out_im.size, (80, 120))
+
+            # Turn 2 tests Hinglish direct fallback parser when Gemini omits IMAGE_EDIT JSON
+            r2, _ = wf.run_chat_turn(
+                "akash",
+                "media_chat",
+                "Ab photo me neon border aur blur lagao",
+                storage,
+            )
+            self.assertIn("Photo edit ready:", r2)
+            self.assertEqual(len(wf.last_output_attachments), 1)
 
 
 if __name__ == "__main__":

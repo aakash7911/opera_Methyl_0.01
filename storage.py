@@ -11,6 +11,8 @@ from pathlib import Path
 
 from code_utils import resolve_safe_path, summarize_code_file
 from config import BASE_DIR
+from document_utils import classify_attachment, extract_document_text, guess_mime_type
+from image_editor import inspect_image
 
 
 USER_DATA_ROOT = BASE_DIR / "user_data"
@@ -20,6 +22,13 @@ _STORE_LOCK = threading.Lock()
 def sanitize_id(value: str, fallback: str = "default") -> str:
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", (value or "").strip()).strip("_").lower()
     return slug[:48] or fallback
+
+
+def sanitize_filename(filename: str, fallback: str = "file.bin") -> str:
+    base = Path(filename or "").name.strip()
+    stem = re.sub(r"[^a-zA-Z0-9_.-]+", "_", Path(base).stem).strip("._") or Path(fallback).stem
+    ext = re.sub(r"[^a-zA-Z0-9.]+", "", Path(base).suffix.lower())[:12]
+    return f"{stem[:64]}{ext}"
 
 
 def now_iso() -> str:
@@ -40,6 +49,9 @@ class UserProjectStorage:
     def files_dir(self, user_id: str, chat_id: str) -> Path:
         return self.chat_dir(user_id, chat_id) / "files"
 
+    def attachments_dir(self, user_id: str, chat_id: str) -> Path:
+        return self.chat_dir(user_id, chat_id) / "attachments"
+
     def chat_meta_path(self, user_id: str, chat_id: str) -> Path:
         return self.chat_dir(user_id, chat_id) / "chat.json"
 
@@ -55,10 +67,12 @@ class UserProjectStorage:
             "updated_at": ts,
             "messages": [],
             "file_summaries": {},
+            "attachments": [],
         }
         with _STORE_LOCK:
             cdir = self.chat_dir(uid, cid)
             (cdir / "files").mkdir(parents=True, exist_ok=True)
+            (cdir / "attachments").mkdir(parents=True, exist_ok=True)
             self.chat_meta_path(uid, cid).write_text(json.dumps(data, indent=2), encoding="utf-8")
         return data
 
@@ -108,6 +122,7 @@ class UserProjectStorage:
         role: str,
         content: str,
         files: list[str] | None = None,
+        attachments: list[dict] | None = None,
     ) -> dict:
         with _STORE_LOCK:
             meta_path = self.chat_meta_path(user_id, chat_id)
@@ -117,6 +132,7 @@ class UserProjectStorage:
                 uid = sanitize_id(user_id, "default")
                 cid = sanitize_id(chat_id, "chat")
                 (self.chat_dir(uid, cid) / "files").mkdir(parents=True, exist_ok=True)
+                (self.chat_dir(uid, cid) / "attachments").mkdir(parents=True, exist_ok=True)
                 data = {
                     "chat_id": cid,
                     "user_id": uid,
@@ -125,18 +141,20 @@ class UserProjectStorage:
                     "updated_at": now_iso(),
                     "messages": [],
                     "file_summaries": {},
+                    "attachments": [],
                 }
 
             ts = now_iso()
-            data["messages"].append(
-                {
-                    "role": role,
-                    "content": content,
-                    "timestamp": ts,
-                    "files": files or [],
-                }
-            )
-            if role == "user" and data.get("title") in ("New Chat", "") and content.strip():
+            msg_entry: dict = {
+                "role": role,
+                "content": content,
+                "timestamp": ts,
+                "files": files or [],
+            }
+            if attachments:
+                msg_entry["attachments"] = attachments
+            data["messages"].append(msg_entry)
+            if role == "user" and data.get("title") in ("New Chat", "Attachment Chat", "") and content.strip():
                 data["title"] = content.strip().splitlines()[0][:52]
             data["updated_at"] = ts
             meta_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -174,6 +192,96 @@ class UserProjectStorage:
             meta_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
         return saved_paths
 
+    def save_attachment(
+        self,
+        user_id: str,
+        chat_id: str,
+        filename: str,
+        raw_bytes: bytes,
+        source: str = "upload",
+    ) -> dict:
+        """Save an uploaded or generated attachment, extract metadata/text, and store in chat.json."""
+        adir = self.attachments_dir(user_id, chat_id)
+        adir.mkdir(parents=True, exist_ok=True)
+        clean_name = sanitize_filename(filename)
+        candidate = adir / clean_name
+        idx = 2
+        while candidate.exists():
+            candidate = adir / f"{Path(clean_name).stem}_{idx}{Path(clean_name).suffix}"
+            idx += 1
+        candidate.write_bytes(raw_bytes)
+        return self.register_attachment_file(user_id, chat_id, candidate, source=source)
+
+    def register_attachment_file(
+        self,
+        user_id: str,
+        chat_id: str,
+        file_path: Path,
+        source: str = "edited",
+    ) -> dict:
+        """Index an existing file inside `attachments_dir` into chat metadata."""
+        kind = classify_attachment(file_path.name)
+        mime = guess_mime_type(file_path.name)
+        extracted_text = ""
+        if kind == "image":
+            info = inspect_image(file_path)
+            summary = info["summary"]
+        else:
+            info = extract_document_text(file_path, max_chars=12000)
+            summary = info["summary"]
+            extracted_text = info.get("text", "")
+
+        record = {
+            "name": file_path.name,
+            "kind": kind,
+            "mime": mime,
+            "size": file_path.stat().st_size if file_path.exists() else 0,
+            "summary": summary,
+            "extracted_text": extracted_text,
+            "source": source,
+            "uploaded_at": now_iso(),
+        }
+
+        with _STORE_LOCK:
+            meta_path = self.chat_meta_path(user_id, chat_id)
+            if meta_path.is_file():
+                data = json.loads(meta_path.read_text(encoding="utf-8"))
+            else:
+                uid = sanitize_id(user_id, "default")
+                cid = sanitize_id(chat_id, "chat")
+                (self.chat_dir(uid, cid) / "files").mkdir(parents=True, exist_ok=True)
+                (self.chat_dir(uid, cid) / "attachments").mkdir(parents=True, exist_ok=True)
+                data = {
+                    "chat_id": cid,
+                    "user_id": uid,
+                    "title": "New Chat",
+                    "created_at": now_iso(),
+                    "updated_at": now_iso(),
+                    "messages": [],
+                    "file_summaries": {},
+                    "attachments": [],
+                }
+            atts: list[dict] = [a for a in data.get("attachments", []) if a.get("name") != record["name"]]
+            atts.append(record)
+            data["attachments"] = atts
+            data["updated_at"] = now_iso()
+            meta_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        return {k: v for k, v in record.items() if k != "extracted_text"}
+
+    def list_attachments(self, user_id: str, chat_id: str, include_text: bool = False) -> list[dict]:
+        chat = self.get_chat(user_id, chat_id) or {}
+        atts = chat.get("attachments", [])
+        if include_text:
+            return list(atts)
+        return [{k: v for k, v in a.items() if k != "extracted_text"} for a in atts]
+
+    def resolve_attachment_path(self, user_id: str, chat_id: str, rel_name: str) -> Path | None:
+        adir = self.attachments_dir(user_id, chat_id)
+        if not adir.is_dir():
+            return None
+        target = resolve_safe_path(adir, Path(rel_name).name)
+        return target if target.is_file() else None
+
     def list_project_files(self, user_id: str, chat_id: str) -> list[str]:
         fdir = self.files_dir(user_id, chat_id)
         if not fdir.is_dir():
@@ -187,11 +295,18 @@ class UserProjectStorage:
             return None
         return target.read_text(encoding="utf-8", errors="replace")
 
-    def build_memory_prompt(self, user_id: str, chat_id: str, new_user_message: str) -> str:
-        """Construct a compact conversational + project memory prompt for Gemini."""
+    def build_memory_prompt(
+        self,
+        user_id: str,
+        chat_id: str,
+        new_user_message: str,
+        current_attachment_names: list[str] | None = None,
+    ) -> str:
+        """Construct a compact conversational, document, photo, and project memory prompt for Gemini."""
         chat = self.get_chat(user_id, chat_id) or {}
         messages: list[dict] = chat.get("messages", [])
         file_summaries: dict[str, str] = chat.get("file_summaries", {})
+        all_attachments: list[dict] = chat.get("attachments", [])
 
         history_lines: list[str] = []
         # Include up to last 5 turns with timestamps so Methyl remembers what was said & when
@@ -201,7 +316,9 @@ class UserProjectStorage:
             body = (msg.get("content") or "").strip()
             if len(body) > 350:
                 body = body[:350] + " ..."
-            history_lines.append(f"[{ts}] {role_label}: {body}")
+            att_names = [a.get("name") for a in (msg.get("attachments") or []) if a.get("name")]
+            att_tag = f" [attached: {', '.join(att_names)}]" if att_names else ""
+            history_lines.append(f"[{ts}] {role_label}{att_tag}: {body}")
 
         project_context_lines: list[str] = []
         for path, summary in list(file_summaries.items())[:8]:
@@ -216,13 +333,49 @@ class UserProjectStorage:
             if 0 < len(content) <= 3000:
                 existing_code_block = f"\nFILE `{primary}`:\n```\n{content}\n```"
 
+        # Attachments & documents context (prioritize newly attached ones, then recent chat docs/photos)
+        wanted_set = {Path(n).name for n in (current_attachment_names or [])}
+        prioritized = [a for a in all_attachments if a.get("name") in wanted_set]
+        older = [a for a in all_attachments if a.get("name") not in wanted_set]
+        ordered_atts = (prioritized + older[-4:])[-6:]
+
+        att_summary_lines: list[str] = []
+        doc_snippets: list[str] = []
+        remaining_doc_budget = 5500
+        for att in ordered_atts:
+            tag = "[CURRENT TURN]" if att.get("name") in wanted_set else "[EARLIER]"
+            att_summary_lines.append(f"- {tag} ({att.get('kind')}) {att.get('summary')}")
+            txt = (att.get("extracted_text") or "").strip()
+            if txt and remaining_doc_budget > 200:
+                take = min(len(txt), remaining_doc_budget, 3200)
+                doc_snippets.append(f"DOCUMENT `{att.get('name')}`:\n```\n{txt[:take]}\n```")
+                remaining_doc_budget -= take
+
         history_block = "\n".join(history_lines) if history_lines else "(New chat)"
         files_block = "\n".join(project_context_lines) if project_context_lines else "(None yet)"
+        att_block = "\n".join(att_summary_lines) if att_summary_lines else "(None)"
+        docs_block = ("\n" + "\n".join(doc_snippets)) if doc_snippets else ""
+
+        has_images = any(a.get("kind") == "image" for a in ordered_atts)
+        image_edit_hint = (
+            " If the user asks to edit/filter/crop/rotate/enhance/resize/add-text on a photo, "
+            "output `IMAGE_EDIT: <filename>` followed by a JSON object with any needed keys: "
+            "`brightness`, `contrast`, `saturation`, `sharpen`, `blur`, `background_blur`, "
+            "`grayscale`, `sepia`, `invert`, `sketch`, `emboss`, `warmth`, `rotate`, "
+            "`flip_horizontal`, `flip_vertical`, `aspect_crop` ('1:1'|'16:9'|'9:16'|'4:5'), "
+            "`resize` ([w,h]), `vignette`, `circle_crop`, `border` ({size,color}), "
+            "`text_overlay` ({text,position,color}), `output_format`, and explain briefly."
+            if has_images
+            else ""
+        )
 
         return (
-            "You are Methyl, a warm human-like AI & coding engineer (match user's language: Hinglish/Hindi/English).\n"
+            "You are Methyl, a warm human-like AI, vision/document analyst & coding engineer (match user's language: Hinglish/Hindi/English).\n"
             f"MEMORY:\n{history_block}\n"
+            f"ATTACHMENTS (Photos & Docs):\n{att_block}{docs_block}\n"
             f"PROJECT FILES:\n{files_block}{existing_code_block}\n"
             f"USER [{now_iso()}]: {new_user_message.strip()}\n"
-            "Reply naturally for chat/memory questions. For code, give 1 short line then complete runnable code in `FILE: path` + ``` fence (vibrant/colorful UI for HTML, zero TODOs)."
+            "Read documents/photos above carefully and answer accurately."
+            + image_edit_hint
+            + " For code, give 1 short line then complete runnable code in `FILE: path` + ``` fence (vibrant/colorful UI for HTML, zero TODOs)."
         )

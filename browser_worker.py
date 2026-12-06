@@ -192,8 +192,10 @@ class BrowserWorker:
         log_fn: Callable[[str], None],
         on_project_dir: Callable[[Path], None] | None = None,
         on_stream_fn: Callable[[str], None] | None = None,
+        attachment_names: list[str] | None = None,
+        on_attachments: Callable[[list[dict]], None] | None = None,
     ) -> tuple[str, list[str]]:
-        """Run one conversational chat+code turn inside the dedicated Playwright worker."""
+        """Run one conversational chat+code+media turn inside the dedicated Playwright worker."""
 
         def _op() -> tuple[str, list[str]]:
             cfg = WorkflowConfig()
@@ -232,7 +234,11 @@ class BrowserWorker:
                         user_message=user_message,
                         storage=storage,
                         github_sync=github_sync,
+                        attachment_names=attachment_names,
                     )
+                    out_atts = getattr(workflow, "last_output_attachments", [])
+                    if on_attachments is not None and out_atts:
+                        on_attachments(out_atts)
                     self._turns_in_browser += 1
                     return result
                 except Exception as exc:

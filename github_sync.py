@@ -78,6 +78,8 @@ class GitHubRepoSync:
         for file_path in sorted(cdir.rglob("*")):
             if not file_path.is_file():
                 continue
+            if file_path.stat().st_size > 5 * 1024 * 1024:
+                continue
             rel = file_path.relative_to(cdir).as_posix()
             repo_path = f"user_data/{uid}/{cid}/{rel}"
             self._upsert_file(
