@@ -10,6 +10,7 @@ import threading
 import traceback
 import uuid
 import zipfile
+from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -26,10 +27,19 @@ from storage import UserProjectStorage, sanitize_id
 from workflow import CodeGenerationWorkflow
 
 
-app = FastAPI(title="Methyl — AI Code Studio", version="1.0.0")
 BROWSER_WORKER = BrowserWorker()
 STORAGE = UserProjectStorage()
 GITHUB_SYNC = GitHubRepoSync()
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    if os.getenv("RENDER") or os.getenv("HEADLESS", "").lower() in ("1", "true", "yes"):
+        threading.Thread(target=BROWSER_WORKER.warmup, daemon=True).start()
+    yield
+
+
+app = FastAPI(title="Methyl — AI Code Studio", version="1.0.0", lifespan=_lifespan)
 
 
 class JobRequest(BaseModel):
@@ -812,7 +822,7 @@ HTML_PAGE = """<!DOCTYPE html>
         if (!currentStreamingBubble || !targetStreamText) return;
         const words = targetStreamText.split(/(\\s+)/);
         if (displayedWords >= words.length) return;
-        const step = Math.max(2, Math.ceil((words.length - displayedWords) / 8));
+        const step = Math.max(4, Math.ceil((words.length - displayedWords) / 4));
         displayedWords = Math.min(words.length, displayedWords + step);
         const slice = words.slice(0, displayedWords).join("");
 
@@ -823,7 +833,7 @@ HTML_PAGE = """<!DOCTYPE html>
         renderFormattedReply(slice, contentEl);
         const scroll = document.getElementById("chatScroll");
         scroll.scrollTop = scroll.scrollHeight;
-      }, 18);
+      }, 15);
     }
 
     async function refreshChatList() {
@@ -958,7 +968,7 @@ HTML_PAGE = """<!DOCTYPE html>
         refreshChatList();
 
         if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(pollJob, 250);
+        pollTimer = setInterval(pollJob, 200);
         pollJob();
       } catch (err) {
         if (wordTimer) clearInterval(wordTimer);

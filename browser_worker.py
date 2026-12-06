@@ -87,6 +87,29 @@ class BrowserWorker:
 
         return self._submit(_op)
 
+    def warmup(self) -> None:
+        """Pre-launch and warm Chromium on Gemini so the first message sends immediately."""
+
+        def _op() -> None:
+            if self._client is not None:
+                return
+            cfg = WorkflowConfig()
+            client = GeminiBrowserClient(
+                config=cfg,
+                mode="persistent",
+                interactive=False,
+                log_fn=lambda msg: print(f"[WARMUP] {msg}", flush=True),
+            )
+            client.connect()
+            self._client = client
+            self._turns_in_browser = 0
+            print("[WARMUP] Chromium pre-warmed and ready!", flush=True)
+
+        try:
+            self._submit(_op)
+        except Exception as exc:
+            print(f"[WARMUP WARN] {exc}", flush=True)
+
     def run_project(
         self,
         prompt: str,

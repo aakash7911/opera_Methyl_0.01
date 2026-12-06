@@ -194,41 +194,35 @@ class UserProjectStorage:
         file_summaries: dict[str, str] = chat.get("file_summaries", {})
 
         history_lines: list[str] = []
-        # Include up to last 8 turns with timestamps so Methyl remembers what was said & when
-        for msg in messages[-8:]:
+        # Include up to last 5 turns with timestamps so Methyl remembers what was said & when
+        for msg in messages[-5:]:
             role_label = "User" if msg.get("role") == "user" else "Methyl"
             ts = msg.get("timestamp", "")
             body = (msg.get("content") or "").strip()
-            if len(body) > 550:
-                body = body[:550] + " ...[trimmed]"
+            if len(body) > 350:
+                body = body[:350] + " ..."
             history_lines.append(f"[{ts}] {role_label}: {body}")
 
         project_context_lines: list[str] = []
-        for path, summary in list(file_summaries.items())[:12]:
+        for path, summary in list(file_summaries.items())[:8]:
             project_context_lines.append(f"- {summary}")
 
-        # Include full content of small primary project file (up to 3500 chars) if modifying existing code
+        # Include full content of small primary project file (up to 3000 chars) if modifying existing code
         existing_code_block = ""
         existing_files = self.list_project_files(user_id, chat_id)
         if existing_files:
             primary = "index.html" if "index.html" in existing_files else existing_files[0]
             content = self.read_project_file(user_id, chat_id, primary) or ""
-            if 0 < len(content) <= 3500:
-                existing_code_block = f"\nCURRENT PROJECT FILE `{primary}`:\n```\n{content}\n```"
+            if 0 < len(content) <= 3000:
+                existing_code_block = f"\nFILE `{primary}`:\n```\n{content}\n```"
 
-        history_block = "\n".join(history_lines) if history_lines else "(First message in this chat)"
-        files_block = "\n".join(project_context_lines) if project_context_lines else "(No files saved in this project yet)"
+        history_block = "\n".join(history_lines) if history_lines else "(New chat)"
+        files_block = "\n".join(project_context_lines) if project_context_lines else "(None yet)"
 
         return (
-            "You are Methyl, a warm, intelligent, human-like AI assistant and expert software engineer.\n"
-            "You can talk naturally like a friendly human (matching the user's language: Hinglish, Hindi, or English) "
-            "AND write clean, colorful, accurate, directly runnable code whenever asked.\n\n"
-            f"CONVERSATION MEMORY (what was said & when):\n{history_block}\n\n"
-            f"CURRENT PROJECT FILES (all code in this chat stays in one project):\n{files_block}"
-            f"{existing_code_block}\n\n"
-            f"NEW USER MESSAGE [{now_iso()}]:\n{new_user_message.strip()}\n\n"
-            "INSTRUCTIONS:\n"
-            "1. If the user is chatting, asking a question, or asking about earlier messages/topics/times, reply naturally and accurately from CONVERSATION MEMORY.\n"
-            "2. If the user asks to create or update code, first give a brief 1-2 line friendly reply, then provide the complete updated code inside fenced code blocks prefixed by `FILE: relative/path.ext` (for HTML/UI, make it colorful, modern, vibrant, and self-contained in `FILE: index.html` unless separate files are needed).\n"
-            "3. Never write `# TODO` or `# ... rest of code` placeholders."
+            "You are Methyl, a warm human-like AI & coding engineer (match user's language: Hinglish/Hindi/English).\n"
+            f"MEMORY:\n{history_block}\n"
+            f"PROJECT FILES:\n{files_block}{existing_code_block}\n"
+            f"USER [{now_iso()}]: {new_user_message.strip()}\n"
+            "Reply naturally for chat/memory questions. For code, give 1 short line then complete runnable code in `FILE: path` + ``` fence (vibrant/colorful UI for HTML, zero TODOs)."
         )

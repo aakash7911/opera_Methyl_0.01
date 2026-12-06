@@ -327,11 +327,13 @@ class GeminiBrowserClient:
 
         page = context.pages[0] if context.pages else context.new_page()
         page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
-        try:
-            page.wait_for_load_state("load", timeout=3500)
-        except Exception:
-            pass
-        time.sleep(0.5)
+        # Wait briefly until prompt editor renders instead of fixed sleeps
+        for sel in INPUT_SELECTORS:
+            try:
+                page.locator(sel).first.wait_for(state="visible", timeout=2500)
+                break
+            except Exception:
+                continue
         return page
 
     def close(self) -> None:
@@ -439,33 +441,31 @@ class GeminiBrowserClient:
 
     def ask(self, prompt: str) -> str:
         """Send a prompt to Gemini and wait for the complete response text."""
-        self.ensure_ready()
-        before_count = self._response_count()
-        self.log_fn(f"[BROWSER] Gemini page ready ({self.page.url}). Sending prompt ({len(prompt)} chars)...")
-
-        input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=5000)
+        input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=2500)
+        if input_loc is None:
+            self.ensure_ready()
+            input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=3000)
         if input_loc is None:
             self._save_debug_screenshot()
             raise GeminiBrowserError("Gemini prompt input box was not found on the page.")
 
-        self.log_fn(f"[BROWSER 3/4] Typing prompt ({len(prompt)} chars)...")
+        before_count = self._response_count()
+        self.log_fn(f"[BROWSER] Sending prompt ({len(prompt)} chars)...")
         self._fill_rich_input(input_loc, prompt)
-        time.sleep(0.5)
         self._submit_prompt(input_loc)
 
         return self._wait_for_response(before_count)
 
     def _fill_rich_input(self, input_loc: Locator, text: str) -> None:
         input_loc.click()
-        self.page.keyboard.press("ControlOrMeta+a")
-        self.page.keyboard.press("Backspace")
-        time.sleep(0.15)
+        if (input_loc.inner_text() or "").strip():
+            self.page.keyboard.press("ControlOrMeta+a")
+            self.page.keyboard.press("Backspace")
 
         # Insert large prompts in 1500-char chunks so CDP never stalls on huge inputs
         for i in range(0, len(text), 1500):
             self.page.keyboard.insert_text(text[i : i + 1500])
-            time.sleep(0.05)
-        time.sleep(0.2)
+        time.sleep(0.08)
 
         try:
             current_val = (input_loc.inner_text() or "").strip()
@@ -564,8 +564,8 @@ class GeminiBrowserClient:
                         )
                         last_heartbeat = now
 
-                    # If Gemini UI stops advancing for 18s while stop button lingers, finalize with full extraction
-                    if streamed_len > 0 and (now - last_stream_change) < 18.0:
+                    # If Gemini UI stops advancing for 8s while stop button lingers, finalize with full extraction
+                    if streamed_len > 0 and (now - last_stream_change) < 8.0:
                         stable_hits = 0
                         time.sleep(self.config.poll_interval_sec)
                         continue
@@ -629,7 +629,7 @@ class GeminiBrowserClient:
                         f"Gemini did not start responding within {self.config.response_start_timeout_sec}s "
                         f"(URL: {self.page.url}). Open /debug/screenshot to see what Chromium sees."
                     )
-                time.sleep(0.5)
+                time.sleep(0.2)
                 continue
 
             time.sleep(self.config.poll_interval_sec)
