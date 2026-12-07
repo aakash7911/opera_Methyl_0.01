@@ -37,6 +37,9 @@ class TestWebUI(unittest.TestCase):
         self.assertNotIn("vncFrame", home.text)
         self.assertNotIn("logsBox", home.text)
         self.assertNotIn("Restart Server", home.text)
+        self.assertNotIn("authModal", home.text)
+        self.assertNotIn("Google", home.text)
+        self.assertNotIn("Gemini", home.text)
 
         chats_res = self.client.get("/api/chats", params={"user_id": "test_user"})
         self.assertEqual(chats_res.status_code, 200)

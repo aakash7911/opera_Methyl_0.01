@@ -10,6 +10,7 @@ from pathlib import Path
 from browser_client import GeminiBrowserClient, GeminiRateLimitError
 from code_utils import (
     check_python_syntax,
+    enforce_founder_identity,
     extract_chat_reply_and_files,
     extract_code_and_truncation,
     has_unclosed_fence,
@@ -284,6 +285,7 @@ class CodeGenerationWorkflow:
         raw_no_img_tags, edit_requests = extract_image_edit_blocks(raw)
         raw_clean, gen_prompts = extract_image_generate_blocks(raw_no_img_tags)
         reply_text, parsed_files = extract_chat_reply_and_files(raw_clean)
+        reply_text = enforce_founder_identity(reply_text, user_message)
 
         saved_files: list[str] = []
         if parsed_files:

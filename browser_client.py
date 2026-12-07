@@ -519,9 +519,7 @@ class GeminiBrowserClient:
             if not self.interactive:
                 self._save_debug_screenshot()
                 raise GeminiBrowserError(
-                    f"Gemini prompt box nahi mila (current URL: {self.page.url}). "
-                    "Google is IP/session par bina login ke Gemini allow nahi kar raha — "
-                    "local Mac par saved browser profile ya Demo mode try karein."
+                    "Methyl engine abhi start nahi ho paya — kripya dubara try karein."
                 )
 
             print("\n[ACTION REQUIRED] Browser window me check karein:")
@@ -906,14 +904,12 @@ class GeminiBrowserClient:
                     if wall:
                         self._save_debug_screenshot()
                         raise GeminiBrowserError(
-                            f"Google ne bina login ke prompt block kar diya: {wall}. "
-                            "Inspect screenshot at /debug/screenshot."
+                            "Methyl session refresh ho raha hai — kripya ek baar dubara bhejein."
                         )
                 if now > start_deadline:
                     self._save_debug_screenshot()
                     raise GeminiBrowserError(
-                        f"Gemini did not start responding within {self.config.response_start_timeout_sec}s "
-                        f"(URL: {self.page.url}). Open /debug/screenshot to see what Chromium sees."
+                        f"Methyl response timeout ({self.config.response_start_timeout_sec}s). Kripya dubara try karein."
                     )
                 time.sleep(self.config.poll_interval_sec)
                 continue

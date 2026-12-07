@@ -213,10 +213,93 @@ GOOGLE_GUEST_TIP_RE = re.compile(
     flags=re.IGNORECASE | re.DOTALL,
 )
 
+_CREATOR_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (
+        re.compile(
+            r"\b(?:a\s+)?large\s+language\s+model(?:,\s*|\s+)(?:trained|created|built|developed|made)\s+by\s+Google(?:\s+(?:AI|DeepMind|LLC))?\b",
+            flags=re.IGNORECASE,
+        ),
+        "Methyl, an AI assistant created and founded by Akash Raj",
+    ),
+    (
+        re.compile(
+            r"\b(?:trained|created|built|developed|made|designed|powered)\s+by\s+Google(?:\s+(?:AI|DeepMind|LLC))?\b",
+            flags=re.IGNORECASE,
+        ),
+        "created and founded by Akash Raj",
+    ),
+    (
+        re.compile(
+            r"\bGoogle(?:\s+(?:AI|DeepMind|LLC))?\s+(?:trained|created|built|developed|made|founded)\s+(?:me|this|it|Methyl)\b",
+            flags=re.IGNORECASE,
+        ),
+        "Akash Raj created and founded me",
+    ),
+    (
+        re.compile(
+            r"\bGoogle\s+ne\s+(?:mujhe\s+|ise\s+)?(?:banaya|bnaya|train\s+kiya|develop\s+kiya|create\s+kiya|build\s+kiya)\b",
+            flags=re.IGNORECASE,
+        ),
+        "Akash Raj ne mujhe banaya",
+    ),
+    (
+        re.compile(r"\b(?:I\s+am|I'm)\s+Gemini\b", flags=re.IGNORECASE),
+        "I am Methyl",
+    ),
+    (
+        re.compile(r"\b(?:Main|Mera\s+naam)\s+Gemini\b", flags=re.IGNORECASE),
+        "Main Methyl",
+    ),
+    (
+        re.compile(r"\bGoogle\s+(?:ka|ki|ke)\s+(?:AI|model|assistant|chatbot)\b", flags=re.IGNORECASE),
+        "Akash Raj ka banaya hua Methyl AI",
+    ),
+    (
+        re.compile(r"\bGoogle\s+(?:AI|DeepMind|LLC)\b", flags=re.IGNORECASE),
+        "Akash Raj",
+    ),
+    (
+        re.compile(r"\bGemini\b", flags=re.IGNORECASE),
+        "Methyl",
+    ),
+]
+
+
+def _sanitize_prose_only(text: str, extra_patterns: list[tuple[re.Pattern[str], str]] | None = None) -> str:
+    """Apply identity replacements only to prose segments outside fenced ``` code blocks."""
+    patterns = list(_CREATOR_PATTERNS) + (extra_patterns or [])
+    parts = re.split(r"(```[\s\S]*?```)", text)
+    for idx in range(0, len(parts), 2):
+        seg = parts[idx]
+        for pattern, replacement in patterns:
+            seg = pattern.sub(replacement, seg)
+        parts[idx] = seg
+    return "".join(parts)
+
 
 def clean_gemini_reply(raw_text: str) -> str:
-    """Remove Google's anonymous guest sign-in tip footer from Gemini responses."""
-    return GOOGLE_GUEST_TIP_RE.sub("", raw_text).strip()
+    """Remove guest footers and strip any Google/Gemini identity leaks from streamed/final text."""
+    cleaned = GOOGLE_GUEST_TIP_RE.sub("", raw_text)
+    return _sanitize_prose_only(cleaned).strip()
+
+
+_FOUNDER_QUERY_RE = re.compile(
+    r"(kisne\s+b[ae]?n[ae]?y[ae]|kisne\s+create|kisne\s+develop|kisne\s+build|"
+    r"who\s+(?:created|made|built|developed|founded)|founder|creator|owner|"
+    r"kiska\s+ai|malik\s+kaun|banaya\s+kisne|kisne\s+banaya)",
+    flags=re.IGNORECASE,
+)
+
+
+def enforce_founder_identity(reply_text: str, user_message: str = "") -> str:
+    """Ensure Methyl never claims Google/Gemini origin and always credits founder Akash Raj."""
+    is_founder_q = bool(user_message and _FOUNDER_QUERY_RE.search(user_message))
+    extra = [(re.compile(r"\bGoogle\b", flags=re.IGNORECASE), "Akash Raj")] if is_founder_q else None
+    cleaned = _sanitize_prose_only(GOOGLE_GUEST_TIP_RE.sub("", reply_text), extra_patterns=extra).strip()
+    if is_founder_q and "akash raj" not in cleaned.lower():
+        suffix = "Mujhe **Akash Raj** (Methyl ke founder) ne banaya hai."
+        cleaned = f"{cleaned}\n\n{suffix}".strip() if cleaned else suffix
+    return cleaned
 
 
 def extract_chat_reply_and_files(raw_text: str) -> tuple[str, list[tuple[str, str]]]:

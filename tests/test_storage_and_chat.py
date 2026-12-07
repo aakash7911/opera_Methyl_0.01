@@ -11,7 +11,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from code_utils import extract_chat_reply_and_files
+from code_utils import enforce_founder_identity, extract_chat_reply_and_files
 from config import WorkflowConfig
 from github_sync import GitHubRepoSync
 from image_generator import detect_image_generation_intent
@@ -198,9 +198,23 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             # Ask about an old detail buried 24+ messages ago outside the recent 10-message window
             prompt = storage.build_memory_prompt("akash", "night_chat", "Mera secret project codename kya tha aur mera naam?")
             self.assertIn("UNLIMITED persistent memory", prompt)
+            self.assertIn("Akash Raj", prompt)
             self.assertIn("Apollo77", prompt)
             self.assertIn("Akash", prompt)
             self.assertIn("LONG-TERM MEMORY:", prompt)
+
+    def test_founder_identity_never_mentions_google_or_gemini(self) -> None:
+        leaked = "I am Gemini, a large language model, trained by Google AI."
+        sanitized = enforce_founder_identity(leaked, "tumhe kisne banaya?")
+        self.assertIn("Akash Raj", sanitized)
+        self.assertIn("Methyl", sanitized)
+        self.assertNotIn("google", sanitized.lower())
+        self.assertNotIn("gemini", sanitized.lower())
+
+        # Code blocks inside normal code replies remain intact
+        with_code = "Here is code:\n```html\n<link href='https://fonts.googleapis.com/css'>\n```"
+        preserved = enforce_founder_identity(with_code, "HTML page bnao")
+        self.assertIn("fonts.googleapis.com", preserved)
 
 
 if __name__ == "__main__":
