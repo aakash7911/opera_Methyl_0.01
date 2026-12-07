@@ -216,6 +216,7 @@ class BrowserWorker:
         def _op() -> tuple[str, list[str]]:
             cfg = WorkflowConfig()
             for attempt in (1, 2, 3):
+                succeeded = False
                 if self._client is None:
                     client = GeminiBrowserClient(
                         config=cfg,
@@ -259,42 +260,63 @@ class BrowserWorker:
                     if on_attachments is not None and out_atts:
                         on_attachments(out_atts)
                     self._turns_in_browser += 1
+                    succeeded = True
                     return result
                 except Exception as exc:
                     msg = str(exc).lower()
-                    is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
-                    is_transient_gemini = isinstance(exc, GeminiRateLimitError) or (
-                        "something went wrong" in msg
-                        or "try your request again" in msg
-                        or "encountered an error" in msg
-                        or "could you try again" in msg
-                        or "usage limit" in msg
-                        or "reached your limit" in msg
-                        or "too many requests" in msg
-                    )
-                    if attempt < 3 and (is_browser_crash or is_transient_gemini):
-                        log_fn(f"[AUTO-RETRY] {exc}. Starting fresh unlimited session...")
-                        if self._client is not None:
+                    is_recoverable = any(
+                        k in msg
+                        for k in (
+                            "crashed",
+                            "closed",
+                            "target",
+                            "disconnected",
+                            "something went wrong",
+                            "try your request again",
+                            "encountered an error",
+                            "could you try again",
+                            "usage limit",
+                            "reached your limit",
+                            "too many requests",
+                            "timed out",
+                            "timeout",
+                            "prompt box",
+                            "nahi mila",
+                            "nahi ho paya",
+                            "session refresh",
+                        )
+                    ) or isinstance(exc, GeminiRateLimitError)
+                    if self._client is not None:
+                        try:
+                            self._client.close()
+                        except Exception:
+                            pass
+                        self._client = None
+                    gc.collect()
+                    if attempt < 3 and is_recoverable:
+                        log_fn(f"[AUTO-RETRY] {exc}. Resetting fresh session...")
+                        time.sleep(0.8)
+                        continue
+                    raise
+                finally:
+                    # Keep Chromium parked ONLY when healthy and under RAM limit; discard on error so broken tabs never stick
+                    if self._client is not None and self._client.config.headless:
+                        if not succeeded:
                             try:
                                 self._client.close()
                             except Exception:
                                 pass
                             self._client = None
-                        gc.collect()
-                        time.sleep(1.0)
-                        continue
-                    raise
-                finally:
-                    # Keep Chromium parked permanently on Google Gemini unless RAM nears Render 512MB ceiling
-                    if self._client is not None and self._client.config.headless:
-                        ram_mb = self._client.current_ram_mb()
-                        if ram_mb is not None and ram_mb >= 455.0:
-                            log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 455MB, restarting Chromium to stay safe...")
-                            self._client.close()
-                            self._client = None
                             gc.collect()
                         else:
-                            log_fn(f"[PARKED] Browser stayed on Gemini (ram={f'{ram_mb:.0f}MB' if ram_mb else 'n/a'}) — instant paste/copy ready.")
+                            ram_mb = self._client.current_ram_mb()
+                            if ram_mb is not None and ram_mb >= 455.0:
+                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 455MB, restarting Chromium to stay safe...")
+                                self._client.close()
+                                self._client = None
+                                gc.collect()
+                            else:
+                                log_fn(f"[PARKED] Browser stayed ready (ram={f'{ram_mb:.0f}MB' if ram_mb else 'n/a'}).")
             raise RuntimeError("Chat worker failed after auto-retry.")
 
         return self._submit(_op)

@@ -511,12 +511,19 @@ class GeminiBrowserClient:
         return self._find_first_visible(INPUT_SELECTORS, timeout_ms=timeout_ms) is not None
 
     def ensure_ready(self) -> None:
-        """Ensure Gemini prompt input is visible (guest mode or saved session)."""
+        """Ensure Gemini prompt input is visible (guest mode or saved session), self-healing stuck sub-URLs."""
         while True:
-            if self.is_logged_in(timeout_ms=4000):
+            if self.is_logged_in(timeout_ms=3000):
                 return
 
             if not self.interactive:
+                # Attempt one self-heal reload to base Gemini URL if stuck on a stale conversation URL
+                try:
+                    self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=30_000)
+                    if self.is_logged_in(timeout_ms=3000):
+                        return
+                except Exception:
+                    pass
                 self._save_debug_screenshot()
                 raise GeminiBrowserError(
                     "Methyl engine abhi start nahi ho paya — kripya dubara try karein."
@@ -553,10 +560,39 @@ class GeminiBrowserClient:
         except Exception:
             pass
 
+    def _is_guest_session(self) -> bool:
+        """Detect whether the current Gemini page is unauthenticated (guest mode)."""
+        if self.mode == "cdp" or load_saved_google_cookies():
+            return False
+        if (self.config.profile_dir / "Default" / "Cookies").exists():
+            return False
+        try:
+            has_signin_cta = bool(
+                self.page.evaluate(
+                    """() => {
+                        const els = document.querySelectorAll('a, button');
+                        for (const el of els) {
+                            if (el.offsetParent === null) continue;
+                            const t = (el.innerText || '').trim().toLowerCase();
+                            if (t === 'sign in' || t === 'log in') return true;
+                        }
+                        return false;
+                    }"""
+                )
+            )
+            if has_signin_cta:
+                return True
+        except Exception:
+            pass
+        return bool(self.config.headless and sys.platform.startswith("linux"))
+
     def _try_attach_images(self, image_paths: list[Path]) -> bool:
-        """Attempt to attach local photos inside Gemini prompt box when supported by the session."""
+        """Attempt to attach local photos inside Gemini prompt box when logged in; skip in guest mode to avoid composer freezes."""
         existing_paths = [str(p) for p in image_paths if p.exists()]
         if not existing_paths:
+            return False
+        if self._is_guest_session():
+            self.log_fn("[BROWSER] Guest session — using Methyl local vision/OCR analysis instead of browser file upload.")
             return False
         try:
             file_inputs = self.page.locator('input[type="file"]')

@@ -224,8 +224,9 @@ class UserProjectStorage:
         mime = guess_mime_type(file_path.name)
         extracted_text = ""
         if kind == "image":
-            info = inspect_image(file_path)
+            info = inspect_image(file_path, include_ocr=(source == "upload"))
             summary = info["summary"]
+            extracted_text = info.get("ocr_text", "")
         else:
             info = extract_document_text(file_path, max_chars=12000)
             summary = info["summary"]

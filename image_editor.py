@@ -6,9 +6,31 @@ import gc
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 
 
-def inspect_image(image_path: Path) -> dict:
+def _extract_ocr_text(image_path: Path, max_chars: int = 3000) -> str:
+    """Extract readable text from screenshots/photos using tesseract-ocr when installed."""
+    tess = shutil.which("tesseract")
+    if not tess:
+        return ""
+    try:
+        proc = subprocess.run(
+            [tess, str(image_path), "stdout", "--psm", "3"],
+            capture_output=True,
+            text=True,
+            timeout=8,
+        )
+        if proc.returncode != 0:
+            return ""
+        txt = re.sub(r"\n{3,}", "\n\n", proc.stdout or "").strip()
+        return txt[:max_chars]
+    except Exception:
+        return ""
+
+
+def inspect_image(image_path: Path, include_ocr: bool = False) -> dict:
     """Inspect an image cleanly with minimal RAM usage and summarize colors, size, and EXIF."""
     size_bytes = image_path.stat().st_size if image_path.exists() else 0
     kb = max(1, round(size_bytes / 1024))
@@ -87,6 +109,7 @@ def inspect_image(image_path: Path) -> dict:
     if exif_summary:
         parts.append(f"EXIF: {exif_summary}")
 
+    ocr_text = _extract_ocr_text(image_path) if include_ocr else ""
     return {
         "filename": image_path.name,
         "size_bytes": size_bytes,
@@ -96,6 +119,7 @@ def inspect_image(image_path: Path) -> dict:
         "mode": mode,
         "dominant_colors": dominant_colors,
         "brightness_label": brightness_label,
+        "ocr_text": ocr_text,
         "summary": " | ".join(parts),
     }
 
