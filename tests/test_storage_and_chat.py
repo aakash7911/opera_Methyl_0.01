@@ -222,6 +222,7 @@ class TestStorageAndMemoryChat(unittest.TestCase):
 
             # Ask about an old detail buried 24+ messages ago outside the recent 10-message window
             prompt = storage.build_memory_prompt("akash", "night_chat", "Mera secret project codename kya tha aur mera naam?")
+            self.assertLess(len(prompt), 2200)
             self.assertIn("UNLIMITED persistent memory", prompt)
             self.assertIn("Akash Raj", prompt)
             self.assertIn("Apollo77", prompt)

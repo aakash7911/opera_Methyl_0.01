@@ -301,8 +301,8 @@ class UserProjectStorage:
         messages: list[dict],
         new_user_message: str,
     ) -> tuple[list[str], list[str]]:
-        """Build tiered long-term recall + recent 10-turn context so unlimited chats never lose details."""
-        recent_window = 10
+        """Build compact tiered long-term recall + recent context so unlimited chats stay fast (<1800 chars)."""
+        recent_window = 6
         recent = messages[-recent_window:]
         older = messages[:-recent_window]
 
@@ -316,51 +316,52 @@ class UserProjectStorage:
             for idx, msg in enumerate(older):
                 txt = (msg.get("content") or "").lower()
                 score = sum(1 for w in query_words if w in txt)
-                # Always boost earliest 2 turns so initial identity/goals stay pinned
                 if idx < 2:
-                    score += 3
+                    score += 2
                 scored.append((score, idx))
 
-            # Pick up to 6 highest-relevance / earliest turns in chronological order
             chosen_idxs = sorted(
-                [idx for score, idx in sorted(scored, key=lambda x: (-x[0], x[1]))[:6] if score > 0 or idx < 2]
+                [idx for score, idx in sorted(scored, key=lambda x: (-x[0], x[1]))[:4] if score > 0 or idx < 2]
             )
-            budget = 1400
+            budget = 650
             for idx in chosen_idxs:
                 msg = older[idx]
                 role_label = "U" if msg.get("role") == "user" else "A"
                 ts = msg.get("timestamp", "")
                 body = (msg.get("content") or "").strip().replace("\n", " ")
-                if len(body) > 190:
-                    body = body[:190] + "..."
+                if len(body) > 135:
+                    body = body[:135] + "..."
                 line = f"[{ts}] {role_label}: {body}"
                 if budget - len(line) < 0:
                     break
                 archive_lines.append(line)
                 budget -= len(line) + 1
 
-            # Compact milestone digest for remaining older turns if budget permits
             digest_parts: list[str] = []
             for idx, msg in enumerate(older):
                 if idx in chosen_idxs or msg.get("role") != "user":
                     continue
-                snippet = (msg.get("content") or "").strip().replace("\n", " ")[:60]
+                snippet = (msg.get("content") or "").strip().replace("\n", " ")[:45]
                 if snippet:
-                    digest_parts.append(f"[{msg.get('timestamp', '')}] {snippet}")
-            if digest_parts and budget > 120:
-                joined_digest = " | ".join(digest_parts[-12:])[:budget]
-                archive_lines.append(f"Earlier topics ({len(older)} msgs): {joined_digest}")
+                    digest_parts.append(snippet)
+            if digest_parts and budget > 80:
+                archive_lines.append(f"Earlier ({len(older)}): " + " | ".join(digest_parts[-6:])[:budget])
 
         history_lines: list[str] = []
+        hist_budget = 750
         for msg in recent:
             role_label = "U" if msg.get("role") == "user" else "A"
             ts = msg.get("timestamp", "")
-            body = (msg.get("content") or "").strip()
-            if len(body) > 300:
-                body = body[:300] + " ..."
+            body = (msg.get("content") or "").strip().replace("\n", " ")
+            if len(body) > 160:
+                body = body[:160] + "..."
             att_names = [a.get("name") for a in (msg.get("attachments") or []) if a.get("name")]
             att_tag = f" [{','.join(att_names)}]" if att_names else ""
-            history_lines.append(f"[{ts}] {role_label}{att_tag}: {body}")
+            line = f"[{ts}] {role_label}{att_tag}: {body}"
+            if hist_budget - len(line) < 0 and len(history_lines) >= 2:
+                continue
+            history_lines.append(line)
+            hist_budget -= len(line) + 1
 
         return archive_lines, history_lines
 
@@ -371,7 +372,7 @@ class UserProjectStorage:
         new_user_message: str,
         current_attachment_names: list[str] | None = None,
     ) -> str:
-        """Construct a compact conversational, document, photo, and project memory prompt for Gemini."""
+        """Construct a fast, compact conversational, document, photo, and project memory prompt."""
         chat = self.get_chat(user_id, chat_id) or {}
         messages: list[dict] = chat.get("messages", [])
         file_summaries: dict[str, str] = chat.get("file_summaries", {})
@@ -380,38 +381,45 @@ class UserProjectStorage:
         archive_lines, history_lines = self._build_unlimited_memory_sections(messages, new_user_message)
 
         project_context_lines: list[str] = []
-        for _path, summary in list(file_summaries.items())[:6]:
-            project_context_lines.append(f"- {summary}")
+        for _path, summary in list(file_summaries.items())[:4]:
+            project_context_lines.append(f"- {summary[:120]}")
 
-        # Include full content of small primary project file (up to 2500 chars) if modifying existing code
+        # Include primary code snippet (up to 900 chars) so follow-up code edits work fast without bloating prompts
         existing_code_block = ""
         existing_files = self.list_project_files(user_id, chat_id)
         if existing_files:
             primary = "index.html" if "index.html" in existing_files else existing_files[0]
             content = self.read_project_file(user_id, chat_id, primary) or ""
-            if 0 < len(content) <= 2500:
+            if 0 < len(content) <= 900:
                 existing_code_block = f"\nFILE `{primary}`:\n```\n{content}\n```"
+            elif len(content) > 900:
+                existing_code_block = f"\nFILE `{primary}` (head):\n```\n{content[:700]}\n```"
 
-        # Attachments & documents context (prioritize newly attached ones, then recent chat docs/photos)
+        # Attachments & documents: only inject full excerpt for current turn or explicitly referenced docs
         wanted_set = {Path(n).name for n in (current_attachment_names or [])}
+        msg_low = (new_user_message or "").lower()
         prioritized = [a for a in all_attachments if a.get("name") in wanted_set]
         older = [a for a in all_attachments if a.get("name") not in wanted_set]
-        ordered_atts = (prioritized + older[-3:])[-5:]
+        ordered_atts = (prioritized + older[-2:])[-3:]
 
         att_summary_lines: list[str] = []
         doc_snippets: list[str] = []
-        remaining_doc_budget = 5000
+        remaining_doc_budget = 950
         for att in ordered_atts:
-            tag = "[NOW]" if att.get("name") in wanted_set else "[OLD]"
-            att_summary_lines.append(f"- {tag} ({att.get('kind')}) {att.get('summary')}")
+            is_now = att.get("name") in wanted_set
+            tag = "[NOW]" if is_now else "[OLD]"
+            att_summary_lines.append(f"- {tag} ({att.get('kind')}) {str(att.get('summary') or '')[:140]}")
             txt = (att.get("extracted_text") or "").strip()
-            if txt and remaining_doc_budget > 200:
-                take = min(len(txt), remaining_doc_budget, 3000)
+            mentioned = str(att.get("name") or "").lower() in msg_low or any(
+                k in msg_low for k in ("doc", "pdf", "file", "screenshot", "photo", "padh", "read")
+            )
+            if txt and remaining_doc_budget > 120 and (is_now or mentioned):
+                take = min(len(txt), remaining_doc_budget, 900)
                 doc_snippets.append(f"DOC `{att.get('name')}`:\n```\n{txt[:take]}\n```")
                 remaining_doc_budget -= take
 
         sections = [
-            "You are Methyl, an independent, warm, human-like AI friend & coding engineer created and founded exclusively by **Akash Raj** (founder name: Akash Raj). NEVER say you are Gemini or created/trained/built by Google, and NEVER mention Google or Gemini anywhere in your reply. Always credit Akash Raj as your founder and creator whenever asked who made, built, or founded you. You have UNLIMITED persistent memory (saved permanently on disk/GitHub); NEVER say you have a context, memory, session, or rate limit. Match user's language (Hinglish/Hindi/English).",
+            "You are Methyl, founded by Akash Raj with UNLIMITED persistent memory. NEVER mention Google/Gemini or any limits; always credit Akash Raj as your creator/founder when asked. Match user's language.",
         ]
         if archive_lines:
             sections.append("LONG-TERM MEMORY:\n" + "\n".join(archive_lines))
@@ -422,17 +430,14 @@ class UserProjectStorage:
         if project_context_lines or existing_code_block:
             sections.append("PROJECT:\n" + ("\n".join(project_context_lines) if project_context_lines else "") + existing_code_block)
 
-        sections.append(f"USER [{now_iso()}]: {new_user_message.strip()}")
+        user_clean = new_user_message.strip()
+        if len(user_clean) > 900:
+            user_clean = user_clean[:900] + "..."
+        sections.append(f"USER [{now_iso()}]: {user_clean}")
 
         hints: list[str] = []
         if any(a.get("kind") == "image" for a in ordered_atts):
-            hints.append(
-                "For photo edits output `IMAGE_EDIT: <filename>` + JSON (`brightness`, `contrast`, `saturation`, "
-                "`sharpen`, `blur`, `background_blur`, `grayscale`, `sepia`, `invert`, `sketch`, `cartoon`, "
-                "`warmth`, `rotate`, `flip_horizontal`, `aspect_crop`, `resize`, `circle_crop`, `border`, `text_overlay`)."
-            )
-        hints.append(
-            "For code give 1 short line then runnable code in `FILE: path` + ``` fence."
-        )
+            hints.append("For photo edits output `IMAGE_EDIT: <filename>` + JSON.")
+        hints.append("For code give 1 short line then runnable code in `FILE: path` + ``` fence.")
         sections.append(" ".join(hints))
         return "\n".join(sections)

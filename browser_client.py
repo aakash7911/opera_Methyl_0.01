@@ -644,12 +644,14 @@ class GeminiBrowserClient:
             res = self.page.evaluate(
                 """([inputSels, sendSels, respSels, value]) => {
                     const dlg = document.querySelector('[role="dialog"], mat-dialog-container');
+                    let dialogDismissed = false;
                     if (dlg && dlg.offsetParent !== null) {
                         const dismissLabels = ['not now', 'stay signed out', 'no thanks', 'maybe later', 'dismiss', 'got it'];
                         for (const b of dlg.querySelectorAll('button, [role="button"]')) {
                             const t = (b.innerText || b.textContent || '').trim().toLowerCase();
                             if (dismissLabels.some((l) => t === l || t.startsWith(l))) {
                                 b.click();
+                                dialogDismissed = true;
                                 break;
                             }
                         }
@@ -705,15 +707,17 @@ class GeminiBrowserClient:
                             }
                         }
                     }
-                    return { ok: true, beforeCount, pastedLen, sentNow };
+                    return { ok: true, beforeCount, pastedLen, sentNow, dialogDismissed };
                 }""",
                 [INPUT_SELECTORS, SEND_BUTTON_SELECTORS, RESPONSE_CONTAINER_SELECTORS, prompt],
             )
             if isinstance(res, dict) and res.get("ok") and int(res.get("pastedLen") or 0) > 0:
-                if res.get("sentNow"):
+                if res.get("dialogDismissed"):
+                    time.sleep(0.22)
+                if res.get("sentNow") and not res.get("dialogDismissed"):
                     self.log_fn(f"[BROWSER] Atomic paste+send ({res['pastedLen']} chars)...")
                     return True, int(res.get("beforeCount") or 0)
-                # Send button enabled 1 tick after input event; press Enter immediately
+                # Send button enabled 1 tick after input event (or dialog just closed); submit immediately
                 try:
                     self.page.keyboard.press("Enter")
                     self.log_fn(f"[BROWSER] Atomic paste+Enter ({res['pastedLen']} chars)...")
@@ -824,8 +828,9 @@ class GeminiBrowserClient:
             try:
                 loc = self.page.locator(sel).first
                 if loc.count() > 0 and loc.is_visible():
-                    # Dismiss soft guest nudges ("Not now", "Stay signed out", etc.) before raising an error
+                    # Dismiss soft guest nudges ("Not now", "Stay signed out", etc.) and allow fade-out
                     if self._dismiss_guest_popups():
+                        time.sleep(0.25)
                         if loc.count() == 0 or not loc.is_visible():
                             return None
                     txt = (loc.inner_text() or "").strip().replace("\n", " ")[:180]

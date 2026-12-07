@@ -11,7 +11,7 @@ from concurrent.futures import Future
 from pathlib import Path
 from typing import Any
 
-from browser_client import GeminiBrowserClient, GeminiRateLimitError
+from browser_client import GeminiBrowserClient, GeminiRateLimitError, load_saved_google_cookies
 from config import WorkflowConfig
 from workflow import CodeGenerationWorkflow
 
@@ -264,13 +264,10 @@ class BrowserWorker:
                     return result
                 except Exception as exc:
                     msg = str(exc).lower()
-                    is_recoverable = any(
+                    is_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
+                    is_recoverable = is_crash or isinstance(exc, GeminiRateLimitError) or any(
                         k in msg
                         for k in (
-                            "crashed",
-                            "closed",
-                            "target",
-                            "disconnected",
                             "something went wrong",
                             "try your request again",
                             "encountered an error",
@@ -285,7 +282,20 @@ class BrowserWorker:
                             "nahi ho paya",
                             "session refresh",
                         )
-                    ) or isinstance(exc, GeminiRateLimitError)
+                    )
+                    ram_mb = self._client.current_ram_mb() if self._client is not None else None
+                    # Soft in-browser session reset (~2s) unless browser crashed or RAM is near ceiling
+                    if attempt < 3 and is_recoverable and not is_crash and self._client is not None and (ram_mb is None or ram_mb < 460.0):
+                        log_fn(f"[AUTO-RETRY] {exc}. Refreshing page in open browser (~2s)...")
+                        try:
+                            if not load_saved_google_cookies() and self._client._context is not None:
+                                self._client._context.clear_cookies()
+                            self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=30_000)
+                            self._turns_in_browser = 0
+                            continue
+                        except Exception:
+                            pass
+
                     if self._client is not None:
                         try:
                             self._client.close()
@@ -294,8 +304,8 @@ class BrowserWorker:
                         self._client = None
                     gc.collect()
                     if attempt < 3 and is_recoverable:
-                        log_fn(f"[AUTO-RETRY] {exc}. Resetting fresh session...")
-                        time.sleep(0.8)
+                        log_fn(f"[AUTO-RETRY] {exc}. Restarting browser...")
+                        time.sleep(0.5)
                         continue
                     raise
                 finally:
