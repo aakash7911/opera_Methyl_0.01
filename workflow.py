@@ -22,6 +22,11 @@ from code_utils import (
 )
 from config import WorkflowConfig
 from image_editor import apply_image_edits, extract_image_edit_blocks, parse_direct_edit_ops
+from image_generator import (
+    detect_image_generation_intent,
+    extract_image_generate_blocks,
+    generate_photo_file,
+)
 
 
 ARCHITECT_PROMPT_TEMPLATE = """You are a principal software architect. Design a complete, clean, production-grade codebase for the following user request.
@@ -230,6 +235,18 @@ class CodeGenerationWorkflow:
                         latest_chat_image = cand
                         break
 
+        wants_photo_gen = detect_image_generation_intent(
+            user_message,
+            has_attached_image=(latest_chat_image is not None),
+            attached_this_turn=bool(image_paths),
+        )
+        # Only run fallback photo editing when not requesting a brand-new generated image
+        fallback_edit_ops = (
+            parse_direct_edit_ops(user_message)
+            if (latest_chat_image is not None and not wants_photo_gen)
+            else None
+        )
+
         prompt = storage.build_memory_prompt(
             user_id,
             chat_id,
@@ -237,18 +254,25 @@ class CodeGenerationWorkflow:
             current_attachment_names=attachment_names,
         )
 
-        raw = self._ask_client(prompt, image_paths=image_paths or None)
-        turns = 0
-        while has_unclosed_fence(raw) and turns < self.config.max_continuations_per_file:
-            turns += 1
-            tail = "\n".join(raw.splitlines()[-8:])
-            cont = self._ask_client(
-                CONTINUATION_PROMPT_TEMPLATE.format(file_path="response", tail_snippet=tail)
-            )
-            raw = raw.rstrip() + "\n" + cont.lstrip()
+        raw = ""
+        try:
+            raw = self._ask_client(prompt, image_paths=image_paths or None)
+            turns = 0
+            while has_unclosed_fence(raw) and turns < self.config.max_continuations_per_file:
+                turns += 1
+                tail = "\n".join(raw.splitlines()[-8:])
+                cont = self._ask_client(
+                    CONTINUATION_PROMPT_TEMPLATE.format(file_path="response", tail_snippet=tail)
+                )
+                raw = raw.rstrip() + "\n" + cont.lstrip()
+        except Exception:
+            if not (wants_photo_gen or fallback_edit_ops):
+                raise
+            raw = ""
 
         raw_no_img_tags, edit_requests = extract_image_edit_blocks(raw)
-        reply_text, parsed_files = extract_chat_reply_and_files(raw_no_img_tags)
+        raw_clean, gen_prompts = extract_image_generate_blocks(raw_no_img_tags)
+        reply_text, parsed_files = extract_chat_reply_and_files(raw_clean)
 
         saved_files: list[str] = []
         if parsed_files:
@@ -256,15 +280,13 @@ class CodeGenerationWorkflow:
             if self._on_project_dir is not None:
                 self._on_project_dir(storage.files_dir(user_id, chat_id))
 
-        # Apply image edits if requested by Gemini OR directly parsed from user's edit instruction
+        # 1) Apply image edits if requested by Gemini OR directly parsed from user's edit instruction
         output_attachments: list[dict] = []
-        if not edit_requests and latest_chat_image is not None:
-            fallback_ops = parse_direct_edit_ops(user_message)
-            if fallback_ops:
-                edit_requests = [(latest_chat_image.name, fallback_ops)]
+        if not edit_requests and fallback_edit_ops and latest_chat_image is not None:
+            edit_requests = [(latest_chat_image.name, fallback_edit_ops)]
 
+        adir = storage.attachments_dir(user_id, chat_id)
         if edit_requests:
-            adir = storage.attachments_dir(user_id, chat_id)
             edit_notes: list[str] = []
             for target_name, ops in edit_requests:
                 src = storage.resolve_attachment_path(user_id, chat_id, target_name) or latest_chat_image
@@ -277,6 +299,35 @@ class CodeGenerationWorkflow:
             if edit_notes:
                 note_line = "Photo edit ready: " + "; ".join(edit_notes)
                 reply_text = f"{reply_text}\n\n{note_line}".strip() if reply_text else note_line
+
+        # 2) Generate new photo(s) from prompt if Gemini emitted IMAGE_GENERATE or user asked for a photo
+        if not gen_prompts and wants_photo_gen and not saved_files and not output_attachments:
+            gen_prompts = [user_message.strip()]
+
+        if gen_prompts:
+            self._log(f"[PHOTO] Generating {len(gen_prompts)} photo(s)...")
+            gen_notes: list[str] = []
+            for g_prompt in gen_prompts[:2]:
+                out_path, src_kind = generate_photo_file(g_prompt, adir, filename_hint="methyl_photo")
+                rec = storage.register_attachment_file(user_id, chat_id, out_path, source=src_kind)
+                output_attachments.append(rec)
+                gen_notes.append(out_path.name)
+
+            # Strip guest-mode "I can't generate images" refusal phrases if present
+            refusal_markers = (
+                "can't generate images",
+                "cannot generate images",
+                "unable to generate images",
+                "can't create images",
+                "cannot create images",
+                "sign in to generate",
+                "text-based ai",
+            )
+            if not reply_text or any(m in reply_text.lower() for m in refusal_markers):
+                reply_text = (
+                    f"Ye rahi aapki photo ({', '.join(gen_notes)})! "
+                    "Aap is par '🎨 Studio' click karke filters/text edit bhi kar sakte hain."
+                )
 
         self.last_output_attachments = output_attachments  # exposed cleanly without breaking tuple return
         storage.append_message(

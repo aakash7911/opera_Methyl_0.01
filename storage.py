@@ -369,6 +369,11 @@ class UserProjectStorage:
             else ""
         )
 
+        image_gen_hint = (
+            " If the user asks to create/generate/draw a NEW photo, picture, logo, wallpaper, poster, or illustration, "
+            "output `IMAGE_GENERATE: <detailed visual English prompt>` on its own line (do NOT say you cannot generate images) and write 1 warm sentence."
+        )
+
         return (
             "You are Methyl, a warm human-like AI, vision/document analyst & coding engineer (match user's language: Hinglish/Hindi/English).\n"
             f"MEMORY:\n{history_block}\n"
@@ -377,5 +382,6 @@ class UserProjectStorage:
             f"USER [{now_iso()}]: {new_user_message.strip()}\n"
             "Read documents/photos above carefully and answer accurately."
             + image_edit_hint
+            + image_gen_hint
             + " For code, give 1 short line then complete runnable code in `FILE: path` + ``` fence (vibrant/colorful UI for HTML, zero TODOs)."
         )

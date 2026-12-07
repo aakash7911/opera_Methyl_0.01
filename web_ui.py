@@ -781,13 +781,13 @@ HTML_PAGE = """<!DOCTYPE html>
             Baat karein, photo bhejkar edit karwayein, PDF/DOC/code read karwayein ya koi bhi project banwayein — poori memory ke saath.
           </div>
           <div class="starter-grid">
-            <div class="starter-card" onclick="useStarter('Hi Methyl! Kaise ho?')">
-              <strong>Friendly Chat</strong>
-              <span>Insaan ki tarah baat cheet ya koi bhi sawal poochein</span>
+            <div class="starter-card" onclick="useStarter('Ek futuristic cosmic purple cyberpunk city ki photo banao')">
+              <strong>Create AI Photo</strong>
+              <span>Kisi bhi topic, logo, poster ya avatar ki AI photo banwayein</span>
             </div>
             <div class="starter-card" onclick="document.getElementById('fileInput').click()">
-              <strong>Send Photo &amp; Edit</strong>
-              <span>Photo bhejein: B&amp;W, blur, sharpen, crop, text, Neon frame ya Studio Edit</span>
+              <strong>Edit Photo &amp; Read Docs</strong>
+              <span>Photo bhejkar edit karein ya PDF / Word / Code file samjhein</span>
             </div>
             <div class="starter-card" onclick="document.getElementById('fileInput').click()">
               <strong>Read PDF / Docs / Code</strong>
@@ -913,6 +913,7 @@ HTML_PAGE = """<!DOCTYPE html>
     let projectFilesCache = {};
     let activeHtmlFile = null;
     let pendingAttachments = [];
+    let activeUploadPromises = [];
     let studioState = { img: null, name: "photo.png", rotate: 0, flipH: false };
 
     document.getElementById("userLabel").textContent = currentUser;
@@ -1010,18 +1011,31 @@ HTML_PAGE = """<!DOCTYPE html>
       const form = new FormData();
       form.append("user_id", currentUser);
       files.forEach((f) => form.append("files", f));
-      try {
-        const res = await fetch(`/api/chats/${encodeURIComponent(cid)}/upload`, { method: "POST", body: form });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Upload failed");
-        (data.attachments || []).forEach((att) => pendingAttachments.push(att));
-        renderPendingBar();
-        refreshChatList();
-      } catch (err) {
-        alert("Upload error: " + err.message);
-      } finally {
-        document.getElementById("fileInput").value = "";
-      }
+      const bar = document.getElementById("pendingBar");
+      bar.style.display = "flex";
+      const loadingChip = document.createElement("div");
+      loadingChip.className = "pending-chip";
+      loadingChip.textContent = `Uploading ${files.length} file(s)...`;
+      bar.appendChild(loadingChip);
+
+      const jobPromise = (async () => {
+        try {
+          const res = await fetch(`/api/chats/${encodeURIComponent(cid)}/upload`, { method: "POST", body: form });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.detail || "Upload failed");
+          (data.attachments || []).forEach((att) => pendingAttachments.push(att));
+          refreshChatList();
+        } catch (err) {
+          alert("Upload error: " + err.message);
+        } finally {
+          loadingChip.remove();
+          renderPendingBar();
+          document.getElementById("fileInput").value = "";
+        }
+      })();
+      activeUploadPromises.push(jobPromise);
+      await jobPromise;
+      activeUploadPromises = activeUploadPromises.filter((p) => p !== jobPromise);
     }
 
     function handleFileSelect(files) {
@@ -1474,6 +1488,9 @@ HTML_PAGE = """<!DOCTYPE html>
 
     async function sendMessage() {
       const promptEl = document.getElementById("prompt");
+      if (activeUploadPromises.length > 0) {
+        await Promise.all(activeUploadPromises);
+      }
       let text = promptEl.value.trim();
       const attached = pendingAttachments.slice();
       if (!text && attached.length === 0) return;

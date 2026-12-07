@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 
@@ -13,6 +14,7 @@ from PIL import Image
 from code_utils import extract_chat_reply_and_files
 from config import WorkflowConfig
 from github_sync import GitHubRepoSync
+from image_generator import detect_image_generation_intent
 from storage import UserProjectStorage
 from workflow import CodeGenerationWorkflow
 
@@ -150,6 +152,36 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             )
             self.assertIn("Photo edit ready:", r2)
             self.assertEqual(len(wf.last_output_attachments), 1)
+
+    def test_text_to_photo_generation_and_code_exclusion(self) -> None:
+        self.assertTrue(detect_image_generation_intent("ek cosmic purple lion ki photo banao"))
+        self.assertTrue(detect_image_generation_intent("phtotsh bnane ke liye ek cat pic do"))
+        self.assertFalse(detect_image_generation_intent("ek photo gallery website html me banao"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(root=Path(tmp))
+            cfg = WorkflowConfig(output_root=Path(tmp))
+            client = FakeChatClient(
+                [
+                    "Sure! Here is your futuristic cyberpunk city:\nIMAGE_GENERATE: futuristic neon purple cyberpunk city at night",
+                    "Sorry, I can't generate images right now in guest mode.",
+                ]
+            )
+            wf = CodeGenerationWorkflow(client=client, config=cfg)  # type: ignore[arg-type]
+
+            with mock.patch("image_generator._try_pollinations_download", return_value=None):
+                r1, _ = wf.run_chat_turn("akash", "gen_chat", "Ek cyberpunk city ki photo bnao", storage)
+                self.assertNotIn("IMAGE_GENERATE:", r1)
+                self.assertEqual(len(wf.last_output_attachments), 1)
+                p1 = storage.resolve_attachment_path("akash", "gen_chat", wf.last_output_attachments[0]["name"])
+                self.assertIsNotNone(p1)
+                with Image.open(p1) as im1:
+                    self.assertEqual(im1.size, (768, 768))
+
+                # Second turn: Gemini refuses in guest mode -> Methyl generates photo anyway and replaces refusal
+                r2, _ = wf.run_chat_turn("akash", "gen_chat", "Ek cute neon robot ki tasveer banao", storage)
+                self.assertNotIn("can't generate images", r2.lower())
+                self.assertEqual(len(wf.last_output_attachments), 1)
 
 
 if __name__ == "__main__":

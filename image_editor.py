@@ -101,25 +101,47 @@ def inspect_image(image_path: Path) -> dict:
 
 
 def extract_image_edit_blocks(raw_text: str) -> tuple[str, list[tuple[str, dict]]]:
-    """Extract `IMAGE_EDIT: filename` + JSON blocks from Gemini response and return clean prose."""
+    """Extract `IMAGE_EDIT: filename` + nested JSON blocks from Gemini response and return clean prose."""
     edits: list[tuple[str, dict]] = []
-    pattern = re.compile(
-        r"IMAGE_EDIT:\s*([^\r\n]+)\s*\r?\n\s*(?:```(?:json)?\s*\r?\n)?(\{[\s\S]*?\})\s*(?:\r?\n\s*```)?",
-        flags=re.IGNORECASE,
-    )
+    decoder = json.JSONDecoder()
+    marker_re = re.compile(r"IMAGE_EDIT:\s*([^\r\n]+)", flags=re.IGNORECASE)
 
-    def _collect(match: re.Match[str]) -> str:
+    spans_to_remove: list[tuple[int, int]] = []
+    pos = 0
+    while True:
+        match = marker_re.search(raw_text, pos)
+        if not match:
+            break
         target_name = match.group(1).strip().strip("`\"'")
-        json_str = match.group(2).strip()
+        brace_idx = raw_text.find("{", match.end())
+        if brace_idx == -1 or brace_idx - match.end() > 40:
+            pos = match.end()
+            continue
         try:
-            ops = json.loads(json_str)
-            if isinstance(ops, dict):
-                edits.append((target_name, ops))
+            ops, json_end = decoder.raw_decode(raw_text, brace_idx)
         except Exception:
-            pass
-        return ""
+            pos = match.end()
+            continue
 
-    cleaned = pattern.sub(_collect, raw_text).strip()
+        if isinstance(ops, dict):
+            edits.append((target_name, ops))
+        remove_end = json_end
+        fence_tail = re.match(r"[ \t]*(?:\r?\n)?[ \t]*```", raw_text[json_end:])
+        if fence_tail:
+            remove_end += fence_tail.end()
+        spans_to_remove.append((match.start(), remove_end))
+        pos = remove_end
+
+    if not spans_to_remove:
+        return raw_text.strip(), edits
+
+    parts: list[str] = []
+    last = 0
+    for start, end in spans_to_remove:
+        parts.append(raw_text[last:start])
+        last = end
+    parts.append(raw_text[last:])
+    cleaned = "".join(parts).strip()
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned, edits
 
@@ -190,6 +212,14 @@ def parse_direct_edit_ops(user_message: str) -> dict | None:
         "neon",
         "glow",
         "filter",
+        "cartoon",
+        "painting",
+        "accha",
+        "sundar",
+        "banao",
+        "bnao",
+        "style",
+        "effect",
     )
     if not any(kw in low for kw in edit_intent_keywords):
         return None
@@ -203,6 +233,10 @@ def parse_direct_edit_ops(user_message: str) -> dict | None:
         ops["invert"] = True
     if any(k in low for k in ("sketch", "pencil")):
         ops["sketch"] = True
+    if "cartoon" in low:
+        ops["cartoon"] = True
+    if "painting" in low:
+        ops["painting"] = True
     if "emboss" in low:
         ops["emboss"] = True
     if "warm" in low:
@@ -300,7 +334,9 @@ def parse_direct_edit_ops(user_message: str) -> dict | None:
         ops["output_format"] = "jpg"
         ops["quality"] = 72
 
-    return ops or None
+    if not ops:
+        ops = {"contrast": 1.15, "saturation": 1.18, "sharpen": 1.25}
+    return ops
 
 
 def _clamp_factor(value: object, default: float = 1.0, lo: float = 0.1, hi: float = 3.0) -> float:
@@ -429,6 +465,16 @@ def apply_image_edits(src_path: Path, dst_dir: Path, ops: dict) -> tuple[Path, l
     if ops.get("sketch"):
         rgb = ImageOps.grayscale(rgb).filter(ImageFilter.CONTOUR).convert("RGB")
         applied.append("pencil sketch")
+
+    if ops.get("cartoon"):
+        rgb = ImageOps.posterize(rgb.filter(ImageFilter.SMOOTH_MORE), 4)
+        rgb = ImageEnhance.Color(rgb).enhance(1.35)
+        applied.append("cartoon style")
+
+    if ops.get("painting"):
+        rgb = rgb.filter(ImageFilter.SMOOTH_MORE).filter(ImageFilter.EDGE_ENHANCE)
+        rgb = ImageEnhance.Color(rgb).enhance(1.25)
+        applied.append("painting effect")
 
     if ops.get("emboss"):
         rgb = rgb.filter(ImageFilter.EMBOSS)
