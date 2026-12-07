@@ -183,6 +183,25 @@ class TestStorageAndMemoryChat(unittest.TestCase):
                 self.assertNotIn("can't generate images", r2.lower())
                 self.assertEqual(len(wf.last_output_attachments), 1)
 
+    def test_unlimited_long_term_memory_recall_beyond_recent_window(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(root=Path(tmp))
+            # Simulate 14 user-assistant turns (28 messages)
+            storage.append_message("akash", "night_chat", "user", "Mera naam Akash hai aur mujhe cosmic purple UI pasand hai.")
+            storage.append_message("akash", "night_chat", "assistant", "Yaad rakha Akash! Cosmic purple UI set rahega.")
+            storage.append_message("akash", "night_chat", "user", "Secret project codename Apollo77 hai.")
+            storage.append_message("akash", "night_chat", "assistant", "Got it, Apollo77 noted.")
+            for i in range(1, 13):
+                storage.append_message("akash", "night_chat", "user", f"Raat ki baat #{i}: chai aur coding chal rahi hai")
+                storage.append_message("akash", "night_chat", "assistant", f"Haan Akash, baat #{i} sun raha hoon!")
+
+            # Ask about an old detail buried 24+ messages ago outside the recent 10-message window
+            prompt = storage.build_memory_prompt("akash", "night_chat", "Mera secret project codename kya tha aur mera naam?")
+            self.assertIn("UNLIMITED persistent memory", prompt)
+            self.assertIn("Apollo77", prompt)
+            self.assertIn("Akash", prompt)
+            self.assertIn("LONG-TERM MEMORY:", prompt)
+
 
 if __name__ == "__main__":
     unittest.main()

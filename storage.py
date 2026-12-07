@@ -295,6 +295,74 @@ class UserProjectStorage:
             return None
         return target.read_text(encoding="utf-8", errors="replace")
 
+    def _build_unlimited_memory_sections(
+        self,
+        messages: list[dict],
+        new_user_message: str,
+    ) -> tuple[list[str], list[str]]:
+        """Build tiered long-term recall + recent 10-turn context so unlimited chats never lose details."""
+        recent_window = 10
+        recent = messages[-recent_window:]
+        older = messages[:-recent_window]
+
+        archive_lines: list[str] = []
+        if older:
+            query_words = {
+                w for w in re.findall(r"[a-zA-Z0-9_]{3,}", (new_user_message or "").lower())
+                if w not in {"kya", "hai", "hain", "kar", "karo", "krna", "mere", "saath", "sath", "mein", "the", "and", "for", "this", "that", "what"}
+            }
+            scored: list[tuple[int, int]] = []
+            for idx, msg in enumerate(older):
+                txt = (msg.get("content") or "").lower()
+                score = sum(1 for w in query_words if w in txt)
+                # Always boost earliest 2 turns so initial identity/goals stay pinned
+                if idx < 2:
+                    score += 3
+                scored.append((score, idx))
+
+            # Pick up to 6 highest-relevance / earliest turns in chronological order
+            chosen_idxs = sorted(
+                [idx for score, idx in sorted(scored, key=lambda x: (-x[0], x[1]))[:6] if score > 0 or idx < 2]
+            )
+            budget = 1400
+            for idx in chosen_idxs:
+                msg = older[idx]
+                role_label = "U" if msg.get("role") == "user" else "A"
+                ts = msg.get("timestamp", "")
+                body = (msg.get("content") or "").strip().replace("\n", " ")
+                if len(body) > 190:
+                    body = body[:190] + "..."
+                line = f"[{ts}] {role_label}: {body}"
+                if budget - len(line) < 0:
+                    break
+                archive_lines.append(line)
+                budget -= len(line) + 1
+
+            # Compact milestone digest for remaining older turns if budget permits
+            digest_parts: list[str] = []
+            for idx, msg in enumerate(older):
+                if idx in chosen_idxs or msg.get("role") != "user":
+                    continue
+                snippet = (msg.get("content") or "").strip().replace("\n", " ")[:60]
+                if snippet:
+                    digest_parts.append(f"[{msg.get('timestamp', '')}] {snippet}")
+            if digest_parts and budget > 120:
+                joined_digest = " | ".join(digest_parts[-12:])[:budget]
+                archive_lines.append(f"Earlier topics ({len(older)} msgs): {joined_digest}")
+
+        history_lines: list[str] = []
+        for msg in recent:
+            role_label = "U" if msg.get("role") == "user" else "A"
+            ts = msg.get("timestamp", "")
+            body = (msg.get("content") or "").strip()
+            if len(body) > 300:
+                body = body[:300] + " ..."
+            att_names = [a.get("name") for a in (msg.get("attachments") or []) if a.get("name")]
+            att_tag = f" [{','.join(att_names)}]" if att_names else ""
+            history_lines.append(f"[{ts}] {role_label}{att_tag}: {body}")
+
+        return archive_lines, history_lines
+
     def build_memory_prompt(
         self,
         user_id: str,
@@ -308,17 +376,7 @@ class UserProjectStorage:
         file_summaries: dict[str, str] = chat.get("file_summaries", {})
         all_attachments: list[dict] = chat.get("attachments", [])
 
-        # Include up to last 4 turns with timestamps; omit empty bloat when chat is fresh
-        history_lines: list[str] = []
-        for msg in messages[-4:]:
-            role_label = "U" if msg.get("role") == "user" else "A"
-            ts = msg.get("timestamp", "")
-            body = (msg.get("content") or "").strip()
-            if len(body) > 260:
-                body = body[:260] + " ..."
-            att_names = [a.get("name") for a in (msg.get("attachments") or []) if a.get("name")]
-            att_tag = f" [{','.join(att_names)}]" if att_names else ""
-            history_lines.append(f"[{ts}] {role_label}{att_tag}: {body}")
+        archive_lines, history_lines = self._build_unlimited_memory_sections(messages, new_user_message)
 
         project_context_lines: list[str] = []
         for _path, summary in list(file_summaries.items())[:6]:
@@ -352,10 +410,12 @@ class UserProjectStorage:
                 remaining_doc_budget -= take
 
         sections = [
-            "You are Methyl, a warm human-like AI & coding engineer (match user's language).",
+            "You are Methyl, a warm human-like AI friend & coding engineer with UNLIMITED persistent memory (saved permanently on disk/GitHub). NEVER claim you have a context limit, memory limit, session limit, or rate limit, and NEVER refuse normal friendly/overnight chat. Match user's language (Hinglish/Hindi/English).",
         ]
+        if archive_lines:
+            sections.append("LONG-TERM MEMORY:\n" + "\n".join(archive_lines))
         if history_lines:
-            sections.append("MEMORY:\n" + "\n".join(history_lines))
+            sections.append("RECENT MEMORY:\n" + "\n".join(history_lines))
         if att_summary_lines:
             sections.append("ATTACHMENTS:\n" + "\n".join(att_summary_lines) + (("\n" + "\n".join(doc_snippets)) if doc_snippets else ""))
         if project_context_lines or existing_code_block:

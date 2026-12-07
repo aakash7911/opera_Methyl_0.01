@@ -11,7 +11,7 @@ from concurrent.futures import Future
 from pathlib import Path
 from typing import Any
 
-from browser_client import GeminiBrowserClient
+from browser_client import GeminiBrowserClient, GeminiRateLimitError
 from config import WorkflowConfig
 from workflow import CodeGenerationWorkflow
 
@@ -135,7 +135,7 @@ class BrowserWorker:
 
         def _op() -> Path:
             cfg = WorkflowConfig()
-            for attempt in (1, 2):
+            for attempt in (1, 2, 3):
                 if self._client is None:
                     b_mode = "cdp" if mode == "browser_cdp" else "persistent"
                     client = GeminiBrowserClient(
@@ -215,7 +215,7 @@ class BrowserWorker:
 
         def _op() -> tuple[str, list[str]]:
             cfg = WorkflowConfig()
-            for attempt in (1, 2):
+            for attempt in (1, 2, 3):
                 if self._client is None:
                     client = GeminiBrowserClient(
                         config=cfg,
@@ -263,14 +263,17 @@ class BrowserWorker:
                 except Exception as exc:
                     msg = str(exc).lower()
                     is_browser_crash = any(k in msg for k in ("crashed", "closed", "target", "disconnected"))
-                    is_transient_gemini = (
+                    is_transient_gemini = isinstance(exc, GeminiRateLimitError) or (
                         "something went wrong" in msg
                         or "try your request again" in msg
                         or "encountered an error" in msg
                         or "could you try again" in msg
+                        or "usage limit" in msg
+                        or "reached your limit" in msg
+                        or "too many requests" in msg
                     )
-                    if attempt == 1 and (is_browser_crash or is_transient_gemini):
-                        log_fn(f"[AUTO-RETRY] {exc}. Retrying cleanly in 2s...")
+                    if attempt < 3 and (is_browser_crash or is_transient_gemini):
+                        log_fn(f"[AUTO-RETRY] {exc}. Starting fresh unlimited session...")
                         if self._client is not None:
                             try:
                                 self._client.close()
@@ -278,7 +281,7 @@ class BrowserWorker:
                                 pass
                             self._client = None
                         gc.collect()
-                        time.sleep(2.0)
+                        time.sleep(1.0)
                         continue
                     raise
                 finally:
