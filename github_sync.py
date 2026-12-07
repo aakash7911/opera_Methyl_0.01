@@ -1,8 +1,9 @@
-"""Lightweight GitHub Contents API sync for persisting per-user chats & project code."""
+"""Lightweight GitHub Contents API sync for persisting per-user chats, docs, photos & project code."""
 
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import threading
@@ -10,22 +11,78 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from config import BASE_DIR
 from storage import UserProjectStorage, sanitize_id
 
 
 DEFAULT_GITHUB_REPO = "aakash7911/opera_Methyl_0.01"
+RUNTIME_AUTH_FILE = Path("/tmp/methyl_runtime_auth.json")
+_SYNC_LOCK = threading.Lock()
+
+
+def _read_env_fallback(key: str) -> str:
+    val = (os.getenv(key) or "").strip()
+    if val:
+        return val
+    env_file = BASE_DIR / ".env"
+    if env_file.is_file():
+        try:
+            for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+                stripped = line.strip()
+                if not stripped or stripped.startswith("#") or "=" not in stripped:
+                    continue
+                k, _, v = stripped.partition("=")
+                if k.strip() == key:
+                    return v.strip().strip("\"'")
+        except Exception:
+            pass
+    return ""
+
+
+def _read_runtime_github_cfg() -> tuple[str, str]:
+    if RUNTIME_AUTH_FILE.is_file():
+        try:
+            data = json.loads(RUNTIME_AUTH_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return str(data.get("github_token") or "").strip(), str(data.get("github_repo") or "").strip()
+        except Exception:
+            pass
+    return "", ""
 
 
 class GitHubRepoSync:
-    """Syncs `user_data/<user_id>/<chat_id>/` to GitHub when GITHUB_TOKEN is configured."""
+    """Syncs `user_data/<user_id>/<chat_id>/` to GitHub via Contents API."""
 
     def __init__(self, token: str | None = None, repo: str | None = None) -> None:
-        self.token = (token or os.getenv("GITHUB_TOKEN") or "").strip()
-        self.repo = (repo or os.getenv("GITHUB_REPO") or DEFAULT_GITHUB_REPO).strip()
+        self._explicit_token = token.strip() if isinstance(token, str) else None
+        self._explicit_repo = repo.strip() if isinstance(repo, str) else None
+        self._synced_hashes: dict[str, str] = {}
+        self.last_error: str | None = None
+
+    @property
+    def token(self) -> str:
+        if self._explicit_token is not None:
+            return self._explicit_token
+        rt_tok, _ = _read_runtime_github_cfg()
+        return _read_env_fallback("GITHUB_TOKEN") or _read_env_fallback("GH_TOKEN") or rt_tok
+
+    @property
+    def repo(self) -> str:
+        if self._explicit_repo:
+            return self._explicit_repo
+        _, rt_repo = _read_runtime_github_cfg()
+        return _read_env_fallback("GITHUB_REPO") or rt_repo or DEFAULT_GITHUB_REPO
 
     @property
     def enabled(self) -> bool:
         return bool(self.token and self.repo and "/" in self.repo)
+
+    def configure(self, token: str, repo: str | None = None) -> None:
+        self._explicit_token = token.strip()
+        if repo and "/" in repo:
+            self._explicit_repo = repo.strip()
+        self._synced_hashes.clear()
+        self.last_error = None
 
     def _request(self, method: str, api_path: str, payload: dict | None = None) -> dict | list | None:
         url = f"https://api.github.com/repos/{self.repo}/{api_path.lstrip('/')}"
@@ -41,31 +98,63 @@ class GitHubRepoSync:
                 "Content-Type": "application/json",
             },
         )
-        with urllib.request.urlopen(req, timeout=15) as resp:
+        with urllib.request.urlopen(req, timeout=20) as resp:
             body = resp.read().decode("utf-8")
             return json.loads(body) if body else None
 
-    def _upsert_file(self, repo_rel_path: str, content_bytes: bytes, message: str) -> None:
-        api_path = f"contents/{repo_rel_path.lstrip('/')}"
-        sha: str | None = None
+    def verify_connection(self) -> dict:
+        """Verify token & push permission against the configured GitHub repository."""
+        if not self.enabled:
+            return {"ok": False, "error": "GITHUB_TOKEN not configured."}
         try:
-            existing = self._request("GET", api_path)
-            if isinstance(existing, dict):
-                sha = existing.get("sha")
+            info = self._request("GET", "")
+            perms = info.get("permissions", {}) if isinstance(info, dict) else {}
+            return {
+                "ok": True,
+                "repo": self.repo,
+                "push": bool(perms.get("push", True)),
+            }
         except urllib.error.HTTPError as exc:
-            if exc.code != 404:
-                raise
+            detail = exc.read().decode("utf-8", errors="ignore")[:200]
+            return {"ok": False, "error": f"GitHub HTTP {exc.code}: {detail}"}
+        except Exception as exc:
+            return {"ok": False, "error": str(exc)}
 
-        payload: dict = {
-            "message": message,
-            "content": base64.b64encode(content_bytes).decode("ascii"),
-        }
-        if sha:
-            payload["sha"] = sha
-        self._request("PUT", api_path, payload=payload)
+    def _upsert_file(self, repo_rel_path: str, content_bytes: bytes, message: str) -> bool:
+        digest = hashlib.sha256(content_bytes).hexdigest()
+        cache_key = f"{self.repo}:{repo_rel_path}"
+        if self._synced_hashes.get(cache_key) == digest:
+            return False
+
+        api_path = f"contents/{repo_rel_path.lstrip('/')}"
+        for attempt in (1, 2):
+            sha: str | None = None
+            try:
+                existing = self._request("GET", api_path)
+                if isinstance(existing, dict):
+                    sha = existing.get("sha")
+            except urllib.error.HTTPError as exc:
+                if exc.code != 404:
+                    raise
+
+            payload: dict = {
+                "message": message,
+                "content": base64.b64encode(content_bytes).decode("ascii"),
+            }
+            if sha:
+                payload["sha"] = sha
+            try:
+                self._request("PUT", api_path, payload=payload)
+                self._synced_hashes[cache_key] = digest
+                return True
+            except urllib.error.HTTPError as exc:
+                if attempt == 1 and exc.code in (409, 422):
+                    continue
+                raise
+        return False
 
     def sync_chat(self, storage: UserProjectStorage, user_id: str, chat_id: str) -> bool:
-        """Push chat.json and all project files for (user_id, chat_id) to GitHub."""
+        """Push chat.json, attachments, and project files for (user_id, chat_id) to GitHub."""
         if not self.enabled:
             return False
 
@@ -75,19 +164,41 @@ class GitHubRepoSync:
         if not cdir.is_dir():
             return False
 
-        for file_path in sorted(cdir.rglob("*")):
-            if not file_path.is_file():
-                continue
-            if file_path.stat().st_size > 5 * 1024 * 1024:
-                continue
-            rel = file_path.relative_to(cdir).as_posix()
-            repo_path = f"user_data/{uid}/{cid}/{rel}"
-            self._upsert_file(
-                repo_path,
-                file_path.read_bytes(),
-                message=f"Methyl sync [{uid}/{cid}]: {rel}",
-            )
+        with _SYNC_LOCK:
+            for file_path in sorted(cdir.rglob("*")):
+                if not file_path.is_file():
+                    continue
+                if file_path.stat().st_size > 5 * 1024 * 1024:
+                    continue
+                rel = file_path.relative_to(cdir).as_posix()
+                repo_path = f"user_data/{uid}/{cid}/{rel}"
+                self._upsert_file(
+                    repo_path,
+                    file_path.read_bytes(),
+                    message=f"Methyl sync [{uid}/{cid}]: {rel}",
+                )
+        self.last_error = None
         return True
+
+    def sync_user_data(self, storage: UserProjectStorage, user_id: str) -> dict:
+        """Sync all chats & project files for `user_id` to GitHub immediately."""
+        if not self.enabled:
+            return {"synced_chats": 0, "error": "GITHUB_TOKEN not set"}
+        chats = storage.list_chats(user_id)
+        synced = 0
+        errors: list[str] = []
+        for c in chats:
+            cid = c.get("chat_id")
+            if not cid:
+                continue
+            try:
+                if self.sync_chat(storage, user_id, cid):
+                    synced += 1
+            except Exception as exc:
+                err_msg = str(exc)
+                self.last_error = err_msg
+                errors.append(f"{cid}: {err_msg}")
+        return {"synced_chats": synced, "errors": errors}
 
     def sync_chat_async(self, storage: UserProjectStorage, user_id: str, chat_id: str) -> None:
         if not self.enabled:
@@ -98,6 +209,7 @@ class GitHubRepoSync:
                 self.sync_chat(storage, user_id, chat_id)
                 print(f"[GITHUB SYNC] Synced user_data/{user_id}/{chat_id}", flush=True)
             except Exception as exc:
+                self.last_error = str(exc)
                 print(f"[GITHUB SYNC WARN] {exc}", flush=True)
 
         threading.Thread(target=_worker, daemon=True).start()
@@ -147,8 +259,16 @@ class GitHubRepoSync:
                 if target.exists():
                     continue
                 detail = self._request("GET", f"contents/{repo_dir}/{name}")
-                if isinstance(detail, dict) and detail.get("content"):
-                    raw_bytes = base64.b64decode(detail["content"])
-                    target.write_bytes(raw_bytes)
-                    count += 1
+                if isinstance(detail, dict):
+                    if detail.get("content"):
+                        target.write_bytes(base64.b64decode(detail["content"]))
+                        count += 1
+                    elif detail.get("download_url"):
+                        req = urllib.request.Request(
+                            str(detail["download_url"]),
+                            headers={"Authorization": f"Bearer {self.token}", "User-Agent": "Methyl-AI-Studio"},
+                        )
+                        with urllib.request.urlopen(req, timeout=20) as resp:
+                            target.write_bytes(resp.read())
+                            count += 1
         return count

@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import time
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 
@@ -168,6 +169,41 @@ class TestWebUI(unittest.TestCase):
                 self.assertFalse(web_ui.RUNTIME_AUTH_FILE.exists())
             finally:
                 web_ui.RUNTIME_AUTH_FILE = orig_auth
+
+    def test_github_sync_endpoints_and_hash_dedup(self) -> None:
+        from github_sync import GitHubRepoSync
+
+        orig_sync = web_ui.GITHUB_SYNC
+        orig_auth = web_ui.RUNTIME_AUTH_FILE
+        orig_storage = web_ui.STORAGE
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            web_ui.RUNTIME_AUTH_FILE = tdir / "auth.json"
+            web_ui.STORAGE = UserProjectStorage(root=tdir / "user_data")
+            web_ui.STORAGE.save_code_files("akash", "c1", [("app.py", "print('ok')\n")])
+            web_ui.GITHUB_SYNC = GitHubRepoSync(token="", repo="aakash7911/opera_Methyl_0.01")
+            try:
+                st = self.client.get("/api/sync/status").json()
+                self.assertFalse(st["enabled"])
+
+                with mock.patch.object(GitHubRepoSync, "verify_connection", return_value={"ok": True, "repo": "aakash7911/opera_Methyl_0.01", "push": True}), \
+                     mock.patch.object(GitHubRepoSync, "_upsert_file", return_value=True) as upsert_mock:
+                    cfg_res = self.client.post(
+                        "/api/sync/config",
+                        json={"token": "ghp_testtoken123456", "repo": "aakash7911/opera_Methyl_0.01", "user_id": "akash"},
+                    )
+                    self.assertEqual(cfg_res.status_code, 200)
+                    self.assertTrue(cfg_res.json()["saved"])
+                    self.assertEqual(cfg_res.json()["synced_chats"], 1)
+                    self.assertGreaterEqual(upsert_mock.call_count, 2)  # chat.json + files/app.py
+
+                    now_res = self.client.post("/api/sync/now", params={"user_id": "akash"})
+                    self.assertEqual(now_res.status_code, 200)
+                    self.assertEqual(now_res.json()["synced_chats"], 1)
+            finally:
+                web_ui.GITHUB_SYNC = orig_sync
+                web_ui.RUNTIME_AUTH_FILE = orig_auth
+                web_ui.STORAGE = orig_storage
 
 
 if __name__ == "__main__":

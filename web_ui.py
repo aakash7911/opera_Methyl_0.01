@@ -60,6 +60,10 @@ def _save_runtime_auth(data: dict) -> None:
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
+    if GITHUB_SYNC.enabled:
+        print(f"[GITHUB SYNC] Enabled for repo: {GITHUB_SYNC.repo}", flush=True)
+    else:
+        print("[GITHUB SYNC WARN] GITHUB_TOKEN is not set — set GITHUB_TOKEN in Render Environment or UI Storage Setup.", flush=True)
     has_api_key = bool(load_runtime_api_key())
     if not has_api_key and (os.getenv("RENDER") or os.getenv("HEADLESS", "").lower() in ("1", "true", "yes")):
         threading.Thread(target=BROWSER_WORKER.warmup, daemon=True).start()
@@ -90,6 +94,12 @@ class AuthApiKeyRequest(BaseModel):
 
 class AuthCookiesRequest(BaseModel):
     cookies_json: str
+
+
+class GitHubSyncConfigRequest(BaseModel):
+    token: str
+    repo: str = "aakash7911/opera_Methyl_0.01"
+    user_id: str = "default"
 
 
 @dataclass
@@ -800,8 +810,8 @@ HTML_PAGE = """<!DOCTYPE html>
       </div>
 
       <div class="sync-card">
-        <span id="syncStatus">Storage: Local</span>
-        <span style="color:#a78bfa;">Unified Memory ✓</span>
+        <button id="syncStatus" class="pill" style="padding:4px 9px; font-size:0.74rem;" onclick="openSyncModal()" title="Configure or trigger GitHub Repo backup">Storage: Local</button>
+        <button class="pill" style="padding:4px 9px; font-size:0.74rem;" onclick="syncNow()" title="Save all chats &amp; code to GitHub now">↻ Sync</button>
       </div>
     </aside>
 
@@ -928,6 +938,30 @@ HTML_PAGE = """<!DOCTYPE html>
             <label><span>Text Overlay</span></label>
             <input id="studioText" class="studio-input" type="text" placeholder="Photo par text likhein..." oninput="renderStudio()" />
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="syncModal" class="modal-bg" onclick="if(event.target===this) closeSyncModal()">
+    <div class="modal-card" style="width:min(540px, 100%); height:auto; max-height:85vh;">
+      <div class="modal-head">
+        <strong>☁ GitHub Repo Auto-Save</strong>
+        <button class="pill" onclick="closeSyncModal()">Close ✕</button>
+      </div>
+      <div style="padding:18px; display:flex; flex-direction:column; gap:12px; font-size:0.86rem; line-height:1.5;">
+        <div id="syncModalInfo" style="padding:9px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(139,92,246,0.12); color:#e9d5ff;">
+          Status checking...
+        </div>
+        <label style="color:#c4b5fd; font-weight:600;">GitHub Repository (owner/repo)</label>
+        <input id="syncRepoInput" class="studio-input" type="text" value="aakash7911/opera_Methyl_0.01" />
+        <label style="color:#c4b5fd; font-weight:600;">GitHub Personal Access Token (Contents: Read &amp; Write)</label>
+        <input id="syncTokenInput" class="studio-input" type="password" placeholder="ghp_... ya github_pat_..." />
+        <span style="color:var(--muted); font-size:0.78rem;">
+          Permanent sync ke liye Render Dashboard &rarr; Environment Variables me bhi <code>GITHUB_TOKEN</code> add kar sakte hain.
+        </span>
+        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:4px;">
+          <button class="pill grad" onclick="saveGitHubSync()">Save &amp; Sync All Data</button>
         </div>
       </div>
     </div>
@@ -1301,7 +1335,7 @@ HTML_PAGE = """<!DOCTYPE html>
         const res = await fetch(`/api/chats?user_id=${encodeURIComponent(currentUser)}`);
         const data = await res.json();
         const syncEl = document.getElementById("syncStatus");
-        syncEl.textContent = data.github_sync ? "GitHub Auto-Sync: ON ✓" : "Storage: Local Repo";
+        syncEl.textContent = data.github_sync ? "GitHub Sync: ON ✓" : "GitHub Sync: Setup";
 
         const list = document.getElementById("historyList");
         list.innerHTML = "";
@@ -1662,6 +1696,65 @@ HTML_PAGE = """<!DOCTYPE html>
       }
     }
 
+    async function openSyncModal() {
+      document.getElementById("syncModal").style.display = "flex";
+      const info = document.getElementById("syncModalInfo");
+      try {
+        const res = await fetch("/api/sync/status");
+        const data = await res.json();
+        if (data.repo) document.getElementById("syncRepoInput").value = data.repo;
+        if (data.enabled) {
+          info.textContent = `Active: Auto-saving to GitHub (${data.repo}) ✓` + (data.last_error ? ` | Last warning: ${data.last_error}` : "");
+        } else {
+          info.textContent = "Not active: GITHUB_TOKEN set nahi hai. Neeche token paste karein ya Render Environment me GITHUB_TOKEN add karein.";
+        }
+      } catch (e) {
+        info.textContent = "Could not load sync status.";
+      }
+    }
+
+    function closeSyncModal() {
+      document.getElementById("syncModal").style.display = "none";
+    }
+
+    async function saveGitHubSync() {
+      const token = document.getElementById("syncTokenInput").value.trim();
+      const repo = document.getElementById("syncRepoInput").value.trim();
+      if (!token) { alert("Please paste your GitHub Token."); return; }
+      const info = document.getElementById("syncModalInfo");
+      info.textContent = "Verifying & syncing data to GitHub...";
+      try {
+        const res = await fetch("/api/sync/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token, repo, user_id: currentUser })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "GitHub sync failed");
+        document.getElementById("syncTokenInput").value = "";
+        info.textContent = `Connected & synced ${data.synced_chats || 0} chat(s) to ${data.repo} ✓`;
+        refreshChatList();
+      } catch (err) {
+        info.textContent = "Error: " + err.message;
+      }
+    }
+
+    async function syncNow() {
+      const syncEl = document.getElementById("syncStatus");
+      try {
+        const res = await fetch(`/api/sync/now?user_id=${encodeURIComponent(currentUser)}`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) {
+          openSyncModal();
+          return;
+        }
+        syncEl.textContent = `Synced ${data.synced_chats || 0} ✓`;
+        setTimeout(() => refreshChatList(), 2000);
+      } catch (e) {
+        openSyncModal();
+      }
+    }
+
     refreshChatList();
   </script>
 </body>
@@ -1869,6 +1962,45 @@ def logout_runtime_auth() -> dict:
     except Exception:
         pass
     return {"cleared": True}
+
+
+@app.get("/api/sync/status")
+def github_sync_status() -> dict:
+    return {
+        "enabled": GITHUB_SYNC.enabled,
+        "repo": GITHUB_SYNC.repo,
+        "last_error": GITHUB_SYNC.last_error,
+    }
+
+
+@app.post("/api/sync/config")
+def configure_github_sync(req: GitHubSyncConfigRequest) -> dict:
+    tok = (req.token or "").strip()
+    repo = (req.repo or GITHUB_SYNC.repo).strip()
+    if len(tok) < 10 or "/" not in repo:
+        raise HTTPException(status_code=400, detail="Valid GitHub token and owner/repo are required.")
+    GITHUB_SYNC.configure(tok, repo)
+    check = GITHUB_SYNC.verify_connection()
+    if not check.get("ok"):
+        raise HTTPException(status_code=400, detail=check.get("error") or "GitHub authentication failed.")
+    data = _load_runtime_auth()
+    data["github_token"] = tok
+    data["github_repo"] = repo
+    _save_runtime_auth(data)
+    uid = sanitize_id(req.user_id, "default")
+    sync_res = GITHUB_SYNC.sync_user_data(STORAGE, uid)
+    return {"saved": True, "repo": repo, **sync_res}
+
+
+@app.post("/api/sync/now")
+def trigger_github_sync_now(user_id: str = Query("default")) -> dict:
+    if not GITHUB_SYNC.enabled:
+        raise HTTPException(status_code=400, detail="GITHUB_TOKEN not configured.")
+    uid = sanitize_id(user_id, "default")
+    res = GITHUB_SYNC.sync_user_data(STORAGE, uid)
+    if res.get("errors"):
+        raise HTTPException(status_code=502, detail="; ".join(res["errors"]))
+    return {"ok": True, "repo": GITHUB_SYNC.repo, **res}
 
 
 @app.get("/api/chats")

@@ -92,6 +92,31 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             storage = UserProjectStorage(root=Path(tmp))
             self.assertFalse(sync.sync_chat(storage, "akash", "c1"))
 
+    def test_github_sync_hash_cache_and_conflict_retry(self) -> None:
+        import urllib.error
+        sync = GitHubRepoSync(token="ghp_test_123456", repo="aakash7911/opera_Methyl_0.01")
+        self.assertTrue(sync.enabled)
+
+        calls: list[tuple[str, str]] = []
+
+        def fake_request(method: str, api_path: str, payload: dict | None = None):
+            calls.append((method, api_path))
+            if method == "GET":
+                return {"sha": "sha_1"}
+            if method == "PUT" and len([c for c in calls if c[0] == "PUT"]) == 1:
+                raise urllib.error.HTTPError("https://api.github.com", 409, "Conflict", {}, None)  # type: ignore[arg-type]
+            return {"content": {"sha": "sha_2"}}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(root=Path(tmp))
+            storage.save_code_files("akash", "c1", [("main.py", "print(1)\n")])
+            with mock.patch.object(sync, "_request", side_effect=fake_request):
+                self.assertTrue(sync.sync_chat(storage, "akash", "c1"))
+                first_call_count = len(calls)
+                # Second call with unchanged files skips all PUTs via hash cache
+                self.assertTrue(sync.sync_chat(storage, "akash", "c1"))
+                self.assertEqual(len(calls), first_call_count)
+
     def test_document_reading_and_photo_editing_in_chat_turn(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             storage = UserProjectStorage(root=Path(tmp))
