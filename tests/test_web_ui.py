@@ -39,6 +39,8 @@ class TestWebUI(unittest.TestCase):
         self.assertNotIn("logsBox", home.text)
         self.assertNotIn("Restart Server", home.text)
         self.assertNotIn("authModal", home.text)
+        self.assertNotIn("syncModal", home.text)
+        self.assertNotIn("github_pat_", home.text)
         self.assertNotIn("Google", home.text)
         self.assertNotIn("Gemini", home.text)
 

@@ -21,7 +21,7 @@ _SYNC_LOCK = threading.Lock()
 
 
 def _read_env_fallback(key: str) -> str:
-    val = (os.getenv(key) or "").strip()
+    val = (os.getenv(key) or "").strip().strip("\"'")
     if val:
         return val
     env_file = BASE_DIR / ".env"
@@ -84,6 +84,12 @@ class GitHubRepoSync:
         self._synced_hashes.clear()
         self.last_error = None
 
+    def _auth_header_value(self) -> str:
+        tok = self.token
+        if tok.startswith(("ghp_", "gho_", "ghu_", "ghs_", "ghr_")):
+            return f"token {tok}"
+        return f"Bearer {tok}"
+
     def _request(self, method: str, api_path: str, payload: dict | None = None) -> dict | list | None:
         url = f"https://api.github.com/repos/{self.repo}/{api_path.lstrip('/')}"
         data = json.dumps(payload).encode("utf-8") if payload is not None else None
@@ -92,8 +98,9 @@ class GitHubRepoSync:
             data=data,
             method=method,
             headers={
-                "Authorization": f"Bearer {self.token}",
+                "Authorization": self._auth_header_value(),
                 "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
                 "User-Agent": "Methyl-AI-Studio",
                 "Content-Type": "application/json",
             },
@@ -101,6 +108,25 @@ class GitHubRepoSync:
         with urllib.request.urlopen(req, timeout=20) as resp:
             body = resp.read().decode("utf-8")
             return json.loads(body) if body else None
+
+    @staticmethod
+    def _explain_http_error(exc: urllib.error.HTTPError) -> str:
+        raw = ""
+        try:
+            raw = exc.read().decode("utf-8", errors="ignore")
+        except Exception:
+            pass
+        msg = raw
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, dict) and parsed.get("message"):
+                msg = str(parsed["message"])
+        except Exception:
+            pass
+        hint = ""
+        if exc.code == 403:
+            hint = " -> Render GITHUB_TOKEN needs 'Contents: Read and write' permission (Fine-grained PAT) or 'repo' scope (Classic PAT)."
+        return f"GitHub HTTP {exc.code}: {msg or exc.reason}{hint}"
 
     def verify_connection(self) -> dict:
         """Verify token & push permission against the configured GitHub repository."""
@@ -150,7 +176,7 @@ class GitHubRepoSync:
             except urllib.error.HTTPError as exc:
                 if attempt == 1 and exc.code in (409, 422):
                     continue
-                raise
+                raise RuntimeError(self._explain_http_error(exc)) from exc
         return False
 
     def sync_chat(self, storage: UserProjectStorage, user_id: str, chat_id: str) -> bool:
@@ -194,6 +220,10 @@ class GitHubRepoSync:
             try:
                 if self.sync_chat(storage, user_id, cid):
                     synced += 1
+            except urllib.error.HTTPError as exc:
+                err_msg = self._explain_http_error(exc)
+                self.last_error = err_msg
+                errors.append(f"{cid}: {err_msg}")
             except Exception as exc:
                 err_msg = str(exc)
                 self.last_error = err_msg
@@ -208,6 +238,10 @@ class GitHubRepoSync:
             try:
                 self.sync_chat(storage, user_id, chat_id)
                 print(f"[GITHUB SYNC] Synced user_data/{user_id}/{chat_id}", flush=True)
+            except urllib.error.HTTPError as exc:
+                msg = self._explain_http_error(exc)
+                self.last_error = msg
+                print(f"[GITHUB SYNC WARN] {msg}", flush=True)
             except Exception as exc:
                 self.last_error = str(exc)
                 print(f"[GITHUB SYNC WARN] {exc}", flush=True)
