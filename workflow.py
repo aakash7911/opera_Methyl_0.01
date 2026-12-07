@@ -247,6 +247,16 @@ class CodeGenerationWorkflow:
             else None
         )
 
+        # Direct ultra-fast local lane for Chromium browser sessions on pure photo creation/editing
+        # (avoids a 15-20s browser roundtrip just for guest Gemini to refuse or echo JSON)
+        is_browser_client = isinstance(self.client, GeminiBrowserClient)
+        is_question = "?" in user_message or any(
+            q in user_message.lower() for q in ("kya ", "what ", "explain", "describe", "batao", "samjhao", "read")
+        )
+        use_direct_local_photo = is_browser_client and (
+            wants_photo_gen or (fallback_edit_ops is not None and not is_question)
+        )
+
         prompt = storage.build_memory_prompt(
             user_id,
             chat_id,
@@ -255,20 +265,21 @@ class CodeGenerationWorkflow:
         )
 
         raw = ""
-        try:
-            raw = self._ask_client(prompt, image_paths=image_paths or None)
-            turns = 0
-            while has_unclosed_fence(raw) and turns < self.config.max_continuations_per_file:
-                turns += 1
-                tail = "\n".join(raw.splitlines()[-8:])
-                cont = self._ask_client(
-                    CONTINUATION_PROMPT_TEMPLATE.format(file_path="response", tail_snippet=tail)
-                )
-                raw = raw.rstrip() + "\n" + cont.lstrip()
-        except Exception:
-            if not (wants_photo_gen or fallback_edit_ops):
-                raise
-            raw = ""
+        if not use_direct_local_photo:
+            try:
+                raw = self._ask_client(prompt, image_paths=image_paths or None)
+                turns = 0
+                while has_unclosed_fence(raw) and turns < self.config.max_continuations_per_file:
+                    turns += 1
+                    tail = "\n".join(raw.splitlines()[-8:])
+                    cont = self._ask_client(
+                        CONTINUATION_PROMPT_TEMPLATE.format(file_path="response", tail_snippet=tail)
+                    )
+                    raw = raw.rstrip() + "\n" + cont.lstrip()
+            except Exception:
+                if not (wants_photo_gen or fallback_edit_ops):
+                    raise
+                raw = ""
 
         raw_no_img_tags, edit_requests = extract_image_edit_blocks(raw)
         raw_clean, gen_prompts = extract_image_generate_blocks(raw_no_img_tags)

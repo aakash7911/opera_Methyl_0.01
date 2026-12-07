@@ -81,6 +81,10 @@ class TestWebUI(unittest.TestCase):
         self.assertEqual(preview.status_code, 200)
         self.assertIn("format_banner", preview.json()["content"])
 
+        sse = self.client.get(f"/api/jobs/{job_id}/stream")
+        self.assertEqual(sse.status_code, 200)
+        self.assertIn('"status": "completed"', sse.text)
+
         zip_res = self.client.get(f"/api/jobs/{job_id}/download")
         self.assertEqual(zip_res.status_code, 200)
         with zipfile.ZipFile(io.BytesIO(zip_res.content)) as zf:

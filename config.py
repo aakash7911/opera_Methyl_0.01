@@ -36,10 +36,10 @@ class WorkflowConfig:
     browser_channel: str | None = "chrome"  # Falls back to Playwright Chromium if missing
     headless: bool = field(default_factory=default_headless)
 
-    # Generation & reliability controls
+    # Generation & reliability controls (tuned for maximum speed)
     response_timeout_sec: int = 240
     response_start_timeout_sec: int = 45
-    poll_interval_sec: float = 0.15
+    poll_interval_sec: float = 0.08
     stable_checks_required: int = 1
     delay_between_prompts_sec: float = 0.0
     max_continuations_per_file: int = 4

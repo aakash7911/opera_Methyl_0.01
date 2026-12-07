@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import io
 import json
 import os
 import signal
 import threading
+import time
 import traceback
 import urllib.parse
 import uuid
@@ -25,6 +27,7 @@ from browser_worker import BrowserWorker
 from code_utils import resolve_safe_path
 from config import WorkflowConfig
 from document_utils import guess_mime_type
+from fast_api_client import FastGeminiApiClient
 from github_sync import GitHubRepoSync
 from storage import UserProjectStorage, sanitize_id
 from workflow import CodeGenerationWorkflow
@@ -37,7 +40,8 @@ GITHUB_SYNC = GitHubRepoSync()
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
-    if os.getenv("RENDER") or os.getenv("HEADLESS", "").lower() in ("1", "true", "yes"):
+    has_api_key = bool((os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip())
+    if not has_api_key and (os.getenv("RENDER") or os.getenv("HEADLESS", "").lower() in ("1", "true", "yes")):
         threading.Thread(target=BROWSER_WORKER.warmup, daemon=True).start()
     yield
 
@@ -1239,7 +1243,7 @@ HTML_PAGE = """<!DOCTYPE html>
         if (!currentStreamingBubble || !targetStreamText) return;
         const words = targetStreamText.split(/(\\s+)/);
         if (displayedWords >= words.length) return;
-        const step = Math.max(4, Math.ceil((words.length - displayedWords) / 4));
+        const step = Math.max(10, Math.ceil((words.length - displayedWords) / 2));
         displayedWords = Math.min(words.length, displayedWords + step);
         const slice = words.slice(0, displayedWords).join("");
 
@@ -1247,10 +1251,21 @@ HTML_PAGE = """<!DOCTYPE html>
         if (thinking) thinking.style.display = "none";
 
         const contentEl = currentStreamingBubble.querySelector(".ai-content");
-        renderFormattedReply(slice, contentEl);
+        if (!slice.includes("```")) {
+          let prose = contentEl.querySelector(".ai-prose");
+          if (!prose || contentEl.children.length !== 1) {
+            contentEl.innerHTML = "";
+            prose = document.createElement("div");
+            prose.className = "ai-prose";
+            contentEl.appendChild(prose);
+          }
+          prose.textContent = slice;
+        } else {
+          renderFormattedReply(slice, contentEl);
+        }
         const scroll = document.getElementById("chatScroll");
         scroll.scrollTop = scroll.scrollHeight;
-      }, 15);
+      }, 10);
     }
 
     async function refreshChatList() {
@@ -1275,8 +1290,7 @@ HTML_PAGE = """<!DOCTYPE html>
     }
 
     function newChat() {
-      if (pollTimer) clearInterval(pollTimer);
-      if (wordTimer) clearInterval(wordTimer);
+      stopJobWatchers();
       activeChatId = null;
       activeJobId = null;
       projectFilesCache = {};
@@ -1294,8 +1308,7 @@ HTML_PAGE = """<!DOCTYPE html>
     }
 
     async function loadChat(chatId) {
-      if (pollTimer) clearInterval(pollTimer);
-      if (wordTimer) clearInterval(wordTimer);
+      stopJobWatchers();
       activeChatId = chatId;
       pendingAttachments = [];
       renderPendingBar();
@@ -1486,6 +1499,70 @@ HTML_PAGE = """<!DOCTYPE html>
       }
     }
 
+    let jobEventSource = null;
+
+    function stopJobWatchers() {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      if (jobEventSource) { jobEventSource.close(); jobEventSource = null; }
+      if (wordTimer) { clearInterval(wordTimer); wordTimer = null; }
+    }
+
+    async function handleJobUpdate(data) {
+      if (!data) return;
+      if (data.stream_text) {
+        targetStreamText = data.stream_text;
+      }
+
+      if (data.status === "completed" || data.status === "failed") {
+        stopJobWatchers();
+        document.getElementById("startBtn").disabled = false;
+
+        if (currentStreamingBubble) {
+          const thinking = currentStreamingBubble.querySelector(".thinking-row");
+          if (thinking) thinking.style.display = "none";
+          const finalBody = data.status === "completed"
+            ? (data.reply_text || data.stream_text || "Done.")
+            : ("Sorry, error aaya: " + (data.error || "Unknown error"));
+          renderFormattedReply(finalBody, currentStreamingBubble.querySelector(".ai-content"));
+          if (data.output_attachments && data.output_attachments.length > 0) {
+            const strip = buildAttachmentStrip(data.output_attachments, activeChatId);
+            if (strip) currentStreamingBubble.querySelector(".bubble-ai").appendChild(strip);
+          }
+        }
+        if (data.files && data.files.length > 0) {
+          await updateProjectFilesBar(data.files);
+        }
+        refreshChatList();
+      }
+    }
+
+    function startJobStream(jobId) {
+      stopJobWatchers();
+      startWordStreamer(currentStreamingBubble);
+      if (typeof EventSource !== "undefined") {
+        const es = new EventSource(`/api/jobs/${encodeURIComponent(jobId)}/stream`);
+        jobEventSource = es;
+        es.onmessage = (ev) => {
+          try {
+            handleJobUpdate(JSON.parse(ev.data));
+          } catch (e) {}
+        };
+        es.onerror = () => {
+          if (jobEventSource === es) {
+            es.close();
+            jobEventSource = null;
+          }
+          if (!pollTimer && activeJobId === jobId) {
+            pollTimer = setInterval(pollJob, 100);
+            pollJob();
+          }
+        };
+      } else {
+        pollTimer = setInterval(pollJob, 100);
+        pollJob();
+      }
+    }
+
     async function sendMessage() {
       const promptEl = document.getElementById("prompt");
       if (activeUploadPromises.length > 0) {
@@ -1526,12 +1603,9 @@ HTML_PAGE = """<!DOCTYPE html>
         activeChatId = data.chat_id;
         document.getElementById("chatTitlePill").textContent = text.slice(0, 42);
         refreshChatList();
-
-        if (pollTimer) clearInterval(pollTimer);
-        pollTimer = setInterval(pollJob, 200);
-        pollJob();
+        startJobStream(activeJobId);
       } catch (err) {
-        if (wordTimer) clearInterval(wordTimer);
+        stopJobWatchers();
         const thinking = thinkingRow.querySelector(".thinking-row");
         if (thinking) thinking.style.display = "none";
         thinkingRow.querySelector(".ai-content").textContent = "Error: " + err.message;
@@ -1544,8 +1618,7 @@ HTML_PAGE = """<!DOCTYPE html>
       try {
         const res = await fetch(`/api/jobs/${activeJobId}`);
         if (res.status === 404) {
-          clearInterval(pollTimer);
-          if (wordTimer) clearInterval(wordTimer);
+          stopJobWatchers();
           document.getElementById("startBtn").disabled = false;
           if (currentStreamingBubble) {
             const thinking = currentStreamingBubble.querySelector(".thinking-row");
@@ -1555,32 +1628,7 @@ HTML_PAGE = """<!DOCTYPE html>
           return;
         }
         const data = await res.json();
-        if (data.stream_text) {
-          targetStreamText = data.stream_text;
-        }
-
-        if (data.status === "completed" || data.status === "failed") {
-          clearInterval(pollTimer);
-          if (wordTimer) clearInterval(wordTimer);
-          document.getElementById("startBtn").disabled = false;
-
-          if (currentStreamingBubble) {
-            const thinking = currentStreamingBubble.querySelector(".thinking-row");
-            if (thinking) thinking.style.display = "none";
-            const finalBody = data.status === "completed"
-              ? (data.reply_text || data.stream_text || "Done.")
-              : ("Sorry, error aaya: " + (data.error || "Unknown error"));
-            renderFormattedReply(finalBody, currentStreamingBubble.querySelector(".ai-content"));
-            if (data.output_attachments && data.output_attachments.length > 0) {
-              const strip = buildAttachmentStrip(data.output_attachments, activeChatId);
-              if (strip) currentStreamingBubble.querySelector(".bubble-ai").appendChild(strip);
-            }
-          }
-          if (data.files && data.files.length > 0) {
-            await updateProjectFilesBar(data.files);
-          }
-          refreshChatList();
-        }
+        await handleJobUpdate(data);
       } catch (err) {
         console.error(err);
       }
@@ -1600,7 +1648,6 @@ def _append_log(job_id: str, message: str) -> None:
         job = JOBS.get(job_id)
         if job is not None:
             job.logs.append(clean)
-            _persist_job_locked(job)
 
 
 def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) -> None:
@@ -1641,19 +1688,43 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
             project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
             reply_text = f"Generated demo project in {project_dir.name}."
         elif req.mode == "chat":
-            reply_text, _ = BROWSER_WORKER.run_chat_turn(
-                user_id=user_id,
-                chat_id=chat_id,
-                user_message=req.prompt,
-                storage=STORAGE,
-                github_sync=GITHUB_SYNC,
-                log_fn=log,
-                on_project_dir=set_project_dir,
-                on_stream_fn=on_stream,
-                attachment_names=req.attachments,
-                on_attachments=on_attachments,
-            )
-            project_dir = STORAGE.files_dir(user_id, chat_id)
+            fast_api = FastGeminiApiClient(on_stream_fn=on_stream)
+            if fast_api.enabled:
+                try:
+                    workflow = CodeGenerationWorkflow(
+                        client=fast_api,  # type: ignore[arg-type]
+                        config=WorkflowConfig(),
+                        log_fn=log,
+                        on_project_dir=set_project_dir,
+                    )
+                    reply_text, _ = workflow.run_chat_turn(
+                        user_id=user_id,
+                        chat_id=chat_id,
+                        user_message=req.prompt,
+                        storage=STORAGE,
+                        github_sync=GITHUB_SYNC,
+                        attachment_names=req.attachments,
+                    )
+                    if workflow.last_output_attachments:
+                        on_attachments(workflow.last_output_attachments)
+                    project_dir = STORAGE.files_dir(user_id, chat_id)
+                    fast_api = None  # mark handled
+                except Exception as api_exc:
+                    log(f"[FAST API WARN] {api_exc}, falling back to Chromium...")
+            if fast_api is not None:
+                reply_text, _ = BROWSER_WORKER.run_chat_turn(
+                    user_id=user_id,
+                    chat_id=chat_id,
+                    user_message=req.prompt,
+                    storage=STORAGE,
+                    github_sync=GITHUB_SYNC,
+                    log_fn=log,
+                    on_project_dir=set_project_dir,
+                    on_stream_fn=on_stream,
+                    attachment_names=req.attachments,
+                    on_attachments=on_attachments,
+                )
+                project_dir = STORAGE.files_dir(user_id, chat_id)
         elif req.mode in ("browser_fast", "browser_persistent", "browser_cdp"):
             project_dir = BROWSER_WORKER.run_project(
                 prompt=req.prompt,
@@ -1880,11 +1951,7 @@ def create_job(req: JobRequest) -> dict[str, str]:
     return {"job_id": job_id, "chat_id": cid}
 
 
-@app.get("/api/jobs/{job_id}")
-def get_job(job_id: str) -> dict:
-    job = _get_job_or_load(job_id)
-    if job is None:
-        raise HTTPException(status_code=404, detail="Job not found")
+def _job_snapshot(job: JobState) -> dict:
     files: list[str] = []
     if job.project_dir and job.project_dir.exists():
         files = sorted(
@@ -1903,6 +1970,43 @@ def get_job(job_id: str) -> dict:
         "error": job.error,
         "files": files,
     }
+
+
+@app.get("/api/jobs/{job_id}")
+def get_job(job_id: str) -> dict:
+    job = _get_job_or_load(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return _job_snapshot(job)
+
+
+@app.get("/api/jobs/{job_id}/stream")
+async def stream_job_events(job_id: str) -> StreamingResponse:
+    """Real-time Server-Sent Events stream pushing partial text & completion immediately."""
+    if _get_job_or_load(job_id) is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+
+    async def _gen():
+        last_sig = None
+        while True:
+            job = _get_job_or_load(job_id)
+            if job is None:
+                yield "data: {}\n\n"
+                break
+            snap = _job_snapshot(job)
+            sig = (snap["status"], len(snap["stream_text"]), len(snap["reply_text"]), len(snap["output_attachments"]))
+            if sig != last_sig:
+                last_sig = sig
+                yield f"data: {json.dumps(snap, ensure_ascii=False)}\n\n"
+            if snap["status"] in ("completed", "failed"):
+                break
+            await asyncio.sleep(0.04)
+
+    return StreamingResponse(
+        _gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @app.get("/api/jobs/{job_id}/file")

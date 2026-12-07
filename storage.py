@@ -308,80 +308,70 @@ class UserProjectStorage:
         file_summaries: dict[str, str] = chat.get("file_summaries", {})
         all_attachments: list[dict] = chat.get("attachments", [])
 
+        # Include up to last 4 turns with timestamps; omit empty bloat when chat is fresh
         history_lines: list[str] = []
-        # Include up to last 5 turns with timestamps so Methyl remembers what was said & when
-        for msg in messages[-5:]:
-            role_label = "User" if msg.get("role") == "user" else "Methyl"
+        for msg in messages[-4:]:
+            role_label = "U" if msg.get("role") == "user" else "A"
             ts = msg.get("timestamp", "")
             body = (msg.get("content") or "").strip()
-            if len(body) > 350:
-                body = body[:350] + " ..."
+            if len(body) > 260:
+                body = body[:260] + " ..."
             att_names = [a.get("name") for a in (msg.get("attachments") or []) if a.get("name")]
-            att_tag = f" [attached: {', '.join(att_names)}]" if att_names else ""
+            att_tag = f" [{','.join(att_names)}]" if att_names else ""
             history_lines.append(f"[{ts}] {role_label}{att_tag}: {body}")
 
         project_context_lines: list[str] = []
-        for path, summary in list(file_summaries.items())[:8]:
+        for _path, summary in list(file_summaries.items())[:6]:
             project_context_lines.append(f"- {summary}")
 
-        # Include full content of small primary project file (up to 3000 chars) if modifying existing code
+        # Include full content of small primary project file (up to 2500 chars) if modifying existing code
         existing_code_block = ""
         existing_files = self.list_project_files(user_id, chat_id)
         if existing_files:
             primary = "index.html" if "index.html" in existing_files else existing_files[0]
             content = self.read_project_file(user_id, chat_id, primary) or ""
-            if 0 < len(content) <= 3000:
+            if 0 < len(content) <= 2500:
                 existing_code_block = f"\nFILE `{primary}`:\n```\n{content}\n```"
 
         # Attachments & documents context (prioritize newly attached ones, then recent chat docs/photos)
         wanted_set = {Path(n).name for n in (current_attachment_names or [])}
         prioritized = [a for a in all_attachments if a.get("name") in wanted_set]
         older = [a for a in all_attachments if a.get("name") not in wanted_set]
-        ordered_atts = (prioritized + older[-4:])[-6:]
+        ordered_atts = (prioritized + older[-3:])[-5:]
 
         att_summary_lines: list[str] = []
         doc_snippets: list[str] = []
-        remaining_doc_budget = 5500
+        remaining_doc_budget = 5000
         for att in ordered_atts:
-            tag = "[CURRENT TURN]" if att.get("name") in wanted_set else "[EARLIER]"
+            tag = "[NOW]" if att.get("name") in wanted_set else "[OLD]"
             att_summary_lines.append(f"- {tag} ({att.get('kind')}) {att.get('summary')}")
             txt = (att.get("extracted_text") or "").strip()
             if txt and remaining_doc_budget > 200:
-                take = min(len(txt), remaining_doc_budget, 3200)
-                doc_snippets.append(f"DOCUMENT `{att.get('name')}`:\n```\n{txt[:take]}\n```")
+                take = min(len(txt), remaining_doc_budget, 3000)
+                doc_snippets.append(f"DOC `{att.get('name')}`:\n```\n{txt[:take]}\n```")
                 remaining_doc_budget -= take
 
-        history_block = "\n".join(history_lines) if history_lines else "(New chat)"
-        files_block = "\n".join(project_context_lines) if project_context_lines else "(None yet)"
-        att_block = "\n".join(att_summary_lines) if att_summary_lines else "(None)"
-        docs_block = ("\n" + "\n".join(doc_snippets)) if doc_snippets else ""
+        sections = [
+            "You are Methyl, a warm human-like AI & coding engineer (match user's language).",
+        ]
+        if history_lines:
+            sections.append("MEMORY:\n" + "\n".join(history_lines))
+        if att_summary_lines:
+            sections.append("ATTACHMENTS:\n" + "\n".join(att_summary_lines) + (("\n" + "\n".join(doc_snippets)) if doc_snippets else ""))
+        if project_context_lines or existing_code_block:
+            sections.append("PROJECT:\n" + ("\n".join(project_context_lines) if project_context_lines else "") + existing_code_block)
 
-        has_images = any(a.get("kind") == "image" for a in ordered_atts)
-        image_edit_hint = (
-            " If the user asks to edit/filter/crop/rotate/enhance/resize/add-text on a photo, "
-            "output `IMAGE_EDIT: <filename>` followed by a JSON object with any needed keys: "
-            "`brightness`, `contrast`, `saturation`, `sharpen`, `blur`, `background_blur`, "
-            "`grayscale`, `sepia`, `invert`, `sketch`, `emboss`, `warmth`, `rotate`, "
-            "`flip_horizontal`, `flip_vertical`, `aspect_crop` ('1:1'|'16:9'|'9:16'|'4:5'), "
-            "`resize` ([w,h]), `vignette`, `circle_crop`, `border` ({size,color}), "
-            "`text_overlay` ({text,position,color}), `output_format`, and explain briefly."
-            if has_images
-            else ""
-        )
+        sections.append(f"USER [{now_iso()}]: {new_user_message.strip()}")
 
-        image_gen_hint = (
-            " If the user asks to create/generate/draw a NEW photo, picture, logo, wallpaper, poster, or illustration, "
-            "output `IMAGE_GENERATE: <detailed visual English prompt>` on its own line (do NOT say you cannot generate images) and write 1 warm sentence."
+        hints: list[str] = []
+        if any(a.get("kind") == "image" for a in ordered_atts):
+            hints.append(
+                "For photo edits output `IMAGE_EDIT: <filename>` + JSON (`brightness`, `contrast`, `saturation`, "
+                "`sharpen`, `blur`, `background_blur`, `grayscale`, `sepia`, `invert`, `sketch`, `cartoon`, "
+                "`warmth`, `rotate`, `flip_horizontal`, `aspect_crop`, `resize`, `circle_crop`, `border`, `text_overlay`)."
+            )
+        hints.append(
+            "For code give 1 short line then runnable code in `FILE: path` + ``` fence."
         )
-
-        return (
-            "You are Methyl, a warm human-like AI, vision/document analyst & coding engineer (match user's language: Hinglish/Hindi/English).\n"
-            f"MEMORY:\n{history_block}\n"
-            f"ATTACHMENTS (Photos & Docs):\n{att_block}{docs_block}\n"
-            f"PROJECT FILES:\n{files_block}{existing_code_block}\n"
-            f"USER [{now_iso()}]: {new_user_message.strip()}\n"
-            "Read documents/photos above carefully and answer accurately."
-            + image_edit_hint
-            + image_gen_hint
-            + " For code, give 1 short line then complete runnable code in `FILE: path` + ``` fence (vibrant/colorful UI for HTML, zero TODOs)."
-        )
+        sections.append(" ".join(hints))
+        return "\n".join(sections)

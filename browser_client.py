@@ -476,8 +476,87 @@ class GeminiBrowserClient:
             self.log_fn(f"[BROWSER] Native image attach skipped ({exc}); using Methyl local analysis + editor.")
             return False
 
+    def _fast_atomic_send(self, prompt: str) -> tuple[bool, int]:
+        """Find editor, count responses, paste prompt, and click Send in ONE single CDP call."""
+        try:
+            res = self.page.evaluate(
+                """([inputSels, sendSels, respSels, value]) => {
+                    let el = null;
+                    for (const s of inputSels) {
+                        const cand = document.querySelector(s);
+                        if (cand && cand.offsetParent !== null) {
+                            el = cand;
+                            break;
+                        }
+                    }
+                    if (!el) return { ok: false, beforeCount: 0, pastedLen: 0, sentNow: false };
+
+                    let beforeCount = 0;
+                    for (const s of respSels) {
+                        const n = document.querySelectorAll(s).length;
+                        if (n > 0) {
+                            beforeCount = n;
+                            break;
+                        }
+                    }
+
+                    el.focus();
+                    if (el.tagName && el.tagName.toLowerCase() === 'textarea') {
+                        el.value = value;
+                        el.dispatchEvent(new Event('input', { bubbles: true }));
+                    } else {
+                        if ((el.innerText || '').trim().length > 0) {
+                            const sel = window.getSelection();
+                            const range = document.createRange();
+                            range.selectNodeContents(el);
+                            sel.removeAllRanges();
+                            sel.addRange(range);
+                        }
+                        document.execCommand('insertText', false, value);
+                        if (!(el.innerText || '').trim()) {
+                            el.innerText = value;
+                            el.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText' }));
+                        }
+                    }
+                    const pastedLen = (el.innerText || el.value || '').trim().length;
+
+                    let sentNow = false;
+                    if (pastedLen > 0) {
+                        for (const s of sendSels) {
+                            const btn = document.querySelector(s);
+                            if (btn && btn.offsetParent !== null && !btn.disabled && btn.getAttribute('aria-disabled') !== 'true') {
+                                btn.click();
+                                sentNow = true;
+                                break;
+                            }
+                        }
+                    }
+                    return { ok: true, beforeCount, pastedLen, sentNow };
+                }""",
+                [INPUT_SELECTORS, SEND_BUTTON_SELECTORS, RESPONSE_CONTAINER_SELECTORS, prompt],
+            )
+            if isinstance(res, dict) and res.get("ok") and int(res.get("pastedLen") or 0) > 0:
+                if res.get("sentNow"):
+                    self.log_fn(f"[BROWSER] Atomic paste+send ({res['pastedLen']} chars)...")
+                    return True, int(res.get("beforeCount") or 0)
+                # Send button enabled 1 tick after input event; press Enter immediately
+                try:
+                    self.page.keyboard.press("Enter")
+                    self.log_fn(f"[BROWSER] Atomic paste+Enter ({res['pastedLen']} chars)...")
+                    return True, int(res.get("beforeCount") or 0)
+                except Exception:
+                    pass
+        except Exception:
+            pass
+        return False, 0
+
     def ask(self, prompt: str, image_paths: list[Path] | None = None) -> str:
         """Send a prompt (and optional images) to Gemini and wait for the complete response text."""
+        if not image_paths:
+            sent, before_count = self._fast_atomic_send(prompt)
+            if sent:
+                return self._wait_for_response(before_count)
+
         input_loc = self._find_first_visible(INPUT_SELECTORS, timeout_ms=2500)
         if input_loc is None:
             self.ensure_ready()
@@ -588,7 +667,9 @@ class GeminiBrowserClient:
         last_stream_change = start_time
         stable_hits = 0
         response_started = False
+        saw_stop_button = False
         last_heartbeat = start_time
+        last_wall_check = start_time
 
         while time.monotonic() < deadline:
             now = time.monotonic()
@@ -601,6 +682,7 @@ class GeminiBrowserClient:
                 response_started = True
 
                 if stop_visible:
+                    saw_stop_button = True
                     streamed_len = len(preview)
                     if streamed_len != last_stream_len:
                         last_stream_len = streamed_len
@@ -647,6 +729,11 @@ class GeminiBrowserClient:
                     last_heartbeat = now
 
                 if current_text:
+                    # If Stop button already appeared and disappeared, streaming is done — return immediately
+                    if saw_stop_button and not stop_visible:
+                        self.log_fn(f"[BROWSER DONE] Response complete ({len(current_text)} chars in {elapsed}s).")
+                        return current_text
+
                     if current_text == last_text:
                         stable_hits += 1
                     else:
@@ -655,7 +742,8 @@ class GeminiBrowserClient:
 
                     if stable_hits >= self.config.stable_checks_required:
                         self.log_fn(f"[BROWSER DONE] Response complete ({len(current_text)} chars in {elapsed}s).")
-                        time.sleep(self.config.delay_between_prompts_sec)
+                        if self.config.delay_between_prompts_sec > 0:
+                            time.sleep(self.config.delay_between_prompts_sec)
                         return current_text
                 else:
                     last_text = current_text
@@ -668,20 +756,22 @@ class GeminiBrowserClient:
                         f"| {self._mem_label()} | url={self.page.url}"
                     )
                     last_heartbeat = now
-                wall = self._detect_sign_in_wall()
-                if wall:
-                    self._save_debug_screenshot()
-                    raise GeminiBrowserError(
-                        f"Google ne bina login ke prompt block kar diya: {wall}. "
-                        "Inspect screenshot at /debug/screenshot."
-                    )
+                if now - last_wall_check >= 0.6:
+                    last_wall_check = now
+                    wall = self._detect_sign_in_wall()
+                    if wall:
+                        self._save_debug_screenshot()
+                        raise GeminiBrowserError(
+                            f"Google ne bina login ke prompt block kar diya: {wall}. "
+                            "Inspect screenshot at /debug/screenshot."
+                        )
                 if now > start_deadline:
                     self._save_debug_screenshot()
                     raise GeminiBrowserError(
                         f"Gemini did not start responding within {self.config.response_start_timeout_sec}s "
                         f"(URL: {self.page.url}). Open /debug/screenshot to see what Chromium sees."
                     )
-                time.sleep(0.2)
+                time.sleep(self.config.poll_interval_sec)
                 continue
 
             time.sleep(self.config.poll_interval_sec)
