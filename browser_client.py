@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 import gc
+import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -140,6 +142,58 @@ EXTRACT_RESPONSE_JS = r"""
 """
 
 
+def load_saved_google_cookies() -> list[dict]:
+    """Load user-supplied Google session cookies from runtime auth store or GOOGLE_COOKIES_JSON env var."""
+    candidates: list[str] = []
+    env_raw = (os.getenv("GOOGLE_COOKIES_JSON") or "").strip()
+    if env_raw:
+        candidates.append(env_raw)
+    auth_file = Path("/tmp/methyl_runtime_auth.json")
+    if auth_file.is_file():
+        try:
+            data = json.loads(auth_file.read_text(encoding="utf-8"))
+            if isinstance(data.get("cookies"), list) and data["cookies"]:
+                return _normalize_playwright_cookies(data["cookies"])
+        except Exception:
+            pass
+    for raw in candidates:
+        try:
+            parsed = json.loads(raw)
+            if isinstance(parsed, list) and parsed:
+                return _normalize_playwright_cookies(parsed)
+        except Exception:
+            continue
+    return []
+
+
+def _normalize_playwright_cookies(raw_cookies: list[dict]) -> list[dict]:
+    """Normalize Chrome/Cookie-Editor JSON cookies into Playwright `add_cookies` format."""
+    cleaned: list[dict] = []
+    for c in raw_cookies:
+        if not isinstance(c, dict):
+            continue
+        name = str(c.get("name") or "").strip()
+        value = str(c.get("value") or "")
+        domain = str(c.get("domain") or ".google.com").strip()
+        if not name:
+            continue
+        item: dict = {
+            "name": name,
+            "value": value,
+            "domain": domain,
+            "path": str(c.get("path") or "/"),
+            "secure": bool(c.get("secure", True)),
+            "httpOnly": bool(c.get("httpOnly", False)),
+        }
+        same_site = str(c.get("sameSite") or "").strip().lower()
+        if same_site in ("strict", "lax", "none"):
+            item["sameSite"] = same_site.capitalize()
+        elif same_site == "no_restriction":
+            item["sameSite"] = "None"
+        cleaned.append(item)
+    return cleaned
+
+
 class GeminiBrowserClient:
     """Controls a visible logged-in browser session on gemini.google.com."""
 
@@ -266,8 +320,31 @@ class GeminiBrowserClient:
                 except Exception:
                     self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
 
+            self._apply_saved_cookies(self._context)
             self._page = self._find_or_open_gemini_page(self._context)
             self.log_fn(f"[BROWSER 2/4] Page loaded -> URL: {self._page.url} ({self._mem_label()})")
+
+    def _apply_saved_cookies(self, context: BrowserContext) -> None:
+        cookies = load_saved_google_cookies()
+        if not cookies:
+            return
+        try:
+            context.add_cookies(cookies)
+            self.log_fn(f"[AUTH] Loaded {len(cookies)} Google session cookie(s).")
+        except Exception as exc:
+            self.log_fn(f"[AUTH WARN] Could not load cookies: {exc}")
+
+    def apply_cookies_and_reload(self, raw_cookies: list[dict]) -> bool:
+        """Inject user-provided cookies into the live context and reload Gemini."""
+        if self._context is None:
+            return False
+        cookies = _normalize_playwright_cookies(raw_cookies)
+        if not cookies:
+            return False
+        self._context.add_cookies(cookies)
+        self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+        self._dismiss_guest_popups()
+        return self.is_logged_in(timeout_ms=3000)
 
     def current_ram_mb(self) -> float | None:
         for path in ("/sys/fs/cgroup/memory.current", "/sys/fs/cgroup/memory/memory.usage_in_bytes"):
@@ -355,12 +432,59 @@ class GeminiBrowserClient:
                 self._playwright.stop()
                 self._playwright = None
 
-    def _dismiss_guest_popups(self) -> None:
-        """Dismiss standard cookie/guest welcome banners if shown on gemini.google.com."""
+    def _dismiss_guest_popups(self) -> bool:
+        """Dismiss guest cookie/welcome/login-nudge dialogs (e.g. 'Not now', 'Stay signed out')."""
+        clicked = False
+        # Fast in-page button match by exact or visible text first (~3ms)
+        try:
+            clicked = bool(
+                self.page.evaluate(
+                    """() => {
+                        const labels = [
+                            'not now',
+                            'stay signed out',
+                            'no thanks',
+                            'maybe later',
+                            'dismiss',
+                            'skip',
+                            'got it',
+                            'accept all',
+                            'i agree',
+                            'try gemini',
+                        ];
+                        const btns = Array.from(document.querySelectorAll('button, [role="button"]'));
+                        for (const btn of btns) {
+                            if (btn.offsetParent === null) continue;
+                            const txt = (btn.innerText || btn.textContent || '').trim().toLowerCase();
+                            if (labels.some((l) => txt === l || txt.startsWith(l))) {
+                                btn.click();
+                                return true;
+                            }
+                        }
+                        const closeBtn = document.querySelector('[role="dialog"] button[aria-label*="Close" i], mat-dialog-container button[aria-label*="Close" i]');
+                        if (closeBtn && closeBtn.offsetParent !== null) {
+                            closeBtn.click();
+                            return true;
+                        }
+                        return false;
+                    }"""
+                )
+            )
+        except Exception:
+            clicked = False
+
+        if clicked:
+            self.log_fn("[BROWSER] Dismissed guest dialog ('Not now' / banner).")
+            time.sleep(0.15)
+            return True
+
         popup_selectors = [
+            '[role="dialog"] button:has-text("Not now")',
+            'button:has-text("Not now")',
+            'button:has-text("Stay signed out")',
+            'button:has-text("No thanks")',
             'button:has-text("Accept all")',
             'button:has-text("I agree")',
-            'button:has-text("Stay signed out")',
             'button:has-text("Got it")',
             'button:has-text("Try Gemini")',
         ]
@@ -369,10 +493,12 @@ class GeminiBrowserClient:
                 loc = self.page.locator(selector).first
                 if loc.count() > 0 and loc.is_visible():
                     self.log_fn(f"[BROWSER] Dismissing popup: {selector}")
-                    loc.click(timeout=1500)
-                    time.sleep(0.5)
+                    loc.click(timeout=1200)
+                    time.sleep(0.15)
+                    return True
             except Exception:
                 continue
+        return False
 
     def is_logged_in(self, timeout_ms: int = 2000) -> bool:
         """Return True if Gemini chat prompt input is visible and not blocked on Google login."""
@@ -449,12 +575,13 @@ class GeminiBrowserClient:
                 if upload_btn is not None:
                     upload_btn.click()
                     time.sleep(0.25)
-                    if self._detect_sign_in_wall():
+                    if self._dismiss_guest_popups() or self._detect_sign_in_wall():
                         try:
                             self.page.keyboard.press("Escape")
                         except Exception:
                             pass
-                        self.log_fn("[BROWSER] Guest mode upload blocked by Google login; using Methyl local analysis + editor.")
+                        self._dismiss_guest_popups()
+                        self.log_fn("[BROWSER] Guest mode upload requires Google login; using Methyl local analysis + editor.")
                         return False
 
             if self.page.locator('input[type="file"]').count() == 0:
@@ -462,12 +589,13 @@ class GeminiBrowserClient:
                 return False
 
             self.page.locator('input[type="file"]').first.set_input_files(existing_paths)
-            time.sleep(0.6)
-            if self._detect_sign_in_wall():
+            time.sleep(0.5)
+            if self._dismiss_guest_popups() or self._detect_sign_in_wall():
                 try:
                     self.page.keyboard.press("Escape")
                 except Exception:
                     pass
+                self._dismiss_guest_popups()
                 self.log_fn("[BROWSER] Gemini requested sign-in for file upload; using Methyl local analysis + editor.")
                 return False
             self.log_fn(f"[BROWSER] Attached {len(existing_paths)} photo(s) directly into Gemini.")
@@ -481,6 +609,18 @@ class GeminiBrowserClient:
         try:
             res = self.page.evaluate(
                 """([inputSels, sendSels, respSels, value]) => {
+                    const dlg = document.querySelector('[role="dialog"], mat-dialog-container');
+                    if (dlg && dlg.offsetParent !== null) {
+                        const dismissLabels = ['not now', 'stay signed out', 'no thanks', 'maybe later', 'dismiss', 'got it'];
+                        for (const b of dlg.querySelectorAll('button, [role="button"]')) {
+                            const t = (b.innerText || b.textContent || '').trim().toLowerCase();
+                            if (dismissLabels.some((l) => t === l || t.startsWith(l))) {
+                                b.click();
+                                break;
+                            }
+                        }
+                    }
+
                     let el = null;
                     for (const s of inputSels) {
                         const cand = document.querySelector(s);
@@ -650,6 +790,10 @@ class GeminiBrowserClient:
             try:
                 loc = self.page.locator(sel).first
                 if loc.count() > 0 and loc.is_visible():
+                    # Dismiss soft guest nudges ("Not now", "Stay signed out", etc.) before raising an error
+                    if self._dismiss_guest_popups():
+                        if loc.count() == 0 or not loc.is_visible():
+                            return None
                     txt = (loc.inner_text() or "").strip().replace("\n", " ")[:180]
                     if txt:
                         return f"Dialog shown: {txt}"

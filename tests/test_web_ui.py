@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 import web_ui
+from browser_client import _normalize_playwright_cookies
 from storage import UserProjectStorage
 
 
@@ -133,6 +134,37 @@ class TestWebUI(unittest.TestCase):
                 self.assertEqual(saved.json()["attachment"]["source"], "studio")
             finally:
                 web_ui.STORAGE = orig_storage
+
+    def test_auth_endpoints_and_cookie_normalization(self) -> None:
+        normalized = _normalize_playwright_cookies(
+            [{"name": "__Secure-1PSID", "value": "tok123", "domain": ".google.com", "sameSite": "no_restriction"}]
+        )
+        self.assertEqual(len(normalized), 1)
+        self.assertEqual(normalized[0]["sameSite"], "None")
+
+        orig_auth = web_ui.RUNTIME_AUTH_FILE
+        with tempfile.TemporaryDirectory() as tmp:
+            web_ui.RUNTIME_AUTH_FILE = Path(tmp) / "auth.json"
+            try:
+                st0 = self.client.get("/api/auth/status").json()
+                self.assertIn(st0["mode"], ("guest_auto", "api_fast_lane", "google_session"))
+
+                res_cookies = self.client.post(
+                    "/api/auth/cookies",
+                    json={"cookies_json": '[{"name":"SID","value":"abc","domain":".google.com"}]'},
+                )
+                self.assertEqual(res_cookies.status_code, 200)
+                self.assertTrue(res_cookies.json()["saved"])
+
+                res_key = self.client.post("/api/auth/api-key", json={"api_key": "AIzaSyTestKey123456"})
+                self.assertEqual(res_key.status_code, 200)
+                self.assertEqual(res_key.json()["mode"], "api_fast_lane")
+
+                out = self.client.post("/api/auth/logout")
+                self.assertEqual(out.status_code, 200)
+                self.assertFalse(web_ui.RUNTIME_AUTH_FILE.exists())
+            finally:
+                web_ui.RUNTIME_AUTH_FILE = orig_auth
 
 
 if __name__ == "__main__":

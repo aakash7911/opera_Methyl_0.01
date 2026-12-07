@@ -87,6 +87,17 @@ class BrowserWorker:
 
         return self._submit(_op)
 
+    def apply_cookies(self, raw_cookies: list[dict]) -> dict[str, Any]:
+        """Apply user-provided Google session cookies to the active browser or prepare next launch."""
+
+        def _op() -> dict[str, Any]:
+            if self._client is None:
+                return {"applied_live": False, "logged_in": False}
+            ok = self._client.apply_cookies_and_reload(raw_cookies)
+            return {"applied_live": True, "logged_in": ok}
+
+        return self._submit(_op)
+
     def warmup(self) -> None:
         """Pre-launch and park Chromium permanently on Gemini so messages paste immediately."""
 

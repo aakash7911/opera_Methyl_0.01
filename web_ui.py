@@ -23,11 +23,12 @@ from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from api_client import DemoTestClient
+from browser_client import load_saved_google_cookies
 from browser_worker import BrowserWorker
 from code_utils import resolve_safe_path
 from config import WorkflowConfig
 from document_utils import guess_mime_type
-from fast_api_client import FastGeminiApiClient
+from fast_api_client import FastGeminiApiClient, load_runtime_api_key
 from github_sync import GitHubRepoSync
 from storage import UserProjectStorage, sanitize_id
 from workflow import CodeGenerationWorkflow
@@ -36,11 +37,30 @@ from workflow import CodeGenerationWorkflow
 BROWSER_WORKER = BrowserWorker()
 STORAGE = UserProjectStorage()
 GITHUB_SYNC = GitHubRepoSync()
+RUNTIME_AUTH_FILE = Path("/tmp/methyl_runtime_auth.json")
+
+
+def _load_runtime_auth() -> dict:
+    if not RUNTIME_AUTH_FILE.is_file():
+        return {}
+    try:
+        raw = json.loads(RUNTIME_AUTH_FILE.read_text(encoding="utf-8"))
+        return raw if isinstance(raw, dict) else {}
+    except Exception:
+        return {}
+
+
+def _save_runtime_auth(data: dict) -> None:
+    RUNTIME_AUTH_FILE.write_text(json.dumps(data), encoding="utf-8")
+    try:
+        os.chmod(RUNTIME_AUTH_FILE, 0o600)
+    except Exception:
+        pass
 
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
-    has_api_key = bool((os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip())
+    has_api_key = bool(load_runtime_api_key())
     if not has_api_key and (os.getenv("RENDER") or os.getenv("HEADLESS", "").lower() in ("1", "true", "yes")):
         threading.Thread(target=BROWSER_WORKER.warmup, daemon=True).start()
     yield
@@ -62,6 +82,14 @@ class SaveEditedImageRequest(BaseModel):
     user_id: str = "default"
     filename: str = "studio_edit.png"
     data_url: str
+
+
+class AuthApiKeyRequest(BaseModel):
+    api_key: str
+
+
+class AuthCookiesRequest(BaseModel):
+    cookies_json: str
 
 
 @dataclass
@@ -757,6 +785,7 @@ HTML_PAGE = """<!DOCTYPE html>
       <span id="chatTitlePill" class="chat-title-pill">New Chat</span>
     </div>
     <div class="top-actions">
+      <button id="authBtn" class="pill" onclick="openAuthModal()" title="Google Account / API Key Login">🔐 Login</button>
       <button class="pill" onclick="switchUser()" title="Switch User Profile">👤 <span id="userLabel">default</span></button>
       <a id="downloadLink" class="pill grad" href="#" style="display:none;">Download ZIP</a>
     </div>
@@ -899,6 +928,43 @@ HTML_PAGE = """<!DOCTYPE html>
           <div class="studio-ctrl">
             <label><span>Text Overlay</span></label>
             <input id="studioText" class="studio-input" type="text" placeholder="Photo par text likhein..." oninput="renderStudio()" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal-bg" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-card" style="width:min(620px, 100%); height:auto; max-height:88vh;">
+      <div class="modal-head">
+        <strong>🔐 Methyl Login &amp; Fast Mode</strong>
+        <button class="pill" onclick="closeAuthModal()">Close ✕</button>
+      </div>
+      <div style="padding:18px; overflow-y:auto; display:flex; flex-direction:column; gap:16px; font-size:0.88rem; line-height:1.5;">
+        <div id="authStatusBanner" style="padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:rgba(139,92,246,0.12); color:#e9d5ff;">
+          Status checking...
+        </div>
+
+        <div style="border:1px solid var(--border); border-radius:12px; padding:14px; background:rgba(14,9,32,0.75); display:flex; flex-direction:column; gap:9px;">
+          <strong style="color:#38bdf8;">Option 1: Google Account Login (Gemini Web Cookies)</strong>
+          <span style="color:var(--muted); font-size:0.8rem;">
+            Cloud server par Google password login block karta hai. Apne Chrome me <code>gemini.google.com</code> par login karke <strong>Cookie-Editor</strong> extension se JSON Export karein aur yahan paste karein:
+          </span>
+          <textarea id="cookiesInput" class="studio-input" rows="4" placeholder='[{"name":"__Secure-1PSID","value":"...","domain":".google.com"}]'></textarea>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <button class="pill grad" onclick="saveGoogleCookies()">Connect Google Account</button>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--border); border-radius:12px; padding:14px; background:rgba(14,9,32,0.75); display:flex; flex-direction:column; gap:9px;">
+          <strong style="color:#a855f7;">Option 2: Free Gemini API Key (&lt; 1 sec Extreme Speed)</strong>
+          <span style="color:var(--muted); font-size:0.8rem;">
+            Google AI Studio (aistudio.google.com) se free API key paste karein — zero login popups, ~0.5s replies aur direct photo vision:
+          </span>
+          <input id="apiKeyInput" class="studio-input" type="password" placeholder="AIzaSy..." />
+          <div style="display:flex; gap:8px; justify-content:space-between; align-items:center;">
+            <button class="pill" onclick="logoutAuth()">Reset / Logout</button>
+            <button class="pill grad" onclick="saveApiKey()">Save Fast API Key</button>
           </div>
         </div>
       </div>
@@ -1634,7 +1700,71 @@ HTML_PAGE = """<!DOCTYPE html>
       }
     }
 
+    async function refreshAuthStatus() {
+      try {
+        const res = await fetch("/api/auth/status");
+        const data = await res.json();
+        const btn = document.getElementById("authBtn");
+        const banner = document.getElementById("authStatusBanner");
+        if (data.has_api_key) {
+          btn.textContent = "⚡ Fast API";
+          if (banner) banner.textContent = "Active Mode: Gemini API Fast-Lane (< 1s streaming, zero login popups) ✓";
+        } else if (data.has_cookies) {
+          btn.textContent = "✓ Logged In";
+          if (banner) banner.textContent = `Active Mode: Google Account Session (${data.cookie_count} cookies loaded) ✓`;
+        } else {
+          btn.textContent = "🔐 Login";
+          if (banner) banner.textContent = "Active Mode: Guest Auto-Continue (auto-dismisses 'Not now' prompts). Log in below for full Google account access.";
+        }
+      } catch (e) {}
+    }
+
+    function openAuthModal() {
+      refreshAuthStatus();
+      document.getElementById("authModal").style.display = "flex";
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").style.display = "none";
+    }
+
+    async function saveApiKey() {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      if (!key) { alert("Please paste your Gemini API key."); return; }
+      const res = await fetch("/api/auth/api-key", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ api_key: key })
+      });
+      const data = await res.json();
+      if (!res.ok) { alert("Error: " + (data.detail || "Failed")); return; }
+      document.getElementById("apiKeyInput").value = "";
+      await refreshAuthStatus();
+      closeAuthModal();
+    }
+
+    async function saveGoogleCookies() {
+      const raw = document.getElementById("cookiesInput").value.trim();
+      if (!raw) { alert("Please paste exported Google cookies JSON."); return; }
+      const res = await fetch("/api/auth/cookies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cookies_json: raw })
+      });
+      const data = await res.json();
+      if (!res.ok) { alert("Error: " + (data.detail || "Invalid cookies JSON")); return; }
+      document.getElementById("cookiesInput").value = "";
+      await refreshAuthStatus();
+      closeAuthModal();
+    }
+
+    async function logoutAuth() {
+      await fetch("/api/auth/logout", { method: "POST" });
+      await refreshAuthStatus();
+    }
+
     refreshChatList();
+    refreshAuthStatus();
   </script>
 </body>
 </html>
@@ -1784,6 +1914,61 @@ def debug_screenshot() -> Response:
     if not shot_path.exists():
         raise HTTPException(status_code=404, detail="No browser screenshot captured yet.")
     return Response(content=shot_path.read_bytes(), media_type="image/png")
+
+
+@app.get("/api/auth/status")
+def auth_status() -> dict:
+    has_api = bool(load_runtime_api_key())
+    cookies = load_saved_google_cookies()
+    has_cookies = bool(cookies)
+    mode = "api_fast_lane" if has_api else ("google_session" if has_cookies else "guest_auto")
+    return {
+        "has_api_key": has_api,
+        "has_cookies": has_cookies,
+        "cookie_count": len(cookies),
+        "mode": mode,
+    }
+
+
+@app.post("/api/auth/api-key")
+def save_auth_api_key(req: AuthApiKeyRequest) -> dict:
+    key = (req.api_key or "").strip()
+    if len(key) < 12:
+        raise HTTPException(status_code=400, detail="Invalid Gemini API key.")
+    data = _load_runtime_auth()
+    data["api_key"] = key
+    _save_runtime_auth(data)
+    return {"saved": True, "mode": "api_fast_lane"}
+
+
+@app.post("/api/auth/cookies")
+def save_auth_cookies(req: AuthCookiesRequest) -> dict:
+    try:
+        parsed = json.loads((req.cookies_json or "").strip())
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Invalid JSON: {exc}") from exc
+    if not isinstance(parsed, list) or not parsed:
+        raise HTTPException(status_code=400, detail="Expected a non-empty JSON array of cookies.")
+    data = _load_runtime_auth()
+    data["cookies"] = parsed
+    _save_runtime_auth(data)
+    live = {"applied_live": False, "logged_in": False}
+    try:
+        live = BROWSER_WORKER.apply_cookies(parsed)
+    except Exception:
+        pass
+    return {"saved": True, "cookie_count": len(load_saved_google_cookies()), **live}
+
+
+@app.post("/api/auth/logout")
+def logout_runtime_auth() -> dict:
+    if RUNTIME_AUTH_FILE.exists():
+        RUNTIME_AUTH_FILE.unlink()
+    try:
+        BROWSER_WORKER.close_browser()
+    except Exception:
+        pass
+    return {"cleared": True}
 
 
 @app.get("/api/chats")

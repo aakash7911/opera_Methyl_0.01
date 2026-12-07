@@ -13,6 +13,20 @@ import urllib.request
 from document_utils import guess_mime_type
 
 
+def load_runtime_api_key() -> str:
+    env_key = (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+    if env_key:
+        return env_key
+    auth_file = Path("/tmp/methyl_runtime_auth.json")
+    if auth_file.is_file():
+        try:
+            data = json.loads(auth_file.read_text(encoding="utf-8"))
+            return str(data.get("api_key") or "").strip()
+        except Exception:
+            pass
+    return ""
+
+
 class FastGeminiApiClient:
     """Streams responses from Google's Gemini REST API using stdlib urllib (zero extra dependencies)."""
 
@@ -22,7 +36,7 @@ class FastGeminiApiClient:
         model: str | None = None,
         on_stream_fn: Callable[[str], None] | None = None,
     ) -> None:
-        self.api_key = (api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()
+        self.api_key = (api_key or load_runtime_api_key()).strip()
         self.model = (model or os.getenv("GEMINI_MODEL") or "gemini-2.5-flash").strip()
         self.on_stream_fn = on_stream_fn
 
