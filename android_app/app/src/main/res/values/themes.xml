@@ -6,5 +6,6 @@
         <item name="colorSecondary">@color/methyl_cyan</item>
         <item name="android:statusBarColor">@color/methyl_bg</item>
         <item name="android:navigationBarColor">@color/methyl_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 </resources>

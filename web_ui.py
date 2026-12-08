@@ -522,9 +522,18 @@ HTML_PAGE = """<!DOCTYPE html>
       text-align: left;
     }
     @media (max-width: 760px) {
-      .starter-grid { grid-template-columns: 1fr; }
-      .sidebar { position: fixed; left: 14px; top: 76px; bottom: 14px; z-index: 40; }
+      .topbar { height: 50px; margin: 6px 8px 0; padding: 0 10px; }
+      .workspace { padding: 8px 8px 8px; }
+      .chat-scroll { padding: 14px 10px; }
+      .hero { padding: 10px 6px; }
+      .hero-title { font-size: 1.85rem; }
+      .hero-sub { font-size: 0.86rem; margin-bottom: 14px; }
+      .starter-grid { grid-template-columns: 1fr; gap: 8px; }
+      .sidebar { position: fixed; left: 10px; top: 64px; bottom: 10px; z-index: 40; }
       .chat-title-pill { display: none; }
+      .composer-wrap { padding: 0 8px 8px; }
+      .composer-shell { padding: 7px 9px; border-radius: 14px; }
+      .send-btn { padding: 8px 13px; font-size: 0.84rem; }
     }
     .starter-card {
       background: var(--bg-card);
@@ -1035,7 +1044,7 @@ HTML_PAGE = """<!DOCTYPE html>
             <textarea
               id="prompt"
               rows="1"
-              placeholder="Message Methyl, paste/drop photo or PDF... (Enter to send)"
+              placeholder="Message Methyl or paste photo/PDF..."
               oninput="autoGrow(this)"
               onkeydown="handleComposerKey(event)"
               onpaste="handleComposerPaste(event)"

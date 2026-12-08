@@ -5,9 +5,11 @@ import android.annotation.SuppressLint
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -22,6 +24,9 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.methyl.assistant.network.MethylApiClient
 import com.methyl.assistant.scheduler.MethylScheduleStore
@@ -67,9 +72,23 @@ class MainActivity : AppCompatActivity() {
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_main)
 
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+
+        val rootContainer = findViewById<View>(R.id.rootContainer)
+        ViewCompat.setOnApplyWindowInsetsListener(rootContainer) { view, insets ->
+            val sysBars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
+            view.setPadding(sysBars.left, sysBars.top, sysBars.right, sysBars.bottom)
+            insets
+        }
+
         webView = findViewById(R.id.methylWebView)
+        webView.setBackgroundColor(Color.parseColor("#080514"))
         statusBadge = findViewById(R.id.statusBadge)
         commandInput = findViewById(R.id.voicePreviewInput)
 
@@ -99,7 +118,6 @@ class MainActivity : AppCompatActivity() {
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
-            databaseEnabled = true
             allowFileAccess = true
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         }
@@ -283,8 +301,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateStatusBadge(note: String? = null) {
-        val accOn = if (MethylAccessibilityService.isEnabled()) "Phone Control: ON" else "Phone Control: OFF"
-        statusBadge.text = if (note.isNullOrBlank()) accOn else "$accOn • $note"
+        val enabled = MethylAccessibilityService.isEnabled()
+        val base = if (enabled) "● Phone ON" else "● Phone OFF"
+        statusBadge.setTextColor(Color.parseColor(if (enabled) "#34D399" else "#FBBF24"))
+        statusBadge.text = if (note.isNullOrBlank()) base else "$base • $note"
     }
 
     override fun onResume() {
