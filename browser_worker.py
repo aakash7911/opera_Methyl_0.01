@@ -217,6 +217,7 @@ class BrowserWorker:
             cfg = WorkflowConfig()
             for attempt in (1, 2, 3):
                 succeeded = False
+                retrying = False
                 try:
                     if self._client is None:
                         client = GeminiBrowserClient(
@@ -293,6 +294,7 @@ class BrowserWorker:
                                 self._client._context.clear_cookies()
                             self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=30_000)
                             self._turns_in_browser = 0
+                            retrying = True
                             continue
                         except Exception:
                             pass
@@ -307,11 +309,12 @@ class BrowserWorker:
                     if attempt < 3 and is_recoverable:
                         log_fn(f"[AUTO-RETRY] {exc}. Restarting browser...")
                         time.sleep(0.5)
+                        retrying = True
                         continue
                     raise
                 finally:
-                    # Keep Chromium parked ONLY when healthy and under RAM limit; discard on error so broken tabs never stick
-                    if self._client is not None and self._client.config.headless:
+                    # Do NOT close Chromium during an active in-browser retry!
+                    if not retrying and self._client is not None and self._client.config.headless:
                         if not succeeded:
                             try:
                                 self._client.close()
@@ -327,8 +330,8 @@ class BrowserWorker:
                             self._turns_in_browser = 0
                             gc.collect()
                             ram_mb = self._client.current_ram_mb()
-                            if ram_mb is not None and ram_mb >= 385.0:
-                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 385MB, restarting Chromium before OOM...")
+                            if ram_mb is not None and ram_mb >= 445.0:
+                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 445MB, restarting Chromium before OOM...")
                                 self._client.close()
                                 self._client = None
                                 gc.collect()

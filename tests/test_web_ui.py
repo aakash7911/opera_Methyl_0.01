@@ -322,10 +322,69 @@ class TestWebUI(unittest.TestCase):
         client._page = type("FakePage", (), {"url": "https://gemini.google.com/app", "is_closed": lambda self: False})()  # type: ignore[assignment]
 
         for before in (0, 1):
-            ticks = iter([0.0, 0.1, 0.2, 6.0, 19.0, 20.0])
-            with mock.patch("browser_client.time.monotonic", side_effect=lambda: next(ticks, 20.0)):
+            ticks = iter([0.0, 0.1, 0.2, 6.0, 33.0, 34.0])
+            with mock.patch("browser_client.time.monotonic", side_effect=lambda: next(ticks, 34.0)):
                 with self.assertRaises(GeminiRateLimitError):
                     client._wait_for_response(before_count=before)
+
+    def test_browser_worker_keeps_open_browser_alive_during_soft_retry(self) -> None:
+        from types import SimpleNamespace
+        from browser_client import GeminiRateLimitError
+        from browser_worker import BrowserWorker
+
+        worker = BrowserWorker()
+        page_obj = SimpleNamespace(
+            url="https://gemini.google.com/app",
+            goto=lambda url, **kw: None,
+        )
+        attempts = {"count": 0}
+        close_calls = {"count": 0}
+
+        class FlakyOnceClient:
+            def __init__(self) -> None:
+                self.config = web_ui.WorkflowConfig(headless=True)
+                self.log_fn = None
+                self.on_stream_fn = None
+                self.page = page_obj
+                self._context = None
+
+            def ensure_ready(self) -> None:
+                return None
+
+            def new_chat(self) -> None:
+                return None
+
+            def free_page_memory(self) -> None:
+                return None
+
+            def ask(self, prompt: str) -> str:
+                attempts["count"] += 1
+                if attempts["count"] == 1:
+                    raise GeminiRateLimitError("temporary stall")
+                return "Retry par turant aa gaya!"
+
+            def current_ram_mb(self):
+                return 390.0
+
+            def close(self) -> None:
+                close_calls["count"] += 1
+
+        worker._client = FlakyOnceClient()  # type: ignore[assignment]
+        worker._turns_in_browser = 0
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(root=Path(tmp))
+            reply, _ = worker.run_chat_turn(
+                user_id="akash",
+                chat_id="retry_keep_alive",
+                user_message="kese ho?",
+                storage=storage,
+                github_sync=None,
+                log_fn=lambda _m: None,
+            )
+        self.assertIn("Retry par turant", reply)
+        self.assertEqual(attempts["count"], 2)
+        self.assertEqual(close_calls["count"], 0)
+        self.assertIsNotNone(worker._client)
 
     def test_qr_account_auto_create_download_and_qr_recovery_across_users(self) -> None:
         import io

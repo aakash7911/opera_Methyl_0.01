@@ -600,8 +600,7 @@ class GeminiBrowserClient:
         except Exception:
             pass
         try:
-            # Hop via about:blank to release Angular conversation heap before parking on clean /app
-            self.page.goto("about:blank", wait_until="load", timeout=5_000)
+            # Navigate cleanly back to fresh /app (drops old chat DOM in one single load)
             self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=25_000)
             self.ensure_ready()
         except Exception as exc:
@@ -939,11 +938,11 @@ class GeminiBrowserClient:
             elapsed = int(now - start_time)
             current_count, stop_visible, preview = self._poll_response_state()
 
-            # Track 0-char streaming stalls across ALL container counts (including 1->1 / 0->1)
+            # Track 0-char streaming stalls across ALL container counts (wait 32s for slow CPU first token)
             if stop_visible and len(preview) == 0:
                 if empty_stream_since is None:
                     empty_stream_since = now
-                elif (now - empty_stream_since) >= 18.0:
+                elif (now - empty_stream_since) >= 32.0:
                     self._save_debug_screenshot()
                     raise GeminiRateLimitError(
                         f"Gemini stalled with 0 chars while streaming ({int(now - empty_stream_since)}s)."
@@ -978,7 +977,7 @@ class GeminiBrowserClient:
                         last_heartbeat = now
 
                     # Break out quickly if Gemini stalls emitting 0 chars while spinner/stop lingers
-                    if streamed_len == 0 and empty_stream_since is not None and (now - empty_stream_since) >= 18.0:
+                    if streamed_len == 0 and empty_stream_since is not None and (now - empty_stream_since) >= 32.0:
                         self._save_debug_screenshot()
                         raise GeminiRateLimitError(
                             f"Gemini stalled with 0 chars while streaming ({int(now - empty_stream_since)}s)."
