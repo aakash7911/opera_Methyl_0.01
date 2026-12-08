@@ -10,6 +10,7 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
 import java.net.URLEncoder
+import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 
 data class PhoneCommandResponse(
@@ -17,7 +18,9 @@ data class PhoneCommandResponse(
     val speak: String,
     val requiresConfirm: Boolean,
     val actions: List<JSONObject>,
-    val source: String
+    val source: String,
+    val scheduledTask: JSONObject? = null,
+    val callRule: JSONObject? = null
 )
 
 data class PendingBatch(
@@ -55,6 +58,7 @@ class MethylApiClient(private var baseUrl: String) {
             put("screen_context", screenContext)
             put("auto_queue", false)
             put("use_ai", true)
+            put("tz_offset_minutes", TimeZone.getDefault().rawOffset / 60000)
         }
         val req = Request.Builder()
             .url("${baseUrl.trimEnd('/')}/api/phone/command")
@@ -75,7 +79,9 @@ class MethylApiClient(private var baseUrl: String) {
                 speak = obj.optString("speak", if (resp.isSuccessful) "Done." else "Command error."),
                 requiresConfirm = obj.optBoolean("requires_confirm", false),
                 actions = actions,
-                source = obj.optString("source", "local")
+                source = obj.optString("source", "local"),
+                scheduledTask = obj.optJSONObject("scheduled_task"),
+                callRule = obj.optJSONObject("call_rule")
             )
         }
     }
@@ -139,6 +145,30 @@ class MethylApiClient(private var baseUrl: String) {
         }
         val req = Request.Builder()
             .url("${baseUrl.trimEnd('/')}/api/phone/ack")
+            .post(bodyObj.toString().toRequestBody(jsonMedia))
+            .build()
+        runCatching { client.newCall(req).execute().close() }
+    }
+
+    suspend fun fetchSchedules(token: String, userId: String): JSONObject? = withContext(Dispatchers.IO) {
+        val url = "${baseUrl.trimEnd('/')}/api/phone/schedules?token=${URLEncoder.encode(token, "UTF-8")}&user_id=${URLEncoder.encode(userId, "UTF-8")}"
+        val req = Request.Builder().url(url).get().build()
+        runCatching {
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching null
+                val raw = resp.body?.string().orEmpty()
+                if (raw.isNotBlank()) JSONObject(raw) else null
+            }
+        }.getOrNull()
+    }
+
+    suspend fun ackSchedule(token: String, userId: String, ackObj: JSONObject) = withContext(Dispatchers.IO) {
+        val bodyObj = JSONObject(ackObj.toString()).apply {
+            put("token", token)
+            put("user_id", userId)
+        }
+        val req = Request.Builder()
+            .url("${baseUrl.trimEnd('/')}/api/phone/schedules/ack")
             .post(bodyObj.toString().toRequestBody(jsonMedia))
             .build()
         runCatching { client.newCall(req).execute().close() }

@@ -475,6 +475,104 @@ class TestWebUI(unittest.TestCase):
             finally:
                 web_ui.STORAGE = orig_storage
 
+    def test_scheduled_calls_auto_answer_github_sync_and_offline_ack(self) -> None:
+        from github_sync import GitHubRepoSync
+
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_storage = web_ui.STORAGE
+            web_ui.STORAGE = UserProjectStorage(root=Path(tmp))
+            try:
+                client = TestClient(web_ui.app)
+                sess = client.post("/api/account/session", json={}).json()
+                tok = sess["token"]
+                uid = sess["user_id"]
+
+                # 1) Schedule dated call with spoken script
+                r1 = client.post(
+                    "/api/phone/command",
+                    json={
+                        "token": tok,
+                        "command": "15 Dec 10:30 AM ko Rahul ko call lagana aur bolna meeting ready hai",
+                        "use_ai": False,
+                    },
+                )
+                self.assertEqual(r1.status_code, 200)
+                d1 = r1.json()
+                self.assertEqual(d1["source"], "scheduler")
+                task = d1["scheduled_task"]
+                self.assertIsNotNone(task)
+                self.assertEqual(task["actions"][0]["type"], "call_contact")
+                self.assertIn("Rahul", task["actions"][0]["name"])
+                self.assertEqual(task["call_script"], "meeting ready hai")
+                self.assertGreater(task["trigger_at_ms"], 0)
+
+                # 2) Configure incoming call auto-answer rule
+                r2 = client.post(
+                    "/api/phone/command",
+                    json={
+                        "token": tok,
+                        "command": "agar call aaye to 6 sec baad utha lena aur bolna main driving kar raha hoon",
+                        "use_ai": False,
+                    },
+                )
+                self.assertEqual(r2.status_code, 200)
+                rule = r2.json()["call_rule"]
+                self.assertTrue(rule["enabled"])
+                self.assertEqual(rule["delay_sec"], 6)
+                self.assertIn("driving kar raha hoon", rule["reply_script"])
+
+                # 3) Normal chat message also schedules into local + GitHub store cleanly
+                chat_job = client.post(
+                    "/api/jobs",
+                    json={
+                        "user_id": uid,
+                        "mode": "chat",
+                        "prompt": "5 minute baad YouTube kholo",
+                    },
+                )
+                self.assertEqual(chat_job.status_code, 200)
+                jid = chat_job.json()["job_id"]
+                for _ in range(30):
+                    snap = client.get(f"/api/jobs/{jid}").json()
+                    if snap["status"] in ("completed", "failed"):
+                        break
+                    time.sleep(0.05)
+                self.assertEqual(snap["status"], "completed")
+                self.assertIn("Schedule save kar diya", snap["reply_text"])
+
+                # 4) Offline pre-sync endpoint returns all tasks + call_rule
+                sched_doc = client.get(f"/api/phone/schedules?token={tok}").json()
+                self.assertEqual(len(sched_doc["tasks"]), 2)
+                self.assertTrue(sched_doc["call_rule"]["enabled"])
+
+                # 5) Offline ack updates execution history
+                ack_resp = client.post(
+                    "/api/phone/schedules/ack",
+                    json={
+                        "token": tok,
+                        "task_id": task["task_id"],
+                        "ok": True,
+                        "detail": "call_contact:ok",
+                        "executed_offline": True,
+                    },
+                )
+                self.assertEqual(ack_resp.status_code, 200)
+                self.assertTrue(ack_resp.json()["updated"])
+
+                sched_after = client.get(f"/api/phone/schedules?token={tok}").json()
+                matched = [t for t in sched_after["tasks"] if t["task_id"] == task["task_id"]][0]
+                self.assertEqual(matched["status"], "executed")
+                self.assertTrue(matched["executed_offline"])
+
+                # 6) GitHub sync pushes schedules.json cleanly
+                syncer = GitHubRepoSync(token="fake-token", repo="owner/repo")
+                pushed: list[str] = []
+                syncer._upsert_file = lambda path, data, message: pushed.append(path) or True  # type: ignore[method-assign]
+                self.assertTrue(syncer.sync_schedules(web_ui.STORAGE, uid))
+                self.assertIn(f"user_data/{uid}/schedules.json", pushed)
+            finally:
+                web_ui.STORAGE = orig_storage
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -52,6 +52,9 @@ class UserProjectStorage:
     def account_path(self, user_id: str) -> Path:
         return self.user_dir(user_id) / "account.json"
 
+    def schedules_path(self, user_id: str) -> Path:
+        return self.user_dir(user_id) / "schedules.json"
+
     def get_account(self, user_id: str) -> dict | None:
         acc_path = self.account_path(user_id)
         with _STORE_LOCK:

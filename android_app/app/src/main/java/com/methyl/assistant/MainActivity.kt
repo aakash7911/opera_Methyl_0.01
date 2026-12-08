@@ -24,6 +24,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.methyl.assistant.network.MethylApiClient
+import com.methyl.assistant.scheduler.MethylScheduleStore
 import com.methyl.assistant.service.MethylAccessibilityService
 import com.methyl.assistant.voice.MethylVoiceController
 import kotlinx.coroutines.delay
@@ -168,13 +169,16 @@ class MainActivity : AppCompatActivity() {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                 voiceController.startListening()
             } else {
-                micPermissionLauncher.launch(
-                    arrayOf(
-                        Manifest.permission.RECORD_AUDIO,
-                        Manifest.permission.CALL_PHONE,
-                        Manifest.permission.READ_CONTACTS
-                    )
-                )
+                val perms = ArrayList<String>().apply {
+                    add(Manifest.permission.RECORD_AUDIO)
+                    add(Manifest.permission.CALL_PHONE)
+                    add(Manifest.permission.READ_CONTACTS)
+                    add(Manifest.permission.READ_PHONE_STATE)
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                        add(Manifest.permission.ANSWER_PHONE_CALLS)
+                    }
+                }
+                micPermissionLauncher.launch(perms.toTypedArray())
             }
         }
     }
@@ -204,6 +208,9 @@ class MainActivity : AppCompatActivity() {
             runCatching {
                 apiClient.sendPhoneCommand(currentJwtToken, currentUserId, command, screenCtx)
             }.onSuccess { res ->
+                // Save scheduled task / incoming call rule into offline local phone storage immediately
+                res.scheduledTask?.let { MethylScheduleStore.upsertTaskAndArm(this@MainActivity, it) }
+                res.callRule?.let { MethylScheduleStore.saveCallRule(this@MainActivity, it) }
                 if (res.speak.isNotBlank()) {
                     voiceController.speak(res.speak)
                     updateStatusBadge(res.speak)
@@ -236,13 +243,27 @@ class MainActivity : AppCompatActivity() {
 
     private fun startRemotePollingLoop() {
         lifecycleScope.launch {
+            var tick = 0
             while (isActive) {
                 delay(2500)
-                val accService = MethylAccessibilityService.current() ?: continue
                 if (currentJwtToken.isBlank()) {
                     syncJwtFromWebView()
                     if (currentUserId.isBlank()) continue
                 }
+
+                // Periodically sync GitHub schedules into offline AlarmManager + flush offline acks
+                if (tick % 4 == 0) {
+                    val offlineAcks = MethylScheduleStore.popPendingAcks(this@MainActivity)
+                    for (ack in offlineAcks) {
+                        apiClient.ackSchedule(currentJwtToken, currentUserId, ack)
+                    }
+                    apiClient.fetchSchedules(currentJwtToken, currentUserId)?.let { doc ->
+                        MethylScheduleStore.syncFromServerDoc(this@MainActivity, doc)
+                    }
+                }
+                tick += 1
+
+                val accService = MethylAccessibilityService.current() ?: continue
                 val activeApp = accService.extractScreenContext().optString("package", "")
                 val batches = runCatching {
                     apiClient.pollPendingBatches(currentJwtToken, currentUserId, activeApp)

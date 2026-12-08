@@ -47,6 +47,14 @@ from phone_agent import (
     parse_llm_phone_plan,
     plan_local_phone_actions,
 )
+from phone_scheduler import (
+    cancel_scheduled_task,
+    load_user_schedules,
+    mark_schedule_executed,
+    parse_schedule_from_command,
+    save_scheduled_task,
+    update_call_rule,
+)
 from storage import UserProjectStorage, sanitize_id
 from workflow import CodeGenerationWorkflow
 
@@ -134,6 +142,7 @@ class PhoneCommandRequest(BaseModel):
     screen_context: dict = Field(default_factory=dict)
     auto_queue: bool = True
     use_ai: bool = True
+    tz_offset_minutes: int = 330
 
 
 class PhoneAckRequest(BaseModel):
@@ -143,6 +152,15 @@ class PhoneAckRequest(BaseModel):
     ok: bool = True
     detail: str = ""
     active_app: str = ""
+
+
+class ScheduleAckRequest(BaseModel):
+    token: str = ""
+    user_id: str = "default"
+    task_id: str
+    ok: bool = True
+    detail: str = ""
+    executed_offline: bool = False
 
 
 @dataclass
@@ -2125,43 +2143,58 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
             project_dir = workflow.run_new_project(req.prompt, project_name_override=req.project_name)
             reply_text = f"Generated demo project in {project_dir.name}."
         elif req.mode == "chat":
-            fast_api = FastGeminiApiClient(on_stream_fn=on_stream)
-            if fast_api.enabled:
-                try:
-                    workflow = CodeGenerationWorkflow(
-                        client=fast_api,  # type: ignore[arg-type]
-                        config=WorkflowConfig(),
-                        log_fn=log,
-                        on_project_dir=set_project_dir,
-                    )
-                    reply_text, _ = workflow.run_chat_turn(
+            sched_hit = _process_schedule_command(user_id, req.prompt)
+            local_phone_hit = None if sched_hit else plan_local_phone_actions(req.prompt)
+            if sched_hit is not None or local_phone_hit is not None:
+                if sched_hit is not None:
+                    reply_text = sched_hit["speak"]
+                else:
+                    reply_text = local_phone_hit["speak"] + " (Phone ke liye queue kar diya hai)"
+                    PHONE_HUB.enqueue_plan(user_id, req.prompt, local_phone_hit)
+                STORAGE.append_message(user_id, chat_id, role="user", content=req.prompt)
+                STORAGE.append_message(user_id, chat_id, role="assistant", content=reply_text)
+                STORAGE.learn_tokens(user_id, req.prompt, reply_text)
+                if GITHUB_SYNC.enabled:
+                    GITHUB_SYNC.sync_chat_async(STORAGE, user_id, chat_id)
+                project_dir = STORAGE.files_dir(user_id, chat_id)
+            else:
+                fast_api = FastGeminiApiClient(on_stream_fn=on_stream)
+                if fast_api.enabled:
+                    try:
+                        workflow = CodeGenerationWorkflow(
+                            client=fast_api,  # type: ignore[arg-type]
+                            config=WorkflowConfig(),
+                            log_fn=log,
+                            on_project_dir=set_project_dir,
+                        )
+                        reply_text, _ = workflow.run_chat_turn(
+                            user_id=user_id,
+                            chat_id=chat_id,
+                            user_message=req.prompt,
+                            storage=STORAGE,
+                            github_sync=GITHUB_SYNC,
+                            attachment_names=req.attachments,
+                        )
+                        if workflow.last_output_attachments:
+                            on_attachments(workflow.last_output_attachments)
+                        project_dir = STORAGE.files_dir(user_id, chat_id)
+                        fast_api = None  # mark handled
+                    except Exception as api_exc:
+                        log(f"[FAST API WARN] {api_exc}, falling back to Chromium...")
+                if fast_api is not None:
+                    reply_text, _ = BROWSER_WORKER.run_chat_turn(
                         user_id=user_id,
                         chat_id=chat_id,
                         user_message=req.prompt,
                         storage=STORAGE,
                         github_sync=GITHUB_SYNC,
+                        log_fn=log,
+                        on_project_dir=set_project_dir,
+                        on_stream_fn=on_stream,
                         attachment_names=req.attachments,
+                        on_attachments=on_attachments,
                     )
-                    if workflow.last_output_attachments:
-                        on_attachments(workflow.last_output_attachments)
                     project_dir = STORAGE.files_dir(user_id, chat_id)
-                    fast_api = None  # mark handled
-                except Exception as api_exc:
-                    log(f"[FAST API WARN] {api_exc}, falling back to Chromium...")
-            if fast_api is not None:
-                reply_text, _ = BROWSER_WORKER.run_chat_turn(
-                    user_id=user_id,
-                    chat_id=chat_id,
-                    user_message=req.prompt,
-                    storage=STORAGE,
-                    github_sync=GITHUB_SYNC,
-                    log_fn=log,
-                    on_project_dir=set_project_dir,
-                    on_stream_fn=on_stream,
-                    attachment_names=req.attachments,
-                    on_attachments=on_attachments,
-                )
-                project_dir = STORAGE.files_dir(user_id, chat_id)
         elif req.mode in ("browser_fast", "browser_persistent", "browser_cdp"):
             project_dir = BROWSER_WORKER.run_project(
                 prompt=req.prompt,
@@ -2215,17 +2248,55 @@ def _resolve_phone_user_id(token: str, fallback_user_id: str, auth_header: str =
     return sanitize_id(fallback_user_id, "default")
 
 
+def _process_schedule_command(uid: str, cmd: str, tz_offset_minutes: int = 330) -> dict | None:
+    parsed = parse_schedule_from_command(cmd, tz_offset_minutes=tz_offset_minutes)
+    if not parsed:
+        return None
+    if parsed["kind"] == "scheduled_task":
+        task = save_scheduled_task(STORAGE, uid, parsed["task"])
+        if GITHUB_SYNC.enabled:
+            GITHUB_SYNC.sync_schedules_async(STORAGE, uid)
+        return {"speak": parsed["speak"], "scheduled_task": task, "call_rule": None}
+    if parsed["kind"] == "call_rule":
+        rule = update_call_rule(STORAGE, uid, parsed["rule"])
+        if GITHUB_SYNC.enabled:
+            GITHUB_SYNC.sync_schedules_async(STORAGE, uid)
+        return {"speak": parsed["speak"], "scheduled_task": None, "call_rule": rule}
+    return None
+
+
 @app.post("/api/phone/command")
 def handle_phone_command(
     req: PhoneCommandRequest,
     authorization: str = Header(""),
 ) -> dict:
-    """Convert spoken/typed Hinglish command + phone screen context into executable Android actions."""
+    """Convert spoken/typed Hinglish command + phone screen context into executable/scheduled Android actions."""
     cmd = (req.command or "").strip()
     if not cmd:
         raise HTTPException(status_code=400, detail="Command cannot be empty.")
 
     uid = _resolve_phone_user_id(req.token, req.user_id, authorization)
+    sched_hit = _process_schedule_command(uid, cmd, tz_offset_minutes=req.tz_offset_minutes)
+    if sched_hit is not None:
+        cid = sanitize_id(req.chat_id or "phone_voice", "phone_voice")
+        STORAGE.get_or_create_chat(uid, cid, title="Voice Phone Control")
+        STORAGE.append_message(uid, cid, role="user", content=cmd)
+        STORAGE.append_message(uid, cid, role="assistant", content=sched_hit["speak"])
+        STORAGE.learn_tokens(uid, cmd, sched_hit["speak"])
+        if GITHUB_SYNC.enabled:
+            GITHUB_SYNC.sync_chat_async(STORAGE, uid, cid)
+        return {
+            "ok": True,
+            "user_id": uid,
+            "batch_id": "",
+            "speak": sched_hit["speak"],
+            "requires_confirm": False,
+            "actions": [],
+            "scheduled_task": sched_hit["scheduled_task"],
+            "call_rule": sched_hit["call_rule"],
+            "source": "scheduler",
+        }
+
     plan = plan_local_phone_actions(cmd, req.screen_context)
 
     if plan is None and req.use_ai:
@@ -2312,6 +2383,55 @@ def get_phone_status(
 ) -> dict:
     uid = _resolve_phone_user_id(token, user_id, authorization)
     return {"user_id": uid, **PHONE_HUB.status(uid)}
+
+
+@app.get("/api/phone/schedules")
+def list_phone_schedules(
+    token: str = Query(""),
+    user_id: str = Query("default"),
+    authorization: str = Header(""),
+) -> dict:
+    """Return user's GitHub-backed schedules & incoming call auto-answer rules for offline local sync."""
+    uid = _resolve_phone_user_id(token, user_id, authorization)
+    if GITHUB_SYNC.enabled and not STORAGE.schedules_path(uid).is_file():
+        try:
+            GITHUB_SYNC.restore_user_data(STORAGE, uid)
+        except Exception:
+            pass
+    return load_user_schedules(STORAGE, uid)
+
+
+@app.post("/api/phone/schedules/ack")
+def ack_phone_schedule(
+    req: ScheduleAckRequest,
+    authorization: str = Header(""),
+) -> dict:
+    uid = _resolve_phone_user_id(req.token, req.user_id, authorization)
+    updated = mark_schedule_executed(
+        STORAGE,
+        uid,
+        req.task_id,
+        ok=req.ok,
+        detail=req.detail,
+        offline=req.executed_offline,
+    )
+    if updated and GITHUB_SYNC.enabled:
+        GITHUB_SYNC.sync_schedules_async(STORAGE, uid)
+    return {"ok": True, "updated": updated, "user_id": uid}
+
+
+@app.delete("/api/phone/schedules/{task_id}")
+def delete_phone_schedule(
+    task_id: str,
+    token: str = Query(""),
+    user_id: str = Query("default"),
+    authorization: str = Header(""),
+) -> dict:
+    uid = _resolve_phone_user_id(token, user_id, authorization)
+    removed = cancel_scheduled_task(STORAGE, uid, task_id)
+    if removed and GITHUB_SYNC.enabled:
+        GITHUB_SYNC.sync_schedules_async(STORAGE, uid)
+    return {"ok": True, "removed": removed, "user_id": uid}
 
 
 def _ensure_account_record(user_id: str, recovery_key: str | None = None) -> dict:
