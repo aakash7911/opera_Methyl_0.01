@@ -3,7 +3,7 @@
   "user_id": "u_c2b6e2a2",
   "title": "Voice Phone Control",
   "created_at": "2026-12-08 15:21:05",
-  "updated_at": "2026-12-08 15:21:05",
+  "updated_at": "2026-12-08 15:21:50",
   "messages": [
     {
       "role": "user",
@@ -15,6 +15,18 @@
       "role": "assistant",
       "content": "Watsapp khol raha hoon.",
       "timestamp": "2026-12-08 15:21:05",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:21:50",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:21:50",
       "files": []
     }
   ],
