@@ -232,11 +232,12 @@ class BrowserWorker:
                     else:
                         self._client.log_fn = log_fn
                         self._client.on_stream_fn = on_stream_fn
-                        if "gemini.google.com" not in (self._client.page.url or ""):
+                        cur_url = self._client.page.url or ""
+                        if "gemini.google.com" not in cur_url:
                             self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=30_000)
                             self._turns_in_browser = 0
-                        elif self._turns_in_browser >= 6:
-                            # Reset bloated Angular conversation heap every 6 turns before Blink hits OOM
+                        elif self._turns_in_browser >= 1 or "/app/" in cur_url:
+                            # Keep browser 100% stateless: never accumulate Gemini thread history in Chrome
                             self._client.new_chat()
                             self._turns_in_browser = 0
                     self._active_chat_id = chat_id
@@ -319,14 +320,23 @@ class BrowserWorker:
                             self._client = None
                             gc.collect()
                         else:
+                            # Stateless mode: clear in-tab Gemini conversation DOM immediately after copy/response
+                            free_fn = getattr(self._client, "free_page_memory", None)
+                            if callable(free_fn):
+                                free_fn()
+                            self._turns_in_browser = 0
+                            gc.collect()
                             ram_mb = self._client.current_ram_mb()
-                            if ram_mb is not None and ram_mb >= 415.0:
-                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 415MB, restarting Chromium before OOM...")
+                            if ram_mb is not None and ram_mb >= 385.0:
+                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 385MB, restarting Chromium before OOM...")
                                 self._client.close()
                                 self._client = None
                                 gc.collect()
                             else:
-                                log_fn(f"[PARKED] Browser stayed ready (ram={f'{ram_mb:.0f}MB' if ram_mb else 'n/a'}).")
+                                log_fn(
+                                    f"[PARKED] Browser memory cleared & parked stateless "
+                                    f"(ram={f'{ram_mb:.0f}MB' if ram_mb else 'n/a'})."
+                                )
             raise RuntimeError("Chat worker failed after auto-retry.")
 
         return self._submit(_op)

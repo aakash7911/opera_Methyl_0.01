@@ -589,6 +589,25 @@ class GeminiBrowserClient:
         self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=30_000)
         self.ensure_ready()
 
+    def free_page_memory(self) -> None:
+        """Wipe in-tab Gemini conversation DOM/history so browser stores nothing and stays light."""
+        try:
+            self.page.evaluate(
+                """() => {
+                    try { sessionStorage.clear(); } catch (e) {}
+                    try { document.body && (document.body.innerHTML = ''); } catch (e) {}
+                }"""
+            )
+        except Exception:
+            pass
+        try:
+            # Hop via about:blank to release Angular conversation heap before parking on clean /app
+            self.page.goto("about:blank", wait_until="load", timeout=5_000)
+            self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=25_000)
+            self.ensure_ready()
+        except Exception as exc:
+            self.log_fn(f"[MEMORY] Stateless browser reset warning: {exc}")
+
     def screenshot_bytes(self) -> bytes:
         """Capture PNG bytes of the current browser page for diagnostics."""
         return self.page.screenshot(type="png")
@@ -887,6 +906,7 @@ class GeminiBrowserClient:
         streamed_len = 0
         last_stream_len = -1
         last_stream_change = start_time
+        empty_stream_since: float | None = None
         stable_hits = 0
         response_started = False
         saw_stop_button = False
@@ -911,6 +931,10 @@ class GeminiBrowserClient:
                         last_stream_change = now
                         if self.on_stream_fn is not None and preview:
                             self.on_stream_fn(preview)
+                    if streamed_len > 0:
+                        empty_stream_since = None
+                    elif empty_stream_since is None:
+                        empty_stream_since = now
 
                     if now - last_heartbeat >= 5.0:
                         self.log_fn(
@@ -919,6 +943,13 @@ class GeminiBrowserClient:
                             f"| {self._mem_label()} | url={self.page.url}"
                         )
                         last_heartbeat = now
+
+                    # Break out quickly if Gemini stalls emitting 0 chars while spinner/stop lingers
+                    if streamed_len == 0 and empty_stream_since is not None and (now - empty_stream_since) >= 18.0:
+                        self._save_debug_screenshot()
+                        raise GeminiRateLimitError(
+                            f"Gemini stalled with 0 chars while streaming ({int(now - empty_stream_since)}s)."
+                        )
 
                     # If Gemini UI stops advancing for 8s while stop button lingers, finalize with full extraction
                     if streamed_len > 0 and (now - last_stream_change) < 8.0:

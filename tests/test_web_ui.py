@@ -262,6 +262,70 @@ class TestWebUI(unittest.TestCase):
         self.assertTrue(crashed.closed)
         self.assertIn("Sab set hai", reply)
 
+    def test_headless_browser_clears_memory_stateless_after_turn(self) -> None:
+        from types import SimpleNamespace
+        from browser_worker import BrowserWorker
+
+        worker = BrowserWorker()
+        calls = {"free": 0, "close": 0}
+
+        class StatelessClient:
+            def __init__(self) -> None:
+                self.config = web_ui.WorkflowConfig(headless=True)
+                self.log_fn = None
+                self.on_stream_fn = None
+                self.page = SimpleNamespace(url="https://gemini.google.com/app")
+                self._context = None
+
+            def ensure_ready(self) -> None:
+                return None
+
+            def ask(self, prompt: str) -> str:
+                return "Sab set hai, GitHub memory se yaad hai!"
+
+            def free_page_memory(self) -> None:
+                calls["free"] += 1
+
+            def current_ram_mb(self):
+                return 310.0
+
+            def close(self) -> None:
+                calls["close"] += 1
+
+        worker._client = StatelessClient()  # type: ignore[assignment]
+        worker._turns_in_browser = 0
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(root=Path(tmp))
+            reply, _ = worker.run_chat_turn(
+                user_id="akash",
+                chat_id="stateless_chat",
+                user_message="kahan chal rahe the?",
+                storage=storage,
+                github_sync=None,
+                log_fn=lambda _m: None,
+            )
+
+        self.assertIn("GitHub memory", reply)
+        self.assertEqual(calls["free"], 1)
+        self.assertEqual(calls["close"], 0)
+        self.assertEqual(worker._turns_in_browser, 0)
+
+    def test_wait_for_response_breaks_zero_char_streaming_hang(self) -> None:
+        from browser_client import GeminiBrowserClient, GeminiRateLimitError
+        from config import WorkflowConfig
+
+        client = GeminiBrowserClient(config=WorkflowConfig(poll_interval_sec=0.01, response_timeout_sec=120.0))
+        client._poll_response_state = lambda: (1, True, "")  # type: ignore[method-assign]
+        client._save_debug_screenshot = lambda: None  # type: ignore[method-assign]
+        client._mem_label = lambda: "ram=405MB"  # type: ignore[method-assign]
+        client._page = type("FakePage", (), {"url": "https://gemini.google.com/app", "is_closed": lambda self: False})()  # type: ignore[assignment]
+
+        ticks = iter([0.0, 0.1, 0.2, 6.0, 19.0, 20.0])
+        with mock.patch("browser_client.time.monotonic", side_effect=lambda: next(ticks, 20.0)):
+            with self.assertRaises(GeminiRateLimitError):
+                client._wait_for_response(before_count=0)
+
 
 if __name__ == "__main__":
     unittest.main()
