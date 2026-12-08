@@ -1,0 +1,143 @@
+{
+  "chat_id": "phone_voice",
+  "user_id": "u_c2b6e2a2",
+  "title": "Voice Phone Control",
+  "created_at": "2026-12-08 15:21:05",
+  "updated_at": "2026-12-08 15:26:30",
+  "messages": [
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:21:05",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:21:05",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:21:50",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:21:50",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:21:55",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:21:55",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:22:32",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:22:32",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:23:32",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:23:32",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:23:34",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:23:34",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "open watsapp",
+      "timestamp": "2026-12-08 15:23:36",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Watsapp khol raha hoon.",
+      "timestamp": "2026-12-08 15:23:36",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "hello",
+      "timestamp": "2026-12-08 15:26:29",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Samajh gaya, aap aur detail batayein ya 'WhatsApp kholo', 'Torch on' jaisa bolein.",
+      "timestamp": "2026-12-08 15:26:29",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "hello",
+      "timestamp": "2026-12-08 15:26:29",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Samajh gaya, aap aur detail batayein ya 'WhatsApp kholo', 'Torch on' jaisa bolein.",
+      "timestamp": "2026-12-08 15:26:29",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "hello",
+      "timestamp": "2026-12-08 15:26:30",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Samajh gaya, aap aur detail batayein ya 'WhatsApp kholo', 'Torch on' jaisa bolein.",
+      "timestamp": "2026-12-08 15:26:30",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "hello",
+      "timestamp": "2026-12-08 15:26:30",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Samajh gaya, aap aur detail batayein ya 'WhatsApp kholo', 'Torch on' jaisa bolein.",
+      "timestamp": "2026-12-08 15:26:30",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
