@@ -8,3 +8,7 @@ venv/
 .browser_profile/
 generated_projects/
 *.log
+.gradle/
+android_app/.gradle/
+android_app/local.properties
+android_app/**/build/
