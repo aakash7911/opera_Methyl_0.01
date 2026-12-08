@@ -56,6 +56,7 @@ from phone_scheduler import (
     update_call_rule,
 )
 from storage import UserProjectStorage, sanitize_id
+from web_task_agent import detect_web_task_intent, redact_credentials, run_web_task
 from workflow import CodeGenerationWorkflow
 
 
@@ -2144,8 +2145,39 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
             reply_text = f"Generated demo project in {project_dir.name}."
         elif req.mode == "chat":
             sched_hit = _process_schedule_command(user_id, req.prompt)
-            local_phone_hit = None if sched_hit else plan_local_phone_actions(req.prompt)
-            if sched_hit is not None or local_phone_hit is not None:
+            web_hit = None if sched_hit else detect_web_task_intent(req.prompt, user_id=user_id, chat_id=chat_id)
+            local_phone_hit = None if (sched_hit or web_hit) else plan_local_phone_actions(req.prompt)
+            if web_hit is not None:
+                creds = web_hit.get("credentials")
+                target_url = web_hit["task"].url if web_hit["mode"] == "resume_login" else web_hit["url"]
+                target_inst = web_hit["task"].instruction if web_hit["mode"] == "resume_login" else web_hit["instruction"]
+                stored_prompt = redact_credentials(req.prompt, creds[1]) if creds else req.prompt
+                web_res = run_web_task(
+                    url=target_url,
+                    instruction=target_inst,
+                    storage=STORAGE,
+                    user_id=user_id,
+                    chat_id=chat_id,
+                    credentials=creds,
+                    log_fn=log,
+                )
+                reply_text = str(web_res.get("reply") or "")
+                out_atts = list(web_res.get("attachments") or [])
+                if out_atts:
+                    on_attachments(out_atts)
+                STORAGE.append_message(user_id, chat_id, role="user", content=stored_prompt)
+                STORAGE.append_message(
+                    user_id,
+                    chat_id,
+                    role="assistant",
+                    content=reply_text,
+                    attachments=out_atts or None,
+                )
+                STORAGE.learn_tokens(user_id, stored_prompt, reply_text)
+                if GITHUB_SYNC.enabled:
+                    GITHUB_SYNC.sync_chat_async(STORAGE, user_id, chat_id)
+                project_dir = STORAGE.files_dir(user_id, chat_id)
+            elif sched_hit is not None or local_phone_hit is not None:
                 if sched_hit is not None:
                     reply_text = sched_hit["speak"]
                 else:

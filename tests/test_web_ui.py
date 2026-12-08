@@ -632,6 +632,147 @@ class TestWebUI(unittest.TestCase):
             finally:
                 web_ui.STORAGE = orig_storage
 
+    def test_web_task_agent_public_download_login_redaction_and_captcha_stop(self) -> None:
+        import web_task_agent as wta
+
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_storage = web_ui.STORAGE
+            web_ui.STORAGE = UserProjectStorage(root=Path(tmp))
+            try:
+                client = TestClient(web_ui.app)
+                uid = "web_tester"
+
+                # 1) Public web page -> quick text copy/summary
+                with mock.patch(
+                    "web_task_agent.fast_http_probe",
+                    return_value={
+                        "ok": True,
+                        "kind": "html",
+                        "url": "https://docs.example.com/guide",
+                        "has_captcha": False,
+                        "has_password": False,
+                        "text": "Welcome to Example Docs. Here is the complete pricing & setup documentation with all API details and step by step instructions for deploying fast Python services reliably in production across servers." * 2,
+                        "links": [{"label": "Report PDF", "url": "https://docs.example.com/report.pdf"}],
+                    },
+                ):
+                    j1 = client.post(
+                        "/api/jobs",
+                        json={"user_id": uid, "mode": "chat", "prompt": "https://docs.example.com/guide is website se information lao"},
+                    ).json()
+                    for _ in range(30):
+                        s1 = client.get(f"/api/jobs/{j1['job_id']}").json()
+                        if s1["status"] == "completed":
+                            break
+                        time.sleep(0.02)
+                    self.assertIn("Copied Information", s1["reply_text"])
+                    self.assertIn("Example Docs", s1["reply_text"])
+
+                # 2) Direct file download -> stored in chat attachments & downloadable
+                def fake_dl_probe(url: str, **kw):
+                    if url.endswith(".pdf"):
+                        return {
+                            "ok": True,
+                            "kind": "binary",
+                            "url": url,
+                            "content_type": "text/plain",
+                            "filename": "notes.txt",
+                            "bytes": b"Methyl downloaded file content 123",
+                        }
+                    return {"ok": True, "kind": "html", "url": url, "has_captcha": False, "has_password": False, "text": "x" * 250, "links": []}
+
+                with mock.patch("web_task_agent.fast_http_probe", side_effect=fake_dl_probe):
+                    j2 = client.post(
+                        "/api/jobs",
+                        json={"user_id": uid, "mode": "chat", "prompt": "https://docs.example.com/notes.pdf download karke lao"},
+                    ).json()
+                    for _ in range(30):
+                        s2 = client.get(f"/api/jobs/{j2['job_id']}").json()
+                        if s2["status"] == "completed":
+                            break
+                        time.sleep(0.02)
+                    self.assertEqual(len(s2["output_attachments"]), 1)
+                    att_name = s2["output_attachments"][0]["name"]
+                    dl_check = client.get(f"/api/chats/{j2['chat_id']}/attachment?user_id={uid}&path={att_name}")
+                    self.assertEqual(dl_check.status_code, 200)
+                    self.assertIn(b"Methyl downloaded file", dl_check.content)
+
+                # 3) Login-required portal -> asks for ID/Pass -> user sends creds -> password redacted from disk!
+                with mock.patch(
+                    "web_task_agent.fast_http_probe",
+                    return_value={
+                        "ok": True,
+                        "kind": "html",
+                        "url": "https://portal.example.com/login",
+                        "has_captcha": False,
+                        "has_password": True,
+                        "text": "Sign in",
+                        "links": [],
+                    },
+                ):
+                    j3 = client.post(
+                        "/api/jobs",
+                        json={"user_id": uid, "mode": "chat", "prompt": "https://portal.example.com/login se mera invoice lao"},
+                    ).json()
+                    for _ in range(30):
+                        s3 = client.get(f"/api/jobs/{j3['job_id']}").json()
+                        if s3["status"] == "completed":
+                            break
+                        time.sleep(0.02)
+                    cid_portal = j3["chat_id"]
+                    self.assertIn("login maang rahi hai", s3["reply_text"])
+                    self.assertIsNotNone(wta.get_pending_web_task(uid, cid_portal))
+
+                with mock.patch(
+                    "web_task_agent._run_playwright_interactive",
+                    return_value={
+                        "status": "completed",
+                        "reply": "Login success! Copied Information: Invoice #442 Paid.",
+                        "attachments": [],
+                    },
+                ) as mock_pw:
+                    j4 = client.post(
+                        "/api/jobs",
+                        json={"user_id": uid, "chat_id": cid_portal, "mode": "chat", "prompt": "id: akash@test.com pass: UltraSecret99!"},
+                    ).json()
+                    for _ in range(30):
+                        s4 = client.get(f"/api/jobs/{j4['job_id']}").json()
+                        if s4["status"] == "completed":
+                            break
+                        time.sleep(0.02)
+                    self.assertIn("Invoice #442 Paid", s4["reply_text"])
+                    self.assertEqual(mock_pw.call_args.kwargs["credentials"], ("akash@test.com", "UltraSecret99!"))
+
+                    # Critical security check: plaintext password MUST NOT be persisted in chat.json or token_brain.json
+                    chat_raw = web_ui.STORAGE.chat_meta_path(uid, cid_portal).read_text(encoding="utf-8")
+                    self.assertNotIn("UltraSecret99!", chat_raw)
+                    self.assertIn("********", chat_raw)
+
+                # 4) CAPTCHA gate -> stops cleanly without bypassing
+                with mock.patch(
+                    "web_task_agent.fast_http_probe",
+                    return_value={
+                        "ok": True,
+                        "kind": "html",
+                        "url": "https://botcheck.example.com",
+                        "has_captcha": True,
+                        "has_password": False,
+                        "text": "Verify you are human",
+                        "links": [],
+                    },
+                ):
+                    j5 = client.post(
+                        "/api/jobs",
+                        json={"user_id": uid, "mode": "chat", "prompt": "https://botcheck.example.com dekho"},
+                    ).json()
+                    for _ in range(30):
+                        s5 = client.get(f"/api/jobs/{j5['job_id']}").json()
+                        if s5["status"] == "completed":
+                            break
+                        time.sleep(0.02)
+                    self.assertIn("CAPTCHA", s5["reply_text"])
+            finally:
+                web_ui.STORAGE = orig_storage
+
 
 if __name__ == "__main__":
     unittest.main()
