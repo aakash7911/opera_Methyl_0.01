@@ -56,7 +56,13 @@ NEW_CHAT_SELECTORS = [
 RESPONSE_CONTAINER_SELECTORS = [
     "model-response",
     "message-content.model-response-text",
+    "message-content",
 ]
+
+REALISTIC_UA = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
 
 RATE_LIMIT_MARKERS = (
     "you've reached your limit",
@@ -311,17 +317,22 @@ class GeminiBrowserClient:
 
             has_saved_cookies = (self.config.profile_dir / "Default" / "Cookies").exists()
             if self.config.headless and sys.platform.startswith("linux") and not has_saved_cookies:
-                # Ephemeral context uses much less RAM/disk than a persistent Chrome profile
+                # Ephemeral context uses much less RAM/disk; use realistic desktop UA instead of HeadlessChrome
                 self._browser = self._playwright.chromium.launch(headless=True, args=browser_args)
                 self._context = self._browser.new_context(
-                    viewport={"width": 640, "height": 480},
+                    viewport={"width": 1024, "height": 720},
+                    user_agent=REALISTIC_UA,
+                    locale="en-US",
+                    timezone_id="Asia/Kolkata",
                     service_workers="block",
                 )
             else:
                 launch_kwargs = {
                     "user_data_dir": str(self.config.profile_dir),
                     "headless": self.config.headless,
-                    "viewport": {"width": 640, "height": 480} if self.config.headless else {"width": 1280, "height": 800},
+                    "viewport": {"width": 1024, "height": 720} if self.config.headless else {"width": 1280, "height": 800},
+                    "user_agent": REALISTIC_UA,
+                    "locale": "en-US",
                     "args": browser_args,
                 }
                 if self.config.headless and sys.platform.startswith("linux"):
@@ -336,6 +347,11 @@ class GeminiBrowserClient:
                         self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
                 except Exception:
                     self._context = self._playwright.chromium.launch_persistent_context(**launch_kwargs)
+
+            try:
+                self._context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+            except Exception:
+                pass
 
             self._apply_saved_cookies(self._context)
             self._page = self._find_or_open_gemini_page(self._context)
@@ -932,11 +948,23 @@ class GeminiBrowserClient:
         saw_stop_button = False
         last_heartbeat = start_time
         last_wall_check = start_time
+        logged_stall_diag = False
 
         while time.monotonic() < deadline:
             now = time.monotonic()
             elapsed = int(now - start_time)
             current_count, stop_visible, preview = self._poll_response_state()
+
+            # Check inline snackbar / error alert once early if stalled with 0 chars
+            if len(preview) == 0 and elapsed >= 8 and not logged_stall_diag:
+                diag = self._inline_alert_diagnostic()
+                if diag:
+                    logged_stall_diag = True
+                    low_diag = diag.lower()
+                    if any(m in low_diag for m in RATE_LIMIT_MARKERS):
+                        self._save_debug_screenshot()
+                        raise GeminiRateLimitError(f"Gemini inline alert: {diag}")
+                    self.log_fn(f"[BROWSER DIAG] {elapsed}s | {diag}")
 
             # Track 0-char streaming stalls across ALL container counts (wait 32s for slow CPU first token)
             if stop_visible and len(preview) == 0:
@@ -1105,6 +1133,25 @@ class GeminiBrowserClient:
             )
         except Exception:
             return 0
+
+    def _inline_alert_diagnostic(self) -> str:
+        """Inspect Gemini alerts/snackbars/unsent input if response stays at 0 chars."""
+        try:
+            res = self.page.evaluate(
+                """() => {
+                    const els = document.querySelectorAll('[role="alert"], mat-snack-bar-container, simple-snack-bar, .error-message');
+                    for (const el of els) {
+                        const t = (el.innerText || el.textContent || '').trim().replace(/\\s+/g, ' ');
+                        if (t) return 'alert=' + t.slice(0, 140);
+                    }
+                    const ta = document.querySelector('rich-textarea div.ql-editor, div[role="textbox"]');
+                    const leftLen = ta ? (ta.innerText || '').trim().length : -1;
+                    return leftLen > 0 ? 'unsent_box_chars=' + leftLen : '';
+                }"""
+            )
+            return str(res or "")
+        except Exception:
+            return ""
 
     def _poll_response_state(self) -> tuple[int, bool, str]:
         """Single atomic JS call returning (response_count, stop_visible, raw_preview)."""

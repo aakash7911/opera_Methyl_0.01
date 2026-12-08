@@ -280,7 +280,7 @@ class CodeGenerationWorkflow:
             except Exception:
                 if not (wants_photo_gen or fallback_edit_ops):
                     recall = storage.recall_tokens(user_id, user_message)
-                    if float(recall.get("confidence", 0.0)) >= 0.45 and recall.get("composed_reply"):
+                    if float(recall.get("confidence", 0.0)) >= 0.25 and recall.get("composed_reply"):
                         raw = str(recall["composed_reply"])
                     else:
                         raise
