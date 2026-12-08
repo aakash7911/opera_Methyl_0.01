@@ -13,6 +13,7 @@ from code_utils import resolve_safe_path, summarize_code_file
 from config import BASE_DIR
 from document_utils import classify_attachment, extract_document_text, guess_mime_type
 from image_editor import inspect_image
+from token_brain import TokenBrain
 
 
 USER_DATA_ROOT = BASE_DIR / "user_data"
@@ -40,6 +41,32 @@ class UserProjectStorage:
 
     def __init__(self, root: Path | None = None) -> None:
         self.root = root or USER_DATA_ROOT
+
+    def user_dir(self, user_id: str) -> Path:
+        uid = sanitize_id(user_id, "default")
+        return self.root / uid
+
+    def token_brain_path(self, user_id: str) -> Path:
+        return self.user_dir(user_id) / "token_brain.json"
+
+    def learn_tokens(self, user_id: str, prompt_text: str, reply_text: str) -> dict:
+        """Tokenize prompt & reply word-by-word and persist per-token links in token_brain.json."""
+        tb_path = self.token_brain_path(user_id)
+        with _STORE_LOCK:
+            brain = TokenBrain.load(tb_path)
+            stats = brain.learn(prompt_text, reply_text)
+            if stats.get("learned_prompt_tokens", 0) > 0:
+                brain.save(tb_path)
+            return stats
+
+    def recall_tokens(self, user_id: str, prompt_text: str) -> dict:
+        """Recall matching word-level token links and composed draft for prompt_text."""
+        tb_path = self.token_brain_path(user_id)
+        with _STORE_LOCK:
+            if not tb_path.is_file():
+                return {"matched_tokens": [], "prompt_hint": "", "composed_reply": "", "confidence": 0.0}
+            brain = TokenBrain.load(tb_path)
+            return brain.recall_and_compose(prompt_text)
 
     def chat_dir(self, user_id: str, chat_id: str) -> Path:
         uid = sanitize_id(user_id, "default")
@@ -429,6 +456,11 @@ class UserProjectStorage:
             sections.append("ATTACHMENTS:\n" + "\n".join(att_summary_lines) + (("\n" + "\n".join(doc_snippets)) if doc_snippets else ""))
         if project_context_lines or existing_code_block:
             sections.append("PROJECT:\n" + ("\n".join(project_context_lines) if project_context_lines else "") + existing_code_block)
+
+        token_recall = self.recall_tokens(user_id, new_user_message)
+        token_hint = str(token_recall.get("prompt_hint") or "").strip()
+        if token_hint:
+            sections.append(f"TOKEN MEMORY: {token_hint}")
 
         user_clean = new_user_message.strip()
         if len(user_clean) > 900:

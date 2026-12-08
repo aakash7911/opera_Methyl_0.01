@@ -203,6 +203,13 @@ class GitHubRepoSync:
                     file_path.read_bytes(),
                     message=f"Methyl sync [{uid}/{cid}]: {rel}",
                 )
+            tb_path = storage.token_brain_path(uid)
+            if tb_path.is_file() and tb_path.stat().st_size <= 5 * 1024 * 1024:
+                self._upsert_file(
+                    f"user_data/{uid}/token_brain.json",
+                    tb_path.read_bytes(),
+                    message=f"Methyl token brain [{uid}]: token_brain.json",
+                )
         self.last_error = None
         return True
 
@@ -264,14 +271,24 @@ class GitHubRepoSync:
             return 0
 
         for chat_entry in entries:
-            if chat_entry.get("type") != "dir":
+            etype = chat_entry.get("type")
+            cname = chat_entry.get("name")
+            if not cname:
                 continue
-            cid = chat_entry.get("name")
-            if not cid:
+            if etype == "file" and cname == "token_brain.json":
+                tb_target = storage.token_brain_path(uid)
+                if not tb_target.exists():
+                    tb_target.parent.mkdir(parents=True, exist_ok=True)
+                    detail = self._request("GET", f"contents/user_data/{uid}/token_brain.json")
+                    if isinstance(detail, dict) and detail.get("content"):
+                        tb_target.write_bytes(base64.b64decode(detail["content"]))
+                        restored += 1
+                continue
+            if etype != "dir":
                 continue
             restored += self._download_dir_recursive(
-                f"user_data/{uid}/{cid}",
-                storage.chat_dir(uid, cid),
+                f"user_data/{uid}/{cname}",
+                storage.chat_dir(uid, cname),
             )
         return restored
 

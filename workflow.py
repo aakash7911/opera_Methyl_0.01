@@ -279,8 +279,13 @@ class CodeGenerationWorkflow:
                     raw = raw.rstrip() + "\n" + cont.lstrip()
             except Exception:
                 if not (wants_photo_gen or fallback_edit_ops):
-                    raise
-                raw = ""
+                    recall = storage.recall_tokens(user_id, user_message)
+                    if float(recall.get("confidence", 0.0)) >= 0.45 and recall.get("composed_reply"):
+                        raw = str(recall["composed_reply"])
+                    else:
+                        raise
+                else:
+                    raw = ""
 
         raw_no_img_tags, edit_requests = extract_image_edit_blocks(raw)
         raw_clean, gen_prompts = extract_image_generate_blocks(raw_no_img_tags)
@@ -358,6 +363,7 @@ class CodeGenerationWorkflow:
             files=saved_files,
             attachments=output_attachments or None,
         )
+        storage.learn_tokens(user_id, user_message, reply_text)
         if github_sync is not None:
             github_sync.sync_chat_async(storage, user_id, chat_id)
         return reply_text, saved_files

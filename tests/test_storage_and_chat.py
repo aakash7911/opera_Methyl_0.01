@@ -244,6 +244,67 @@ class TestStorageAndMemoryChat(unittest.TestCase):
         self.assertIn("Bold Heading", preserved)
         self.assertIn("2 ** 3", preserved)
 
+    def test_token_brain_separates_overlapping_prompts_and_syncs(self) -> None:
+        from github_sync import GitHubRepoSync
+        from token_brain import TokenBrain, tokenize_text
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(Path(tmp))
+            chat_id = storage.create_chat("akash", title="Token chat")["chat_id"]
+
+            self.assertEqual(tokenize_text("kese ho app?"), ["kese", "ho", "app"])
+
+            storage.learn_tokens("akash", "kese ho app", "Main thik hun aap batao")
+            storage.learn_tokens("akash", "kon ho app", "Main Methyl hoon Akash Raj ka assistant")
+            storage.append_message("akash", chat_id, role="user", content="kese ho app")
+            storage.append_message("akash", chat_id, role="assistant", content="Main thik hun aap batao")
+
+            tb_path = storage.token_brain_path("akash")
+            self.assertTrue(tb_path.is_file())
+            brain = TokenBrain.load(tb_path)
+            for tok in ("kese", "kon", "ho", "app"):
+                self.assertIn(tok, brain.tokens)
+
+            r_kese = brain.recall_and_compose("kese ho app")
+            r_kon = brain.recall_and_compose("kon ho app")
+            self.assertIn("thik", r_kese["composed_reply"].lower())
+            self.assertIn("methyl", r_kon["composed_reply"].lower())
+            self.assertGreater(r_kese["confidence"], 0.5)
+            self.assertTrue(r_kese["prompt_hint"])
+
+            prompt = storage.build_memory_prompt("akash", chat_id, "kese ho app")
+            self.assertIn("TOKEN MEMORY:", prompt)
+            self.assertLess(len(prompt), 2200)
+
+            syncer = GitHubRepoSync(token="fake-token", repo="owner/repo")
+            uploaded: list[str] = []
+
+            def fake_upsert(repo_rel_path: str, content_bytes: bytes, message: str) -> bool:
+                uploaded.append(repo_rel_path)
+                return True
+
+            syncer._upsert_file = fake_upsert  # type: ignore[method-assign]
+            self.assertTrue(syncer.sync_chat(storage, "akash", chat_id))
+            self.assertIn(f"user_data/akash/{chat_id}/chat.json", uploaded)
+            self.assertIn("user_data/akash/token_brain.json", uploaded)
+
+            # Verify restore_user_data downloads token_brain.json when missing locally
+            tb_bytes = tb_path.read_bytes()
+            tb_path.unlink()
+            encoded = __import__("base64").b64encode(tb_bytes).decode("ascii")
+
+            def fake_request(method: str, path: str, payload: dict | None = None):
+                if path == "contents/user_data/akash":
+                    return [{"type": "file", "name": "token_brain.json"}]
+                if path == "contents/user_data/akash/token_brain.json":
+                    return {"content": encoded}
+                return []
+
+            syncer._request = fake_request  # type: ignore[method-assign]
+            restored_count = syncer.restore_user_data(storage, "akash")
+            self.assertEqual(restored_count, 1)
+            self.assertTrue(tb_path.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
