@@ -407,6 +407,74 @@ class TestWebUI(unittest.TestCase):
             finally:
                 web_ui.STORAGE = orig_storage
 
+    def test_phone_voice_command_planner_safety_and_queue_bridge(self) -> None:
+        from phone_agent import build_phone_control_prompt, parse_llm_phone_plan
+
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_storage = web_ui.STORAGE
+            web_ui.STORAGE = UserProjectStorage(root=Path(tmp))
+            try:
+                client = TestClient(web_ui.app)
+                sess = client.post("/api/account/session", json={}).json()
+                tok = sess["token"]
+                uid = sess["user_id"]
+
+                # 1) Direct app open + queue bridge
+                r1 = client.post(
+                    "/api/phone/command",
+                    json={"token": tok, "command": "WhatsApp kholo", "use_ai": False},
+                )
+                self.assertEqual(r1.status_code, 200)
+                d1 = r1.json()
+                self.assertEqual(d1["user_id"], uid)
+                self.assertEqual(d1["actions"][0]["type"], "open_app")
+                self.assertEqual(d1["actions"][0]["package"], "com.whatsapp")
+                self.assertFalse(d1["requires_confirm"])
+
+                # 2) Screen-context match + flashlight + navigation
+                r2 = client.post(
+                    "/api/phone/command",
+                    json={
+                        "token": tok,
+                        "command": "Place Order tap karo",
+                        "screen_context": {"package": "com.shop", "clickable_texts": ["Cancel", "Place Order"]},
+                        "use_ai": False,
+                    },
+                )
+                self.assertEqual(r2.json()["actions"][0]["type"], "tap_text")
+
+                r_torch = client.post("/api/phone/command", json={"token": tok, "command": "Torch on karo", "use_ai": False})
+                self.assertEqual(r_torch.json()["actions"][0]["setting"], "flashlight")
+                self.assertEqual(r_torch.json()["actions"][0]["value"], "on")
+
+                # 3) Sensitive UPI command flags requires_confirm=True
+                r_pay = client.post(
+                    "/api/phone/command",
+                    json={"token": tok, "command": "UPI se 500 pay click Pay Now", "use_ai": False},
+                )
+                self.assertTrue(r_pay.json()["requires_confirm"])
+
+                # 4) Android device polls queued actions, acks execution, and reports online status
+                poll = client.get(f"/api/phone/poll?token={tok}&device_name=Pixel8&active_app=com.whatsapp").json()
+                self.assertGreaterEqual(len(poll["batches"]), 2)
+                batch_id = poll["batches"][0]["batch_id"]
+                ack = client.post(
+                    "/api/phone/ack",
+                    json={"token": tok, "batch_id": batch_id, "ok": True, "detail": "open_app:ok", "active_app": "com.whatsapp"},
+                )
+                self.assertEqual(ack.status_code, 200)
+                st = client.get(f"/api/phone/status?token={tok}").json()
+                self.assertTrue(st["connected"])
+                self.assertEqual(st["device_name"], "Pixel8")
+
+                # 5) Prompt size stays compact and LLM JSON parser handles fenced/raw JSON
+                prompt = build_phone_control_prompt("Swiggy kholkar order screen dikhao", {"package": "home", "clickable_texts": ["Swiggy"]})
+                self.assertLess(len(prompt), 1600)
+                parsed = parse_llm_phone_plan('```json\n{"speak":"Swiggy khol raha hoon","requires_confirm":false,"actions":[{"type":"open_app","app_name":"Swiggy","package":"in.swiggy.android"}]}\n```')
+                self.assertEqual(parsed["actions"][0]["package"], "in.swiggy.android")
+            finally:
+                web_ui.STORAGE = orig_storage
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -41,6 +41,12 @@ from config import WorkflowConfig
 from document_utils import guess_mime_type
 from fast_api_client import FastGeminiApiClient, load_runtime_api_key
 from github_sync import GitHubRepoSync
+from phone_agent import (
+    PhoneDeviceHub,
+    build_phone_control_prompt,
+    parse_llm_phone_plan,
+    plan_local_phone_actions,
+)
 from storage import UserProjectStorage, sanitize_id
 from workflow import CodeGenerationWorkflow
 
@@ -48,6 +54,7 @@ from workflow import CodeGenerationWorkflow
 BROWSER_WORKER = BrowserWorker()
 STORAGE = UserProjectStorage()
 GITHUB_SYNC = GitHubRepoSync()
+PHONE_HUB = PhoneDeviceHub()
 RUNTIME_AUTH_FILE = Path("/tmp/methyl_runtime_auth.json")
 
 
@@ -117,6 +124,25 @@ class AccountSessionRequest(BaseModel):
     token: str = ""
     legacy_user_id: str = ""
     force_new: bool = False
+
+
+class PhoneCommandRequest(BaseModel):
+    command: str
+    token: str = ""
+    user_id: str = "default"
+    chat_id: str = ""
+    screen_context: dict = Field(default_factory=dict)
+    auto_queue: bool = True
+    use_ai: bool = True
+
+
+class PhoneAckRequest(BaseModel):
+    token: str = ""
+    user_id: str = "default"
+    batch_id: str = ""
+    ok: bool = True
+    detail: str = ""
+    active_app: str = ""
 
 
 @dataclass
@@ -2178,6 +2204,114 @@ def index() -> str:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+def _resolve_phone_user_id(token: str, fallback_user_id: str, auth_header: str = "") -> str:
+    tok = _extract_bearer_token(token, auth_header)
+    if tok:
+        payload = verify_jwt(tok)
+        if payload and payload.get("sub"):
+            return sanitize_id(str(payload["sub"]), "default")
+    return sanitize_id(fallback_user_id, "default")
+
+
+@app.post("/api/phone/command")
+def handle_phone_command(
+    req: PhoneCommandRequest,
+    authorization: str = Header(""),
+) -> dict:
+    """Convert spoken/typed Hinglish command + phone screen context into executable Android actions."""
+    cmd = (req.command or "").strip()
+    if not cmd:
+        raise HTTPException(status_code=400, detail="Command cannot be empty.")
+
+    uid = _resolve_phone_user_id(req.token, req.user_id, authorization)
+    plan = plan_local_phone_actions(cmd, req.screen_context)
+
+    if plan is None and req.use_ai:
+        prompt = build_phone_control_prompt(cmd, req.screen_context)
+        raw_reply = ""
+        fast_api = FastGeminiApiClient()
+        if fast_api.enabled:
+            try:
+                raw_reply = fast_api.ask(prompt)
+            except Exception:
+                raw_reply = ""
+        elif BROWSER_WORKER._client is not None:
+            try:
+                raw_reply = BROWSER_WORKER._submit(lambda: BROWSER_WORKER._client.ask(prompt))
+            except Exception:
+                raw_reply = ""
+        if raw_reply:
+            plan = parse_llm_phone_plan(raw_reply, cmd)
+
+    if plan is None:
+        plan = {
+            "speak": "Samajh gaya, aap aur detail batayein ya 'WhatsApp kholo', 'Torch on' jaisa bolein.",
+            "actions": [],
+            "requires_confirm": False,
+            "source": "fallback",
+        }
+
+    # Persist phone command + spoken reply into user's isolated library + TokenBrain + GitHub
+    cid = sanitize_id(req.chat_id or "phone_voice", "phone_voice")
+    STORAGE.get_or_create_chat(uid, cid, title="Voice Phone Control")
+    STORAGE.append_message(uid, cid, role="user", content=cmd)
+    STORAGE.append_message(uid, cid, role="assistant", content=plan["speak"])
+    STORAGE.learn_tokens(uid, cmd, plan["speak"])
+    if GITHUB_SYNC.enabled:
+        GITHUB_SYNC.sync_chat_async(STORAGE, uid, cid)
+
+    batch_id = ""
+    if req.auto_queue and plan.get("actions"):
+        batch_id = PHONE_HUB.enqueue_plan(uid, cmd, plan)
+
+    return {
+        "ok": True,
+        "user_id": uid,
+        "batch_id": batch_id,
+        "speak": plan["speak"],
+        "requires_confirm": bool(plan.get("requires_confirm", False)),
+        "actions": list(plan.get("actions") or []),
+        "source": plan.get("source", "local"),
+    }
+
+
+@app.get("/api/phone/poll")
+def poll_phone_actions(
+    token: str = Query(""),
+    user_id: str = Query("default"),
+    device_name: str = Query(""),
+    active_app: str = Query(""),
+    authorization: str = Header(""),
+) -> dict:
+    """Android companion app polls pending actions and reports active screen app."""
+    uid = _resolve_phone_user_id(token, user_id, authorization)
+    batches = PHONE_HUB.poll_actions(uid, device_name=device_name, active_app=active_app)
+    return {"user_id": uid, "batches": batches}
+
+
+@app.post("/api/phone/ack")
+def ack_phone_actions(
+    req: PhoneAckRequest,
+    authorization: str = Header(""),
+) -> dict:
+    uid = _resolve_phone_user_id(req.token, req.user_id, authorization)
+    PHONE_HUB.ack_result(
+        uid,
+        {"batch_id": req.batch_id, "ok": req.ok, "detail": req.detail, "active_app": req.active_app},
+    )
+    return {"ok": True, "user_id": uid}
+
+
+@app.get("/api/phone/status")
+def get_phone_status(
+    token: str = Query(""),
+    user_id: str = Query("default"),
+    authorization: str = Header(""),
+) -> dict:
+    uid = _resolve_phone_user_id(token, user_id, authorization)
+    return {"user_id": uid, **PHONE_HUB.status(uid)}
 
 
 def _ensure_account_record(user_id: str, recovery_key: str | None = None) -> dict:

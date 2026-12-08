@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/methyl_bg"
+    android:orientation="vertical">
+
+    <!-- Top Control Strip -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/methyl_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <TextView
+            android:id="@+id/statusBadge"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Methyl Ready"
+            android:textColor="@color/methyl_cyan"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnEnableControl"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="6dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="Phone Access"
+            android:textColor="@color/methyl_text"
+            android:textSize="11sp" />
+
+        <Button
+            android:id="@+id/btnServerConfig"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="Server"
+            android:textColor="@color/methyl_text"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Full Existing Methyl Web App (QR Account, Chat, Studio, Token Brain) -->
+    <WebView
+        android:id="@+id/methylWebView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Bottom Voice Command Control Deck -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/methyl_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp">
+
+        <EditText
+            android:id="@+id/voicePreviewInput"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:hint="Bolo ya likho: 'WhatsApp kholo', 'Torch on'..."
+            android:imeOptions="actionSend"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textColor="@color/methyl_text"
+            android:textColorHint="#9CA3AF"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnRunCommand"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/methyl_violet"
+            android:minHeight="0dp"
+            android:paddingHorizontal="12dp"
+            android:text="Run"
+            android:textColor="@color/methyl_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnSpeak"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:backgroundTint="@color/methyl_pink"
+            android:minHeight="0dp"
+            android:paddingHorizontal="14dp"
+            android:text="🎤 Bolo"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

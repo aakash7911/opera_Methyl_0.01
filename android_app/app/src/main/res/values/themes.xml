@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Methyl" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/methyl_bg</item>
+        <item name="colorPrimary">@color/methyl_violet</item>
+        <item name="colorSecondary">@color/methyl_cyan</item>
+        <item name="android:statusBarColor">@color/methyl_bg</item>
+        <item name="android:navigationBarColor">@color/methyl_bg</item>
+    </style>
+</resources>

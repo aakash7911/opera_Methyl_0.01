@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="methyl_bg">#080514</color>
+    <color name="methyl_surface">#130D26</color>
+    <color name="methyl_violet">#8B5CF6</color>
+    <color name="methyl_cyan">#38BDF8</color>
+    <color name="methyl_pink">#EC4899</color>
+    <color name="methyl_text">#F1F5F9</color>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Methyl AI</string>
+    <string name="accessibility_service_label">Methyl Phone Control</string>
+    <string name="accessibility_service_description">Enables Methyl AI to tap, scroll, type, read screen context, and navigate your phone via your voice commands.</string>
+    <string name="default_server_url">https://opera-methyl-0-01.onrender.com</string>
+</resources>
