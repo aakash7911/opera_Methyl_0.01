@@ -237,10 +237,12 @@ class TestStorageAndMemoryChat(unittest.TestCase):
         self.assertNotIn("google", sanitized.lower())
         self.assertNotIn("gemini", sanitized.lower())
 
-        # Code blocks inside normal code replies remain intact
-        with_code = "Here is code:\n```html\n<link href='https://fonts.googleapis.com/css'>\n```"
-        preserved = enforce_founder_identity(with_code, "HTML page bnao")
-        self.assertIn("fonts.googleapis.com", preserved)
+        # Code blocks inside normal code replies remain intact (including Python ** operator)
+        with_code = "Here is **Bold Heading**:\n```python\nx = 2 ** 3\n```"
+        preserved = enforce_founder_identity(with_code, "Python power code bnao")
+        self.assertNotIn("**Bold", preserved)
+        self.assertIn("Bold Heading", preserved)
+        self.assertIn("2 ** 3", preserved)
 
 
 if __name__ == "__main__":

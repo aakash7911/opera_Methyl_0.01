@@ -147,15 +147,6 @@ EXTRACT_RESPONSE_JS = r"""
       out += extractNode(child);
     }
 
-    if (tag === "strong" || tag === "b") {
-      const inner = out.trim();
-      return inner ? `**${inner}**` : "";
-    }
-    if (tag === "em" || tag === "i") {
-      const inner = out.trim();
-      return inner ? `*${inner}*` : "";
-    }
-
     if (tag === "p" || tag === "ul" || tag === "ol" || tag === "blockquote" || /^h[1-6]$/.test(tag)) {
       if (!out.endsWith("\n\n")) out = out.replace(/\n*$/, "\n\n");
     } else if (tag === "div" || tag === "li") {

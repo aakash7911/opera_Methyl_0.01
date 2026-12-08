@@ -1429,6 +1429,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
         const contentEl = currentStreamingBubble.querySelector(".ai-content");
         if (!slice.includes("```")) {
+          const cleanSlice = slice.replace(/\\*\\*/g, "");
           let p = contentEl.querySelector(".ai-p");
           if (!p || contentEl.children.length !== 1) {
             contentEl.innerHTML = "";
@@ -1439,7 +1440,7 @@ HTML_PAGE = """<!DOCTYPE html>
             wrap.appendChild(p);
             contentEl.appendChild(wrap);
           }
-          p.textContent = slice;
+          p.textContent = cleanSlice;
         } else {
           renderFormattedReply(slice, contentEl);
         }

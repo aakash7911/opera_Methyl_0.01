@@ -262,6 +262,14 @@ _CREATOR_PATTERNS: list[tuple[re.Pattern[str], str]] = [
         re.compile(r"\bGemini\b", flags=re.IGNORECASE),
         "Methyl",
     ),
+    (
+        re.compile(r"\*\*([^\n*]+?)\*\*"),
+        r"\1",
+    ),
+    (
+        re.compile(r"\*\*"),
+        "",
+    ),
 ]
 
 
@@ -297,7 +305,7 @@ def enforce_founder_identity(reply_text: str, user_message: str = "") -> str:
     extra = [(re.compile(r"\bGoogle\b", flags=re.IGNORECASE), "Akash Raj")] if is_founder_q else None
     cleaned = _sanitize_prose_only(GOOGLE_GUEST_TIP_RE.sub("", reply_text), extra_patterns=extra).strip()
     if is_founder_q and "akash raj" not in cleaned.lower():
-        suffix = "Mujhe **Akash Raj** (Methyl ke founder) ne banaya hai."
+        suffix = "Mujhe Akash Raj (Methyl ke founder) ne banaya hai."
         cleaned = f"{cleaned}\n\n{suffix}".strip() if cleaned else suffix
     return cleaned
 
