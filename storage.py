@@ -49,6 +49,34 @@ class UserProjectStorage:
     def token_brain_path(self, user_id: str) -> Path:
         return self.user_dir(user_id) / "token_brain.json"
 
+    def account_path(self, user_id: str) -> Path:
+        return self.user_dir(user_id) / "account.json"
+
+    def get_account(self, user_id: str) -> dict | None:
+        acc_path = self.account_path(user_id)
+        with _STORE_LOCK:
+            if not acc_path.is_file():
+                return None
+            try:
+                data = json.loads(acc_path.read_text(encoding="utf-8"))
+                return data if isinstance(data, dict) else None
+            except Exception:
+                return None
+
+    def save_account(self, user_id: str, account_data: dict) -> dict:
+        uid = sanitize_id(user_id, "default")
+        acc_path = self.account_path(uid)
+        with _STORE_LOCK:
+            acc_path.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "user_id": uid,
+                "recovery_key": str(account_data.get("recovery_key") or ""),
+                "created_at": str(account_data.get("created_at") or now_iso()),
+                "updated_at": now_iso(),
+            }
+            acc_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+            return payload
+
     def learn_tokens(self, user_id: str, prompt_text: str, reply_text: str) -> dict:
         """Tokenize prompt & reply word-by-word and persist per-token links in token_brain.json."""
         tb_path = self.token_brain_path(user_id)

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hmac
 import io
 import json
 import os
+import secrets
 import signal
 import threading
 import time
@@ -18,9 +20,18 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.responses import HTMLResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
+
+from account_qr import (
+    decode_methyl_qr_from_bytes,
+    generate_methyl_qr_card_png,
+    issue_jwt,
+    make_qr_payload,
+    parse_qr_payload,
+    verify_jwt,
+)
 
 from api_client import DemoTestClient
 from browser_client import load_saved_google_cookies
@@ -100,6 +111,12 @@ class GitHubSyncConfigRequest(BaseModel):
     token: str
     repo: str = "aakash7911/opera_Methyl_0.01"
     user_id: str = "default"
+
+
+class AccountSessionRequest(BaseModel):
+    token: str = ""
+    legacy_user_id: str = ""
+    force_new: bool = False
 
 
 @dataclass
@@ -354,6 +371,71 @@ HTML_PAGE = """<!DOCTYPE html>
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+    .account-box {
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(139, 92, 246, 0.16), rgba(236, 72, 153, 0.12));
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .account-box:hover { transform: translateY(-1px); border-color: #ec4899; }
+    .account-meta { display: flex; flex-direction: column; min-width: 0; }
+    .account-badge { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.06em; color: #38bdf8; font-weight: 700; }
+    .account-meta strong { font-size: 0.84rem; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .account-cta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(168, 85, 247, 0.25);
+      color: #f5d0fe;
+      flex-shrink: 0;
+    }
+    .account-modal-card {
+      width: min(500px, 100%);
+      height: auto;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .account-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .qr-preview-img {
+      width: 268px;
+      max-width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      box-shadow: 0 12px 32px rgba(139, 92, 246, 0.35);
+      background: #0e0922;
+    }
+    .account-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+    .account-hint {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .account-status {
+      font-size: 0.8rem;
+      color: #38bdf8;
+      min-height: 18px;
     }
 
     /* Chat Area */
@@ -829,7 +911,7 @@ HTML_PAGE = """<!DOCTYPE html>
       <span id="chatTitlePill" class="chat-title-pill">New Chat</span>
     </div>
     <div class="top-actions">
-      <button class="pill" onclick="switchUser()" title="Switch User Profile">👤 <span id="userLabel">default</span></button>
+      <button class="pill" onclick="openAccountModal()" title="My Methyl QR Account">🪪 <span id="userLabel">...</span></button>
       <a id="downloadLink" class="pill grad" href="#" style="display:none;">Download ZIP</a>
     </div>
   </header>
@@ -841,6 +923,14 @@ HTML_PAGE = """<!DOCTYPE html>
       <div style="display:flex; flex-direction:column; min-height:0; flex:1;">
         <div class="sec-label">Your Chats &amp; Projects</div>
         <div id="historyList" class="history-list"></div>
+      </div>
+
+      <div class="account-box" onclick="openAccountModal()" title="Download QR, Upload QR to Restore, ya Account Switch karein">
+        <div class="account-meta">
+          <span class="account-badge">🪪 My QR Account</span>
+          <strong id="sidebarUserId">Loading...</strong>
+        </div>
+        <span class="account-cta">QR Pass</span>
       </div>
 
       <div class="sync-card">
@@ -977,8 +1067,33 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
   </div>
 
+  <div id="accountModal" class="modal-bg" onclick="if(event.target===this) closeAccountModal()">
+    <div class="modal-card account-modal-card">
+      <div class="modal-head">
+        <strong id="accountModalTitle">🪪 My Methyl QR Account</strong>
+        <button class="pill" onclick="closeAccountModal()">Close ✕</button>
+      </div>
+      <div class="account-body">
+        <img id="accountQrPreview" class="qr-preview-img" alt="Methyl Account QR Pass" />
+        <p id="accountWelcomeNote" class="account-hint">
+          Yehi aapka Methyl account pass hai. JWT token browser mein saved hai — naye phone ya logout ke baad purani chat wapas laane ke liye is QR ko Download karke rakhein.
+        </p>
+        <div class="account-actions">
+          <a id="downloadQrBtn" class="pill grad" href="#" download="methyl_account_qr.png">⬇ Download QR Pass</a>
+          <button class="pill" onclick="document.getElementById('qrUploadInput').click()">📤 Upload QR to Restore</button>
+          <button class="pill" onclick="logoutAndNewAccount()" title="Logout karke naya QR account banayein">🔄 New / Logout</button>
+        </div>
+        <input id="qrUploadInput" type="file" accept="image/*" style="display:none;" onchange="uploadQrRecovery(this.files)" />
+        <div id="accountStatusMsg" class="account-status"></div>
+        <button class="pill" style="width:100%; justify-content:center;" onclick="closeAccountModal()">✨ Continue to Chat</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let currentUser = localStorage.getItem("methyl_user") || "akash";
+    let authToken = localStorage.getItem("methyl_jwt") || "";
+    let currentUser = localStorage.getItem("methyl_user") || "";
+    let activeQrUrl = "";
     let activeChatId = null;
     let activeJobId = null;
     let pollTimer = null;
@@ -992,7 +1107,132 @@ HTML_PAGE = """<!DOCTYPE html>
     let activeUploadPromises = [];
     let studioState = { img: null, name: "photo.png", rotate: 0, flipH: false };
 
-    document.getElementById("userLabel").textContent = currentUser;
+    function updateAccountUi(userId, token, qrUrl) {
+      currentUser = userId || currentUser || "default";
+      if (token) {
+        authToken = token;
+        localStorage.setItem("methyl_jwt", authToken);
+      }
+      localStorage.setItem("methyl_user", currentUser);
+      activeQrUrl = qrUrl || (authToken ? `/api/account/qr?token=${encodeURIComponent(authToken)}` : "");
+
+      const topLabel = document.getElementById("userLabel");
+      if (topLabel) topLabel.textContent = currentUser;
+      const sideLabel = document.getElementById("sidebarUserId");
+      if (sideLabel) sideLabel.textContent = currentUser;
+
+      const qrImg = document.getElementById("accountQrPreview");
+      const dlBtn = document.getElementById("downloadQrBtn");
+      if (qrImg && activeQrUrl) {
+        qrImg.src = activeQrUrl + "&_v=" + Date.now();
+      }
+      if (dlBtn && activeQrUrl) {
+        dlBtn.href = activeQrUrl + "&download=1";
+        dlBtn.download = `methyl_account_${currentUser}.png`;
+        dlBtn.style.display = "inline-flex";
+      }
+    }
+
+    function openAccountModal(isFirstVisit = false) {
+      const title = document.getElementById("accountModalTitle");
+      const msg = document.getElementById("accountStatusMsg");
+      if (msg) msg.textContent = "";
+      if (title) {
+        title.textContent = isFirstVisit
+          ? "🎉 Welcome to Methyl — Save Your QR Pass"
+          : "🪪 My Methyl QR Account (" + currentUser + ")";
+      }
+      updateAccountUi(currentUser, authToken, activeQrUrl);
+      document.getElementById("accountModal").style.display = "flex";
+    }
+
+    function closeAccountModal() {
+      document.getElementById("accountModal").style.display = "none";
+    }
+
+    async function initAccountSession(forceNew = false) {
+      try {
+        const legacyId = !forceNew && !authToken ? (localStorage.getItem("methyl_user") || "") : "";
+        const res = await fetch("/api/account/session", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            token: forceNew ? "" : authToken,
+            legacy_user_id: legacyId,
+            force_new: forceNew,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Account session error");
+        updateAccountUi(data.user_id, data.token, data.qr_url);
+        await refreshChatList();
+
+        if (data.is_new && !localStorage.getItem("methyl_qr_seen_" + data.user_id)) {
+          localStorage.setItem("methyl_qr_seen_" + data.user_id, "1");
+          openAccountModal(true);
+        }
+      } catch (err) {
+        console.error(err);
+        if (!currentUser) currentUser = "default";
+        updateAccountUi(currentUser, authToken, activeQrUrl);
+        refreshChatList();
+      }
+    }
+
+    async function logoutAndNewAccount() {
+      const msg = document.getElementById("accountStatusMsg");
+      if (msg) msg.textContent = "Naya account aur QR banaya ja raha hai...";
+      localStorage.removeItem("methyl_jwt");
+      localStorage.removeItem("methyl_user");
+      authToken = "";
+      activeQrUrl = "";
+      newChat();
+      await initAccountSession(true);
+      if (msg) msg.textContent = `Logged into fresh account: ${currentUser} (Purane account ke liye apna purana QR upload kar sakte hain).`;
+    }
+
+    async function uploadQrRecovery(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const file = files[0];
+      const statusEl = document.getElementById("accountStatusMsg");
+      if (statusEl) statusEl.textContent = "QR read ho raha hai aur purani chats restore ki ja rahi hain...";
+
+      let detectedText = "";
+      try {
+        if (typeof BarcodeDetector !== "undefined") {
+          const detector = new BarcodeDetector({ formats: ["qr_code"] });
+          const bmp = await createImageBitmap(file);
+          const found = await detector.detect(bmp);
+          if (found && found.length && found[0].rawValue) {
+            detectedText = found[0].rawValue.trim();
+          }
+        }
+      } catch (_e) {}
+
+      try {
+        const form = new FormData();
+        form.append("file", file);
+        if (detectedText) form.append("qr_text", detectedText);
+        const res = await fetch("/api/account/qr/login", { method: "POST", body: form });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "QR verify nahi ho paya");
+
+        updateAccountUi(data.user_id, data.token, data.qr_url);
+        localStorage.setItem("methyl_qr_seen_" + data.user_id, "1");
+        newChat();
+        await refreshChatList();
+        if (data.chats && data.chats.length > 0) {
+          await loadChat(data.chats[0].chat_id);
+        }
+        if (statusEl) statusEl.textContent = `Welcome back ${data.user_id}! Purani history & chats load ho gayi hain ✓`;
+        document.getElementById("accountModalTitle").textContent = "🪪 Restored Account (" + data.user_id + ")";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = "Error: " + err.message;
+      } finally {
+        document.getElementById("qrUploadInput").value = "";
+      }
+    }
 
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("collapsed");
@@ -1014,17 +1254,6 @@ HTML_PAGE = """<!DOCTYPE html>
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
         sendMessage();
-      }
-    }
-
-    function switchUser() {
-      const next = prompt("Apna User ID / Name likhein (aapka saara data isi user me save hoga):", currentUser);
-      if (next && next.trim()) {
-        currentUser = next.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_");
-        localStorage.setItem("methyl_user", currentUser);
-        document.getElementById("userLabel").textContent = currentUser;
-        newChat();
-        refreshChatList();
       }
     }
 
@@ -1815,7 +2044,7 @@ HTML_PAGE = """<!DOCTYPE html>
       }
     }
 
-    refreshChatList();
+    initAccountSession();
   </script>
 </body>
 </html>
@@ -1949,6 +2178,162 @@ def index() -> str:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+def _ensure_account_record(user_id: str, recovery_key: str | None = None) -> dict:
+    uid = sanitize_id(user_id, "default")
+    acc = STORAGE.get_account(uid)
+    if acc is None and GITHUB_SYNC.enabled:
+        try:
+            GITHUB_SYNC.restore_user_data(STORAGE, uid)
+            acc = STORAGE.get_account(uid)
+        except Exception:
+            pass
+    if acc is None or not acc.get("recovery_key"):
+        rk = recovery_key or secrets.token_urlsafe(12)
+        acc = STORAGE.save_account(uid, {"recovery_key": rk})
+        if GITHUB_SYNC.enabled:
+            GITHUB_SYNC.sync_account_async(STORAGE, uid)
+    return acc
+
+
+def _extract_bearer_token(explicit_token: str, auth_header: str) -> str:
+    tok = (explicit_token or "").strip()
+    if tok:
+        return tok
+    hdr = (auth_header or "").strip()
+    if hdr.lower().startswith("bearer "):
+        return hdr[7:].strip()
+    return ""
+
+
+@app.post("/api/account/session")
+def get_or_create_account_session(
+    req: AccountSessionRequest,
+    authorization: str = Header(""),
+) -> dict:
+    """Return active verified JWT account session or auto-create a fresh isolated user + QR pass."""
+    tok = _extract_bearer_token(req.token, authorization) if not req.force_new else ""
+    if tok:
+        payload = verify_jwt(tok)
+        if payload and payload.get("sub"):
+            uid = sanitize_id(str(payload["sub"]), "default")
+            rk_hint = str(payload.get("rk") or "").strip() or None
+            acc = _ensure_account_record(uid, rk_hint)
+            qr_payload = make_qr_payload(uid, acc["recovery_key"])
+            return {
+                "authenticated": True,
+                "is_new": False,
+                "user_id": uid,
+                "token": tok,
+                "qr_payload": qr_payload,
+                "qr_url": f"/api/account/qr?token={urllib.parse.quote(tok)}",
+            }
+
+    # Optional smooth upgrade for legacy local user_id already present before QR rollout
+    legacy_uid = sanitize_id(req.legacy_user_id, "") if (req.legacy_user_id and not req.force_new) else ""
+    if legacy_uid and (STORAGE.list_chats(legacy_uid) or STORAGE.get_account(legacy_uid) is not None):
+        acc = _ensure_account_record(legacy_uid)
+        new_tok = issue_jwt(legacy_uid, acc["recovery_key"])
+        return {
+            "authenticated": True,
+            "is_new": True,
+            "user_id": legacy_uid,
+            "token": new_tok,
+            "qr_payload": make_qr_payload(legacy_uid, acc["recovery_key"]),
+            "qr_url": f"/api/account/qr?token={urllib.parse.quote(new_tok)}",
+        }
+
+    # First-time visitor: auto-generate isolated user ID + JWT + recovery QR
+    uid = f"u_{secrets.token_hex(4)}"
+    while STORAGE.user_dir(uid).exists():
+        uid = f"u_{secrets.token_hex(4)}"
+    rk = secrets.token_urlsafe(12)
+    acc = STORAGE.save_account(uid, {"recovery_key": rk})
+    if GITHUB_SYNC.enabled:
+        GITHUB_SYNC.sync_account_async(STORAGE, uid)
+    new_tok = issue_jwt(uid, acc["recovery_key"])
+    return {
+        "authenticated": True,
+        "is_new": True,
+        "user_id": uid,
+        "token": new_tok,
+        "qr_payload": make_qr_payload(uid, acc["recovery_key"]),
+        "qr_url": f"/api/account/qr?token={urllib.parse.quote(new_tok)}",
+    }
+
+
+@app.get("/api/account/qr")
+def download_account_qr(
+    token: str = Query(""),
+    download: int = Query(0),
+    authorization: str = Header(""),
+) -> Response:
+    """Render and return the user's colorful Methyl-themed QR Pass PNG."""
+    tok = _extract_bearer_token(token, authorization)
+    payload = verify_jwt(tok)
+    if not payload or not payload.get("sub"):
+        raise HTTPException(status_code=401, detail="Invalid or missing session token.")
+    uid = sanitize_id(str(payload["sub"]), "default")
+    rk_hint = str(payload.get("rk") or "").strip() or None
+    acc = _ensure_account_record(uid, rk_hint)
+    qr_payload = make_qr_payload(uid, acc["recovery_key"])
+    png_bytes = generate_methyl_qr_card_png(uid, qr_payload)
+    disp = "attachment" if download else "inline"
+    return Response(
+        content=png_bytes,
+        media_type="image/png",
+        headers={
+            "Content-Disposition": f'{disp}; filename="methyl_account_{uid}.png"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@app.post("/api/account/qr/login")
+async def login_with_qr_image(
+    file: UploadFile = File(...),
+    qr_text: str = Form(""),
+) -> dict:
+    """Read an uploaded Methyl QR image, restore user history from GitHub, and issue a new JWT."""
+    raw_bytes = await file.read()
+    if not raw_bytes:
+        raise HTTPException(status_code=400, detail="Uploaded QR file empty hai.")
+    decoded = decode_methyl_qr_from_bytes(raw_bytes) or (qr_text or "").strip()
+    parsed = parse_qr_payload(decoded or "")
+    if parsed is None:
+        raise HTTPException(
+            status_code=400,
+            detail="Valid Methyl Account QR image nahi padha ja saka. Kripya apna downloaded Methyl QR PNG upload karein.",
+        )
+
+    uid, rk, hmac_valid = parsed
+    if GITHUB_SYNC.enabled:
+        try:
+            GITHUB_SYNC.restore_user_data(STORAGE, uid)
+        except Exception:
+            pass
+
+    acc = STORAGE.get_account(uid)
+    stored_rk = str((acc or {}).get("recovery_key") or "")
+    rk_matches_account = bool(stored_rk) and hmac.compare_digest(stored_rk, rk)
+
+    if not rk_matches_account and not hmac_valid:
+        raise HTTPException(status_code=401, detail="QR verification failed — ye valid account QR nahi hai.")
+
+    if acc is None and hmac_valid:
+        acc = STORAGE.save_account(uid, {"recovery_key": rk})
+        if GITHUB_SYNC.enabled:
+            GITHUB_SYNC.sync_account_async(STORAGE, uid)
+
+    new_tok = issue_jwt(uid, rk)
+    return {
+        "ok": True,
+        "user_id": uid,
+        "token": new_tok,
+        "chats": STORAGE.list_chats(uid),
+        "qr_url": f"/api/account/qr?token={urllib.parse.quote(new_tok)}",
+    }
 
 
 @app.post("/api/server/restart")

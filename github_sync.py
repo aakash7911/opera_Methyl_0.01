@@ -210,6 +210,13 @@ class GitHubRepoSync:
                     tb_path.read_bytes(),
                     message=f"Methyl token brain [{uid}]: token_brain.json",
                 )
+            acc_path = storage.account_path(uid)
+            if acc_path.is_file() and acc_path.stat().st_size <= 1 * 1024 * 1024:
+                self._upsert_file(
+                    f"user_data/{uid}/account.json",
+                    acc_path.read_bytes(),
+                    message=f"Methyl account [{uid}]: account.json",
+                )
         self.last_error = None
         return True
 
@@ -255,6 +262,35 @@ class GitHubRepoSync:
 
         threading.Thread(target=_worker, daemon=True).start()
 
+    def sync_account(self, storage: UserProjectStorage, user_id: str) -> bool:
+        """Push user_data/<uid>/account.json to GitHub immediately so cross-device QR works right away."""
+        if not self.enabled:
+            return False
+        uid = sanitize_id(user_id, "default")
+        acc_path = storage.account_path(uid)
+        if not acc_path.is_file():
+            return False
+        with _SYNC_LOCK:
+            self._upsert_file(
+                f"user_data/{uid}/account.json",
+                acc_path.read_bytes(),
+                message=f"Methyl account [{uid}]: account.json",
+            )
+        self.last_error = None
+        return True
+
+    def sync_account_async(self, storage: UserProjectStorage, user_id: str) -> None:
+        if not self.enabled:
+            return
+
+        def _worker() -> None:
+            try:
+                self.sync_account(storage, user_id)
+            except Exception as exc:
+                self.last_error = str(exc)
+
+        threading.Thread(target=_worker, daemon=True).start()
+
     def restore_user_data(self, storage: UserProjectStorage, user_id: str) -> int:
         """Pull saved chats & files for `user_id` from GitHub if missing locally."""
         if not self.enabled:
@@ -275,13 +311,13 @@ class GitHubRepoSync:
             cname = chat_entry.get("name")
             if not cname:
                 continue
-            if etype == "file" and cname == "token_brain.json":
-                tb_target = storage.token_brain_path(uid)
-                if not tb_target.exists():
-                    tb_target.parent.mkdir(parents=True, exist_ok=True)
-                    detail = self._request("GET", f"contents/user_data/{uid}/token_brain.json")
+            if etype == "file" and cname in ("token_brain.json", "account.json"):
+                target = storage.token_brain_path(uid) if cname == "token_brain.json" else storage.account_path(uid)
+                if not target.exists():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    detail = self._request("GET", f"contents/user_data/{uid}/{cname}")
                     if isinstance(detail, dict) and detail.get("content"):
-                        tb_target.write_bytes(base64.b64decode(detail["content"]))
+                        target.write_bytes(base64.b64decode(detail["content"]))
                         restored += 1
                 continue
             if etype != "dir":

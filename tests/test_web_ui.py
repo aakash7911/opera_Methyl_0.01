@@ -327,6 +327,86 @@ class TestWebUI(unittest.TestCase):
                 with self.assertRaises(GeminiRateLimitError):
                     client._wait_for_response(before_count=before)
 
+    def test_qr_account_auto_create_download_and_qr_recovery_across_users(self) -> None:
+        import io
+        from PIL import Image
+
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_storage = web_ui.STORAGE
+            web_ui.STORAGE = UserProjectStorage(root=Path(tmp))
+            try:
+                client = TestClient(web_ui.app)
+
+                # 1) Two first-time users auto-get separate unique accounts + JWT + QR
+                s1 = client.post("/api/account/session", json={})
+                self.assertEqual(s1.status_code, 200)
+                u1 = s1.json()
+                self.assertTrue(u1["is_new"])
+                self.assertTrue(u1["user_id"].startswith("u_"))
+                self.assertTrue(u1["token"])
+
+                s2 = client.post("/api/account/session", json={})
+                self.assertEqual(s2.status_code, 200)
+                u2 = s2.json()
+                self.assertNotEqual(u1["user_id"], u2["user_id"])
+
+                # 2) Returning user with saved JWT gets is_new=False & isolated chat library
+                s1_again = client.post("/api/account/session", json={"token": u1["token"]})
+                self.assertEqual(s1_again.status_code, 200)
+                self.assertFalse(s1_again.json()["is_new"])
+                self.assertEqual(s1_again.json()["user_id"], u1["user_id"])
+
+                chat_a = web_ui.STORAGE.create_chat(u1["user_id"], title="User 1 Secret")["chat_id"]
+                web_ui.STORAGE.append_message(u1["user_id"], chat_a, role="user", content="Meri purani chat")
+                web_ui.STORAGE.create_chat(u2["user_id"], title="User 2 Chat")
+
+                c1 = client.get(f"/api/chats?user_id={u1['user_id']}").json()["chats"]
+                c2 = client.get(f"/api/chats?user_id={u2['user_id']}").json()["chats"]
+                self.assertEqual(len(c1), 1)
+                self.assertEqual(c1[0]["title"], "User 1 Secret")
+                self.assertEqual(len(c2), 1)
+                self.assertEqual(c2[0]["title"], "User 2 Chat")
+
+                # 3) Always-available colorful QR download endpoint returns vibrant PNG card with embedded user_id
+                qr_resp = client.get(f"/api/account/qr?token={u1['token']}&download=1")
+                self.assertEqual(qr_resp.status_code, 200)
+                self.assertEqual(qr_resp.headers["content-type"], "image/png")
+                self.assertIn(f"methyl_account_{u1['user_id']}.png", qr_resp.headers.get("content-disposition", ""))
+                with Image.open(io.BytesIO(qr_resp.content)) as qr_img:
+                    self.assertEqual(qr_img.size, (540, 650))
+                    self.assertIn("methyl_qr", qr_img.info)
+                    self.assertEqual(qr_img.info.get("methyl_user_id"), u1["user_id"])
+
+                # 4) Clear local JWT / switch device -> upload QR image restores chats + issues fresh JWT
+                login_resp = client.post(
+                    "/api/account/qr/login",
+                    files={"file": (f"methyl_account_{u1['user_id']}.png", qr_resp.content, "image/png")},
+                )
+                self.assertEqual(login_resp.status_code, 200)
+                login_data = login_resp.json()
+                self.assertTrue(login_data["ok"])
+                self.assertEqual(login_data["user_id"], u1["user_id"])
+                self.assertTrue(login_data["token"])
+                self.assertEqual(len(login_data["chats"]), 1)
+                self.assertEqual(login_data["chats"][0]["title"], "User 1 Secret")
+
+                # 5) Forged/invalid image fails cleanly
+                bad_buf = io.BytesIO()
+                Image.new("RGB", (60, 60), (255, 255, 255)).save(bad_buf, format="PNG")
+                bad_resp = client.post(
+                    "/api/account/qr/login",
+                    files={"file": ("not_a_qr.png", bad_buf.getvalue(), "image/png")},
+                )
+                self.assertEqual(bad_resp.status_code, 400)
+
+                # 6) HTML UI renders Account Modal controls
+                page_html = client.get("/").text
+                self.assertIn("My QR Account", page_html)
+                self.assertIn("Download QR Pass", page_html)
+                self.assertIn("Upload QR to Restore", page_html)
+            finally:
+                web_ui.STORAGE = orig_storage
+
 
 if __name__ == "__main__":
     unittest.main()
