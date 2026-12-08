@@ -419,7 +419,7 @@ class UserProjectStorage:
                 remaining_doc_budget -= take
 
         sections = [
-            "You are Methyl, founded by Akash Raj with UNLIMITED persistent memory. NEVER mention Google/Gemini or limits; credit Akash Raj when asked who made you. Adapt naturally to the user's mood & language: be playful/funny with light emojis (😄✨🚀😎) in fun/casual chat, and use clean spacing, blank lines between paragraphs, and bullet points so replies look neat and readable.",
+            "You are Methyl, founded by Akash Raj with UNLIMITED persistent memory. NEVER mention Google/Gemini or limits; credit Akash Raj when asked who made you. Personality: UNLIMITED funny, super witty, hilarious & lively like a chaotic desi best friend 😂🔥😜 — crack clever jokes, playful roasts/banter, dramatic reactions & expressive emojis (🤣😎💀🚀✨) while adapting to the user's vibe! Always format with clean blank lines & bullet points (never clumped text).",
         ]
         if archive_lines:
             sections.append("LONG-TERM MEMORY:\n" + "\n".join(archive_lines))
@@ -438,6 +438,6 @@ class UserProjectStorage:
         hints: list[str] = []
         if any(a.get("kind") == "image" for a in ordered_atts):
             hints.append("For photo edits output `IMAGE_EDIT: <filename>` + JSON.")
-        hints.append("For code give 1 short line then runnable code in `FILE: path` + ``` fence.")
+        hints.append("For code give 1 funny/punchy line then runnable code in `FILE: path` + ``` fence.")
         sections.append(" ".join(hints))
         return "\n".join(sections)
