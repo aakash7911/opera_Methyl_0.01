@@ -565,17 +565,38 @@ class GeminiBrowserClient:
                 self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
 
     def new_chat(self) -> None:
-        """Reset conversation cleanly inside the open Gemini tab without restarting Chromium."""
-        if "gemini.google.com" not in (self.page.url or ""):
-            self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=60_000)
+        """Reset conversation cleanly without risking an Angular click crash."""
+        if self.config.headless or "gemini.google.com" not in (self.page.url or ""):
+            self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=30_000)
             self.ensure_ready()
             return
 
-        btn = self._find_first_visible(NEW_CHAT_SELECTORS, timeout_ms=1200)
-        if btn is not None:
-            btn.click()
+        # On visible desktop browser, try lightweight in-page JS click first, then URL fallback
+        clicked = False
+        try:
+            clicked = bool(
+                self.page.evaluate(
+                    """(sels) => {
+                        for (const s of sels) {
+                            const b = document.querySelector(s);
+                            if (b && b.offsetParent !== null) {
+                                b.click();
+                                return true;
+                            }
+                        }
+                        return false;
+                    }""",
+                    NEW_CHAT_SELECTORS,
+                )
+            )
+        except Exception:
+            clicked = False
+        if clicked:
             time.sleep(0.25)
-            self._find_first_visible(INPUT_SELECTORS, timeout_ms=2000)
+            if self._find_first_visible(INPUT_SELECTORS, timeout_ms=2000) is not None:
+                return
+        self.page.goto(self.config.gemini_url, wait_until="domcontentloaded", timeout=30_000)
+        self.ensure_ready()
 
     def screenshot_bytes(self) -> bytes:
         """Capture PNG bytes of the current browser page for diagnostics."""

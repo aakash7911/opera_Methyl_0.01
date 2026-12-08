@@ -136,22 +136,22 @@ class BrowserWorker:
         def _op() -> Path:
             cfg = WorkflowConfig()
             for attempt in (1, 2, 3):
-                if self._client is None:
-                    b_mode = "cdp" if mode == "browser_cdp" else "persistent"
-                    client = GeminiBrowserClient(
-                        config=cfg,
-                        mode=b_mode,
-                        interactive=False,
-                        log_fn=log_fn,
-                        on_stream_fn=on_stream_fn,
-                    )
-                    client.connect()
-                    self._client = client
-                else:
-                    self._client.log_fn = log_fn
-                    self._client.on_stream_fn = on_stream_fn
-
                 try:
+                    if self._client is None:
+                        b_mode = "cdp" if mode == "browser_cdp" else "persistent"
+                        client = GeminiBrowserClient(
+                            config=cfg,
+                            mode=b_mode,
+                            interactive=False,
+                            log_fn=log_fn,
+                            on_stream_fn=on_stream_fn,
+                        )
+                        client.connect()
+                        self._client = client
+                    else:
+                        self._client.log_fn = log_fn
+                        self._client.on_stream_fn = on_stream_fn
+
                     self._client.ensure_ready()
                     workflow = CodeGenerationWorkflow(
                         client=self._client,
@@ -217,30 +217,30 @@ class BrowserWorker:
             cfg = WorkflowConfig()
             for attempt in (1, 2, 3):
                 succeeded = False
-                if self._client is None:
-                    client = GeminiBrowserClient(
-                        config=cfg,
-                        mode="persistent",
-                        interactive=False,
-                        log_fn=log_fn,
-                        on_stream_fn=on_stream_fn,
-                    )
-                    client.connect()
-                    self._client = client
-                    self._turns_in_browser = 0
-                else:
-                    self._client.log_fn = log_fn
-                    self._client.on_stream_fn = on_stream_fn
-                    if "gemini.google.com" not in (self._client.page.url or ""):
-                        self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=60_000)
-                        self._turns_in_browser = 0
-                    elif self._turns_in_browser >= 12:
-                        # Cleanly start a fresh in-page Gemini chat after 12 turns without leaving Google
-                        self._client.new_chat()
-                        self._turns_in_browser = 0
-                self._active_chat_id = chat_id
-
                 try:
+                    if self._client is None:
+                        client = GeminiBrowserClient(
+                            config=cfg,
+                            mode="persistent",
+                            interactive=False,
+                            log_fn=log_fn,
+                            on_stream_fn=on_stream_fn,
+                        )
+                        client.connect()
+                        self._client = client
+                        self._turns_in_browser = 0
+                    else:
+                        self._client.log_fn = log_fn
+                        self._client.on_stream_fn = on_stream_fn
+                        if "gemini.google.com" not in (self._client.page.url or ""):
+                            self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=30_000)
+                            self._turns_in_browser = 0
+                        elif self._turns_in_browser >= 6:
+                            # Reset bloated Angular conversation heap every 6 turns before Blink hits OOM
+                            self._client.new_chat()
+                            self._turns_in_browser = 0
+                    self._active_chat_id = chat_id
+
                     self._client.ensure_ready()
                     workflow = CodeGenerationWorkflow(
                         client=self._client,
@@ -320,8 +320,8 @@ class BrowserWorker:
                             gc.collect()
                         else:
                             ram_mb = self._client.current_ram_mb()
-                            if ram_mb is not None and ram_mb >= 455.0:
-                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 455MB, restarting Chromium to stay safe...")
+                            if ram_mb is not None and ram_mb >= 415.0:
+                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 415MB, restarting Chromium before OOM...")
                                 self._client.close()
                                 self._client = None
                                 gc.collect()

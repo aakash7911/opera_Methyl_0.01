@@ -207,6 +207,61 @@ class TestWebUI(unittest.TestCase):
                 web_ui.RUNTIME_AUTH_FILE = orig_auth
                 web_ui.STORAGE = orig_storage
 
+    def test_browser_worker_recovers_from_new_chat_target_crash(self) -> None:
+        from types import SimpleNamespace
+        from browser_worker import BrowserWorker
+
+        worker = BrowserWorker()
+
+        class CrashedClient:
+            def __init__(self) -> None:
+                self.config = web_ui.WorkflowConfig(headless=False)
+                self.log_fn = None
+                self.on_stream_fn = None
+                self.page = SimpleNamespace(url="https://gemini.google.com/app/old")
+                self._context = None
+                self.closed = False
+
+            def new_chat(self) -> None:
+                raise RuntimeError("Locator.click: Target crashed")
+
+            def close(self) -> None:
+                self.closed = True
+
+            def current_ram_mb(self):
+                return 310.0
+
+        class HealthyClient(CrashedClient):
+            def connect(self) -> None:
+                return None
+
+            def ensure_ready(self) -> None:
+                return None
+
+            def new_chat(self) -> None:
+                return None
+
+            def ask(self, prompt: str) -> str:
+                return "Sab set hai bhai! 😂✨"
+
+        crashed = CrashedClient()
+        worker._client = crashed  # type: ignore[assignment]
+        worker._turns_in_browser = 6
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(root=Path(tmp))
+            with mock.patch("browser_worker.GeminiBrowserClient", return_value=HealthyClient()):
+                reply, _ = worker.run_chat_turn(
+                    user_id="akash",
+                    chat_id="crash_test",
+                    user_message="Hi!",
+                    storage=storage,
+                    github_sync=None,
+                    log_fn=lambda _m: None,
+                )
+        self.assertTrue(crashed.closed)
+        self.assertIn("Sab set hai", reply)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1931,6 +1931,9 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
         for line in tb[-6:]:
             log(f"[TRACE] {line}")
         safe_err = clean_gemini_reply(str(exc))
+        low_err = safe_err.lower()
+        if any(k in low_err for k in ("target crashed", "call log:", "targetclosed", "locator.")):
+            safe_err = "Methyl engine thoda busy ho gaya tha — kripya dubara bhejein!"
         with JOBS_LOCK:
             JOBS[job_id].error = safe_err
             JOBS[job_id].status = "failed"
