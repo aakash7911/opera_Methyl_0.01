@@ -56,7 +56,6 @@ NEW_CHAT_SELECTORS = [
 RESPONSE_CONTAINER_SELECTORS = [
     "model-response",
     "message-content.model-response-text",
-    ".response-container-content",
 ]
 
 RATE_LIMIT_MARKERS = (
@@ -775,7 +774,29 @@ class GeminiBrowserClient:
                 if res.get("sentNow") and not res.get("dialogDismissed"):
                     self.log_fn(f"[BROWSER] Atomic paste+send ({res['pastedLen']} chars)...")
                     return True, int(res.get("beforeCount") or 0)
-                # Send button enabled 1 tick after input event (or dialog just closed); submit immediately
+                # Let Angular enable the Send button (~80ms), then click Send or press Enter
+                time.sleep(0.08)
+                try:
+                    clicked_send = bool(
+                        self.page.evaluate(
+                            """(sendSels) => {
+                                for (const s of sendSels) {
+                                    const btn = document.querySelector(s);
+                                    if (btn && btn.offsetParent !== null && !btn.disabled && btn.getAttribute('aria-disabled') !== 'true') {
+                                        btn.click();
+                                        return true;
+                                    }
+                                }
+                                return false;
+                            }""",
+                            SEND_BUTTON_SELECTORS,
+                        )
+                    )
+                    if clicked_send:
+                        self.log_fn(f"[BROWSER] Atomic paste+send ({res['pastedLen']} chars)...")
+                        return True, int(res.get("beforeCount") or 0)
+                except Exception:
+                    pass
                 try:
                     self.page.keyboard.press("Enter")
                     self.log_fn(f"[BROWSER] Atomic paste+Enter ({res['pastedLen']} chars)...")
@@ -917,6 +938,18 @@ class GeminiBrowserClient:
             now = time.monotonic()
             elapsed = int(now - start_time)
             current_count, stop_visible, preview = self._poll_response_state()
+
+            # Track 0-char streaming stalls across ALL container counts (including 1->1 / 0->1)
+            if stop_visible and len(preview) == 0:
+                if empty_stream_since is None:
+                    empty_stream_since = now
+                elif (now - empty_stream_since) >= 18.0:
+                    self._save_debug_screenshot()
+                    raise GeminiRateLimitError(
+                        f"Gemini stalled with 0 chars while streaming ({int(now - empty_stream_since)}s)."
+                    )
+            elif len(preview) > 0:
+                empty_stream_since = None
 
             if current_count > before_count:
                 if not response_started:

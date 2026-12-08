@@ -321,10 +321,11 @@ class TestWebUI(unittest.TestCase):
         client._mem_label = lambda: "ram=405MB"  # type: ignore[method-assign]
         client._page = type("FakePage", (), {"url": "https://gemini.google.com/app", "is_closed": lambda self: False})()  # type: ignore[assignment]
 
-        ticks = iter([0.0, 0.1, 0.2, 6.0, 19.0, 20.0])
-        with mock.patch("browser_client.time.monotonic", side_effect=lambda: next(ticks, 20.0)):
-            with self.assertRaises(GeminiRateLimitError):
-                client._wait_for_response(before_count=0)
+        for before in (0, 1):
+            ticks = iter([0.0, 0.1, 0.2, 6.0, 19.0, 20.0])
+            with mock.patch("browser_client.time.monotonic", side_effect=lambda: next(ticks, 20.0)):
+                with self.assertRaises(GeminiRateLimitError):
+                    client._wait_for_response(before_count=before)
 
 
 if __name__ == "__main__":

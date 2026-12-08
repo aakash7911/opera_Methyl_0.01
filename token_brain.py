@@ -350,18 +350,18 @@ class TokenBrain:
         composed_raw = " ".join(stitched).strip()
         composed = (composed_raw[:1].upper() + composed_raw[1:]) if composed_raw else ""
 
-        # Compact hint (<= 210 chars) mapping top distinctive tokens -> learned words for Gemini prompt context
+        # Compact hint (<= 140 chars) mapping top distinctive tokens -> learned words for Gemini prompt context
         hint_parts: list[str] = []
-        for tok in unigram_matches[:4]:
+        for tok in unigram_matches[:3]:
             top_links = sorted(
                 (self.tokens[tok].get("reply_tokens") or {}).items(),
                 key=lambda kv: (-kv[1], kv[0]),
-            )[:4]
+            )[:3]
             if top_links:
                 hint_parts.append(f"{tok}->[{','.join(w for w, _ in top_links)}]")
         prompt_hint = "; ".join(hint_parts)
-        if len(prompt_hint) > 210:
-            prompt_hint = prompt_hint[:207] + "..."
+        if len(prompt_hint) > 140:
+            prompt_hint = prompt_hint[:137] + "..."
 
         return {
             "matched_tokens": unigram_matches,

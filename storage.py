@@ -350,7 +350,7 @@ class UserProjectStorage:
             chosen_idxs = sorted(
                 [idx for score, idx in sorted(scored, key=lambda x: (-x[0], x[1]))[:4] if score > 0 or idx < 2]
             )
-            budget = 650
+            budget = 450
             for idx in chosen_idxs:
                 msg = older[idx]
                 role_label = "U" if msg.get("role") == "user" else "A"
