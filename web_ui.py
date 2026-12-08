@@ -491,7 +491,41 @@ HTML_PAGE = """<!DOCTYPE html>
     }
 
     /* Prose & Code Rendering */
-    .ai-prose { font-size: 0.94rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; }
+    .ai-prose {
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: var(--text);
+      word-break: break-word;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ai-p { margin: 0; white-space: pre-wrap; }
+    .ai-h {
+      margin: 4px 0 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      letter-spacing: 0.2px;
+    }
+    .ai-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ai-list li { line-height: 1.6; }
+    .ai-strong { color: #f8fafc; font-weight: 700; }
+    .ai-inline-code {
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.34);
+      color: #7dd3fc;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+    }
     .code-card {
       margin: 12px 0 4px;
       border: 1px solid var(--border);
@@ -1162,6 +1196,114 @@ HTML_PAGE = """<!DOCTYPE html>
       return strip;
     }
 
+    function appendInlineNodes(text, targetEl) {
+      const tokenRe = /(`[^`]+`|\\*\\*[^*]+\\*\\*|\\*[^*\\n]+\\*)/g;
+      let last = 0;
+      let m;
+      while ((m = tokenRe.exec(text)) !== null) {
+        if (m.index > last) {
+          targetEl.appendChild(document.createTextNode(text.slice(last, m.index)));
+        }
+        const tok = m[0];
+        if (tok.startsWith("`") && tok.endsWith("`")) {
+          const code = document.createElement("code");
+          code.className = "ai-inline-code";
+          code.textContent = tok.slice(1, -1);
+          targetEl.appendChild(code);
+        } else if (tok.startsWith("**") && tok.endsWith("**")) {
+          const st = document.createElement("strong");
+          st.className = "ai-strong";
+          st.textContent = tok.slice(2, -2);
+          targetEl.appendChild(st);
+        } else {
+          const em = document.createElement("em");
+          em.textContent = tok.slice(1, -1);
+          targetEl.appendChild(em);
+        }
+        last = tokenRe.lastIndex;
+      }
+      if (last < text.length) {
+        targetEl.appendChild(document.createTextNode(text.slice(last)));
+      }
+    }
+
+    function buildRichProseNode(proseText) {
+      const wrap = document.createElement("div");
+      wrap.className = "ai-prose";
+      const lines = proseText.replace(/\\r\\n/g, "\\n").split("\\n");
+      let listEl = null;
+      let listTag = "";
+      let paraLines = [];
+
+      const flushPara = () => {
+        if (!paraLines.length) return;
+        const p = document.createElement("p");
+        p.className = "ai-p";
+        appendInlineNodes(paraLines.join("\\n"), p);
+        wrap.appendChild(p);
+        paraLines = [];
+      };
+      const flushList = () => {
+        if (listEl) {
+          wrap.appendChild(listEl);
+          listEl = null;
+          listTag = "";
+        }
+      };
+
+      for (const rawLine of lines) {
+        const trimmed = rawLine.trim();
+        if (!trimmed) {
+          flushPara();
+          flushList();
+          continue;
+        }
+        const hMatch = trimmed.match(/^#{1,4}\\s+(.+)$/);
+        if (hMatch) {
+          flushPara();
+          flushList();
+          const h = document.createElement("div");
+          h.className = "ai-h";
+          appendInlineNodes(hMatch[1], h);
+          wrap.appendChild(h);
+          continue;
+        }
+        const ulMatch = trimmed.match(/^(?:[-*•])\\s+(.+)$/);
+        if (ulMatch) {
+          flushPara();
+          if (listTag !== "ul") {
+            flushList();
+            listEl = document.createElement("ul");
+            listEl.className = "ai-list";
+            listTag = "ul";
+          }
+          const li = document.createElement("li");
+          appendInlineNodes(ulMatch[1], li);
+          listEl.appendChild(li);
+          continue;
+        }
+        const olMatch = trimmed.match(/^\\d+\\.\\s+(.+)$/);
+        if (olMatch) {
+          flushPara();
+          if (listTag !== "ol") {
+            flushList();
+            listEl = document.createElement("ol");
+            listEl.className = "ai-list";
+            listTag = "ol";
+          }
+          const li = document.createElement("li");
+          appendInlineNodes(olMatch[1], li);
+          listEl.appendChild(li);
+          continue;
+        }
+        flushList();
+        paraLines.push(rawLine);
+      }
+      flushPara();
+      flushList();
+      return wrap;
+    }
+
     function renderFormattedReply(rawText, containerEl) {
       const parts = [];
       const fenceRe = /```([a-zA-Z0-9_+-]*)\\n([\\s\\S]*?)```/g;
@@ -1191,10 +1333,7 @@ HTML_PAGE = """<!DOCTYPE html>
         if (part.type === "prose") {
           const clean = part.text.trim();
           if (!clean) return;
-          const div = document.createElement("div");
-          div.className = "ai-prose";
-          div.textContent = clean;
-          containerEl.appendChild(div);
+          containerEl.appendChild(buildRichProseNode(clean));
         } else {
           const card = document.createElement("div");
           card.className = "code-card";
@@ -1290,14 +1429,17 @@ HTML_PAGE = """<!DOCTYPE html>
 
         const contentEl = currentStreamingBubble.querySelector(".ai-content");
         if (!slice.includes("```")) {
-          let prose = contentEl.querySelector(".ai-prose");
-          if (!prose || contentEl.children.length !== 1) {
+          let p = contentEl.querySelector(".ai-p");
+          if (!p || contentEl.children.length !== 1) {
             contentEl.innerHTML = "";
-            prose = document.createElement("div");
-            prose.className = "ai-prose";
-            contentEl.appendChild(prose);
+            const wrap = document.createElement("div");
+            wrap.className = "ai-prose";
+            p = document.createElement("p");
+            p.className = "ai-p";
+            wrap.appendChild(p);
+            contentEl.appendChild(wrap);
           }
-          prose.textContent = slice;
+          p.textContent = slice;
         } else {
           renderFormattedReply(slice, contentEl);
         }

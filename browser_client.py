@@ -125,19 +125,46 @@ EXTRACT_RESPONSE_JS = r"""
     if (tag === "code" && (!node.parentElement || node.parentElement.tagName.toLowerCase() !== "pre")) {
       return "`" + (node.textContent || "") + "`";
     }
+    if (tag === "br") {
+      return "\n";
+    }
 
     let out = "";
+    if (tag === "li") {
+      const parentTag = node.parentElement ? node.parentElement.tagName.toLowerCase() : "";
+      if (parentTag === "ol") {
+        const siblings = Array.from(node.parentElement.children).filter((c) => c.tagName.toLowerCase() === "li");
+        const idx = siblings.indexOf(node) + 1;
+        out += `${idx || 1}. `;
+      } else {
+        out += "- ";
+      }
+    } else if (/^h[1-6]$/.test(tag)) {
+      out += "\n### ";
+    }
+
     for (const child of node.childNodes) {
       out += extractNode(child);
     }
 
-    if (tag === "p" || tag === "div" || tag === "li" || /^h[1-6]$/.test(tag)) {
+    if (tag === "strong" || tag === "b") {
+      const inner = out.trim();
+      return inner ? `**${inner}**` : "";
+    }
+    if (tag === "em" || tag === "i") {
+      const inner = out.trim();
+      return inner ? `*${inner}*` : "";
+    }
+
+    if (tag === "p" || tag === "ul" || tag === "ol" || tag === "blockquote" || /^h[1-6]$/.test(tag)) {
+      if (!out.endsWith("\n\n")) out = out.replace(/\n*$/, "\n\n");
+    } else if (tag === "div" || tag === "li") {
       if (!out.endsWith("\n")) out += "\n";
     }
     return out;
   }
 
-  return extractNode(el).trim();
+  return extractNode(el).replace(/\n{3,}/g, "\n\n").trim();
 }
 """
 

@@ -419,7 +419,7 @@ class UserProjectStorage:
                 remaining_doc_budget -= take
 
         sections = [
-            "You are Methyl, founded by Akash Raj with UNLIMITED persistent memory. NEVER mention Google/Gemini or any limits; always credit Akash Raj as your creator/founder when asked. Match user's language.",
+            "You are Methyl, founded by Akash Raj with UNLIMITED persistent memory. NEVER mention Google/Gemini or limits; credit Akash Raj when asked who made you. Adapt naturally to the user's mood & language: be playful/funny with light emojis (😄✨🚀😎) in fun/casual chat, and use clean spacing, blank lines between paragraphs, and bullet points so replies look neat and readable.",
         ]
         if archive_lines:
             sections.append("LONG-TERM MEMORY:\n" + "\n".join(archive_lines))
