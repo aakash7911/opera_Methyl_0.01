@@ -327,6 +327,17 @@ class TestWebUI(unittest.TestCase):
                 with self.assertRaises(GeminiRateLimitError):
                     client._wait_for_response(before_count=before)
 
+        # Renderer crash inside _poll_response_state must raise immediately, not hang for 45s
+        def crashed_eval(*args, **kwargs):
+            raise RuntimeError("Page.evaluate: Target crashed")
+
+        client._page = type("CrashPage", (), {"evaluate": crashed_eval, "url": "https://gemini.google.com/app", "is_closed": lambda self: False})()  # type: ignore[assignment]
+        crash_client = GeminiBrowserClient(config=WorkflowConfig())
+        crash_client._page = client._page
+        with self.assertRaises(Exception) as ctx:
+            crash_client._poll_response_state()
+        self.assertIn("Target crashed", str(ctx.exception))
+
     def test_browser_worker_keeps_open_browser_alive_during_soft_retry(self) -> None:
         from types import SimpleNamespace
         from browser_client import GeminiRateLimitError
@@ -364,7 +375,7 @@ class TestWebUI(unittest.TestCase):
                 return "Retry par turant aa gaya!"
 
             def current_ram_mb(self):
-                return 390.0
+                return 310.0
 
             def close(self) -> None:
                 close_calls["count"] += 1

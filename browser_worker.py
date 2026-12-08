@@ -330,8 +330,8 @@ class BrowserWorker:
                             self._turns_in_browser = 0
                             gc.collect()
                             ram_mb = self._client.current_ram_mb()
-                            if ram_mb is not None and ram_mb >= 445.0:
-                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 445MB, restarting Chromium before OOM...")
+                            if ram_mb is not None and ram_mb >= 380.0:
+                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 380MB, restarting Chromium before OOM...")
                                 self._client.close()
                                 self._client = None
                                 gc.collect()

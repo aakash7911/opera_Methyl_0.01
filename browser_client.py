@@ -311,7 +311,7 @@ class GeminiBrowserClient:
                         "--blink-settings=imagesEnabled=false",
                         "--disk-cache-size=1",
                         "--media-cache-size=1",
-                        "--js-flags=--max-old-space-size=80 --optimize-for-size",
+                        "--js-flags=--max-old-space-size=64 --optimize-for-size",
                     ]
                 )
 
@@ -786,34 +786,28 @@ class GeminiBrowserClient:
             if isinstance(res, dict) and res.get("ok") and int(res.get("pastedLen") or 0) > 0:
                 if res.get("dialogDismissed"):
                     time.sleep(0.22)
-                if res.get("sentNow") and not res.get("dialogDismissed"):
+                # Verify whether synchronous JS click cleared the box; if not, use trusted Playwright click/Enter
+                time.sleep(0.18)
+                still_unsent = self._input_char_len()
+                if res.get("sentNow") and not res.get("dialogDismissed") and still_unsent == 0:
                     self.log_fn(f"[BROWSER] Atomic paste+send ({res['pastedLen']} chars)...")
                     return True, int(res.get("beforeCount") or 0)
-                # Let Angular enable the Send button (~80ms), then click Send or press Enter
-                time.sleep(0.08)
-                try:
-                    clicked_send = bool(
-                        self.page.evaluate(
-                            """(sendSels) => {
-                                for (const s of sendSels) {
-                                    const btn = document.querySelector(s);
-                                    if (btn && btn.offsetParent !== null && !btn.disabled && btn.getAttribute('aria-disabled') !== 'true') {
-                                        btn.click();
-                                        return true;
-                                    }
-                                }
-                                return false;
-                            }""",
-                            SEND_BUTTON_SELECTORS,
-                        )
-                    )
-                    if clicked_send:
-                        self.log_fn(f"[BROWSER] Atomic paste+send ({res['pastedLen']} chars)...")
-                        return True, int(res.get("beforeCount") or 0)
-                except Exception:
-                    pass
+
+                self._dismiss_guest_popups()
+                send_loc = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=450)
+                if send_loc is not None:
+                    try:
+                        if send_loc.is_enabled() and (send_loc.get_attribute("aria-disabled") or "").lower() != "true":
+                            send_loc.click(timeout=1500)
+                            time.sleep(0.18)
+                            if self._input_char_len() == 0:
+                                self.log_fn(f"[BROWSER] Trusted paste+send ({res['pastedLen']} chars)...")
+                                return True, int(res.get("beforeCount") or 0)
+                    except Exception:
+                        pass
                 try:
                     self.page.keyboard.press("Enter")
+                    time.sleep(0.15)
                     self.log_fn(f"[BROWSER] Atomic paste+Enter ({res['pastedLen']} chars)...")
                     return True, int(res.get("beforeCount") or 0)
                 except Exception:
@@ -955,15 +949,28 @@ class GeminiBrowserClient:
             elapsed = int(now - start_time)
             current_count, stop_visible, preview = self._poll_response_state()
 
-            # Check inline snackbar / error alert once early if stalled with 0 chars
-            if len(preview) == 0 and elapsed >= 8 and not logged_stall_diag:
+            # Check inline snackbar / error alert / unsent box early if stalled with 0 chars
+            if len(preview) == 0 and elapsed >= 5 and not logged_stall_diag:
                 diag = self._inline_alert_diagnostic()
                 if diag:
-                    logged_stall_diag = True
                     low_diag = diag.lower()
                     if any(m in low_diag for m in RATE_LIMIT_MARKERS):
                         self._save_debug_screenshot()
                         raise GeminiRateLimitError(f"Gemini inline alert: {diag}")
+                    if diag.startswith("unsent_box_chars="):
+                        self._dismiss_guest_popups()
+                        send_retry = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=300)
+                        if send_retry is not None:
+                            try:
+                                send_retry.click(timeout=1200)
+                            except Exception:
+                                pass
+                        else:
+                            try:
+                                self.page.keyboard.press("Enter")
+                            except Exception:
+                                pass
+                    logged_stall_diag = True
                     self.log_fn(f"[BROWSER DIAG] {elapsed}s | {diag}")
 
             # Track 0-char streaming stalls across ALL container counts (wait 32s for slow CPU first token)
@@ -1134,6 +1141,26 @@ class GeminiBrowserClient:
         except Exception:
             return 0
 
+    def _input_char_len(self) -> int:
+        try:
+            return int(
+                self.page.evaluate(
+                    """(sels) => {
+                        for (const s of sels) {
+                            const el = document.querySelector(s);
+                            if (el && el.offsetParent !== null) {
+                                return (el.innerText || el.value || '').trim().length;
+                            }
+                        }
+                        return 0;
+                    }""",
+                    INPUT_SELECTORS,
+                )
+                or 0
+            )
+        except Exception:
+            return 0
+
     def _inline_alert_diagnostic(self) -> str:
         """Inspect Gemini alerts/snackbars/unsent input if response stays at 0 chars."""
         try:
@@ -1185,8 +1212,10 @@ class GeminiBrowserClient:
             )
             if isinstance(res, list) and len(res) == 3:
                 return int(res[0] or 0), bool(res[1]), str(res[2] or "")
-        except Exception:
-            pass
+        except Exception as exc:
+            msg = str(exc).lower()
+            if any(k in msg for k in ("crashed", "closed", "target", "disconnected")):
+                raise GeminiBrowserError(f"Target crashed during response poll: {exc}") from exc
         return 0, False, ""
 
     def _extract_fast_stream_preview(self) -> str:
