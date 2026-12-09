@@ -29,6 +29,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -43,6 +44,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import org.json.JSONObject
+import java.io.File
 
 class MainActivity : AppCompatActivity() {
 
@@ -123,6 +125,18 @@ class MainActivity : AppCompatActivity() {
         fun openPermissions() {
             runOnUiThread { showPermissionPopupWizard() }
         }
+
+        @JavascriptInterface
+        fun syncDataNow() {
+            lifecycleScope.launch(Dispatchers.IO) {
+                syncLocalAndRemoteData()
+            }
+        }
+
+        @JavascriptInterface
+        fun checkAppUpdate() {
+            runOnUiThread { checkForAppUpdate(silent = false) }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -171,6 +185,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch(Dispatchers.IO) {
             MethylOfflineBrain.warmUpBundledModel(this@MainActivity)
         }
+        checkForAppUpdate(silent = true)
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -242,6 +257,9 @@ class MainActivity : AppCompatActivity() {
                     prefs.edit().putString("server_url", nextUrl).putString("ollama_url", nextOllama).apply()
                     apiClient.setBaseUrl(nextUrl)
                     webView.loadUrl(nextUrl)
+                }
+                .setNeutralButton("Check Update") { _, _ ->
+                    checkForAppUpdate(silent = false)
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
@@ -353,17 +371,9 @@ class MainActivity : AppCompatActivity() {
                     if (currentUserId.isBlank()) continue
                 }
 
-                // Sync GitHub schedules + TokenBrain offline pack every 10s
+                // Bidirectional GitHub/server data sync (chats, TokenBrain, schedules) every 10s
                 if (tick % 4 == 0) {
-                    val offlineAcks = MethylScheduleStore.popPendingAcks(this@MainActivity)
-                    for (ack in offlineAcks) {
-                        apiClient.ackSchedule(currentJwtToken, currentUserId, ack)
-                    }
-                    apiClient.fetchOfflinePack(currentJwtToken, currentUserId)?.let { pack ->
-                        pack.optJSONObject("schedules")?.let { MethylScheduleStore.syncFromServerDoc(this@MainActivity, it) }
-                        pack.optJSONObject("token_brain")?.let { MethylOfflineBrain.saveTokenBrain(this@MainActivity, it) }
-                        pack.optJSONArray("recent_memory")?.let { MethylOfflineBrain.saveRecentMemory(this@MainActivity, it) }
-                    }
+                    syncLocalAndRemoteData()
                 }
                 tick += 1
 
@@ -383,6 +393,99 @@ class MainActivity : AppCompatActivity() {
                     apiClient.ackExecution(currentJwtToken, currentUserId, batch.batchId, ok, detail, activeApp)
                 }
             }
+        }
+    }
+
+    private suspend fun syncLocalAndRemoteData() {
+        val offlineAcks = MethylScheduleStore.popPendingAcks(this@MainActivity)
+        for (ack in offlineAcks) {
+            apiClient.ackSchedule(currentJwtToken, currentUserId, ack)
+        }
+        val pending = MethylOfflineBrain.peekPendingSyncPayload(this@MainActivity)
+        val pendingTurns = pending.optJSONArray("turns")?.length() ?: 0
+        val pendingScheds = pending.optJSONArray("schedules")?.length() ?: 0
+
+        val pack = if (pendingTurns > 0 || pendingScheds > 0) {
+            apiClient.pushSyncData(currentJwtToken, currentUserId, pending)?.also {
+                MethylOfflineBrain.clearSyncedPayloadCount(this@MainActivity, pendingTurns, pendingScheds)
+            }
+        } else {
+            apiClient.fetchOfflinePack(currentJwtToken, currentUserId)
+        }
+
+        pack?.let {
+            it.optJSONObject("schedules")?.let { scheds -> MethylScheduleStore.syncFromServerDoc(this@MainActivity, scheds) }
+            it.optJSONObject("token_brain")?.let { tb -> MethylOfflineBrain.saveTokenBrain(this@MainActivity, tb) }
+            it.optJSONArray("recent_memory")?.let { mem -> MethylOfflineBrain.saveRecentMemory(this@MainActivity, mem) }
+        }
+    }
+
+    private fun currentAppVersionCode(): Long {
+        return runCatching {
+            val info = packageManager.getPackageInfo(packageName, 0)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) info.longVersionCode
+            else @Suppress("DEPRECATION") info.versionCode.toLong()
+        }.getOrDefault(1L)
+    }
+
+    private fun checkForAppUpdate(silent: Boolean) {
+        lifecycleScope.launch {
+            val info = apiClient.checkAppUpdate()
+            if (info == null) {
+                if (!silent) {
+                    Toast.makeText(this@MainActivity, "Server reachable nahi hai — update online aate hi milega.", Toast.LENGTH_SHORT).show()
+                }
+                return@launch
+            }
+            val remoteCode = info.optLong("version_code", 0L)
+            val remoteName = info.optString("version_name", "Latest")
+            val apkAvailable = info.optBoolean("apk_available", false)
+            val downloadUrl = info.optString("download_url", "/api/app/download")
+            val localCode = currentAppVersionCode()
+
+            if (remoteCode > localCode && apkAvailable) {
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Methyl v$remoteName Update Ready")
+                    .setMessage("Naya Methyl app update available hai (v$remoteName). Abhi download karke update karein?")
+                    .setPositiveButton("Update Karein") { _, _ ->
+                        downloadAndInstallApk(downloadUrl)
+                    }
+                    .setNegativeButton("Baad Me", null)
+                    .show()
+            } else if (!silent) {
+                Toast.makeText(this@MainActivity, "Aapke paas latest Methyl v$remoteName already hai!", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun downloadAndInstallApk(downloadUrl: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !packageManager.canRequestPackageInstalls()) {
+            AlertDialog.Builder(this)
+                .setTitle("Install Permission Chahiye")
+                .setMessage("App ko khud update karne ke liye 'Allow from this source' ON karein, phir dubara Update dabayein.")
+                .setPositiveButton("Settings Kholein") { _, _ ->
+                    startActivity(
+                        Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))
+                    )
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
+            return
+        }
+        Toast.makeText(this, "Methyl update download ho raha hai...", Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            val destFile = File(cacheDir, "Methyl-update.apk")
+            val ok = apiClient.downloadApkToFile(downloadUrl, destFile)
+            if (!ok) {
+                Toast.makeText(this@MainActivity, "Update download fail hua — dubara try karein.", Toast.LENGTH_SHORT).show()
+                return@launch
+            }
+            val apkUri = FileProvider.getUriForFile(this@MainActivity, "$packageName.fileprovider", destFile)
+            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(apkUri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(installIntent)
         }
     }
 

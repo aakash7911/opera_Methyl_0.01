@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, Header, HTTPException, Query, UploadFile
-from fastapi.responses import HTMLResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response, StreamingResponse
 from pydantic import BaseModel, Field
 
 from account_qr import (
@@ -163,6 +163,14 @@ class ScheduleAckRequest(BaseModel):
     ok: bool = True
     detail: str = ""
     executed_offline: bool = False
+
+
+class PhoneSyncDataRequest(BaseModel):
+    token: str = ""
+    user_id: str = "default"
+    chat_id: str = "offline_sync"
+    turns: list[dict] = Field(default_factory=list)
+    schedules: list[dict] = Field(default_factory=list)
 
 
 @dataclass
@@ -966,6 +974,7 @@ HTML_PAGE = """<!DOCTYPE html>
       <span id="chatTitlePill" class="chat-title-pill">New Chat</span>
     </div>
     <div class="top-actions">
+      <button id="appUpdateBtn" class="pill" onclick="triggerAppUpdate()" title="Check &amp; Update Methyl App">⬇ Update</button>
       <button class="pill" onclick="openAccountModal()" title="My Methyl QR Account">🪪 <span id="userLabel">...</span></button>
       <a id="downloadLink" class="pill grad" href="#" style="display:none;">Download ZIP</a>
     </div>
@@ -2049,7 +2058,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
       appendMessageBubble("user", text, "just now", attached);
 
-      if (typeof window.MethylNative !== "undefined" && typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (typeof window.MethylNative !== "undefined") {
         try {
           if (typeof window.MethylNative.requestOfflineReply === "function") {
             const offlineThinking = appendThinkingBubble();
@@ -2068,16 +2077,19 @@ HTML_PAGE = """<!DOCTYPE html>
                   aiBox.textContent = replyText || "Done.";
                 }
               } else if (replyText) {
-                appendMessageBubble("assistant", replyText, "offline", []);
+                appendMessageBubble("assistant", replyText, "local", []);
               }
               currentStreamingBubble = null;
+              if (typeof window.MethylNative.syncDataNow === "function" && navigator.onLine !== false) {
+                try { window.MethylNative.syncDataNow(); } catch (_se) {}
+              }
             };
             window.MethylNative.requestOfflineReply(text);
             return;
           }
           const offlineReply = window.MethylNative.handleOfflinePrompt(text);
           if (offlineReply) {
-            appendMessageBubble("assistant", offlineReply, "offline", []);
+            appendMessageBubble("assistant", offlineReply, "local", []);
             document.getElementById("startBtn").disabled = false;
             return;
           }
@@ -2133,6 +2145,24 @@ HTML_PAGE = """<!DOCTYPE html>
         await handleJobUpdate(data);
       } catch (err) {
         console.error(err);
+      }
+    }
+
+    async function triggerAppUpdate() {
+      if (typeof window.MethylNative !== "undefined" && typeof window.MethylNative.checkAppUpdate === "function") {
+        window.MethylNative.checkAppUpdate();
+        return;
+      }
+      try {
+        const res = await fetch("/api/app/version");
+        const data = await res.json();
+        if (data.apk_available) {
+          window.location.href = data.download_url || "/api/app/download";
+        } else {
+          alert("Methyl App v" + (data.version_name || "2.0") + ": APK build abhi upload nahi hai.");
+        }
+      } catch (e) {
+        alert("Update check error: " + e.message);
       }
     }
 
@@ -2595,6 +2625,86 @@ def ack_phone_schedule(
     if updated and GITHUB_SYNC.enabled:
         GITHUB_SYNC.sync_schedules_async(STORAGE, uid)
     return {"ok": True, "updated": updated, "user_id": uid}
+
+
+@app.post("/api/phone/sync-data")
+def sync_phone_data(
+    req: PhoneSyncDataRequest,
+    authorization: str = Header(""),
+) -> dict:
+    """Bidirectional data-only sync: receive phone offline chats/schedules and push back latest memory."""
+    uid = _resolve_phone_user_id(req.token, req.user_id, authorization)
+    cid = sanitize_id(req.chat_id, "offline_sync")
+    turns_saved = 0
+    schedules_saved = 0
+
+    if req.turns:
+        STORAGE.get_or_create_chat(uid, cid, title="Methyl On-Device Memory")
+        last_user_text = ""
+        for t in req.turns:
+            role = "assistant" if str(t.get("role", "")).lower() == "assistant" else "user"
+            content = str(t.get("content", "")).strip()
+            if not content:
+                continue
+            STORAGE.append_message(uid, cid, role=role, content=content)
+            turns_saved += 1
+            if role == "user":
+                last_user_text = content
+            elif role == "assistant" and last_user_text:
+                STORAGE.learn_tokens(uid, last_user_text, content)
+                last_user_text = ""
+        if GITHUB_SYNC.enabled and turns_saved > 0:
+            GITHUB_SYNC.sync_chat_async(STORAGE, uid, cid)
+
+    for item in req.schedules:
+        if isinstance(item.get("task"), dict):
+            save_scheduled_task(STORAGE, uid, item["task"])
+            schedules_saved += 1
+        if isinstance(item.get("call_rule"), dict):
+            update_call_rule(STORAGE, uid, item["call_rule"])
+            schedules_saved += 1
+    if schedules_saved > 0 and GITHUB_SYNC.enabled:
+        GITHUB_SYNC.sync_schedules_async(STORAGE, uid)
+
+    pack = get_phone_offline_pack(token=req.token, user_id=uid, authorization=authorization)
+    return {
+        "ok": True,
+        "synced_turns": turns_saved,
+        "synced_schedules": schedules_saved,
+        **pack,
+    }
+
+
+APP_LATEST_VERSION_CODE = int(os.environ.get("METHYL_APK_VERSION_CODE", "2"))
+APP_LATEST_VERSION_NAME = os.environ.get("METHYL_APK_VERSION_NAME", "2.0").strip() or "2.0"
+APP_APK_LOCAL_PATH = Path(__file__).resolve().parent / "android_app" / "app" / "build" / "outputs" / "apk" / "debug" / "Methyl.apk"
+
+
+@app.get("/api/app/version")
+def get_app_version() -> dict:
+    external_url = os.environ.get("METHYL_APK_URL", "").strip()
+    available = bool(external_url) or APP_APK_LOCAL_PATH.is_file()
+    return {
+        "version_code": APP_LATEST_VERSION_CODE,
+        "version_name": APP_LATEST_VERSION_NAME,
+        "apk_available": available,
+        "download_url": external_url or "/api/app/download",
+        "release_notes": "100% On-Device Methyl Brain + Universal Actions + Background Data Sync & Self-Updater",
+    }
+
+
+@app.get("/api/app/download")
+def download_latest_apk():
+    external_url = os.environ.get("METHYL_APK_URL", "").strip()
+    if external_url:
+        return RedirectResponse(external_url)
+    if APP_APK_LOCAL_PATH.is_file():
+        return FileResponse(
+            APP_APK_LOCAL_PATH,
+            media_type="application/vnd.android.package-archive",
+            filename="Methyl.apk",
+        )
+    raise HTTPException(status_code=404, detail="Methyl.apk is not present on server yet.")
 
 
 @app.delete("/api/phone/schedules/{task_id}")

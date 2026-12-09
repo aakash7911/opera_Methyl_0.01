@@ -832,6 +832,51 @@ class TestWebUI(unittest.TestCase):
             finally:
                 web_ui.STORAGE = orig_storage
 
+    def test_phone_bidirectional_data_sync_and_app_update_endpoints(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_storage = web_ui.STORAGE
+            web_ui.STORAGE = UserProjectStorage(root=Path(tmp))
+            try:
+                client = TestClient(web_ui.app)
+                sess = client.post("/api/account/session", json={}).json()
+                tok = sess["token"]
+                uid = sess["user_id"]
+
+                # Push phone offline chat turns & call rule up to server
+                sync_res = client.post(
+                    "/api/phone/sync-data",
+                    json={
+                        "token": tok,
+                        "user_id": uid,
+                        "chat_id": "offline_sync",
+                        "turns": [
+                            {"role": "user", "content": "mera fav colour blue hai"},
+                            {"role": "assistant", "content": "Note kar liya bhai, tera fav colour blue hai!"},
+                        ],
+                        "schedules": [
+                            {"call_rule": {"enabled": True, "delay_sec": 4, "reply_script": "Main Methyl bol raha hoon."}}
+                        ],
+                    },
+                )
+                self.assertEqual(sync_res.status_code, 200)
+                body = sync_res.json()
+                self.assertTrue(body["ok"])
+                self.assertEqual(body["synced_turns"], 2)
+                self.assertEqual(body["synced_schedules"], 1)
+                self.assertIn("blue", body["token_brain"]["tokens"])
+                self.assertTrue(body["schedules"]["call_rule"]["enabled"])
+
+                # App version & web_ui native chat routing verification
+                ver = client.get("/api/app/version")
+                self.assertEqual(ver.status_code, 200)
+                vdata = ver.json()
+                self.assertGreaterEqual(vdata["version_code"], 2)
+                html = client.get("/").text
+                self.assertIn('id="appUpdateBtn"', html)
+                self.assertIn('if (typeof window.MethylNative !== "undefined")', html)
+            finally:
+                web_ui.STORAGE = orig_storage
+
 
 if __name__ == "__main__":
     unittest.main()

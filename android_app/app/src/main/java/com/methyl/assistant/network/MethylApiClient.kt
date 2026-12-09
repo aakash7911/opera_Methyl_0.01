@@ -9,6 +9,8 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
 import java.net.URLEncoder
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
@@ -184,5 +186,67 @@ class MethylApiClient(private var baseUrl: String) {
             .post(bodyObj.toString().toRequestBody(jsonMedia))
             .build()
         runCatching { client.newCall(req).execute().close() }
+    }
+
+    suspend fun pushSyncData(token: String, userId: String, payloadObj: JSONObject): JSONObject? = withContext(Dispatchers.IO) {
+        val bodyObj = JSONObject().apply {
+            put("token", token)
+            put("user_id", userId)
+            put("chat_id", "offline_sync")
+            put("turns", payloadObj.optJSONArray("turns") ?: JSONArray())
+            put("schedules", payloadObj.optJSONArray("schedules") ?: JSONArray())
+        }
+        val req = Request.Builder()
+            .url("${baseUrl.trimEnd('/')}/api/phone/sync-data")
+            .post(bodyObj.toString().toRequestBody(jsonMedia))
+            .build()
+        runCatching {
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching null
+                val raw = resp.body?.string().orEmpty()
+                if (raw.isNotBlank()) JSONObject(raw) else null
+            }
+        }.getOrNull()
+    }
+
+    suspend fun checkAppUpdate(): JSONObject? = withContext(Dispatchers.IO) {
+        val req = Request.Builder()
+            .url("${baseUrl.trimEnd('/')}/api/app/version")
+            .get()
+            .build()
+        runCatching {
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching null
+                val raw = resp.body?.string().orEmpty()
+                if (raw.isNotBlank()) JSONObject(raw) else null
+            }
+        }.getOrNull()
+    }
+
+    suspend fun downloadApkToFile(downloadUrl: String, destFile: File): Boolean = withContext(Dispatchers.IO) {
+        val target = if (downloadUrl.startsWith("http://") || downloadUrl.startsWith("https://")) {
+            downloadUrl
+        } else {
+            "${baseUrl.trimEnd('/')}/${downloadUrl.trimStart('/')}"
+        }
+        val dlClient = client.newBuilder().readTimeout(180, TimeUnit.SECONDS).build()
+        val req = Request.Builder().url(target).get().build()
+        runCatching {
+            dlClient.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching false
+                val stream = resp.body?.byteStream() ?: return@runCatching false
+                destFile.parentFile?.mkdirs()
+                FileOutputStream(destFile).use { out ->
+                    val buf = ByteArray(64 * 1024)
+                    while (true) {
+                        val read = stream.read(buf)
+                        if (read <= 0) break
+                        out.write(buf, 0, read)
+                    }
+                    out.flush()
+                }
+                destFile.exists() && destFile.length() > 100_000L
+            }
+        }.getOrDefault(false)
     }
 }

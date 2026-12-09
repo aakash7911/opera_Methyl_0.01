@@ -2,19 +2,11 @@ package com.methyl.assistant.service
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
-import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Path
 import android.graphics.Rect
-import android.hardware.camera2.CameraManager
-import android.media.AudioManager
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.AlarmClock
-import android.provider.ContactsContract
-import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import org.json.JSONArray
@@ -79,53 +71,16 @@ class MethylAccessibilityService : AccessibilityService() {
         for (act in actions) {
             val type = act.optString("type", "")
             val ok = when (type) {
-                "open_app" -> openApp(act.optString("app_name"), act.optString("package"))
                 "system_nav" -> performSystemNav(act.optString("target"))
                 "scroll" -> performScroll(act.optString("direction", "down"))
                 "tap_text", "tap_node" -> tapByText(act.optString("text"))
                 "tap_xy" -> tapCoordinates(act.optDouble("x", 0.5).toFloat(), act.optDouble("y", 0.5).toFloat())
                 "type_text" -> typeIntoFocusedOrEditable(act.optString("text"), act.optBoolean("submit", false))
-                "device_setting" -> handleDeviceSetting(act.optString("setting"), act.optString("value"))
-                "call_number" -> callPhone(act.optString("phone"))
-                "call_contact" -> callByContactName(act.optString("name"))
-                "send_whatsapp" -> openWhatsAppMessage(act.optString("phone"), act.optString("message"))
-                "play_media" -> playMedia(act.optString("platform", "youtube"), act.optString("query"))
-                "search_web" -> openWebSearch(act.optString("query"), act.optString("url"))
-                "set_timer" -> setTimer(act.optInt("seconds", 60), act.optString("label", "Methyl Timer"))
-                else -> true
+                else -> MethylDeviceExecutor.executeDirect(this, act)
             }
             log.add("$type:${if (ok) "ok" else "skip"}")
         }
         return true to log.joinToString(", ")
-    }
-
-    private fun openApp(appName: String, pkgHint: String): Boolean {
-        val pm = packageManager
-        val pkgCandidates = ArrayList<String>()
-        if (pkgHint.isNotBlank()) pkgCandidates.add(pkgHint)
-        if (appName.isNotBlank()) {
-            val mainIntent = Intent(Intent.ACTION_MAIN, null).addCategory(Intent.CATEGORY_LAUNCHER)
-            val resolved = if (Build.VERSION.SDK_INT >= 33) {
-                pm.queryIntentActivities(mainIntent, PackageManager.ResolveInfoFlags.of(0))
-            } else {
-                @Suppress("DEPRECATION")
-                pm.queryIntentActivities(mainIntent, 0)
-            }
-            val needle = appName.lowercase()
-            for (ri in resolved) {
-                val label = ri.loadLabel(pm).toString().lowercase()
-                if (label == needle || label.contains(needle)) {
-                    pkgCandidates.add(ri.activityInfo.packageName)
-                }
-            }
-        }
-        for (pkg in pkgCandidates.distinct()) {
-            val launch = pm.getLaunchIntentForPackage(pkg) ?: continue
-            launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            startActivity(launch)
-            return true
-        }
-        return false
     }
 
     private fun performSystemNav(target: String): Boolean {
@@ -223,105 +178,5 @@ class MethylAccessibilityService : AccessibilityService() {
             findEditable(node.getChild(i))?.let { return it }
         }
         return null
-    }
-
-    private fun handleDeviceSetting(setting: String, value: String): Boolean {
-        return when (setting.lowercase()) {
-            "flashlight" -> runCatching {
-                val cm = getSystemService(Context.CAMERA_SERVICE) as CameraManager
-                val camId = cm.cameraIdList.firstOrNull() ?: return false
-                cm.setTorchMode(camId, value.lowercase() != "off")
-                true
-            }.getOrDefault(false)
-            "volume" -> runCatching {
-                val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
-                when (value.lowercase()) {
-                    "up" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_RAISE, AudioManager.FLAG_SHOW_UI)
-                    "down" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_LOWER, AudioManager.FLAG_SHOW_UI)
-                    "mute" -> am.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_MUTE, AudioManager.FLAG_SHOW_UI)
-                }
-                true
-            }.getOrDefault(false)
-            "wifi" -> {
-                val panel = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) Settings.Panel.ACTION_WIFI else Settings.ACTION_WIFI_SETTINGS
-                startActivity(Intent(panel).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                true
-            }
-            "bluetooth" -> {
-                startActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-                true
-            }
-            else -> false
-        }
-    }
-
-    private fun callPhone(phone: String): Boolean {
-        val clean = phone.trim()
-        if (clean.isEmpty()) return false
-        val action = if (checkSelfPermission(android.Manifest.permission.CALL_PHONE) == PackageManager.PERMISSION_GRANTED) {
-            Intent.ACTION_CALL
-        } else {
-            Intent.ACTION_DIAL
-        }
-        startActivity(Intent(action, Uri.parse("tel:$clean")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        return true
-    }
-
-    private fun callByContactName(name: String): Boolean {
-        if (checkSelfPermission(android.Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) {
-            val cursor = contentResolver.query(
-                ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-                arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER),
-                "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} LIKE ?",
-                arrayOf("%$name%"),
-                null
-            )
-            cursor?.use {
-                if (it.moveToFirst()) {
-                    val number = it.getString(0)
-                    if (!number.isNullOrBlank()) return callPhone(number)
-                }
-            }
-        }
-        startActivity(Intent(Intent.ACTION_DIAL).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        return true
-    }
-
-    private fun openWhatsAppMessage(phone: String, message: String): Boolean {
-        val encoded = Uri.encode(message)
-        val uri = if (phone.isNotBlank()) {
-            Uri.parse("https://wa.me/${phone.replace("+", "")}?text=$encoded")
-        } else {
-            Uri.parse("whatsapp://send?text=$encoded")
-        }
-        val intent = Intent(Intent.ACTION_VIEW, uri).apply { addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
-        return runCatching { startActivity(intent); true }.getOrDefault(false)
-    }
-
-    private fun playMedia(platform: String, query: String): Boolean {
-        val q = Uri.encode(query)
-        val uri = if (platform.lowercase() == "spotify") {
-            Uri.parse("spotify:search:$q")
-        } else {
-            Uri.parse("https://www.youtube.com/results?search_query=$q")
-        }
-        startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        return true
-    }
-
-    private fun openWebSearch(query: String, url: String): Boolean {
-        val target = if (url.isNotBlank()) url else "https://www.google.com/search?q=${Uri.encode(query)}"
-        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(target)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        return true
-    }
-
-    private fun setTimer(seconds: Int, label: String): Boolean {
-        val intent = Intent(AlarmClock.ACTION_SET_TIMER).apply {
-            putExtra(AlarmClock.EXTRA_LENGTH, seconds)
-            putExtra(AlarmClock.EXTRA_MESSAGE, label)
-            putExtra(AlarmClock.EXTRA_SKIP_UI, false)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        return runCatching { startActivity(intent); true }.getOrDefault(false)
     }
 }
