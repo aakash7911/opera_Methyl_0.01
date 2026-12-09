@@ -12,3 +12,4 @@ generated_projects/
 android_app/.gradle/
 android_app/local.properties
 android_app/**/build/
+user_data/.methyl_jwt_secret
