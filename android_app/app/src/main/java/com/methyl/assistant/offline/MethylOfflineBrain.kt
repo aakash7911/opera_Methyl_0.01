@@ -810,11 +810,15 @@ object MethylOfflineBrain {
             return JSONObject().put("type", "set_timer").put("seconds", secs).put("label", "Methyl Timer") to "$num sec/min timer set kar diya"
         }
         if ("alarm" in low && Regex("\\d+").containsMatchIn(low)) {
-            val tm = Regex("(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|baje)?").find(low)
+            val tm = Regex("(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|pn|baje)?").find(low)
             var hr = tm?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 7
             val mn = tm?.groupValues?.getOrNull(2)?.toIntOrNull() ?: 0
             val mer = tm?.groupValues?.getOrNull(3)?.lowercase().orEmpty()
-            if (mer == "pm" && hr < 12) hr += 12
+            if ((mer == "pm" || mer == "pn" || "raat" in low || "sham" in low || "evening" in low || "night" in low) && hr < 12) {
+                hr += 12
+            } else if (mer == "am" && hr == 12) {
+                hr = 0
+            }
             return JSONObject().put("type", "set_alarm").put("hour", hr).put("minute", mn).put("label", "Methyl Alarm") to "Alarm ($hr:%02d) set kar diya".format(mn)
         }
 
