@@ -3,7 +3,7 @@
   "user_id": "u_c2b6e2a2",
   "title": "Hello",
   "created_at": "2026-12-09 02:33:53",
-  "updated_at": "2026-12-09 02:34:46",
+  "updated_at": "2026-12-09 02:36:12",
   "messages": [
     {
       "role": "user",
@@ -15,6 +15,18 @@
       "role": "assistant",
       "content": "Hey there! How's it going? What are we diving into today?",
       "timestamp": "2026-12-09 02:34:46",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "Kese ho tum",
+      "timestamp": "2026-12-09 02:36:12",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Main bilkul badhiya hoon, shukriya! Tum batao, kaise ho aur aaj kya chal raha hai? Kisi cheez mein madad chahiye ya bas aise hi baat karni hai?",
+      "timestamp": "2026-12-09 02:36:12",
       "files": []
     }
   ],
