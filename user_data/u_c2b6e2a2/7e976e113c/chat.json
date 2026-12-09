@@ -1,0 +1,23 @@
+{
+  "chat_id": "7e976e113c",
+  "user_id": "u_c2b6e2a2",
+  "title": "Hii",
+  "created_at": "2026-12-09 04:45:31",
+  "updated_at": "2026-12-09 04:47:05",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hii",
+      "timestamp": "2026-12-09 04:47:05",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Hey there! How's your night going? What are we diving into today?",
+      "timestamp": "2026-12-09 04:47:05",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
