@@ -202,7 +202,7 @@ class MainActivity : AppCompatActivity() {
             val serverLabel = TextView(this).apply { text = "Methyl Server URL (Render / Local PC):" }
             val serverInput = EditText(this).apply { setText(apiClient.getBaseUrl()) }
             val ollamaLabel = TextView(this).apply {
-                text = "Local Ollama URL (Offline / Termux / Wi-Fi):"
+                text = "Methyl Local Brain URL (On-Device / Wi-Fi):"
                 setPadding(0, 20, 0, 0)
             }
             val ollamaInput = EditText(this).apply {
@@ -214,7 +214,7 @@ class MainActivity : AppCompatActivity() {
             wrap.addView(ollamaInput)
 
             AlertDialog.Builder(this)
-                .setTitle("Server & Local Ollama Setup")
+                .setTitle("Methyl Server & Local Brain")
                 .setView(wrap)
                 .setPositiveButton("Save") { _, _ ->
                     val nextUrl = serverInput.text.toString().trim().ifEmpty { getString(R.string.default_server_url) }
@@ -391,8 +391,8 @@ class MainActivity : AppCompatActivity() {
         input{flex:1;background:#0b071a;border:1px solid #472a85;border-radius:12px;color:#fff;padding:10px;font-size:14px}
         button{border:none;border-radius:12px;padding:10px 14px;color:#fff;font-weight:700;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899)}
         </style></head><body>
-        <div class="head">Methyl Offline Mode (No Internet • Local Phone + Ollama + TokenBrain)</div>
-        <div id="log" class="log"><div class="msg a">Internet band hai, lekin offline Phone Control, saved schedules aur local TokenBrain ready hai! Neeche bolein ya likhein.</div></div>
+        <div class="head">Methyl Offline Brain (No Internet • Phone Control &amp; Saved Memory)</div>
+        <div id="log" class="log"><div class="msg a">Hey dost! Internet abhi band hai, lekin main Methyl haazir hoon — mujhe Akash Raj ne banaya hai. Offline Phone Control aur hamari purani baatein sab ready hain, bolo kya karna hai!</div></div>
         <div class="bar">
           <button onclick="MethylNative.startVoice()">🎤</button>
           <input id="inp" placeholder="Bolein: 'Torch on', 'WhatsApp kholo'..." />

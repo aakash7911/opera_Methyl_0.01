@@ -7,6 +7,10 @@ android {
     namespace = "com.methyl.assistant"
     compileSdk = 35
 
+    base {
+        archivesName.set("Methyl")
+    }
+
     defaultConfig {
         applicationId = "com.methyl.assistant"
         minSdk = 26
@@ -36,6 +40,17 @@ android {
 
     buildFeatures {
         viewBinding = true
+    }
+}
+
+tasks.matching { it.name == "assembleDebug" }.configureEach {
+    doLast {
+        val outDir = layout.buildDirectory.dir("outputs/apk/debug").get().asFile
+        val src = File(outDir, "Methyl-debug.apk")
+        val dst = File(outDir, "Methyl.apk")
+        if (src.exists()) {
+            src.copyTo(dst, overwrite = true)
+        }
     }
 }
 

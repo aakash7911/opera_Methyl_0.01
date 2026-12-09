@@ -11,10 +11,10 @@ import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 /**
- * On-device offline brain for zero-internet execution:
+ * On-device Methyl Brain for zero-internet execution:
  * 1) Direct phone actions (open apps, torch, volume, calls, nav, timer)
- * 2) Local/Termux/LAN Ollama /api/chat with full synced + offline conversation memory
- * 3) Cached GitHub TokenBrain + synced chat memory recall
+ * 2) Local Methyl Neural Engine (if running locally or over LAN) with full synced + offline memory
+ * 3) Emotion-aware Hinglish friend replies + cached TokenBrain word recall
  */
 object MethylOfflineBrain {
     private const val PREFS_NAME = "methyl_offline_store"
@@ -61,19 +61,49 @@ object MethylOfflineBrain {
             .apply()
     }
 
-    fun handleOfflinePrompt(context: Context, rawText: String, ollamaUrl: String): String {
+    private fun enforceMethylIdentityAndMood(rawReply: String, userText: String): String {
+        val lowQ = userText.lowercase()
+        val askedIdentity = listOf(
+            "kon ho", "kaun ho", "who are you", "kisne banaya", "kisne bnaya",
+            "founder", "creator", "tumhara naam", "aapka naam", "owner"
+        ).any { it in lowQ }
+
+        var cleaned = rawReply
+            .replace("**", "")
+            .replace(Regex("(?i)\\b(qwen|ollama|alibaba|openai|chatgpt|google ai|gemini|llama|meta ai)\\b"), "Methyl")
+            .trim()
+
+        if (askedIdentity && !cleaned.lowercase().contains("akash raj")) {
+            cleaned = "Main Methyl hoon, aur mere founder Akash Raj hain! 🚀\n\n$cleaned".trim()
+        }
+        return cleaned
+    }
+
+    fun handleOfflinePrompt(context: Context, rawText: String, localEngineUrl: String): String {
         val text = rawText.trim()
         val low = text.lowercase()
+
+        // 0. Identity question always proudly answers Methyl + Akash Raj
+        val askedIdentity = listOf(
+            "kon ho", "kaun ho", "who are you", "kisne banaya", "kisne bnaya",
+            "founder", "creator", "tumko kisne", "tumhe kisne"
+        ).any { it in low }
+        if (askedIdentity) {
+            val idReply = "Main Methyl hoon, aur mere founder Akash Raj hain! Unhone hi mujhe banaya hai aapka poora phone aur kaam aasaan karne ke liye."
+            appendOfflineTurn(context, "user", text)
+            appendOfflineTurn(context, "assistant", idReply)
+            return idReply
+        }
 
         // 1. Direct local phone control offline
         val acc = MethylAccessibilityService.current()
         val localAct = parseQuickOfflineAction(low)
         if (localAct != null) {
             if (acc == null) {
-                return "Offline Phone Action pehchana ($low), lekin pehle upar 'Permissions' se Phone Control ON karein."
+                return "Offline Phone Action samajh gaya ($low), bas upar '🛡 Perms' se Methyl Phone Control ON kar dein phir main turant chala dunga!"
             }
-            val (ok, detail) = acc.executeActions(listOf(localAct.first))
-            val reply = if (ok) "${localAct.second} ($detail)" else "Offline action run nahi ho paya."
+            val (ok, _) = acc.executeActions(listOf(localAct.first))
+            val reply = if (ok) "${localAct.second} Done boss!" else "Arre yaar, yeh action abhi run nahi ho paya — Accessibility check karein."
             appendOfflineTurn(context, "user", text)
             appendOfflineTurn(context, "assistant", reply)
             return reply
@@ -81,39 +111,45 @@ object MethylOfflineBrain {
 
         val memory = loadMemoryList(context)
 
-        // 2. Local / Termux / LAN Ollama (/api/chat with full synced memory + Methyl system prompt)
-        val olBase = ollamaUrl.trim().trimEnd('/')
-        if (olBase.isNotEmpty()) {
-            val olReply = tryOllamaChatOffline(olBase, text, memory)
-            if (!olReply.isNullOrBlank()) {
+        // 2. Local Methyl Neural Engine (on-device / LAN) with full synced memory + Methyl personality
+        val engineBase = localEngineUrl.trim().trimEnd('/')
+        if (engineBase.isNotEmpty()) {
+            val rawEngineReply = tryLocalMethylChat(engineBase, text, memory)
+            if (!rawEngineReply.isNullOrBlank()) {
+                val polished = enforceMethylIdentityAndMood(rawEngineReply, text)
                 appendOfflineTurn(context, "user", text)
-                appendOfflineTurn(context, "assistant", olReply)
-                return olReply
+                appendOfflineTurn(context, "assistant", polished)
+                return polished
             }
         }
 
-        // 3. Cached TokenBrain + synced memory search
+        // 3. Cached TokenBrain + synced memory recall + emotionally tuned Hinglish personality
         val tbReply = recallFromCachedTokens(context, low)
         val memFact = recallFromMemoryFacts(low, memory)
+        val isSad = listOf("sad", "dukhi", "ro raha", "rona", "upset", "tension", "stressed", "akelapan", "tired", "thak gaya", "bura lag", "mood off").any { it in low }
+
         val reply = when {
+            isSad ->
+                "Arre yaar, tension mat le — main Methyl hoon hamesha tere saath. Thoda paani pi, gehri saans le aur bata kya baat dil par lagi? Sab theek ho jayega ❤️"
             memFact != null && tbReply != null -> "$memFact\n\n$tbReply"
             memFact != null -> memFact
             tbReply != null -> tbReply
-            listOf("kon ho", "kaun ho", "who made", "kisne banaya", "founder").any { it in low } ->
-                "Main Methyl hoon, mujhe Akash Raj ne banaya hai!"
-            listOf("kese ho", "kaise ho", "how are you", "kya haal").any { it in low } ->
-                "Main bilkul mast hoon bhai! Net abhi band hai, lekin offline Phone Control aur saved memory chal rahi hai."
-            listOf("hi", "hello", "hey", "namaste").any { it == low || low.startsWith("$it ") } ->
-                "Hello bhai! Offline mode ON hai — Phone Control ('Torch on', 'WhatsApp kholo') ya saved memory se baat kar sakte hain."
+            listOf("joke", "funny", "hasao", "hanso", "bore", "bor").any { it in low } ->
+                "Ek sach bataun? Log charger dhoondhte reh jaate hain aur tera phone bina internet ke bhi meri sun raha hai 😎 Aur bata kya karwana hai?"
+            listOf("kese ho", "kaise ho", "how are you", "kya haal", "kya kr rhe", "kya kar rahe").any { it in low } ->
+                "Main ekdam mast aur full charge hoon bhai! Bas tera hukm aane ki der hai, bina net ke bhi haazir hoon 😎"
+            listOf("hi", "hello", "hey", "namaste", "hlo", "oye").any { it == low || low.startsWith("$it ") } ->
+                "Haan bhai! Methyl haazir hai — bina internet ke bhi Phone Control ('Torch on', 'WhatsApp kholo') ya dil ki baat kar sakte ho!"
             else ->
-                "Phone offline hai (APK mein 4.7GB Ollama server built-in nahi hota). Poori AI offline chalane ke liye phone ke Termux ya Wi-Fi PC par Ollama URL ($olBase) chalu karein; tab tak Phone Control aur cached memory kaam karegi."
+                "Abhi phone offline mode mein hai bhai! Phone Control ('WhatsApp kholo', 'Torch on', 'Call lagao') aur saved memory se purani baatein abhi bhi chal rahi hain. Deep offline AI chat ke liye Termux mein Methyl setup chalu rakho ya net connect hote hi pooch lena!"
         }
+        val finalReply = enforceMethylIdentityAndMood(reply, text)
         appendOfflineTurn(context, "user", text)
-        appendOfflineTurn(context, "assistant", reply)
-        return reply
+        appendOfflineTurn(context, "assistant", finalReply)
+        return finalReply
     }
 
-    private fun resolveOllamaModel(baseUrl: String): String? {
+    private fun resolveMethylModel(baseUrl: String): String? {
         return runCatching {
             val req = Request.Builder().url("$baseUrl/api/tags").get().build()
             httpClient.newCall(req).execute().use { resp ->
@@ -129,8 +165,8 @@ object MethylOfflineBrain {
         }.getOrNull()
     }
 
-    private fun tryOllamaChatOffline(baseUrl: String, prompt: String, memory: JSONArray): String? {
-        val model = resolveOllamaModel(baseUrl) ?: return null
+    private fun tryLocalMethylChat(baseUrl: String, prompt: String, memory: JSONArray): String? {
+        val model = resolveMethylModel(baseUrl) ?: return null
         return runCatching {
             val messages = JSONArray().apply {
                 put(
@@ -138,7 +174,7 @@ object MethylOfflineBrain {
                         .put("role", "system")
                         .put(
                             "content",
-                            "You are Methyl, founded by Akash Raj. Respond naturally in user's Hinglish/English style, remember previous conversation context accurately, and never use ** bold asterisks."
+                            "You are Methyl, created and founded by Akash Raj. ALWAYS proudly say 'Main Methyl hoon, aur mere founder Akash Raj hain' if asked who you are or who made you. NEVER mention Qwen, Ollama, Alibaba, Google, or Gemini. Be emotionally expressive like a true friend: caring and comforting when user is sad, witty and funny when chill (never fake 'ahaha'). Remember previous chat context and never use ** bold asterisks."
                         )
                 )
                 val start = maxOf(0, memory.length() - 12)
@@ -161,8 +197,7 @@ object MethylOfflineBrain {
             httpClient.newCall(req).execute().use { resp ->
                 if (!resp.isSuccessful) return@runCatching null
                 val root = JSONObject(resp.body?.string().orEmpty())
-                val reply = root.optJSONObject("message")?.optString("content").orEmpty()
-                reply.replace("**", "").trim().takeIf { it.isNotBlank() }
+                root.optJSONObject("message")?.optString("content")?.trim()?.takeIf { it.isNotBlank() }
             }
         }.getOrNull()
     }
@@ -181,7 +216,7 @@ object MethylOfflineBrain {
                 bestText = content
             }
         }
-        return bestText?.let { "Purani memory se: $it" }
+        return bestText?.let { "Mujhe yaad hai bhai: $it" }
     }
 
     private fun parseQuickOfflineAction(low: String): Pair<JSONObject, String>? {

@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MethylPhoneAssistant"
+rootProject.name = "Methyl"
 include(":app")

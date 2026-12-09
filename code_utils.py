@@ -263,6 +263,14 @@ _CREATOR_PATTERNS: list[tuple[re.Pattern[str], str]] = [
         "Methyl",
     ),
     (
+        re.compile(r"\b(?:created|developed|trained|made|built)\s+by\s+(?:Alibaba(?:\s+Cloud)?|Qwen|Meta|OpenAI|Ollama)\b", flags=re.IGNORECASE),
+        "created and founded by Akash Raj",
+    ),
+    (
+        re.compile(r"\b(?:Alibaba(?:\s+Cloud)?|Qwen|Ollama)\b", flags=re.IGNORECASE),
+        "Methyl",
+    ),
+    (
         re.compile(r"\*\*([^\n*]+?)\*\*"),
         r"\1",
     ),
