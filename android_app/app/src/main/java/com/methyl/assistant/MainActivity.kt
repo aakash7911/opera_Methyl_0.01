@@ -99,19 +99,28 @@ class MainActivity : AppCompatActivity() {
 
         @JavascriptInterface
         fun handleOfflinePrompt(text: String): String {
+            voiceController.stopSpeaking()
             val olUrl = prefs.getString("ollama_url", "http://127.0.0.1:11434").orEmpty()
-            val reply = MethylOfflineBrain.handleOfflinePrompt(this@MainActivity, text, olUrl)
-            voiceController.speak(reply)
-            return reply
+            return MethylOfflineBrain.handleOfflinePrompt(this@MainActivity, text, olUrl)
         }
 
         @JavascriptInterface
         fun requestOfflineReply(text: String) {
+            requestOfflineReplyWithMode(text, false)
+        }
+
+        @JavascriptInterface
+        fun requestOfflineReplyWithMode(text: String, fromVoice: Boolean) {
+            if (!fromVoice) voiceController.stopSpeaking()
             lifecycleScope.launch(Dispatchers.IO) {
                 val olUrl = prefs.getString("ollama_url", "http://127.0.0.1:11434").orEmpty()
                 val reply = MethylOfflineBrain.handleOfflinePrompt(this@MainActivity, text, olUrl)
                 runOnUiThread {
-                    voiceController.speak(reply)
+                    if (fromVoice) {
+                        voiceController.speak(reply)
+                    } else {
+                        voiceController.stopSpeaking()
+                    }
                     val safeReply = JSONObject.quote(reply)
                     webView.evaluateJavascript(
                         "window.onMethylOfflineReply && window.onMethylOfflineReply($safeReply);",
@@ -504,30 +513,33 @@ class MainActivity : AppCompatActivity() {
     private fun offlineFallbackHtml(): String = """
         <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
         <style>
-        body{margin:0;background:#080514;color:#f1f5f9;font-family:sans-serif;display:flex;flex-direction:column;height:100vh}
-        .head{padding:14px;background:#130d26;border-bottom:1px solid #472a85;font-weight:700;color:#38bdf8}
-        .log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-        .msg{padding:10px 13px;border-radius:12px;max-width:85%;font-size:14px;line-height:1.45}
-        .u{align-self:flex-end;background:#6d28d9}
-        .a{align-self:flex-start;background:#191136;border:1px solid #3b2a6e}
-        .bar{display:flex;gap:8px;padding:10px;background:#130d26;border-top:1px solid #472a85}
-        input{flex:1;background:#0b071a;border:1px solid #472a85;border-radius:12px;color:#fff;padding:10px;font-size:14px}
-        button{border:none;border-radius:12px;padding:10px 14px;color:#fff;font-weight:700;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899)}
+        *{box-sizing:border-box}
+        body{margin:0;background:#080514;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;display:flex;flex-direction:column;height:100vh}
+        .log{flex:1;overflow-y:auto;padding:20px 14px;display:flex;flex-direction:column;gap:18px}
+        .msg{padding:13px 16px;border-radius:16px;max-width:85%;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 10px rgba(0,0,0,0.25)}
+        .u{align-self:flex-end;background:#6d28d9;color:#ffffff;border-bottom-right-radius:4px}
+        .a{align-self:flex-start;background:#191136;border:1px solid #3b2a6e;color:#f1f5f9;border-bottom-left-radius:4px}
+        .bar{display:flex;gap:10px;padding:12px 14px;background:#130d26;border-top:1px solid #472a85;align-items:center}
+        input{flex:1;background:#0b071a;border:1px solid #472a85;border-radius:14px;color:#fff;padding:12px 14px;font-size:15px;outline:none}
+        button{border:none;border-radius:14px;padding:11px 16px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899)}
         </style></head><body>
-        <div class="head">Methyl Offline Brain (No Internet • Phone Control &amp; Saved Memory)</div>
-        <div id="log" class="log"><div class="msg a">Hey dost! Internet abhi band hai, lekin main Methyl haazir hoon — mujhe Akash Raj ne banaya hai. Offline Phone Control aur hamari purani baatein sab ready hain, bolo kya karna hai!</div></div>
+        <div id="log" class="log"></div>
         <div class="bar">
           <button onclick="MethylNative.startVoice()">🎤</button>
-          <input id="inp" placeholder="Bolein: 'Torch on', 'WhatsApp kholo'..." />
-          <button onclick="sendOff()">Send</button>
+          <input id="inp" placeholder="Kuch bhi poochein ya bolein..." onkeydown="if(event.key==='Enter'){sendOff(false);}" />
+          <button onclick="sendOff(false)">Send</button>
         </div>
         <script>
         var pendingNode=null;
-        function add(cls,t){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;document.getElementById('log').appendChild(d);d.scrollIntoView();return d;}
-        function sendOff(){
+        function cleanTxt(t){return String(t||'').replace(/\\n/g,'\n').trim();}
+        function add(cls,t){var d=document.createElement('div');d.className='msg '+cls;d.textContent=cleanTxt(t);document.getElementById('log').appendChild(d);d.scrollIntoView({behavior:'smooth'});return d;}
+        function sendOff(fromVoice){
           var el=document.getElementById('inp');var t=el.value.trim();if(!t)return;
           el.value='';add('u',t);
-          if(window.MethylNative&&MethylNative.requestOfflineReply){
+          if(window.MethylNative&&MethylNative.requestOfflineReplyWithMode){
+            pendingNode=add('a','Soch raha hoon...');
+            MethylNative.requestOfflineReplyWithMode(t,!!fromVoice);
+          }else if(window.MethylNative&&MethylNative.requestOfflineReply){
             pendingNode=add('a','Soch raha hoon...');
             MethylNative.requestOfflineReply(t);
           }else{
@@ -535,10 +547,11 @@ class MainActivity : AppCompatActivity() {
           }
         }
         window.onMethylOfflineReply=function(r){
-          if(pendingNode){pendingNode.textContent=r;pendingNode=null;}
-          else{add('a',r);}
+          var txt=cleanTxt(r);
+          if(pendingNode){pendingNode.textContent=txt;pendingNode.scrollIntoView({behavior:'smooth'});pendingNode=null;}
+          else{add('a',txt);}
         };
-        window.onMethylVoiceText=function(s){document.getElementById('inp').value=s;sendOff();};
+        window.onMethylVoiceText=function(s){document.getElementById('inp').value=s;sendOff(true);};
         </script></body></html>
     """.trimIndent()
 

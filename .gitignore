@@ -13,4 +13,5 @@ android_app/.gradle/
 android_app/local.properties
 android_app/**/build/
 android_app/app/src/main/assets/*.task
+android_app/app/src/main/assets/*.litertlm
 user_data/.methyl_jwt_secret

@@ -15,8 +15,8 @@ android {
         applicationId = "com.methyl.assistant"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "3.0"
     }
 
     buildTypes {
@@ -34,16 +34,18 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
     buildFeatures {
         viewBinding = true
     }
 
     androidResources {
-        noCompress += listOf("task", "tflite", "bin")
+        noCompress += listOf("task", "litertlm", "tflite", "bin")
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 
@@ -64,5 +66,5 @@ dependencies {
     implementation("com.google.android.material:material:1.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("com.google.mediapipe:tasks-genai:0.10.24")
+    implementation("com.google.ai.edge.litertlm:litertlm-android:0.18.1")
 }

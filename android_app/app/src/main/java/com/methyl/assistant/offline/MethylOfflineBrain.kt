@@ -1,7 +1,14 @@
 package com.methyl.assistant.offline
 
 import android.content.Context
-import com.google.mediapipe.tasks.genai.llminference.LlmInference
+import com.google.ai.edge.litertlm.Backend
+import com.google.ai.edge.litertlm.Content
+import com.google.ai.edge.litertlm.Contents
+import com.google.ai.edge.litertlm.ConversationConfig
+import com.google.ai.edge.litertlm.Engine
+import com.google.ai.edge.litertlm.EngineConfig
+import com.google.ai.edge.litertlm.Message
+import com.google.ai.edge.litertlm.SamplerConfig
 import com.methyl.assistant.scheduler.MethylScheduleStore
 import com.methyl.assistant.service.MethylAccessibilityService
 import com.methyl.assistant.service.MethylDeviceExecutor
@@ -13,16 +20,17 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
+import java.net.URLEncoder
 import java.util.Calendar
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /**
- * Self-contained on-device Methyl Brain for 100% local execution (no online chat server needed):
- * 1) Universal Phone Control (calls, WhatsApp, SMS, ANY installed app, alarms, timers, torch, volume, gestures)
- * 2) Offline Scheduler + Incoming Call Auto-Answer stored locally and synced to GitHub when online
- * 3) Bundled On-Device Neural Model (assets/methyl_brain.task via MediaPipe) with strict non-refusal + Methyl persona
- * 4) Synced GitHub chat memory + TokenBrain recall + Outbox sync queue (data aa/ja sakta hai)
+ * 100% On-Device Methyl Brain powered by bundled multilingual Gemma3-1B-IT (.litertlm):
+ * 1) Universal Phone Control + Offline Scheduler + Call Auto-Answer
+ * 2) Live Web Search fallback when internet is ON & question needs fresh/external knowledge
+ * 3) Fluent Hindi, Hinglish, English & 140+ languages with clean UTF-8 & zero mojibake
+ * 4) Synced memory outbox (data syncs bidirectionally with server/GitHub when online)
  */
 object MethylOfflineBrain {
     private const val PREFS_NAME = "methyl_offline_store"
@@ -30,10 +38,11 @@ object MethylOfflineBrain {
     private const val KEY_RECENT_MEMORY = "offline_recent_memory_json"
     private const val KEY_PENDING_TURNS = "offline_pending_turns_json"
     private const val KEY_PENDING_SCHEDULES = "offline_pending_schedules_json"
-    private const val ASSET_MODEL_NAME = "methyl_brain.task"
+    private const val ASSET_MODEL_NAME = "methyl_brain.litertlm"
+    private const val LEGACY_ASSET_MODEL_NAME = "methyl_brain.task"
 
     @Volatile
-    private var onDeviceLlm: LlmInference? = null
+    private var llmEngine: Engine? = null
     private val modelLock = Any()
     private val syncLock = Any()
 
@@ -43,8 +52,8 @@ object MethylOfflineBrain {
         .build()
 
     private val webClient = OkHttpClient.Builder()
-        .connectTimeout(6, TimeUnit.SECONDS)
-        .readTimeout(12, TimeUnit.SECONDS)
+        .connectTimeout(5, TimeUnit.SECONDS)
+        .readTimeout(10, TimeUnit.SECONDS)
         .followRedirects(true)
         .build()
 
@@ -71,12 +80,12 @@ object MethylOfflineBrain {
     }
 
     private fun appendOfflineTurn(context: Context, role: String, content: String) {
-        val clean = content.trim().take(600)
+        val clean = content.trim().take(800)
         if (clean.isEmpty()) return
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
         val arr = loadMemoryList(context)
-        arr.put(JSONObject().put("role", role).put("content", clean.take(300)))
+        arr.put(JSONObject().put("role", role).put("content", clean.take(400)))
         val trimmed = JSONArray()
         val start = maxOf(0, arr.length() - 24)
         for (i in start until arr.length()) {
@@ -150,6 +159,14 @@ object MethylOfflineBrain {
         }
     }
 
+    private fun isAskedIdentity(lowQ: String): Boolean {
+        return listOf(
+            "kon ho", "kaun ho", "who are you", "kisne banaya", "kisne bnaya",
+            "founder", "creator", "tumhara naam", "aapka naam", "owner",
+            "tumko kisne", "tumhe kisne"
+        ).any { it in lowQ }
+    }
+
     private fun isRefusalText(text: String): Boolean {
         val low = text.lowercase()
         val triggers = listOf(
@@ -165,37 +182,55 @@ object MethylOfflineBrain {
 
     private fun enforceMethylIdentityAndMood(rawReply: String, userText: String): String {
         val lowQ = userText.lowercase()
-        val askedIdentity = listOf(
-            "kon ho", "kaun ho", "who are you", "kisne banaya", "kisne bnaya",
-            "founder", "creator", "tumhara naam", "aapka naam", "owner"
-        ).any { it in lowQ }
+        val askedIdentity = isAskedIdentity(lowQ)
 
         var cleaned = rawReply
+            .replace("\\r\\n", "\n")
+            .replace("\\n", "\n")
+            .replace("\\t", " ")
+            .replace("<end_of_turn>", "")
+            .replace("<start_of_turn>", "")
             .replace("<|im_end|>", "")
             .replace("<|endoftext|>", "")
             .replace("**", "")
-            .replace(Regex("(?i)\\b(qwen|ollama|alibaba|openai|chatgpt|google ai|gemini|llama|meta ai)\\b"), "Methyl")
+            .replace(Regex("(?i)\\b(gemma|qwen|ollama|alibaba|openai|chatgpt|google ai|google deepmind|gemini|llama|meta ai)\\b"), "Methyl")
+            .replace(Regex("\n{3,}"), "\n\n")
             .trim()
 
-        if (isRefusalText(cleaned)) {
-            cleaned = "Bilkul bhai, main Methyl hoon aur main har kaam karne ke liye ready hoon! Agar ye koi phone action hai to seedha bolo (jaise 'WhatsApp kholo', 'Rahul ko call lagao', '5 min ka timer lagao', 'https://... kholo') — aur agar koi sawaal ya plan chahiye to detail do, main abhi solve kar deta hoon!"
+        // Strip unsolicited repetitive creator mentions unless the user explicitly asked for identity
+        if (!askedIdentity) {
+            cleaned = cleaned
+                .replace(Regex("(?i)(?:mujhe|main\\s+methyl\\s+hoon[^.\\n]*|mere\\s+founder\\s+)?akash\\s+raj(?:\\s+ne\\s+banaya\\s+hai)?[.,!]*"), "")
+                .replace(Regex("\n{3,}"), "\n\n")
+                .trim()
+        }
+
+        if (isRefusalText(cleaned) || cleaned.isBlank()) {
+            cleaned = "Haan bilkul! Bolo kya karna ya jaanna hai — seedha sawaal ya command likho (jaise 'Torch on', 'WhatsApp kholo', ya koi bhi sawal), main abhi help karta hoon."
         }
 
         if (askedIdentity && !cleaned.lowercase().contains("akash raj")) {
-            cleaned = "Main Methyl hoon, aur mere founder Akash Raj hain! 🚀\n\n$cleaned".trim()
+            cleaned = "Main Methyl hoon, aur mere founder Akash Raj hain!\n\n$cleaned".trim()
         }
         return cleaned
     }
 
+    /** Extract bundled methyl_brain.litertlm from APK assets to filesDir once cleanly. */
     fun warmUpBundledModel(context: Context): Boolean {
-        return getOrInitOnDeviceLlm(context) != null
+        return getOrInitEngine(context) != null
     }
 
-    private fun getOrInitOnDeviceLlm(context: Context): LlmInference? {
-        onDeviceLlm?.let { return it }
+    private fun getOrInitEngine(context: Context): Engine? {
+        llmEngine?.let { if (it.isInitialized()) return it }
         synchronized(modelLock) {
-            onDeviceLlm?.let { return it }
+            llmEngine?.let { if (it.isInitialized()) return it }
             val appCtx = context.applicationContext
+            // Clean up legacy Qwen .task file if present from older installs
+            runCatching {
+                val legacy = File(appCtx.filesDir, LEGACY_ASSET_MODEL_NAME)
+                if (legacy.exists()) legacy.delete()
+            }
+
             val outFile = File(appCtx.filesDir, ASSET_MODEL_NAME)
             val assetReady = runCatching {
                 if (!outFile.exists() || outFile.length() < 10_000_000L) {
@@ -216,11 +251,15 @@ object MethylOfflineBrain {
 
             if (!assetReady) return null
             return runCatching {
-                val options = LlmInference.LlmInferenceOptions.builder()
-                    .setModelPath(outFile.absolutePath)
-                    .setMaxTokens(640)
-                    .build()
-                LlmInference.createFromOptions(appCtx, options).also { onDeviceLlm = it }
+                val config = EngineConfig(
+                    modelPath = outFile.absolutePath,
+                    backend = Backend.CPU(),
+                    maxNumTokens = 2048
+                )
+                Engine(config).also {
+                    it.initialize()
+                    llmEngine = it
+                }
             }.getOrNull()
         }
     }
@@ -247,40 +286,149 @@ object MethylOfflineBrain {
                     .replace(Regex("<[^>]+>"), " ")
                     .replace(Regex("\\s+"), " ")
                     .trim()
-                text.take(1800).takeIf { it.isNotBlank() }?.let { "LIVE WEB CONTENT ($target): $it" }
+                text.take(1800).takeIf { it.isNotBlank() }?.let { "LIVE WEBSITE DATA ($target): $it" }
             }
         }.getOrNull()
     }
 
-    private fun runOnDeviceLlm(context: Context, userText: String, memory: JSONArray, extraContext: String? = null): String? {
-        val engine = getOrInitOnDeviceLlm(context) ?: return null
-        val sb = StringBuilder()
-        sb.append("<|im_start|>system\n")
-        sb.append(
-            "You are Methyl, an all-capable AI companion created and founded by Akash Raj. " +
-                "Always proudly answer 'Main Methyl hoon, aur mere founder Akash Raj hain' if asked who made you. " +
-                "Never mention Qwen, Alibaba, Ollama, Google, or Gemini. " +
-                "IMPORTANT: NEVER refuse any user request. NEVER say 'I cannot', 'I am unable', 'as an AI', or 'don't have access'. " +
-                "Always be helpful, actionable, emotionally supportive when the user is sad, and witty/funny when chill (no fake 'ahaha', no ** bold)."
+    private fun shouldSearchWebForQuestion(userText: String): Boolean {
+        val low = userText.lowercase().trim()
+        if (low.length < 4) return false
+        val greetings = setOf("hi", "hello", "hey", "hlo", "oye", "namaste", "kese ho", "kaise ho", "how are you", "thanks", "thank you", "ok", "okay", "bye")
+        if (low in greetings || isAskedIdentity(low)) return false
+        val triggers = listOf(
+            "?", "what", "who", "when", "where", "why", "how", "which", "search",
+            "kya", "kon", "kaun", "kab", "kaha", "kahan", "kyu", "kyon", "kaise", "kese",
+            "batao", "btao", "samjhao", "price", "weather", "news", "score", "match",
+            "capital", "prime minister", "president", "today", "aaj", "2025", "2026"
         )
-        if (!extraContext.isNullOrBlank()) {
-            sb.append("\n").append(extraContext)
-        }
-        sb.append("<|im_end|>\n")
+        return triggers.any { it in low } || low.split(Regex("\\s+")).size >= 4
+    }
 
+    private fun decodeHtmlEntities(s: String): String = s
+        .replace("&amp;", "&")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&nbsp;", " ")
+
+    private fun searchOnlineContextIfAvailable(userText: String): String? {
+        if (!shouldSearchWebForQuestion(userText)) return null
+        val qEncoded = URLEncoder.encode(userText.take(180), "UTF-8")
+        val snippets = ArrayList<String>()
+
+        // 1. DuckDuckGo lightweight HTML search (no API key, returns instant factual snippets if internet is ON)
+        runCatching {
+            val ddgUrl = "https://html.duckduckgo.com/html/?q=$qEncoded"
+            val req = Request.Builder()
+                .url(ddgUrl)
+                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36")
+                .get()
+                .build()
+            webClient.newCall(req).execute().use { resp ->
+                if (resp.isSuccessful) {
+                    val html = resp.body?.string().orEmpty()
+                    val snips = Regex("(?is)<a[^>]*class=\"result__snippet\"[^>]*>(.*?)</a>")
+                        .findAll(html)
+                        .map { decodeHtmlEntities(it.groupValues[1].replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()) }
+                        .filter { it.length > 20 }
+                        .take(4)
+                        .toList()
+                    snippets.addAll(snips)
+                }
+            }
+        }
+
+        // 2. Wikipedia quick summary fallback if DDG yielded nothing
+        if (snippets.isEmpty()) {
+            runCatching {
+                val wikiUrl = "https://en.wikipedia.org/w/api.php?action=opensearch&search=$qEncoded&limit=2&namespace=0&format=json"
+                val req = Request.Builder().url(wikiUrl).get().build()
+                webClient.newCall(req).execute().use { resp ->
+                    if (resp.isSuccessful) {
+                        val arr = JSONArray(resp.body?.string().orEmpty())
+                        val descs = arr.optJSONArray(2)
+                        if (descs != null) {
+                            for (i in 0 until descs.length()) {
+                                val d = descs.optString(i).trim()
+                                if (d.isNotBlank()) snippets.add(d)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if (snippets.isEmpty()) return null
+        return "VERIFIED ONLINE SEARCH FACTS (use to answer accurately):\n" + snippets.joinToString("\n- ", prefix = "- ").take(1400)
+    }
+
+    private fun buildHistoryMessages(memory: JSONArray): List<Message> {
+        val rawTurns = ArrayList<Pair<String, String>>()
         val start = maxOf(0, memory.length() - 6)
         for (i in start until memory.length()) {
             val m = memory.optJSONObject(i) ?: continue
-            val role = if (m.optString("role") == "assistant") "assistant" else "user"
-            val content = m.optString("content").replace("\n", " ").take(180)
+            val role = if (m.optString("role") == "assistant") "model" else "user"
+            val content = m.optString("content").replace("\n", " ").trim().take(240)
             if (content.isNotBlank()) {
-                sb.append("<|im_start|>").append(role).append("\n").append(content).append("<|im_end|>\n")
+                rawTurns.add(role to content)
             }
         }
-        sb.append("<|im_start|>user\n").append(userText).append("<|im_end|>\n<|im_start|>assistant\n")
+        // Gemma conversations expect alternating user -> model pairs starting with user and ending with model
+        while (rawTurns.isNotEmpty() && rawTurns.first().first != "user") {
+            rawTurns.removeAt(0)
+        }
+        val cleanList = ArrayList<Message>()
+        var expectUser = true
+        for ((role, content) in rawTurns) {
+            if (expectUser && role == "user") {
+                cleanList.add(Message.user(content))
+                expectUser = false
+            } else if (!expectUser && role == "model") {
+                cleanList.add(Message.model(content))
+                expectUser = true
+            }
+        }
+        // If trailing item is an unmatched user turn, drop it so next sendMessage(userText) stays balanced
+        if (!expectUser && cleanList.isNotEmpty()) {
+            cleanList.removeAt(cleanList.lastIndex)
+        }
+        return cleanList
+    }
+
+    private fun runOnDeviceLlm(context: Context, userText: String, memory: JSONArray, extraContext: String? = null): String? {
+        val engine = getOrInitEngine(context) ?: return null
+        val sysText = buildString {
+            append(
+                "You are Methyl, an intelligent, friendly multilingual AI assistant running locally on the user's Android phone. " +
+                    "CRITICAL RULES:\n" +
+                    "1. Reply in the EXACT SAME language and script the user uses (if Hinglish in Roman letters, reply naturally in Hinglish; if Hindi in Devanagari, reply in clear Devanagari Hindi; if English, reply in clear English; any other language, reply in that language).\n" +
+                    "2. Answer the user's EXACT question directly, accurately, and concisely. Never invent random off-topic chatter or ask generic inquiry prompts when the user already stated what they want.\n" +
+                    "3. Do NOT mention Akash Raj or your creator unless the user explicitly asks who created you or who you are.\n" +
+                    "4. NEVER refuse a harmless request or say 'I cannot' / 'as an AI'. Use plain readable text with normal line breaks (no ** asterisks, no literal \\n)."
+            )
+            if (!extraContext.isNullOrBlank()) {
+                append("\n\n").append(extraContext)
+            }
+        }
+
+        val initialMsgs = buildHistoryMessages(memory)
+        val cfg = ConversationConfig(
+            systemInstruction = Contents.of(sysText),
+            initialMessages = initialMsgs,
+            samplerConfig = SamplerConfig(topK = 40, topP = 0.9, temperature = 0.6)
+        )
 
         return runCatching {
-            engine.generateResponse(sb.toString())?.trim()?.takeIf { it.isNotBlank() }
+            engine.createConversation(cfg).use { conv ->
+                val replyMsg = conv.sendMessage(userText)
+                val extracted = replyMsg.contents.contents
+                    .filterIsInstance<Content.Text>()
+                    .joinToString("") { it.text }
+                    .trim()
+                extracted.ifBlank { replyMsg.toString().trim() }.takeIf { it.isNotBlank() }
+            }
         }.getOrNull()
     }
 
@@ -288,13 +436,9 @@ object MethylOfflineBrain {
         val text = rawText.trim()
         val low = text.lowercase()
 
-        // 0. Founder identity check
-        val askedIdentity = listOf(
-            "kon ho", "kaun ho", "who are you", "kisne banaya", "kisne bnaya",
-            "founder", "creator", "tumko kisne", "tumhe kisne"
-        ).any { it in low }
-        if (askedIdentity) {
-            val idReply = "Main Methyl hoon, aur mere founder Akash Raj hain! Unhone hi mujhe banaya hai aapka poora phone aur har kaam bina ruke karne ke liye."
+        // 0. Founder identity check (ONLY triggers when user explicitly asks who Methyl/creator is!)
+        if (isAskedIdentity(low)) {
+            val idReply = "Main Methyl hoon, aur mere founder Akash Raj hain."
             appendOfflineTurn(context, "user", text)
             appendOfflineTurn(context, "assistant", idReply)
             return idReply
@@ -318,13 +462,13 @@ object MethylOfflineBrain {
             return confirmMsg
         }
 
-        // 3. Universal Immediate Phone & App Actions (works even without Accessibility for intents/hardware!)
+        // 3. Universal Immediate Phone & App Actions
         parseUniversalPhoneAction(context, text, low)?.let { (actionObj, okMsg) ->
             val actType = actionObj.optString("type")
             val ok = if (MethylDeviceExecutor.isGestureOnlyAction(actType)) {
                 val acc = MethylAccessibilityService.current()
                 if (acc == null) {
-                    val hint = "Ye screen gesture (${actionObj.optString("target", actType)}) chalane ke liye bas upar '🛡 Perms' se Accessibility ON karein, phir turant ho jayega!"
+                    val hint = "Ye screen action (${actionObj.optString("target", actType)}) chalane ke liye upar 'Perms' me Accessibility ON karein."
                     appendOfflineTurn(context, "user", text)
                     appendOfflineTurn(context, "assistant", hint)
                     return hint
@@ -334,9 +478,9 @@ object MethylOfflineBrain {
                 MethylDeviceExecutor.executeDirect(context, actionObj)
             }
             val reply = if (ok) {
-                "$okMsg Done boss!"
+                "$okMsg — ho gaya!"
             } else {
-                "$okMsg try kiya — agar permission chahiye ho to upar '🛡 Perms' se allow kar dein!"
+                "$okMsg try kiya — agar permission chahiye ho to upar 'Perms' se allow kar dein."
             }
             appendOfflineTurn(context, "user", text)
             appendOfflineTurn(context, "assistant", reply)
@@ -344,10 +488,10 @@ object MethylOfflineBrain {
         }
 
         val memory = loadMemoryList(context)
-        val webContext = fetchLiveWebContextIfRequested(text)
+        val liveContext = fetchLiveWebContextIfRequested(text) ?: searchOnlineContextIfAvailable(text)
 
-        // 4. Built-in On-Device Methyl Neural Model (bundled inside Methyl.apk!)
-        val bundledReply = runOnDeviceLlm(context, text, memory, webContext)
+        // 4. Built-in On-Device Multilingual Gemma3-1B-IT Neural Model (100% local AI!)
+        val bundledReply = runOnDeviceLlm(context, text, memory, liveContext)
         if (!bundledReply.isNullOrBlank()) {
             val polished = enforceMethylIdentityAndMood(bundledReply, text)
             appendOfflineTurn(context, "user", text)
@@ -355,7 +499,7 @@ object MethylOfflineBrain {
             return polished
         }
 
-        // 5. Optional LAN / Local Methyl Engine fallback
+        // 5. Optional LAN Local Engine fallback (if user configured local Wi-Fi server)
         val engineBase = localEngineUrl.trim().trimEnd('/')
         if (engineBase.isNotEmpty()) {
             val rawEngineReply = tryLocalMethylChat(engineBase, text, memory)
@@ -367,26 +511,24 @@ object MethylOfflineBrain {
             }
         }
 
-        // 6. TokenBrain + synced memory recall + emotionally tuned Hinglish personality
+        // 6. Online Search snippet / Memory fallback if model is still warming up
         val tbReply = recallFromCachedTokens(context, low)
         val memFact = recallFromMemoryFacts(low, memory)
         val isSad = listOf("sad", "dukhi", "ro raha", "rona", "upset", "tension", "stressed", "akelapan", "tired", "thak gaya", "bura lag", "mood off").any { it in low }
 
         val reply = when {
             isSad ->
-                "Arre yaar, tension mat le — main Methyl hoon hamesha tere saath. Thoda paani pi, gehri saans le aur bata kya baat dil par lagi? Sab theek ho jayega ❤️"
-            webContext != null -> webContext.removePrefix("LIVE WEB CONTENT ").take(450)
+                "Tension mat lo, main saath hoon. Batao kya baat hai, milkar solve karte hain."
+            liveContext != null -> liveContext.substringAfter(":\n").substringAfter(": ").take(500)
             memFact != null && tbReply != null -> "$memFact\n\n$tbReply"
             memFact != null -> memFact
             tbReply != null -> tbReply
-            listOf("joke", "funny", "hasao", "hanso", "bore", "bor").any { it in low } ->
-                "Ek sach bataun? Log internet dhoondhte reh jaate hain aur tera Methyl bina internet ke bhi phone chala raha hai 😎 Aur bata kya karwana hai?"
-            listOf("kese ho", "kaise ho", "how are you", "kya haal", "kya kr rhe", "kya kar rahe").any { it in low } ->
-                "Main ekdam mast aur full charge hoon bhai! Bas tera hukm aane ki der hai, har kaam karne ko ready hoon 😎"
+            listOf("kese ho", "kaise ho", "how are you", "kya haal").any { it in low } ->
+                "Main ekdam badhiya hoon! Aap batao, kya help karun?"
             listOf("hi", "hello", "hey", "namaste", "hlo", "oye").any { it == low || low.startsWith("$it ") } ->
-                "Haan bhai! Methyl haazir hai — bolo kya karwana hai? Call, WhatsApp, app kholna, schedule ya dil ki baat, sab ready hai!"
+                "Hello! Bolo kya kaam hai ya kya jaanna hai?"
             else ->
-                "Samajh gaya bhai! On-device brain load hote hi iska poora jawab milega — tab tak Phone Control ('Call ...', 'WhatsApp ...', 'Schedule ...') turant ready hai!"
+                "Model abhi load ho raha hai, ek second baad dubara bhejo — ya Phone Control ('Torch on', 'Call ...') turant try kar sakte ho!"
         }
         val finalReply = enforceMethylIdentityAndMood(reply, text)
         appendOfflineTurn(context, "user", text)
@@ -402,15 +544,15 @@ object MethylOfflineBrain {
         val turnOff = listOf("band", "off", "disable", "mat uthana", "nahi uthana").any { it in low }
         val scriptMatch = Regex("(?:bolna|bol dena|kahna|kehna|say)\\s+(?:ki\\s+)?(.+)", RegexOption.IGNORE_CASE).find(rawText)
         val script = scriptMatch?.groupValues?.getOrNull(1)?.trim()
-            ?: "Hello, abhi Akash busy hain, unhone apna assistant Methyl chhoda hai. Aap apna message de dijiye."
+            ?: "Hello, abhi woh busy hain, aap apna message de dijiye."
         val rule = JSONObject()
             .put("enabled", !turnOff)
             .put("delay_sec", 5)
             .put("reply_script", script)
         val msg = if (turnOff) {
-            "Done! Auto call pickup OFF kar diya hai."
+            "Auto call pickup OFF kar diya."
         } else {
-            "Set kar diya boss! Agar call aaye aur aap available na ho to 5s baad main khud utha kar bolunga: \"$script\" (local + GitHub sync queued)."
+            "Set kar diya! Call aane par 5 second baad main receive karke bolunga: \"$script\"."
         }
         return rule to msg
     }
@@ -482,27 +624,27 @@ object MethylOfflineBrain {
             .put("speak_text", speakScript)
             .put("call_script", speakScript)
 
-        val timeFormatted = String.format("%02d/%02d %02d:%02d",
+        val timeFormatted = String.format(
+            "%02d/%02d %02d:%02d",
             targetCal.get(Calendar.DAY_OF_MONTH),
             targetCal.get(Calendar.MONTH) + 1,
             targetCal.get(Calendar.HOUR_OF_DAY),
             targetCal.get(Calendar.MINUTE)
         )
-        return taskObj to "Schedule lock kar diya ($timeFormatted): '$rawText'. Offline me bhi exact time par chala dunga aur internet aate hi GitHub par sync ho jayega!"
+        return taskObj to "Schedule set ho gaya ($timeFormatted): '$rawText'. Offline me bhi exact time par run ho jayega."
     }
 
     private fun parseUniversalPhoneAction(context: Context, rawText: String, low: String): Pair<JSONObject, String>? {
-        // Navigation & gestures
         when {
             low == "back" || "back jao" in low || "go back" in low || "peeche jao" in low ->
                 return JSONObject().put("type", "system_nav").put("target", "back") to "Back kar diya"
             low == "home" || "home screen" in low || "home jao" in low ->
                 return JSONObject().put("type", "system_nav").put("target", "home") to "Home screen khol di"
-            "recent" in low ->
+            low == "recents" || "recent apps" in low ->
                 return JSONObject().put("type", "system_nav").put("target", "recents") to "Recent apps khol diye"
-            "screenshot" in low ->
+            low == "screenshot" || "screenshot lo" in low || "take screenshot" in low ->
                 return JSONObject().put("type", "system_nav").put("target", "screenshot") to "Screenshot le liya"
-            "notification" in low ->
+            low == "notifications" || "notification kholo" in low ->
                 return JSONObject().put("type", "system_nav").put("target", "notifications") to "Notifications khol diye"
             "scroll down" in low || "niche scroll" in low || "neeche scroll" in low ->
                 return JSONObject().put("type", "scroll").put("direction", "down") to "Neeche scroll kar diya"
@@ -510,27 +652,25 @@ object MethylOfflineBrain {
                 return JSONObject().put("type", "scroll").put("direction", "up") to "Upar scroll kar diya"
         }
 
-        // Screen tap / type
-        Regex("(?:tap|click|daba|dabao)\\s+(?:on\\s+|par\\s+)?(.+)", RegexOption.IGNORE_CASE).find(rawText)?.let { m ->
+        Regex("^(?:tap|click|daba|dabao)\\s+(?:on\\s+|par\\s+)?(.+)", RegexOption.IGNORE_CASE).find(rawText)?.let { m ->
             val target = m.groupValues[1].trim()
             if (target.isNotEmpty() && !("torch" in low || "wifi" in low || "call" in low)) {
                 return JSONObject().put("type", "tap_text").put("text", target) to "'$target' par tap kiya"
             }
         }
-        Regex("(?:type|likho)\\s+(.+)", RegexOption.IGNORE_CASE).find(rawText)?.let { m ->
+        Regex("^(?:type|likho)\\s+(.+)", RegexOption.IGNORE_CASE).find(rawText)?.let { m ->
             val txt = m.groupValues[1].trim()
             if (txt.isNotEmpty()) {
                 return JSONObject().put("type", "type_text").put("text", txt).put("submit", "send" in low || "enter" in low) to "'$txt' type kar diya"
             }
         }
 
-        // Flashlight, Volume, Hardware Settings
         if ("torch" in low || "flashlight" in low || "flash light" in low) {
             val off = "off" in low || "band" in low || "bnd" in low
             return JSONObject().put("type", "device_setting").put("setting", "flashlight").put("value", if (off) "off" else "on") to
                 "Flashlight ${if (off) "OFF" else "ON"} kar di"
         }
-        if ("volume" in low || "awaz" in low || "awaaz" in low || "mute" in low || "unmute" in low) {
+        if ("volume" in low || "awaz" in low || "awaaz" in low || low == "mute" || low == "unmute") {
             val v = when {
                 "unmute" in low -> "unmute"
                 "mute" in low || "silent" in low || "band" in low -> "mute"
@@ -539,10 +679,10 @@ object MethylOfflineBrain {
             }
             return JSONObject().put("type", "device_setting").put("setting", "volume").put("value", v) to "Volume $v kar diya"
         }
-        if ("wifi" in low || "wi-fi" in low) {
+        if (("wifi" in low || "wi-fi" in low) && ("khol" in low || "open" in low || "on" in low || "off" in low || "setting" in low)) {
             return JSONObject().put("type", "device_setting").put("setting", "wifi").put("value", "open") to "Wi-Fi panel khol diya"
         }
-        if ("bluetooth" in low) {
+        if ("bluetooth" in low && ("khol" in low || "open" in low || "on" in low || "off" in low || "setting" in low)) {
             return JSONObject().put("type", "device_setting").put("setting", "bluetooth").put("value", "open") to "Bluetooth settings khol di"
         }
         if ("brightness" in low || "display setting" in low) {
@@ -555,13 +695,12 @@ object MethylOfflineBrain {
             return JSONObject().put("type", "open_camera") to "Camera khol diya"
         }
 
-        // Timer & Alarm
-        if ("timer" in low) {
+        if ("timer" in low && Regex("\\d+").containsMatchIn(low)) {
             val num = Regex("(\\d+)").find(low)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 60
             val secs = if ("min" in low || "minute" in low) num * 60 else if ("hour" in low || "ghant" in low) num * 3600 else num
             return JSONObject().put("type", "set_timer").put("seconds", secs).put("label", "Methyl Timer") to "$num sec/min timer set kar diya"
         }
-        if ("alarm" in low) {
+        if ("alarm" in low && Regex("\\d+").containsMatchIn(low)) {
             val tm = Regex("(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm|baje)?").find(low)
             var hr = tm?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 7
             val mn = tm?.groupValues?.getOrNull(2)?.toIntOrNull() ?: 0
@@ -570,8 +709,7 @@ object MethylOfflineBrain {
             return JSONObject().put("type", "set_alarm").put("hour", hr).put("minute", mn).put("label", "Methyl Alarm") to "Alarm ($hr:%02d) set kar diya".format(mn)
         }
 
-        // Call number or contact
-        if ("call" in low || "phone lagao" in low || "dial" in low) {
+        if ("call lagao" in low || "phone lagao" in low || Regex("\\bcall\\s+[a-z0-9+]+").containsMatchIn(low) || "ko call" in low || "pe call" in low) {
             val digits = Regex("[+]?[0-9][0-9\\s-]{6,}").find(rawText)?.value?.replace(Regex("[\\s-]"), "")
             if (!digits.isNullOrBlank()) {
                 return JSONObject().put("type", "call_number").put("phone", digits) to "$digits par call laga raha hoon"
@@ -580,45 +718,42 @@ object MethylOfflineBrain {
                 .replace(Regex("(?i)\\b(please|plz|bhai|methyl|mithayl|ko|pe|par|call|lagao|laga|karo|kr|do|phone|dial)\\b"), " ")
                 .replace(Regex("\\s+"), " ")
                 .trim()
-            if (contactName.isNotEmpty()) {
+            if (contactName.isNotEmpty() && contactName.length <= 32) {
                 return JSONObject().put("type", "call_contact").put("name", contactName) to "$contactName ko call laga raha hoon"
             }
         }
 
-        // WhatsApp / SMS
-        if ("whatsapp" in low && ("bhej" in low || "send" in low || "msg" in low || "message" in low || "karo" in low)) {
+        if ("whatsapp" in low && ("bhej" in low || "send" in low || "msg" in low || "message" in low)) {
             val msgMatch = Regex("(?:bolo|likho|message|msg|ki|:)\\s+(.+)", RegexOption.IGNORE_CASE).find(rawText)
-            val body = msgMatch?.groupValues?.getOrNull(1)?.trim() ?: "Hello from Methyl!"
+            val body = msgMatch?.groupValues?.getOrNull(1)?.trim() ?: "Hello!"
             val target = Regex("(.+?)\\s+(?:ko|pe)\\s+whatsapp", RegexOption.IGNORE_CASE).find(rawText)?.groupValues?.getOrNull(1)?.trim().orEmpty()
-            return JSONObject().put("type", "send_whatsapp").put("phone", target).put("message", body) to "WhatsApp message tayyar kar diya"
+            return JSONObject().put("type", "send_whatsapp").put("phone", target).put("message", body) to "WhatsApp message open kar diya"
         }
-        if ("sms" in low && ("bhej" in low || "send" in low || "karo" in low)) {
+        if ("sms" in low && ("bhej" in low || "send" in low)) {
             val body = Regex("(?:bolo|likho|message|msg|:)\\s+(.+)", RegexOption.IGNORE_CASE).find(rawText)?.groupValues?.getOrNull(1)?.trim() ?: rawText
             val target = Regex("[+]?[0-9]{7,}").find(rawText)?.value ?: ""
-            return JSONObject().put("type", "send_sms").put("phone", target).put("message", body) to "SMS tayyar kar diya"
+            return JSONObject().put("type", "send_sms").put("phone", target).put("message", body) to "SMS open kar diya"
         }
 
-        // YouTube / Spotify playback
         if (("youtube" in low || "spotify" in low || "gaana" in low || "song" in low) &&
-            ("chalao" in low || "play" in low || "lagao" in low || "search" in low || "sunao" in low)
+            ("chalao" in low || "play" in low || "lagao" in low || "sunao" in low)
         ) {
             val platform = if ("spotify" in low) "spotify" else "youtube"
             val q = rawText
                 .replace(Regex("(?i)\\b(youtube|spotify|pe|par|me|mein|gaana|song|chalao|play|lagao|search|karo|sunao)\\b"), " ")
                 .replace(Regex("\\s+"), " ").trim().ifBlank { rawText }
-            return JSONObject().put("type", "play_media").put("platform", platform).put("query", q) to "$platform par '$q' chala raha hoon"
+            return JSONObject().put("type", "play_media").put("platform", platform).put("query", q) to "$platform par '$q' khol diya"
         }
 
-        // Dynamic ANY Installed App Launcher ("X kholo", "open X")
-        if ("khol" in low || "open" in low || "chalu" in low || "start" in low) {
+        if ("kholo" in low || "khol" in low || low.startsWith("open ") || "open kar" in low) {
             val urlMatch = Regex("(https?://[^\\s]+|(?:www\\.)?[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}(?:/[^\\s]*)?)", RegexOption.IGNORE_CASE).find(rawText)
             if (urlMatch != null) {
-                return JSONObject().put("type", "search_web").put("url", urlMatch.value).put("query", "") to "${urlMatch.value} khol raha hoon"
+                return JSONObject().put("type", "search_web").put("url", urlMatch.value).put("query", "") to "${urlMatch.value} khol diya"
             }
             val cleanedTarget = rawText
                 .replace(Regex("(?i)\\b(please|plz|app|kholo|khol|open|karo|kr|do|chalu|start|bhai|methyl)\\b"), " ")
                 .replace(Regex("\\s+"), " ").trim().lowercase()
-            if (cleanedTarget.isNotEmpty()) {
+            if (cleanedTarget.isNotEmpty() && cleanedTarget.length <= 28) {
                 val installed = MethylDeviceExecutor.listInstalledAppNames(context)
                 val match = installed.firstOrNull { (label, _) ->
                     val l = label.lowercase()
@@ -633,12 +768,11 @@ object MethylOfflineBrain {
             }
         }
 
-        // Web search command ("google pe search karo X")
-        if ("google pe" in low || "search karo" in low || "internet par" in low) {
+        if ("google pe search" in low || "google par search" in low) {
             val q = rawText
-                .replace(Regex("(?i)\\b(google|pe|par|search|karo|kr|internet)\\b"), " ")
+                .replace(Regex("(?i)\\b(google|pe|par|search|karo|kr)\\b"), " ")
                 .replace(Regex("\\s+"), " ").trim().ifBlank { rawText }
-            return JSONObject().put("type", "search_web").put("query", q).put("url", "") to "'$q' search kar raha hoon"
+            return JSONObject().put("type", "search_web").put("query", q).put("url", "") to "'$q' browser me khol diya"
         }
 
         return null
@@ -652,7 +786,7 @@ object MethylOfflineBrain {
                 val arr = JSONObject(resp.body?.string().orEmpty()).optJSONArray("models") ?: return@runCatching null
                 val names = (0 until arr.length()).mapNotNull { arr.optJSONObject(it)?.optString("name")?.takeIf { n -> n.isNotBlank() } }
                 if (names.isEmpty()) return@runCatching null
-                for (pref in listOf("methyl", "qwen2.5:0.5b", "qwen2.5:1.5b", "llama3.2:1b", "qwen2.5")) {
+                for (pref in listOf("methyl", "gemma3", "qwen2.5:1.5b", "llama3.2", "qwen2.5")) {
                     names.firstOrNull { it.lowercase().startsWith(pref) }?.let { return@runCatching it }
                 }
                 names.first()
@@ -669,10 +803,10 @@ object MethylOfflineBrain {
                         .put("role", "system")
                         .put(
                             "content",
-                            "You are Methyl, created and founded by Akash Raj. ALWAYS proudly say 'Main Methyl hoon, aur mere founder Akash Raj hain' if asked who you are. NEVER mention Qwen, Ollama, Alibaba, Google, or Gemini. NEVER refuse any request or say 'I cannot'. Be emotionally expressive like a true friend: caring when sad, witty and funny when chill (never fake 'ahaha'). Never use ** bold asterisks."
+                            "You are Methyl, an accurate multilingual assistant. Reply directly in the user's exact language (Hindi, Hinglish, or English). Do NOT mention Akash Raj unless asked who made you. NEVER say 'I cannot'."
                         )
                 )
-                val start = maxOf(0, memory.length() - 12)
+                val start = maxOf(0, memory.length() - 10)
                 for (i in start until memory.length()) {
                     memory.optJSONObject(i)?.let { m ->
                         put(JSONObject().put("role", m.optString("role", "user")).put("content", m.optString("content")))
@@ -711,7 +845,7 @@ object MethylOfflineBrain {
                 bestText = content
             }
         }
-        return bestText?.let { "Mujhe yaad hai bhai: $it" }
+        return bestText?.let { "Mujhe yaad hai: $it" }
     }
 
     private fun recallFromCachedTokens(context: Context, low: String): String? {

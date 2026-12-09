@@ -2056,9 +2056,15 @@ HTML_PAGE = """<!DOCTYPE html>
       pendingAttachments = [];
       renderPendingBar();
 
+      if (typeof window.MethylNative !== "undefined") {
+        const heroEl = document.getElementById("welcomeHero");
+        if (heroEl) heroEl.style.display = "none";
+      }
       appendMessageBubble("user", text, "just now", attached);
 
       if (typeof window.MethylNative !== "undefined") {
+        const fromVoice = !!window.methylNextInputFromVoice;
+        window.methylNextInputFromVoice = false;
         try {
           if (typeof window.MethylNative.requestOfflineReply === "function") {
             const offlineThinking = appendThinkingBubble();
@@ -2067,24 +2073,29 @@ HTML_PAGE = """<!DOCTYPE html>
               stopJobWatchers();
               document.getElementById("startBtn").disabled = false;
               const targetBubble = offlineThinking || currentStreamingBubble;
+              const cleanReply = String(replyText || "Done.").replace(/\\\\n/g, "\\n").trim();
               if (targetBubble) {
                 const thinking = targetBubble.querySelector(".thinking-row");
                 if (thinking) thinking.style.display = "none";
                 const aiBox = targetBubble.querySelector(".ai-content");
                 if (aiBox && typeof renderFormattedReply === "function") {
-                  renderFormattedReply(replyText || "Done.", aiBox);
+                  renderFormattedReply(cleanReply, aiBox);
                 } else if (aiBox) {
-                  aiBox.textContent = replyText || "Done.";
+                  aiBox.textContent = cleanReply;
                 }
-              } else if (replyText) {
-                appendMessageBubble("assistant", replyText, "local", []);
+              } else if (cleanReply) {
+                appendMessageBubble("assistant", cleanReply, "local", []);
               }
               currentStreamingBubble = null;
               if (typeof window.MethylNative.syncDataNow === "function" && navigator.onLine !== false) {
                 try { window.MethylNative.syncDataNow(); } catch (_se) {}
               }
             };
-            window.MethylNative.requestOfflineReply(text);
+            if (typeof window.MethylNative.requestOfflineReplyWithMode === "function") {
+              window.MethylNative.requestOfflineReplyWithMode(text, fromVoice);
+            } else {
+              window.MethylNative.requestOfflineReply(text);
+            }
             return;
           }
           const offlineReply = window.MethylNative.handleOfflinePrompt(text);
@@ -2197,8 +2208,14 @@ HTML_PAGE = """<!DOCTYPE html>
       if (!ta || !spokenText) return;
       ta.value = spokenText;
       autoGrow(ta);
+      window.methylNextInputFromVoice = true;
       sendMessage();
     };
+
+    if (typeof window.MethylNative !== "undefined") {
+      const heroEl = document.getElementById("welcomeHero");
+      if (heroEl) heroEl.style.display = "none";
+    }
 
     initAccountSession();
   </script>
@@ -2302,11 +2319,12 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
                 project_dir = STORAGE.files_dir(user_id, chat_id)
             else:
                 handled_llm = False
-                fast_api = FastGeminiApiClient(on_stream_fn=on_stream)
-                if fast_api.enabled:
+                ollama = OllamaClient(on_stream_fn=on_stream)
+                if ollama.enabled:
                     try:
+                        log(f"[LOCAL AI] Responding locally using model '{ollama.resolve_model()}'...")
                         workflow = CodeGenerationWorkflow(
-                            client=fast_api,  # type: ignore[arg-type]
+                            client=ollama,  # type: ignore[arg-type]
                             config=WorkflowConfig(),
                             log_fn=log,
                             on_project_dir=set_project_dir,
@@ -2323,48 +2341,20 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
                             on_attachments(workflow.last_output_attachments)
                         project_dir = STORAGE.files_dir(user_id, chat_id)
                         handled_llm = True
-                    except Exception as api_exc:
-                        log(f"[FAST API WARN] {api_exc}, trying Ollama/Chromium...")
+                    except Exception as ol_exc:
+                        log(f"[LOCAL AI WARN] {ol_exc}")
 
                 if not handled_llm:
-                    ollama = OllamaClient(on_stream_fn=on_stream)
-                    if ollama.enabled:
-                        try:
-                            log(f"[OLLAMA] Responding locally using model '{ollama.resolve_model()}'...")
-                            workflow = CodeGenerationWorkflow(
-                                client=ollama,  # type: ignore[arg-type]
-                                config=WorkflowConfig(),
-                                log_fn=log,
-                                on_project_dir=set_project_dir,
-                            )
-                            reply_text, _ = workflow.run_chat_turn(
-                                user_id=user_id,
-                                chat_id=chat_id,
-                                user_message=req.prompt,
-                                storage=STORAGE,
-                                github_sync=GITHUB_SYNC,
-                                attachment_names=req.attachments,
-                            )
-                            if workflow.last_output_attachments:
-                                on_attachments(workflow.last_output_attachments)
-                            project_dir = STORAGE.files_dir(user_id, chat_id)
-                            handled_llm = True
-                        except Exception as ol_exc:
-                            log(f"[OLLAMA WARN] {ol_exc}, falling back to Chromium...")
-
-                if not handled_llm:
-                    reply_text, _ = BROWSER_WORKER.run_chat_turn(
-                        user_id=user_id,
-                        chat_id=chat_id,
-                        user_message=req.prompt,
-                        storage=STORAGE,
-                        github_sync=GITHUB_SYNC,
-                        log_fn=log,
-                        on_project_dir=set_project_dir,
-                        on_stream_fn=on_stream,
-                        attachment_names=req.attachments,
-                        on_attachments=on_attachments,
+                    recall = STORAGE.recall_tokens(user_id, req.prompt)
+                    recalled_txt = str(recall.get("composed") or "").strip() if isinstance(recall, dict) else ""
+                    reply_text = recalled_txt or (
+                        "Local AI ready mode me hai — Android app ke andar bundled on-device Methyl brain bina internet ke bhi poora jawab deta hai."
                     )
+                    STORAGE.append_message(user_id, chat_id, role="user", content=req.prompt)
+                    STORAGE.append_message(user_id, chat_id, role="assistant", content=reply_text)
+                    STORAGE.learn_tokens(user_id, req.prompt, reply_text)
+                    if GITHUB_SYNC.enabled:
+                        GITHUB_SYNC.sync_chat_async(STORAGE, user_id, chat_id)
                     project_dir = STORAGE.files_dir(user_id, chat_id)
         elif req.mode in ("browser_fast", "browser_persistent", "browser_cdp"):
             project_dir = BROWSER_WORKER.run_project(
@@ -2675,8 +2665,8 @@ def sync_phone_data(
     }
 
 
-APP_LATEST_VERSION_CODE = int(os.environ.get("METHYL_APK_VERSION_CODE", "2"))
-APP_LATEST_VERSION_NAME = os.environ.get("METHYL_APK_VERSION_NAME", "2.0").strip() or "2.0"
+APP_LATEST_VERSION_CODE = int(os.environ.get("METHYL_APK_VERSION_CODE", "3"))
+APP_LATEST_VERSION_NAME = os.environ.get("METHYL_APK_VERSION_NAME", "3.0").strip() or "3.0"
 APP_APK_LOCAL_PATH = Path(__file__).resolve().parent / "android_app" / "app" / "build" / "outputs" / "apk" / "debug" / "Methyl.apk"
 
 

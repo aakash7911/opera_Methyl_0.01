@@ -29,7 +29,13 @@ class MethylVoiceController(
     fun speak(text: String) {
         val clean = text.trim()
         if (clean.isEmpty() || !ttsReady) return
+        val hasDevanagari = clean.any { it in '\u0900'..'\u097F' }
+        tts?.setLanguage(if (hasDevanagari) Locale("hi", "IN") else Locale("en", "IN"))
         tts?.speak(clean, TextToSpeech.QUEUE_FLUSH, null, "methyl_reply")
+    }
+
+    fun stopSpeaking() {
+        runCatching { tts?.stop() }
     }
 
     fun startListening() {
