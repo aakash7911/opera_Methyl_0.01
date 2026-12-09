@@ -162,6 +162,18 @@ class MethylApiClient(private var baseUrl: String) {
         }.getOrNull()
     }
 
+    suspend fun fetchOfflinePack(token: String, userId: String): JSONObject? = withContext(Dispatchers.IO) {
+        val url = "${baseUrl.trimEnd('/')}/api/phone/offline-pack?token=${URLEncoder.encode(token, "UTF-8")}&user_id=${URLEncoder.encode(userId, "UTF-8")}"
+        val req = Request.Builder().url(url).get().build()
+        runCatching {
+            client.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching null
+                val raw = resp.body?.string().orEmpty()
+                if (raw.isNotBlank()) JSONObject(raw) else null
+            }
+        }.getOrNull()
+    }
+
     suspend fun ackSchedule(token: String, userId: String, ackObj: JSONObject) = withContext(Dispatchers.IO) {
         val bodyObj = JSONObject(ackObj.toString()).apply {
             put("token", token)

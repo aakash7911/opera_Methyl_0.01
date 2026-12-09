@@ -2,23 +2,28 @@ package com.methyl.assistant
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.AlarmManager
 import android.app.AlertDialog
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
-import android.view.inputmethod.EditorInfo
+import android.webkit.JavascriptInterface
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
 import android.widget.EditText
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -29,6 +34,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.methyl.assistant.network.MethylApiClient
+import com.methyl.assistant.offline.MethylOfflineBrain
 import com.methyl.assistant.scheduler.MethylScheduleStore
 import com.methyl.assistant.service.MethylAccessibilityService
 import com.methyl.assistant.voice.MethylVoiceController
@@ -41,23 +47,29 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var statusBadge: TextView
-    private lateinit var commandInput: EditText
+    private lateinit var btnPerms: Button
     private lateinit var apiClient: MethylApiClient
     private lateinit var voiceController: MethylVoiceController
 
     private var fileUploadCallback: ValueCallback<Array<Uri>>? = null
     private var currentJwtToken: String = ""
     private var currentUserId: String = "default"
+    private var promptedPermsThisSession: Boolean = false
 
     private val prefs by lazy { getSharedPreferences("methyl_prefs", MODE_PRIVATE) }
 
-    private val micPermissionLauncher = registerForActivityResult(
+    private val runtimePermsLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
-    ) { granted ->
-        if (granted[Manifest.permission.RECORD_AUDIO] == true) {
-            voiceController.startListening()
-        } else {
-            Toast.makeText(this, "Mic permission chahiye voice command ke liye.", Toast.LENGTH_SHORT).show()
+    ) { results ->
+        updatePermissionSummary()
+        val micGranted = results[Manifest.permission.RECORD_AUDIO] == true ||
+            hasPermission(Manifest.permission.RECORD_AUDIO)
+        if (!micGranted) {
+            Toast.makeText(this, "Mic permission deny hui — voice ke liye Allow karein.", Toast.LENGTH_SHORT).show()
+        }
+        // Re-open wizard if Accessibility or Exact Alarms are still missing
+        if (!MethylAccessibilityService.isEnabled()) {
+            showPermissionPopupWizard()
         }
     }
 
@@ -67,6 +79,33 @@ class MainActivity : AppCompatActivity() {
         val cb = fileUploadCallback
         fileUploadCallback = null
         if (uri != null) cb?.onReceiveValue(arrayOf(uri)) else cb?.onReceiveValue(null)
+    }
+
+    inner class MethylNativeBridge {
+        @JavascriptInterface
+        fun startVoice() {
+            runOnUiThread {
+                syncJwtFromWebView()
+                if (hasPermission(Manifest.permission.RECORD_AUDIO)) {
+                    voiceController.startListening()
+                } else {
+                    requestRuntimePermissionPopups()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun handleOfflinePrompt(text: String): String {
+            val olUrl = prefs.getString("ollama_url", "http://127.0.0.1:11434").orEmpty()
+            val reply = MethylOfflineBrain.handleOfflinePrompt(this@MainActivity, text, olUrl)
+            voiceController.speak(reply)
+            return reply
+        }
+
+        @JavascriptInterface
+        fun openPermissions() {
+            runOnUiThread { showPermissionPopupWizard() }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -90,7 +129,7 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.methylWebView)
         webView.setBackgroundColor(Color.parseColor("#080514"))
         statusBadge = findViewById(R.id.statusBadge)
-        commandInput = findViewById(R.id.voicePreviewInput)
+        btnPerms = findViewById(R.id.btnEnableControl)
 
         val savedServer = prefs.getString("server_url", getString(R.string.default_server_url)).orEmpty()
         apiClient = MethylApiClient(savedServer)
@@ -99,12 +138,13 @@ class MainActivity : AppCompatActivity() {
             context = this,
             onResult = { spoken ->
                 runOnUiThread {
-                    commandInput.setText(spoken)
-                    executeVoiceOrTextCommand(spoken)
+                    val escaped = JSONObject.quote(spoken)
+                    webView.evaluateJavascript("window.onMethylVoiceText && window.onMethylVoiceText($escaped);", null)
+                    updatePermissionSummary("Voice: $spoken")
                 }
             },
             onState = { stateText ->
-                runOnUiThread { updateStatusBadge(stateText) }
+                runOnUiThread { updatePermissionSummary(stateText) }
             }
         )
 
@@ -121,12 +161,19 @@ class MainActivity : AppCompatActivity() {
             allowFileAccess = true
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         }
+        webView.addJavascriptInterface(MethylNativeBridge(), "MethylNative")
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = false
 
             override fun onPageFinished(view: WebView?, loadedUrl: String?) {
                 super.onPageFinished(view, loadedUrl)
                 syncJwtFromWebView()
+            }
+
+            override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
+                if (request?.isForMainFrame == true) {
+                    view?.loadDataWithBaseURL("https://methyl.offline/", offlineFallbackHtml(), "text/html", "UTF-8", null)
+                }
             }
         }
         webView.webChromeClient = object : WebChromeClient() {
@@ -145,60 +192,120 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupControls() {
-        findViewById<Button>(R.id.btnEnableControl).setOnClickListener {
-            if (MethylAccessibilityService.isEnabled()) {
-                Toast.makeText(this, "Methyl Phone Control already ON hai ✓", Toast.LENGTH_SHORT).show()
-            } else {
-                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            }
-        }
+        btnPerms.setOnClickListener { showPermissionPopupWizard() }
 
         findViewById<Button>(R.id.btnServerConfig).setOnClickListener {
-            val input = EditText(this).apply { setText(apiClient.getBaseUrl()) }
+            val wrap = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(44, 24, 44, 8)
+            }
+            val serverLabel = TextView(this).apply { text = "Methyl Server URL (Render / Local PC):" }
+            val serverInput = EditText(this).apply { setText(apiClient.getBaseUrl()) }
+            val ollamaLabel = TextView(this).apply {
+                text = "Local Ollama URL (Offline / Termux / Wi-Fi):"
+                setPadding(0, 20, 0, 0)
+            }
+            val ollamaInput = EditText(this).apply {
+                setText(prefs.getString("ollama_url", "http://127.0.0.1:11434"))
+            }
+            wrap.addView(serverLabel)
+            wrap.addView(serverInput)
+            wrap.addView(ollamaLabel)
+            wrap.addView(ollamaInput)
+
             AlertDialog.Builder(this)
-                .setTitle("Methyl Server URL")
-                .setMessage("Apna Render / local backend URL daalein:")
-                .setView(input)
+                .setTitle("Server & Local Ollama Setup")
+                .setView(wrap)
                 .setPositiveButton("Save") { _, _ ->
-                    val nextUrl = input.text.toString().trim().ifEmpty { getString(R.string.default_server_url) }
-                    prefs.edit().putString("server_url", nextUrl).apply()
+                    val nextUrl = serverInput.text.toString().trim().ifEmpty { getString(R.string.default_server_url) }
+                    val nextOllama = ollamaInput.text.toString().trim().ifEmpty { "http://127.0.0.1:11434" }
+                    prefs.edit().putString("server_url", nextUrl).putString("ollama_url", nextOllama).apply()
                     apiClient.setBaseUrl(nextUrl)
                     webView.loadUrl(nextUrl)
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
         }
+    }
 
-        findViewById<Button>(R.id.btnRunCommand).setOnClickListener {
-            val cmd = commandInput.text.toString().trim()
-            if (cmd.isNotEmpty()) executeVoiceOrTextCommand(cmd)
-        }
+    private fun hasPermission(perm: String): Boolean =
+        ContextCompat.checkSelfPermission(this, perm) == PackageManager.PERMISSION_GRANTED
 
-        commandInput.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEND) {
-                val cmd = commandInput.text.toString().trim()
-                if (cmd.isNotEmpty()) executeVoiceOrTextCommand(cmd)
-                true
-            } else false
-        }
-
-        findViewById<Button>(R.id.btnSpeak).setOnClickListener {
-            syncJwtFromWebView()
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                voiceController.startListening()
-            } else {
-                val perms = ArrayList<String>().apply {
-                    add(Manifest.permission.RECORD_AUDIO)
-                    add(Manifest.permission.CALL_PHONE)
-                    add(Manifest.permission.READ_CONTACTS)
-                    add(Manifest.permission.READ_PHONE_STATE)
-                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-                        add(Manifest.permission.ANSWER_PHONE_CALLS)
-                    }
-                }
-                micPermissionLauncher.launch(perms.toTypedArray())
+    private fun allRuntimePermissionsList(): Array<String> {
+        val list = ArrayList<String>().apply {
+            add(Manifest.permission.RECORD_AUDIO)
+            add(Manifest.permission.CALL_PHONE)
+            add(Manifest.permission.READ_CONTACTS)
+            add(Manifest.permission.READ_PHONE_STATE)
+            add(Manifest.permission.CAMERA)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                add(Manifest.permission.ANSWER_PHONE_CALLS)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                add(Manifest.permission.POST_NOTIFICATIONS)
             }
         }
+        return list.toTypedArray()
+    }
+
+    private fun countMissingRuntimePerms(): Int =
+        allRuntimePermissionsList().count { !hasPermission(it) }
+
+    private fun hasExactAlarmPerm(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
+        val am = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        return am.canScheduleExactAlarms()
+    }
+
+    private fun requestRuntimePermissionPopups() {
+        runtimePermsLauncher.launch(allRuntimePermissionsList())
+    }
+
+    private fun showPermissionPopupWizard() {
+        val runtimeOk = countMissingRuntimePerms() == 0
+        val accOk = MethylAccessibilityService.isEnabled()
+        val alarmOk = hasExactAlarmPerm()
+
+        val msg = buildString {
+            appendLine(if (runtimeOk) "✅ Mic, Call, Contacts, Camera: Allowed" else "❌ Mic, Call, Contacts, Camera: Popup se Allow karein")
+            appendLine(if (accOk) "✅ Phone Control (Accessibility): ON" else "❌ Phone Control (Accessibility): Settings me ON karein")
+            appendLine(if (alarmOk) "✅ Offline Scheduled Alarms: Allowed" else "❌ Offline Scheduled Alarms: Allow karein")
+            if (!accOk) {
+                appendLine("\nNote: Phone ko tap/scroll/control karne ke liye 'Settings → Accessibility → Methyl Phone Control' ON karna zaroori hai.")
+            }
+        }
+
+        val builder = AlertDialog.Builder(this)
+            .setTitle("🛡 Methyl Phone Permissions")
+            .setMessage(msg.trim())
+
+        if (!runtimeOk) {
+            builder.setPositiveButton("Allow Mic & Call Popups") { _, _ ->
+                requestRuntimePermissionPopups()
+            }
+        } else if (!accOk) {
+            builder.setPositiveButton("Open Phone Control ON") { _, _ ->
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+        } else if (!alarmOk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            builder.setPositiveButton("Allow Exact Alarms") { _, _ ->
+                startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+            }
+        } else {
+            builder.setPositiveButton("Sab Ready Hai ✓", null)
+        }
+
+        if (!runtimeOk && !accOk) {
+            builder.setNeutralButton("Accessibility Settings") { _, _ ->
+                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            }
+        } else if (accOk && !alarmOk && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            builder.setNeutralButton("Allow Exact Alarms") { _, _ ->
+                startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM))
+            }
+        }
+        builder.setNegativeButton("Close", null)
+        builder.show()
     }
 
     private fun syncJwtFromWebView() {
@@ -216,49 +323,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun executeVoiceOrTextCommand(command: String) {
-        syncJwtFromWebView()
-        val accService = MethylAccessibilityService.current()
-        val screenCtx = accService?.extractScreenContext() ?: JSONObject()
-
-        updateStatusBadge("Planning: $command")
-        lifecycleScope.launch {
-            runCatching {
-                apiClient.sendPhoneCommand(currentJwtToken, currentUserId, command, screenCtx)
-            }.onSuccess { res ->
-                // Save scheduled task / incoming call rule into offline local phone storage immediately
-                res.scheduledTask?.let { MethylScheduleStore.upsertTaskAndArm(this@MainActivity, it) }
-                res.callRule?.let { MethylScheduleStore.saveCallRule(this@MainActivity, it) }
-                if (res.speak.isNotBlank()) {
-                    voiceController.speak(res.speak)
-                    updateStatusBadge(res.speak)
-                }
-                if (res.actions.isNotEmpty()) {
-                    if (accService == null) {
-                        Toast.makeText(
-                            this@MainActivity,
-                            "Phone actions chalane ke liye 'Phone Access' button se Accessibility ON karein.",
-                            Toast.LENGTH_LONG
-                        ).show()
-                        return@onSuccess
-                    }
-                    if (res.requiresConfirm) {
-                        AlertDialog.Builder(this@MainActivity)
-                            .setTitle("Confirm Action")
-                            .setMessage("Kya main yeh action chalau?\n$command")
-                            .setPositiveButton("Haan, Chalao") { _, _ -> accService.executeActions(res.actions) }
-                            .setNegativeButton("Cancel", null)
-                            .show()
-                    } else {
-                        accService.executeActions(res.actions)
-                    }
-                }
-            }.onFailure { err ->
-                updateStatusBadge("Error: ${err.message}")
-            }
-        }
-    }
-
     private fun startRemotePollingLoop() {
         lifecycleScope.launch {
             var tick = 0
@@ -269,14 +333,15 @@ class MainActivity : AppCompatActivity() {
                     if (currentUserId.isBlank()) continue
                 }
 
-                // Periodically sync GitHub schedules into offline AlarmManager + flush offline acks
+                // Sync GitHub schedules + TokenBrain offline pack every 10s
                 if (tick % 4 == 0) {
                     val offlineAcks = MethylScheduleStore.popPendingAcks(this@MainActivity)
                     for (ack in offlineAcks) {
                         apiClient.ackSchedule(currentJwtToken, currentUserId, ack)
                     }
-                    apiClient.fetchSchedules(currentJwtToken, currentUserId)?.let { doc ->
-                        MethylScheduleStore.syncFromServerDoc(this@MainActivity, doc)
+                    apiClient.fetchOfflinePack(currentJwtToken, currentUserId)?.let { pack ->
+                        pack.optJSONObject("schedules")?.let { MethylScheduleStore.syncFromServerDoc(this@MainActivity, it) }
+                        pack.optJSONObject("token_brain")?.let { MethylOfflineBrain.saveTokenBrain(this@MainActivity, it) }
                     }
                 }
                 tick += 1
@@ -300,17 +365,53 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateStatusBadge(note: String? = null) {
-        val enabled = MethylAccessibilityService.isEnabled()
-        val base = if (enabled) "● Phone ON" else "● Phone OFF"
-        statusBadge.setTextColor(Color.parseColor(if (enabled) "#34D399" else "#FBBF24"))
+    private fun updatePermissionSummary(note: String? = null) {
+        val accOk = MethylAccessibilityService.isEnabled()
+        val runtimeOk = countMissingRuntimePerms() == 0
+        val alarmOk = hasExactAlarmPerm()
+        val readyCount = (if (runtimeOk) 1 else 0) + (if (accOk) 1 else 0) + (if (alarmOk) 1 else 0)
+
+        btnPerms.text = if (readyCount == 3) "🛡 Ready ✓" else "🛡 Perms ($readyCount/3)"
+        val base = if (accOk) "● Phone ON" else "● Phone OFF"
+        statusBadge.setTextColor(Color.parseColor(if (accOk) "#34D399" else "#FBBF24"))
         statusBadge.text = if (note.isNullOrBlank()) base else "$base • $note"
     }
 
+    private fun offlineFallbackHtml(): String = """
+        <!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>
+        body{margin:0;background:#080514;color:#f1f5f9;font-family:sans-serif;display:flex;flex-direction:column;height:100vh}
+        .head{padding:14px;background:#130d26;border-bottom:1px solid #472a85;font-weight:700;color:#38bdf8}
+        .log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+        .msg{padding:10px 13px;border-radius:12px;max-width:85%;font-size:14px;line-height:1.45}
+        .u{align-self:flex-end;background:#6d28d9}
+        .a{align-self:flex-start;background:#191136;border:1px solid #3b2a6e}
+        .bar{display:flex;gap:8px;padding:10px;background:#130d26;border-top:1px solid #472a85}
+        input{flex:1;background:#0b071a;border:1px solid #472a85;border-radius:12px;color:#fff;padding:10px;font-size:14px}
+        button{border:none;border-radius:12px;padding:10px 14px;color:#fff;font-weight:700;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899)}
+        </style></head><body>
+        <div class="head">Methyl Offline Mode (No Internet • Local Phone + Ollama + TokenBrain)</div>
+        <div id="log" class="log"><div class="msg a">Internet band hai, lekin offline Phone Control, saved schedules aur local TokenBrain ready hai! Neeche bolein ya likhein.</div></div>
+        <div class="bar">
+          <button onclick="MethylNative.startVoice()">🎤</button>
+          <input id="inp" placeholder="Bolein: 'Torch on', 'WhatsApp kholo'..." />
+          <button onclick="sendOff()">Send</button>
+        </div>
+        <script>
+        function add(cls,t){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;document.getElementById('log').appendChild(d);}
+        function sendOff(){var el=document.getElementById('inp');var t=el.value.trim();if(!t)return;el.value='';add('u',t);add('a',MethylNative.handleOfflinePrompt(t));}
+        window.onMethylVoiceText=function(s){document.getElementById('inp').value=s;sendOff();};
+        </script></body></html>
+    """.trimIndent()
+
     override fun onResume() {
         super.onResume()
-        updateStatusBadge()
+        updatePermissionSummary()
         syncJwtFromWebView()
+        if (!promptedPermsThisSession && (countMissingRuntimePerms() > 0 || !MethylAccessibilityService.isEnabled())) {
+            promptedPermsThisSession = true
+            showPermissionPopupWizard()
+        }
     }
 
     override fun onDestroy() {

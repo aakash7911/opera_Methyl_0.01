@@ -6,7 +6,7 @@
     android:background="@color/methyl_bg"
     android:orientation="vertical">
 
-    <!-- Top Compact Phone Control Strip -->
+    <!-- Single Compact Top Strip: Live Status + Permission Wizard + Server/Ollama Settings -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -40,9 +40,9 @@
             android:background="@drawable/bg_btn_outline"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="11dp"
             android:singleLine="true"
-            android:text="⚙ Access"
+            android:text="🛡 Perms"
             android:textAllCaps="false"
             android:textColor="@color/methyl_text"
             android:textSize="11sp"
@@ -55,79 +55,19 @@
             android:background="@drawable/bg_btn_outline"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="11dp"
             android:singleLine="true"
-            android:text="🌐 Server"
+            android:text="⚙ Server"
             android:textAllCaps="false"
             android:textColor="@color/methyl_text"
             android:textSize="11sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Full Methyl Web App (Chat, QR Account, Studio, Token Brain) -->
+    <!-- Single Unified Methyl Workspace (One Composer Only — No Duplicate Bottom Bar) -->
     <WebView
         android:id="@+id/methylWebView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
-
-    <!-- Bottom Voice Phone-Control Dock -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="10dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginBottom="8dp"
-        android:background="@drawable/bg_methyl_bar"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="7dp">
-
-        <EditText
-            android:id="@+id/voicePreviewInput"
-            android:layout_width="0dp"
-            android:layout_height="38dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_methyl_input"
-            android:hint="Voice cmd: 'WhatsApp kholo'..."
-            android:imeOptions="actionSend"
-            android:inputType="text"
-            android:paddingHorizontal="11dp"
-            android:singleLine="true"
-            android:textColor="@color/methyl_text"
-            android:textColorHint="#94A3B8"
-            android:textSize="12.5sp" />
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnRunCommand"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_btn_violet"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:paddingHorizontal="13dp"
-            android:singleLine="true"
-            android:text="Run"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnSpeak"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:background="@drawable/bg_btn_grad"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
-            android:paddingHorizontal="14dp"
-            android:singleLine="true"
-            android:text="🎤 Bolo"
-            android:textAllCaps="false"
-            android:textColor="#FFFFFF"
-            android:textSize="12.5sp"
-            android:textStyle="bold" />
-    </LinearLayout>
 </LinearLayout>

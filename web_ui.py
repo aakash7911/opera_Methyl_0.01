@@ -41,6 +41,7 @@ from config import WorkflowConfig
 from document_utils import guess_mime_type
 from fast_api_client import FastGeminiApiClient, load_runtime_api_key
 from github_sync import GitHubRepoSync
+from ollama_client import OllamaClient
 from phone_agent import (
     PhoneDeviceHub,
     build_phone_control_prompt,
@@ -1041,6 +1042,7 @@ HTML_PAGE = """<!DOCTYPE html>
               onchange="handleFileSelect(this.files)"
             />
             <button class="attach-btn" onclick="document.getElementById('fileInput').click()" title="Attach Photo, PDF, Word, or Code file">+</button>
+            <button id="micBtn" class="attach-btn" onclick="startVoiceControl()" title="Voice Command &amp; Chat">🎤</button>
             <textarea
               id="prompt"
               rows="1"
@@ -2046,6 +2048,18 @@ HTML_PAGE = """<!DOCTYPE html>
       renderPendingBar();
 
       appendMessageBubble("user", text, "just now", attached);
+
+      if (typeof window.MethylNative !== "undefined" && typeof navigator !== "undefined" && navigator.onLine === false) {
+        try {
+          const offlineReply = window.MethylNative.handleOfflinePrompt(text);
+          if (offlineReply) {
+            appendMessageBubble("assistant", offlineReply, "offline", []);
+            document.getElementById("startBtn").disabled = false;
+            return;
+          }
+        } catch (_e) {}
+      }
+
       const thinkingRow = appendThinkingBubble();
       startWordStreamer(thinkingRow);
 
@@ -2097,6 +2111,40 @@ HTML_PAGE = """<!DOCTYPE html>
         console.error(err);
       }
     }
+
+    function startVoiceControl() {
+      if (typeof window.MethylNative !== "undefined" && typeof window.MethylNative.startVoice === "function") {
+        window.MethylNative.startVoice();
+        return;
+      }
+      const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Rec) {
+        alert("Voice input ke liye Android App ya Chrome browser use karein.");
+        return;
+      }
+      const btn = document.getElementById("micBtn");
+      const rec = new Rec();
+      rec.lang = "en-IN";
+      rec.interimResults = false;
+      btn.textContent = "⏺";
+      rec.onresult = (ev) => {
+        const spoken = (ev.results && ev.results[0] && ev.results[0][0]) ? ev.results[0][0].transcript : "";
+        if (spoken && spoken.trim()) {
+          window.onMethylVoiceText(spoken.trim());
+        }
+      };
+      rec.onend = () => { btn.textContent = "🎤"; };
+      rec.onerror = () => { btn.textContent = "🎤"; };
+      rec.start();
+    }
+
+    window.onMethylVoiceText = function(spokenText) {
+      const ta = document.getElementById("prompt");
+      if (!ta || !spokenText) return;
+      ta.value = spokenText;
+      autoGrow(ta);
+      sendMessage();
+    };
 
     initAccountSession();
   </script>
@@ -2199,6 +2247,7 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
                     GITHUB_SYNC.sync_chat_async(STORAGE, user_id, chat_id)
                 project_dir = STORAGE.files_dir(user_id, chat_id)
             else:
+                handled_llm = False
                 fast_api = FastGeminiApiClient(on_stream_fn=on_stream)
                 if fast_api.enabled:
                     try:
@@ -2219,10 +2268,37 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
                         if workflow.last_output_attachments:
                             on_attachments(workflow.last_output_attachments)
                         project_dir = STORAGE.files_dir(user_id, chat_id)
-                        fast_api = None  # mark handled
+                        handled_llm = True
                     except Exception as api_exc:
-                        log(f"[FAST API WARN] {api_exc}, falling back to Chromium...")
-                if fast_api is not None:
+                        log(f"[FAST API WARN] {api_exc}, trying Ollama/Chromium...")
+
+                if not handled_llm:
+                    ollama = OllamaClient(on_stream_fn=on_stream)
+                    if ollama.enabled:
+                        try:
+                            log(f"[OLLAMA] Responding locally using model '{ollama.resolve_model()}'...")
+                            workflow = CodeGenerationWorkflow(
+                                client=ollama,  # type: ignore[arg-type]
+                                config=WorkflowConfig(),
+                                log_fn=log,
+                                on_project_dir=set_project_dir,
+                            )
+                            reply_text, _ = workflow.run_chat_turn(
+                                user_id=user_id,
+                                chat_id=chat_id,
+                                user_message=req.prompt,
+                                storage=STORAGE,
+                                github_sync=GITHUB_SYNC,
+                                attachment_names=req.attachments,
+                            )
+                            if workflow.last_output_attachments:
+                                on_attachments(workflow.last_output_attachments)
+                            project_dir = STORAGE.files_dir(user_id, chat_id)
+                            handled_llm = True
+                        except Exception as ol_exc:
+                            log(f"[OLLAMA WARN] {ol_exc}, falling back to Chromium...")
+
+                if not handled_llm:
                     reply_text, _ = BROWSER_WORKER.run_chat_turn(
                         user_id=user_id,
                         chat_id=chat_id,
@@ -2440,6 +2516,33 @@ def list_phone_schedules(
         except Exception:
             pass
     return load_user_schedules(STORAGE, uid)
+
+
+@app.get("/api/phone/offline-pack")
+def get_phone_offline_pack(
+    token: str = Query(""),
+    user_id: str = Query("default"),
+    authorization: str = Header(""),
+) -> dict:
+    """Bundle schedules + learned TokenBrain JSON so Android app works offline with zero internet."""
+    uid = _resolve_phone_user_id(token, user_id, authorization)
+    if GITHUB_SYNC.enabled and not STORAGE.schedules_path(uid).is_file():
+        try:
+            GITHUB_SYNC.restore_user_data(STORAGE, uid)
+        except Exception:
+            pass
+    tb_data: dict = {}
+    tb_path = STORAGE.token_brain_path(uid)
+    if tb_path.is_file():
+        try:
+            tb_data = json.loads(tb_path.read_text(encoding="utf-8"))
+        except Exception:
+            tb_data = {}
+    return {
+        "user_id": uid,
+        "schedules": load_user_schedules(STORAGE, uid),
+        "token_brain": tb_data,
+    }
 
 
 @app.post("/api/phone/schedules/ack")

@@ -784,6 +784,51 @@ class TestWebUI(unittest.TestCase):
             finally:
                 web_ui.STORAGE = orig_storage
 
+    def test_ollama_client_offline_pack_and_single_voice_composer(self) -> None:
+        from ollama_client import OllamaClient
+
+        with tempfile.TemporaryDirectory() as tmp:
+            orig_storage = web_ui.STORAGE
+            web_ui.STORAGE = UserProjectStorage(root=Path(tmp))
+            try:
+                client = TestClient(web_ui.app)
+                sess = client.post("/api/account/session", json={}).json()
+                tok = sess["token"]
+                uid = sess["user_id"]
+
+                web_ui.STORAGE.learn_tokens(uid, "kese ho app", "Main mast hun aap batao")
+                pack = client.get(f"/api/phone/offline-pack?token={tok}").json()
+                self.assertEqual(pack["user_id"], uid)
+                self.assertIn("schedules", pack)
+                self.assertIn("kese", pack["token_brain"]["tokens"])
+
+                # Verify single unified composer has integrated micBtn
+                html = client.get("/").text
+                self.assertIn('id="micBtn"', html)
+                self.assertIn("startVoiceControl()", html)
+
+                # Verify OllamaClient streaming parser & chat mode routing
+                ol = OllamaClient(base_url="http://127.0.0.1:11434", model="methyl")
+                ol.list_models = lambda: ["methyl:latest", "qwen2.5:7b"]  # type: ignore[method-assign]
+                self.assertEqual(ol.resolve_model(), "methyl:latest")
+
+                chunks = [
+                    b'{"message":{"content":"Main Methyl"},"done":false}\n',
+                    b'{"message":{"content":" hoon bhai!"},"done":true}\n',
+                ]
+
+                class FakeResp(list):
+                    def __enter__(self):
+                        return self
+
+                    def __exit__(self, *a):
+                        return False
+
+                with mock.patch("ollama_client.urllib.request.urlopen", return_value=FakeResp(chunks)):
+                    self.assertEqual(ol.ask("kese ho"), "Main Methyl hoon bhai!")
+            finally:
+                web_ui.STORAGE = orig_storage
+
 
 if __name__ == "__main__":
     unittest.main()
