@@ -9,7 +9,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-TOKEN_RE = re.compile(r"[a-zA-Z0-9_\u0900-\u097f']+")
+TOKEN_RE = re.compile(
+    r"[\u4e00-\u9fff\u3040-\u30ff]|[\w\u0900-\u0d7f\u0e00-\u0e7f\u0600-\u06ff\u0400-\u04ff\u00c0-\u024f']+"
+)
 CODE_FENCE_RE = re.compile(r"```[\s\S]*?```", re.MULTILINE)
 FILE_MARKER_RE = re.compile(r"(?:^|\n)FILE:\s*[^\n]+")
 IMAGE_EDIT_RE = re.compile(r"IMAGE_EDIT:[\s\S]*$")

@@ -2665,8 +2665,8 @@ def sync_phone_data(
     }
 
 
-APP_LATEST_VERSION_CODE = int(os.environ.get("METHYL_APK_VERSION_CODE", "3"))
-APP_LATEST_VERSION_NAME = os.environ.get("METHYL_APK_VERSION_NAME", "3.0").strip() or "3.0"
+APP_LATEST_VERSION_CODE = int(os.environ.get("METHYL_APK_VERSION_CODE", "4"))
+APP_LATEST_VERSION_NAME = os.environ.get("METHYL_APK_VERSION_NAME", "4.0").strip() or "4.0"
 APP_APK_LOCAL_PATH = Path(__file__).resolve().parent / "android_app" / "app" / "build" / "outputs" / "apk" / "debug" / "Methyl.apk"
 
 

@@ -163,7 +163,8 @@ object MethylOfflineBrain {
         return listOf(
             "kon ho", "kaun ho", "who are you", "kisne banaya", "kisne bnaya",
             "founder", "creator", "tumhara naam", "aapka naam", "owner",
-            "tumko kisne", "tumhe kisne"
+            "tumko kisne", "tumhe kisne", "तुम कौन", "किसने बनाया",
+            "quién eres", "qui es-tu", "wer bist du", "你是谁", "あなたは誰"
         ).any { it in lowQ }
     }
 
@@ -175,7 +176,8 @@ object MethylOfflineBrain {
             "cannot access", "cannot control", "cannot perform", "as an ai",
             "just an ai", "language model", "text-based", "nahi kar sakta",
             "nahin kar sakta", "mere paas access nahi", "possible nahi hai",
-            "i apologize, but", "sorry, i can't", "sorry, i cannot"
+            "i apologize, but", "sorry, i can't", "sorry, i cannot",
+            "मैं नहीं कर सकता", "मैं नहीं कर सकती", "no puedo", "je ne peux pas", "ich kann nicht"
         )
         return triggers.any { it in low }
     }
@@ -291,18 +293,52 @@ object MethylOfflineBrain {
         }.getOrNull()
     }
 
+    private fun detectWikiLang(text: String): String {
+        for (ch in text) {
+            when (ch.code) {
+                in 0x0900..0x097F -> return "hi"
+                in 0x0980..0x09FF -> return "bn"
+                in 0x0A00..0x0A7F -> return "pa"
+                in 0x0A80..0x0AFF -> return "gu"
+                in 0x0B80..0x0BFF -> return "ta"
+                in 0x0C00..0x0C7F -> return "te"
+                in 0x0C80..0x0CFF -> return "kn"
+                in 0x0D00..0x0D7F -> return "ml"
+                in 0x0600..0x06FF -> return "ar"
+                in 0x0400..0x04FF -> return "ru"
+                in 0x0E00..0x0E7F -> return "th"
+                in 0x3040..0x30FF -> return "ja"
+                in 0xAC00..0xD7AF -> return "ko"
+                in 0x4E00..0x9FFF -> return "zh"
+            }
+        }
+        val low = " ${text.lowercase()} "
+        return when {
+            listOf(" qué ", " cómo ", " para ", " español", " quién ").any { it in low } -> "es"
+            listOf(" quel ", " comment ", " pour ", " français", " qui ").any { it in low } -> "fr"
+            listOf(" wie ", " was ", " deutsch", " warum ").any { it in low } -> "de"
+            else -> "en"
+        }
+    }
+
     private fun shouldSearchWebForQuestion(userText: String): Boolean {
         val low = userText.lowercase().trim()
-        if (low.length < 4) return false
-        val greetings = setOf("hi", "hello", "hey", "hlo", "oye", "namaste", "kese ho", "kaise ho", "how are you", "thanks", "thank you", "ok", "okay", "bye")
+        if (low.length < 3) return false
+        val greetings = setOf(
+            "hi", "hello", "hey", "hlo", "oye", "namaste", "नमस्ते", "salam", "hola", "bonjour",
+            "hallo", "ciao", "privet", "konnichiwa", "kese ho", "kaise ho", "how are you",
+            "thanks", "thank you", "ok", "okay", "bye", "धन्यवाद", "gracias", "merci"
+        )
         if (low in greetings || isAskedIdentity(low)) return false
         val triggers = listOf(
-            "?", "what", "who", "when", "where", "why", "how", "which", "search",
+            "?", "¿", "؟", "？", "what", "who", "when", "where", "why", "how", "which", "search",
             "kya", "kon", "kaun", "kab", "kaha", "kahan", "kyu", "kyon", "kaise", "kese",
+            "क्या", "कौन", "कब", "कहाँ", "क्यों", "कैसे", "बताओ",
             "batao", "btao", "samjhao", "price", "weather", "news", "score", "match",
             "capital", "prime minister", "president", "today", "aaj", "2025", "2026"
         )
-        return triggers.any { it in low } || low.split(Regex("\\s+")).size >= 4
+        val hasNonAsciiText = userText.any { it.code > 127 } && userText.length >= 4
+        return triggers.any { it in low } || hasNonAsciiText || low.split(Regex("\\s+")).size >= 3
     }
 
     private fun decodeHtmlEntities(s: String): String = s
@@ -340,19 +376,23 @@ object MethylOfflineBrain {
             }
         }
 
-        // 2. Wikipedia quick summary fallback if DDG yielded nothing
+        // 2. Multilingual Wikipedia quick summary fallback if DDG yielded nothing
         if (snippets.isEmpty()) {
-            runCatching {
-                val wikiUrl = "https://en.wikipedia.org/w/api.php?action=opensearch&search=$qEncoded&limit=2&namespace=0&format=json"
-                val req = Request.Builder().url(wikiUrl).get().build()
-                webClient.newCall(req).execute().use { resp ->
-                    if (resp.isSuccessful) {
-                        val arr = JSONArray(resp.body?.string().orEmpty())
-                        val descs = arr.optJSONArray(2)
-                        if (descs != null) {
-                            for (i in 0 until descs.length()) {
-                                val d = descs.optString(i).trim()
-                                if (d.isNotBlank()) snippets.add(d)
+            val wikiLang = detectWikiLang(userText)
+            for (lang in listOf(wikiLang, "en").distinct()) {
+                if (snippets.isNotEmpty()) break
+                runCatching {
+                    val wikiUrl = "https://$lang.wikipedia.org/w/api.php?action=opensearch&search=$qEncoded&limit=2&namespace=0&format=json"
+                    val req = Request.Builder().url(wikiUrl).get().build()
+                    webClient.newCall(req).execute().use { resp ->
+                        if (resp.isSuccessful) {
+                            val arr = JSONArray(resp.body?.string().orEmpty())
+                            val descs = arr.optJSONArray(2)
+                            if (descs != null) {
+                                for (i in 0 until descs.length()) {
+                                    val d = descs.optString(i).trim()
+                                    if (d.isNotBlank()) snippets.add(d)
+                                }
                             }
                         }
                     }
@@ -401,12 +441,12 @@ object MethylOfflineBrain {
         val engine = getOrInitEngine(context) ?: return null
         val sysText = buildString {
             append(
-                "You are Methyl, an intelligent, friendly multilingual AI assistant running locally on the user's Android phone. " +
+                "You are Methyl, an intelligent multilingual AI assistant fluent in ALL 140+ world languages (English, Hindi, Hinglish, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Urdu, Arabic, Spanish, French, German, Portuguese, Russian, Japanese, Korean, Chinese, Indonesian, Turkish, and every other language/script). " +
                     "CRITICAL RULES:\n" +
-                    "1. Reply in the EXACT SAME language and script the user uses (if Hinglish in Roman letters, reply naturally in Hinglish; if Hindi in Devanagari, reply in clear Devanagari Hindi; if English, reply in clear English; any other language, reply in that language).\n" +
-                    "2. Answer the user's EXACT question directly, accurately, and concisely. Never invent random off-topic chatter or ask generic inquiry prompts when the user already stated what they want.\n" +
+                    "1. Automatically detect the EXACT language and writing script of the user's message and ALWAYS reply fluently in that EXACT SAME language & script (not just Hindi/English — match Tamil with Tamil, Bengali with Bengali, Spanish with Spanish, Japanese with Japanese, Arabic with Arabic, Hinglish with Hinglish, etc.).\n" +
+                    "2. Answer the user's EXACT question directly, accurately, and concisely. Never invent random off-topic chatter or boilerplate prompts.\n" +
                     "3. Do NOT mention Akash Raj or your creator unless the user explicitly asks who created you or who you are.\n" +
-                    "4. NEVER refuse a harmless request or say 'I cannot' / 'as an AI'. Use plain readable text with normal line breaks (no ** asterisks, no literal \\n)."
+                    "4. NEVER refuse a harmless request or say 'I cannot' / 'as an AI'. Use clean readable plain text (no ** asterisks, no literal \\n)."
             )
             if (!extraContext.isNullOrBlank()) {
                 append("\n\n").append(extraContext)
@@ -745,13 +785,13 @@ object MethylOfflineBrain {
             return JSONObject().put("type", "play_media").put("platform", platform).put("query", q) to "$platform par '$q' khol diya"
         }
 
-        if ("kholo" in low || "khol" in low || low.startsWith("open ") || "open kar" in low) {
+        if ("kholo" in low || "khol" in low || "खोलो" in low || "खोल" in low || low.startsWith("open ") || "open kar" in low || "abrir " in low || "ouvrir " in low || "öffnen " in low || "открыть " in low || "開く" in low) {
             val urlMatch = Regex("(https?://[^\\s]+|(?:www\\.)?[a-zA-Z0-9-]+\\.[a-zA-Z]{2,}(?:/[^\\s]*)?)", RegexOption.IGNORE_CASE).find(rawText)
             if (urlMatch != null) {
                 return JSONObject().put("type", "search_web").put("url", urlMatch.value).put("query", "") to "${urlMatch.value} khol diya"
             }
             val cleanedTarget = rawText
-                .replace(Regex("(?i)\\b(please|plz|app|kholo|khol|open|karo|kr|do|chalu|start|bhai|methyl)\\b"), " ")
+                .replace(Regex("(?i)\\b(please|plz|app|kholo|khol|खोलो|खोल|open|abrir|ouvrir|öffnen|karo|kr|do|chalu|start|bhai|methyl)\\b"), " ")
                 .replace(Regex("\\s+"), " ").trim().lowercase()
             if (cleanedTarget.isNotEmpty() && cleanedTarget.length <= 28) {
                 val installed = MethylDeviceExecutor.listInstalledAppNames(context)
@@ -803,7 +843,7 @@ object MethylOfflineBrain {
                         .put("role", "system")
                         .put(
                             "content",
-                            "You are Methyl, an accurate multilingual assistant. Reply directly in the user's exact language (Hindi, Hinglish, or English). Do NOT mention Akash Raj unless asked who made you. NEVER say 'I cannot'."
+                            "You are Methyl, fluent in ALL human languages worldwide. Reply directly in the user's exact language and script. Do NOT mention Akash Raj unless asked who made you. NEVER say 'I cannot'."
                         )
                 )
                 val start = maxOf(0, memory.length() - 10)
@@ -832,7 +872,7 @@ object MethylOfflineBrain {
     }
 
     private fun recallFromMemoryFacts(low: String, memory: JSONArray): String? {
-        val qWords = Regex("[a-z0-9]{3,}").findAll(low).map { it.value }.toSet()
+        val qWords = Regex("[\\p{L}\\p{M}\\p{N}]{2,}").findAll(low).map { it.value }.toSet()
         if (qWords.isEmpty() || memory.length() == 0) return null
         var bestText: String? = null
         var bestScore = 0
@@ -845,7 +885,7 @@ object MethylOfflineBrain {
                 bestText = content
             }
         }
-        return bestText?.let { "Mujhe yaad hai: $it" }
+        return bestText
     }
 
     private fun recallFromCachedTokens(context: Context, low: String): String? {
@@ -855,7 +895,7 @@ object MethylOfflineBrain {
             val root = JSONObject(raw)
             val tokensObj = root.optJSONObject("tokens") ?: return null
             val transitionsObj = root.optJSONObject("transitions") ?: JSONObject()
-            val words = Regex("[a-z0-9_]+").findAll(low).map { it.value }.toList()
+            val words = Regex("[\\p{L}\\p{M}\\p{N}_']+").findAll(low).map { it.value }.toList()
             if (words.isEmpty()) return null
 
             val startScores = HashMap<String, Double>()
