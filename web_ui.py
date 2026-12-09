@@ -2051,6 +2051,30 @@ HTML_PAGE = """<!DOCTYPE html>
 
       if (typeof window.MethylNative !== "undefined" && typeof navigator !== "undefined" && navigator.onLine === false) {
         try {
+          if (typeof window.MethylNative.requestOfflineReply === "function") {
+            const offlineThinking = appendThinkingBubble();
+            startWordStreamer(offlineThinking);
+            window.onMethylOfflineReply = function(replyText) {
+              stopJobWatchers();
+              document.getElementById("startBtn").disabled = false;
+              const targetBubble = offlineThinking || currentStreamingBubble;
+              if (targetBubble) {
+                const thinking = targetBubble.querySelector(".thinking-row");
+                if (thinking) thinking.style.display = "none";
+                const aiBox = targetBubble.querySelector(".ai-content");
+                if (aiBox && typeof renderFormattedReply === "function") {
+                  renderFormattedReply(replyText || "Done.", aiBox);
+                } else if (aiBox) {
+                  aiBox.textContent = replyText || "Done.";
+                }
+              } else if (replyText) {
+                appendMessageBubble("assistant", replyText, "offline", []);
+              }
+              currentStreamingBubble = null;
+            };
+            window.MethylNative.requestOfflineReply(text);
+            return;
+          }
           const offlineReply = window.MethylNative.handleOfflinePrompt(text);
           if (offlineReply) {
             appendMessageBubble("assistant", offlineReply, "offline", []);

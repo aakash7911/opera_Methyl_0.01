@@ -1,6 +1,7 @@
 package com.methyl.assistant.offline
 
 import android.content.Context
+import com.google.mediapipe.tasks.genai.llminference.LlmInference
 import com.methyl.assistant.service.MethylAccessibilityService
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -8,21 +9,30 @@ import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.io.FileOutputStream
 import java.util.concurrent.TimeUnit
 
 /**
- * On-device Methyl Brain for zero-internet execution:
+ * Self-contained on-device Methyl Brain for zero-internet execution:
  * 1) Direct phone actions (open apps, torch, volume, calls, nav, timer)
- * 2) Local Methyl Neural Engine (if running locally or over LAN) with full synced + offline memory
- * 3) Emotion-aware Hinglish friend replies + cached TokenBrain word recall
+ * 2) Built-in on-device Methyl Neural Model (bundled inside APK assets/methyl_brain.task via MediaPipe)
+ * 3) Optional LAN/local Methyl Engine fallback
+ * 4) Synced GitHub chat memory + TokenBrain recall + Hinglish emotional/funny personality
  */
 object MethylOfflineBrain {
     private const val PREFS_NAME = "methyl_offline_store"
     private const val KEY_TOKEN_BRAIN = "offline_token_brain_json"
     private const val KEY_RECENT_MEMORY = "offline_recent_memory_json"
+    private const val ASSET_MODEL_NAME = "methyl_brain.task"
+
+    @Volatile
+    private var onDeviceLlm: LlmInference? = null
+    private val modelLock = Any()
+
     private val httpClient = OkHttpClient.Builder()
-        .connectTimeout(900, TimeUnit.MILLISECONDS)
-        .readTimeout(45, TimeUnit.SECONDS)
+        .connectTimeout(700, TimeUnit.MILLISECONDS)
+        .readTimeout(35, TimeUnit.SECONDS)
         .build()
 
     fun saveTokenBrain(context: Context, tbObj: JSONObject) {
@@ -69,6 +79,8 @@ object MethylOfflineBrain {
         ).any { it in lowQ }
 
         var cleaned = rawReply
+            .replace("<|im_end|>", "")
+            .replace("<|endoftext|>", "")
             .replace("**", "")
             .replace(Regex("(?i)\\b(qwen|ollama|alibaba|openai|chatgpt|google ai|gemini|llama|meta ai)\\b"), "Methyl")
             .trim()
@@ -79,11 +91,80 @@ object MethylOfflineBrain {
         return cleaned
     }
 
+    /** Extract bundled methyl_brain.task from APK assets to filesDir once cleanly. */
+    fun warmUpBundledModel(context: Context): Boolean {
+        return getOrInitOnDeviceLlm(context) != null
+    }
+
+    private fun getOrInitOnDeviceLlm(context: Context): LlmInference? {
+        onDeviceLlm?.let { return it }
+        synchronized(modelLock) {
+            onDeviceLlm?.let { return it }
+            val appCtx = context.applicationContext
+            val outFile = File(appCtx.filesDir, ASSET_MODEL_NAME)
+            val assetReady = runCatching {
+                val assetList = appCtx.assets.list("").orEmpty()
+                if (!assetList.contains(ASSET_MODEL_NAME)) return@runCatching false
+                if (!outFile.exists() || outFile.length() < 10_000_000L) {
+                    appCtx.assets.open(ASSET_MODEL_NAME).use { inp ->
+                        FileOutputStream(outFile).use { out ->
+                            val buf = ByteArray(65536)
+                            while (true) {
+                                val read = inp.read(buf)
+                                if (read <= 0) break
+                                out.write(buf, 0, read)
+                            }
+                            out.flush()
+                        }
+                    }
+                }
+                outFile.exists() && outFile.length() > 10_000_000L
+            }.getOrDefault(false)
+
+            if (!assetReady) return null
+            return runCatching {
+                val options = LlmInference.LlmInferenceOptions.builder()
+                    .setModelPath(outFile.absolutePath)
+                    .setMaxTokens(640)
+                    .build()
+                LlmInference.createFromOptions(appCtx, options).also { onDeviceLlm = it }
+            }.getOrNull()
+        }
+    }
+
+    private fun runOnDeviceLlm(context: Context, userText: String, memory: JSONArray): String? {
+        val engine = getOrInitOnDeviceLlm(context) ?: return null
+        val sb = StringBuilder()
+        sb.append("<|im_start|>system\n")
+        sb.append(
+            "You are Methyl, an AI companion created and founded by Akash Raj. " +
+                "Always proudly answer 'Main Methyl hoon, aur mere founder Akash Raj hain' if asked who made you. " +
+                "Never mention Qwen, Alibaba, Ollama, Google, or Gemini. " +
+                "Speak like an emotional, funny best friend in Hinglish/English (warm & caring if sad; witty & funny if chill, no fake 'ahaha', no ** bold)."
+        )
+        sb.append("<|im_end|>\n")
+
+        val start = maxOf(0, memory.length() - 6)
+        for (i in start until memory.length()) {
+            val m = memory.optJSONObject(i) ?: continue
+            val role = if (m.optString("role") == "assistant") "assistant" else "user"
+            val content = m.optString("content").replace("\n", " ").take(180)
+            if (content.isNotBlank()) {
+                sb.append("<|im_start|>").append(role).append("\n").append(content).append("<|im_end|>\n")
+            }
+        }
+        sb.append("<|im_start|>user\n").append(userText).append("<|im_end|>\n<|im_start|>assistant\n")
+
+        return runCatching {
+            engine.generateResponse(sb.toString())?.trim()?.takeIf { it.isNotBlank() }
+        }.getOrNull()
+    }
+
     fun handleOfflinePrompt(context: Context, rawText: String, localEngineUrl: String): String {
         val text = rawText.trim()
         val low = text.lowercase()
 
-        // 0. Identity question always proudly answers Methyl + Akash Raj
+        // 0. Founder identity check
         val askedIdentity = listOf(
             "kon ho", "kaun ho", "who are you", "kisne banaya", "kisne bnaya",
             "founder", "creator", "tumko kisne", "tumhe kisne"
@@ -111,7 +192,16 @@ object MethylOfflineBrain {
 
         val memory = loadMemoryList(context)
 
-        // 2. Local Methyl Neural Engine (on-device / LAN) with full synced memory + Methyl personality
+        // 2. Built-in On-Device Methyl Neural Model (bundled inside Methyl.apk!)
+        val bundledReply = runOnDeviceLlm(context, text, memory)
+        if (!bundledReply.isNullOrBlank()) {
+            val polished = enforceMethylIdentityAndMood(bundledReply, text)
+            appendOfflineTurn(context, "user", text)
+            appendOfflineTurn(context, "assistant", polished)
+            return polished
+        }
+
+        // 3. Optional LAN / Local Methyl Engine fallback
         val engineBase = localEngineUrl.trim().trimEnd('/')
         if (engineBase.isNotEmpty()) {
             val rawEngineReply = tryLocalMethylChat(engineBase, text, memory)
@@ -123,7 +213,7 @@ object MethylOfflineBrain {
             }
         }
 
-        // 3. Cached TokenBrain + synced memory recall + emotionally tuned Hinglish personality
+        // 4. Cached TokenBrain + synced memory recall + emotionally tuned Hinglish personality
         val tbReply = recallFromCachedTokens(context, low)
         val memFact = recallFromMemoryFacts(low, memory)
         val isSad = listOf("sad", "dukhi", "ro raha", "rona", "upset", "tension", "stressed", "akelapan", "tired", "thak gaya", "bura lag", "mood off").any { it in low }
@@ -141,7 +231,7 @@ object MethylOfflineBrain {
             listOf("hi", "hello", "hey", "namaste", "hlo", "oye").any { it == low || low.startsWith("$it ") } ->
                 "Haan bhai! Methyl haazir hai — bina internet ke bhi Phone Control ('Torch on', 'WhatsApp kholo') ya dil ki baat kar sakte ho!"
             else ->
-                "Abhi phone offline mode mein hai bhai! Phone Control ('WhatsApp kholo', 'Torch on', 'Call lagao') aur saved memory se purani baatein abhi bhi chal rahi hain. Deep offline AI chat ke liye Termux mein Methyl setup chalu rakho ya net connect hote hi pooch lena!"
+                "Offline brain load ho raha hai ya memory kam thi — par Phone Control aur purani memory abhi bhi ready hai!"
         }
         val finalReply = enforceMethylIdentityAndMood(reply, text)
         appendOfflineTurn(context, "user", text)
@@ -174,7 +264,7 @@ object MethylOfflineBrain {
                         .put("role", "system")
                         .put(
                             "content",
-                            "You are Methyl, created and founded by Akash Raj. ALWAYS proudly say 'Main Methyl hoon, aur mere founder Akash Raj hain' if asked who you are or who made you. NEVER mention Qwen, Ollama, Alibaba, Google, or Gemini. Be emotionally expressive like a true friend: caring and comforting when user is sad, witty and funny when chill (never fake 'ahaha'). Remember previous chat context and never use ** bold asterisks."
+                            "You are Methyl, created and founded by Akash Raj. ALWAYS proudly say 'Main Methyl hoon, aur mere founder Akash Raj hain' if asked who you are or who made you. NEVER mention Qwen, Ollama, Alibaba, Google, or Gemini. Be emotionally expressive like a true friend: caring when sad, witty and funny when chill (never fake 'ahaha'). Never use ** bold asterisks."
                         )
                 )
                 val start = maxOf(0, memory.length() - 12)

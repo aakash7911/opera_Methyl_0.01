@@ -38,6 +38,7 @@ import com.methyl.assistant.offline.MethylOfflineBrain
 import com.methyl.assistant.scheduler.MethylScheduleStore
 import com.methyl.assistant.service.MethylAccessibilityService
 import com.methyl.assistant.voice.MethylVoiceController
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -103,6 +104,22 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun requestOfflineReply(text: String) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                val olUrl = prefs.getString("ollama_url", "http://127.0.0.1:11434").orEmpty()
+                val reply = MethylOfflineBrain.handleOfflinePrompt(this@MainActivity, text, olUrl)
+                runOnUiThread {
+                    voiceController.speak(reply)
+                    val safeReply = JSONObject.quote(reply)
+                    webView.evaluateJavascript(
+                        "window.onMethylOfflineReply && window.onMethylOfflineReply($safeReply);",
+                        null
+                    )
+                }
+            }
+        }
+
+        @JavascriptInterface
         fun openPermissions() {
             runOnUiThread { showPermissionPopupWizard() }
         }
@@ -151,6 +168,9 @@ class MainActivity : AppCompatActivity() {
         setupWebView(savedServer)
         setupControls()
         startRemotePollingLoop()
+        lifecycleScope.launch(Dispatchers.IO) {
+            MethylOfflineBrain.warmUpBundledModel(this@MainActivity)
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -399,8 +419,22 @@ class MainActivity : AppCompatActivity() {
           <button onclick="sendOff()">Send</button>
         </div>
         <script>
-        function add(cls,t){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;document.getElementById('log').appendChild(d);}
-        function sendOff(){var el=document.getElementById('inp');var t=el.value.trim();if(!t)return;el.value='';add('u',t);add('a',MethylNative.handleOfflinePrompt(t));}
+        var pendingNode=null;
+        function add(cls,t){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;document.getElementById('log').appendChild(d);d.scrollIntoView();return d;}
+        function sendOff(){
+          var el=document.getElementById('inp');var t=el.value.trim();if(!t)return;
+          el.value='';add('u',t);
+          if(window.MethylNative&&MethylNative.requestOfflineReply){
+            pendingNode=add('a','Soch raha hoon...');
+            MethylNative.requestOfflineReply(t);
+          }else{
+            add('a',MethylNative.handleOfflinePrompt(t));
+          }
+        }
+        window.onMethylOfflineReply=function(r){
+          if(pendingNode){pendingNode.textContent=r;pendingNode=null;}
+          else{add('a',r);}
+        };
         window.onMethylVoiceText=function(s){document.getElementById('inp').value=s;sendOff();};
         </script></body></html>
     """.trimIndent()
