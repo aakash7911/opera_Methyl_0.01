@@ -1,0 +1,54 @@
+package com.methyl.assistant
+
+import android.util.Log
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.methyl.assistant.offline.MethylOfflineBrain
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class MethylBrainLiveTest {
+
+    private fun checkCleanReply(tag: String, prompt: String, reply: String, expectIdentity: Boolean = false) {
+        Log.i("METHYL_LIVE_TEST", "[$tag] PROMPT=$prompt")
+        Log.i("METHYL_LIVE_TEST", "[$tag] REPLY=$reply")
+        assertTrue("Reply blank for $tag", reply.isNotBlank())
+        assertFalse("Mojibake found in $tag: $reply", reply.contains("Ġ") || reply.contains("à¤") || reply.contains("\uFFFD"))
+        assertFalse("Literal escaped newline in $tag: $reply", reply.contains("\\n"))
+        assertFalse("Refusal found in $tag: $reply", reply.lowercase().contains("i cannot") || reply.lowercase().contains("as an ai"))
+        if (!expectIdentity) {
+            assertFalse("Unsolicited Akash Raj spam in $tag: $reply", reply.lowercase().contains("akash raj"))
+        } else {
+            assertTrue("Missing founder Akash Raj in identity reply: $reply", reply.lowercase().contains("akash raj"))
+        }
+    }
+
+    @Test
+    fun testAllLanguagesAndActionsOnDevice() {
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        val warmed = MethylOfflineBrain.warmUpBundledModel(ctx)
+        Log.i("METHYL_LIVE_TEST", "warmUpBundledModel=$warmed")
+        assertTrue("Bundled methyl_brain.litertlm failed to initialize!", warmed)
+
+        val cases = listOf(
+            "HINGLISH" to "agar phone hang ho jaye to kya karna chahiye?",
+            "HINDI" to "भारत की राजधानी क्या है? एक लाइन में बताओ",
+            "BENGALI" to "পশ্চিমবঙ্গের রাজধানী কী?",
+            "TAMIL" to "தமிழ்நாட்டின் தலைநகரம் எது?",
+            "SPANISH" to "¿Cuál es la capital de España?",
+            "FRENCH" to "Quelle est la capitale de la France ?",
+            "ARABIC" to "ما هي عاصمة مصر؟",
+            "JAPANESE" to "日本の首都はどこですか？",
+        )
+        for ((lang, prompt) in cases) {
+            val reply = MethylOfflineBrain.handleOfflinePrompt(ctx, prompt, "")
+            checkCleanReply(lang, prompt, reply, expectIdentity = false)
+        }
+
+        val idReply = MethylOfflineBrain.handleOfflinePrompt(ctx, "tumko kisne banaya", "")
+        checkCleanReply("IDENTITY", "tumko kisne banaya", idReply, expectIdentity = true)
+    }
+}

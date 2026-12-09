@@ -8,7 +8,10 @@ import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.Message
+import com.google.ai.edge.litertlm.NoRepeatNgramConfig
+import com.google.ai.edge.litertlm.RepetitionPenaltyConfig
 import com.google.ai.edge.litertlm.SamplerConfig
+import com.google.ai.edge.litertlm.ThinkingConfig
 import com.methyl.assistant.scheduler.MethylScheduleStore
 import com.methyl.assistant.service.MethylAccessibilityService
 import com.methyl.assistant.service.MethylDeviceExecutor
@@ -39,6 +42,8 @@ object MethylOfflineBrain {
     private const val KEY_PENDING_TURNS = "offline_pending_turns_json"
     private const val KEY_PENDING_SCHEDULES = "offline_pending_schedules_json"
     private const val ASSET_MODEL_NAME = "methyl_brain.litertlm"
+    private const val ASSET_MODEL_VERSION = "gemma3_1b_v7"
+    private const val KEY_ASSET_MODEL_VERSION = "bundled_model_version"
     private const val LEGACY_ASSET_MODEL_NAME = "methyl_brain.task"
 
     @Volatile
@@ -52,8 +57,9 @@ object MethylOfflineBrain {
         .build()
 
     private val webClient = OkHttpClient.Builder()
-        .connectTimeout(5, TimeUnit.SECONDS)
-        .readTimeout(10, TimeUnit.SECONDS)
+        .connectTimeout(1500, TimeUnit.MILLISECONDS)
+        .readTimeout(2000, TimeUnit.MILLISECONDS)
+        .callTimeout(2800, TimeUnit.MILLISECONDS)
         .followRedirects(true)
         .build()
 
@@ -187,6 +193,7 @@ object MethylOfflineBrain {
         val askedIdentity = isAskedIdentity(lowQ)
 
         var cleaned = rawReply
+            .replace(Regex("(?is)<think>.*?</think>"), "")
             .replace("\\r\\n", "\n")
             .replace("\\n", "\n")
             .replace("\\t", " ")
@@ -234,8 +241,11 @@ object MethylOfflineBrain {
             }
 
             val outFile = File(appCtx.filesDir, ASSET_MODEL_NAME)
+            val prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            val needsExtract = prefs.getString(KEY_ASSET_MODEL_VERSION, "") != ASSET_MODEL_VERSION ||
+                !outFile.exists() || outFile.length() < 10_000_000L
             val assetReady = runCatching {
-                if (!outFile.exists() || outFile.length() < 10_000_000L) {
+                if (needsExtract) {
                     appCtx.assets.open(ASSET_MODEL_NAME).use { input ->
                         FileOutputStream(outFile).use { out ->
                             val buf = ByteArray(1024 * 1024)
@@ -247,6 +257,7 @@ object MethylOfflineBrain {
                             out.flush()
                         }
                     }
+                    prefs.edit().putString(KEY_ASSET_MODEL_VERSION, ASSET_MODEL_VERSION).apply()
                 }
                 outFile.exists() && outFile.length() > 10_000_000L
             }.getOrDefault(false)
@@ -323,22 +334,17 @@ object MethylOfflineBrain {
 
     private fun shouldSearchWebForQuestion(userText: String): Boolean {
         val low = userText.lowercase().trim()
-        if (low.length < 3) return false
-        val greetings = setOf(
-            "hi", "hello", "hey", "hlo", "oye", "namaste", "नमस्ते", "salam", "hola", "bonjour",
-            "hallo", "ciao", "privet", "konnichiwa", "kese ho", "kaise ho", "how are you",
-            "thanks", "thank you", "ok", "okay", "bye", "धन्यवाद", "gracias", "merci"
+        if (low.length < 4 || isAskedIdentity(low)) return false
+        val greetings = setOf("hi", "hello", "hey", "hlo", "oye", "namaste", "नमस्ते", "salam", "hola", "bonjour", "kese ho", "kaise ho", "how are you", "thanks", "ok", "bye")
+        if (low in greetings) return false
+        val searchHints = listOf(
+            "search", "google", "online", "internet", "weather", "mausam", "temperature",
+            "news", "khabar", "price", "rate", "cost", "score", "match", "winner", "live",
+            "today", "aaj", "current", "latest", "2025", "2026", "who is", "prime minister",
+            "president", "chief minister", "kya hai", "kaise", "how to", "what is",
+            "capital", "राजधानी", "রাজধানী", "தலைநகரம்", "عاصمة", "首都"
         )
-        if (low in greetings || isAskedIdentity(low)) return false
-        val triggers = listOf(
-            "?", "¿", "؟", "？", "what", "who", "when", "where", "why", "how", "which", "search",
-            "kya", "kon", "kaun", "kab", "kaha", "kahan", "kyu", "kyon", "kaise", "kese",
-            "क्या", "कौन", "कब", "कहाँ", "क्यों", "कैसे", "बताओ",
-            "batao", "btao", "samjhao", "price", "weather", "news", "score", "match",
-            "capital", "prime minister", "president", "today", "aaj", "2025", "2026"
-        )
-        val hasNonAsciiText = userText.any { it.code > 127 } && userText.length >= 4
-        return triggers.any { it in low } || hasNonAsciiText || low.split(Regex("\\s+")).size >= 3
+        return searchHints.any { it in low }
     }
 
     private fun decodeHtmlEntities(s: String): String = s
@@ -354,44 +360,60 @@ object MethylOfflineBrain {
         val qEncoded = URLEncoder.encode(userText.take(180), "UTF-8")
         val snippets = ArrayList<String>()
 
-        // 1. DuckDuckGo lightweight HTML search (no API key, returns instant factual snippets if internet is ON)
+        // 1. DuckDuckGo JSON Instant Answer API (open HTTP 200 JSON, zero bot challenge)
         runCatching {
-            val ddgUrl = "https://html.duckduckgo.com/html/?q=$qEncoded"
+            val ddgApi = "https://api.duckduckgo.com/?q=$qEncoded&format=json&no_html=1&skip_disambig=1"
             val req = Request.Builder()
-                .url(ddgUrl)
-                .header("User-Agent", "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36")
+                .url(ddgApi)
+                .header("User-Agent", "MethylAndroid/7.0")
                 .get()
                 .build()
             webClient.newCall(req).execute().use { resp ->
                 if (resp.isSuccessful) {
-                    val html = resp.body?.string().orEmpty()
-                    val snips = Regex("(?is)<a[^>]*class=\"result__snippet\"[^>]*>(.*?)</a>")
-                        .findAll(html)
-                        .map { decodeHtmlEntities(it.groupValues[1].replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()) }
-                        .filter { it.length > 20 }
-                        .take(4)
-                        .toList()
-                    snippets.addAll(snips)
+                    val obj = JSONObject(resp.body?.string().orEmpty())
+                    val ans = obj.optString("Answer").trim()
+                    val abs = obj.optString("AbstractText").trim()
+                    val def = obj.optString("Definition").trim()
+                    if (ans.isNotBlank()) snippets.add(ans)
+                    if (abs.isNotBlank()) snippets.add(abs.take(350))
+                    if (def.isNotBlank() && abs.isBlank()) snippets.add(def.take(300))
+                    if (snippets.isEmpty()) {
+                        val rel = obj.optJSONArray("RelatedTopics")
+                        if (rel != null) {
+                            for (i in 0 until minOf(3, rel.length())) {
+                                val t = rel.optJSONObject(i)?.optString("Text")?.trim().orEmpty()
+                                if (t.length > 20) snippets.add(t.take(220))
+                            }
+                        }
+                    }
                 }
             }
         }
 
-        // 2. Multilingual Wikipedia quick summary fallback if DDG yielded nothing
+        // 2. Multilingual Wikipedia search API fallback (works across bn, hi, ta, ar, ja, es, fr, en, etc.)
         if (snippets.isEmpty()) {
             val wikiLang = detectWikiLang(userText)
             for (lang in listOf(wikiLang, "en").distinct()) {
                 if (snippets.isNotEmpty()) break
                 runCatching {
-                    val wikiUrl = "https://$lang.wikipedia.org/w/api.php?action=opensearch&search=$qEncoded&limit=2&namespace=0&format=json"
-                    val req = Request.Builder().url(wikiUrl).get().build()
+                    val wikiUrl = "https://$lang.wikipedia.org/w/api.php?action=query&list=search&srsearch=$qEncoded&utf8=&format=json&srlimit=2"
+                    val req = Request.Builder()
+                        .url(wikiUrl)
+                        .header("User-Agent", "MethylAndroid/7.0")
+                        .get()
+                        .build()
                     webClient.newCall(req).execute().use { resp ->
                         if (resp.isSuccessful) {
-                            val arr = JSONArray(resp.body?.string().orEmpty())
-                            val descs = arr.optJSONArray(2)
-                            if (descs != null) {
-                                for (i in 0 until descs.length()) {
-                                    val d = descs.optString(i).trim()
-                                    if (d.isNotBlank()) snippets.add(d)
+                            val root = JSONObject(resp.body?.string().orEmpty())
+                            val hits = root.optJSONObject("query")?.optJSONArray("search")
+                            if (hits != null) {
+                                for (i in 0 until hits.length()) {
+                                    val h = hits.optJSONObject(i) ?: continue
+                                    val title = h.optString("title").trim()
+                                    val snip = decodeHtmlEntities(
+                                        h.optString("snippet").replace(Regex("<[^>]+>"), " ").replace(Regex("\\s+"), " ").trim()
+                                    )
+                                    if (snip.isNotBlank()) snippets.add("$title: $snip")
                                 }
                             }
                         }
@@ -401,17 +423,63 @@ object MethylOfflineBrain {
         }
 
         if (snippets.isEmpty()) return null
-        return "VERIFIED ONLINE SEARCH FACTS (use to answer accurately):\n" + snippets.joinToString("\n- ", prefix = "- ").take(1400)
+        return "WEB REFERENCE FACTS (use to give an accurate answer in user's language):\n" +
+            snippets.joinToString("\n- ", prefix = "- ").take(650)
     }
 
-    private fun buildHistoryMessages(memory: JSONArray): List<Message> {
+    private fun detectScriptGroup(text: String): String {
+        // Check Kana/Hangul BEFORE CJK Kanji so Japanese ("日本の...") is never misclassified as Chinese
+        if (text.any { it.code in 0x3040..0x30FF }) return "ja"
+        if (text.any { it.code in 0xAC00..0xD7AF }) return "ko"
+        for (ch in text) {
+            when (ch.code) {
+                in 0x0980..0x09FF -> return "bn"
+                in 0x0A00..0x0A7F -> return "pa"
+                in 0x0A80..0x0AFF -> return "gu"
+                in 0x0B80..0x0BFF -> return "ta"
+                in 0x0C00..0x0C7F -> return "te"
+                in 0x0C80..0x0CFF -> return "kn"
+                in 0x0D00..0x0D7F -> return "ml"
+                in 0x0900..0x097F -> return "hi"
+                in 0x0600..0x06FF -> return "ar"
+                in 0x0400..0x04FF -> return "ru"
+                in 0x0E00..0x0E7F -> return "th"
+                in 0x4E00..0x9FFF -> return "zh"
+            }
+        }
+        val words = text.lowercase().split(Regex("[^a-z]+")).filter { it.isNotEmpty() }.toSet()
+        val hinglishWords = setOf("kya", "kiya", "kaise", "kese", "karo", "karna", "krna", "chahiye", "chyiye", "jaye", "hai", "he", "hain", "hoga", "batao", "btao", "bhai", "yaar", "nahi", "nhi", "mujhe", "mera", "meri", "tum", "aap", "agar", "ager", "toh")
+        if (words.any { it in hinglishWords }) return "hinglish"
+        return "latin"
+    }
+
+    private fun scriptDirective(group: String): String = when (group) {
+        "bn" -> "Reply naturally in Bengali script (বাংলা)."
+        "pa" -> "Reply naturally in Punjabi Gurmukhi script (ਪੰਜਾਬੀ)."
+        "gu" -> "Reply naturally in Gujarati script (ગુજરાતી)."
+        "ta" -> "Reply naturally in Tamil script (தமிழ்)."
+        "te" -> "Reply naturally in Telugu script (తెలుగు)."
+        "kn" -> "Reply naturally in Kannada script (ಕನ್ನಡ)."
+        "ml" -> "Reply naturally in Malayalam script (മലയാളം)."
+        "hi" -> "Reply concisely in clean Hindi Devanagari script (हिन्दी)."
+        "ar" -> "Reply concisely in Arabic script (العربية)."
+        "ru" -> "Reply concisely in Russian (Русский)."
+        "th" -> "Reply concisely in Thai (ภาษาไทย)."
+        "ja" -> "Reply concisely in Japanese (日本語)."
+        "ko" -> "Reply concisely in Korean (한국어)."
+        "zh" -> "Reply concisely in Chinese (中文)."
+        "hinglish" -> "The user wrote in Hinglish (Hindi-English mix). Give practical, accurate, positive help in simple clear Hinglish or Hindi."
+        else -> "Reply concisely and accurately in the EXACT same language as the user's message."
+    }
+
+    private fun buildHistoryMessages(memory: JSONArray, currentScriptGroup: String): List<Message> {
         val rawTurns = ArrayList<Pair<String, String>>()
         val start = maxOf(0, memory.length() - 6)
         for (i in start until memory.length()) {
             val m = memory.optJSONObject(i) ?: continue
             val role = if (m.optString("role") == "assistant") "model" else "user"
             val content = m.optString("content").replace("\n", " ").trim().take(240)
-            if (content.isNotBlank()) {
+            if (content.isNotBlank() && detectScriptGroup(content) == currentScriptGroup) {
                 rawTurns.add(role to content)
             }
         }
@@ -439,30 +507,31 @@ object MethylOfflineBrain {
 
     private fun runOnDeviceLlm(context: Context, userText: String, memory: JSONArray, extraContext: String? = null): String? {
         val engine = getOrInitEngine(context) ?: return null
+        val scriptGroup = detectScriptGroup(userText)
+        val langRule = scriptDirective(scriptGroup)
         val sysText = buildString {
             append(
-                "You are Methyl, an intelligent multilingual AI assistant fluent in ALL 140+ world languages (English, Hindi, Hinglish, Bengali, Tamil, Telugu, Marathi, Gujarati, Punjabi, Kannada, Malayalam, Urdu, Arabic, Spanish, French, German, Portuguese, Russian, Japanese, Korean, Chinese, Indonesian, Turkish, and every other language/script). " +
-                    "CRITICAL RULES:\n" +
-                    "1. Automatically detect the EXACT language and writing script of the user's message and ALWAYS reply fluently in that EXACT SAME language & script (not just Hindi/English — match Tamil with Tamil, Bengali with Bengali, Spanish with Spanish, Japanese with Japanese, Arabic with Arabic, Hinglish with Hinglish, etc.).\n" +
-                    "2. Answer the user's EXACT question directly, accurately, and concisely. Never invent random off-topic chatter or boilerplate prompts.\n" +
-                    "3. Do NOT mention Akash Raj or your creator unless the user explicitly asks who created you or who you are.\n" +
-                    "4. NEVER refuse a harmless request or say 'I cannot' / 'as an AI'. Use clean readable plain text (no ** asterisks, no literal \\n)."
+                "You are Methyl, an intelligent multilingual AI assistant. " +
+                    "$langRule " +
+                    "Answer the user's exact question directly, clearly, and accurately using real words only. " +
+                    "Do NOT mention Akash Raj or your creator unless explicitly asked. Never use ** or literal \\n."
             )
             if (!extraContext.isNullOrBlank()) {
                 append("\n\n").append(extraContext)
             }
         }
 
-        val initialMsgs = buildHistoryMessages(memory)
+        val initialMsgs = buildHistoryMessages(memory, scriptGroup)
         val cfg = ConversationConfig(
             systemInstruction = Contents.of(sysText),
             initialMessages = initialMsgs,
-            samplerConfig = SamplerConfig(topK = 40, topP = 0.9, temperature = 0.6)
+            samplerConfig = SamplerConfig(topK = 40, topP = 0.9, temperature = 0.45),
+            maxOutputToken = 160
         )
 
         return runCatching {
             engine.createConversation(cfg).use { conv ->
-                val replyMsg = conv.sendMessage(userText)
+                val replyMsg = conv.sendMessage(text = userText)
                 val extracted = replyMsg.contents.contents
                     .filterIsInstance<Content.Text>()
                     .joinToString("") { it.text }
