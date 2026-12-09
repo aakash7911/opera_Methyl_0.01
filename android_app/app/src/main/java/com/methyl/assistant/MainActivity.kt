@@ -342,6 +342,7 @@ class MainActivity : AppCompatActivity() {
                     apiClient.fetchOfflinePack(currentJwtToken, currentUserId)?.let { pack ->
                         pack.optJSONObject("schedules")?.let { MethylScheduleStore.syncFromServerDoc(this@MainActivity, it) }
                         pack.optJSONObject("token_brain")?.let { MethylOfflineBrain.saveTokenBrain(this@MainActivity, it) }
+                        pack.optJSONArray("recent_memory")?.let { MethylOfflineBrain.saveRecentMemory(this@MainActivity, it) }
                     }
                 }
                 tick += 1

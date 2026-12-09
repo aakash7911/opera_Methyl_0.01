@@ -6,21 +6,23 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
+import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 
 /**
  * On-device offline brain for zero-internet execution:
  * 1) Direct phone actions (open apps, torch, volume, calls, nav, timer)
- * 2) Local/LAN/Termux Ollama server if reachable
- * 3) Cached GitHub TokenBrain word-level recall
+ * 2) Local/Termux/LAN Ollama /api/chat with full synced + offline conversation memory
+ * 3) Cached GitHub TokenBrain + synced chat memory recall
  */
 object MethylOfflineBrain {
     private const val PREFS_NAME = "methyl_offline_store"
     private const val KEY_TOKEN_BRAIN = "offline_token_brain_json"
+    private const val KEY_RECENT_MEMORY = "offline_recent_memory_json"
     private val httpClient = OkHttpClient.Builder()
-        .connectTimeout(1200, TimeUnit.MILLISECONDS)
-        .readTimeout(20, TimeUnit.SECONDS)
+        .connectTimeout(900, TimeUnit.MILLISECONDS)
+        .readTimeout(45, TimeUnit.SECONDS)
         .build()
 
     fun saveTokenBrain(context: Context, tbObj: JSONObject) {
@@ -28,6 +30,34 @@ object MethylOfflineBrain {
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
             .putString(KEY_TOKEN_BRAIN, tbObj.toString())
+            .apply()
+    }
+
+    fun saveRecentMemory(context: Context, serverMsgs: JSONArray) {
+        if (serverMsgs.length() == 0) return
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_RECENT_MEMORY, serverMsgs.toString())
+            .apply()
+    }
+
+    private fun loadMemoryList(context: Context): JSONArray {
+        val raw = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getString(KEY_RECENT_MEMORY, "[]") ?: "[]"
+        return runCatching { JSONArray(raw) }.getOrDefault(JSONArray())
+    }
+
+    private fun appendOfflineTurn(context: Context, role: String, content: String) {
+        val arr = loadMemoryList(context)
+        arr.put(JSONObject().put("role", role).put("content", content.take(300)))
+        val trimmed = JSONArray()
+        val start = maxOf(0, arr.length() - 20)
+        for (i in start until arr.length()) {
+            arr.optJSONObject(i)?.let { trimmed.put(it) }
+        }
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putString(KEY_RECENT_MEMORY, trimmed.toString())
             .apply()
     }
 
@@ -43,31 +73,115 @@ object MethylOfflineBrain {
                 return "Offline Phone Action pehchana ($low), lekin pehle upar 'Permissions' se Phone Control ON karein."
             }
             val (ok, detail) = acc.executeActions(listOf(localAct.first))
-            return if (ok) "${localAct.second} ($detail)" else "Offline action run nahi ho paya."
+            val reply = if (ok) "${localAct.second} ($detail)" else "Offline action run nahi ho paya."
+            appendOfflineTurn(context, "user", text)
+            appendOfflineTurn(context, "assistant", reply)
+            return reply
         }
 
-        // 2. Local / Termux / LAN Ollama if reachable
+        val memory = loadMemoryList(context)
+
+        // 2. Local / Termux / LAN Ollama (/api/chat with full synced memory + Methyl system prompt)
         val olBase = ollamaUrl.trim().trimEnd('/')
         if (olBase.isNotEmpty()) {
-            val olReply = tryOllamaOffline(olBase, text)
-            if (!olReply.isNullOrBlank()) return olReply
+            val olReply = tryOllamaChatOffline(olBase, text, memory)
+            if (!olReply.isNullOrBlank()) {
+                appendOfflineTurn(context, "user", text)
+                appendOfflineTurn(context, "assistant", olReply)
+                return olReply
+            }
         }
 
-        // 3. Cached TokenBrain word-level recall
+        // 3. Cached TokenBrain + synced memory search
         val tbReply = recallFromCachedTokens(context, low)
-        if (!tbReply.isNullOrBlank()) return tbReply
-
-        // 4. Built-in Methyl basic conversational replies
-        return when {
+        val memFact = recallFromMemoryFacts(low, memory)
+        val reply = when {
+            memFact != null && tbReply != null -> "$memFact\n\n$tbReply"
+            memFact != null -> memFact
+            tbReply != null -> tbReply
             listOf("kon ho", "kaun ho", "who made", "kisne banaya", "founder").any { it in low } ->
                 "Main Methyl hoon, mujhe Akash Raj ne banaya hai!"
             listOf("kese ho", "kaise ho", "how are you", "kya haal").any { it in low } ->
-                "Main bilkul mast hoon bhai! Net abhi band hai, lekin offline Phone Control aur learned memory chal rahi hai."
+                "Main bilkul mast hoon bhai! Net abhi band hai, lekin offline Phone Control aur saved memory chal rahi hai."
             listOf("hi", "hello", "hey", "namaste").any { it == low || low.startsWith("$it ") } ->
-                "Hello bhai! Offline mode ON hai — aap phone control ('Torch on', 'WhatsApp kholo', 'Back jao') ya basic baat kar sakte hain."
+                "Hello bhai! Offline mode ON hai — Phone Control ('Torch on', 'WhatsApp kholo') ya saved memory se baat kar sakte hain."
             else ->
-                "Abhi phone offline hai. Aap phone commands ('WhatsApp kholo', 'Torch on karo', 'Call lagao') chala sakte hain, ya Server settings mein apna Ollama URL connect kar sakte hain."
+                "Phone offline hai (APK mein 4.7GB Ollama server built-in nahi hota). Poori AI offline chalane ke liye phone ke Termux ya Wi-Fi PC par Ollama URL ($olBase) chalu karein; tab tak Phone Control aur cached memory kaam karegi."
         }
+        appendOfflineTurn(context, "user", text)
+        appendOfflineTurn(context, "assistant", reply)
+        return reply
+    }
+
+    private fun resolveOllamaModel(baseUrl: String): String? {
+        return runCatching {
+            val req = Request.Builder().url("$baseUrl/api/tags").get().build()
+            httpClient.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching null
+                val arr = JSONObject(resp.body?.string().orEmpty()).optJSONArray("models") ?: return@runCatching null
+                val names = (0 until arr.length()).mapNotNull { arr.optJSONObject(it)?.optString("name")?.takeIf { n -> n.isNotBlank() } }
+                if (names.isEmpty()) return@runCatching null
+                for (pref in listOf("methyl", "qwen2.5:0.5b", "qwen2.5:1.5b", "llama3.2:1b", "qwen2.5")) {
+                    names.firstOrNull { it.lowercase().startsWith(pref) }?.let { return@runCatching it }
+                }
+                names.first()
+            }
+        }.getOrNull()
+    }
+
+    private fun tryOllamaChatOffline(baseUrl: String, prompt: String, memory: JSONArray): String? {
+        val model = resolveOllamaModel(baseUrl) ?: return null
+        return runCatching {
+            val messages = JSONArray().apply {
+                put(
+                    JSONObject()
+                        .put("role", "system")
+                        .put(
+                            "content",
+                            "You are Methyl, founded by Akash Raj. Respond naturally in user's Hinglish/English style, remember previous conversation context accurately, and never use ** bold asterisks."
+                        )
+                )
+                val start = maxOf(0, memory.length() - 12)
+                for (i in start until memory.length()) {
+                    memory.optJSONObject(i)?.let { m ->
+                        put(JSONObject().put("role", m.optString("role", "user")).put("content", m.optString("content")))
+                    }
+                }
+                put(JSONObject().put("role", "user").put("content", prompt))
+            }
+            val payload = JSONObject().apply {
+                put("model", model)
+                put("messages", messages)
+                put("stream", false)
+            }
+            val req = Request.Builder()
+                .url("$baseUrl/api/chat")
+                .post(payload.toString().toRequestBody("application/json; charset=utf-8".toMediaType()))
+                .build()
+            httpClient.newCall(req).execute().use { resp ->
+                if (!resp.isSuccessful) return@runCatching null
+                val root = JSONObject(resp.body?.string().orEmpty())
+                val reply = root.optJSONObject("message")?.optString("content").orEmpty()
+                reply.replace("**", "").trim().takeIf { it.isNotBlank() }
+            }
+        }.getOrNull()
+    }
+
+    private fun recallFromMemoryFacts(low: String, memory: JSONArray): String? {
+        val qWords = Regex("[a-z0-9]{3,}").findAll(low).map { it.value }.toSet()
+        if (qWords.isEmpty() || memory.length() == 0) return null
+        var bestText: String? = null
+        var bestScore = 0
+        for (i in 0 until memory.length()) {
+            val item = memory.optJSONObject(i) ?: continue
+            val content = item.optString("content")
+            val score = qWords.count { content.lowercase().contains(it) }
+            if (score > bestScore && score >= 2) {
+                bestScore = score
+                bestText = content
+            }
+        }
+        return bestText?.let { "Purani memory se: $it" }
     }
 
     private fun parseQuickOfflineAction(low: String): Pair<JSONObject, String>? {
@@ -101,25 +215,6 @@ object MethylOfflineBrain {
                 JSONObject().put("type", "open_app").put("app_name", "Settings").put("package", "com.android.settings") to "Settings khol di"
             else -> null
         }
-    }
-
-    private fun tryOllamaOffline(baseUrl: String, prompt: String): String? {
-        return runCatching {
-            val payload = JSONObject().apply {
-                put("model", "methyl")
-                put("prompt", prompt)
-                put("stream", false)
-            }
-            val req = Request.Builder()
-                .url("$baseUrl/api/generate")
-                .post(payload.toString().toRequestBody("application/json; charset=utf-8".toMediaType()))
-                .build()
-            httpClient.newCall(req).execute().use { resp ->
-                if (!resp.isSuccessful) return@runCatching null
-                val obj = JSONObject(resp.body?.string().orEmpty())
-                obj.optString("response").replace("**", "").trim().takeIf { it.isNotBlank() }
-            }
-        }.getOrNull()
     }
 
     private fun recallFromCachedTokens(context: Context, low: String): String? {

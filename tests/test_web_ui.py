@@ -796,11 +796,14 @@ class TestWebUI(unittest.TestCase):
                 tok = sess["token"]
                 uid = sess["user_id"]
 
+                chat_id = web_ui.STORAGE.create_chat(uid, title="Memory Chat")["chat_id"]
+                web_ui.STORAGE.append_message(uid, chat_id, role="user", content="Mera naam Akash hai")
                 web_ui.STORAGE.learn_tokens(uid, "kese ho app", "Main mast hun aap batao")
                 pack = client.get(f"/api/phone/offline-pack?token={tok}").json()
                 self.assertEqual(pack["user_id"], uid)
                 self.assertIn("schedules", pack)
                 self.assertIn("kese", pack["token_brain"]["tokens"])
+                self.assertTrue(any("Akash" in m["content"] for m in pack["recent_memory"]))
 
                 # Verify single unified composer has integrated micBtn
                 html = client.get("/").text

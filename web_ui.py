@@ -2538,10 +2538,19 @@ def get_phone_offline_pack(
             tb_data = json.loads(tb_path.read_text(encoding="utf-8"))
         except Exception:
             tb_data = {}
+    recent_memory: list[dict] = []
+    for chat_info in STORAGE.list_chats(uid)[:3]:
+        c_data = STORAGE.get_chat(uid, chat_info.get("chat_id", ""))
+        if c_data and c_data.get("messages"):
+            for m in c_data["messages"][-8:]:
+                txt = str(m.get("content") or "").strip()
+                if txt:
+                    recent_memory.append({"role": m.get("role", "user"), "content": txt[:260]})
     return {
         "user_id": uid,
         "schedules": load_user_schedules(STORAGE, uid),
         "token_brain": tb_data,
+        "recent_memory": recent_memory[-16:],
     }
 
 
