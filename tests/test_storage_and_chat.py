@@ -179,9 +179,15 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             self.assertEqual(len(wf.last_output_attachments), 1)
 
     def test_text_to_photo_generation_and_code_exclusion(self) -> None:
+        from image_generator import _clean_prompt_for_image_api
+
         self.assertTrue(detect_image_generation_intent("ek cosmic purple lion ki photo banao"))
         self.assertTrue(detect_image_generation_intent("phtotsh bnane ke liye ek cat pic do"))
         self.assertFalse(detect_image_generation_intent("ek photo gallery website html me banao"))
+        translated = _clean_prompt_for_image_api("Ek futuristic cosmic purple cyberpunk city ki photo banao jisme ek ladka branch pr betha ho")
+        self.assertIn("young boy", translated.lower())
+        self.assertIn("tree branch", translated.lower())
+        self.assertIn("sitting", translated.lower())
 
         with tempfile.TemporaryDirectory() as tmp:
             storage = UserProjectStorage(root=Path(tmp))

@@ -7,6 +7,8 @@ import hashlib
 from pathlib import Path
 import random
 import re
+import ssl
+import subprocess
 import textwrap
 import urllib.parse
 import urllib.request
@@ -130,11 +132,173 @@ def extract_image_generate_blocks(raw_text: str) -> tuple[str, list[str]]:
     return cleaned, prompts
 
 
+_HINGLISH_PHOTO_WORDS: dict[str, str] = {
+    "ladka": "a young boy",
+    "ldka": "a young boy",
+    "ladki": "a young girl",
+    "ldki": "a young girl",
+    "baccha": "a child",
+    "bacha": "a child",
+    "aadmi": "a man",
+    "admi": "a man",
+    "aurat": "a woman",
+    "dost": "friend",
+    "log": "people",
+    "betha": "sitting",
+    "baitha": "sitting",
+    "bethi": "sitting",
+    "baithi": "sitting",
+    "bethe": "sitting",
+    "baithe": "sitting",
+    "khada": "standing",
+    "khadi": "standing",
+    "chal": "walking",
+    "daud": "running",
+    "sota": "sleeping",
+    "soya": "sleeping",
+    "muskurata": "smiling",
+    "has": "smiling",
+    "udta": "flying",
+    "ped": "tree",
+    "paed": "tree",
+    "branch": "tree branch",
+    "daali": "tree branch",
+    "dali": "tree branch",
+    "tahni": "tree branch",
+    "patte": "leaves",
+    "phool": "flowers",
+    "bagicha": "garden",
+    "park": "lush park",
+    "jungle": "forest",
+    "jangal": "forest",
+    "pahad": "mountains",
+    "nadi": "river",
+    "samundar": "ocean",
+    "pani": "water",
+    "paani": "water",
+    "barish": "rain",
+    "baarish": "rain",
+    "asman": "sky",
+    "aasmaan": "sky",
+    "badal": "clouds",
+    "chand": "full moon",
+    "suraj": "sun",
+    "taare": "stars",
+    "sitare": "stars",
+    "raat": "night",
+    "subah": "sunrise morning",
+    "shaam": "sunset evening",
+    "din": "daylight",
+    "shehar": "city",
+    "shahar": "city",
+    "ghar": "house",
+    "mahal": "palace",
+    "mandir": "temple",
+    "sadak": "street",
+    "pul": "bridge",
+    "gaadi": "car",
+    "car": "car",
+    "bike": "motorcycle",
+    "kutta": "dog",
+    "billi": "cat",
+    "sher": "lion",
+    "ghoda": "horse",
+    "pakshi": "bird",
+    "chidiya": "bird",
+    "titli": "butterfly",
+    "rang": "colorful",
+    "neela": "blue",
+    "laal": "red",
+    "hara": "green",
+    "peela": "yellow",
+    "kala": "black",
+    "safed": "white",
+    "gulabi": "pink",
+    "chamakta": "glowing",
+    "sunder": "beautiful",
+    "sundar": "beautiful",
+    "khubsurat": "beautiful",
+    "jisme": "with",
+    "jaha": "where",
+    "jahan": "where",
+    "usme": "with",
+    "uper": "on top of",
+    "upar": "on top of",
+    "neeche": "under",
+    "niche": "under",
+    "paas": "near",
+    "bahar": "outside",
+    "andar": "inside",
+    "saath": "with",
+    "sath": "with",
+    "aur": "and",
+    "orr": "and",
+    "or": "and",
+    "pr": "on",
+    "par": "on",
+    "pe": "on",
+    "me": "in",
+    "mein": "in",
+    "ke": "",
+    "ki": "",
+    "ka": "",
+    "ko": "",
+    "se": "from",
+    "ek": "",
+    "ak": "",
+    "ho": "",
+    "hai": "",
+    "hua": "",
+    "hui": "",
+    "banao": "",
+    "bnao": "",
+    "bnake": "",
+    "banakar": "",
+    "bana": "",
+    "bna": "",
+    "chahiye": "",
+    "nikalo": "",
+    "dikhao": "",
+    "dikhado": "",
+    "photo": "",
+    "phto": "",
+    "phtot": "",
+    "phtotsh": "",
+    "pic": "",
+    "picture": "",
+    "image": "",
+    "img": "",
+    "tasveer": "",
+    "tasvir": "",
+}
+
+
 def _clean_prompt_for_image_api(prompt_text: str) -> str:
     txt = re.sub(r"https?://\S+", "", prompt_text).strip()
-    if len(txt) > 360:
-        txt = txt[:360]
-    return txt or "vibrant cosmic neon digital artwork"
+    tokens = re.findall(r"[a-zA-Z0-9]+|[^\w\s]", txt)
+    out_words: list[str] = []
+    for tok in tokens:
+        low = tok.lower()
+        if low in _HINGLISH_PHOTO_WORDS:
+            mapped = _HINGLISH_PHOTO_WORDS[low]
+            if mapped:
+                out_words.append(mapped)
+        elif re.match(r"^[a-zA-Z0-9]+$", tok):
+            out_words.append(tok)
+    cleaned = re.sub(r"\s+", " ", " ".join(out_words)).strip(" ,.-")
+    cleaned = re.sub(
+        r"\b(tree branch|tree|lush park|park|garden|chair|bench|roof|ground|grass|rock|car|motorcycle|house)\s+(on|in|near|under)\s+(sitting|standing|sleeping|walking|running)\b",
+        r"\3 \2 a \1",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    if len(cleaned) < 4:
+        cleaned = re.sub(r"\s+", " ", txt).strip()
+    if cleaned and "detailed" not in cleaned.lower():
+        cleaned = f"{cleaned}, cinematic lighting, highly detailed digital art"
+    if len(cleaned) > 360:
+        cleaned = cleaned[:360]
+    return cleaned or "vibrant cosmic neon digital artwork"
 
 
 def _next_generated_path(dst_dir: Path, stem: str, ext: str = "png") -> Path:
@@ -149,7 +313,7 @@ def _next_generated_path(dst_dir: Path, stem: str, ext: str = "png") -> Path:
 
 
 def _try_pollinations_download(prompt_text: str, width: int = 768, height: int = 768) -> bytes | None:
-    """Fetch a real AI-generated image from Pollinations (free, no API key required)."""
+    """Fetch a real AI-generated image from Pollinations (Flux first so free tier doesn't 402)."""
     from PIL import Image  # type: ignore
     import io
 
@@ -157,19 +321,42 @@ def _try_pollinations_download(prompt_text: str, width: int = 768, height: int =
     encoded = urllib.parse.quote(clean, safe="")
     seed = random.randint(1, 999999)
     urls = [
-        f"https://image.pollinations.ai/prompt/{encoded}?width={width}&height={height}&nologo=true&seed={seed}",
-        f"https://pollinations.ai/p/{encoded}?width={width}&height={height}&nologo=true&seed={seed}",
+        f"https://image.pollinations.ai/prompt/{encoded}?width={width}&height={height}&model=flux&nologo=true&seed={seed}",
+        f"https://image.pollinations.ai/prompt/{encoded}?width={width}&height={height}&model=turbo&nologo=true&seed={seed + 1}",
+        f"https://image.pollinations.ai/prompt/{encoded}?width={width}&height={height}&nologo=true&seed={seed + 2}",
     ]
+    ssl_ctx = None
+    try:
+        import certifi  # type: ignore
+        ssl_ctx = ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        ssl_ctx = ssl.create_default_context()
+
     for url in urls:
+        data: bytes | None = None
         try:
             req = urllib.request.Request(
                 url,
-                headers={"User-Agent": "Methyl-AI-Studio/1.0", "Accept": "image/*"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; MethylAI/1.0)", "Accept": "image/*"},
             )
-            with urllib.request.urlopen(req, timeout=28) as resp:
-                data = resp.read()
-            if len(data) < 1024:
-                continue
+            with urllib.request.urlopen(req, timeout=40, context=ssl_ctx) as resp:
+                ctype = (resp.headers.get("content-type") or "").lower()
+                if "text/html" not in ctype:
+                    data = resp.read()
+        except Exception:
+            try:
+                proc = subprocess.run(
+                    ["curl", "-fSL", "--max-time", "40", url],
+                    capture_output=True,
+                    check=True,
+                )
+                data = proc.stdout
+            except Exception:
+                data = None
+
+        if not data or len(data) < 2048:
+            continue
+        try:
             with Image.open(io.BytesIO(data)) as im:
                 im.verify()
             return data
@@ -257,7 +444,13 @@ def generate_photo_file(
             fmt = (im.format or "PNG").lower()
             ext = "jpg" if fmt == "jpeg" else ("webp" if fmt == "webp" else "png")
             out_path = _next_generated_path(dst_dir, filename_hint, ext=ext)
-            out_path.write_bytes(raw_bytes)
+            if im.height >= 400:
+                cropped = im.crop((0, 0, im.width, im.height - 44))
+                save_fmt = "JPEG" if ext == "jpg" else ("WEBP" if ext == "webp" else "PNG")
+                cropped.save(out_path, format=save_fmt, quality=92)
+                cropped.close()
+            else:
+                out_path.write_bytes(raw_bytes)
         gc.collect()
         return out_path, "ai_generated"
 
