@@ -1,0 +1,23 @@
+{
+  "chat_id": "fd203cc74d",
+  "user_id": "u_79c1dc8a",
+  "title": "hello",
+  "created_at": "2026-12-10 14:28:52",
+  "updated_at": "2026-12-10 14:29:15",
+  "messages": [
+    {
+      "role": "user",
+      "content": "hello",
+      "timestamp": "2026-12-10 14:29:15",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! How are you doing today?",
+      "timestamp": "2026-12-10 14:29:15",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
