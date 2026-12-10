@@ -308,9 +308,13 @@ class MainActivity : AppCompatActivity() {
                   var st = document.createElement('style');
                   st.id = 'methylMobilePolishCss';
                   st.textContent =
-                    '.topbar{height:44px!important;margin:0 4px 0!important;padding:0 10px!important;border-radius:12px!important}' +
+                    '.topbar{height:42px!important;margin:0 4px 0!important;padding:0 8px!important;border-radius:11px!important}' +
                     '.workspace{padding:3px 4px 4px!important;gap:6px!important}' +
-                    '.sidebar{top:49px!important;left:6px!important;bottom:6px!important;padding:12px!important;gap:10px!important}' +
+                    '.sidebar{width:224px!important;top:44px!important;left:4px!important;bottom:6px!important;padding:8px 9px!important;gap:7px!important;border-radius:12px!important}' +
+                    '.new-chat-btn{padding:7px 11px!important;font-size:0.8rem!important;border-radius:9px!important;margin:0!important}' +
+                    '.sec-label{font-size:0.64rem!important;margin-bottom:4px!important}' +
+                    '.history-list{gap:4px!important}' +
+                    '.hist-item{padding:7px 9px!important;font-size:0.78rem!important;border-radius:8px!important}' +
                     '.sync-card,#methylMobileControls,.chat-title-pill,#appUpdateBtn,.top-actions .pill[onclick*="openAccountModal"]{display:none!important}' +
                     '.chat-main{border-radius:12px!important}' +
                     '.chat-scroll{padding:12px 10px!important;gap:12px!important}' +
@@ -373,6 +377,11 @@ class MainActivity : AppCompatActivity() {
                   window._methylThinkObs = new MutationObserver(fixThinking);
                   window._methylThinkObs.observe(scrollEl, { childList: true, subtree: true, characterData: true });
                 }
+                if (!window._methylSidebarInit) {
+                  window._methylSidebarInit = true;
+                  var sb0 = document.getElementById('sidebar');
+                  if (sb0 && window.innerWidth <= 760) sb0.classList.add('collapsed');
+                }
                 if (!window._methylOutsideCloseHooked) {
                   window._methylOutsideCloseHooked = true;
                   document.addEventListener('click', function(ev) {
@@ -426,13 +435,13 @@ class MainActivity : AppCompatActivity() {
 
                   var trigger = document.createElement('button');
                   trigger.id = 'methylProfileTrigger';
-                  trigger.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 10px;border-radius:12px;background:rgba(139,92,246,0.12);border:1px solid rgba(168,85,247,0.32);color:#f8fafc;cursor:pointer;';
+                  trigger.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:7px 8px;border-radius:10px;background:rgba(139,92,246,0.12);border:1px solid rgba(168,85,247,0.32);color:#f8fafc;cursor:pointer;';
                   trigger.innerHTML =
-                    '<div style="display:flex;align-items:center;gap:9px;min-width:0;">' +
-                      '<div id="methylProfileAv" style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#a855f7,#ec4899);display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;">M</div>' +
-                      '<span id="methylProfileName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">My Account</span>' +
+                    '<div style="display:flex;align-items:center;gap:8px;min-width:0;">' +
+                      '<div id="methylProfileAv" style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#a855f7,#ec4899);display:grid;place-items:center;font-weight:800;font-size:11px;flex-shrink:0;">M</div>' +
+                      '<span id="methylProfileName" style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">My Account</span>' +
                     '</div>' +
-                    '<span id="methylProfileChev" style="font-size:12px;color:#c4b5fd;">▴</span>';
+                    '<span id="methylProfileChev" style="font-size:11px;color:#c4b5fd;">▴</span>';
 
                   footer.appendChild(drawer);
                   footer.appendChild(trigger);

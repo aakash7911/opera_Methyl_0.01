@@ -531,7 +531,7 @@ HTML_PAGE = """<!DOCTYPE html>
       text-align: left;
     }
     @media (max-width: 760px) {
-      .topbar { height: 44px; margin: 0 4px 0; padding: 0 10px; border-radius: 12px; }
+      .topbar { height: 42px; margin: 0 4px 0; padding: 0 8px; border-radius: 11px; }
       .workspace { padding: 3px 4px 4px; gap: 6px; }
       .chat-main { border-radius: 12px; }
       .chat-scroll { padding: 12px 10px; gap: 12px; }
@@ -543,10 +543,14 @@ HTML_PAGE = """<!DOCTYPE html>
       .sparkle { font-size: 0.95rem; }
       .typing-dots span { width: 5px; height: 5px; margin: 0 1.5px; }
       .hero { padding: 10px 6px; }
-      .hero-title { font-size: 1.75rem; }
-      .hero-sub { font-size: 0.85rem; margin-bottom: 14px; }
+      .hero-title { font-size: 1.65rem; }
+      .hero-sub { font-size: 0.84rem; margin-bottom: 12px; }
       .starter-grid { grid-template-columns: 1fr; gap: 8px; }
-      .sidebar { position: fixed; left: 6px; top: 49px; bottom: 6px; z-index: 40; }
+      .sidebar { position: fixed; width: 224px; left: 4px; top: 44px; bottom: 6px; padding: 8px 9px; gap: 7px; border-radius: 12px; z-index: 40; }
+      .new-chat-btn { padding: 7px 11px; font-size: 0.8rem; border-radius: 9px; }
+      .sec-label { font-size: 0.64rem; margin-bottom: 4px; }
+      .history-list { gap: 4px; }
+      .hist-item { padding: 7px 9px; font-size: 0.78rem; border-radius: 8px; }
       .chat-title-pill, #appUpdateBtn { display: none; }
       .composer-wrap { padding: 4px 6px 8px; }
       .composer-shell { padding: 5px 8px; border-radius: 26px; }
@@ -1019,12 +1023,12 @@ HTML_PAGE = """<!DOCTYPE html>
             </div>
           </div>
         </div>
-        <button id="methylProfileTrigger" title="My QR Account" onclick="toggleQrSlideDrawer()" style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:9px 10px; border-radius:12px; background:rgba(139,92,246,0.12); border:1px solid rgba(168,85,247,0.32); color:#f8fafc; cursor:pointer;">
-          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-            <div id="methylProfileAv" style="width:28px; height:28px; border-radius:50%; background:var(--grad); display:grid; place-items:center; font-weight:800; font-size:13px; flex-shrink:0;">M</div>
-            <span id="sidebarUserId" style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">My Account</span>
+        <button id="methylProfileTrigger" title="My QR Account" onclick="toggleQrSlideDrawer()" style="display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:7px 8px; border-radius:10px; background:rgba(139,92,246,0.12); border:1px solid rgba(168,85,247,0.32); color:#f8fafc; cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <div id="methylProfileAv" style="width:24px; height:24px; border-radius:50%; background:var(--grad); display:grid; place-items:center; font-weight:800; font-size:11px; flex-shrink:0;">M</div>
+            <span id="sidebarUserId" style="font-size:12px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">My Account</span>
           </div>
-          <span id="methylProfileChev" style="font-size:12px; color:#c4b5fd;">▴</span>
+          <span id="methylProfileChev" style="font-size:11px; color:#c4b5fd;">▴</span>
         </button>
       </div>
     </aside>
@@ -2315,6 +2319,11 @@ HTML_PAGE = """<!DOCTYPE html>
     if (typeof window.MethylNative !== "undefined") {
       const heroEl = document.getElementById("welcomeHero");
       if (heroEl) heroEl.style.display = "none";
+    }
+
+    if (window.innerWidth <= 760) {
+      const sbInit = document.getElementById("sidebar");
+      if (sbInit) sbInit.classList.add("collapsed");
     }
 
     initAccountSession();
