@@ -227,6 +227,7 @@ class MainActivity : AppCompatActivity() {
             javaScriptEnabled = true
             domStorageEnabled = true
             allowFileAccess = true
+            cacheMode = WebSettings.LOAD_NO_CACHE
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
         }
         webView.addJavascriptInterface(MethylNativeBridge(), "MethylNative")
@@ -235,6 +236,7 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageFinished(view: WebView?, loadedUrl: String?) {
                 super.onPageFinished(view, loadedUrl)
+                injectMobileUiPolish(view)
                 syncJwtFromWebView()
             }
 
@@ -261,6 +263,114 @@ class MainActivity : AppCompatActivity() {
         } else {
             webView.loadDataWithBaseURL("https://methyl.local/", offlineFallbackHtml(), "text/html", "UTF-8", null)
         }
+    }
+
+    private fun injectMobileUiPolish(view: WebView?) {
+        if (view == null) return
+        val js = """
+            (function(){
+              try {
+                if (!document.getElementById('methylMobilePolishCss')) {
+                  var st = document.createElement('style');
+                  st.id = 'methylMobilePolishCss';
+                  st.textContent =
+                    '.topbar{height:46px!important;margin:4px 6px 0!important;padding:0 10px!important;border-radius:12px!important}' +
+                    '.workspace{padding:4px 6px 6px!important;gap:6px!important}' +
+                    '.chat-main{border-radius:12px!important}' +
+                    '.chat-scroll{padding:12px 10px!important;gap:12px!important}' +
+                    '.msg-row{gap:8px!important}' +
+                    '.avatar{width:28px!important;height:28px!important;border-radius:8px!important;font-size:0.78rem!important}' +
+                    '.bubble-user{padding:8px 12px!important;font-size:0.9rem!important;max-width:84%!important}' +
+                    '.bubble-ai{padding:9px 12px!important;border-radius:14px!important}' +
+                    '.thinking-row{gap:6px!important;font-size:0.8rem!important;white-space:nowrap!important}' +
+                    '.sparkle{font-size:0.92rem!important}' +
+                    '.typing-dots span{width:5px!important;height:5px!important;margin:0 1.5px!important}' +
+                    '.composer-wrap{padding:4px 6px 8px!important}' +
+                    '.composer-shell{padding:5px 8px!important;border-radius:26px!important;gap:6px!important}' +
+                    '.composer{align-items:center!important;gap:6px!important}' +
+                    '.attach-btn{width:34px!important;height:34px!important;min-width:34px!important;border-radius:50%!important;font-size:1rem!important}' +
+                    '.composer textarea{font-size:0.92rem!important;padding:6px 2px!important;min-height:22px!important;max-height:110px!important;line-height:1.35!important;flex:1!important;min-width:0!important}' +
+                    '.send-btn{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;font-size:1.05rem!important;display:grid!important;place-items:center!important}' +
+                    '.chat-title-pill{display:none!important}';
+                  document.head.appendChild(st);
+                }
+                var ta = document.getElementById('prompt');
+                var sendBtn = document.getElementById('startBtn');
+                if (ta) {
+                  ta.setAttribute('placeholder', 'Ask Methyl...');
+                  ta.setAttribute('rows', '1');
+                  ta.style.height = 'auto';
+                }
+                if (sendBtn) {
+                  sendBtn.textContent = '↑';
+                  sendBtn.setAttribute('title', 'Send');
+                }
+                var comp = document.querySelector('.composer');
+                if (comp && sendBtn) {
+                  var mic = document.getElementById('micBtn');
+                  if (!mic) {
+                    mic = document.createElement('button');
+                    mic.id = 'micBtn';
+                    mic.className = 'attach-btn';
+                    mic.textContent = '🎤';
+                    mic.setAttribute('title', 'Voice');
+                    mic.onclick = function() {
+                      if (window.MethylNative && MethylNative.startVoice) MethylNative.startVoice();
+                    };
+                  }
+                  if (mic.nextElementSibling !== sendBtn) {
+                    comp.insertBefore(mic, sendBtn);
+                  }
+                }
+                function fixThinking() {
+                  var spans = document.querySelectorAll('.thinking-row span');
+                  for (var i = 0; i < spans.length; i++) {
+                    if (spans[i].children.length === 0 && /Methyl is thinking/i.test(spans[i].textContent || '')) {
+                      spans[i].textContent = 'Thinking';
+                    }
+                  }
+                }
+                fixThinking();
+                var scrollEl = document.getElementById('chatScroll');
+                if (scrollEl && !window._methylThinkObs && typeof MutationObserver !== 'undefined') {
+                  window._methylThinkObs = new MutationObserver(fixThinking);
+                  window._methylThinkObs.observe(scrollEl, { childList: true, subtree: true, characterData: true });
+                }
+                var side = document.querySelector('.sidebar');
+                var syncCard = document.querySelector('.sync-card');
+                if (side && !document.getElementById('methylMobileControls')) {
+                  var box = document.createElement('div');
+                  box.id = 'methylMobileControls';
+                  box.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+                  var bPerm = document.createElement('button');
+                  bPerm.className = 'hist-item';
+                  bPerm.style.cssText = 'color:#e9d5ff;border:1px solid rgba(168,85,247,0.32);';
+                  bPerm.textContent = '🛡 Phone Permissions';
+                  bPerm.onclick = function(){ if (window.MethylNative && MethylNative.openPermissions) MethylNative.openPermissions(); };
+                  var bSrv = document.createElement('button');
+                  bSrv.className = 'hist-item';
+                  bSrv.style.cssText = 'color:#c4b5fd;border:1px solid rgba(168,85,247,0.32);';
+                  bSrv.textContent = '⚙ Server Settings';
+                  bSrv.onclick = function(){ if (window.MethylNative && MethylNative.openServerSettings) MethylNative.openServerSettings(); };
+                  box.appendChild(bPerm);
+                  box.appendChild(bSrv);
+                  if (syncCard && syncCard.parentNode === side) side.insertBefore(box, syncCard);
+                  else side.appendChild(box);
+                }
+                if (typeof window.onMethylVoiceText !== 'function') {
+                  window.onMethylVoiceText = function(spokenText) {
+                    var el = document.getElementById('prompt');
+                    if (!el || !spokenText) return;
+                    el.value = spokenText;
+                    if (typeof autoGrow === 'function') autoGrow(el);
+                    window.methylNextInputFromVoice = true;
+                    if (typeof sendMessage === 'function') sendMessage();
+                  };
+                }
+              } catch (_e) {}
+            })();
+        """.trimIndent()
+        view.evaluateJavascript(js, null)
     }
 
     private fun showServerSettingsDialog() {
