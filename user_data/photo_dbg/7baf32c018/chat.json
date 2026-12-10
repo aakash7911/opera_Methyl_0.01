@@ -1,0 +1,45 @@
+{
+  "chat_id": "7baf32c018",
+  "user_id": "photo_dbg",
+  "title": "Ek ladka tree branch par betha hua sunset me photo b",
+  "created_at": "2026-12-10 15:15:39",
+  "updated_at": "2026-12-10 15:15:49",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Ek ladka tree branch par betha hua sunset me photo banao",
+      "timestamp": "2026-12-10 15:15:49",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Ye rahi aapki photo (methyl_photo.jpg)! Aap is par '\ud83c\udfa8 Studio' click karke filters/text edit bhi kar sakte hain.",
+      "timestamp": "2026-12-10 15:15:49",
+      "files": [],
+      "attachments": [
+        {
+          "name": "methyl_photo.jpg",
+          "kind": "image",
+          "mime": "image/jpeg",
+          "size": 80628,
+          "summary": "methyl_photo.jpg | 768x768 (square) | JPEG/RGB | 79KB | tone: dark | colors: #080609, #de7767, #764253, #301a28 | EXIF: Make: sana",
+          "source": "ai_generated",
+          "uploaded_at": "2026-12-10 15:15:49"
+        }
+      ]
+    }
+  ],
+  "file_summaries": {},
+  "attachments": [
+    {
+      "name": "methyl_photo.jpg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "size": 80628,
+      "summary": "methyl_photo.jpg | 768x768 (square) | JPEG/RGB | 79KB | tone: dark | colors: #080609, #de7767, #764253, #301a28 | EXIF: Make: sana",
+      "extracted_text": "",
+      "source": "ai_generated",
+      "uploaded_at": "2026-12-10 15:15:49"
+    }
+  ]
+}
