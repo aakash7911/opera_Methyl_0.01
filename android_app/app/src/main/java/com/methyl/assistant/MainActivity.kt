@@ -150,6 +150,11 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun openServerSettings() {
+            runOnUiThread { showServerSettingsDialog() }
+        }
+
+        @JavascriptInterface
         fun syncDataNow() {
             lifecycleScope.launch(Dispatchers.IO) {
                 syncLocalAndRemoteData()
@@ -258,42 +263,44 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun showServerSettingsDialog() {
+        val wrap = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(44, 24, 44, 8)
+        }
+        val serverLabel = TextView(this).apply { text = "Methyl Online Server URL:" }
+        val serverInput = EditText(this).apply { setText(apiClient.getBaseUrl()) }
+        val ollamaLabel = TextView(this).apply {
+            text = "Optional LAN Brain URL (Offline fallback):"
+            setPadding(0, 20, 0, 0)
+        }
+        val ollamaInput = EditText(this).apply {
+            setText(prefs.getString("ollama_url", ""))
+        }
+        wrap.addView(serverLabel)
+        wrap.addView(serverInput)
+        wrap.addView(ollamaLabel)
+        wrap.addView(ollamaInput)
+
+        AlertDialog.Builder(this)
+            .setTitle("Methyl Server Settings")
+            .setView(wrap)
+            .setPositiveButton("Save & Reload") { _, _ ->
+                val nextUrl = serverInput.text.toString().trim().ifBlank { getString(R.string.default_server_url) }
+                val nextOllama = ollamaInput.text.toString().trim()
+                prefs.edit().putString("server_url", nextUrl).putString("ollama_url", nextOllama).apply()
+                apiClient.setBaseUrl(nextUrl)
+                webView.loadUrl(nextUrl)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
     private fun setupControls() {
         btnPerms.setOnClickListener { showPermissionPopupWizard() }
 
         val btnServer = findViewById<Button>(R.id.btnServerConfig)
-        btnServer.setOnClickListener {
-            val wrap = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(44, 24, 44, 8)
-            }
-            val serverLabel = TextView(this).apply { text = "Methyl Online Server URL:" }
-            val serverInput = EditText(this).apply { setText(apiClient.getBaseUrl()) }
-            val ollamaLabel = TextView(this).apply {
-                text = "Optional LAN Brain URL (Offline fallback):"
-                setPadding(0, 20, 0, 0)
-            }
-            val ollamaInput = EditText(this).apply {
-                setText(prefs.getString("ollama_url", ""))
-            }
-            wrap.addView(serverLabel)
-            wrap.addView(serverInput)
-            wrap.addView(ollamaLabel)
-            wrap.addView(ollamaInput)
-
-            AlertDialog.Builder(this)
-                .setTitle("Methyl Server Settings")
-                .setView(wrap)
-                .setPositiveButton("Save & Reload") { _, _ ->
-                    val nextUrl = serverInput.text.toString().trim().ifBlank { getString(R.string.default_server_url) }
-                    val nextOllama = ollamaInput.text.toString().trim()
-                    prefs.edit().putString("server_url", nextUrl).putString("ollama_url", nextOllama).apply()
-                    apiClient.setBaseUrl(nextUrl)
-                    webView.loadUrl(nextUrl)
-                }
-                .setNegativeButton("Cancel", null)
-                .show()
-        }
+        btnServer.setOnClickListener { showServerSettingsDialog() }
         btnServer.setOnLongClickListener {
             voiceController.stopSpeaking()
             val url = apiClient.getBaseUrl().ifBlank { getString(R.string.default_server_url) }
@@ -547,16 +554,16 @@ class MainActivity : AppCompatActivity() {
         .msg{padding:13px 16px;border-radius:16px;max-width:85%;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 10px rgba(0,0,0,0.28)}
         .u{align-self:flex-end;background:linear-gradient(135deg,#6d28d9,#7c3aed);color:#ffffff;border-bottom-right-radius:4px}
         .a{align-self:flex-start;background:#191136;border:1px solid #3b2a6e;color:#f1f5f9;border-bottom-left-radius:4px}
-        .bar{display:flex;gap:8px;padding:10px 12px;background:#130d26;border-top:1px solid #472a85;align-items:center}
-        input{flex:1;min-width:0;background:#0b071a;border:1px solid #472a85;border-radius:14px;color:#fff;padding:11px 14px;font-size:15px;outline:none}
-        button{flex-shrink:0;border:none;border-radius:14px;padding:11px 15px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899)}
-        .mic{padding:11px 13px;background:#1e143d;border:1px solid #472a85}
+        .bar{display:flex;gap:6px;margin:6px 8px 10px;padding:6px 8px;background:#130d26;border:1px solid #472a85;border-radius:26px;align-items:center}
+        input{flex:1;min-width:0;background:transparent;border:none;color:#fff;padding:7px 8px;font-size:15px;outline:none}
+        button{flex-shrink:0;width:36px;height:36px;border:none;border-radius:50%;color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899)}
+        .mic{background:#1e143d;border:1px solid #472a85;font-size:15px}
         </style></head><body>
         <div id="log" class="log"></div>
         <div class="bar">
+          <input id="inp" placeholder="Ask Methyl..." onkeydown="if(event.key==='Enter'){sendOff(false);}" />
           <button class="mic" onclick="MethylNative.startVoice()">🎤</button>
-          <input id="inp" placeholder="Message Methyl..." onkeydown="if(event.key==='Enter'){sendOff(false);}" />
-          <button onclick="sendOff(false)">Send</button>
+          <button onclick="sendOff(false)">↑</button>
         </div>
         <script>
         var pendingNode=null;
@@ -598,10 +605,10 @@ class MainActivity : AppCompatActivity() {
           var el=document.getElementById('inp');var t=el.value.trim();if(!t)return;
           el.value='';add('u',t);
           if(window.MethylNative&&MethylNative.requestOfflineReplyWithMode){
-            pendingNode=add('a','Soch raha hoon...',true);
+            pendingNode=add('a','Thinking...',true);
             MethylNative.requestOfflineReplyWithMode(t,!!fromVoice);
           }else if(window.MethylNative&&MethylNative.requestOfflineReply){
-            pendingNode=add('a','Soch raha hoon...',true);
+            pendingNode=add('a','Thinking...',true);
             MethylNative.requestOfflineReply(t);
           }else{
             add('a',MethylNative.handleOfflinePrompt(t));

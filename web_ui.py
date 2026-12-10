@@ -531,18 +531,29 @@ HTML_PAGE = """<!DOCTYPE html>
       text-align: left;
     }
     @media (max-width: 760px) {
-      .topbar { height: 50px; margin: 6px 8px 0; padding: 0 10px; }
-      .workspace { padding: 8px 8px 8px; }
-      .chat-scroll { padding: 14px 10px; }
+      .topbar { height: 46px; margin: 4px 6px 0; padding: 0 10px; border-radius: 12px; }
+      .workspace { padding: 4px 6px 6px; gap: 6px; }
+      .chat-main { border-radius: 12px; }
+      .chat-scroll { padding: 12px 10px; gap: 12px; }
+      .msg-row { gap: 8px; }
+      .avatar { width: 28px; height: 28px; border-radius: 8px; font-size: 0.78rem; }
+      .bubble-user { padding: 8px 12px; font-size: 0.9rem; max-width: 84%; }
+      .bubble-ai { padding: 10px 12px; border-radius: 14px; }
+      .thinking-row { gap: 6px; font-size: 0.8rem; white-space: nowrap; }
+      .sparkle { font-size: 0.95rem; }
+      .typing-dots span { width: 5px; height: 5px; margin: 0 1.5px; }
       .hero { padding: 10px 6px; }
-      .hero-title { font-size: 1.85rem; }
-      .hero-sub { font-size: 0.86rem; margin-bottom: 14px; }
+      .hero-title { font-size: 1.75rem; }
+      .hero-sub { font-size: 0.85rem; margin-bottom: 14px; }
       .starter-grid { grid-template-columns: 1fr; gap: 8px; }
-      .sidebar { position: fixed; left: 10px; top: 64px; bottom: 10px; z-index: 40; }
+      .sidebar { position: fixed; left: 8px; top: 56px; bottom: 8px; z-index: 40; }
       .chat-title-pill { display: none; }
-      .composer-wrap { padding: 0 8px 8px; }
-      .composer-shell { padding: 7px 9px; border-radius: 14px; }
-      .send-btn { padding: 8px 13px; font-size: 0.84rem; }
+      .composer-wrap { padding: 4px 6px 8px; }
+      .composer-shell { padding: 5px 8px; border-radius: 26px; }
+      .composer { align-items: center; gap: 6px; }
+      .attach-btn { width: 34px; height: 34px; border-radius: 50%; font-size: 1rem; }
+      .composer textarea { font-size: 0.92rem; padding: 6px 2px; min-height: 22px; max-height: 110px; line-height: 1.35; }
+      .send-btn { width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 1.05rem; display: grid; place-items: center; }
     }
     .starter-card {
       background: var(--bg-card);
@@ -602,14 +613,15 @@ HTML_PAGE = """<!DOCTYPE html>
     .thinking-row {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 0.92rem;
+      gap: 7px;
+      font-size: 0.82rem;
       color: #c4b5fd;
       font-weight: 600;
+      white-space: nowrap;
     }
     .sparkle {
       display: inline-block;
-      font-size: 1.15rem;
+      font-size: 0.96rem;
       background: var(--grad);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -729,18 +741,18 @@ HTML_PAGE = """<!DOCTYPE html>
     .file-tab:hover { border-color: #38bdf8; color: #fff; }
 
     /* Composer & Attachments */
-    .composer-wrap { padding: 8px 18px 16px; }
+    .composer-wrap { padding: 6px 16px 12px; }
     .composer-shell {
-      max-width: 860px;
+      max-width: 820px;
       margin: 0 auto;
       background: var(--bg-input);
       border: 1px solid var(--border-glow);
-      border-radius: 16px;
-      padding: 10px 14px;
+      border-radius: 26px;
+      padding: 7px 10px;
       box-shadow: 0 0 22px rgba(139, 92, 246, 0.18);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
     .chat-main.drag-over {
       border-color: #38bdf8;
@@ -789,18 +801,18 @@ HTML_PAGE = """<!DOCTYPE html>
     .chip-remove:hover { color: #f472b6; }
     .composer {
       display: flex;
-      align-items: flex-end;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
     }
     .attach-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       border: 1px solid var(--border);
       background: rgba(139, 92, 246, 0.14);
       color: #e9d5ff;
       cursor: pointer;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -809,29 +821,34 @@ HTML_PAGE = """<!DOCTYPE html>
     .attach-btn:hover { border-color: #38bdf8; background: rgba(56, 189, 248, 0.18); }
     .composer textarea {
       flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-family: inherit;
       resize: none;
-      min-height: 26px;
-      max-height: 170px;
+      min-height: 24px;
+      max-height: 130px;
       outline: none;
-      line-height: 1.45;
-      padding: 4px 0;
+      line-height: 1.4;
+      padding: 5px 4px;
     }
     .send-btn {
+      width: 38px;
+      height: 38px;
       background: var(--grad);
       color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 9px 18px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      border-radius: 50%;
+      padding: 0;
+      font-weight: 800;
+      font-size: 1.1rem;
       cursor: pointer;
       flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(236, 72, 153, 0.35);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px rgba(236, 72, 153, 0.35);
     }
     .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -997,6 +1014,11 @@ HTML_PAGE = """<!DOCTYPE html>
         <span class="account-cta">QR Pass</span>
       </div>
 
+      <div id="methylMobileControls" style="display:none; gap:6px; flex-direction:column;">
+        <button class="hist-item" style="color:#e9d5ff;border-color:var(--border);" onclick="window.MethylNative && MethylNative.openPermissions && MethylNative.openPermissions()">🛡 Phone Permissions</button>
+        <button class="hist-item" style="color:#c4b5fd;border-color:var(--border);" onclick="window.MethylNative && MethylNative.openServerSettings && MethylNative.openServerSettings()">⚙ Server Settings</button>
+      </div>
+
       <div class="sync-card">
         <span id="syncStatus">Unified Memory</span>
         <span style="color:#a78bfa;">Active ✓</span>
@@ -1051,16 +1073,16 @@ HTML_PAGE = """<!DOCTYPE html>
               onchange="handleFileSelect(this.files)"
             />
             <button class="attach-btn" onclick="document.getElementById('fileInput').click()" title="Attach Photo, PDF, Word, or Code file">+</button>
-            <button id="micBtn" class="attach-btn" onclick="startVoiceControl()" title="Voice Command &amp; Chat">🎤</button>
             <textarea
               id="prompt"
               rows="1"
-              placeholder="Message Methyl or paste photo/PDF..."
+              placeholder="Ask Methyl..."
               oninput="autoGrow(this)"
               onkeydown="handleComposerKey(event)"
               onpaste="handleComposerPaste(event)"
             ></textarea>
-            <button id="startBtn" class="send-btn" onclick="sendMessage()">Send ✨</button>
+            <button id="micBtn" class="attach-btn" onclick="startVoiceControl()" title="Voice Command &amp; Chat">🎤</button>
+            <button id="startBtn" class="send-btn" onclick="sendMessage()" title="Send">↑</button>
           </div>
         </div>
       </div>
@@ -1694,7 +1716,7 @@ HTML_PAGE = """<!DOCTYPE html>
         <div class="bubble-ai">
           <div class="thinking-row">
             <span class="sparkle">✦</span>
-            <span>Methyl is thinking</span>
+            <span>Thinking</span>
             <span class="typing-dots"><span></span><span></span><span></span></span>
           </div>
           <div class="ai-content" style="margin-top:8px;"></div>
@@ -2232,6 +2254,8 @@ HTML_PAGE = """<!DOCTYPE html>
     if (typeof window.MethylNative !== "undefined") {
       const heroEl = document.getElementById("welcomeHero");
       if (heroEl) heroEl.style.display = "none";
+      const mcEl = document.getElementById("methylMobileControls");
+      if (mcEl) mcEl.style.display = "flex";
     }
 
     initAccountSession();

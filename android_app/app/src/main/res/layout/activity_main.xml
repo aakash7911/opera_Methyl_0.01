@@ -6,18 +6,15 @@
     android:background="@color/methyl_bg"
     android:orientation="vertical">
 
-    <!-- Single Compact Top Strip: Live Status + Permission Wizard + Server/Ollama Settings -->
+    <!-- Hidden native control bar: full-screen WebView UI on phone; controls accessible from sidebar -->
     <LinearLayout
+        android:id="@+id/topControlBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="10dp"
-        android:layout_marginTop="6dp"
-        android:layout_marginBottom="4dp"
+        android:visibility="gone"
         android:background="@drawable/bg_methyl_bar"
         android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="10dp"
-        android:paddingVertical="6dp">
+        android:orientation="horizontal">
 
         <TextView
             android:id="@+id/statusBadge"
