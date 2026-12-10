@@ -57,7 +57,7 @@
             android:minHeight="0dp"
             android:paddingHorizontal="11dp"
             android:singleLine="true"
-            android:text="New Chat"
+            android:text="⚙ Server"
             android:textAllCaps="false"
             android:textColor="@color/methyl_text"
             android:textSize="11sp"

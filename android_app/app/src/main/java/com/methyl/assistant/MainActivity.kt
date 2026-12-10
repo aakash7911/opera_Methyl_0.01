@@ -98,6 +98,20 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun tryHandleLocalPhoneControl(text: String): String {
+            voiceController.stopSpeaking()
+            return MethylOfflineBrain.tryExecuteLocalPhoneControl(this@MainActivity, text).orEmpty()
+        }
+
+        @JavascriptInterface
+        fun speakText(text: String) {
+            runOnUiThread {
+                val clean = text.trim()
+                if (clean.isNotEmpty()) voiceController.speak(clean)
+            }
+        }
+
+        @JavascriptInterface
         fun handleOfflinePrompt(text: String): String {
             voiceController.stopSpeaking()
             val olUrl = prefs.getString("ollama_url", "http://127.0.0.1:11434").orEmpty()
@@ -171,11 +185,10 @@ class MainActivity : AppCompatActivity() {
         statusBadge = findViewById(R.id.statusBadge)
         btnPerms = findViewById(R.id.btnEnableControl)
 
-        var savedServer = prefs.getString("server_url", getString(R.string.default_server_url)).orEmpty().trim()
-        if (savedServer.contains("onrender.com", ignoreCase = true)) {
-            savedServer = ""
-            prefs.edit().remove("server_url").apply()
-        }
+        val savedServer = prefs.getString("server_url", getString(R.string.default_server_url))
+            .orEmpty()
+            .trim()
+            .ifBlank { getString(R.string.default_server_url) }
         apiClient = MethylApiClient(savedServer)
 
         voiceController = MethylVoiceController(
@@ -192,19 +205,19 @@ class MainActivity : AppCompatActivity() {
             }
         )
 
-        setupWebView()
+        setupWebView(savedServer)
         setupControls()
         if (savedServer.isNotBlank()) {
             startRemotePollingLoop()
             checkForAppUpdate(silent = true)
         }
         lifecycleScope.launch(Dispatchers.IO) {
-            MethylOfflineBrain.warmUpBundledModel(this@MainActivity)
+            MethylOfflineBrain.cleanupLegacyLocalModels(this@MainActivity)
         }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private fun setupWebView() {
+    private fun setupWebView(url: String) {
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -214,6 +227,11 @@ class MainActivity : AppCompatActivity() {
         webView.addJavascriptInterface(MethylNativeBridge(), "MethylNative")
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean = false
+
+            override fun onPageFinished(view: WebView?, loadedUrl: String?) {
+                super.onPageFinished(view, loadedUrl)
+                syncJwtFromWebView()
+            }
 
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
                 if (request?.isForMainFrame == true) {
@@ -233,27 +251,26 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
         }
-        // Always boot into 100% self-contained local Methyl UI — zero Render web loading
-        webView.loadDataWithBaseURL("https://methyl.local/", offlineFallbackHtml(), "text/html", "UTF-8", null)
+        if (url.isNotBlank()) {
+            webView.loadUrl(url)
+        } else {
+            webView.loadDataWithBaseURL("https://methyl.local/", offlineFallbackHtml(), "text/html", "UTF-8", null)
+        }
     }
 
     private fun setupControls() {
         btnPerms.setOnClickListener { showPermissionPopupWizard() }
 
-        val btnNewChat = findViewById<Button>(R.id.btnServerConfig)
-        btnNewChat.setOnClickListener {
-            voiceController.stopSpeaking()
-            webView.evaluateJavascript("window.clearMethylChat && window.clearMethylChat();", null)
-        }
-        btnNewChat.setOnLongClickListener {
+        val btnServer = findViewById<Button>(R.id.btnServerConfig)
+        btnServer.setOnClickListener {
             val wrap = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 setPadding(44, 24, 44, 8)
             }
-            val serverLabel = TextView(this).apply { text = "Optional Local/Sync URL (Empty = 100% Offline Only):" }
+            val serverLabel = TextView(this).apply { text = "Methyl Online Server URL:" }
             val serverInput = EditText(this).apply { setText(apiClient.getBaseUrl()) }
             val ollamaLabel = TextView(this).apply {
-                text = "Optional LAN Brain URL:"
+                text = "Optional LAN Brain URL (Offline fallback):"
                 setPadding(0, 20, 0, 0)
             }
             val ollamaInput = EditText(this).apply {
@@ -265,16 +282,23 @@ class MainActivity : AppCompatActivity() {
             wrap.addView(ollamaInput)
 
             AlertDialog.Builder(this)
-                .setTitle("Methyl Local Sync Settings")
+                .setTitle("Methyl Server Settings")
                 .setView(wrap)
-                .setPositiveButton("Save") { _, _ ->
-                    val nextUrl = serverInput.text.toString().trim()
+                .setPositiveButton("Save & Reload") { _, _ ->
+                    val nextUrl = serverInput.text.toString().trim().ifBlank { getString(R.string.default_server_url) }
                     val nextOllama = ollamaInput.text.toString().trim()
                     prefs.edit().putString("server_url", nextUrl).putString("ollama_url", nextOllama).apply()
                     apiClient.setBaseUrl(nextUrl)
+                    webView.loadUrl(nextUrl)
                 }
                 .setNegativeButton("Cancel", null)
                 .show()
+        }
+        btnServer.setOnLongClickListener {
+            voiceController.stopSpeaking()
+            val url = apiClient.getBaseUrl().ifBlank { getString(R.string.default_server_url) }
+            webView.loadUrl(url)
+            Toast.makeText(this, "Reloading online Methyl...", Toast.LENGTH_SHORT).show()
             true
         }
     }

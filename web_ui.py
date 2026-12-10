@@ -1999,6 +1999,12 @@ HTML_PAGE = """<!DOCTYPE html>
             ? (data.reply_text || data.stream_text || "Done.")
             : ("Sorry, error aaya: " + (data.error || "Unknown error"));
           renderFormattedReply(finalBody, currentStreamingBubble.querySelector(".ai-content"));
+          if (data.status === "completed" && window.methylActiveVoiceReply && typeof window.MethylNative !== "undefined" && typeof window.MethylNative.speakText === "function") {
+            window.methylActiveVoiceReply = false;
+            try { window.MethylNative.speakText(finalBody); } catch (_sp) {}
+          } else {
+            window.methylActiveVoiceReply = false;
+          }
           if (data.output_attachments && data.output_attachments.length > 0) {
             const strip = buildAttachmentStrip(data.output_attachments, activeChatId);
             if (strip) currentStreamingBubble.querySelector(".bubble-ai").appendChild(strip);
@@ -2065,8 +2071,24 @@ HTML_PAGE = """<!DOCTYPE html>
       if (typeof window.MethylNative !== "undefined") {
         const fromVoice = !!window.methylNextInputFromVoice;
         window.methylNextInputFromVoice = false;
+        window.methylActiveVoiceReply = fromVoice;
         try {
-          if (typeof window.MethylNative.requestOfflineReply === "function") {
+          if (attached.length === 0 && typeof window.MethylNative.tryHandleLocalPhoneControl === "function") {
+            const localActionReply = String(window.MethylNative.tryHandleLocalPhoneControl(text) || "").trim();
+            if (localActionReply) {
+              appendMessageBubble("assistant", localActionReply, "phone", []);
+              if (fromVoice && typeof window.MethylNative.speakText === "function") {
+                try { window.MethylNative.speakText(localActionReply); } catch (_sp) {}
+              }
+              window.methylActiveVoiceReply = false;
+              document.getElementById("startBtn").disabled = false;
+              if (typeof window.MethylNative.syncDataNow === "function" && navigator.onLine !== false) {
+                try { window.MethylNative.syncDataNow(); } catch (_se) {}
+              }
+              return;
+            }
+          }
+          if (navigator.onLine === false && typeof window.MethylNative.requestOfflineReply === "function") {
             const offlineThinking = appendThinkingBubble();
             startWordStreamer(offlineThinking);
             window.onMethylOfflineReply = function(replyText) {
@@ -2087,6 +2109,7 @@ HTML_PAGE = """<!DOCTYPE html>
                 appendMessageBubble("assistant", cleanReply, "local", []);
               }
               currentStreamingBubble = null;
+              window.methylActiveVoiceReply = false;
               if (typeof window.MethylNative.syncDataNow === "function" && navigator.onLine !== false) {
                 try { window.MethylNative.syncDataNow(); } catch (_se) {}
               }
@@ -2096,12 +2119,6 @@ HTML_PAGE = """<!DOCTYPE html>
             } else {
               window.MethylNative.requestOfflineReply(text);
             }
-            return;
-          }
-          const offlineReply = window.MethylNative.handleOfflinePrompt(text);
-          if (offlineReply) {
-            appendMessageBubble("assistant", offlineReply, "local", []);
-            document.getElementById("startBtn").disabled = false;
             return;
           }
         } catch (_e) {}

@@ -1,17 +1,6 @@
 package com.methyl.assistant.offline
 
 import android.content.Context
-import com.google.ai.edge.litertlm.Backend
-import com.google.ai.edge.litertlm.Content
-import com.google.ai.edge.litertlm.Contents
-import com.google.ai.edge.litertlm.ConversationConfig
-import com.google.ai.edge.litertlm.Engine
-import com.google.ai.edge.litertlm.EngineConfig
-import com.google.ai.edge.litertlm.Message
-import com.google.ai.edge.litertlm.NoRepeatNgramConfig
-import com.google.ai.edge.litertlm.RepetitionPenaltyConfig
-import com.google.ai.edge.litertlm.SamplerConfig
-import com.google.ai.edge.litertlm.ThinkingConfig
 import com.methyl.assistant.scheduler.MethylScheduleStore
 import com.methyl.assistant.service.MethylAccessibilityService
 import com.methyl.assistant.service.MethylDeviceExecutor
@@ -29,11 +18,10 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /**
- * 100% On-Device Methyl Brain powered by bundled multilingual Gemma3-1B-IT (.litertlm):
- * 1) Universal Phone Control + Offline Scheduler + Call Auto-Answer
- * 2) Live Web Search fallback when internet is ON & question needs fresh/external knowledge
- * 3) Fluent Hindi, Hinglish, English & 140+ languages with clean UTF-8 & zero mojibake
- * 4) Synced memory outbox (data syncs bidirectionally with server/GitHub when online)
+ * Fast Device Control & Offline Fallback Brain for Methyl:
+ * 1) Universal Phone Control + Offline Scheduler + Call Auto-Answer (works offline in <10ms)
+ * 2) Synced memory outbox & TokenBrain fallback when internet is unavailable
+ * 3) All general AI chat & Hinglish/multilingual replies route to the fast online Methyl server when online
  */
 object MethylOfflineBrain {
     private const val PREFS_NAME = "methyl_offline_store"
@@ -41,14 +29,9 @@ object MethylOfflineBrain {
     private const val KEY_RECENT_MEMORY = "offline_recent_memory_json"
     private const val KEY_PENDING_TURNS = "offline_pending_turns_json"
     private const val KEY_PENDING_SCHEDULES = "offline_pending_schedules_json"
-    private const val ASSET_MODEL_NAME = "methyl_brain.litertlm"
-    private const val ASSET_MODEL_VERSION = "qwen3_1_7b_v8"
-    private const val KEY_ASSET_MODEL_VERSION = "bundled_model_version"
+    private const val LEGACY_LITERT_MODEL = "methyl_brain.litertlm"
     private const val LEGACY_ASSET_MODEL_NAME = "methyl_brain.task"
 
-    @Volatile
-    private var llmEngine: Engine? = null
-    private val modelLock = Any()
     private val syncLock = Any()
 
     private val httpClient = OkHttpClient.Builder()
@@ -234,56 +217,17 @@ object MethylOfflineBrain {
         return cleaned
     }
 
-    /** Extract bundled methyl_brain.litertlm from APK assets to filesDir once cleanly. */
-    fun warmUpBundledModel(context: Context): Boolean {
-        return getOrInitEngine(context) != null
-    }
-
-    private fun getOrInitEngine(context: Context): Engine? {
-        llmEngine?.let { if (it.isInitialized()) return it }
-        synchronized(modelLock) {
-            llmEngine?.let { if (it.isInitialized()) return it }
-            val appCtx = context.applicationContext
-            // Clean up legacy Qwen .task file if present from older installs
-            runCatching {
-                val legacy = File(appCtx.filesDir, LEGACY_ASSET_MODEL_NAME)
-                if (legacy.exists()) legacy.delete()
+    /** Clean up any legacy bundled model weights left in filesDir from older offline builds. */
+    fun cleanupLegacyLocalModels(context: Context) {
+        val appCtx = context.applicationContext
+        runCatching {
+            File(appCtx.filesDir, LEGACY_LITERT_MODEL).takeIf { it.exists() }?.delete()
+            File(appCtx.filesDir, LEGACY_ASSET_MODEL_NAME).takeIf { it.exists() }?.delete()
+            appCtx.filesDir.listFiles()?.forEach { f ->
+                if (f.name.endsWith(".xnnpack_cache") || f.name.endsWith(".litertlm")) {
+                    f.delete()
+                }
             }
-
-            val outFile = File(appCtx.filesDir, ASSET_MODEL_NAME)
-            val prefs = appCtx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            val needsExtract = prefs.getString(KEY_ASSET_MODEL_VERSION, "") != ASSET_MODEL_VERSION ||
-                !outFile.exists() || outFile.length() < 10_000_000L
-            val assetReady = runCatching {
-                if (needsExtract) {
-                    appCtx.assets.open(ASSET_MODEL_NAME).use { input ->
-                        FileOutputStream(outFile).use { out ->
-                            val buf = ByteArray(1024 * 1024)
-                            while (true) {
-                                val read = input.read(buf)
-                                if (read <= 0) break
-                                out.write(buf, 0, read)
-                            }
-                            out.flush()
-                        }
-                    }
-                    prefs.edit().putString(KEY_ASSET_MODEL_VERSION, ASSET_MODEL_VERSION).apply()
-                }
-                outFile.exists() && outFile.length() > 10_000_000L
-            }.getOrDefault(false)
-
-            if (!assetReady) return null
-            return runCatching {
-                val config = EngineConfig(
-                    modelPath = outFile.absolutePath,
-                    backend = Backend.CPU(),
-                    maxNumTokens = 2048
-                )
-                Engine(config).also {
-                    it.initialize()
-                    llmEngine = it
-                }
-            }.getOrNull()
         }
     }
 
@@ -507,122 +451,15 @@ object MethylOfflineBrain {
         return "latin"
     }
 
-    private fun scriptDirective(group: String): String = when (group) {
-        "bn" -> "Reply naturally in Bengali script (বাংলা)."
-        "pa" -> "Reply naturally in Punjabi Gurmukhi script (ਪੰਜਾਬੀ)."
-        "gu" -> "Reply naturally in Gujarati script (ગુજરાતી)."
-        "ta" -> "Reply naturally in Tamil script (தமிழ்)."
-        "te" -> "Reply naturally in Telugu script (తెలుగు)."
-        "kn" -> "Reply naturally in Kannada script (ಕನ್ನಡ)."
-        "ml" -> "Reply naturally in Malayalam script (മലയാളം)."
-        "hi" -> "Reply concisely in clean Hindi Devanagari script (हिन्दी)."
-        "ar" -> "Reply concisely in Arabic script (العربية)."
-        "ru" -> "Reply concisely in Russian (Русский)."
-        "th" -> "Reply concisely in Thai (ภาษาไทย)."
-        "ja" -> "Reply concisely in Japanese (日本語)."
-        "ko" -> "Reply concisely in Korean (한국어)."
-        "zh" -> "Reply concisely in Chinese (中文)."
-        "hinglish" -> "The user asked in Hindi-English (Hinglish). Understand the question accurately and reply ONLY in clear, natural English (2-4 short helpful sentences or bullet steps). NEVER try to write broken Romanized Hindi words."
-        else -> "Reply concisely and naturally in the EXACT same language as the user's message. Never translate the user's message."
-    }
-
-    private fun buildHistoryMessages(memory: JSONArray, currentScriptGroup: String): List<Message> {
-        if (currentScriptGroup == "hinglish") {
-            // Keep general Hinglish LLM turns isolated from canned Hinglish chat strings so small models don't mimic broken Romanized Hindi
-            return emptyList()
-        }
-        val rawTurns = ArrayList<Pair<String, String>>()
-        val start = maxOf(0, memory.length() - 4)
-        for (i in start until memory.length()) {
-            val m = memory.optJSONObject(i) ?: continue
-            val role = if (m.optString("role") == "assistant") "model" else "user"
-            val content = m.optString("content").replace("\n", " ").trim().take(240)
-            if (content.isNotBlank() && detectScriptGroup(content) == currentScriptGroup) {
-                rawTurns.add(role to content)
-            }
-        }
-        // Gemma conversations expect alternating user -> model pairs starting with user and ending with model
-        while (rawTurns.isNotEmpty() && rawTurns.first().first != "user") {
-            rawTurns.removeAt(0)
-        }
-        val cleanList = ArrayList<Message>()
-        var expectUser = true
-        for ((role, content) in rawTurns) {
-            if (expectUser && role == "user") {
-                cleanList.add(Message.user(content))
-                expectUser = false
-            } else if (!expectUser && role == "model") {
-                cleanList.add(Message.model(content))
-                expectUser = true
-            }
-        }
-        // If trailing item is an unmatched user turn, drop it so next sendMessage(userText) stays balanced
-        if (!expectUser && cleanList.isNotEmpty()) {
-            cleanList.removeAt(cleanList.lastIndex)
-        }
-        return cleanList
-    }
-
-    private fun runOnDeviceLlm(context: Context, userText: String, memory: JSONArray, extraContext: String? = null): String? {
-        val engine = getOrInitEngine(context) ?: return null
-        val scriptGroup = detectScriptGroup(userText)
-        val langRule = scriptDirective(scriptGroup)
-        val rawNormalized = if (scriptGroup == "hinglish") normalizeHinglishForModel(userText) else userText
-        val modelInput = if (scriptGroup == "hinglish") {
-            "User question (Hinglish): $rawNormalized\nReply clearly in clean simple English only. /no_think"
-        } else {
-            "$rawNormalized /no_think"
-        }
-        val sysText = buildString {
-            append(
-                "You are Methyl, a smart, accurate, friendly AI assistant. " +
-                    "$langRule " +
-                    "Answer accurately and directly in 2 to 4 short sentences or steps. Never quote or translate the prompt."
-            )
-            if (!extraContext.isNullOrBlank()) {
-                append("\n\n").append(extraContext)
-            }
-        }
-
-        val initialMsgs = buildHistoryMessages(memory, scriptGroup)
-        val cfg = ConversationConfig(
-            systemInstruction = Contents.of(sysText),
-            initialMessages = initialMsgs,
-            samplerConfig = SamplerConfig(topK = 20, topP = 0.85, temperature = 0.3),
-            extraContext = mapOf("enable_thinking" to false),
-            maxOutputToken = 128,
-            thinkingConfig = ThinkingConfig(false)
-        )
-
-        return runCatching {
-            engine.createConversation(cfg).use { conv ->
-                val replyMsg = if (scriptGroup == "latin" || scriptGroup == "hinglish") {
-                    conv.sendMessage(
-                        text = modelInput,
-                        repetitionPenaltyConfig = RepetitionPenaltyConfig(repetitionPenalty = 1.12f),
-                        noRepeatNgramConfig = NoRepeatNgramConfig(noRepeatNgramSize = 4),
-                        thinkingConfig = ThinkingConfig(false)
-                    )
-                } else {
-                    conv.sendMessage(
-                        text = modelInput,
-                        thinkingConfig = ThinkingConfig(false)
-                    )
-                }
-                val extracted = replyMsg.contents.contents
-                    .filterIsInstance<Content.Text>()
-                    .joinToString("") { it.text }
-                    .trim()
-                extracted.ifBlank { replyMsg.toString().trim() }.takeIf { it.isNotBlank() }
-            }
-        }.getOrNull()
-    }
-
-    fun handleOfflinePrompt(context: Context, rawText: String, localEngineUrl: String): String {
+    /**
+     * Handles instant local phone control, offline scheduling, and creator identity.
+     * Returns null for general AI questions so online Methyl server answers them fast.
+     */
+    fun tryExecuteLocalPhoneControl(context: Context, rawText: String): String? {
         val text = rawText.trim()
         val low = text.lowercase()
+        if (text.isEmpty()) return null
 
-        // 0. Founder identity check (ONLY triggers when user explicitly asks who Methyl/creator is!)
         if (isAskedIdentity(low)) {
             val idReply = "Main Methyl hoon, aur mere founder Akash Raj hain."
             appendOfflineTurn(context, "user", text)
@@ -630,14 +467,6 @@ object MethylOfflineBrain {
             return idReply
         }
 
-        // 0.5 Natural conversational Hinglish/English handling for casual chat, capabilities, & feedback
-        handleCasualConversationalIntent(context, text, low)?.let { convReply ->
-            appendOfflineTurn(context, "user", text)
-            appendOfflineTurn(context, "assistant", convReply)
-            return convReply
-        }
-
-        // 1. Offline Incoming Call Auto-Answer Rules
         parseCallRuleCommand(text, low)?.let { (ruleObj, confirmMsg) ->
             MethylScheduleStore.saveCallRule(context, ruleObj)
             queueScheduleForSync(context, JSONObject().put("call_rule", ruleObj))
@@ -646,7 +475,6 @@ object MethylOfflineBrain {
             return confirmMsg
         }
 
-        // 2. Offline Scheduled Tasks / Future Calls / Reminders
         parseScheduledTaskCommand(context, text, low)?.let { (taskObj, confirmMsg) ->
             MethylScheduleStore.upsertTaskAndArm(context, taskObj)
             queueScheduleForSync(context, JSONObject().put("task", taskObj))
@@ -655,7 +483,6 @@ object MethylOfflineBrain {
             return confirmMsg
         }
 
-        // 3. Universal Immediate Phone & App Actions
         parseUniversalPhoneAction(context, text, low)?.let { (actionObj, okMsg) ->
             val actType = actionObj.optString("type")
             val ok = if (MethylDeviceExecutor.isGestureOnlyAction(actType)) {
@@ -680,19 +507,27 @@ object MethylOfflineBrain {
             return reply
         }
 
+        return null
+    }
+
+    fun handleOfflinePrompt(context: Context, rawText: String, localEngineUrl: String): String {
+        val text = rawText.trim()
+        val low = text.lowercase()
+
+        // 0-3. Instant device control / scheduler / identity
+        tryExecuteLocalPhoneControl(context, text)?.let { return it }
+
+        // 3.5 Casual Hinglish/English conversational fallback when offline
+        handleCasualConversationalIntent(context, text, low)?.let { convReply ->
+            appendOfflineTurn(context, "user", text)
+            appendOfflineTurn(context, "assistant", convReply)
+            return convReply
+        }
+
         val memory = loadMemoryList(context)
         val liveContext = fetchLiveWebContextIfRequested(text) ?: searchOnlineContextIfAvailable(text)
 
-        // 4. Built-in On-Device Multilingual Gemma3-1B-IT Neural Model (100% local AI!)
-        val bundledReply = runOnDeviceLlm(context, text, memory, liveContext)
-        if (!bundledReply.isNullOrBlank()) {
-            val polished = enforceMethylIdentityAndMood(bundledReply, text)
-            appendOfflineTurn(context, "user", text)
-            appendOfflineTurn(context, "assistant", polished)
-            return polished
-        }
-
-        // 5. Optional LAN Local Engine fallback (if user configured local Wi-Fi server)
+        // 4. Optional LAN Local Engine fallback (if user configured local Wi-Fi server)
         val engineBase = localEngineUrl.trim().trimEnd('/')
         if (engineBase.isNotEmpty()) {
             val rawEngineReply = tryLocalMethylChat(engineBase, text, memory)
@@ -704,7 +539,7 @@ object MethylOfflineBrain {
             }
         }
 
-        // 6. Online Search snippet / Memory fallback if model is still warming up
+        // 5. Fast Web snippet / Memory / TokenBrain fallback when offline
         val tbReply = recallFromCachedTokens(context, low)
         val memFact = recallFromMemoryFacts(low, memory)
         val isSad = listOf("sad", "dukhi", "ro raha", "rona", "upset", "tension", "stressed", "akelapan", "tired", "thak gaya", "bura lag", "mood off").any { it in low }
@@ -721,7 +556,7 @@ object MethylOfflineBrain {
             listOf("hi", "hello", "hey", "namaste", "hlo", "oye").any { it == low || low.startsWith("$it ") } ->
                 "Hello! Bolo kya kaam hai ya kya jaanna hai?"
             else ->
-                "Model abhi load ho raha hai, ek second baad dubara bhejo — ya Phone Control ('Torch on', 'Call ...') turant try kar sakte ho!"
+                "Abhi internet disconnected lag raha hai — fast online AI jawab ke liye net connect karein! Phone control ('Torch on', 'Set alarm 9pm', 'Call ...') bina net ke bhi turant chalta hai."
         }
         val finalReply = enforceMethylIdentityAndMood(reply, text)
         appendOfflineTurn(context, "user", text)
