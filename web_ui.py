@@ -547,7 +547,7 @@ HTML_PAGE = """<!DOCTYPE html>
       .hero-sub { font-size: 0.85rem; margin-bottom: 14px; }
       .starter-grid { grid-template-columns: 1fr; gap: 8px; }
       .sidebar { position: fixed; left: 6px; top: 49px; bottom: 6px; z-index: 40; }
-      .chat-title-pill { display: none; }
+      .chat-title-pill, #appUpdateBtn { display: none; }
       .composer-wrap { padding: 4px 6px 8px; }
       .composer-shell { padding: 5px 8px; border-radius: 26px; }
       .composer { align-items: center; gap: 6px; }
@@ -992,7 +992,6 @@ HTML_PAGE = """<!DOCTYPE html>
     </div>
     <div class="top-actions">
       <button id="appUpdateBtn" class="pill" onclick="triggerAppUpdate()" title="Check &amp; Update Methyl App">⬇ Update</button>
-      <button class="pill" onclick="openAccountModal()" title="My Methyl QR Account">🪪 <span id="userLabel">...</span></button>
       <a id="downloadLink" class="pill grad" href="#" style="display:none;">Download ZIP</a>
     </div>
   </header>
@@ -1375,6 +1374,17 @@ HTML_PAGE = """<!DOCTYPE html>
     function toggleSidebar() {
       document.getElementById("sidebar").classList.toggle("collapsed");
     }
+
+    document.addEventListener("click", function(ev) {
+      if (window.innerWidth > 760) return;
+      const sb = document.getElementById("sidebar");
+      if (!sb || sb.classList.contains("collapsed")) return;
+      const tgt = ev.target;
+      if (sb.contains(tgt) || (tgt && tgt.closest && tgt.closest(".menu-btn"))) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      sb.classList.add("collapsed");
+    }, true);
 
     function autoGrow(el) {
       el.style.height = "auto";

@@ -311,7 +311,7 @@ class MainActivity : AppCompatActivity() {
                     '.topbar{height:44px!important;margin:0 4px 0!important;padding:0 10px!important;border-radius:12px!important}' +
                     '.workspace{padding:3px 4px 4px!important;gap:6px!important}' +
                     '.sidebar{top:49px!important;left:6px!important;bottom:6px!important;padding:12px!important;gap:10px!important}' +
-                    '.sync-card,#methylMobileControls,.chat-title-pill{display:none!important}' +
+                    '.sync-card,#methylMobileControls,.chat-title-pill,#appUpdateBtn,.top-actions .pill[onclick*="openAccountModal"]{display:none!important}' +
                     '.chat-main{border-radius:12px!important}' +
                     '.chat-scroll{padding:12px 10px!important;gap:12px!important}' +
                     '.msg-row{gap:8px!important}' +
@@ -372,6 +372,18 @@ class MainActivity : AppCompatActivity() {
                 if (scrollEl && !window._methylThinkObs && typeof MutationObserver !== 'undefined') {
                   window._methylThinkObs = new MutationObserver(fixThinking);
                   window._methylThinkObs.observe(scrollEl, { childList: true, subtree: true, characterData: true });
+                }
+                if (!window._methylOutsideCloseHooked) {
+                  window._methylOutsideCloseHooked = true;
+                  document.addEventListener('click', function(ev) {
+                    var s = document.getElementById('sidebar');
+                    if (!s || s.classList.contains('collapsed')) return;
+                    var tgt = ev.target;
+                    if (s.contains(tgt) || (tgt && tgt.closest && tgt.closest('.menu-btn'))) return;
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    s.classList.add('collapsed');
+                  }, true);
                 }
 
                 // Clean User Profile + Slide-out QR drawer inside sidebar (zero extra clutter)
