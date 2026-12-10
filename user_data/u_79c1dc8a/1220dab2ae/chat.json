@@ -1,0 +1,23 @@
+{
+  "chat_id": "1220dab2ae",
+  "user_id": "u_79c1dc8a",
+  "title": "hello",
+  "created_at": "2026-12-10 14:36:26",
+  "updated_at": "2026-12-10 14:36:53",
+  "messages": [
+    {
+      "role": "user",
+      "content": "hello",
+      "timestamp": "2026-12-10 14:36:53",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Hey there! How's your day going so far? What's on your mind?",
+      "timestamp": "2026-12-10 14:36:53",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
