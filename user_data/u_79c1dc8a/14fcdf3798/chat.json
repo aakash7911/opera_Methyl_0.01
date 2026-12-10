@@ -1,0 +1,45 @@
+{
+  "chat_id": "14fcdf3798",
+  "user_id": "u_79c1dc8a",
+  "title": "Ek futuristic cosmic purple cyberpunk city ki photo",
+  "created_at": "2026-12-10 15:06:31",
+  "updated_at": "2026-12-10 15:06:48",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Ek futuristic cosmic purple cyberpunk city ki photo banao  jisme ek ladka  park me betha ho",
+      "timestamp": "2026-12-10 15:06:48",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Ye rahi aapki photo (methyl_photo.png)! Aap is par '\ud83c\udfa8 Studio' click karke filters/text edit bhi kar sakte hain.",
+      "timestamp": "2026-12-10 15:06:48",
+      "files": [],
+      "attachments": [
+        {
+          "name": "methyl_photo.png",
+          "kind": "image",
+          "mime": "image/png",
+          "size": 85512,
+          "summary": "methyl_photo.png | 768x768 (square) | PNG/RGB | 84KB | tone: dark | colors: #0e091f, #140f24, #261f37, #5d3d68",
+          "source": "studio_render",
+          "uploaded_at": "2026-12-10 15:06:48"
+        }
+      ]
+    }
+  ],
+  "file_summaries": {},
+  "attachments": [
+    {
+      "name": "methyl_photo.png",
+      "kind": "image",
+      "mime": "image/png",
+      "size": 85512,
+      "summary": "methyl_photo.png | 768x768 (square) | PNG/RGB | 84KB | tone: dark | colors: #0e091f, #140f24, #261f37, #5d3d68",
+      "extracted_text": "",
+      "source": "studio_render",
+      "uploaded_at": "2026-12-10 15:06:48"
+    }
+  ]
+}
