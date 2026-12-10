@@ -383,7 +383,8 @@ class GitHubRepoSync:
                     "schedules.json": storage.schedules_path(uid),
                 }
                 target = target_map[cname]
-                if not target.exists():
+                remote_size = int(chat_entry.get("size") or 0)
+                if not target.exists() or remote_size > target.stat().st_size:
                     target.parent.mkdir(parents=True, exist_ok=True)
                     detail = self._request("GET", f"contents/user_data/{uid}/{cname}")
                     if isinstance(detail, dict) and detail.get("content"):
@@ -413,7 +414,8 @@ class GitHubRepoSync:
                 count += self._download_dir_recursive(f"{repo_dir}/{name}", local_dir / name)
             elif itype == "file":
                 target = local_dir / name
-                if target.exists():
+                remote_size = int(item.get("size") or 0)
+                if target.exists() and remote_size <= target.stat().st_size:
                     continue
                 detail = self._request("GET", f"contents/{repo_dir}/{name}")
                 if isinstance(detail, dict):

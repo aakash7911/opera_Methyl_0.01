@@ -66,6 +66,23 @@ STORAGE = UserProjectStorage()
 GITHUB_SYNC = GitHubRepoSync()
 PHONE_HUB = PhoneDeviceHub()
 RUNTIME_AUTH_FILE = Path("/tmp/methyl_runtime_auth.json")
+_RESTORED_USERS_THIS_BOOT: set[str] = set()
+_RESTORE_LOCK = threading.Lock()
+
+
+def _ensure_user_restored_once(user_id: str) -> None:
+    if not GITHUB_SYNC.enabled:
+        return
+    uid = sanitize_id(user_id, "default")
+    with _RESTORE_LOCK:
+        if uid in _RESTORED_USERS_THIS_BOOT:
+            return
+        _RESTORED_USERS_THIS_BOOT.add(uid)
+    try:
+        GITHUB_SYNC.restore_user_data(STORAGE, uid)
+    except Exception:
+        with _RESTORE_LOCK:
+            _RESTORED_USERS_THIS_BOOT.discard(uid)
 
 
 def _load_runtime_auth() -> dict:
@@ -1293,7 +1310,7 @@ HTML_PAGE = """<!DOCTYPE html>
 
     async function initAccountSession(forceNew = false) {
       try {
-        const legacyId = !forceNew && !authToken ? (localStorage.getItem("methyl_user") || "") : "";
+        const legacyId = !forceNew ? (localStorage.getItem("methyl_user") || "") : "";
         const res = await fetch("/api/account/session", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -2428,12 +2445,11 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
                 project_dir = STORAGE.files_dir(user_id, chat_id)
             else:
                 handled_llm = False
-                ollama = OllamaClient(on_stream_fn=on_stream)
-                if ollama.enabled:
+                fast_api = FastGeminiApiClient(on_stream_fn=on_stream)
+                if fast_api.enabled:
                     try:
-                        log(f"[LOCAL AI] Responding locally using model '{ollama.resolve_model()}'...")
                         workflow = CodeGenerationWorkflow(
-                            client=ollama,  # type: ignore[arg-type]
+                            client=fast_api,  # type: ignore[arg-type]
                             config=WorkflowConfig(),
                             log_fn=log,
                             on_project_dir=set_project_dir,
@@ -2450,20 +2466,22 @@ def _run_job_thread(job_id: str, req: JobRequest, user_id: str, chat_id: str) ->
                             on_attachments(workflow.last_output_attachments)
                         project_dir = STORAGE.files_dir(user_id, chat_id)
                         handled_llm = True
-                    except Exception as ol_exc:
-                        log(f"[LOCAL AI WARN] {ol_exc}")
+                    except Exception as api_exc:
+                        log(f"[FAST API WARN] {api_exc}, falling back to Online Browser...")
 
                 if not handled_llm:
-                    recall = STORAGE.recall_tokens(user_id, req.prompt)
-                    recalled_txt = str(recall.get("composed") or "").strip() if isinstance(recall, dict) else ""
-                    reply_text = recalled_txt or (
-                        "Local AI ready mode me hai — Android app ke andar bundled on-device Methyl brain bina internet ke bhi poora jawab deta hai."
+                    reply_text, _ = BROWSER_WORKER.run_chat_turn(
+                        user_id=user_id,
+                        chat_id=chat_id,
+                        user_message=req.prompt,
+                        storage=STORAGE,
+                        github_sync=GITHUB_SYNC,
+                        log_fn=log,
+                        on_project_dir=set_project_dir,
+                        on_stream_fn=on_stream,
+                        attachment_names=req.attachments,
+                        on_attachments=on_attachments,
                     )
-                    STORAGE.append_message(user_id, chat_id, role="user", content=req.prompt)
-                    STORAGE.append_message(user_id, chat_id, role="assistant", content=reply_text)
-                    STORAGE.learn_tokens(user_id, req.prompt, reply_text)
-                    if GITHUB_SYNC.enabled:
-                        GITHUB_SYNC.sync_chat_async(STORAGE, user_id, chat_id)
                     project_dir = STORAGE.files_dir(user_id, chat_id)
         elif req.mode in ("browser_fast", "browser_persistent", "browser_cdp"):
             project_dir = BROWSER_WORKER.run_project(
@@ -2872,6 +2890,8 @@ def get_or_create_account_session(
 
     # Optional smooth upgrade for legacy local user_id already present before QR rollout
     legacy_uid = sanitize_id(req.legacy_user_id, "") if (req.legacy_user_id and not req.force_new) else ""
+    if legacy_uid:
+        _ensure_user_restored_once(legacy_uid)
     if legacy_uid and (STORAGE.list_chats(legacy_uid) or STORAGE.get_account(legacy_uid) is not None):
         acc = _ensure_account_record(legacy_uid)
         new_tok = issue_jwt(legacy_uid, acc["recovery_key"])
@@ -3094,11 +3114,7 @@ def trigger_github_sync_now(user_id: str = Query("default")) -> dict:
 @app.get("/api/chats")
 def list_user_chats(user_id: str = Query("default")) -> dict:
     uid = sanitize_id(user_id, "default")
-    if GITHUB_SYNC.enabled and not STORAGE.list_chats(uid):
-        try:
-            GITHUB_SYNC.restore_user_data(STORAGE, uid)
-        except Exception:
-            pass
+    _ensure_user_restored_once(uid)
     return {
         "user_id": uid,
         "github_sync": GITHUB_SYNC.enabled,
@@ -3109,6 +3125,7 @@ def list_user_chats(user_id: str = Query("default")) -> dict:
 @app.get("/api/chats/{chat_id}")
 def get_user_chat(chat_id: str, user_id: str = Query("default")) -> dict:
     uid = sanitize_id(user_id, "default")
+    _ensure_user_restored_once(uid)
     chat = STORAGE.get_chat(uid, chat_id)
     if chat is None:
         raise HTTPException(status_code=404, detail="Chat not found")
@@ -3242,6 +3259,7 @@ def create_job(req: JobRequest) -> dict[str, str]:
         prompt_text = "Is attached photo/document ko padhkar aur samajhkar batao."
         req.prompt = prompt_text
     uid = sanitize_id(req.user_id, "default")
+    _ensure_user_restored_once(uid)
     cid = sanitize_id(req.chat_id or uuid.uuid4().hex[:10], "chat")
     if req.mode == "chat":
         STORAGE.get_or_create_chat(uid, cid, title=prompt_text[:52])
