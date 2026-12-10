@@ -1,0 +1,131 @@
+{
+  "chat_id": "offline_sync",
+  "user_id": "u_79c1dc8a",
+  "title": "Methyl On-Device Memory",
+  "created_at": "2026-12-10 15:27:15",
+  "updated_at": "2026-12-10 15:27:17",
+  "messages": [
+    {
+      "role": "user",
+      "content": "agar phone hang ho jaye to kya karna chahiye?",
+      "timestamp": "2026-12-10 15:27:15",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "If your phone starts to hang, you should turn it off and on again. Also, make sure the battery is charged.",
+      "timestamp": "2026-12-10 15:27:15",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "mera mtlb kiya krr skte ho tum",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Main aapke phone aur roz ke kaamon me kaafi kuch kar sakta hoon:\n- Phone Control: 'Set alarm 9pm', '5 min ka timer lagao', 'Torch on', 'WhatsApp kholo', ya kisi ko Call lagana.\n- Offline Schedules: Time bata kar call ya reminder set karwana.\n- Har Bhasha me Chat & Madad: Hindi, Hinglish, English ya kisi bhi language me sawal poochna, ideas lena ya baat karna.",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "orr btao",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Sab badhiya chal raha hai bhai! Aap batao, aaj kya scene hai \u2014 koi kaam karwana hai ya bas chill baat karni hai?",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "ise normal trrike se bat krna nhi ata kiya svdo ko smj nhi pata",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Sorry bhai, pehle words theek se pakad nahi paya tha \u2014 ab main aapki casual Hinglish aur har bhasha clearly samajh raha hoon! Dubara bolo kya poochna ya karwana hai?",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "agar phone hang ho jaye to kya karna chahiye?",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "If your phone starts to hang, you should turn it off and on again. Also, make sure the battery is charged.",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "chai kaise banate hain?",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Chai is made by boiling water with tea leaves and sugar. You add water, then some tea leaves, and a bit of sugar. Then you let it cool and drink it.",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "hello",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Hello! Bolo kya kaam hai ya kis baare me baat karni hai?",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "muje bat krni he",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Sure, what would you like to discuss?",
+      "timestamp": "2026-12-10 15:27:16",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "meri seting ho gyii he",
+      "timestamp": "2026-12-10 15:27:17",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "It seems like you're saying your settings have been changed. Can you please tell me what exactly you mean by \"setting ho gyii hai\"?",
+      "timestamp": "2026-12-10 15:27:17",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "H",
+      "timestamp": "2026-12-10 15:27:17",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "apologize, could you please provide more details or clarify your question?",
+      "timestamp": "2026-12-10 15:27:17",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
