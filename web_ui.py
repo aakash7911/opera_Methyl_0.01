@@ -531,8 +531,8 @@ HTML_PAGE = """<!DOCTYPE html>
       text-align: left;
     }
     @media (max-width: 760px) {
-      .topbar { height: 46px; margin: 4px 6px 0; padding: 0 10px; border-radius: 12px; }
-      .workspace { padding: 4px 6px 6px; gap: 6px; }
+      .topbar { height: 44px; margin: 0 4px 0; padding: 0 10px; border-radius: 12px; }
+      .workspace { padding: 3px 4px 4px; gap: 6px; }
       .chat-main { border-radius: 12px; }
       .chat-scroll { padding: 12px 10px; gap: 12px; }
       .msg-row { gap: 8px; }
@@ -546,7 +546,7 @@ HTML_PAGE = """<!DOCTYPE html>
       .hero-title { font-size: 1.75rem; }
       .hero-sub { font-size: 0.85rem; margin-bottom: 14px; }
       .starter-grid { grid-template-columns: 1fr; gap: 8px; }
-      .sidebar { position: fixed; left: 8px; top: 56px; bottom: 8px; z-index: 40; }
+      .sidebar { position: fixed; left: 6px; top: 49px; bottom: 6px; z-index: 40; }
       .chat-title-pill { display: none; }
       .composer-wrap { padding: 4px 6px 8px; }
       .composer-shell { padding: 5px 8px; border-radius: 26px; }
@@ -1006,22 +1006,27 @@ HTML_PAGE = """<!DOCTYPE html>
         <div id="historyList" class="history-list"></div>
       </div>
 
-      <div class="account-box" onclick="openAccountModal()" title="Download QR, Upload QR to Restore, ya Account Switch karein">
-        <div class="account-meta">
-          <span class="account-badge">🪪 My QR Account</span>
-          <strong id="sidebarUserId">Loading...</strong>
+      <div id="methylProfileFooter" style="display:flex; flex-direction:column;">
+        <div id="qrSlideDrawer" style="max-height:0; overflow:hidden; opacity:0; transition:max-height 0.25s ease,opacity 0.2s ease; border-radius:12px; background:rgba(14,9,32,0.92); border:0 solid rgba(168,85,247,0.35);">
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input id="slideNameInput" placeholder="Apna naam likhein..." style="flex:1; min-width:0; background:#080514; border:1px solid rgba(168,85,247,0.35); border-radius:8px; color:#fff; padding:5px 8px; font-size:12px; outline:none;" />
+            <button onclick="saveDisplayName(document.getElementById('slideNameInput').value)" style="border:none; border-radius:8px; padding:5px 9px; font-size:11px; font-weight:700; background:var(--grad); color:#fff; cursor:pointer;">Save</button>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+            <img id="slideQrImg" style="width:136px; height:136px; border-radius:12px; border:1px solid rgba(168,85,247,0.45); background:#080514;" alt="QR" />
+            <div style="display:flex; gap:6px; width:100%;">
+              <a id="slideDownloadQrBtn" class="hist-item" href="#" download="methyl_account_qr.png" style="flex:1; text-align:center; color:#f5d0fe; border:1px solid rgba(168,85,247,0.4); padding:6px 4px; font-size:11px; text-decoration:none;">⬇ Download QR</a>
+              <button class="hist-item" onclick="document.getElementById('qrUploadInput').click()" style="flex:1; text-align:center; color:#93c5fd; border:1px solid rgba(56,189,248,0.35); padding:6px 4px; font-size:11px;">📤 Restore</button>
+            </div>
+          </div>
         </div>
-        <span class="account-cta">QR Pass</span>
-      </div>
-
-      <div id="methylMobileControls" style="display:none; gap:6px; flex-direction:column;">
-        <button class="hist-item" style="color:#e9d5ff;border-color:var(--border);" onclick="window.MethylNative && MethylNative.openPermissions && MethylNative.openPermissions()">🛡 Phone Permissions</button>
-        <button class="hist-item" style="color:#c4b5fd;border-color:var(--border);" onclick="window.MethylNative && MethylNative.openServerSettings && MethylNative.openServerSettings()">⚙ Server Settings</button>
-      </div>
-
-      <div class="sync-card">
-        <span id="syncStatus">Unified Memory</span>
-        <span style="color:#a78bfa;">Active ✓</span>
+        <button id="methylProfileTrigger" title="My QR Account" onclick="toggleQrSlideDrawer()" style="display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:9px 10px; border-radius:12px; background:rgba(139,92,246,0.12); border:1px solid rgba(168,85,247,0.32); color:#f8fafc; cursor:pointer;">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+            <div id="methylProfileAv" style="width:28px; height:28px; border-radius:50%; background:var(--grad); display:grid; place-items:center; font-weight:800; font-size:13px; flex-shrink:0;">M</div>
+            <span id="sidebarUserId" style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">My Account</span>
+          </div>
+          <span id="methylProfileChev" style="font-size:12px; color:#c4b5fd;">▴</span>
+        </button>
       </div>
     </aside>
 
@@ -1194,6 +1199,40 @@ HTML_PAGE = """<!DOCTYPE html>
     let activeUploadPromises = [];
     let studioState = { img: null, name: "photo.png", rotate: 0, flipH: false };
 
+    function getDisplayName() {
+      const uid = currentUser || localStorage.getItem("methyl_user") || "";
+      const n = (uid && localStorage.getItem("methyl_display_name_" + uid)) || localStorage.getItem("methyl_display_name") || "";
+      return n.trim() || "My Account";
+    }
+
+    function saveDisplayName(val) {
+      const clean = String(val || "").trim();
+      if (!clean) return;
+      const uid = currentUser || localStorage.getItem("methyl_user") || "";
+      if (uid) localStorage.setItem("methyl_display_name_" + uid, clean);
+      localStorage.setItem("methyl_display_name", clean);
+      updateAccountUi(currentUser, authToken, activeQrUrl);
+    }
+
+    function toggleQrSlideDrawer() {
+      const drawer = document.getElementById("qrSlideDrawer");
+      const chev = document.getElementById("methylProfileChev");
+      if (!drawer) return;
+      const isOpen = drawer.dataset.open !== "1";
+      drawer.dataset.open = isOpen ? "1" : "0";
+      drawer.style.maxHeight = isOpen ? "300px" : "0";
+      drawer.style.opacity = isOpen ? "1" : "0";
+      drawer.style.padding = isOpen ? "10px" : "0";
+      drawer.style.borderWidth = isOpen ? "1px" : "0";
+      drawer.style.marginBottom = isOpen ? "6px" : "0";
+      if (chev) chev.textContent = isOpen ? "▾" : "▴";
+      if (isOpen) {
+        const inp = document.getElementById("slideNameInput");
+        const cur = getDisplayName();
+        if (inp && !inp.value && cur !== "My Account") inp.value = cur;
+      }
+    }
+
     function updateAccountUi(userId, token, qrUrl) {
       currentUser = userId || currentUser || "default";
       if (token) {
@@ -1203,20 +1242,32 @@ HTML_PAGE = """<!DOCTYPE html>
       localStorage.setItem("methyl_user", currentUser);
       activeQrUrl = qrUrl || (authToken ? `/api/account/qr?token=${encodeURIComponent(authToken)}` : "");
 
+      const displayName = getDisplayName();
       const topLabel = document.getElementById("userLabel");
-      if (topLabel) topLabel.textContent = currentUser;
+      if (topLabel) topLabel.textContent = displayName;
       const sideLabel = document.getElementById("sidebarUserId");
-      if (sideLabel) sideLabel.textContent = currentUser;
+      if (sideLabel) sideLabel.textContent = displayName;
+      const avEl = document.getElementById("methylProfileAv");
+      if (avEl) avEl.textContent = (displayName.charAt(0) || "M").toUpperCase();
 
       const qrImg = document.getElementById("accountQrPreview");
+      const slideQr = document.getElementById("slideQrImg");
       const dlBtn = document.getElementById("downloadQrBtn");
+      const slideDl = document.getElementById("slideDownloadQrBtn");
       if (qrImg && activeQrUrl) {
         qrImg.src = activeQrUrl + "&_v=" + Date.now();
+      }
+      if (slideQr && activeQrUrl) {
+        slideQr.src = activeQrUrl + "&_v=" + Date.now();
       }
       if (dlBtn && activeQrUrl) {
         dlBtn.href = activeQrUrl + "&download=1";
         dlBtn.download = `methyl_account_${currentUser}.png`;
         dlBtn.style.display = "inline-flex";
+      }
+      if (slideDl && activeQrUrl) {
+        slideDl.href = activeQrUrl + "&download=1";
+        slideDl.download = `methyl_account_${currentUser}.png`;
       }
     }
 
@@ -2254,8 +2305,6 @@ HTML_PAGE = """<!DOCTYPE html>
     if (typeof window.MethylNative !== "undefined") {
       const heroEl = document.getElementById("welcomeHero");
       if (heroEl) heroEl.style.display = "none";
-      const mcEl = document.getElementById("methylMobileControls");
-      if (mcEl) mcEl.style.display = "flex";
     }
 
     initAccountSession();

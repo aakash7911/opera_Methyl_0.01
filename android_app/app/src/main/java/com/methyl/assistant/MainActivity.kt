@@ -4,6 +4,7 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.AlertDialog
+import android.app.DownloadManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,6 +12,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.provider.Settings
 import android.view.View
 import android.webkit.JavascriptInterface
@@ -155,6 +157,17 @@ class MainActivity : AppCompatActivity() {
         }
 
         @JavascriptInterface
+        fun downloadQr(url: String, fileName: String) {
+            runOnUiThread {
+                downloadFileToPublicDownloads(
+                    url,
+                    fileName.ifBlank { "methyl_account_qr.png" },
+                    "image/png"
+                )
+            }
+        }
+
+        @JavascriptInterface
         fun syncDataNow() {
             lifecycleScope.launch(Dispatchers.IO) {
                 syncLocalAndRemoteData()
@@ -258,10 +271,31 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
         }
+        webView.setDownloadListener { dlUrl, _, _, mimeType, _ ->
+            downloadFileToPublicDownloads(dlUrl, "methyl_account_qr.png", mimeType ?: "image/png")
+        }
         if (url.isNotBlank()) {
             webView.loadUrl(url)
         } else {
             webView.loadDataWithBaseURL("https://methyl.local/", offlineFallbackHtml(), "text/html", "UTF-8", null)
+        }
+    }
+
+    private fun downloadFileToPublicDownloads(url: String, fileName: String, mimeType: String) {
+        if (url.isBlank()) return
+        runCatching {
+            val dm = getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
+            val req = DownloadManager.Request(Uri.parse(url)).apply {
+                setTitle(fileName)
+                setDescription("Methyl QR Pass")
+                setMimeType(mimeType)
+                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+            }
+            dm.enqueue(req)
+            Toast.makeText(this, "QR Pass Downloads me save ho raha hai ✓", Toast.LENGTH_SHORT).show()
+        }.onFailure {
+            Toast.makeText(this, "Download error: ${it.message}", Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -274,8 +308,10 @@ class MainActivity : AppCompatActivity() {
                   var st = document.createElement('style');
                   st.id = 'methylMobilePolishCss';
                   st.textContent =
-                    '.topbar{height:46px!important;margin:4px 6px 0!important;padding:0 10px!important;border-radius:12px!important}' +
-                    '.workspace{padding:4px 6px 6px!important;gap:6px!important}' +
+                    '.topbar{height:44px!important;margin:0 4px 0!important;padding:0 10px!important;border-radius:12px!important}' +
+                    '.workspace{padding:3px 4px 4px!important;gap:6px!important}' +
+                    '.sidebar{top:49px!important;left:6px!important;bottom:6px!important;padding:12px!important;gap:10px!important}' +
+                    '.sync-card,#methylMobileControls,.chat-title-pill{display:none!important}' +
                     '.chat-main{border-radius:12px!important}' +
                     '.chat-scroll{padding:12px 10px!important;gap:12px!important}' +
                     '.msg-row{gap:8px!important}' +
@@ -291,7 +327,8 @@ class MainActivity : AppCompatActivity() {
                     '.attach-btn{width:34px!important;height:34px!important;min-width:34px!important;border-radius:50%!important;font-size:1rem!important}' +
                     '.composer textarea{font-size:0.92rem!important;padding:6px 2px!important;min-height:22px!important;max-height:110px!important;line-height:1.35!important;flex:1!important;min-width:0!important}' +
                     '.send-btn{width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;font-size:1.05rem!important;display:grid!important;place-items:center!important}' +
-                    '.chat-title-pill{display:none!important}';
+                    '#qrSlideDrawer{max-height:0;overflow:hidden;opacity:0;transition:max-height 0.25s ease,opacity 0.2s ease,padding 0.2s ease;border-radius:12px;background:rgba(14,9,32,0.92);border:0 solid rgba(168,85,247,0.35)}' +
+                    '#qrSlideDrawer.open{max-height:310px;opacity:1;padding:10px;border-width:1px;margin-bottom:6px}';
                   document.head.appendChild(st);
                 }
                 var ta = document.getElementById('prompt');
@@ -336,27 +373,104 @@ class MainActivity : AppCompatActivity() {
                   window._methylThinkObs = new MutationObserver(fixThinking);
                   window._methylThinkObs.observe(scrollEl, { childList: true, subtree: true, characterData: true });
                 }
-                var side = document.querySelector('.sidebar');
-                var syncCard = document.querySelector('.sync-card');
-                if (side && !document.getElementById('methylMobileControls')) {
-                  var box = document.createElement('div');
-                  box.id = 'methylMobileControls';
-                  box.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
-                  var bPerm = document.createElement('button');
-                  bPerm.className = 'hist-item';
-                  bPerm.style.cssText = 'color:#e9d5ff;border:1px solid rgba(168,85,247,0.32);';
-                  bPerm.textContent = '🛡 Phone Permissions';
-                  bPerm.onclick = function(){ if (window.MethylNative && MethylNative.openPermissions) MethylNative.openPermissions(); };
-                  var bSrv = document.createElement('button');
-                  bSrv.className = 'hist-item';
-                  bSrv.style.cssText = 'color:#c4b5fd;border:1px solid rgba(168,85,247,0.32);';
-                  bSrv.textContent = '⚙ Server Settings';
-                  bSrv.onclick = function(){ if (window.MethylNative && MethylNative.openServerSettings) MethylNative.openServerSettings(); };
-                  box.appendChild(bPerm);
-                  box.appendChild(bSrv);
-                  if (syncCard && syncCard.parentNode === side) side.insertBefore(box, syncCard);
-                  else side.appendChild(box);
+
+                // Clean User Profile + Slide-out QR drawer inside sidebar (zero extra clutter)
+                function getSavedName() {
+                  var uid = localStorage.getItem('methyl_user') || '';
+                  var n = (uid && localStorage.getItem('methyl_display_name_' + uid)) || localStorage.getItem('methyl_display_name') || '';
+                  return n.trim();
                 }
+                function applyDisplayName() {
+                  var name = getSavedName() || 'My Account';
+                  var topLabel = document.getElementById('userLabel');
+                  if (topLabel) topLabel.textContent = name;
+                  var sideName = document.getElementById('methylProfileName');
+                  if (sideName) sideName.textContent = name;
+                  var sideAv = document.getElementById('methylProfileAv');
+                  if (sideAv) sideAv.textContent = (name.charAt(0) || 'M').toUpperCase();
+                }
+                var side = document.querySelector('.sidebar');
+                var oldAcc = document.querySelector('.account-box');
+                if (side && !document.getElementById('methylProfileFooter')) {
+                  if (oldAcc) oldAcc.style.display = 'none';
+                  var footer = document.createElement('div');
+                  footer.id = 'methylProfileFooter';
+                  footer.style.cssText = 'display:flex;flex-direction:column;';
+
+                  var drawer = document.createElement('div');
+                  drawer.id = 'qrSlideDrawer';
+                  drawer.innerHTML =
+                    '<div style="display:flex;gap:6px;margin-bottom:8px;">' +
+                      '<input id="slideNameInput" placeholder="Apna naam likhein..." style="flex:1;min-width:0;background:#080514;border:1px solid rgba(168,85,247,0.35);border-radius:8px;color:#fff;padding:5px 8px;font-size:12px;outline:none;" />' +
+                      '<button id="slideNameSave" style="border:none;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700;background:linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899);color:#fff;cursor:pointer;">Save</button>' +
+                    '</div>' +
+                    '<div style="display:flex;flex-direction:column;align-items:center;gap:8px;">' +
+                      '<img id="slideQrImg" style="width:136px;height:136px;border-radius:12px;border:1px solid rgba(168,85,247,0.45);background:#080514;" alt="QR" />' +
+                      '<div style="display:flex;gap:6px;width:100%;">' +
+                        '<button id="slideQrDownload" class="hist-item" style="flex:1;text-align:center;color:#f5d0fe;border:1px solid rgba(168,85,247,0.4);padding:6px 4px;font-size:11px;">⬇ Download QR</button>' +
+                        '<button id="slideQrRestore" class="hist-item" style="flex:1;text-align:center;color:#93c5fd;border:1px solid rgba(56,189,248,0.35);padding:6px 4px;font-size:11px;">📤 Restore</button>' +
+                      '</div>' +
+                    '</div>';
+
+                  var trigger = document.createElement('button');
+                  trigger.id = 'methylProfileTrigger';
+                  trigger.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:9px 10px;border-radius:12px;background:rgba(139,92,246,0.12);border:1px solid rgba(168,85,247,0.32);color:#f8fafc;cursor:pointer;';
+                  trigger.innerHTML =
+                    '<div style="display:flex;align-items:center;gap:9px;min-width:0;">' +
+                      '<div id="methylProfileAv" style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#a855f7,#ec4899);display:grid;place-items:center;font-weight:800;font-size:13px;flex-shrink:0;">M</div>' +
+                      '<span id="methylProfileName" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">My Account</span>' +
+                    '</div>' +
+                    '<span id="methylProfileChev" style="font-size:12px;color:#c4b5fd;">▴</span>';
+
+                  footer.appendChild(drawer);
+                  footer.appendChild(trigger);
+                  side.appendChild(footer);
+
+                  trigger.onclick = function() {
+                    var isOpen = drawer.classList.toggle('open');
+                    var chev = document.getElementById('methylProfileChev');
+                    if (chev) chev.textContent = isOpen ? '▾' : '▴';
+                    if (isOpen) {
+                      var tok = localStorage.getItem('methyl_jwt') || '';
+                      var qrImg = document.getElementById('slideQrImg');
+                      var inp = document.getElementById('slideNameInput');
+                      if (inp && !inp.value) inp.value = getSavedName();
+                      if (qrImg && tok) {
+                        qrImg.src = window.location.origin + '/api/account/qr?token=' + encodeURIComponent(tok) + '&_v=' + Date.now();
+                      }
+                    }
+                  };
+                  document.getElementById('slideNameSave').onclick = function() {
+                    var inp = document.getElementById('slideNameInput');
+                    var val = (inp ? inp.value : '').trim();
+                    var uid = localStorage.getItem('methyl_user') || '';
+                    if (val) {
+                      if (uid) localStorage.setItem('methyl_display_name_' + uid, val);
+                      localStorage.setItem('methyl_display_name', val);
+                      applyDisplayName();
+                    }
+                  };
+                  document.getElementById('slideQrDownload').onclick = function() {
+                    var tok = localStorage.getItem('methyl_jwt') || '';
+                    var uid = localStorage.getItem('methyl_user') || 'user';
+                    if (!tok) return;
+                    var dlUrl = window.location.origin + '/api/account/qr?token=' + encodeURIComponent(tok) + '&download=1';
+                    if (window.MethylNative && MethylNative.downloadQr) {
+                      MethylNative.downloadQr(dlUrl, 'methyl_qr_' + uid + '.png');
+                    } else {
+                      window.location.href = dlUrl;
+                    }
+                  };
+                  document.getElementById('slideQrRestore').onclick = function() {
+                    var up = document.getElementById('qrUploadInput');
+                    if (up) up.click();
+                  };
+                }
+                applyDisplayName();
+                if (!window._methylNameTimer) {
+                  window._methylNameTimer = setInterval(applyDisplayName, 1200);
+                }
+
                 if (typeof window.onMethylVoiceText !== 'function') {
                   window.onMethylVoiceText = function(spokenText) {
                     var el = document.getElementById('prompt');
