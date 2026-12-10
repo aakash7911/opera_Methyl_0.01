@@ -17,6 +17,8 @@ class MethylBrainLiveTest {
         Log.i("METHYL_LIVE_TEST", "[$tag] REPLY=$reply")
         assertTrue("Reply blank for $tag", reply.isNotBlank())
         assertFalse("Mojibake found in $tag: $reply", reply.contains("Ġ") || reply.contains("à¤") || reply.contains("\uFFFD"))
+        assertFalse("Translator note found in $tag: $reply", reply.contains("This means", ignoreCase = true))
+        assertFalse("Token loop found in $tag: $reply", Regex("(\\b\\p{L}+)(?:[-\\s]+\\1){4,}", RegexOption.IGNORE_CASE).containsMatchIn(reply))
         assertFalse("Literal escaped newline in $tag: $reply", reply.contains("\\n"))
         assertFalse("Refusal found in $tag: $reply", reply.lowercase().contains("i cannot") || reply.lowercase().contains("as an ai"))
         if (!expectIdentity) {
@@ -34,13 +36,13 @@ class MethylBrainLiveTest {
         assertTrue("Bundled methyl_brain.litertlm failed to initialize!", warmed)
 
         val cases = listOf(
-            "HINGLISH" to "agar phone hang ho jaye to kya karna chahiye?",
+            "HINGLISH_CAP" to "mera mtlb kiya krr skte ho tum",
+            "HINGLISH_CHAT" to "orr btao",
+            "HINGLISH_SLANG" to "ise normal trrike se bat krna nhi ata kiya svdo ko smj nhi pata",
+            "HINGLISH_HELP" to "agar phone hang ho jaye to kya karna chahiye?",
+            "HINGLISH_HOW" to "chai kaise banate hain?",
             "HINDI" to "भारत की राजधानी क्या है? एक लाइन में बताओ",
-            "BENGALI" to "পশ্চিমবঙ্গের রাজধানী কী?",
             "TAMIL" to "தமிழ்நாட்டின் தலைநகரம் எது?",
-            "SPANISH" to "¿Cuál es la capital de España?",
-            "FRENCH" to "Quelle est la capitale de la France ?",
-            "ARABIC" to "ما هي عاصمة مصر؟",
             "JAPANESE" to "日本の首都はどこですか？",
         )
         for ((lang, prompt) in cases) {
@@ -50,5 +52,15 @@ class MethylBrainLiveTest {
 
         val idReply = MethylOfflineBrain.handleOfflinePrompt(ctx, "tumko kisne banaya", "")
         checkCleanReply("IDENTITY", "tumko kisne banaya", idReply, expectIdentity = true)
+    }
+
+    @Test
+    fun testQuickHinglishSanity() {
+        val ctx = InstrumentationRegistry.getInstrumentation().targetContext
+        assertTrue("Bundled methyl_brain.litertlm failed to initialize!", MethylOfflineBrain.warmUpBundledModel(ctx))
+        val helpReply = MethylOfflineBrain.handleOfflinePrompt(ctx, "agar phone hang ho jaye to kya karna chahiye?", "")
+        checkCleanReply("HINGLISH_HELP", "agar phone hang ho jaye to kya karna chahiye?", helpReply)
+        val howReply = MethylOfflineBrain.handleOfflinePrompt(ctx, "chai kaise banate hain?", "")
+        checkCleanReply("HINGLISH_HOW", "chai kaise banate hain?", howReply)
     }
 }

@@ -42,7 +42,7 @@ object MethylOfflineBrain {
     private const val KEY_PENDING_TURNS = "offline_pending_turns_json"
     private const val KEY_PENDING_SCHEDULES = "offline_pending_schedules_json"
     private const val ASSET_MODEL_NAME = "methyl_brain.litertlm"
-    private const val ASSET_MODEL_VERSION = "gemma3_1b_v7"
+    private const val ASSET_MODEL_VERSION = "qwen3_1_7b_v8"
     private const val KEY_ASSET_MODEL_VERSION = "bundled_model_version"
     private const val LEGACY_ASSET_MODEL_NAME = "methyl_brain.task"
 
@@ -212,6 +212,16 @@ object MethylOfflineBrain {
                 .replace(Regex("(?i)(?:mujhe|main\\s+methyl\\s+hoon[^.\\n]*|mere\\s+founder\\s+)?akash\\s+raj(?:\\s+ne\\s+banaya\\s+hai)?[.,!]*"), "")
                 .replace(Regex("\n{3,}"), "\n\n")
                 .trim()
+        }
+
+        // Remove dictionary/translator artifacts like "(This means '...')" or "This means '...'"
+        cleaned = cleaned
+            .replace(Regex("(?i)\\s*\\((?:this means|meaning|translation|lit\\.)[^)]*\\)"), "")
+            .replace(Regex("(?i)\\s*This means\\s*['\"][^'\"]*['\"][.,!]*"), "")
+            .replace(Regex("\n{3,}"), "\n\n")
+            .trim()
+        if (cleaned.length >= 2 && cleaned.startsWith("\"") && cleaned.endsWith("\"")) {
+            cleaned = cleaned.substring(1, cleaned.length - 1).trim()
         }
 
         if (isRefusalText(cleaned) || cleaned.isBlank()) {
@@ -427,6 +437,42 @@ object MethylOfflineBrain {
             snippets.joinToString("\n- ", prefix = "- ").take(650)
     }
 
+    private val hinglishSlangMap = mapOf(
+        "mtlb" to "matlab", "mtl" to "matlab",
+        "krr" to "kar", "kr" to "kar", "krna" to "karna", "krrna" to "karna", "krte" to "karte", "krrte" to "karte",
+        "skte" to "sakte", "skta" to "sakta", "skti" to "sakti",
+        "orr" to "aur", "or" to "aur",
+        "btao" to "batao", "bta" to "bata", "btau" to "bataun",
+        "smj" to "samajh", "smjh" to "samajh", "smjha" to "samjha", "smjhe" to "samjhe",
+        "svdo" to "shabdo", "sabdo" to "shabdo",
+        "nhi" to "nahi", "nh" to "nahi", "n" to "na",
+        "chye" to "chahiye", "chyiye" to "chahiye", "chaheye" to "chahiye",
+        "yr" to "yaar", "bro" to "bhai",
+        "he" to "hai", "h" to "hai", "hu" to "hoon", "hun" to "hoon",
+        "tm" to "tum", "tuje" to "tujhe", "mjhe" to "mujhe", "mje" to "mujhe", "me" to "main",
+        "kese" to "kaise", "kha" to "kahan", "kb" to "kab", "kiyo" to "kyun", "kyu" to "kyun", "kyn" to "kyun",
+        "kiya" to "kya", "sb" to "sab", "sbhi" to "sabhi",
+        "bt" to "baat", "bat" to "baat",
+        "thik" to "theek", "mst" to "mast", "acha" to "accha", "achha" to "accha",
+        "kon" to "kaun", "trrike" to "tareeke", "trh" to "tarah",
+        "rha" to "raha", "rhe" to "rahe", "rhi" to "rahi",
+        "gya" to "gaya", "gyi" to "gayi", "gye" to "gaye",
+        "hlo" to "hello", "plz" to "please", "pls" to "please",
+        "ab" to "ab", "kuch" to "kuch", "bhi" to "bhi",
+        "jese" to "jaise", "wese" to "waise", "ise" to "isey",
+        "vo" to "woh", "ye" to "yeh", "ap" to "aap", "apko" to "aapko",
+        "bger" to "wagairah", "bgera" to "wagairah"
+    )
+
+    private fun normalizeHinglishForModel(text: String): String {
+        val tokenRegex = Regex("[a-zA-Z]+|[^a-zA-Z]+")
+        return tokenRegex.findAll(text).joinToString("") { m ->
+            val w = m.value
+            val low = w.lowercase()
+            hinglishSlangMap[low] ?: w
+        }.replace(Regex("\\s+"), " ").trim()
+    }
+
     private fun detectScriptGroup(text: String): String {
         // Check Kana/Hangul BEFORE CJK Kanji so Japanese ("日本の...") is never misclassified as Chinese
         if (text.any { it.code in 0x3040..0x30FF }) return "ja"
@@ -448,7 +494,15 @@ object MethylOfflineBrain {
             }
         }
         val words = text.lowercase().split(Regex("[^a-z]+")).filter { it.isNotEmpty() }.toSet()
-        val hinglishWords = setOf("kya", "kiya", "kaise", "kese", "karo", "karna", "krna", "chahiye", "chyiye", "jaye", "hai", "he", "hain", "hoga", "batao", "btao", "bhai", "yaar", "nahi", "nhi", "mujhe", "mera", "meri", "tum", "aap", "agar", "ager", "toh")
+        val hinglishWords = setOf(
+            "kya", "kiya", "kaise", "kese", "karo", "karna", "krna", "krr", "kr", "kar", "karte",
+            "sakte", "skte", "sakta", "skta", "chahiye", "chyiye", "chye", "jaye", "hai", "he", "hain",
+            "hoga", "batao", "btao", "bta", "bhai", "yaar", "yr", "nahi", "nhi", "mujhe", "mjhe",
+            "mera", "meri", "mtlb", "matlab", "tum", "tm", "aap", "ap", "agar", "ager", "toh",
+            "aur", "orr", "samajh", "smj", "smjh", "ho", "raha", "rha", "rhi", "rhe", "hun", "hoon",
+            "bat", "baat", "kon", "kaun", "kha", "kahan", "kab", "kb", "kyun", "kyu", "kiyo",
+            "mst", "mast", "thik", "theek", "accha", "acha", "svdo", "shabdo", "tareeke", "trrike"
+        )
         if (words.any { it in hinglishWords }) return "hinglish"
         return "latin"
     }
@@ -468,13 +522,17 @@ object MethylOfflineBrain {
         "ja" -> "Reply concisely in Japanese (日本語)."
         "ko" -> "Reply concisely in Korean (한국어)."
         "zh" -> "Reply concisely in Chinese (中文)."
-        "hinglish" -> "The user wrote in Hinglish (Hindi-English mix). Give practical, accurate, positive help in simple clear Hinglish or Hindi."
-        else -> "Reply concisely and accurately in the EXACT same language as the user's message."
+        "hinglish" -> "The user asked in Hindi-English (Hinglish). Understand the question accurately and reply ONLY in clear, natural English (2-4 short helpful sentences or bullet steps). NEVER try to write broken Romanized Hindi words."
+        else -> "Reply concisely and naturally in the EXACT same language as the user's message. Never translate the user's message."
     }
 
     private fun buildHistoryMessages(memory: JSONArray, currentScriptGroup: String): List<Message> {
+        if (currentScriptGroup == "hinglish") {
+            // Keep general Hinglish LLM turns isolated from canned Hinglish chat strings so small models don't mimic broken Romanized Hindi
+            return emptyList()
+        }
         val rawTurns = ArrayList<Pair<String, String>>()
-        val start = maxOf(0, memory.length() - 6)
+        val start = maxOf(0, memory.length() - 4)
         for (i in start until memory.length()) {
             val m = memory.optJSONObject(i) ?: continue
             val role = if (m.optString("role") == "assistant") "model" else "user"
@@ -509,12 +567,17 @@ object MethylOfflineBrain {
         val engine = getOrInitEngine(context) ?: return null
         val scriptGroup = detectScriptGroup(userText)
         val langRule = scriptDirective(scriptGroup)
+        val rawNormalized = if (scriptGroup == "hinglish") normalizeHinglishForModel(userText) else userText
+        val modelInput = if (scriptGroup == "hinglish") {
+            "User question (Hinglish): $rawNormalized\nReply clearly in clean simple English only. /no_think"
+        } else {
+            "$rawNormalized /no_think"
+        }
         val sysText = buildString {
             append(
-                "You are Methyl, an intelligent multilingual AI assistant. " +
+                "You are Methyl, a smart, accurate, friendly AI assistant. " +
                     "$langRule " +
-                    "Answer the user's exact question directly, clearly, and accurately using real words only. " +
-                    "Do NOT mention Akash Raj or your creator unless explicitly asked. Never use ** or literal \\n."
+                    "Answer accurately and directly in 2 to 4 short sentences or steps. Never quote or translate the prompt."
             )
             if (!extraContext.isNullOrBlank()) {
                 append("\n\n").append(extraContext)
@@ -525,13 +588,27 @@ object MethylOfflineBrain {
         val cfg = ConversationConfig(
             systemInstruction = Contents.of(sysText),
             initialMessages = initialMsgs,
-            samplerConfig = SamplerConfig(topK = 40, topP = 0.9, temperature = 0.45),
-            maxOutputToken = 160
+            samplerConfig = SamplerConfig(topK = 20, topP = 0.85, temperature = 0.3),
+            extraContext = mapOf("enable_thinking" to false),
+            maxOutputToken = 128,
+            thinkingConfig = ThinkingConfig(false)
         )
 
         return runCatching {
             engine.createConversation(cfg).use { conv ->
-                val replyMsg = conv.sendMessage(text = userText)
+                val replyMsg = if (scriptGroup == "latin" || scriptGroup == "hinglish") {
+                    conv.sendMessage(
+                        text = modelInput,
+                        repetitionPenaltyConfig = RepetitionPenaltyConfig(repetitionPenalty = 1.12f),
+                        noRepeatNgramConfig = NoRepeatNgramConfig(noRepeatNgramSize = 4),
+                        thinkingConfig = ThinkingConfig(false)
+                    )
+                } else {
+                    conv.sendMessage(
+                        text = modelInput,
+                        thinkingConfig = ThinkingConfig(false)
+                    )
+                }
                 val extracted = replyMsg.contents.contents
                     .filterIsInstance<Content.Text>()
                     .joinToString("") { it.text }
@@ -551,6 +628,13 @@ object MethylOfflineBrain {
             appendOfflineTurn(context, "user", text)
             appendOfflineTurn(context, "assistant", idReply)
             return idReply
+        }
+
+        // 0.5 Natural conversational Hinglish/English handling for casual chat, capabilities, & feedback
+        handleCasualConversationalIntent(context, text, low)?.let { convReply ->
+            appendOfflineTurn(context, "user", text)
+            appendOfflineTurn(context, "assistant", convReply)
+            return convReply
         }
 
         // 1. Offline Incoming Call Auto-Answer Rules
@@ -643,6 +727,43 @@ object MethylOfflineBrain {
         appendOfflineTurn(context, "user", text)
         appendOfflineTurn(context, "assistant", finalReply)
         return finalReply
+    }
+
+    private fun handleCasualConversationalIntent(context: Context, rawText: String, low: String): String? {
+        val norm = normalizeHinglishForModel(low).lowercase().trim().trimEnd('?', '!', '.')
+        val capabilityPhrases = listOf(
+            "kya kar sakte", "kya kya kar", "what can you do", "kya kaam kar", "tumse kya hoga",
+            "kya help kar sakte", "tu kya kar sakta"
+        )
+        if (capabilityPhrases.any { it in norm }) {
+            return "Main aapke phone aur roz ke kaamon me kaafi kuch kar sakta hoon:\n" +
+                "- Phone Control: 'Set alarm 9pm', '5 min ka timer lagao', 'Torch on', 'WhatsApp kholo', ya kisi ko Call lagana.\n" +
+                "- Offline Schedules: Time bata kar call ya reminder set karwana.\n" +
+                "- Har Bhasha me Chat & Madad: Hindi, Hinglish, English ya kisi bhi language me sawal poochna, ideas lena ya baat karna."
+        }
+        val casualMap = mapOf(
+            setOf("aur batao", "aur sunao", "batao", "sunao", "aur kya") to
+                "Sab badhiya chal raha hai bhai! Aap batao, aaj kya scene hai — koi kaam karwana hai ya bas chill baat karni hai?",
+            setOf("kaise ho", "kya haal", "kya haal hai", "how are you", "sab theek") to
+                "Main ekdam mast hoon! Aap kaise ho? Bolo kya help karun?",
+            setOf("kya", "kya hua", "kya hai", "kiya kya") to
+                "Haan bolo bhai! Kya poochna ya karwana chahte ho?",
+            setOf("hi", "hello", "hey", "namaste", "oye", "hlo") to
+                "Hello! Bolo kya kaam hai ya kis baare me baat karni hai?",
+            setOf("thanks", "thank you", "shukriya", "dhanyawad", "thnx") to
+                "Welcome bhai! Jab bhi zaroorat ho bas bol dena.",
+            setOf("ok", "okay", "theek hai", "sahi hai", "achha", "badhiya") to
+                "Done! Aur kuch karwana ho to batao."
+        )
+        for ((triggers, reply) in casualMap) {
+            if (norm in triggers) return reply
+        }
+        if (("samajh" in norm && ("nahi" in norm || "na" in norm)) ||
+            ("baat karna" in norm && "nahi" in norm)
+        ) {
+            return "Sorry bhai, pehle words theek se pakad nahi paya tha — ab main aapki casual Hinglish aur har bhasha clearly samajh raha hoon! Dubara bolo kya poochna ya karwana hai?"
+        }
+        return null
     }
 
     private fun parseCallRuleCommand(rawText: String, low: String): Pair<JSONObject, String>? {
