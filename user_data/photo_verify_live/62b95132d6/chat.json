@@ -1,0 +1,23 @@
+{
+  "chat_id": "62b95132d6",
+  "user_id": "photo_verify_live",
+  "title": "photo bnana mere liye jisme ek ladka park me betha h",
+  "created_at": "2026-12-11 14:39:41",
+  "updated_at": "2026-12-11 14:39:41",
+  "messages": [
+    {
+      "role": "user",
+      "content": "photo bnana mere liye jisme ek ladka park me betha ho",
+      "timestamp": "2026-12-11 14:39:41",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Local AI ready mode me hai \u2014 Android app ke andar bundled on-device Methyl brain bina internet ke bhi poora jawab deta hai.",
+      "timestamp": "2026-12-11 14:39:41",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
