@@ -201,28 +201,28 @@ class GitHubRepoSync:
                 self._upsert_file(
                     repo_path,
                     file_path.read_bytes(),
-                    message=f"Methyl sync [{uid}/{cid}]: {rel}",
+                    message=f"Methyl sync [{uid}/{cid}]: {rel} [skip ci]",
                 )
             tb_path = storage.token_brain_path(uid)
             if tb_path.is_file() and tb_path.stat().st_size <= 5 * 1024 * 1024:
                 self._upsert_file(
                     f"user_data/{uid}/token_brain.json",
                     tb_path.read_bytes(),
-                    message=f"Methyl token brain [{uid}]: token_brain.json",
+                    message=f"Methyl token brain [{uid}]: token_brain.json [skip ci]",
                 )
             acc_path = storage.account_path(uid)
             if acc_path.is_file() and acc_path.stat().st_size <= 1 * 1024 * 1024:
                 self._upsert_file(
                     f"user_data/{uid}/account.json",
                     acc_path.read_bytes(),
-                    message=f"Methyl account [{uid}]: account.json",
+                    message=f"Methyl account [{uid}]: account.json [skip ci]",
                 )
             sch_path = storage.schedules_path(uid)
             if sch_path.is_file() and sch_path.stat().st_size <= 1 * 1024 * 1024:
                 self._upsert_file(
                     f"user_data/{uid}/schedules.json",
                     sch_path.read_bytes(),
-                    message=f"Methyl schedules [{uid}]: schedules.json",
+                    message=f"Methyl schedules [{uid}]: schedules.json [skip ci]",
                 )
         self.last_error = None
         return True
@@ -269,35 +269,6 @@ class GitHubRepoSync:
 
         threading.Thread(target=_worker, daemon=True).start()
 
-    def sync_schedules(self, storage: UserProjectStorage, user_id: str) -> bool:
-        """Push user_data/<uid>/schedules.json to GitHub so time-based rules live in cloud before execution."""
-        if not self.enabled:
-            return False
-        uid = sanitize_id(user_id, "default")
-        sch_path = storage.schedules_path(uid)
-        if not sch_path.is_file():
-            return False
-        with _SYNC_LOCK:
-            self._upsert_file(
-                f"user_data/{uid}/schedules.json",
-                sch_path.read_bytes(),
-                message=f"Methyl schedules [{uid}]: schedules.json",
-            )
-        self.last_error = None
-        return True
-
-    def sync_schedules_async(self, storage: UserProjectStorage, user_id: str) -> None:
-        if not self.enabled:
-            return
-
-        def _worker() -> None:
-            try:
-                self.sync_schedules(storage, user_id)
-            except Exception as exc:
-                self.last_error = str(exc)
-
-        threading.Thread(target=_worker, daemon=True).start()
-
     def sync_account(self, storage: UserProjectStorage, user_id: str) -> bool:
         """Push user_data/<uid>/account.json to GitHub immediately so cross-device QR works right away."""
         if not self.enabled:
@@ -310,7 +281,7 @@ class GitHubRepoSync:
             self._upsert_file(
                 f"user_data/{uid}/account.json",
                 acc_path.read_bytes(),
-                message=f"Methyl account [{uid}]: account.json",
+                message=f"Methyl account [{uid}]: account.json [skip ci]",
             )
         self.last_error = None
         return True
@@ -339,7 +310,7 @@ class GitHubRepoSync:
             self._upsert_file(
                 f"user_data/{uid}/schedules.json",
                 sch_path.read_bytes(),
-                message=f"Methyl schedules [{uid}]: schedules.json",
+                message=f"Methyl schedules [{uid}]: schedules.json [skip ci]",
             )
         self.last_error = None
         return True

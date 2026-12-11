@@ -2876,6 +2876,7 @@ def get_or_create_account_session(
         payload = verify_jwt(tok)
         if payload and payload.get("sub"):
             uid = sanitize_id(str(payload["sub"]), "default")
+            _ensure_user_restored_once(uid)
             rk_hint = str(payload.get("rk") or "").strip() or None
             acc = _ensure_account_record(uid, rk_hint)
             qr_payload = make_qr_payload(uid, acc["recovery_key"])
