@@ -1,0 +1,23 @@
+{
+  "chat_id": "f4b51b95eb",
+  "user_id": "u_13040315",
+  "title": "hrllo",
+  "created_at": "2026-12-13 14:15:51",
+  "updated_at": "2026-12-13 14:16:40",
+  "messages": [
+    {
+      "role": "user",
+      "content": "hrllo",
+      "timestamp": "2026-12-13 14:16:40",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Hey there! How's your Sunday going? What can I help you with today?",
+      "timestamp": "2026-12-13 14:16:40",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
