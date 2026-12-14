@@ -3,7 +3,7 @@
   "user_id": "u_13040315",
   "title": "hii",
   "created_at": "2026-12-14 17:26:28",
-  "updated_at": "2026-12-14 17:29:10",
+  "updated_at": "2026-12-14 17:32:01",
   "messages": [
     {
       "role": "user",
@@ -16,8 +16,26 @@
       "content": "Hey there! How's your day going so far? What's on your mind?",
       "timestamp": "2026-12-14 17:29:10",
       "files": []
+    },
+    {
+      "role": "user",
+      "content": "mere  end sem  aa gye he web devlopment ka pepr he kl  to muuje usi ke acording qution do  1 sme he mera ok",
+      "timestamp": "2026-12-14 17:32:01",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kal aapka 1st sem Web Development ka end-sem paper hai, to main aapko core topics ke hisaab se high-yield practice questions de raha hoon. Aaram se inhe solve karo, sab cover ho jayega.\n\n### 1. HTML & Semantic Markup\n\n- What is the difference between block-level and inline elements? Give two examples of each.\n\n- Why use semantic tags like `<header>`, `<nav>`, `<main>`, `<article>`, and `<footer>` instead of only `<div>`?\n\n- What is the difference between `<ol>`, `<ul>`, and `<dl>`, and what are the `target=\"_blank\"` and `rel=\"noopener noreferrer\"` attributes used for in `<a>`?\n\n- How do HTML forms work? Explain `action`, `method` (`GET` vs `POST`), `<label for=\"...\">`, and common input types (`email`, `password`, `checkbox`, `radio`, `submit`).\n\n### 2. CSS Basics & Layout\n\n- Explain the CSS Box Model (`content`, `padding`, `border`, `margin`) and what `box-sizing: border-box` changes.\n\n- Compare CSS specificity rules for inline styles, IDs (`#id`), classes (`.class`), and element selectors (`p`).\n\n- What is the difference between `position: relative`, `absolute`, `fixed`, and `sticky`?\n\n- How do Flexbox and CSS Grid differ, and when would you pick one over the other for a page layout?\n\n- Explain responsive design with media queries and relative units (`rem`, `em`, `vh`, `vw`, `%`).\n\n### 3. JavaScript Fundamentals & DOM\n\n- Compare `var`, `let`, and `const` in terms of scope, hoisting, and reassignment.\n\n- What is the difference between `==` (loose equality) and `===` (strict equality), and how do `null` and `undefined` differ?\n\n- Explain functions, arrow functions, arrays (`map`, `filter`, `forEach`), and objects.\n\n- How do you select elements and handle events in the DOM using `querySelector` and `addEventListener`? Explain event bubbling briefly.\n\n### 4. Short Coding Practice (Form Validation / DOM)\n\nYahan ek chhota sa runnable example hai jo form submit hone par empty input check karta hai:\n\nFILE: index.html\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>1st Sem Web Dev Practice</title>\n</head>\n<body>\n  <form id=\"signupForm\">\n    <label for=\"nameInput\">Name:</label>\n    <input id=\"nameInput\" type=\"text\" placeholder=\"Enter your name\" />\n    <button type=\"submit\">Submit</button>\n  </form>\n  <p id=\"message\"></p>\n\n  <script src=\"app.js\"></script>\n</body>\n</html>\n```\nFILE: app.js\n\n```javascript\nconst form = document.getElementById(\"signupForm\");\nconst nameInput = document.getElementById(\"nameInput\");\nconst message = document.getElementById(\"message\");\n\nform.addEventListener(\"submit\", (event) => {\n  event.preventDefault();\n  const value = nameInput.value.trim();\n\n  if (!value) {\n    message.textContent = \"Please enter your name before submitting.\";\n    return;\n  }\n\n  message.textContent = `Welcome, ${value}!`;\n});\n```\n\n### Quick Kal Ke Liye Tip\n\n- Pehle definitions aur differences (HTML vs CSS, Flexbox vs Grid, `let`/`const`/`var`) yaad karo kyunki 1st sem mein short/long theory questions aate hain.\n\n- Har answer ke saath ek chhota code snippet zaroor likhna exam mein, usse marks achhe milte hain.\n\n- Aaj raat thodi neend zaroor lena taaki kal paper mein dimaag fresh rahe.\n\nWant a quick 10-question MCQ drill or sample answers?",
+      "timestamp": "2026-12-14 17:32:01",
+      "files": [
+        "index.html",
+        "app.js"
+      ]
     }
   ],
-  "file_summaries": {},
+  "file_summaries": {
+    "index.html": "index.html: (18 lines implemented)",
+    "app.js": "app.js: const form = document.getElementById(\"signupForm\"); | const nameInput = document.getElementById(\"nameInput\"); | const message = document.getElementById(\"message\"); | const value = nameInput.value.trim();"
+  },
   "attachments": []
 }
