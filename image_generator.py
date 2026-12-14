@@ -43,6 +43,18 @@ _PHOTO_NOUNS = (
 _ACTION_WORDS = (
     "bnao",
     "banao",
+    "bnana",
+    "banana",
+    "bna",
+    "bana",
+    "bnado",
+    "banado",
+    "bnadena",
+    "banadena",
+    "bna do",
+    "bana do",
+    "bna de",
+    "bana de",
     "bnake",
     "bna ke",
     "bana ke",
@@ -57,6 +69,7 @@ _ACTION_WORDS = (
     "chahiye",
     "do",
     "dikh",
+    "bhejo",
 )
 
 _CODE_EXCLUSIONS = (
@@ -219,6 +232,7 @@ _HINGLISH_PHOTO_WORDS: dict[str, str] = {
     "sundar": "beautiful",
     "khubsurat": "beautiful",
     "jisme": "with",
+    "jiisme": "with",
     "jaha": "where",
     "jahan": "where",
     "usme": "with",
@@ -246,12 +260,21 @@ _HINGLISH_PHOTO_WORDS: dict[str, str] = {
     "se": "from",
     "ek": "",
     "ak": "",
+    "mere": "",
+    "liye": "",
     "ho": "",
+    "hio": "",
     "hai": "",
     "hua": "",
     "hui": "",
     "banao": "",
     "bnao": "",
+    "bnana": "",
+    "banana": "",
+    "bnado": "",
+    "banado": "",
+    "bnadena": "",
+    "banadena": "",
     "bnake": "",
     "banakar": "",
     "bana": "",
@@ -292,6 +315,7 @@ def _clean_prompt_for_image_api(prompt_text: str) -> str:
         cleaned,
         flags=re.IGNORECASE,
     )
+    cleaned = re.sub(r"^(with|and|on|in|of|from)\s+", "", cleaned, flags=re.IGNORECASE).strip(" ,.-")
     if len(cleaned) < 4:
         cleaned = re.sub(r"\s+", " ", txt).strip()
     if cleaned and "detailed" not in cleaned.lower():

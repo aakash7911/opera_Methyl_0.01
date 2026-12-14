@@ -183,7 +183,10 @@ class TestStorageAndMemoryChat(unittest.TestCase):
 
         self.assertTrue(detect_image_generation_intent("ek cosmic purple lion ki photo banao"))
         self.assertTrue(detect_image_generation_intent("phtotsh bnane ke liye ek cat pic do"))
+        self.assertTrue(detect_image_generation_intent("photo bnana mere liye jiisme ek ladka park me betha hio"))
         self.assertFalse(detect_image_generation_intent("ek photo gallery website html me banao"))
+        park_translated = _clean_prompt_for_image_api("photo bnana mere liye jiisme ek ladka park me betha hio")
+        self.assertIn("young boy sitting in a lush park", park_translated.lower())
         translated = _clean_prompt_for_image_api("Ek futuristic cosmic purple cyberpunk city ki photo banao jisme ek ladka branch pr betha ho")
         self.assertIn("young boy", translated.lower())
         self.assertIn("tree branch", translated.lower())
