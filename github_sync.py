@@ -343,31 +343,34 @@ class GitHubRepoSync:
             return 0
 
         for chat_entry in entries:
-            etype = chat_entry.get("type")
-            cname = chat_entry.get("name")
-            if not cname:
+            try:
+                etype = chat_entry.get("type")
+                cname = chat_entry.get("name")
+                if not cname:
+                    continue
+                if etype == "file" and cname in ("token_brain.json", "account.json", "schedules.json"):
+                    target_map = {
+                        "token_brain.json": storage.token_brain_path(uid),
+                        "account.json": storage.account_path(uid),
+                        "schedules.json": storage.schedules_path(uid),
+                    }
+                    target = target_map[cname]
+                    remote_size = int(chat_entry.get("size") or 0)
+                    if not target.exists() or remote_size > target.stat().st_size:
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        detail = self._request("GET", f"contents/user_data/{uid}/{cname}")
+                        if isinstance(detail, dict) and detail.get("content"):
+                            target.write_bytes(base64.b64decode(detail["content"]))
+                            restored += 1
+                    continue
+                if etype != "dir":
+                    continue
+                restored += self._download_dir_recursive(
+                    f"user_data/{uid}/{cname}",
+                    storage.chat_dir(uid, cname),
+                )
+            except Exception:
                 continue
-            if etype == "file" and cname in ("token_brain.json", "account.json", "schedules.json"):
-                target_map = {
-                    "token_brain.json": storage.token_brain_path(uid),
-                    "account.json": storage.account_path(uid),
-                    "schedules.json": storage.schedules_path(uid),
-                }
-                target = target_map[cname]
-                remote_size = int(chat_entry.get("size") or 0)
-                if not target.exists() or remote_size > target.stat().st_size:
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    detail = self._request("GET", f"contents/user_data/{uid}/{cname}")
-                    if isinstance(detail, dict) and detail.get("content"):
-                        target.write_bytes(base64.b64decode(detail["content"]))
-                        restored += 1
-                continue
-            if etype != "dir":
-                continue
-            restored += self._download_dir_recursive(
-                f"user_data/{uid}/{cname}",
-                storage.chat_dir(uid, cname),
-            )
         return restored
 
     def _download_dir_recursive(self, repo_dir: str, local_dir: Path) -> int:

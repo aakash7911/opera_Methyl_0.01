@@ -483,6 +483,26 @@ class UserProjectStorage:
             sections.append("LONG-TERM MEMORY:\n" + "\n".join(archive_lines))
         if history_lines:
             sections.append("RECENT MEMORY:\n" + "\n".join(history_lines))
+        cross_chat_lines: list[str] = []
+        cross_budget = 420
+        for other in self.list_chats(user_id):
+            ocid = str(other.get("chat_id") or "")
+            if not ocid or ocid == chat_id or other.get("message_count", 0) <= 0:
+                continue
+            odata = self.get_chat(user_id, ocid) or {}
+            omsgs = odata.get("messages") or []
+            if not omsgs:
+                continue
+            last_u = next((m.get("content", "") for m in reversed(omsgs) if m.get("role") == "user"), "")
+            line = f"- [{other.get('title', 'Chat')[:36]}] {re.sub(r'\s+', ' ', str(last_u)).strip()[:100]}"
+            if cross_budget - len(line) < 0:
+                break
+            cross_chat_lines.append(line)
+            cross_budget -= len(line)
+            if len(cross_chat_lines) >= 3:
+                break
+        if cross_chat_lines:
+            sections.append("CROSS-CHAT HISTORY:\n" + "\n".join(cross_chat_lines))
         if att_summary_lines:
             sections.append("ATTACHMENTS:\n" + "\n".join(att_summary_lines) + (("\n" + "\n".join(doc_snippets)) if doc_snippets else ""))
         if project_context_lines or existing_code_block:

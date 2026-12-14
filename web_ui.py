@@ -415,7 +415,7 @@ HTML_PAGE = """<!DOCTYPE html>
       font-weight: 700;
       margin-bottom: 6px;
     }
-    .history-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; }
+    .history-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1 1 auto; min-height: 80px; }
     .hist-item {
       padding: 9px 10px;
       border-radius: 10px;
@@ -1308,7 +1308,10 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById("accountModal").style.display = "none";
     }
 
-    async function initAccountSession(forceNew = false) {
+    async function initAccountSession(forceNew = false, retryCount = 0) {
+      if (!forceNew && currentUser) {
+        renderCachedChatList(currentUser);
+      }
       try {
         const legacyId = !forceNew ? (localStorage.getItem("methyl_user") || "") : "";
         const res = await fetch("/api/account/session", {
@@ -1331,9 +1334,13 @@ HTML_PAGE = """<!DOCTYPE html>
         }
       } catch (err) {
         console.error(err);
-        if (!currentUser) currentUser = "default";
+        if (!currentUser) currentUser = localStorage.getItem("methyl_user") || "default";
         updateAccountUi(currentUser, authToken, activeQrUrl);
-        refreshChatList();
+        renderCachedChatList(currentUser);
+        await refreshChatList();
+        if (retryCount < 3) {
+          setTimeout(() => initAccountSession(false, retryCount + 1), 3500);
+        }
       }
     }
 
@@ -1393,7 +1400,11 @@ HTML_PAGE = """<!DOCTYPE html>
     }
 
     function toggleSidebar() {
-      document.getElementById("sidebar").classList.toggle("collapsed");
+      const sb = document.getElementById("sidebar");
+      sb.classList.toggle("collapsed");
+      if (!sb.classList.contains("collapsed")) {
+        refreshChatList();
+      }
     }
 
     document.addEventListener("click", function(ev) {
@@ -1847,24 +1858,55 @@ HTML_PAGE = """<!DOCTYPE html>
       }, 10);
     }
 
-    async function refreshChatList() {
+    function renderChatListItems(chats) {
+      const list = document.getElementById("historyList");
+      if (!list) return;
+      list.innerHTML = "";
+      if (!chats || chats.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "font-size:0.76rem; color:var(--muted); padding:8px 6px; opacity:0.8;";
+        empty.textContent = "Abhi koi purani chat nahi hai.";
+        list.appendChild(empty);
+        return;
+      }
+      chats.forEach((chat) => {
+        const btn = document.createElement("button");
+        btn.className = "hist-item" + (chat.chat_id === activeChatId ? " active" : "");
+        btn.textContent = chat.title || "New Chat";
+        btn.onclick = () => loadChat(chat.chat_id);
+        list.appendChild(btn);
+      });
+    }
+
+    function renderCachedChatList(uid) {
+      if (!uid) return;
       try {
-        const res = await fetch(`/api/chats?user_id=${encodeURIComponent(currentUser)}`);
+        const raw = localStorage.getItem("methyl_chats_cache_" + uid);
+        if (!raw) return;
+        const cached = JSON.parse(raw);
+        if (Array.isArray(cached) && cached.length > 0) {
+          renderChatListItems(cached);
+        }
+      } catch (_e) {}
+    }
+
+    async function refreshChatList() {
+      const uid = currentUser || localStorage.getItem("methyl_user") || "default";
+      try {
+        const res = await fetch(`/api/chats?user_id=${encodeURIComponent(uid)}`);
+        if (!res.ok) throw new Error("Failed to load chats");
         const data = await res.json();
         const syncEl = document.getElementById("syncStatus");
-        syncEl.textContent = data.github_sync ? "Cloud Backup: ON" : "Memory";
+        if (syncEl) syncEl.textContent = data.github_sync ? "Cloud Backup: ON" : "Memory";
 
-        const list = document.getElementById("historyList");
-        list.innerHTML = "";
-        (data.chats || []).forEach((chat) => {
-          const btn = document.createElement("button");
-          btn.className = "hist-item" + (chat.chat_id === activeChatId ? " active" : "");
-          btn.textContent = chat.title || "New Chat";
-          btn.onclick = () => loadChat(chat.chat_id);
-          list.appendChild(btn);
-        });
+        const chats = Array.isArray(data.chats) ? data.chats : [];
+        try {
+          localStorage.setItem("methyl_chats_cache_" + uid, JSON.stringify(chats.slice(0, 60)));
+        } catch (_e) {}
+        renderChatListItems(chats);
       } catch (e) {
         console.error(e);
+        renderCachedChatList(uid);
       }
     }
 
@@ -1893,6 +1935,8 @@ HTML_PAGE = """<!DOCTYPE html>
       renderPendingBar();
       const scroll = document.getElementById("chatScroll");
       scroll.querySelectorAll(".msg-row").forEach((n) => n.remove());
+      const hero = document.getElementById("welcomeHero");
+      if (hero) hero.style.display = "none";
 
       const res = await fetch(`/api/chats/${chatId}?user_id=${encodeURIComponent(currentUser)}`);
       if (!res.ok) return;
@@ -1900,6 +1944,10 @@ HTML_PAGE = """<!DOCTYPE html>
       document.getElementById("chatTitlePill").textContent = data.title || "Chat";
       (data.messages || []).forEach((m) => appendMessageBubble(m.role, m.content, m.timestamp || "", m.attachments || []));
       updateProjectFilesBar(data.files || []);
+      if (window.innerWidth <= 760) {
+        const sb = document.getElementById("sidebar");
+        if (sb) sb.classList.add("collapsed");
+      }
       refreshChatList();
     }
 
@@ -2681,11 +2729,7 @@ def list_phone_schedules(
 ) -> dict:
     """Return user's GitHub-backed schedules & incoming call auto-answer rules for offline local sync."""
     uid = _resolve_phone_user_id(token, user_id, authorization)
-    if GITHUB_SYNC.enabled and not STORAGE.schedules_path(uid).is_file():
-        try:
-            GITHUB_SYNC.restore_user_data(STORAGE, uid)
-        except Exception:
-            pass
+    _ensure_user_restored_once(uid)
     return load_user_schedules(STORAGE, uid)
 
 
@@ -2697,11 +2741,7 @@ def get_phone_offline_pack(
 ) -> dict:
     """Bundle schedules + learned TokenBrain JSON so Android app works offline with zero internet."""
     uid = _resolve_phone_user_id(token, user_id, authorization)
-    if GITHUB_SYNC.enabled and not STORAGE.schedules_path(uid).is_file():
-        try:
-            GITHUB_SYNC.restore_user_data(STORAGE, uid)
-        except Exception:
-            pass
+    _ensure_user_restored_once(uid)
     tb_data: dict = {}
     tb_path = STORAGE.token_brain_path(uid)
     if tb_path.is_file():
@@ -2894,11 +2934,12 @@ def get_or_create_account_session(
     if legacy_uid:
         _ensure_user_restored_once(legacy_uid)
     if legacy_uid and (STORAGE.list_chats(legacy_uid) or STORAGE.get_account(legacy_uid) is not None):
+        has_existing = bool(STORAGE.list_chats(legacy_uid))
         acc = _ensure_account_record(legacy_uid)
         new_tok = issue_jwt(legacy_uid, acc["recovery_key"])
         return {
             "authenticated": True,
-            "is_new": True,
+            "is_new": not has_existing,
             "user_id": legacy_uid,
             "token": new_tok,
             "qr_payload": make_qr_payload(legacy_uid, acc["recovery_key"]),
