@@ -3,7 +3,7 @@
   "user_id": "u_13040315",
   "title": "hii",
   "created_at": "2026-12-14 17:26:28",
-  "updated_at": "2026-12-15 03:12:23",
+  "updated_at": "2026-12-15 14:31:15",
   "messages": [
     {
       "role": "user",
@@ -59,6 +59,18 @@
       "files": [
         "main.py"
       ]
+    },
+    {
+      "role": "user",
+      "content": "english me do qutions ko",
+      "timestamp": "2026-12-15 14:31:15",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Here are high-yield 1st semester Web Development practice questions and answers in English, focused on HTML, CSS, and core web concepts.\n\n1. What is the difference between HTML and CSS?\nAnswer: HTML structures the content of a web page using elements like headings, paragraphs, forms, and links. CSS controls the visual presentation, such as colors, fonts, spacing, and layout.\n\n2. What is the purpose of the DOCTYPE html declaration and the meta viewport tag?\nAnswer: DOCTYPE html tells the browser to render the page in modern HTML5 standards mode. The meta viewport tag controls how the page scales and fits on different screen sizes, especially mobile devices.\n\n3. What is the difference between block-level and inline elements in HTML?\nAnswer: Block-level elements (like div, p, and form) start on a new line and take up the full available width. Inline elements (like span, a, and label) stay within the flow of text and only take up as much width as their content needs.\n\n4. Explain the CSS Box Model.\nAnswer: Every HTML element is treated as a rectangular box made of four layers from inside out: content (text or media), padding (space inside the border), border (edge around the padding), and margin (space outside the border separating elements).\n\n5. What is the difference between margin and padding?\nAnswer: Padding creates space inside an element between its content and its border, and it shows the element's background. Margin creates space outside the border to push neighboring elements apart, and it is transparent.\n\n6. What is the difference between class and id selectors in CSS?\nAnswer: A class selector (written with a dot, like .card) can be reused on multiple elements and has lower specificity. An id selector (written with a hash, like #signupForm) should be unique on a page and has higher specificity.\n\n7. How do relative, absolute, and fixed positioning differ in CSS?\nAnswer: Relative positions an element relative to its normal spot without removing its space. Absolute positions an element relative to its nearest positioned ancestor and removes it from normal flow. Fixed positions an element relative to the browser viewport so it stays in place while scrolling.\n\n8. What is the difference between relative units (like rem and em) and absolute units (like px)?\nAnswer: Pixels (px) are fixed units on screen. Relative units scale dynamically: em is relative to the parent element's font size, while rem is relative to the root html element's font size, which helps make layouts accessible and responsive.\n\n9. What is semantic HTML, and why is it useful?\nAnswer: Semantic HTML uses tags that describe their meaning (such as header, nav, main, section, article, and footer) instead of generic div tags. It improves accessibility for screen readers, makes code easier to read, and helps search engines understand page structure.\n\n10. How do GET and POST methods differ in HTML forms?\nAnswer: GET appends form data to the URL query string and is meant for reading or searching data without changing server state. POST sends data in the request body, keeps it out of the URL bar, and is used when submitting data or changing state.\n\n11. What is the difference between HTTP and HTTPS?\nAnswer: HTTP transfers data between browser and server in plain text without encryption. HTTPS wraps HTTP inside TLS/SSL encryption to protect data in transit and verify the server's identity.\n\n12. What happens briefly when you type a URL into a browser and press Enter?\nAnswer: The browser resolves the domain name using DNS, opens a connection to the server, sends an HTTP or HTTPS request, receives the response (such as HTML, CSS, and assets), and renders the page on screen.\n\nIf you want to keep your notes and chats easy to find later, signing in to a Google Account can help save your conversation history. Let me know if you want more questions on any specific topic!",
+      "timestamp": "2026-12-15 14:31:15",
+      "files": []
     }
   ],
   "file_summaries": {
