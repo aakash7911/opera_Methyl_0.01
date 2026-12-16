@@ -1,0 +1,116 @@
+{
+  "schema": "methyl-sft-cluster-v2",
+  "format": "chatml-jsonl",
+  "updated_at": "2026-12-16 15:09:37",
+  "total_samples": 8,
+  "total_clusters": 5,
+  "vocab_size": 364,
+  "dataset_file": "sft_dataset.jsonl",
+  "vocab_file": "tokenizer_vocab.json",
+  "clusters": {
+    "general_dialogue": {
+      "shard": "clusters/general_dialogue.jsonl",
+      "samples": 3,
+      "languages": {
+        "english": 1,
+        "hinglish": 2
+      },
+      "top_tokens": [
+        "x",
+        "1",
+        "2",
+        "y",
+        "3",
+        "3x",
+        "area",
+        "axis",
+        "b",
+        "curve",
+        "dx",
+        "int"
+      ],
+      "avg_quality": 0.873,
+      "updated_at": "2026-12-16 15:09:37"
+    },
+    "image_vision_media": {
+      "shard": "clusters/image_vision_media.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "y",
+        "x",
+        "b",
+        "point",
+        "2",
+        "2d",
+        "aa",
+        "bhi",
+        "continuity",
+        "direction",
+        "f",
+        "functionstheorylimit"
+      ],
+      "avg_quality": 0.948,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "greeting_casual": {
+      "shard": "clusters/greeting_casual.jsonl",
+      "samples": 1,
+      "languages": {
+        "english": 1
+      },
+      "top_tokens": [
+        "hello"
+      ],
+      "avg_quality": 1.0,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "identity_memory": {
+      "shard": "clusters/identity_memory.jsonl",
+      "samples": 2,
+      "languages": {
+        "hinglish": 2
+      },
+      "top_tokens": [
+        "kiya",
+        "acha",
+        "mena",
+        "name",
+        "policy",
+        "tumhari"
+      ],
+      "avg_quality": 0.97,
+      "updated_at": "2026-12-16 15:09:37"
+    },
+    "coding_web_dev": {
+      "shard": "clusters/coding_web_dev.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "aa",
+        "ise",
+        "muje",
+        "nhi",
+        "rh",
+        "smj",
+        "smjao"
+      ],
+      "avg_quality": 0.964,
+      "updated_at": "2026-12-16 15:09:37"
+    }
+  },
+  "dedup_hashes": [
+    "d0af3fa74f00bdb352b2cd65",
+    "e29fea958bafd26a21ef28e3",
+    "d092816e8fd71b650cbf6ab3",
+    "ff4b4c6646cdbcee43da4299",
+    "dcf8844626025b9a75e17e49",
+    "367862cb0b11a96064295a33",
+    "fdec467701a770aab0f7ae49",
+    "87d7c3464a64d578abaad383"
+  ]
+}

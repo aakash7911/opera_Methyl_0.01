@@ -1,0 +1,82 @@
+{
+  "schema": "methyl-sft-cluster-v2",
+  "format": "chatml-jsonl",
+  "updated_at": "2026-12-16 15:09:37",
+  "total_samples": 9,
+  "total_clusters": 3,
+  "vocab_size": 195,
+  "dataset_file": "sft_dataset.jsonl",
+  "vocab_file": "tokenizer_vocab.json",
+  "clusters": {
+    "greeting_casual": {
+      "shard": "clusters/greeting_casual.jsonl",
+      "samples": 5,
+      "languages": {
+        "english": 4,
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "hii",
+        "hello",
+        "hi",
+        "ho",
+        "kese",
+        "tum"
+      ],
+      "avg_quality": 0.93,
+      "updated_at": "2026-12-16 15:09:37"
+    },
+    "phone_automation": {
+      "shard": "clusters/phone_automation.jsonl",
+      "samples": 3,
+      "languages": {
+        "hinglish": 3
+      },
+      "top_tokens": [
+        "open",
+        "watsapp",
+        "do",
+        "hello",
+        "kra",
+        "kuch",
+        "mdat",
+        "meri",
+        "nhi",
+        "setting"
+      ],
+      "avg_quality": 0.771,
+      "updated_at": "2026-12-16 15:09:37"
+    },
+    "study_exam_qa": {
+      "shard": "clusters/study_exam_qa.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "aa",
+        "college",
+        "ek",
+        "gyi",
+        "kuch",
+        "ladki",
+        "nhi",
+        "pasand",
+        "yarr"
+      ],
+      "avg_quality": 0.979,
+      "updated_at": "2026-12-16 15:09:37"
+    }
+  },
+  "dedup_hashes": [
+    "3e6354848bcdcb90fcbe7ede",
+    "e77f013754cc7532ca2acba6",
+    "5530ed85d5edb5a9829d56cd",
+    "155fc3741679317bdd85e692",
+    "252706ca1c29841ea9153473",
+    "4b559ea8380dba11c98f9814",
+    "ec3d2a4e9c5d4a1d733838ac",
+    "59e4975484e2ce8758f057c1",
+    "62253d089f6fa27b594502d1"
+  ]
+}

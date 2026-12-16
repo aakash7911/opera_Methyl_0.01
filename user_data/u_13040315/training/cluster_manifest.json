@@ -1,0 +1,108 @@
+{
+  "schema": "methyl-sft-cluster-v2",
+  "format": "chatml-jsonl",
+  "updated_at": "2026-12-16 15:09:36",
+  "total_samples": 10,
+  "total_clusters": 5,
+  "vocab_size": 263,
+  "dataset_file": "sft_dataset.jsonl",
+  "vocab_file": "tokenizer_vocab.json",
+  "clusters": {
+    "greeting_casual": {
+      "shard": "clusters/greeting_casual.jsonl",
+      "samples": 5,
+      "languages": {
+        "english": 5
+      },
+      "top_tokens": [
+        "h",
+        "hii",
+        "hrllo"
+      ],
+      "avg_quality": 0.871,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "identity_memory": {
+      "shard": "clusters/identity_memory.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "kiya",
+        "name",
+        "tumharra"
+      ],
+      "avg_quality": 0.974,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "coding_web_dev": {
+      "shard": "clusters/coding_web_dev.jsonl",
+      "samples": 2,
+      "languages": {
+        "hinglish": 1,
+        "english": 1
+      },
+      "top_tokens": [
+        "do",
+        "ane",
+        "bhi",
+        "english",
+        "inka",
+        "jisse",
+        "js",
+        "jwab",
+        "kr",
+        "lu",
+        "nhi",
+        "qutions"
+      ],
+      "avg_quality": 0.976,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "image_vision_media": {
+      "shard": "clusters/image_vision_media.jsonl",
+      "samples": 1,
+      "languages": {
+        "english": 1
+      },
+      "top_tokens": [
+        "image",
+        "boy",
+        "breanch",
+        "creat",
+        "form",
+        "sit"
+      ],
+      "avg_quality": 0.967,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "general_dialogue": {
+      "shard": "clusters/general_dialogue.jsonl",
+      "samples": 1,
+      "languages": {
+        "english": 1
+      },
+      "top_tokens": [
+        "can",
+        "halp",
+        "how",
+        "i"
+      ],
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-16 15:09:36"
+    }
+  },
+  "dedup_hashes": [
+    "d572da4ca118283693d59f94",
+    "43f3328f880f9f6e6ed2b274",
+    "94fd29b1a29bdc0eb4878e45",
+    "981656725a1f81d58bce0ba5",
+    "5ce26e004dab9f078338afc6",
+    "a258765025a60c0f2bfa8806",
+    "962ef0a4ca62ae494f66c88e",
+    "f13558e23c75bdebd44707c1",
+    "6e8580a3ade588324e5658c3",
+    "0db918321aadf590da64f48d"
+  ]
+}

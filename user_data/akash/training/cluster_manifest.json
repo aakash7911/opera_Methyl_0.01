@@ -1,0 +1,64 @@
+{
+  "schema": "methyl-sft-cluster-v2",
+  "format": "chatml-jsonl",
+  "updated_at": "2026-12-16 15:09:36",
+  "total_samples": 11,
+  "total_clusters": 2,
+  "vocab_size": 429,
+  "dataset_file": "sft_dataset.jsonl",
+  "vocab_file": "tokenizer_vocab.json",
+  "clusters": {
+    "greeting_casual": {
+      "shard": "clusters/greeting_casual.jsonl",
+      "samples": 10,
+      "languages": {
+        "hinglish": 10
+      },
+      "top_tokens": [
+        "yarr",
+        "nhi",
+        "aa",
+        "ati",
+        "muje",
+        "tamil",
+        "1",
+        "2",
+        "ab",
+        "agla",
+        "atki",
+        "ayega"
+      ],
+      "avg_quality": 0.971,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "coding_web_dev": {
+      "shard": "clusters/coding_web_dev.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "aa",
+        "rhi",
+        "uskii",
+        "yad",
+        "yarrr"
+      ],
+      "avg_quality": 0.982,
+      "updated_at": "2026-12-16 15:09:36"
+    }
+  },
+  "dedup_hashes": [
+    "56f5ecd386da17033ca14773",
+    "99bc196351b1985ac13c8e79",
+    "26dc16f4d61185dbc7948caf",
+    "32eb1564654f9827e8a287b7",
+    "74ad261f120ee5a1b9f5b378",
+    "49f365a7f03b71f7db4720ba",
+    "d2c455dc2e17fa456b1d5e78",
+    "98cdae5be2ae54f4b8ef49b5",
+    "d356ec25dec6b4c2a4c1375d",
+    "70b269934b3d45dfbc5bad33",
+    "309231eaf4564a6355c25a6f"
+  ]
+}

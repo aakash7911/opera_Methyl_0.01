@@ -1,0 +1,150 @@
+{
+  "schema": "methyl-sft-cluster-v2",
+  "format": "chatml-jsonl",
+  "updated_at": "2026-12-16 15:09:36",
+  "total_samples": 20,
+  "total_clusters": 6,
+  "vocab_size": 325,
+  "dataset_file": "sft_dataset.jsonl",
+  "vocab_file": "tokenizer_vocab.json",
+  "clusters": {
+    "greeting_casual": {
+      "shard": "clusters/greeting_casual.jsonl",
+      "samples": 9,
+      "languages": {
+        "english": 4,
+        "hinglish": 5
+      },
+      "top_tokens": [
+        "hello",
+        "nhi",
+        "kam",
+        "ata",
+        "banate",
+        "bat",
+        "btao",
+        "chai",
+        "dikkat",
+        "ise",
+        "kaise",
+        "kiya"
+      ],
+      "avg_quality": 0.937,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "phone_automation": {
+      "shard": "clusters/phone_automation.jsonl",
+      "samples": 4,
+      "languages": {
+        "hinglish": 4
+      },
+      "top_tokens": [
+        "ho",
+        "agar",
+        "chahiye",
+        "hang",
+        "jaye",
+        "karna",
+        "kya",
+        "meri",
+        "phone",
+        "seting",
+        "gyi",
+        "gyii"
+      ],
+      "avg_quality": 0.985,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "image_vision_media": {
+      "shard": "clusters/image_vision_media.jsonl",
+      "samples": 3,
+      "languages": {
+        "hinglish": 3
+      },
+      "top_tokens": [
+        "ek",
+        "ho",
+        "banao",
+        "betha",
+        "bola",
+        "city",
+        "cosmic",
+        "cyberpunk",
+        "futuristic",
+        "gya",
+        "jabb",
+        "jisme"
+      ],
+      "avg_quality": 0.989,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "general_dialogue": {
+      "shard": "clusters/general_dialogue.jsonl",
+      "samples": 2,
+      "languages": {
+        "hindi_devanagari": 1,
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "are",
+        "bat",
+        "krni",
+        "muje"
+      ],
+      "avg_quality": 0.895,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "identity_memory": {
+      "shard": "clusters/identity_memory.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "ho",
+        "hosted",
+        "kiya",
+        "name",
+        "platfform",
+        "tum",
+        "us"
+      ],
+      "avg_quality": 0.962,
+      "updated_at": "2026-12-16 15:09:36"
+    },
+    "study_exam_qa": {
+      "shard": "clusters/study_exam_qa.jsonl",
+      "samples": 1,
+      "languages": {
+        "english": 1
+      },
+      "top_tokens": [
+        "h"
+      ],
+      "avg_quality": 0.914,
+      "updated_at": "2026-12-16 15:09:36"
+    }
+  },
+  "dedup_hashes": [
+    "b036abee0e0d64748758a56b",
+    "0602175c6b80a57837014ea2",
+    "96a2220f2bf23a8d83f335ff",
+    "57a1af87a92f7f32905218eb",
+    "e055af2a030cf223da73d804",
+    "b91b6752d0908a9b765c578f",
+    "b8ec9cfdc416483a0609b75c",
+    "ce48e6e80f22662495644aa4",
+    "840fecb12672399850aecc5f",
+    "ad94b9583fa7f78bbc1db1fa",
+    "06608cfea9fa0826217db099",
+    "7d7ad052cc3c0a944fca2180",
+    "b27a18ca610bb927b7e35ecb",
+    "4b4bb10260a985d2ce799e2f",
+    "76f00f0a984e87e7554b4f74",
+    "0ae28c2dcfcf33c19ddb3f94",
+    "c2d2a3ff834819a7d2839bd0",
+    "80791f0633251b22558efd43",
+    "1075967af5215723be3636cf",
+    "d8bfa62afc10dae43a901c5e"
+  ]
+}
