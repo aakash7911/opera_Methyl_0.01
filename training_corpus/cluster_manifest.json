@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-16 16:47:30",
-  "total_samples": 78,
+  "updated_at": "2026-12-16 16:50:35",
+  "total_samples": 79,
   "total_clusters": 10,
-  "vocab_size": 507,
+  "vocab_size": 1785,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -181,25 +181,27 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
         "english": 1,
-        "hinglish": 1
+        "hinglish": 2
       },
       "top_tokens": [
         "aa",
         "college",
+        "dhundhte",
         "ek",
+        "file",
         "gyi",
         "h",
+        "ho",
+        "internet",
+        "kaise",
         "kuch",
-        "ladki",
-        "nhi",
-        "pasand",
-        "yarr"
+        "ladki"
       ],
-      "avg_quality": 0.947,
-      "updated_at": "2026-12-16 15:28:44"
+      "avg_quality": 0.946,
+      "updated_at": "2026-12-16 16:50:35"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -327,6 +329,7 @@
     "d765d2f2f35c85d0247e2ee5",
     "4605227c9eab6d26ed503e77",
     "64cd5984fc64946b55463512",
-    "47837f5b9bdbf4b1adbdb78f"
+    "47837f5b9bdbf4b1adbdb78f",
+    "5dcfce5dc8f35e5841853e88"
   ]
 }
