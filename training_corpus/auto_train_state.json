@@ -2,8 +2,8 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 10,
-  "samples_added": 66,
+  "cycles_completed": 11,
+  "samples_added": 67,
   "ai_generated_questions": 5,
   "consolidated_turns": 60,
   "used_prompts": [
@@ -12,22 +12,23 @@
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
     "பைத்தானில் (Python) ஒரு சிறிய கমান்ட்-லைன் (CLI) செலவு மற்றும் வருமான மேலாளர் செயலியை உருவாக்க முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) குறியீட்டைத் தர முடியுமா? JSON கோப்பில் தரவுகளைச் சேமிக்கவும், மொத்த இருப்பு மற்றும் பரிவர்த்தனைப் பட்டியலைக் காட்டவும் வசதி இருக்க வேண்டும்.",
-    "Methyl, mujhe apne daily office tasks aur email follow-ups ko automate karna hai bina kisi bulky software ke, aur kabhi kabhi Hindi, English ya Hinglish mein notes bhi banane padte hain—tum isme kaise help kar sakte ho?"
+    "Methyl, mujhe apne daily office tasks aur email follow-ups ko automate karna hai bina kisi bulky software ke, aur kabhi kabhi Hindi, English ya Hinglish mein notes bhi banane padte hain—tum isme kaise help kar sakte ho?",
+    "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai"
   ],
-  "last_run_at": "2026-12-16 16:19:34",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe apne daily office tasks aur email follow-ups ko automate karna hai bina kisi bulky software ke, aur kabhi kabhi Hindi, English ya Hinglish mein notes bhi banane padte hain—tum isme kaise help kar sakte ho?",
+  "last_run_at": "2026-12-16 16:23:25",
+  "last_cluster": "web_research_task",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 69,
+  "total_corpus_samples": 71,
   "total_clusters": 10,
-  "vocab_size": 1602,
+  "vocab_size": 1606,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 7,
-    "identity_memory": 7,
+    "coding_web_dev": 8,
+    "identity_memory": 8,
     "image_vision_media": 4,
     "general_dialogue": 6,
     "phone_automation": 8,
@@ -38,11 +39,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 66,
+    "step": 67,
     "target_steps": 2000,
-    "progress_pct": 35.44,
-    "total_tokens_trained": 4064,
-    "vocab_size": 457,
+    "progress_pct": 34.69,
+    "total_tokens_trained": 4130,
+    "vocab_size": 459,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -51,13 +52,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 0.8758,
+    "current_loss": 1.0013,
     "best_loss": 0.8758,
-    "perplexity": 2.4,
+    "perplexity": 2.72,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 7,
+      "coding_web_dev": 8,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 6,
@@ -67,20 +68,13 @@
       "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 41,
+      "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 3,
       "european_latin": 1,
       "bengali": 1
     },
     "loss_history": [
-      {
-        "step": 42,
-        "loss": 6.1995,
-        "cluster": "general_dialogue",
-        "language": "english",
-        "progress_pct": 1.68
-      },
       {
         "step": 43,
         "loss": 6.2039,
@@ -248,32 +242,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 35.44
+      },
+      {
+        "step": 67,
+        "loss": 1.0013,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 34.69
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 69,
+    "current_samples": 71,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 431,
+        "remaining_samples": 429,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2931,
+        "remaining_samples": 2929,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9931,
+        "remaining_samples": 9929,
         "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
