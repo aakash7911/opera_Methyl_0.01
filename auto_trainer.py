@@ -572,7 +572,9 @@ class AutonomousTrainer:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Methyl 24/7 Autonomous AI Training Runner (0%% -> 100%%)")
-    parser.add_argument("--once", action="store_true", help="Run a single cycle and exit.")
+    parser.add_argument("--once", action="store_true", help="Run single batch and exit.")
+    parser.add_argument("--cycles", type=int, default=1, help="Number of sequential cycles to run in --once mode.")
+    parser.add_argument("--cycle-sleep", type=int, default=30, help="Seconds between cycles in --once multi-cycle mode.")
     parser.add_argument("--reset-zero", action="store_true", help="Reset training corpus & LLM weights to zero.")
     parser.add_argument("--use-browser", action="store_true", help="Allow BrowserWorker teacher in CLI mode.")
     parser.add_argument("--use-render", default="", help="Render URL to query live workflow as 24/7 teacher.")
@@ -600,13 +602,17 @@ def main() -> None:
             return
 
     if args.once:
-        res = trainer.run_cycle(
-            allow_browser=args.use_browser,
-            sync_github=args.sync,
-            force_browser=args.use_browser,
-            consolidate_user_chats=not args.reset_zero,
-        )
-        print(json.dumps(res, ensure_ascii=False, indent=2))
+        total = max(1, int(args.cycles or 1))
+        for idx in range(total):
+            res = trainer.run_cycle(
+                allow_browser=args.use_browser,
+                sync_github=args.sync,
+                force_browser=args.use_browser,
+                consolidate_user_chats=(not args.reset_zero) and idx == 0,
+            )
+            print(json.dumps(res, ensure_ascii=False, indent=2))
+            if idx + 1 < total:
+                time.sleep(max(1, int(args.cycle_sleep or 30)))
     else:
         trainer.start()
         try:

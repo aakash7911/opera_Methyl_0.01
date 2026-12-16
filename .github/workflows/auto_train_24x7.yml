@@ -5,7 +5,7 @@ on:
     branches:
       - main
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -18,6 +18,7 @@ permissions:
 jobs:
   auto_train_tick:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,28 +33,30 @@ jobs:
       - name: Install numpy for fast Transformer training
         run: pip install --no-cache-dir numpy
 
-      - name: Wake Render & run live Render Gemini workflow self-training
+      - name: Run 8 consecutive live Render workflow training cycles & commit each step ([skip ci])
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          TICK_CODE=$(curl -s -o /tmp/tick_resp.json -w "%{http_code}" --max-time 120 "https://opera-methyl-0-01.onrender.com/api/training/auto/tick" || echo "000")
-          echo "Render auto-tick HTTP: $TICK_CODE"
-          if [ "$TICK_CODE" != "200" ]; then
-            echo "Running auto_trainer against live Render /api/jobs workflow..."
-            python3 auto_trainer.py --once --use-render "https://opera-methyl-0-01.onrender.com"
-          else
-            cat /tmp/tick_resp.json
-          fi
-
-      - name: Commit updated clustered training_corpus & LLM weights ([skip ci])
-        run: |
           git config user.name "methyl-auto-trainer[bot]"
           git config user.email "methyl-auto-trainer@users.noreply.github.com"
-          git add training_corpus
-          if ! git diff --cached --quiet; then
-            git commit -m "Methyl 24x7 Render workflow training step [skip ci]"
+
+          for i in $(seq 1 8); do
+            echo "=== Cycle $i / 8 ==="
             git pull --rebase origin main || true
-            git push origin main
-          else
-            echo "No new training_corpus changes this cycle."
-          fi
+            TICK_CODE=$(curl -s -o /tmp/tick_resp.json -w "%{http_code}" --max-time 120 "https://opera-methyl-0-01.onrender.com/api/training/auto/tick" || echo "000")
+            echo "Render auto-tick HTTP: $TICK_CODE"
+            if [ "$TICK_CODE" != "200" ]; then
+              python3 auto_trainer.py --once --use-render "https://opera-methyl-0-01.onrender.com"
+            else
+              cat /tmp/tick_resp.json
+            fi
+            git add training_corpus
+            if ! git diff --cached --quiet; then
+              git commit -m "Methyl 24x7 Render workflow training step $i [skip ci]"
+              git pull --rebase origin main || true
+              git push origin main || true
+            fi
+            if [ "$i" -lt 8 ]; then
+              sleep 30
+            fi
+          done
