@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 24,
+  "cycles_completed": 25,
   "samples_added": 72,
   "ai_generated_questions": 7,
   "consolidated_turns": 60,
@@ -20,20 +20,20 @@
     "Methyl, necesito un gestor de tareas y temporizador Pomodoro en línea de comandos (CLI) escrito en Python con persistencia en JSON y pruebas unitarias. Dame el código completo, detallado y listo para ejecutar organizado en varios archivos usando `FILE: ruta` y bloques de código.",
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me"
   ],
-  "last_run_at": "2026-12-16 17:06:29",
+  "last_run_at": "2026-12-16 17:08:29",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-  "last_teacher": "browser_teacher",
+  "last_language": "Marathi",
+  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 82,
+  "total_corpus_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 1904,
+  "vocab_size": 651,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 10,
-    "identity_memory": 15,
+    "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 7,
     "phone_automation": 8,
@@ -260,27 +260,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 82,
+    "current_samples": 83,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 418,
+        "remaining_samples": 417,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2918,
+        "remaining_samples": 2917,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9918,
+        "remaining_samples": 9917,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
