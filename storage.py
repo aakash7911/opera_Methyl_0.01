@@ -13,7 +13,12 @@ from code_utils import resolve_safe_path, summarize_code_file
 from config import BASE_DIR
 from document_utils import classify_attachment, extract_document_text, guess_mime_type
 from image_editor import inspect_image
-from token_brain import TokenBrain, append_sft_training_artifacts
+from token_brain import (
+    TokenBrain,
+    append_sft_training_artifacts,
+    classify_training_turn,
+    tokenize_text,
+)
 
 
 USER_DATA_ROOT = BASE_DIR / "user_data"
@@ -555,6 +560,13 @@ class UserProjectStorage:
         if token_hint:
             sections.append(f"TOKEN MEMORY: {token_hint}")
 
+        trained_ctx = self.retrieve_trained_examples(new_user_message, top_k=1)
+        if float(trained_ctx.get("best_score", 0.0)) >= 0.22 and trained_ctx.get("matches"):
+            top_m = trained_ctx["matches"][0]
+            q_snip = re.sub(r"\s+", " ", str(top_m.get("prompt") or "")).strip()[:90]
+            a_snip = re.sub(r"\s+", " ", str(top_m.get("completion") or "")).strip()[:220]
+            sections.append(f"TRAINED REFERENCE ({top_m.get('cluster')}): Q: {q_snip} | A: {a_snip}")
+
         user_clean = new_user_message.strip()
         if len(user_clean) > 900:
             user_clean = user_clean[:900] + "..."
@@ -566,3 +578,85 @@ class UserProjectStorage:
         hints.append("For code give 1 short natural line then runnable code in `FILE: path` + ``` fence.")
         sections.append(" ".join(hints))
         return "\n".join(sections)
+
+    def retrieve_trained_examples(self, prompt_text: str, *, top_k: int = 2) -> dict:
+        """Retrieve closest trained SFT examples from clustered GitHub training_corpus for fast/smart answers."""
+        cls = classify_training_turn(prompt_text, "")
+        cluster_id = str(cls.get("cluster") or "general_dialogue")
+        q_tokens = tokenize_text(prompt_text, max_tokens=40)
+        if not q_tokens or not self.training_corpus_dir.is_dir():
+            return {"cluster": cluster_id, "best_score": 0.0, "matches": []}
+
+        q_set = set(q_tokens)
+        q_bigrams = {f"{q_tokens[i]}+{q_tokens[i + 1]}" for i in range(len(q_tokens) - 1)}
+
+        candidate_files: list[Path] = []
+        clusters_dir = self.training_corpus_dir / "clusters"
+        primary_shard = clusters_dir / f"{cluster_id}.jsonl"
+        if primary_shard.is_file():
+            candidate_files.append(primary_shard)
+        if cluster_id in ("coding_web_dev", "detailed_code_gen"):
+            for extra in ("detailed_code_gen.jsonl", "coding_web_dev.jsonl"):
+                ep = clusters_dir / extra
+                if ep.is_file() and ep not in candidate_files:
+                    candidate_files.append(ep)
+        sft_all = self.training_corpus_dir / "sft_dataset.jsonl"
+        if not candidate_files and sft_all.is_file():
+            candidate_files.append(sft_all)
+
+        scored: list[dict] = []
+        seen_ids: set[str] = set()
+        for fpath in candidate_files:
+            try:
+                lines = fpath.read_text(encoding="utf-8", errors="ignore").splitlines()
+            except Exception:
+                continue
+            for line in lines[-250:]:
+                if not line.strip():
+                    continue
+                try:
+                    rec = json.loads(line)
+                except Exception:
+                    continue
+                rid = str(rec.get("id") or "")
+                if rid and rid in seen_ids:
+                    continue
+                if rid:
+                    seen_ids.add(rid)
+                msgs = rec.get("messages") or []
+                u_txt = ""
+                a_txt = ""
+                for m in msgs:
+                    if m.get("role") == "user":
+                        u_txt = str(m.get("content") or "")
+                    elif m.get("role") == "assistant":
+                        a_txt = str(m.get("content") or "")
+                if not u_txt or not a_txt:
+                    continue
+                r_toks = list(rec.get("prompt_tokens") or tokenize_text(u_txt, max_tokens=40))
+                if not r_toks:
+                    continue
+                r_set = set(r_toks)
+                inter = len(q_set & r_set)
+                if inter == 0:
+                    continue
+                union = max(1, len(q_set | r_set))
+                jaccard = inter / union
+                r_bigrams = {f"{r_toks[i]}+{r_toks[i + 1]}" for i in range(len(r_toks) - 1)}
+                bi_score = (len(q_bigrams & r_bigrams) / max(1, len(q_bigrams | r_bigrams))) if q_bigrams and r_bigrams else 0.0
+                score = round(min(1.0, 0.72 * jaccard + 0.28 * bi_score), 3)
+                if score > 0.12:
+                    scored.append(
+                        {
+                            "prompt": u_txt,
+                            "completion": a_txt,
+                            "cluster": str(rec.get("cluster") or cluster_id),
+                            "score": score,
+                            "has_code": ("```" in a_txt or "FILE:" in a_txt),
+                        }
+                    )
+
+        scored.sort(key=lambda x: (-x["score"], -int(x["has_code"])))
+        top_matches = scored[: max(1, top_k)]
+        best_score = top_matches[0]["score"] if top_matches else 0.0
+        return {"cluster": cluster_id, "best_score": best_score, "matches": top_matches}

@@ -465,6 +465,43 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             self.assertEqual(reset_res["state"]["total_corpus_samples"], 0)
             self.assertEqual(len(storage.list_chats("akash")), 1)
 
+    def test_trained_corpus_rag_and_instant_code_recall_in_workflow(self) -> None:
+        from browser_client import GeminiBrowserClient
+        from config import WorkflowConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(Path(tmp))
+            chat_id = storage.create_chat("akash", title="Fast Trained Code")["chat_id"]
+            storage.learn_tokens(
+                "akash",
+                "responsive portfolio website HTML CSS code do",
+                "Yeh raha detailed portfolio code!\n\nFILE: index.html\n```html\n<h1>Akash Portfolio</h1>\n```\n",
+            )
+
+            # 1. Verify RAG retrieval injects TRAINED REFERENCE into prompt
+            rag = storage.retrieve_trained_examples("responsive portfolio website HTML CSS code do")
+            self.assertGreaterEqual(rag["best_score"], 0.80)
+            self.assertTrue(rag["matches"][0]["has_code"])
+            mem_prompt = storage.build_memory_prompt("akash", chat_id, "responsive portfolio website HTML CSS code do")
+            self.assertIn("TRAINED REFERENCE", mem_prompt)
+
+            # 2. Verify GeminiBrowserClient answers high-match trained code requests instantly without calling ask()
+            browser_client = GeminiBrowserClient(config=WorkflowConfig(), mode="persistent")
+
+            def _should_not_run(*_a, **_k):
+                raise AssertionError("ask() should not be called when trained corpus matches >= 0.80!")
+
+            browser_client.ask = _should_not_run  # type: ignore[method-assign]
+            wf = CodeGenerationWorkflow(client=browser_client, config=WorkflowConfig())
+            reply, files = wf.run_chat_turn(
+                user_id="akash",
+                chat_id=chat_id,
+                user_message="responsive portfolio website HTML CSS code do",
+                storage=storage,
+            )
+            self.assertIn("Akash Portfolio", reply)
+            self.assertIn("index.html", files)
+
 
 if __name__ == "__main__":
     unittest.main()

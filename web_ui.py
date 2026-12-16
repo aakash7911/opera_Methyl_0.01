@@ -127,6 +127,8 @@ async def _lifespan(_app: FastAPI):
     has_api_key = bool(load_runtime_api_key())
     if not has_api_key and (os.getenv("RENDER") or os.getenv("HEADLESS", "").lower() in ("1", "true", "yes")):
         threading.Thread(target=BROWSER_WORKER.warmup, daemon=True).start()
+    if "unittest" not in sys.modules and GITHUB_SYNC.enabled:
+        threading.Thread(target=lambda: GITHUB_SYNC.restore_training_corpus(STORAGE), daemon=True).start()
     if "unittest" not in sys.modules and AUTO_TRAINER.enabled:
         AUTO_TRAINER.start()
         print("[AUTO-TRAIN] 24/7 autonomous AI training loop enabled.", flush=True)

@@ -200,6 +200,18 @@ class GitHubRepoSync:
                     uploaded += 1
         return uploaded
 
+    def restore_training_corpus(self, storage: UserProjectStorage) -> int:
+        """Pull latest clustered AI training_corpus/ files from GitHub when missing or larger remotely."""
+        if not self.enabled:
+            return 0
+        corpus_dir = getattr(storage, "training_corpus_dir", None)
+        if corpus_dir is None:
+            return 0
+        try:
+            return self._download_dir_recursive("training_corpus", corpus_dir)
+        except Exception:
+            return 0
+
     def sync_chat(self, storage: UserProjectStorage, user_id: str, chat_id: str) -> bool:
         """Push chat.json, attachments, and project files for (user_id, chat_id) to GitHub."""
         if not self.enabled:

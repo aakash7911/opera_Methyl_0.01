@@ -265,8 +265,31 @@ class CodeGenerationWorkflow:
             current_attachment_names=attachment_names,
         )
 
+        low_msg = user_message.lower()
+        trained_recall = storage.retrieve_trained_examples(user_message, top_k=1)
+        best_trained = (trained_recall.get("matches") or [None])[0]
+        is_followup_edit = any(
+            k in low_msg for k in ("is ", "ye ", "isko", "isme", "edit", "update", "fix", "continue", "pichli")
+        )
+        can_instant_trained = (
+            is_browser_client
+            and not use_direct_local_photo
+            and not image_paths
+            and not is_followup_edit
+            and len(user_message.strip()) >= 8
+            and best_trained is not None
+            and float(trained_recall.get("best_score", 0.0)) >= 0.80
+            and (
+                trained_recall.get("cluster") not in ("coding_web_dev", "detailed_code_gen")
+                or bool(best_trained.get("has_code"))
+            )
+        )
+
         raw = ""
-        if not use_direct_local_photo:
+        if can_instant_trained and best_trained is not None:
+            self._log(f"[TRAINED MODEL] Instant cluster recall ({best_trained.get('cluster')}, score={best_trained.get('score')})...")
+            raw = str(best_trained["completion"])
+        elif not use_direct_local_photo:
             try:
                 raw = self._ask_client(prompt, image_paths=image_paths or None)
                 turns = 0
@@ -279,11 +302,14 @@ class CodeGenerationWorkflow:
                     raw = raw.rstrip() + "\n" + cont.lstrip()
             except Exception:
                 if not (wants_photo_gen or fallback_edit_ops):
-                    recall = storage.recall_tokens(user_id, user_message)
-                    if float(recall.get("confidence", 0.0)) >= 0.25 and recall.get("composed_reply"):
-                        raw = str(recall["composed_reply"])
+                    if best_trained is not None and float(trained_recall.get("best_score", 0.0)) >= 0.45:
+                        raw = str(best_trained["completion"])
                     else:
-                        raise
+                        recall = storage.recall_tokens(user_id, user_message)
+                        if float(recall.get("confidence", 0.0)) >= 0.25 and recall.get("composed_reply"):
+                            raw = str(recall["composed_reply"])
+                        else:
+                            raise
                 else:
                     raw = ""
 
