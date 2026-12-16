@@ -1,9 +1,16 @@
 name: Methyl 24x7 Render Workflow Self-Training
 
 on:
+  push:
+    branches:
+      - main
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: methyl-auto-train-24x7
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -14,6 +21,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -27,7 +36,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          TICK_CODE=$(curl -s -o /tmp/tick_resp.json -w "%{http_code}" --max-time 95 "https://opera-methyl-0-01.onrender.com/api/training/auto/tick" || echo "000")
+          TICK_CODE=$(curl -s -o /tmp/tick_resp.json -w "%{http_code}" --max-time 120 "https://opera-methyl-0-01.onrender.com/api/training/auto/tick" || echo "000")
           echo "Render auto-tick HTTP: $TICK_CODE"
           if [ "$TICK_CODE" != "200" ]; then
             echo "Running auto_trainer against live Render /api/jobs workflow..."
@@ -45,4 +54,6 @@ jobs:
             git commit -m "Methyl 24x7 Render workflow training step [skip ci]"
             git pull --rebase origin main || true
             git push origin main
+          else
+            echo "No new training_corpus changes this cycle."
           fi
