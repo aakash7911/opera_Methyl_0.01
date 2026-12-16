@@ -10,9 +10,11 @@ from pathlib import Path
 import random
 import re
 import shutil
+import ssl
 import threading
 import time
 from typing import Any, Callable
+import urllib.request
 
 from fast_api_client import FastGeminiApiClient
 from github_sync import GitHubRepoSync
@@ -95,7 +97,7 @@ CURRICULUM_BANK: dict[str, list[str]] = {
     ],
     "web_research_task": [
         "kisi website se latest information nikalni ho to tum kaise laoge",
-        "agar website par login chahiye to password safely kaise handle hota hai",
+        "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
         "kisi page par CAPTCHA aa jaye to tum kya karte ho",
         "internet se PDF file ya study notes link kaise dhundhte ho",
     ],
@@ -205,8 +207,9 @@ class AutonomousTrainer:
         github_sync: GitHubRepoSync | None = None,
         browser_worker: Any = None,
         is_user_busy_fn: Callable[[], bool] | None = None,
-        interval_sec: int = 420,
-        browser_cooldown_sec: int = 600,
+        interval_sec: int = 300,
+        browser_cooldown_sec: int = 240,
+        render_teacher_url: str = "",
     ) -> None:
         self.storage = storage
         self.github_sync = github_sync or GitHubRepoSync()
@@ -216,6 +219,7 @@ class AutonomousTrainer:
         self.browser_cooldown_sec = max(
             120, int(os.getenv("AUTO_TRAIN_BROWSER_COOLDOWN_SEC", str(browser_cooldown_sec)) or browser_cooldown_sec)
         )
+        self.render_teacher_url = (render_teacher_url or os.getenv("AUTO_TRAIN_RENDER_URL", "")).strip().rstrip("/")
         self.enabled = os.getenv("AUTO_TRAIN_24X7", "1").strip().lower() not in ("0", "false", "no", "off")
         self._lock = threading.Lock()
         self._stop_event = threading.Event()
@@ -344,7 +348,7 @@ class AutonomousTrainer:
             if not uid_dir.is_dir():
                 continue
             uid = uid_dir.name
-            if uid.startswith("photo_") or uid in ("speed_test", "_training_corpus"):
+            if uid.startswith("photo_") or uid in ("speed_test", "_training_corpus", "auto_trainer_corpus"):
                 continue
             for meta in sorted(uid_dir.glob("*/chat.json")):
                 try:
@@ -400,6 +404,37 @@ class AutonomousTrainer:
         base_q = random.choice(CURRICULUM_BANK[target_cluster])
         return target_cluster, f"{base_q} ({target_lang} me detailed example ke sath)", target_lang
 
+    def _ask_render_workflow(self, prompt: str) -> str:
+        """Query the live Render server /api/jobs workflow so Render Gemini feeds 24/7 training."""
+        base = self.render_teacher_url
+        if not base:
+            return ""
+        ctx = ssl._create_unverified_context()
+        post_req = urllib.request.Request(
+            f"{base}/api/jobs",
+            data=json.dumps({"mode": "chat", "prompt": prompt, "user_id": "auto_trainer_corpus"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(post_req, timeout=45, context=ctx) as resp:
+            created = json.loads(resp.read().decode("utf-8"))
+        job_id = str(created.get("job_id") or "").strip()
+        if not job_id:
+            return ""
+
+        deadline = time.monotonic() + 150.0
+        while time.monotonic() < deadline:
+            time.sleep(3.0)
+            poll_req = urllib.request.Request(f"{base}/api/jobs/{job_id}", method="GET")
+            with urllib.request.urlopen(poll_req, timeout=25, context=ctx) as presp:
+                jdata = json.loads(presp.read().decode("utf-8"))
+            status = str(jdata.get("status") or "")
+            if status == "completed":
+                return str(jdata.get("reply_text") or "").strip()
+            if status == "error":
+                raise RuntimeError(str(jdata.get("error") or "Render workflow job failed"))
+        raise RuntimeError("Render workflow job poll timeout")
+
     def _ask_raw_teacher(self, prompt: str, *, allow_browser: bool, bypass_cooldown: bool = False) -> tuple[str, str]:
         fast_client = FastGeminiApiClient()
         if fast_client.enabled:
@@ -415,6 +450,10 @@ class AutonomousTrainer:
             self._last_browser_teach_ts = now
             reply = self.browser_worker.ask_teacher_prompt(prompt)
             return reply, "browser_teacher"
+
+        if self.render_teacher_url:
+            reply = self._ask_render_workflow(prompt)
+            return reply, "render_workflow_teacher"
 
         return "", "none:no_teacher_configured"
 
@@ -536,6 +575,7 @@ def main() -> None:
     parser.add_argument("--once", action="store_true", help="Run a single cycle and exit.")
     parser.add_argument("--reset-zero", action="store_true", help="Reset training corpus & LLM weights to zero.")
     parser.add_argument("--use-browser", action="store_true", help="Allow BrowserWorker teacher in CLI mode.")
+    parser.add_argument("--use-render", default="", help="Render URL to query live workflow as 24/7 teacher.")
     parser.add_argument("--sync", action="store_true", help="Push updated training_corpus to GitHub if token set.")
     args = parser.parse_args()
 
@@ -547,7 +587,12 @@ def main() -> None:
 
         bw = BrowserWorker()
 
-    trainer = AutonomousTrainer(storage=storage, github_sync=syncer, browser_worker=bw)
+    trainer = AutonomousTrainer(
+        storage=storage,
+        github_sync=syncer,
+        browser_worker=bw,
+        render_teacher_url=args.use_render,
+    )
     if args.reset_zero:
         res = trainer.reset_from_zero()
         print(json.dumps(res, ensure_ascii=False, indent=2))

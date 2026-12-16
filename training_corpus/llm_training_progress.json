@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "numpy",
-  "step": 62,
+  "step": 63,
   "target_steps": 2000,
-  "progress_pct": 2.07,
-  "total_tokens_trained": 3780,
-  "vocab_size": 441,
+  "progress_pct": 2.23,
+  "total_tokens_trained": 3851,
+  "vocab_size": 445,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,9 +14,9 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 6.2414,
+  "current_loss": 6.2207,
   "best_loss": 6.1802,
-  "perplexity": 513.58,
+  "perplexity": 503.06,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 1,
@@ -26,21 +26,16 @@
     "general_dialogue": 6,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 1
+    "detailed_code_gen": 1,
+    "web_research_task": 1
   },
   "languages_trained": {
     "hinglish": 40,
     "english": 20,
-    "hindi_devanagari": 2
+    "hindi_devanagari": 2,
+    "european_latin": 1
   },
   "loss_history": [
-    {
-      "step": 38,
-      "loss": 6.2325,
-      "cluster": "greeting_casual",
-      "language": "hinglish",
-      "progress_pct": 1.34
-    },
     {
       "step": 39,
       "loss": 6.2115,
@@ -208,9 +203,16 @@
       "cluster": "identity_memory",
       "language": "hindi_devanagari",
       "progress_pct": 2.07
+    },
+    {
+      "step": 63,
+      "loss": 6.2207,
+      "cluster": "web_research_task",
+      "language": "european_latin",
+      "progress_pct": 2.23
     }
   ],
-  "updated_at": "2026-12-16 15:30:47",
+  "updated_at": "2026-12-16 15:38:04",
   "tokenizer": {
     "special_tokens": [
       "<pad>",
@@ -224,7 +226,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 441,
+    "vocab_size": 445,
     "merges": [
       [
         110,
@@ -1105,6 +1107,26 @@
         439,
         144,
         440
+      ],
+      [
+        41,
+        110,
+        441
+      ],
+      [
+        108,
+        322,
+        442
+      ],
+      [
+        204,
+        188,
+        443
+      ],
+      [
+        111,
+        114,
+        444
       ]
     ]
   }
