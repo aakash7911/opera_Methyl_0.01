@@ -330,8 +330,8 @@ class BrowserWorker:
                             self._turns_in_browser = 0
                             gc.collect()
                             ram_mb = self._client.current_ram_mb()
-                            if ram_mb is not None and ram_mb >= 380.0:
-                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 380MB, restarting Chromium before OOM...")
+                            if ram_mb is not None and ram_mb >= 350.0:
+                                log_fn(f"[MEMORY] RAM={ram_mb:.0f}MB >= 350MB, restarting Chromium before OOM...")
                                 self._client.close()
                                 self._client = None
                                 gc.collect()
@@ -349,6 +349,7 @@ class BrowserWorker:
 
         def _op() -> str:
             cfg = WorkflowConfig()
+            teacher_log = lambda msg: print(f"[TEACHER] {msg}", flush=True)
             for attempt in (1, 2):
                 succeeded = False
                 try:
@@ -357,11 +358,13 @@ class BrowserWorker:
                             config=cfg,
                             mode="persistent",
                             interactive=False,
+                            log_fn=teacher_log,
                         )
                         client.connect()
                         self._client = client
                         self._turns_in_browser = 0
                     else:
+                        self._client.log_fn = teacher_log
                         cur_url = self._client.page.url or ""
                         if "gemini.google.com" not in cur_url:
                             self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=30_000)
@@ -399,7 +402,8 @@ class BrowserWorker:
                                 free_fn()
                             self._turns_in_browser = 0
                             ram_mb = self._client.current_ram_mb()
-                            if ram_mb is not None and ram_mb >= 380.0:
+                            if ram_mb is not None and ram_mb >= 295.0:
+                                teacher_log(f"[MEMORY] RAM={ram_mb:.0f}MB >= 295MB, closing teacher Chromium cleanly...")
                                 self._client.close()
                                 self._client = None
                         gc.collect()

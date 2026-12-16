@@ -129,23 +129,19 @@ def _now_iso() -> str:
 def _self_play_qa_prompt(cluster_id: str, language: str, recent_questions: list[str]) -> str:
     avoid = "; ".join(q[:60] for q in recent_questions[-6:])
     detail_rule = (
-        "Make QUESTION ask for complete, detailed, runnable code (multi-file `FILE: path` + code blocks) and write the full detailed code in ANSWER."
+        "Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER."
         if cluster_id in ("detailed_code_gen", "coding_web_dev")
         else "Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER."
     )
     return (
-        f"{DEFAULT_SYSTEM_PROMPT}\n"
-        f"Task: Create 1 brand-new training pair in {language} for domain '{cluster_id}'. "
-        f"{detail_rule} Do NOT repeat: [{avoid}].\n"
-        "Output STRICTLY in this exact format:\n"
-        "QUESTION: <user question here>\n"
-        "ANSWER: <Methyl's full detailed answer here>"
+        f"You are Methyl AI founded by Akash Raj. Create 1 unique training pair in {language} for domain '{cluster_id}'. "
+        f"{detail_rule} Avoid: [{avoid}]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>"
     )
 
 
 def _parse_self_play_qa(raw_text: str) -> tuple[str, str] | None:
     txt = (raw_text or "").strip()
-    m = re.search(r"QUESTION:\s*(.+?)\n+ANSWER:\s*([\s\S]+)$", txt, flags=re.IGNORECASE)
+    m = re.search(r"QUESTION:\s*(.+?)\s*(?:\|\||\n+)\s*ANSWER:\s*([\s\S]+)$", txt, flags=re.IGNORECASE)
     if not m:
         return None
     q = re.sub(r"\s+", " ", m.group(1)).strip().strip('"\'`')
@@ -157,16 +153,14 @@ def _parse_self_play_qa(raw_text: str) -> tuple[str, str] | None:
 
 def _teacher_prompt_wrapper(user_question: str, cluster_hint: str) -> str:
     detail_rule = (
-        "Provide complete, thorough, well-structured runnable code (use `FILE: path` + code blocks for multi-file projects) with clear explanation."
+        "Provide complete, thorough, well-structured runnable code (use FILE: path + code blocks for multi-file projects) with clear explanation."
         if cluster_hint in ("detailed_code_gen", "coding_web_dev")
         else "Provide a clear, thorough, helpful answer."
     )
     return (
-        f"{DEFAULT_SYSTEM_PROMPT}\n"
-        f"Domain cluster: {cluster_hint}.\n"
-        f"Match the user's language (Hindi, Hinglish, English, or any world language they ask in). {detail_rule} "
-        "Keep prose clean without ** markdown bold clutter.\n\n"
-        f"USER: {user_question}"
+        f"You are Methyl AI founded by Akash Raj (cluster={cluster_hint}). "
+        f"Reply in the user's language (Hindi/Hinglish/English/world languages). {detail_rule} "
+        f"No ** markdown clutter. User asked: {user_question}"
     )
 
 
@@ -207,8 +201,8 @@ class AutonomousTrainer:
         github_sync: GitHubRepoSync | None = None,
         browser_worker: Any = None,
         is_user_busy_fn: Callable[[], bool] | None = None,
-        interval_sec: int = 300,
-        browser_cooldown_sec: int = 240,
+        interval_sec: int = 480,
+        browser_cooldown_sec: int = 360,
         render_teacher_url: str = "",
     ) -> None:
         self.storage = storage

@@ -794,20 +794,27 @@ class GeminiBrowserClient:
                     return True, int(res.get("beforeCount") or 0)
 
                 self._dismiss_guest_popups()
-                send_loc = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=450)
+                send_loc = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=900)
                 if send_loc is not None:
-                    try:
-                        if send_loc.is_enabled() and (send_loc.get_attribute("aria-disabled") or "").lower() != "true":
-                            send_loc.click(timeout=1500)
-                            time.sleep(0.18)
-                            if self._input_char_len() == 0:
-                                self.log_fn(f"[BROWSER] Trusted paste+send ({res['pastedLen']} chars)...")
-                                return True, int(res.get("beforeCount") or 0)
-                    except Exception:
-                        pass
+                    for _ in range(3):
+                        try:
+                            if send_loc.is_enabled() and (send_loc.get_attribute("aria-disabled") or "").lower() != "true":
+                                send_loc.click(timeout=1500)
+                                time.sleep(0.22)
+                                if self._input_char_len() == 0:
+                                    self.log_fn(f"[BROWSER] Trusted paste+send ({res['pastedLen']} chars)...")
+                                    return True, int(res.get("beforeCount") or 0)
+                        except Exception:
+                            pass
+                        time.sleep(0.15)
                 try:
                     self.page.keyboard.press("Enter")
-                    time.sleep(0.15)
+                    time.sleep(0.25)
+                    if self._input_char_len() > 0:
+                        send_retry = self._find_first_visible(SEND_BUTTON_SELECTORS, timeout_ms=400)
+                        if send_retry is not None:
+                            send_retry.click(timeout=1200)
+                            time.sleep(0.2)
                     self.log_fn(f"[BROWSER] Atomic paste+Enter ({res['pastedLen']} chars)...")
                     return True, int(res.get("beforeCount") or 0)
                 except Exception:

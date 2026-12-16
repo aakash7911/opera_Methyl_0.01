@@ -43,9 +43,17 @@ jobs:
           for i in $(seq 1 8); do
             echo "=== Cycle $i / 8 ==="
             git pull --rebase origin main || true
-            TICK_CODE=$(curl -s -o /tmp/tick_resp.json -w "%{http_code}" --max-time 120 "https://opera-methyl-0-01.onrender.com/api/training/auto/tick" || echo "000")
-            echo "Render auto-tick HTTP: $TICK_CODE"
-            if [ "$TICK_CODE" != "200" ]; then
+            curl -s --max-time 120 "https://opera-methyl-0-01.onrender.com/api/training/auto/tick" -o /tmp/tick_resp.json || echo '{}' > /tmp/tick_resp.json
+            NEED_FALLBACK=$(python3 -c '
+import json
+try:
+    d = json.load(open("/tmp/tick_resp.json"))
+    print("0" if (d.get("ok") and int(d.get("distilled", 0)) > 0 and int(d.get("synced_files", 0)) > 0) else "1")
+except Exception:
+    print("1")
+')
+            if [ "$NEED_FALLBACK" = "1" ]; then
+              echo "Triggering Render /api/jobs workflow directly..."
               python3 auto_trainer.py --once --use-render "https://opera-methyl-0-01.onrender.com"
             else
               cat /tmp/tick_resp.json
@@ -57,6 +65,6 @@ jobs:
               git push origin main || true
             fi
             if [ "$i" -lt 8 ]; then
-              sleep 30
+              sleep 25
             fi
           done
