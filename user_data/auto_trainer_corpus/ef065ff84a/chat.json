@@ -1,0 +1,27 @@
+{
+  "chat_id": "ef065ff84a",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-16 16:50:36",
+  "updated_at": "2026-12-16 16:51:25",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
+      "timestamp": "2026-12-16 16:51:24",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Agar kisi website par login aur session verification safely chahiye, to pura flow server-side trust, strong password hashing, aur secure session tokens par depend karta hai.\n\nSafely kaam karne ka standard flow:\n\n- Password ko plain text me kabhi save na karein; `bcrypt` ya `argon2` se hash karke store karein.\n\n- Login ke waqt HTTPS use karein taaki credentials transit me encrypt rahein.\n\n- Password verify hone par server par ek cryptographically random session ID (ya short-lived signed token) banayein aur usko `HttpOnly`, `Secure`, aur `SameSite` cookie me set karein.\n\n- Har protected request par cookie se session ID padh kar server-side store (jaise Redis ya database) se expiry aur user status check karein.\n\n- Logout par server se session delete karein aur client cookie clear kar dein.\n\nYahan ek chhota runnable Node.js (`Express`) example hai jo login aur session verification dikhata hai:\n\nFILE: server.js\n\n```javascript\nconst express = require(\"express\");\nconst crypto = require(\"crypto\");\nconst bcrypt = require(\"bcrypt\");\n\nconst app = express();\napp.use(express.json());\n\n// Demo ke liye in-memory store (production me DB + Redis use karein)\nconst users = new Map();\nconst sessions = new Map();\n\n(async () => {\n  const passwordHash = await bcrypt.hash(\"MyStrongPass123!\", 12);\n  users.set(\"user@example.com\", {\n    id: \"usr_101\",\n    email: \"user@example.com\",\n    passwordHash,\n  });\n})();\n\nfunction parseCookies(req) {\n  const header = req.headers.cookie || \"\";\n  return Object.fromEntries(\n    header\n      .split(\";\")\n      .map((part) => part.trim())\n      .filter(Boolean)\n      .map((part) => {\n        const idx = part.indexOf(\"=\");\n        return [part.slice(0, idx), decodeURIComponent(part.slice(idx + 1))];\n      })\n  );\n}\n\napp.post(\"/login\", async (req, res) => {\n  const { email, password } = req.body || {};\n  const user = users.get(email);\n\n  if (!user || !(await bcrypt.compare(password || \"\", user.passwordHash))) {\n    return res.status(401).json({ error: \"Invalid credentials\" });\n  }\n\n  const sessionId = crypto.randomBytes(32).toString(\"hex\");\n  const expiresAt = Date.now() + 1000 * 60 * 60; // 1 hour\n\n  sessions.set(sessionId, { userId: user.id, expiresAt });\n\n  // Production me HTTPS par 'Secure' zaroor lagayein\n  res.setHeader(\n    \"Set-Cookie\",\n    `sid=${sessionId}; HttpOnly; Path=/; SameSite=Lax; Max-Age=3600`\n  );\n  return res.json({ message: \"Logged in\", userId: user.id });\n});\n\nfunction requireAuth(req, res, next) {\n  const cookies = parseCookies(req);\n  const sid = cookies.sid;\n  if (!sid) {\n    return res.status(401).json({ error: \"Not authenticated\" });\n  }\n\n  const session = sessions.get(sid);\n  if (!session || session.expiresAt < Date.now()) {\n    sessions.delete(sid);\n    return res.status(401).json({ error: \"Session expired or invalid\" });\n  }\n\n  req.userId = session.userId;\n  next();\n}\n\napp.get(\"/profile\", requireAuth, (req, res) => {\n  return res.json({ message: \"Verified session\", userId: req.userId });\n});\n\napp.post(\"/logout\", (req, res) => {\n  const cookies = parseCookies(req);\n  if (cookies.sid) {\n    sessions.delete(cookies.sid);\n  }\n  res.setHeader(\"Set-Cookie\", \"sid=; HttpOnly; Path=/; Max-Age=0\");\n  return res.json({ message: \"Logged out\" });\n});\n\napp.listen(3000, () => {\n  console.log(\"Server running on http://localhost:3000\");\n});\n```",
+      "timestamp": "2026-12-16 16:51:25",
+      "files": [
+        "server.js"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "server.js": "server.js: const express = require(\"express\"); | const crypto = require(\"crypto\"); | const bcrypt = require(\"bcrypt\"); | const app = express(); | const users = new Map(); | const sessions = new Map(); | const passwordHash = await bcrypt.hash(\"MyStrongPass123!\", 12); | function parseCookies(req) { | const header = req.headers.cookie || \"\"; | const idx = part.indexOf(\"=\"); | const user = users.get(email); | const sessionId = crypto.randomBytes(32).toString(\"hex\"); | const expiresAt = Date.now() + 1000 * 60 * 60; // 1 hour | function requireAuth(req, res, next) { | const cookies = parseCookies(req); | const sid = cookies.sid; | const session = sessions.get(sid); | const cookies = parseCookies(req);"
+  },
+  "attachments": []
+}
