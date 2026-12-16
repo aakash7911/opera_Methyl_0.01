@@ -1,0 +1,23 @@
+{
+  "chat_id": "4c669b7651",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-16 16:33:29",
+  "updated_at": "2026-12-16 16:34:28",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi page par CAPTCHA aa jaye to tum kya karte ho",
+      "timestamp": "2026-12-16 16:34:28",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Jab kisi page par CAPTCHA aa jata hai, to main use khud bypass ya solve nahi karta. Main ek AI assistant hoon aur web pages ko normal tareeke se read ya access nahi kar sakta, isliye main tumhe batata hoon ki aage kya kiya ja sakta hai.\n\nYahan kuch practical options hain jo tum use kar sakte ho:\n\n- Agar tum khud browser mein page khol rahe ho, to CAPTCHA manually solve karo ya refresh karke dobara try karo.\n\n- Agar kisi script ya automation tool mein CAPTCHA aa raha hai, to request rate kam karo, headers/session ko normal rakho, ya official API use karne ki koshish karo.\n\n- Agar page public aur accessible alternative sources par available hai, to wahan se information li ja sakti hai.\n\n- Agar tumhe CAPTCHA handle karne ya retry logic ke liye koi code chahiye, to main uska basic structure likh sakta hoon.\n\nAgar tum apna exact setup ya goal batao\u2014jaise browser browsing, research, ya kisi script mein retry handling\u2014to main uske hisaab se aur clear help kar sakta hoon.",
+      "timestamp": "2026-12-16 16:34:28",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
