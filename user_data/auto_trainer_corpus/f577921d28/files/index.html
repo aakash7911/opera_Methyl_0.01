@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo">Aarav<span>.dev</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Developer & UI Engineer</p>
+          <h1>Clean, fast aur user-friendly web experiences banata hoon.</h1>
+          <p class="hero-subtitle">
+            Main modern web applications, responsive interfaces, aur scalable backend APIs design aur develop karta hoon jo real problems solve karein.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Projects Dekhein</a>
+            <a href="#contact" class="btn btn-secondary">Baat Karein</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-badge">Available for freelance & full-time</div>
+          <h3>Quick Snapshot</h3>
+          <ul class="snapshot-list">
+            <li><strong>Experience:</strong> 4+ Years in Web Dev</li>
+            <li><strong>Focus:</strong> Responsive UI, Performance, APIs</li>
+            <li><strong>Location:</strong> Remote / India</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-lead">
+          Mujhe clean architecture, accessible design, aur smooth interactions pasand hain. Har project mein main maintainability aur speed ko priority deta hoon.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Core Skills</h2>
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Frontend</h3>
+            <p>Semantic HTML5, Modern CSS3 (Grid, Flexbox), JavaScript (ES6+), Accessibility, Responsive Design.</p>
+          </div>
+          <div class="card">
+            <h3>Backend & APIs</h3>
+            <p>RESTful APIs, Authentication, Database Modeling, Server Optimization, Clean Error Handling.</p>
+          </div>
+          <div class="card">
+            <h3>Workflow & Tools</h3>
+            <p>Git & GitHub, Performance Profiling, Cross-Browser Testing, Design Systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="projects-header">
+          <h2 class="section-title">Selected Projects</h2>
+          <div class="filter-buttons" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Apps</button>
+            <button class="filter-btn" data-filter="ui">UI Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="card project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>TaskFlow Board</h3>
+            <p>Kanban-style productivity app with drag-and-drop columns, local persistence, aur instant search filters.</p>
+            <div class="project-meta">HTML • CSS • JS</div>
+          </article>
+
+          <article class="card project-card" data-category="ui">
+            <span class="tag">UI System</span>
+            <h3>Pulse Design Tokens</h3>
+            <p>Reusable component spacing, typography scale, aur responsive layout primitives for multi-page apps.</p>
+            <div class="project-meta">CSS Grid • Tokens</div>
+          </article>
+
+          <article class="card project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>MetricPulse Dashboard</h3>
+            <p>Clean analytics overview with filterable cards, keyboard navigation, aur mobile-first breakpoints.</p>
+            <div class="project-meta">Responsive UI • JS</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <div>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-lead">
+            Koi naya idea, website redesign, ya team role discuss karna hai? Niche form bhar kar message bhejein.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Aarav Sharma" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="aarav@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Apne project ya requirement ke baare mein likhein..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Aarav.dev. All rights reserved.</p>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
