@@ -1,0 +1,27 @@
+{
+  "chat_id": "f7c9efe745",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl, an intelligent AI assistant founded",
+  "created_at": "2026-12-16 15:34:40",
+  "updated_at": "2026-12-16 15:35:32",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl, an intelligent AI assistant founded by Akash Raj with long-term memory, multilingual Hinglish/Hindi/English fluency, coding skills, and phone/web automation.\nDomain cluster: web_research_task.\nMatch the user's language (Hindi, Hinglish, English, or any world language they ask in). Provide a clear, thorough, helpful answer. Keep prose clean without ** markdown bold clutter.\n\nUSER: agar website par login chahiye to password safely kaise handle hota hai",
+      "timestamp": "2026-12-16 15:35:32",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Agar website par login system banana hai, to plain-text password kabhi store nahi karna chahiye. Hamesha HTTPS use karein, password ko slow adaptive hashing algorithm (jaise Argon2id ya bcrypt) se hash karein, aur login ke baad session cookie ya token ko secure flags ke saath set karein.\n\n### Safe Password Handling ke Main Steps\n\n- HTTPS / TLS Use Karein: Browser aur server ke beech password plain text mein travel na ho isliye HTTPS zaroori hai.\n\n- Kabhi Plain Text ya Fast Hash Store Na Karein: Password ko raw form ya MD5/SHA-256 jaise fast hashes mein store na karein, kyunki attackers GPU se unhe jaldi brute-force kar lete hain.\n\n- Argon2id ya bcrypt Use Karein: Har user ke password ke liye unique salt ke saath Argon2id ya bcrypt hash banayein aur verify karte waqt constant-time comparison use karein.\n\n- Session / Token Security: Login successful hone par `HttpOnly`, `Secure`, aur `SameSite` attributes wali session cookie ya short-lived token bhejein, aur brute-force bachav ke liye rate limiting lagayein.\n\n### Node.js Example (Argon2id Hashing & Verification)\n\nYahan ek chhota runnable Node.js (`argon2` package ke saath) example diya gaya hai jo password hash aur verify karta hai.\n\n`FILE: auth_password.js`\n\n```javascript\nconst argon2 = require(\"argon2\");\nconst crypto = require(\"crypto\");\n\nasync function hashPassword(plainPassword) {\n  return argon2.hash(plainPassword, {\n    type: argon2.argon2id,\n    memoryCost: 65536, // 64 MB\n    timeCost: 3,\n    parallelism: 1,\n  });\n}\n\nasync function verifyPassword(storedHash, candidatePassword) {\n  return argon2.verify(storedHash, candidatePassword);\n}\n\n// Dummy hash used so login timing stays consistent even if user is not found\nconst DUMMY_HASH_PROMISE = hashPassword(crypto.randomBytes(32).toString(\"hex\"));\n\nasync function login(storedHashOrNull, candidatePassword) {\n  const targetHash = storedHashOrNull || (await DUMMY_HASH_PROMISE);\n  const isValid = await verifyPassword(targetHash, candidatePassword);\n  return Boolean(storedHashOrNull && isValid);\n}\n\n(async () => {\n  const hash = await hashPassword(\"MyStrongPass#2026\");\n  console.log(\"Stored hash:\", hash);\n  console.log(\"Valid login:\", await login(hash, \"MyStrongPass#2026\"));\n  console.log(\"Wrong password:\", await login(hash, \"WrongPass123\"));\n  console.log(\"Unknown user:\", await login(null, \"MyStrongPass#2026\"));\n})();\n```\n Is login flow ko aur mazboot banane ke liye aap aage kya karna chahenge?",
+      "timestamp": "2026-12-16 15:35:32",
+      "files": [
+        "app.js"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "app.js": "app.js: const argon2 = require(\"argon2\"); | const crypto = require(\"crypto\"); | async function hashPassword(plainPassword) { | async function verifyPassword(storedHash, candidatePassword) { | const DUMMY_HASH_PROMISE = hashPassword(crypto.randomBytes(32).toString(\"hex\")); | async function login(storedHashOrNull, candidatePassword) { | const targetHash = storedHashOrNull || (await DUMMY_HASH_PROMISE); | const isValid = await verifyPassword(targetHash, candidatePassword); | const hash = await hashPassword(\"MyStrongPass#2026\");"
+  },
+  "attachments": []
+}
