@@ -128,13 +128,18 @@ class UserProjectStorage:
             return {"total_samples": 0, "clusters": {}}
 
     def recall_tokens(self, user_id: str, prompt_text: str) -> dict:
-        """Recall matching word-level token links and composed draft for prompt_text."""
+        """Recall matching word-level token links (user brain first, global corpus brain fallback)."""
         tb_path = self.token_brain_path(user_id)
+        global_tb_path = self.training_corpus_dir / "global_token_brain.json"
         with _STORE_LOCK:
-            if not tb_path.is_file():
-                return {"matched_tokens": [], "prompt_hint": "", "composed_reply": "", "confidence": 0.0}
-            brain = TokenBrain.load(tb_path)
-            return brain.recall_and_compose(prompt_text)
+            res = {"matched_tokens": [], "cluster": "general_dialogue", "prompt_hint": "", "composed_reply": "", "confidence": 0.0}
+            if tb_path.is_file():
+                res = TokenBrain.load(tb_path).recall_and_compose(prompt_text)
+            if float(res.get("confidence", 0.0)) < 0.35 and global_tb_path.is_file():
+                g_res = TokenBrain.load(global_tb_path).recall_and_compose(prompt_text)
+                if float(g_res.get("confidence", 0.0)) > float(res.get("confidence", 0.0)):
+                    return g_res
+            return res
 
     def chat_dir(self, user_id: str, chat_id: str) -> Path:
         uid = sanitize_id(user_id, "default")

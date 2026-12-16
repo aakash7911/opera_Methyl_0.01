@@ -382,6 +382,48 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             self.assertIn("training_corpus/cluster_manifest.json", paths)
             self.assertTrue(all("[skip ci]" in msg for _, msg in uploaded))
 
+    def test_autonomous_trainer_consolidation_distillation_and_global_recall(self) -> None:
+        from auto_trainer import AutonomousTrainer, estimate_training_roadmap
+
+        class FakeBrowserTeacher:
+            def __init__(self) -> None:
+                self.prompts: list[str] = []
+
+            def ask_teacher_prompt(self, prompt: str) -> str:
+                self.prompts.append(prompt)
+                return "Main Methyl hoon, Akash Raj dwara banaya gaya ek friendly Hinglish AI assistant!"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(Path(tmp))
+            cid = storage.create_chat("u_demo", title="Seed Chat")["chat_id"]
+            storage.append_message("u_demo", cid, role="user", content="python api code fixed karo")
+            storage.append_message("u_demo", cid, role="assistant", content="Yeh raha clean Python FastAPI code.")
+
+            teacher = FakeBrowserTeacher()
+            trainer = AutonomousTrainer(
+                storage=storage,
+                github_sync=None,
+                browser_worker=teacher,
+                is_user_busy_fn=lambda: False,
+                browser_cooldown_sec=180,
+            )
+
+            res1 = trainer.run_cycle(allow_browser=True, sync_github=False, force_browser=True)
+            self.assertTrue(res1["ok"])
+            self.assertEqual(res1["consolidated"], 1)
+            self.assertEqual(res1["distilled"], 1)
+            self.assertEqual(len(teacher.prompts), 1)
+            self.assertGreaterEqual(res1["state"]["total_corpus_samples"], 2)
+
+            # New brand-new user with empty personal brain still benefits from global corpus brain!
+            recall = storage.recall_tokens("fresh_user", "python api code")
+            self.assertGreater(recall["confidence"], 0.2)
+            self.assertTrue(recall["composed_reply"])
+
+            roadmap = estimate_training_roadmap(500, samples_per_day_target=250)
+            self.assertEqual(roadmap["stages"][0]["estimated_days_left"], 0.0)
+            self.assertGreater(roadmap["stages"][1]["estimated_days_left"], 0.0)
+
 
 if __name__ == "__main__":
     unittest.main()

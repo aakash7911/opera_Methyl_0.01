@@ -343,3 +343,52 @@ class BrowserWorker:
             raise RuntimeError("Chat worker failed after auto-retry.")
 
         return self._submit(_op)
+
+    def ask_teacher_prompt(self, prompt: str) -> str:
+        """Run one stateless teacher prompt in the background browser and free DOM memory immediately."""
+
+        def _op() -> str:
+            cfg = WorkflowConfig()
+            succeeded = False
+            try:
+                if self._client is None:
+                    client = GeminiBrowserClient(
+                        config=cfg,
+                        mode="persistent",
+                        interactive=False,
+                    )
+                    client.connect()
+                    self._client = client
+                    self._turns_in_browser = 0
+                else:
+                    cur_url = self._client.page.url or ""
+                    if "gemini.google.com" not in cur_url:
+                        self._client.page.goto(cfg.gemini_url, wait_until="domcontentloaded", timeout=30_000)
+                    elif self._turns_in_browser >= 1 or "/app/" in cur_url:
+                        self._client.new_chat()
+                    self._turns_in_browser = 0
+
+                self._client.ensure_ready()
+                reply = self._client.ask(prompt)
+                succeeded = True
+                return (reply or "").strip()
+            finally:
+                if self._client is not None and self._client.config.headless:
+                    if not succeeded:
+                        try:
+                            self._client.close()
+                        except Exception:
+                            pass
+                        self._client = None
+                    else:
+                        free_fn = getattr(self._client, "free_page_memory", None)
+                        if callable(free_fn):
+                            free_fn()
+                        self._turns_in_browser = 0
+                        ram_mb = self._client.current_ram_mb()
+                        if ram_mb is not None and ram_mb >= 380.0:
+                            self._client.close()
+                            self._client = None
+                    gc.collect()
+
+        return self._submit(_op)

@@ -10,6 +10,7 @@ import json
 import os
 import secrets
 import signal
+import sys
 import threading
 import time
 import traceback
@@ -37,6 +38,7 @@ from api_client import DemoTestClient
 from browser_client import load_saved_google_cookies
 from browser_worker import BrowserWorker
 from code_utils import clean_gemini_reply, resolve_safe_path
+from auto_trainer import AutonomousTrainer
 from config import WorkflowConfig
 from document_utils import guess_mime_type
 from fast_api_client import FastGeminiApiClient, load_runtime_api_key
@@ -68,6 +70,19 @@ PHONE_HUB = PhoneDeviceHub()
 RUNTIME_AUTH_FILE = Path("/tmp/methyl_runtime_auth.json")
 _RESTORED_USERS_THIS_BOOT: set[str] = set()
 _RESTORE_LOCK = threading.Lock()
+
+
+def _has_active_user_jobs() -> bool:
+    with JOBS_LOCK:
+        return any(j.status in ("queued", "running") for j in JOBS.values())
+
+
+AUTO_TRAINER = AutonomousTrainer(
+    storage=STORAGE,
+    github_sync=GITHUB_SYNC,
+    browser_worker=BROWSER_WORKER,
+    is_user_busy_fn=_has_active_user_jobs,
+)
 
 
 def _ensure_user_restored_once(user_id: str) -> None:
@@ -112,7 +127,11 @@ async def _lifespan(_app: FastAPI):
     has_api_key = bool(load_runtime_api_key())
     if not has_api_key and (os.getenv("RENDER") or os.getenv("HEADLESS", "").lower() in ("1", "true", "yes")):
         threading.Thread(target=BROWSER_WORKER.warmup, daemon=True).start()
+    if "unittest" not in sys.modules and AUTO_TRAINER.enabled:
+        AUTO_TRAINER.start()
+        print("[AUTO-TRAIN] 24/7 autonomous AI training loop enabled.", flush=True)
     yield
+    AUTO_TRAINER.stop()
 
 
 app = FastAPI(title="Methyl — AI Code Studio", version="1.0.0", lifespan=_lifespan)
@@ -3172,6 +3191,30 @@ def get_training_clusters(user_id: str = Query("")) -> dict:
         _ensure_user_restored_once(uid)
     manifest = STORAGE.get_training_manifest(uid or None)
     return {"user_id": uid or "global", **manifest}
+
+
+@app.get("/api/training/auto/status")
+def get_auto_training_status() -> dict:
+    """Return 24/7 autonomous training status, sample counts, and milestone ETA."""
+    return AUTO_TRAINER.status()
+
+
+@app.post("/api/training/auto/start")
+def start_auto_training() -> dict:
+    AUTO_TRAINER.start()
+    return {"ok": True, **AUTO_TRAINER.status()}
+
+
+@app.post("/api/training/auto/stop")
+def stop_auto_training() -> dict:
+    AUTO_TRAINER.stop()
+    return {"ok": True, **AUTO_TRAINER.status()}
+
+
+@app.api_route("/api/training/auto/tick", methods=["GET", "POST"])
+def tick_auto_training(allow_browser: int = Query(1)) -> dict:
+    """Trigger one autonomous consolidation + curriculum distillation step immediately."""
+    return AUTO_TRAINER.run_cycle(allow_browser=bool(allow_browser), sync_github=True, force_browser=bool(allow_browser))
 
 
 @app.get("/api/chats/{chat_id}")

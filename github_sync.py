@@ -179,6 +179,27 @@ class GitHubRepoSync:
                 raise RuntimeError(self._explain_http_error(exc)) from exc
         return False
 
+    def sync_training_corpus(self, storage: UserProjectStorage) -> int:
+        """Push changed global training_corpus/ SFT clusters, vocab & manifest to GitHub ([skip ci])."""
+        if not self.enabled:
+            return 0
+        corpus_dir = getattr(storage, "training_corpus_dir", None)
+        if corpus_dir is None or not corpus_dir.is_dir():
+            return 0
+        uploaded = 0
+        with _SYNC_LOCK:
+            for cf in sorted(corpus_dir.rglob("*")):
+                if not cf.is_file() or cf.stat().st_size > 5 * 1024 * 1024:
+                    continue
+                c_rel = cf.relative_to(corpus_dir).as_posix()
+                if self._upsert_file(
+                    f"training_corpus/{c_rel}",
+                    cf.read_bytes(),
+                    message=f"Methyl AI corpus cluster: {c_rel} [skip ci]",
+                ):
+                    uploaded += 1
+        return uploaded
+
     def sync_chat(self, storage: UserProjectStorage, user_id: str, chat_id: str) -> bool:
         """Push chat.json, attachments, and project files for (user_id, chat_id) to GitHub."""
         if not self.enabled:
@@ -221,17 +242,6 @@ class GitHubRepoSync:
                         tf.read_bytes(),
                         message=f"Methyl AI cluster train [{uid}]: {t_rel} [skip ci]",
                     )
-            corpus_dir = getattr(storage, "training_corpus_dir", None)
-            if corpus_dir is not None and corpus_dir.is_dir():
-                for cf in sorted(corpus_dir.rglob("*")):
-                    if not cf.is_file() or cf.stat().st_size > 5 * 1024 * 1024:
-                        continue
-                    c_rel = cf.relative_to(corpus_dir).as_posix()
-                    self._upsert_file(
-                        f"training_corpus/{c_rel}",
-                        cf.read_bytes(),
-                        message=f"Methyl AI corpus cluster: {c_rel} [skip ci]",
-                    )
             acc_path = storage.account_path(uid)
             if acc_path.is_file() and acc_path.stat().st_size <= 1 * 1024 * 1024:
                 self._upsert_file(
@@ -246,6 +256,7 @@ class GitHubRepoSync:
                     sch_path.read_bytes(),
                     message=f"Methyl schedules [{uid}]: schedules.json [skip ci]",
                 )
+        self.sync_training_corpus(storage)
         self.last_error = None
         return True
 
@@ -305,6 +316,7 @@ class GitHubRepoSync:
                 acc_path.read_bytes(),
                 message=f"Methyl account [{uid}]: account.json [skip ci]",
             )
+        self.sync_training_corpus(storage)
         self.last_error = None
         return True
 
@@ -334,6 +346,7 @@ class GitHubRepoSync:
                 sch_path.read_bytes(),
                 message=f"Methyl schedules [{uid}]: schedules.json [skip ci]",
             )
+        self.sync_training_corpus(storage)
         self.last_error = None
         return True
 

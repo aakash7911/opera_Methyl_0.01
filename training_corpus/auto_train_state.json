@@ -1,0 +1,51 @@
+{
+  "enabled": true,
+  "cycles_completed": 1,
+  "samples_added": 0,
+  "consolidated_turns": 0,
+  "used_prompts": [],
+  "last_run_at": "2026-12-16 15:22:59",
+  "last_cluster": "web_research_task",
+  "last_prompt": "kisi website se latest information nikalni ho to tum kaise laoge",
+  "last_teacher": "none:no_teacher_configured",
+  "last_error": "",
+  "total_corpus_samples": 60,
+  "total_clusters": 7,
+  "vocab_size": 195,
+  "cluster_counts": {
+    "greeting_casual": 31,
+    "coding_web_dev": 4,
+    "identity_memory": 4,
+    "image_vision_media": 5,
+    "general_dialogue": 6,
+    "phone_automation": 8,
+    "study_exam_qa": 2
+  },
+  "roadmap": {
+    "current_samples": 60,
+    "assumed_daily_samples": 144,
+    "stages": [
+      {
+        "stage": "basic_hinglish_chat",
+        "target_samples": 500,
+        "remaining_samples": 440,
+        "estimated_days_left": 3.1,
+        "description": "Rozmarra Hinglish chat, greetings & phone commands"
+      },
+      {
+        "stage": "balanced_multidomain_sft",
+        "target_samples": 3000,
+        "remaining_samples": 2940,
+        "estimated_days_left": 20.4,
+        "description": "Sabhi 8 clusters me achha SFT dataset + local recall"
+      },
+      {
+        "stage": "lora_finetune_ready",
+        "target_samples": 10000,
+        "remaining_samples": 9940,
+        "estimated_days_left": 69.0,
+        "description": "Chhote open-weight LLM (1.5B-3B Qwen/Gemma) ki real LoRA training ke liye full dataset"
+      }
+    ]
+  }
+}

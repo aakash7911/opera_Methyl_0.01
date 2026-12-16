@@ -1,0 +1,43 @@
+name: Methyl 24x7 Autonomous AI Self-Training
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auto_train_tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Wake Render and trigger live server auto-training tick
+        continue-on-error: true
+        run: |
+          curl -fsS --max-time 60 "https://opera-methyl-0-01.onrender.com/api/training/auto/tick" || true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run corpus consolidation and Gemini API curriculum distillation
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 auto_trainer.py --once
+
+      - name: Commit updated clustered training_corpus to GitHub ([skip ci])
+        run: |
+          git config user.name "methyl-auto-trainer[bot]"
+          git config user.email "methyl-auto-trainer@users.noreply.github.com"
+          git add training_corpus
+          if ! git diff --cached --quiet; then
+            git commit -m "Methyl 24x7 auto-train corpus update [skip ci]"
+            git pull --rebase origin main || true
+            git push origin main
+          fi
