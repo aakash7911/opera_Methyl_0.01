@@ -2,8 +2,8 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 23,
-  "samples_added": 71,
+  "cycles_completed": 24,
+  "samples_added": 72,
   "ai_generated_questions": 7,
   "consolidated_turns": 60,
   "used_prompts": [
@@ -17,22 +17,23 @@
     "複数のウェブサイトから最新の業界動向や技術仕様を調査する際、情報の鮮度や信頼性を効率よく見極めるコツを教えてください。",
     "kisi page par CAPTCHA aa jaye to tum kya karte ho",
     "internet se PDF file ya study notes link kaise dhundhte ho",
-    "Methyl, necesito un gestor de tareas y temporizador Pomodoro en línea de comandos (CLI) escrito en Python con persistencia en JSON y pruebas unitarias. Dame el código completo, detallado y listo para ejecutar organizado en varios archivos usando `FILE: ruta` y bloques de código."
+    "Methyl, necesito un gestor de tareas y temporizador Pomodoro en línea de comandos (CLI) escrito en Python con persistencia en JSON y pruebas unitarias. Dame el código completo, detallado y listo para ejecutar organizado en varios archivos usando `FILE: ruta` y bloques de código.",
+    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me"
   ],
-  "last_run_at": "2026-12-16 16:58:45",
+  "last_run_at": "2026-12-16 17:06:29",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
+  "last_language": "Bengali",
   "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-  "last_teacher": "consolidation_only",
-  "last_error": "Target crashed during response poll: Page.evaluate: Target crashed ",
-  "total_corpus_samples": 80,
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 82,
   "total_clusters": 10,
-  "vocab_size": 1839,
+  "vocab_size": 1904,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 9,
-    "identity_memory": 14,
+    "coding_web_dev": 10,
+    "identity_memory": 15,
     "image_vision_media": 4,
     "general_dialogue": 7,
     "phone_automation": 8,
@@ -43,11 +44,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 71,
+    "step": 72,
     "target_steps": 2000,
-    "progress_pct": 32.56,
-    "total_tokens_trained": 4409,
-    "vocab_size": 471,
+    "progress_pct": 32.32,
+    "total_tokens_trained": 4480,
+    "vocab_size": 475,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -56,13 +57,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.3657,
+    "current_loss": 1.411,
     "best_loss": 0.8758,
-    "perplexity": 3.92,
+    "perplexity": 4.1,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 9,
+      "coding_web_dev": 10,
       "identity_memory": 6,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -72,7 +73,7 @@
       "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 44,
+      "hinglish": 45,
       "english": 20,
       "hindi_devanagari": 3,
       "european_latin": 2,
@@ -80,13 +81,6 @@
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 47,
-        "loss": 6.2021,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 1.83
-      },
       {
         "step": 48,
         "loss": 6.204,
@@ -254,32 +248,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 32.56
+      },
+      {
+        "step": 72,
+        "loss": 1.411,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 32.32
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 80,
+    "current_samples": 82,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 420,
+        "remaining_samples": 418,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2920,
+        "remaining_samples": 2918,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9920,
+        "remaining_samples": 9918,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
