@@ -1,0 +1,23 @@
+{
+  "chat_id": "d8c4768a19",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl, an intelligent AI assistant founded",
+  "created_at": "2026-12-16 15:36:46",
+  "updated_at": "2026-12-16 15:37:31",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl, an intelligent AI assistant founded by Akash Raj with long-term memory, multilingual Hinglish/Hindi/English fluency, coding skills, and phone/web automation.\nTask: Create 1 brand-new training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Do NOT repeat: [kisi website se latest information nikalni ho to tum kaise l; \u0905\u0932\u0917-\u0905\u0932\u0917 \u0935\u0947\u092c\u0938\u093e\u0907\u091f\u094b\u0902 \u0938\u0947 \u0938\u0939\u0940 \u0914\u0930 \u092d\u0930\u094b\u0938\u0947\u092e\u0902\u0926 \u091c\u093e\u0928\u0915\u093e\u0930\u0940 \u0907\u0915\u091f\u094d\u0920\u093e \u0915\u0930\u0928\u0947 \u0915\u0947 ].\nOutput STRICTLY in this exact format:\nQUESTION: <user question here>\nANSWER: <Methyl's full detailed answer here>",
+      "timestamp": "2026-12-16 15:37:31",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo verificar si la informaci\u00f3n de un art\u00edculo o p\u00e1gina web es confiable antes de usarla para una investigaci\u00f3n?\nANSWER: Para comprobar si una fuente web es confiable, conviene revisar varios puntos clave antes de citarla o tomar decisiones a partir de ella.\n\n- Autor\u00eda y credenciales: Verifica qui\u00e9n escribi\u00f3 el contenido y si cuenta con experiencia o respaldo en el tema. Las p\u00e1ginas sin autor ni organizaci\u00f3n responsable suelen ser menos fiables.\n\n- Fecha de publicaci\u00f3n y actualizaci\u00f3n: Revisa cu\u00e1ndo se public\u00f3 o actualiz\u00f3 el art\u00edculo. En temas de tecnolog\u00eda, salud, leyes o noticias, los datos antiguos pueden resultar enga\u00f1osos.\n\n- Evidencia y fuentes citadas: Comprueba si el texto enlaza a estudios, datos oficiales, documentaci\u00f3n original o fuentes primarias, en lugar de repetir afirmaciones sin respaldo.\n\n- Prop\u00f3sito del sitio y posibles sesgos: Observa si la p\u00e1gina busca informar, vender un producto, promocionar una postura pol\u00edtica o generar clics mediante titulares sensacionalistas.\n\n- Contraste entre fuentes: Compara el dato con al menos dos o tres sitios independientes y reconocidos en el \u00e1rea. Si solo aparece en un lugar dudoso o en redes sin confirmaci\u00f3n, tr\u00e1talo con cautela.\n\nUn buen h\u00e1bito es guardar los enlaces y notas clave de las fuentes verificadas para poder revisarlas despu\u00e9s y mantener tu investigaci\u00f3n ordenada y precisa.",
+      "timestamp": "2026-12-16 15:37:31",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
