@@ -1,0 +1,23 @@
+{
+  "chat_id": "e7d7dab804",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-16 17:06:24",
+  "updated_at": "2026-12-16 17:09:18",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: internet se PDF file ya study notes link kaise dhundhte ho",
+      "timestamp": "2026-12-16 17:09:18",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Internet se PDF files ya study notes ke direct links aasani se dhundhne ke liye aap kuch smart search tricks aur platforms ka use kar sakte hain. Niche clean aur practical tareeke diye gaye hain:\n\n1. Search Engine Operators Ka Use Karein\n\n- `filetype:pdf` operator sabse kaam ka hai. Google ya kisi bhi search engine par apne topic ke saath `filetype:pdf` likhein.\n\n- Example: `operating system notes filetype:pdf` ya `class 12 physics chapter 3 notes filetype:pdf`.\n\n- Kisi specific site ke andar PDF dhundhne ke liye `site:` ke saath jod kar likhein, jaise: `site:edu data structures pdf` ya `site:iitk.ac.in signals and systems pdf`.\n\n- Exact phrase ke liye quotes `\" \"` lagayein, jaise: `\"machine learning lecture notes\" filetype:pdf`.\n\n1. Academic Aur Open Study Platforms Dekhein\n\n- University course pages aur open lecture repositories par aksar clean PDFs aur handouts milte hain.\n\n- OpenStax, MIT OpenCourseWare, NPTEL, aur archive.org jaise platforms par textbooks, slides, aur reference notes aasani se mil jaate hain.\n\n- GitHub par bhi kai developers aur students topic-wise study guides, cheat sheets, aur PDF collections share karte hain (`github topic notes pdf` search karke dekhein).\n\n1. Search Results Ko Filter Aur Verify Karein\n\n- Link kholne se pehle URL dekhein ki woh trusted source ka hai ya kisi random spam page ka.\n\n- Agar koi link direct PDF ke bajay preview ya viewer page kholta hai, toh browser mein download option ya direct document URL check karein.\n\n- Purane notes ya outdated syllabus se bachne ke liye year ya edition keyword bhi add karein, jaise `2025` ya `2026` ya `latest edition`.\n\n1. Apne Notes Ko Organized Rakhein\n\n- Kaam ke PDFs milne ke baad unka topic aur subject ke hisaab se clear naam rakhein taaki baad mein revision ke waqt turant mil jayein.\n\n- Copyright aur academic rules ka dhyaan rakhein aur sirf lawful, open, ya authorized study materials ka istemal karein.\n\nAgar aap chahein toh main kisi specific subject ya topic ke liye exact search queries bhi bana sakta hoon.",
+      "timestamp": "2026-12-16 17:09:18",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
