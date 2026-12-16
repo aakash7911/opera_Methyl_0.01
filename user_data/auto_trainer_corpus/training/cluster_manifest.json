@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-16 17:07:45",
-  "total_samples": 11,
-  "total_clusters": 2,
-  "vocab_size": 651,
+  "updated_at": "2026-12-16 17:09:19",
+  "total_samples": 12,
+  "total_clusters": 3,
+  "vocab_size": 717,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -55,6 +55,29 @@
       ],
       "avg_quality": 1.0,
       "updated_at": "2026-12-16 16:15:49"
+    },
+    "study_exam_qa": {
+      "shard": "clusters/study_exam_qa.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "ai",
+        "akash",
+        "answer",
+        "asked",
+        "by",
+        "clear",
+        "cluster",
+        "clutter",
+        "dhundhte",
+        "english",
+        "file",
+        "founded"
+      ],
+      "avg_quality": 0.953,
+      "updated_at": "2026-12-16 17:09:19"
     }
   },
   "dedup_hashes": [
@@ -68,6 +91,7 @@
     "d765d2f2f35c85d0247e2ee5",
     "47837f5b9bdbf4b1adbdb78f",
     "c05d128ae17f64379f5fce7e",
-    "140e59955930d8965a48a6cb"
+    "140e59955930d8965a48a6cb",
+    "cb13792bfa168da6a1c367e6"
   ]
 }
