@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 11,
+  "cycles_completed": 12,
   "samples_added": 64,
   "ai_generated_questions": 3,
   "consolidated_turns": 60,
@@ -12,13 +12,13 @@
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।"
   ],
-  "last_run_at": "2026-12-16 23:17:00",
+  "last_run_at": "2026-12-16 23:17:39",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
+  "last_language": "English",
   "last_prompt": "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 65,
+  "total_corpus_samples": 66,
   "total_clusters": 10,
   "vocab_size": 740,
   "cluster_counts": {
@@ -30,7 +30,7 @@
     "general_dialogue": 6,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 2,
+    "detailed_code_gen": 3,
     "web_research_task": 1
   },
   "llm_progress": {
@@ -250,27 +250,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 65,
+    "current_samples": 66,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 435,
+        "remaining_samples": 434,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2935,
+        "remaining_samples": 2934,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9935,
+        "remaining_samples": 9934,
         "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
