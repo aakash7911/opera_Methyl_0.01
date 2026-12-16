@@ -210,6 +210,28 @@ class GitHubRepoSync:
                     tb_path.read_bytes(),
                     message=f"Methyl token brain [{uid}]: token_brain.json [skip ci]",
                 )
+            train_dir = storage.training_dir(uid)
+            if train_dir.is_dir():
+                for tf in sorted(train_dir.rglob("*")):
+                    if not tf.is_file() or tf.stat().st_size > 5 * 1024 * 1024:
+                        continue
+                    t_rel = tf.relative_to(train_dir).as_posix()
+                    self._upsert_file(
+                        f"user_data/{uid}/training/{t_rel}",
+                        tf.read_bytes(),
+                        message=f"Methyl AI cluster train [{uid}]: {t_rel} [skip ci]",
+                    )
+            corpus_dir = getattr(storage, "training_corpus_dir", None)
+            if corpus_dir is not None and corpus_dir.is_dir():
+                for cf in sorted(corpus_dir.rglob("*")):
+                    if not cf.is_file() or cf.stat().st_size > 5 * 1024 * 1024:
+                        continue
+                    c_rel = cf.relative_to(corpus_dir).as_posix()
+                    self._upsert_file(
+                        f"training_corpus/{c_rel}",
+                        cf.read_bytes(),
+                        message=f"Methyl AI corpus cluster: {c_rel} [skip ci]",
+                    )
             acc_path = storage.account_path(uid)
             if acc_path.is_file() and acc_path.stat().st_size <= 1 * 1024 * 1024:
                 self._upsert_file(

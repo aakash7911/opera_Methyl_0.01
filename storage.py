@@ -13,7 +13,7 @@ from code_utils import resolve_safe_path, summarize_code_file
 from config import BASE_DIR
 from document_utils import classify_attachment, extract_document_text, guess_mime_type
 from image_editor import inspect_image
-from token_brain import TokenBrain
+from token_brain import TokenBrain, append_sft_training_artifacts
 
 
 USER_DATA_ROOT = BASE_DIR / "user_data"
@@ -39,12 +39,21 @@ def now_iso() -> str:
 class UserProjectStorage:
     """Stores each user's conversations (with timestamps) and unified project files."""
 
-    def __init__(self, root: Path | None = None) -> None:
+    def __init__(self, root: Path | None = None, training_corpus_root: Path | None = None) -> None:
         self.root = root or USER_DATA_ROOT
+        if training_corpus_root is not None:
+            self.training_corpus_dir = training_corpus_root
+        elif root is None:
+            self.training_corpus_dir = BASE_DIR / "training_corpus"
+        else:
+            self.training_corpus_dir = self.root / "_training_corpus"
 
     def user_dir(self, user_id: str) -> Path:
         uid = sanitize_id(user_id, "default")
         return self.root / uid
+
+    def training_dir(self, user_id: str) -> Path:
+        return self.user_dir(user_id) / "training"
 
     def token_brain_path(self, user_id: str) -> Path:
         return self.user_dir(user_id) / "token_brain.json"
@@ -81,14 +90,42 @@ class UserProjectStorage:
             return payload
 
     def learn_tokens(self, user_id: str, prompt_text: str, reply_text: str) -> dict:
-        """Tokenize prompt & reply word-by-word and persist per-token links in token_brain.json."""
-        tb_path = self.token_brain_path(user_id)
+        """Tokenize, cluster, export ChatML SFT shards + tokenizer vocab, and persist token_brain.json."""
+        uid = sanitize_id(user_id, "default")
+        tb_path = self.token_brain_path(uid)
         with _STORE_LOCK:
             brain = TokenBrain.load(tb_path)
             stats = brain.learn(prompt_text, reply_text)
             if stats.get("learned_prompt_tokens", 0) > 0:
+                sample = brain.build_sft_sample(prompt_text, reply_text)
+                if sample is not None:
+                    append_sft_training_artifacts(
+                        self.training_dir(uid),
+                        sample,
+                        brain,
+                        anonymize=False,
+                        user_id=uid,
+                    )
+                    append_sft_training_artifacts(
+                        self.training_corpus_dir,
+                        sample,
+                        brain,
+                        anonymize=True,
+                    )
                 brain.save(tb_path)
             return stats
+
+    def get_training_manifest(self, user_id: str | None = None) -> dict:
+        """Return AI training cluster manifest (per-user or global clustered corpus)."""
+        base = self.training_dir(user_id) if user_id else self.training_corpus_dir
+        manifest_path = base / "cluster_manifest.json"
+        if not manifest_path.is_file():
+            return {"schema": "methyl-sft-cluster-v2", "total_samples": 0, "total_clusters": 0, "clusters": {}}
+        try:
+            data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {"total_samples": 0, "clusters": {}}
+        except Exception:
+            return {"total_samples": 0, "clusters": {}}
 
     def recall_tokens(self, user_id: str, prompt_text: str) -> dict:
         """Recall matching word-level token links and composed draft for prompt_text."""

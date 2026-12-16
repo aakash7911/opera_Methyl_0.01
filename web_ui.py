@@ -3164,6 +3164,16 @@ def list_user_chats(user_id: str = Query("default")) -> dict:
     }
 
 
+@app.get("/api/training/clusters")
+def get_training_clusters(user_id: str = Query("")) -> dict:
+    """Return clustered AI training manifest (per-user if user_id provided, else global corpus)."""
+    uid = sanitize_id(user_id, "") if user_id.strip() else ""
+    if uid:
+        _ensure_user_restored_once(uid)
+    manifest = STORAGE.get_training_manifest(uid or None)
+    return {"user_id": uid or "global", **manifest}
+
+
 @app.get("/api/chats/{chat_id}")
 def get_user_chat(chat_id: str, user_id: str = Query("default")) -> dict:
     uid = sanitize_id(user_id, "default")

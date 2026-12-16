@@ -314,6 +314,74 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             self.assertEqual(restored_count, 1)
             self.assertTrue(tb_path.is_file())
 
+    def test_ai_training_clusters_vocab_and_sft_jsonl_sync(self) -> None:
+        import json
+        from github_sync import GitHubRepoSync
+        from token_brain import SPECIAL_TOKENS, TokenBrain
+
+        with tempfile.TemporaryDirectory() as tmp:
+            storage = UserProjectStorage(Path(tmp))
+            chat_id = storage.create_chat("trainer", title="Cluster test")["chat_id"]
+
+            # Three distinct semantic domains + 1 duplicate + 1 error stub (must be filtered out)
+            storage.learn_tokens("trainer", "kese ho bhai", "Main mast hun bhai aap batao!")
+            storage.learn_tokens("trainer", "html css webpage code fixed karo", "Yahan clean HTML CSS code hai.")
+            storage.learn_tokens("trainer", "kal 1st sem web paper exam notes do", "1st sem exam ke notes aur MCQ ye rahe.")
+            storage.learn_tokens("trainer", "kese ho bhai", "Main mast hun bhai aap batao!")  # duplicate
+            storage.learn_tokens("trainer", "hello", "Sorry, error aaya: Target crashed")  # transient error
+
+            tdir = storage.training_dir("trainer")
+            manifest = storage.get_training_manifest("trainer")
+            self.assertEqual(manifest["schema"], "methyl-sft-cluster-v2")
+            self.assertEqual(manifest["format"], "chatml-jsonl")
+            self.assertEqual(manifest["total_samples"], 3)  # deduped + error filtered
+            self.assertIn("greeting_casual", manifest["clusters"])
+            self.assertIn("coding_web_dev", manifest["clusters"])
+            self.assertIn("study_exam_qa", manifest["clusters"])
+
+            vocab = json.loads((tdir / "tokenizer_vocab.json").read_text(encoding="utf-8"))
+            for tok, tid in SPECIAL_TOKENS.items():
+                self.assertEqual(vocab["token_to_id"][tok], tid)
+            self.assertIn("html", vocab["token_to_id"])
+
+            sft_lines = (tdir / "sft_dataset.jsonl").read_text(encoding="utf-8").strip().splitlines()
+            self.assertEqual(len(sft_lines), 3)
+            first_rec = json.loads(sft_lines[0])
+            self.assertEqual(first_rec["messages"][0]["role"], "system")
+            self.assertEqual(first_rec["input_ids"][0], SPECIAL_TOKENS["<bos>"])
+            self.assertEqual(first_rec["completion_ids"][-1], SPECIAL_TOKENS["<eos>"])
+
+            # Verify cluster-scoped recall returns matching cluster + reply tokens
+            brain = TokenBrain.load(storage.token_brain_path("trainer"))
+            rec_greet = brain.recall_and_compose("kese ho bhai")
+            self.assertEqual(rec_greet["cluster"], "greeting_casual")
+            self.assertIn("mast", rec_greet["composed_reply"].lower())
+
+            # Verify anonymized global training_corpus exists without user_id
+            corpus_lines = (storage.training_corpus_dir / "clusters" / "coding_web_dev.jsonl").read_text(
+                encoding="utf-8"
+            ).strip().splitlines()
+            self.assertEqual(len(corpus_lines), 1)
+            self.assertNotIn("user_id", json.loads(corpus_lines[0]))
+
+            # Verify GitHub sync pushes clustered SFT files & corpus with [skip ci]
+            syncer = GitHubRepoSync(token="fake-token", repo="owner/repo")
+            uploaded: list[tuple[str, str]] = []
+
+            def fake_upsert(repo_rel_path: str, content_bytes: bytes, message: str) -> bool:
+                uploaded.append((repo_rel_path, message))
+                return True
+
+            syncer._upsert_file = fake_upsert  # type: ignore[method-assign]
+            self.assertTrue(syncer.sync_chat(storage, "trainer", chat_id))
+            paths = {p for p, _ in uploaded}
+            self.assertIn("user_data/trainer/training/cluster_manifest.json", paths)
+            self.assertIn("user_data/trainer/training/sft_dataset.jsonl", paths)
+            self.assertIn("user_data/trainer/training/clusters/coding_web_dev.jsonl", paths)
+            self.assertIn("training_corpus/clusters/coding_web_dev.jsonl", paths)
+            self.assertIn("training_corpus/cluster_manifest.json", paths)
+            self.assertTrue(all("[skip ci]" in msg for _, msg in uploaded))
+
 
 if __name__ == "__main__":
     unittest.main()
