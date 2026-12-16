@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "numpy",
-  "step": 63,
+  "step": 64,
   "target_steps": 2000,
-  "progress_pct": 2.23,
-  "total_tokens_trained": 3851,
-  "vocab_size": 445,
+  "progress_pct": 2.08,
+  "total_tokens_trained": 3922,
+  "vocab_size": 449,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,13 +14,13 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 6.2207,
+  "current_loss": 6.2625,
   "best_loss": 6.1802,
-  "perplexity": 503.06,
+  "perplexity": 524.53,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 1,
-    "coding_web_dev": 5,
+    "coding_web_dev": 6,
     "identity_memory": 5,
     "image_vision_media": 4,
     "general_dialogue": 6,
@@ -32,17 +32,10 @@
   "languages_trained": {
     "hinglish": 40,
     "english": 20,
-    "hindi_devanagari": 2,
+    "hindi_devanagari": 3,
     "european_latin": 1
   },
   "loss_history": [
-    {
-      "step": 39,
-      "loss": 6.2115,
-      "cluster": "general_dialogue",
-      "language": "hinglish",
-      "progress_pct": 1.51
-    },
     {
       "step": 40,
       "loss": 6.2077,
@@ -210,9 +203,16 @@
       "cluster": "web_research_task",
       "language": "european_latin",
       "progress_pct": 2.23
+    },
+    {
+      "step": 64,
+      "loss": 6.2625,
+      "cluster": "coding_web_dev",
+      "language": "hindi_devanagari",
+      "progress_pct": 2.08
     }
   ],
-  "updated_at": "2026-12-16 15:38:04",
+  "updated_at": "2026-12-16 15:57:45",
   "tokenizer": {
     "special_tokens": [
       "<pad>",
@@ -226,7 +226,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 445,
+    "vocab_size": 449,
     "merges": [
       [
         110,
@@ -1127,6 +1127,26 @@
         111,
         114,
         444
+      ],
+      [
+        233,
+        175,
+        445
+      ],
+      [
+        41,
+        445,
+        446
+      ],
+      [
+        233,
+        176,
+        447
+      ],
+      [
+        445,
+        199,
+        448
       ]
     ]
   }
