@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 8,
+  "cycles_completed": 9,
   "samples_added": 65,
   "ai_generated_questions": 4,
   "consolidated_turns": 60,
@@ -13,12 +13,12 @@
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
     "பைத்தானில் (Python) ஒரு சிறிய கমান்ட்-லைன் (CLI) செலவு மற்றும் வருமான மேலாளர் செயலியை உருவாக்க முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) குறியீட்டைத் தர முடியுமா? JSON கோப்பில் தரவுகளைச் சேமிக்கவும், மொத்த இருப்பு மற்றும் பரிவர்த்தனைப் பட்டியலைக் காட்டவும் வசதி இருக்க வேண்டும்."
   ],
-  "last_run_at": "2026-12-16 16:11:05",
+  "last_run_at": "2026-12-16 16:14:03",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "பைத்தானில் (Python) ஒரு சிறிய கমান்ட்-லைன் (CLI) செலவு மற்றும் வருமான மேலாளர் செயலியை உருவாக்க முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) குறியீட்டைத் தர முடியுமா? JSON கோப்பில் தரவுகளைச் சேமிக்கவும், மொத்த இருப்பு மற்றும் பரிவர்த்தனைப் பட்டியலைக் காட்டவும் வசதி இருக்க வேண்டும்.",
-  "last_teacher": "browser_teacher",
-  "last_error": "",
+  "last_language": "Japanese",
+  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
+  "last_teacher": "consolidation_only",
+  "last_error": "Render workflow job poll timeout",
   "total_corpus_samples": 65,
   "total_clusters": 10,
   "vocab_size": 1542,
@@ -36,12 +36,12 @@
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "pure_python",
-    "step": 65,
+    "backend": "numpy",
+    "step": 64,
     "target_steps": 2000,
-    "progress_pct": 33.65,
-    "total_tokens_trained": 3993,
-    "vocab_size": 453,
+    "progress_pct": 2.08,
+    "total_tokens_trained": 3922,
+    "vocab_size": 449,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -50,13 +50,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.1586,
-    "best_loss": 1.1586,
-    "perplexity": 3.19,
+    "current_loss": 6.2625,
+    "best_loss": 6.1802,
+    "perplexity": 524.53,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
-      "coding_web_dev": 7,
+      "coding_web_dev": 6,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 6,
@@ -69,10 +69,16 @@
       "hinglish": 40,
       "english": 20,
       "hindi_devanagari": 3,
-      "european_latin": 1,
-      "bengali": 1
+      "european_latin": 1
     },
     "loss_history": [
+      {
+        "step": 40,
+        "loss": 6.2077,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 1.56
+      },
       {
         "step": 41,
         "loss": 6.2232,
@@ -240,13 +246,6 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 2.08
-      },
-      {
-        "step": 65,
-        "loss": 1.1586,
-        "cluster": "coding_web_dev",
-        "language": "bengali",
-        "progress_pct": 33.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
