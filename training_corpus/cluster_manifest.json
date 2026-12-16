@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-16 23:32:57",
-  "total_samples": 73,
+  "updated_at": "2026-12-16 23:40:10",
+  "total_samples": 74,
   "total_clusters": 10,
-  "vocab_size": 1928,
+  "vocab_size": 2025,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -83,10 +83,11 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 7,
+      "samples": 8,
       "languages": {
         "hinglish": 4,
-        "hindi_devanagari": 3
+        "hindi_devanagari": 3,
+        "cjk_japanese": 1
       },
       "top_tokens": [
         "kiya",
@@ -100,10 +101,10 @@
         "mena",
         "platfform",
         "policy",
-        "tum"
+        "pythonを使って毎日の天気予報を自動で取得し"
       ],
-      "avg_quality": 0.978,
-      "updated_at": "2026-12-16 23:27:58"
+      "avg_quality": 0.981,
+      "updated_at": "2026-12-16 23:40:10"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -322,6 +323,7 @@
     "a14372bcd931d543144faf60",
     "c4884e77ef0d3d166029cad9",
     "91a76a4ae67ceb9e52057346",
-    "d3eaa53812d6ebed0b5142a6"
+    "d3eaa53812d6ebed0b5142a6",
+    "8b34d9597856951e0a15c8d8"
   ]
 }
