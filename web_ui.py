@@ -3217,6 +3217,21 @@ def tick_auto_training(allow_browser: int = Query(1)) -> dict:
     return AUTO_TRAINER.run_cycle(allow_browser=bool(allow_browser), sync_github=True, force_browser=bool(allow_browser))
 
 
+@app.post("/api/training/auto/reset-zero")
+def reset_auto_training_to_zero() -> dict:
+    """Reset the standalone LLM checkpoint and training corpus back to 0% while keeping user chats."""
+    return AUTO_TRAINER.reset_from_zero()
+
+
+@app.get("/api/training/llm/progress")
+def get_llm_training_progress() -> dict:
+    """Return 0% -> 100% neural LLM checkpoint progress, loss curve, vocab merges & clusters."""
+    from methyl_llm import MethylTransformerLLM
+
+    llm = MethylTransformerLLM.load_checkpoint(STORAGE.training_corpus_dir)
+    return llm.progress_summary()
+
+
 @app.get("/api/chats/{chat_id}")
 def get_user_chat(chat_id: str, user_id: str = Query("default")) -> dict:
     uid = sanitize_id(user_id, "default")

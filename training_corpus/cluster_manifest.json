@@ -1,90 +1,130 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-16 15:09:37",
-  "total_samples": 60,
-  "total_clusters": 7,
-  "vocab_size": 195,
+  "updated_at": "2026-12-16 15:30:47",
+  "total_samples": 62,
+  "total_clusters": 9,
+  "vocab_size": 1322,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "greeting_casual": {
       "shard": "clusters/greeting_casual.jsonl",
-      "samples": 31,
+      "samples": 30,
       "languages": {
-        "hinglish": 16,
+        "hinglish": 15,
         "english": 15
       },
       "top_tokens": [
-        "hii",
         "hello",
+        "nhi",
+        "hii",
+        "aa",
+        "btao",
+        "h",
         "hi",
         "ho",
+        "kam",
         "kese",
-        "tum"
+        "kiya",
+        "koi"
       ],
-      "avg_quality": 0.93,
-      "updated_at": "2026-12-16 15:09:37"
+      "avg_quality": 0.936,
+      "updated_at": "2026-12-16 15:28:44"
+    },
+    "multilingual_all": {
+      "shard": "clusters/multilingual_all.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "yarr",
+        "1",
+        "2",
+        "ati",
+        "bach",
+        "hindi",
+        "mai",
+        "muje",
+        "nhi",
+        "tamil",
+        "usko"
+      ],
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-16 15:28:43"
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 4,
+      "samples": 5,
       "languages": {
-        "hinglish": 3,
+        "hinglish": 4,
         "english": 1
       },
       "top_tokens": [
         "aa",
-        "ise",
-        "muje",
+        "do",
         "nhi",
-        "rh",
-        "smj",
-        "smjao"
+        "yad",
+        "ane",
+        "bhi",
+        "english",
+        "ho",
+        "information",
+        "inka",
+        "ise",
+        "jisse"
       ],
-      "avg_quality": 0.964,
-      "updated_at": "2026-12-16 15:09:37"
+      "avg_quality": 0.976,
+      "updated_at": "2026-12-16 15:29:27"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 4,
+      "samples": 5,
       "languages": {
-        "hinglish": 4
+        "hinglish": 4,
+        "hindi_devanagari": 1
       },
       "top_tokens": [
         "kiya",
-        "acha",
-        "mena",
         "name",
+        "अलग",
+        "के",
+        "acha",
+        "ho",
+        "hosted",
+        "mena",
+        "platfform",
         "policy",
+        "tum",
         "tumhari"
       ],
-      "avg_quality": 0.97,
-      "updated_at": "2026-12-16 15:09:37"
+      "avg_quality": 0.974,
+      "updated_at": "2026-12-16 15:30:47"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 5,
+      "samples": 4,
       "languages": {
         "english": 1,
-        "hinglish": 4
+        "hinglish": 3
       },
       "top_tokens": [
-        "y",
-        "x",
-        "b",
-        "point",
-        "2",
-        "2d",
-        "aa",
-        "bhi",
-        "continuity",
-        "direction",
-        "f",
-        "functionstheorylimit"
+        "ek",
+        "ho",
+        "image",
+        "banao",
+        "betha",
+        "bola",
+        "boy",
+        "breanch",
+        "city",
+        "cosmic",
+        "creat",
+        "cyberpunk"
       ],
-      "avg_quality": 0.948,
-      "updated_at": "2026-12-16 15:09:36"
+      "avg_quality": 0.984,
+      "updated_at": "2026-12-16 15:28:43"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -108,8 +148,8 @@
         "dx",
         "int"
       ],
-      "avg_quality": 0.873,
-      "updated_at": "2026-12-16 15:09:37"
+      "avg_quality": 0.896,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
@@ -118,19 +158,21 @@
         "hinglish": 8
       },
       "top_tokens": [
-        "open",
-        "watsapp",
-        "do",
-        "hello",
-        "kra",
-        "kuch",
-        "mdat",
+        "ho",
         "meri",
-        "nhi",
-        "setting"
+        "seting",
+        "9pn",
+        "agar",
+        "alarm",
+        "chahiye",
+        "do",
+        "gyi",
+        "gyii",
+        "hang",
+        "hello"
       ],
-      "avg_quality": 0.771,
-      "updated_at": "2026-12-16 15:09:37"
+      "avg_quality": 0.941,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
@@ -144,14 +186,38 @@
         "college",
         "ek",
         "gyi",
+        "h",
         "kuch",
         "ladki",
         "nhi",
         "pasand",
         "yarr"
       ],
-      "avg_quality": 0.979,
-      "updated_at": "2026-12-16 15:09:37"
+      "avg_quality": 0.947,
+      "updated_at": "2026-12-16 15:28:44"
+    },
+    "detailed_code_gen": {
+      "shard": "clusters/detailed_code_gen.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "y",
+        "x",
+        "b",
+        "point",
+        "2",
+        "2d",
+        "aa",
+        "bhi",
+        "continuity",
+        "direction",
+        "f",
+        "functionstheorylimit"
+      ],
+      "avg_quality": 0.948,
+      "updated_at": "2026-12-16 15:28:44"
     }
   },
   "dedup_hashes": [
@@ -161,7 +227,7 @@
     "32eb1564654f9827e8a287b7",
     "74ad261f120ee5a1b9f5b378",
     "49f365a7f03b71f7db4720ba",
-    "d2c455dc2e17fa456b1d5e78",
+    "56884f1a4c6cc1a482d60438",
     "98cdae5be2ae54f4b8ef49b5",
     "d356ec25dec6b4c2a4c1375d",
     "70b269934b3d45dfbc5bad33",
@@ -198,7 +264,7 @@
     "d8bfa62afc10dae43a901c5e",
     "d0af3fa74f00bdb352b2cd65",
     "e29fea958bafd26a21ef28e3",
-    "d092816e8fd71b650cbf6ab3",
+    "6f0ead1eddebb57230988c78",
     "ff4b4c6646cdbcee43da4299",
     "dcf8844626025b9a75e17e49",
     "367862cb0b11a96064295a33",
@@ -214,6 +280,8 @@
     "4b559ea8380dba11c98f9814",
     "ec3d2a4e9c5d4a1d733838ac",
     "59e4975484e2ce8758f057c1",
-    "62253d089f6fa27b594502d1"
+    "62253d089f6fa27b594502d1",
+    "bf80d5edf18a8bce8c7f87f8",
+    "858150aeba57e30955c2db64"
   ]
 }

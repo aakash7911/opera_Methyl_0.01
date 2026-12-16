@@ -308,6 +308,50 @@ CLUSTER_KEYWORDS: dict[str, frozenset[str]] = {
             "fetch",
         }
     ),
+    "multilingual_all": frozenset(
+        {
+            "hindi",
+            "english",
+            "translate",
+            "translation",
+            "anuvad",
+            "bhasha",
+            "bhasa",
+            "language",
+            "spanish",
+            "french",
+            "bengali",
+            "tamil",
+            "marathi",
+            "urdu",
+            "arabic",
+            "japanese",
+            "german",
+            "gujarati",
+            "punjabi",
+        }
+    ),
+    "detailed_code_gen": frozenset(
+        {
+            "complete",
+            "full",
+            "detailed",
+            "detail",
+            "diitelsh",
+            "production",
+            "architecture",
+            "fullstack",
+            "ecommerce",
+            "portfolio",
+            "chatbot",
+            "authentication",
+            "crud",
+            "kotlin",
+            "android",
+            "fastapi",
+            "typescript",
+        }
+    ),
 }
 
 
@@ -351,10 +395,21 @@ def _now_iso() -> str:
 
 
 def detect_language_tag(text: str, tokens: list[str] | None = None) -> str:
-    """Identify dataset language shard: hindi_devanagari, hinglish, or english."""
-    if DEVANAGARI_RE.search(text or ""):
+    """Identify dataset language shard across Hindi, Hinglish, regional, world scripts, and English."""
+    txt = text or ""
+    if DEVANAGARI_RE.search(txt):
         return "hindi_devanagari"
-    toks = tokens if tokens is not None else tokenize_text(text, max_tokens=48)
+    if re.search(r"[\u0980-\u09ff]", txt):
+        return "bengali"
+    if re.search(r"[\u0b80-\u0bff\u0c00-\u0c7f\u0c80-\u0cff\u0d00-\u0d7f]", txt):
+        return "indic_regional"
+    if re.search(r"[\u0600-\u06ff]", txt):
+        return "arabic_urdu"
+    if re.search(r"[\u3040-\u30ff\u4e00-\u9fff]", txt):
+        return "cjk_japanese"
+    if re.search(r"[áéíóúñçüößàèù]", txt.lower()):
+        return "european_latin"
+    toks = tokens if tokens is not None else tokenize_text(txt, max_tokens=48)
     if any(t in _HINGLISH_MARKERS for t in toks):
         return "hinglish"
     return "english"
@@ -366,6 +421,9 @@ def classify_training_turn(prompt_text: str, reply_text: str = "") -> dict[str, 
     r_prose = _extract_prose_for_learning(reply_text)
     p_tokens = tokenize_text(p_prose, max_tokens=48)
     r_tokens = tokenize_text(r_prose, max_tokens=48)
+    has_code_blocks = "```" in (reply_text or "") or "FILE:" in (reply_text or "")
+    if not r_tokens and has_code_blocks:
+        r_tokens = tokenize_text(re.sub(r"```|FILE:", " ", reply_text or ""), max_tokens=48)
 
     combined_set = set(p_tokens) | set(r_tokens[:24])
     best_cluster = "general_dialogue"
@@ -378,10 +436,8 @@ def classify_training_turn(prompt_text: str, reply_text: str = "") -> dict[str, 
             best_hits = score
             best_cluster = cid
 
-    if best_cluster == "general_dialogue" and combined_set:
-        # Check if reply had code fences even though prose omitted keywords
-        if "```" in (reply_text or "") or "FILE:" in (reply_text or ""):
-            best_cluster = "coding_web_dev"
+    if best_cluster == "general_dialogue" and combined_set and has_code_blocks:
+        best_cluster = "coding_web_dev"
 
     anchor_tok = next((t for t in p_tokens if t not in _COMMON_STOP_TOKENS and len(t) >= 3), "")
     subcluster = f"{best_cluster}/{anchor_tok[:20]}" if anchor_tok else best_cluster
@@ -391,12 +447,12 @@ def classify_training_turn(prompt_text: str, reply_text: str = "") -> dict[str, 
     is_error_stub = any(err in low_all for err in _ERROR_STUB_MARKERS)
 
     # Quality heuristic (0.0 .. 1.0) mirroring pre-training/SFT curation filtering
-    if not p_tokens or not r_tokens or has_sensitive or is_error_stub:
+    if not p_tokens or (not r_tokens and not has_code_blocks) or has_sensitive or is_error_stub:
         quality = 0.0
     else:
-        len_score = min(1.0, len(r_tokens) / 14.0)
-        diversity = len(set(r_tokens)) / max(1, len(r_tokens))
-        has_code = 0.15 if "```" in (reply_text or "") else 0.0
+        len_score = min(1.0, max(len(r_tokens), 12 if has_code_blocks else 0) / 14.0)
+        diversity = len(set(r_tokens)) / max(1, len(r_tokens)) if r_tokens else 0.7
+        has_code = 0.2 if has_code_blocks else 0.0
         quality = round(min(1.0, 0.35 + 0.4 * len_score + 0.25 * diversity + has_code), 3)
 
     lang = detect_language_tag(f"{p_prose} {r_prose}", p_tokens + r_tokens)
@@ -570,12 +626,14 @@ class TokenBrain:
         if not meta["is_trainable"]:
             return None
         p_tokens = tokenize_text(prompt_text, max_tokens=64)
-        r_tokens = tokenize_text(reply_text, max_tokens=128)
+        r_tokens = tokenize_text(reply_text, max_tokens=160)
+        if not r_tokens and ("```" in (reply_text or "") or "FILE:" in (reply_text or "")):
+            r_tokens = tokenize_text(re.sub(r"```|FILE:", " ", reply_text or ""), max_tokens=160)
         if not p_tokens or not r_tokens:
             return None
 
-        clean_p = (prompt_text or "").strip()[:2000]
-        clean_r = (reply_text or "").strip()[:6000]
+        clean_p = (prompt_text or "").strip()[:2500]
+        clean_r = (reply_text or "").strip()[:12000]
         digest = _sample_hash(meta["cluster"], clean_p, clean_r)
 
         return {

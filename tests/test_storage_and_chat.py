@@ -424,6 +424,47 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             self.assertEqual(roadmap["stages"][0]["estimated_days_left"], 0.0)
             self.assertGreater(roadmap["stages"][1]["estimated_days_left"], 0.0)
 
+    def test_methyl_transformer_llm_trains_from_zero_and_reduces_loss(self) -> None:
+        from auto_trainer import AutonomousTrainer
+        from methyl_llm import MethylTransformerLLM
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tpath = Path(tmp) / "corpus"
+            llm = MethylTransformerLLM(seed=7)
+            self.assertEqual(llm.step, 0)
+            self.assertEqual(llm.progress_pct(), 0.0)
+
+            # Train repeatedly on multilingual + detailed code turn and verify loss drops
+            losses: list[float] = []
+            for _ in range(5):
+                step_info = llm.train_turn(
+                    "नमस्ते, HTML form code दो",
+                    "नमस्ते! FILE: index.html\n```html\n<form><input type='text'/></form>\n```",
+                    cluster="detailed_code_gen",
+                    language="hindi_devanagari",
+                    lr=0.05,
+                )
+                losses.append(step_info["loss"])
+
+            self.assertLess(losses[-1], losses[0])
+            self.assertGreater(llm.progress_pct(), 0.0)
+            self.assertGreater(llm.tokenizer.vocab_size, 265)
+            llm.save_checkpoint(tpath)
+            reloaded = MethylTransformerLLM.load_checkpoint(tpath)
+            self.assertEqual(reloaded.step, 5)
+            self.assertEqual(reloaded.tokenizer.vocab_size, llm.tokenizer.vocab_size)
+            self.assertIsInstance(reloaded.generate("नमस्ते"), str)
+
+            # Verify reset_from_zero returns cleanly to 0% without touching user chats
+            storage = UserProjectStorage(Path(tmp))
+            cid = storage.create_chat("akash", title="Keep me")["chat_id"]
+            storage.append_message("akash", cid, role="user", content="hello")
+            trainer = AutonomousTrainer(storage=storage)
+            reset_res = trainer.reset_from_zero()
+            self.assertEqual(reset_res["state"]["llm_progress"]["progress_pct"], 0.0)
+            self.assertEqual(reset_res["state"]["total_corpus_samples"], 0)
+            self.assertEqual(len(storage.list_chats("akash")), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
