@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-16 17:07:45",
-  "total_samples": 83,
+  "updated_at": "2026-12-16 17:09:19",
+  "total_samples": 84,
   "total_clusters": 10,
-  "vocab_size": 651,
+  "vocab_size": 717,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -181,27 +181,27 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 3,
+      "samples": 4,
       "languages": {
         "english": 1,
-        "hinglish": 2
+        "hinglish": 3
       },
       "top_tokens": [
-        "aa",
-        "college",
+        "ai",
+        "akash",
+        "answer",
+        "asked",
+        "by",
+        "clear",
+        "cluster",
+        "clutter",
         "dhundhte",
-        "ek",
+        "english",
         "file",
-        "gyi",
-        "h",
-        "ho",
-        "internet",
-        "kaise",
-        "kuch",
-        "ladki"
+        "founded"
       ],
-      "avg_quality": 0.946,
-      "updated_at": "2026-12-16 16:50:35"
+      "avg_quality": 0.953,
+      "updated_at": "2026-12-16 17:09:19"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -334,6 +334,7 @@
     "1039d6d22b01ae055118fecf",
     "c05d128ae17f64379f5fce7e",
     "c477635957f9e9c3b92719e0",
-    "140e59955930d8965a48a6cb"
+    "140e59955930d8965a48a6cb",
+    "cb13792bfa168da6a1c367e6"
   ]
 }
