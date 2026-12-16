@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 11,
+  "cycles_completed": 12,
   "samples_added": 67,
   "ai_generated_questions": 5,
   "consolidated_turns": 60,
@@ -15,20 +15,20 @@
     "Methyl, mujhe apne daily office tasks aur email follow-ups ko automate karna hai bina kisi bulky software ke, aur kabhi kabhi Hindi, English ya Hinglish mein notes bhi banane padte hain—tum isme kaise help kar sakte ho?",
     "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai"
   ],
-  "last_run_at": "2026-12-16 16:23:25",
+  "last_run_at": "2026-12-16 16:28:24",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
-  "last_teacher": "browser_teacher",
+  "last_language": "English",
+  "last_prompt": "kisi page par CAPTCHA aa jaye to tum kya karte ho",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 71,
+  "total_corpus_samples": 73,
   "total_clusters": 10,
-  "vocab_size": 1606,
+  "vocab_size": 245,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 8,
-    "identity_memory": 8,
+    "identity_memory": 10,
     "image_vision_media": 4,
     "general_dialogue": 6,
     "phone_automation": 8,
@@ -254,28 +254,28 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 71,
+    "current_samples": 73,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 429,
+        "remaining_samples": 427,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2929,
+        "remaining_samples": 2927,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9929,
-        "estimated_days_left": 55.2,
+        "remaining_samples": 9927,
+        "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
