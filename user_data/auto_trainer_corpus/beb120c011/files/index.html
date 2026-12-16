@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Mehta | Developer Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Aarav.dev</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Frontend & UI Engineer</p>
+          <h1>Fast, clean web experiences built with care.</h1>
+          <p class="subtext">
+            Main modern interfaces, responsive layouts, aur interactive web apps banata hoon jo har screen par smooth chalte hain.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="#contact" class="btn secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat-item">
+            <span class="stat-number">18+</span>
+            <span class="stat-label">Shipped Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">4 yrs</span>
+            <span class="stat-label">Web Craft</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Responsive Focus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <p class="section-lead">
+          Mujhe clean typography, clear hierarchy, aur zero-bloat frontend code pasand hai. Har project me accessibility aur speed dono par dhyaan deta hoon.
+        </p>
+        <div class="skills-list">
+          <span>HTML5 & Semantic Web</span>
+          <span>Modern CSS & Grid/Flex</span>
+          <span>Vanilla JavaScript</span>
+          <span>Responsive Design</span>
+          <span>Performance Tuning</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Selected Projects</h2>
+          <div class="filter-group" id="filterGroup">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Apps</button>
+            <button class="filter-btn" data-filter="ui">UI Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>TaskFlow Board</h3>
+            <p>Lightweight kanban board with local storage persistence, keyboard shortcuts, aur instant search.</p>
+            <a href="#contact" class="card-link">Request Case Study -></a>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <span class="tag">UI System</span>
+            <h3>Kite Design Tokens</h3>
+            <p>Accessible color palette, spacing scale, aur responsive card components ke liye modular stylesheet.</p>
+            <a href="#contact" class="card-link">Request Case Study -></a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>MetricPulse</h3>
+            <p>Clean analytics dashboard layout jisme mobile aur desktop dono ke liye readable data blocks hain.</p>
+            <a href="#contact" class="card-link">Request Case Study -></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <div>
+          <h2>Let's Work Together</h2>
+          <p class="section-lead">
+            Koi naya idea ya website revamp plan kar rahe ho? Message bhejo, main jaldi reply karunga.
+          </p>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="Riya Sharma" required />
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="riya@example.com" required />
+
+          <label for="message">Project Details</label>
+          <textarea id="message" name="message" rows="4" placeholder="Timeline, goals, ya scope likho..." required></textarea>
+
+          <button type="submit" class="btn primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Aarav Mehta. Built with HTML, CSS, and JavaScript.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
