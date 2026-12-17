@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 153,
-  "samples_added": 170,
-  "ai_generated_questions": 110,
+  "cycles_completed": 155,
+  "samples_added": 171,
+  "ai_generated_questions": 111,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -116,17 +116,18 @@
     "Methyl, j'ai un examen d'histoire européenne demain et j'ai du mal à retenir les grandes étapes entre la Révolution française et les révolutions de 1848. Peux-tu m'aider à structurer ces événements et à comprendre les liens entre eux ?",
     "মিথাইল, আগামীকাল আমার ভূগোলের পরীক্ষা আছে আর বায়ুমণ্ডলের স্তরগুলো ও গ্রিনহাউস প্রভাবের মধ্যে পার্থক্য নিয়ে খুব কনফিউজড। সহজভাবে বুঝিয়ে দাও আর পরীক্ষার জন্য কী কী পয়েন্ট মনে রাখব তা বলে দাও।",
     "மெத்தில், அடுத்த வாரம் எனக்கு கணக்குத் தேர்வு இருக்கு. வகைக்கெழு சமன்பாடுகள் (Differential Equations) பாடத்துல இருக்குற முக்கியமான வகைகளையும், அதை எளிதா புரிஞ்சுக்கிட்டு வேகமா கணக்கு போடுறதுக்கான டிப்ஸையும் சொல்ல முடியுமா?",
-    "メチル、来週の日本史のテストで鎌倉時代から室町時代への移行を整理したいんだけど、重要なポイントと覚え方のコツを教えてくれない？"
+    "メチル、来週の日本史のテストで鎌倉時代から室町時代への移行を整理したいんだけど、重要なポイントと覚え方のコツを教えてくれない？",
+    "मेथाइल, अगले महीने मेरी अर्थशास्त्र की परीक्षा है और मांग की लोच तथा आपूर्ति की लोच के बीच के मुख्य अंतर को आसान उदाहरण के साथ समझाइए।"
   ],
-  "last_run_at": "2026-12-17 17:39:43",
+  "last_run_at": "2026-12-17 17:56:17",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来週の日本史のテストで鎌倉時代から室町時代への移行を整理したいんだけど、重要なポイントと覚え方のコツを教えてくれない？",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथाइल, अगले महीने मेरी अर्थशास्त्र की परीक्षा है और मांग की लोच तथा आपूर्ति की लोच के बीच के मुख्य अंतर को आसान उदाहरण के साथ समझाइए।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 193,
+  "total_corpus_samples": 194,
   "total_clusters": 10,
-  "vocab_size": 9194,
+  "vocab_size": 9236,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
@@ -137,15 +138,15 @@
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
-    "web_research_task": 5
+    "web_research_task": 6
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 170,
+    "step": 171,
     "target_steps": 2000,
-    "progress_pct": 29.72,
-    "total_tokens_trained": 11448,
+    "progress_pct": 28.27,
+    "total_tokens_trained": 11519,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -155,9 +156,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3449,
+    "current_loss": 2.5831,
     "best_loss": 0.7998,
-    "perplexity": 10.43,
+    "perplexity": 13.24,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
@@ -168,24 +169,17 @@
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
-      "web_research_task": 5
+      "web_research_task": 6
     },
     "languages_trained": {
       "hinglish": 53,
       "english": 29,
-      "hindi_devanagari": 41,
+      "hindi_devanagari": 42,
       "european_latin": 25,
       "indic_regional": 12,
       "cjk_japanese": 10
     },
     "loss_history": [
-      {
-        "step": 146,
-        "loss": 2.4758,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.13
-      },
       {
         "step": 147,
         "loss": 2.3307,
@@ -353,32 +347,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.72
+      },
+      {
+        "step": 171,
+        "loss": 2.5831,
+        "cluster": "web_research_task",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.27
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 193,
+    "current_samples": 194,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 307,
+        "remaining_samples": 306,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2807,
+        "remaining_samples": 2806,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9807,
+        "remaining_samples": 9806,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
