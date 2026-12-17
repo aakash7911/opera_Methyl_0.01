@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 03:45:33",
-  "total_samples": 82,
+  "updated_at": "2026-12-17 03:48:29",
+  "total_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 1121,
+  "vocab_size": 2415,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,28 +84,28 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 11,
+      "samples": 12,
       "languages": {
         "hinglish": 7,
-        "hindi_devanagari": 3,
+        "hindi_devanagari": 4,
         "english": 1
       },
       "top_tokens": [
-        "ai",
-        "akash",
-        "by",
-        "founded",
-        "methyl",
-        "raj",
-        "you",
-        "answer",
-        "helpful",
-        "hindi",
-        "kisi",
-        "asked"
+        "kiya",
+        "name",
+        "आणि",
+        "अलग",
+        "के",
+        "acha",
+        "automate",
+        "broken",
+        "can",
+        "competitor",
+        "conduct",
+        "getting"
       ],
       "avg_quality": 0.978,
-      "updated_at": "2026-12-17 03:45:33"
+      "updated_at": "2026-12-17 03:48:29"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -334,6 +334,7 @@
     "c50c53dc9747e167b937a370",
     "1e97011bdc1a60834b7c4d7c",
     "fa802b0d58e48575cb0d80fc",
-    "bfa276ff9535ee762c0ace45"
+    "bfa276ff9535ee762c0ace45",
+    "15c60b8ad060eae8cc3c7a5c"
   ]
 }
