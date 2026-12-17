@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 175,
-  "samples_added": 190,
-  "ai_generated_questions": 131,
+  "cycles_completed": 176,
+  "samples_added": 191,
+  "ai_generated_questions": 132,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -136,22 +136,23 @@
     "Methyl, mujhe apne food blog ke liye 150+ photos ka batch crop, color-correct, aur WebP mein convert karna hai taaki page load fast ho—is kaam ko batch mein automate karne ka best tarika kya hai?",
     "मिथाइल, मैंने घर पर ही अपने नए हैंडमेड मिट्टी के बर्तनों और दीयों की करीब 80 तस्वीरें खींची हैं, लेकिन खिड़की से आती तेज़ धूप की वजह से कुछ हिस्सों में बहुत ज़्यादा चमक आ गई है और कुछ कोने अंधेरे हैं। बिना फोटोशॉप में घंटों लगाए, इन तस्वीरों की रोशनी संतुलित करने और रंगों को प्राकृतिक दिखाने का सबसे आसान और तेज़ तरीका क्या है?",
     "Methyl, I filmed a two-hour podcast with two cameras—one angled on the host and one on the guest—and I want to turn the best moments into vertical short-form clips with dynamic speaker switching and clean captions. How should I structure my workflow so it doesn't take all weekend?",
-    "Methyl, acabo de grabar un video de 45 minutos con mi cámara de acción en una ruta en bicicleta y la imagen salió bastante movida y con sombras muy oscuras bajo los árboles. ¿Cómo puedo estabilizarlo, recuperar detalle en las sombras y exportarlo bien para Instagram y YouTube sin que pierda nitidez?"
+    "Methyl, acabo de grabar un video de 45 minutos con mi cámara de acción en una ruta en bicicleta y la imagen salió bastante movida y con sombras muy oscuras bajo los árboles. ¿Cómo puedo estabilizarlo, recuperar detalle en las sombras y exportarlo bien para Instagram y YouTube sin que pierda nitidez?",
+    "Methyl, j'ai filmé des séquences d'architecture en 4K 60 ips en extérieur sous un soleil très fort, et les hautes lumières sont brûlées sur les façades blanches. Comment récupérer un maximum de détails et harmoniser les couleurs au montage sans alourdir mon flux de travail ?"
   ],
-  "last_run_at": "2026-12-17 20:33:42",
+  "last_run_at": "2026-12-17 20:40:58",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, acabo de grabar un video de 45 minutos con mi cámara de acción en una ruta en bicicleta y la imagen salió bastante movida y con sombras muy oscuras bajo los árboles. ¿Cómo puedo estabilizarlo, recuperar detalle en las sombras y exportarlo bien para Instagram y YouTube sin que pierda nitidez?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai filmé des séquences d'architecture en 4K 60 ips en extérieur sous un soleil très fort, et les hautes lumières sont brûlées sur les façades blanches. Comment récupérer un maximum de détails et harmoniser les couleurs au montage sans alourdir mon flux de travail ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 213,
+  "total_corpus_samples": 214,
   "total_clusters": 10,
-  "vocab_size": 10160,
+  "vocab_size": 10236,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 22,
-    "identity_memory": 59,
+    "identity_memory": 60,
     "image_vision_media": 6,
     "general_dialogue": 58,
     "phone_automation": 8,
@@ -162,10 +163,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 190,
+    "step": 191,
     "target_steps": 2000,
-    "progress_pct": 29.04,
-    "total_tokens_trained": 12868,
+    "progress_pct": 29.96,
+    "total_tokens_trained": 12939,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -175,14 +176,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5587,
+    "current_loss": 2.4164,
     "best_loss": 0.7998,
-    "perplexity": 12.92,
+    "perplexity": 11.21,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 41,
+      "identity_memory": 42,
       "image_vision_media": 6,
       "general_dialogue": 58,
       "phone_automation": 8,
@@ -194,18 +195,11 @@
       "hinglish": 55,
       "english": 32,
       "hindi_devanagari": 47,
-      "european_latin": 30,
+      "european_latin": 31,
       "indic_regional": 14,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 166,
-        "loss": 2.6017,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.0
-      },
       {
         "step": 167,
         "loss": 2.495,
@@ -373,32 +367,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.04
+      },
+      {
+        "step": 191,
+        "loss": 2.4164,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 213,
+    "current_samples": 214,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 287,
+        "remaining_samples": 286,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2787,
+        "remaining_samples": 2786,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9787,
+        "remaining_samples": 9786,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
