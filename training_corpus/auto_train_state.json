@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 197,
-  "samples_added": 209,
-  "ai_generated_questions": 150,
+  "cycles_completed": 198,
+  "samples_added": 210,
+  "ai_generated_questions": 151,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -155,24 +155,25 @@
     "Methyl, j'ai mon examen de droit constitutionnel dans trois semaines et j'ai du mal à retenir les différences entre le contrôle de constitutionnalité a priori et a posteriori en France, ainsi que la jurisprudence clé. Tu peux m'aider à structurer mes révisions ?",
     "মিথাইল, আর চার সপ্তাহ পর আমার বিশ্ববিদ্যালয়ের অর্থনীতির সেমিস্টার পরীক্ষা আছে। সামষ্টিক অর্থনীতি বা ম্যাক্রোইকোনমিক্সের বড় বড় অধ্যায়গুলো দ্রুত গুছিয়ে রিভিশন দেওয়ার জন্য এবং উত্তর লেখার মান বাড়ানোর জন্য আমাকে একটা কার্যকর স্টাডি প্ল্যান বানিয়ে দাও তো।",
     "मिथाइल, मला पुढच्या महिन्यात MPSC राज्यसेवा पूर्व परीक्षेसाठी भारतातील पंचवार्षिक योजना आणि नीती आयोग यावर सखोल उजळणी करायची आहे. मुख्य मुद्दे, फरक आणि परीक्षेत येणारे संभाव्य प्रश्न कसे तयार करता येतील ते सांगशील का?",
-    "மிதைல், எனக்கு இன்னும் ஐந்து வாரங்களில் பல்கலைக்கழகத் தரவுக் கட்டமைப்புகள் மற்றும் அல்காரிதம்கள் (Data Structures and Algorithms) தேர்வு வருகிறது. அடிப்படைகளை வேகமாகத் திருப்பிப் பார்த்து, கோட் (code) எழுதிப் பழக ஒரு நடைமுறைப் படிப்புத் திட்டம் தர முடியுமா?"
+    "மிதைல், எனக்கு இன்னும் ஐந்து வாரங்களில் பல்கலைக்கழகத் தரவுக் கட்டமைப்புகள் மற்றும் அல்காரிதம்கள் (Data Structures and Algorithms) தேர்வு வருகிறது. அடிப்படைகளை வேகமாகத் திருப்பிப் பார்த்து, கோட் (code) எழுதிப் பழக ஒரு நடைமுறைப் படிப்புத் திட்டம் தர முடியுமா?",
+    "メチル、来月大学の統計学の期末試験があるんだけど、限られた時間で効率よく復習して過去問を解けるようになる勉強法を教えてくれない？"
   ],
-  "last_run_at": "2026-12-17 22:49:29",
+  "last_run_at": "2026-12-17 22:56:35",
   "last_cluster": "study_exam_qa",
-  "last_language": "Tamil",
-  "last_prompt": "மிதைல், எனக்கு இன்னும் ஐந்து வாரங்களில் பல்கலைக்கழகத் தரவுக் கட்டமைப்புகள் மற்றும் அல்காரிதம்கள் (Data Structures and Algorithms) தேர்வு வருகிறது. அடிப்படைகளை வேகமாகத் திருப்பிப் பார்த்து, கோட் (code) எழுதிப் பழக ஒரு நடைமுறைப் படிப்புத் திட்டம் தர முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月大学の統計学の期末試験があるんだけど、限られた時間で効率よく復習して過去問を解けるようになる勉強法を教えてくれない？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 239,
+  "total_corpus_samples": 240,
   "total_clusters": 10,
-  "vocab_size": 11323,
+  "vocab_size": 11344,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
     "coding_web_dev": 23,
     "identity_memory": 71,
     "image_vision_media": 7,
-    "general_dialogue": 69,
+    "general_dialogue": 70,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -181,10 +182,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 209,
+    "step": 210,
     "target_steps": 2000,
-    "progress_pct": 30.85,
-    "total_tokens_trained": 14217,
+    "progress_pct": 30.16,
+    "total_tokens_trained": 14288,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -194,16 +195,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3664,
+    "current_loss": 2.4827,
     "best_loss": 0.7998,
-    "perplexity": 10.66,
+    "perplexity": 11.97,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 23,
       "identity_memory": 47,
       "image_vision_media": 6,
-      "general_dialogue": 69,
+      "general_dialogue": 70,
       "phone_automation": 8,
       "study_exam_qa": 6,
       "detailed_code_gen": 4,
@@ -215,16 +216,9 @@
       "hindi_devanagari": 54,
       "european_latin": 35,
       "indic_regional": 17,
-      "cjk_japanese": 13
+      "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 185,
-        "loss": 2.3707,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 30.04
-      },
       {
         "step": 186,
         "loss": 2.3422,
@@ -392,32 +386,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 30.85
+      },
+      {
+        "step": 210,
+        "loss": 2.4827,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.16
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 239,
+    "current_samples": 240,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 261,
+        "remaining_samples": 260,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2761,
+        "remaining_samples": 2760,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9761,
+        "remaining_samples": 9760,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
