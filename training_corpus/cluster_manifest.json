@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 09:51:02",
-  "total_samples": 131,
+  "updated_at": "2026-12-17 09:57:37",
+  "total_samples": 133,
   "total_clusters": 10,
-  "vocab_size": 6149,
+  "vocab_size": 1223,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,30 +86,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 27,
+      "samples": 28,
       "languages": {
         "hinglish": 8,
-        "hindi_devanagari": 6,
+        "hindi_devanagari": 7,
         "english": 3,
         "cjk_japanese": 1,
         "european_latin": 9
       },
       "top_tokens": [
-        "de",
-        "en",
-        "et",
-        "cómo",
-        "kiya",
-        "artesanal",
-        "cerámica",
-        "comparar",
-        "name",
-        "आणि",
-        "bien",
-        "búsqueda"
+        "ai",
+        "akash",
+        "by",
+        "founded",
+        "methyl",
+        "raj",
+        "you",
+        "answer",
+        "helpful",
+        "hindi",
+        "code",
+        "kisi"
       ],
-      "avg_quality": 0.971,
-      "updated_at": "2026-12-17 09:51:02"
+      "avg_quality": 0.98,
+      "updated_at": "2026-12-17 09:57:37"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -236,26 +236,26 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 3,
+      "samples": 4,
       "languages": {
-        "european_latin": 3
+        "european_latin": 4
       },
       "top_tokens": [
         "de",
+        "et",
+        "je",
+        "approfondie",
         "confiable",
         "cómo",
         "des",
         "en",
-        "et",
+        "faire",
+        "fournisseurs",
         "información",
-        "je",
-        "o",
-        "puedo",
-        "un",
-        "1223"
+        "o"
       ],
-      "avg_quality": 0.971,
-      "updated_at": "2026-12-17 06:39:31"
+      "avg_quality": 0.97,
+      "updated_at": "2026-12-17 09:57:36"
     }
   },
   "dedup_hashes": [
@@ -389,6 +389,8 @@
     "5bd5778c9a2e09a60980bcbe",
     "d5ac14a547542038048e4756",
     "c53a029b651cc978a8bcc62e",
-    "8c0633a345984f9776695156"
+    "8c0633a345984f9776695156",
+    "38a84866b9866bf1c4ee0d7d",
+    "e643128ed45a72a2f6332bb3"
   ]
 }
