@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 51,
-  "samples_added": 97,
-  "ai_generated_questions": 36,
+  "cycles_completed": 52,
+  "samples_added": 98,
+  "ai_generated_questions": 37,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -43,24 +43,25 @@
     "Hey Methyl, I'm comparing electric standing desks for a small home office setup in the US—can you research the most reliable dual-motor models under $600 right now and show me how their weight capacities, desk sizes, and warranty terms stack up?",
     "Hola Methyl, estoy investigando proveedores de empaques compostables para un negocio pequeño de comida para llevar y quiero comparar sus opciones de forma ordenada. ¿Cómo puedo investigar bien a los proveedores en la web, verificar sus certificaciones ambientales y armar una tabla comparativa para tomar una decisión?",
     "Salut Methyl, je lance une petite marque de savons solides artisanaux à Lyon et je veux faire une recherche web approfondie pour trouver des fournisseurs de beurre de karité brut équitable, comparer les réglementations cosmétiques européennes (Règlement CE n° 1223/2009) et repérer des boutiques concurrentes sur Etsy ou en direct. Comment organiser cette veille efficacement ?",
-    "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি সিরামিক এবং মাটির বাসনের অনলাইন দোকান শুরু করতে চাই। প্রতিযোগীদের গবেষণা, স্থানীয় কারিগরদের কাছ থেকে সোর্সিং, প্রাথমিক বাজেট এবং ডেলিভারি ও প্যাকেজিং কীভাবে সাজাব—একটু গুছিয়ে সাহায্য করবে?"
+    "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি সিরামিক এবং মাটির বাসনের অনলাইন দোকান শুরু করতে চাই। প্রতিযোগীদের গবেষণা, স্থানীয় কারিগরদের কাছ থেকে সোর্সিং, প্রাথমিক বাজেট এবং ডেলিভারি ও প্যাকেজিং কীভাবে সাজাব—একটু গুছিয়ে সাহায্য করবে?",
+    "मेथिल, मी पुण्यात एक लहानसा खास चहा आणि मसाल्यांचा ब्रँड सुरू करण्याचा विचार करत आहे. स्पर्धकांची पाहणी कशी करावी, विश्वसनीय उत्पादक किंवा घाऊक विक्रेते कुठे शोधावेत, पॅकेजिंग आणि सुरुवातीचा खर्च कसा सांभाळावा, तसेच आवश्यक परवान्यांची प्रक्रिया कशी असते याबद्दल सविस्तर मार्गदर्शन करशील का?"
   ],
-  "last_run_at": "2026-12-17 06:46:44",
+  "last_run_at": "2026-12-17 06:53:49",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি সিরামিক এবং মাটির বাসনের অনলাইন দোকান শুরু করতে চাই। প্রতিযোগীদের গবেষণা, স্থানীয় কারিগরদের কাছ থেকে সোর্সিং, প্রাথমিক বাজেট এবং ডেলিভারি ও প্যাকেজিং কীভাবে সাজাব—একটু গুছিয়ে সাহায্য করবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी पुण्यात एक लहानसा खास चहा आणि मसाल्यांचा ब्रँड सुरू करण्याचा विचार करत आहे. स्पर्धकांची पाहणी कशी करावी, विश्वसनीय उत्पादक किंवा घाऊक विक्रेते कुठे शोधावेत, पॅकेजिंग आणि सुरुवातीचा खर्च कसा सांभाळावा, तसेच आवश्यक परवान्यांची प्रक्रिया कशी असते याबद्दल सविस्तर मार्गदर्शन करशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 108,
+  "total_corpus_samples": 109,
   "total_clusters": 10,
-  "vocab_size": 4454,
+  "vocab_size": 4550,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 21,
     "image_vision_media": 4,
-    "general_dialogue": 21,
+    "general_dialogue": 22,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -69,10 +70,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 97,
+    "step": 98,
     "target_steps": 2000,
-    "progress_pct": 28.49,
-    "total_tokens_trained": 6265,
+    "progress_pct": 28.51,
+    "total_tokens_trained": 6336,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -82,16 +83,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1605,
+    "current_loss": 2.1617,
     "best_loss": 0.7998,
-    "perplexity": 8.68,
+    "perplexity": 8.69,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 14,
       "image_vision_media": 4,
-      "general_dialogue": 21,
+      "general_dialogue": 22,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -100,19 +101,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 23,
-      "hindi_devanagari": 15,
+      "hindi_devanagari": 16,
       "european_latin": 9,
       "indic_regional": 3,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 73,
-        "loss": 1.4574,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 32.06
-      },
       {
         "step": 74,
         "loss": 1.679,
@@ -280,32 +274,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.49
+      },
+      {
+        "step": 98,
+        "loss": 2.1617,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.51
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 108,
+    "current_samples": 109,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 392,
+        "remaining_samples": 391,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2892,
+        "remaining_samples": 2891,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9892,
+        "remaining_samples": 9891,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
