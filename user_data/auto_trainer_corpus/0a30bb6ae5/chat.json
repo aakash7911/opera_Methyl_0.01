@@ -1,0 +1,27 @@
+{
+  "chat_id": "0a30bb6ae5",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-17 10:00:07",
+  "updated_at": "2026-12-17 10:02:16",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-17 10:02:16",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information laane ke liye main sabse pehle user ke query se exact topic, target site ya source, aur zaroori details nikalta hoon. Agar aap koi specific URL ya website dete hain, toh main uske current aur most recent content ko check karke relevant updates nikalta hoon.\n\nYahan main kaise kaam karta hoon:\n\n- Query samajhna: Pehle dekhta hoon ki aapko kya chahiye, kis topic ya website par focus karna hai, aur kaunsi date ya update sabse zyada kaam ka hai.\n\n- Sahi source aur pages dekhna: Agar koi site di gayi hai toh uske naye posts, announcements, ya updates wale sections ko prioritize karta hoon; agar site nahi di gayi toh trusted aur relevant sources dhoondhta hoon.\n\n- Information filter aur verify karna: Purane ya out-of-date data ko alag karke latest facts, dates, aur context nikalta hoon, aur conflicting ya incomplete cheezon ko clear karta hoon.\n\n- Saaf summary dena: Jo kaam ki baat milti hai use seedha, structured aur samajhne layak tarike se present karta hoon taaki aapko poora page khud na padhna pade.\n\nEk simple example dekhte hain ki agar aap kisi given web page se latest updates nikalne ke liye chhota Python script chalana chahein:\n\nFILE: fetch_latest_updates.py\n\n```python\nfrom urllib.request import urlopen\nfrom bs4 import BeautifulSoup\n\ndef get_latest_headlines(url: str, limit: int = 5) -> list[str]:\n    html = urlopen(url, timeout=15).read().decode(\"utf-8\", errors=\"ignore\")\n    soup = BeautifulSoup(html, \"html.parser\")\n\n    headlines = []\n    for tag in soup.find_all([\"h1\", \"h2\", \"h3\", \"a\"]):\n        text = \" \".join(tag.get_text().split())\n        if len(text) >= 25 and text not in headlines:\n            headlines.append(text)\n        if len(headlines) >= limit:\n            break\n    return headlines\n\nif __name__ == \"__main__\":\n    sample_url = \"https://example.com\"\n    for item in get_latest_headlines(sample_url):\n        print(\"-\", item)\n```\nAgar aap kisi specific website ya topic ka naam bataenge, toh main uske hisaab se aapko exact latest information nikal kar de sakta hoon.",
+      "timestamp": "2026-12-17 10:02:16",
+      "files": [
+        "fetch_latest_updates.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "fetch_latest_updates.py": "fetch_latest_updates.py: def get_latest_headlines(url, limit)"
+  },
+  "attachments": []
+}
