@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Aarav.dev</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn-small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-Stack Web Developer</p>
+          <h1>Fast, clean, and accessible web apps built with care.</h1>
+          <p class="lead">
+            I design and build responsive interfaces, reliable APIs, and smooth user experiences for startups and teams.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat-item">
+            <span class="stat-value">4+ yrs</span>
+            <span class="stat-label">Building web products</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">25+</span>
+            <span class="stat-label">Shipped client projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">99%</span>
+            <span class="stat-label">Lighthouse performance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">About</p>
+          <h2>Turning complex ideas into simple products.</h2>
+        </div>
+        <p class="about-text">
+          I focus on clean frontend architecture, semantic markup, and practical engineering. Whether launching an MVP or refining an existing platform, I care about speed, clarity, and maintainability.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Projects</p>
+          <h2>Selected work</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="tag">Web App</span>
+              <span class="year">2026</span>
+            </div>
+            <h3>TaskFlow Board</h3>
+            <p>
+              Kanban workflow board with keyboard shortcuts, offline draft persistence, and instant filtering.
+            </p>
+            <ul class="tech-list">
+              <li>HTML5</li>
+              <li>CSS Grid</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="tag">Dashboard</span>
+              <span class="year">2025</span>
+            </div>
+            <h3>PulseMetrics UI</h3>
+            <p>
+              Responsive analytics interface with clean data tables, dark-friendly contrast, and exportable views.
+            </p>
+            <ul class="tech-list">
+              <li>TypeScript</li>
+              <li>REST API</li>
+              <li>Charts</li>
+            </ul>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="tag">E-Commerce</span>
+              <span class="year">2025</span>
+            </div>
+            <h3>Studio Roastery</h3>
+            <p>
+              Fast storefront with product quick-view drawers, subscription frequency selector, and cart state.
+            </p>
+            <ul class="tech-list">
+              <li>Responsive UI</li>
+              <li>Checkout Flow</li>
+              <li>SEO</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Skills</p>
+          <h2>Core toolkit</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Frontend</h3>
+            <ul>
+              <li>Semantic HTML & Accessibility</li>
+              <li>Modern CSS, Flexbox & Grid</li>
+              <li>Vanilla JavaScript (ES6+)</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Backend & Data</h3>
+            <ul>
+              <li>Node.js & REST Services</li>
+              <li>PostgreSQL & SQL Modeling</li>
+              <li>Authentication & Caching</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Workflow</h3>
+            <ul>
+              <li>Git & Code Reviews</li>
+              <li>Performance Profiling</li>
+              <li>CI/CD & Cloud Hosting</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's work together</h2>
+          <p class="lead">
+            Have a project in mind or want to say hello? Send a message below.
+          </p>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Aarav Sharma. Built with HTML, CSS, and JavaScript.</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
