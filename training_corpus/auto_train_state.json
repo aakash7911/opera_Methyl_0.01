@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 57,
-  "samples_added": 102,
-  "ai_generated_questions": 41,
+  "cycles_completed": 58,
+  "samples_added": 103,
+  "ai_generated_questions": 42,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -48,22 +48,23 @@
     "மெத்தில், நான் சென்னையில் ஒரு சிறிய கைவினைக் காபி மற்றும் மூலிகை டீ பிராண்ட் தொடங்கத் திட்டமிட்டுள்ளேன். பேக்கேஜிங், சப்ளையர்கள் மற்றும் முதல் 100 வாடிக்கையாளர்களை எப்படித் தேர்ந்தெடுப்பது என்று வழிகாட்டு.",
     "Hey Methyl, main Bangalore mein apna ek chhota artisanal sourdough bakery aur cafe launch karne ka plan kar raha hoon — kya tum mujhe equipment, flour sourcing, aur first-month launch checklist par ek practical roadmap de sakte ho?",
     "मेथिल, मैं जयपुर में अपना एक छोटा सा ब्लॉक-प्रिंटेड लिनन कपड़ों का ब्रांड शुरू कर रहा हूँ। शुरुआती प्लानिंग, सप्लायर ढूँढने, और सोशल मीडिया मार्केटिंग में मेरी कैसे मदद कर सकते हो?",
-    "Hey Methyl, I'm launching a small handmade candle and home fragrance brand in Seattle and want to connect with customers across English, Spanish, and Hindi-speaking communities—how can I structure my product storytelling, multilingual launch messaging, and early online storefront setup without losing authenticity?"
+    "Hey Methyl, I'm launching a small handmade candle and home fragrance brand in Seattle and want to connect with customers across English, Spanish, and Hindi-speaking communities—how can I structure my product storytelling, multilingual launch messaging, and early online storefront setup without losing authenticity?",
+    "Hola Methyl, tengo un examen parcial de biología celular la próxima semana y me cuesta mucho diferenciar la mitosis de la meiosis y recordar qué ocurre en cada fase. ¿Me puedes ayudar a entenderlo claro y darme unas preguntas de práctica para repasar?"
   ],
-  "last_run_at": "2026-12-17 07:30:59",
-  "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Hey Methyl, I'm launching a small handmade candle and home fragrance brand in Seattle and want to connect with customers across English, Spanish, and Hindi-speaking communities—how can I structure my product storytelling, multilingual launch messaging, and early online storefront setup without losing authenticity?",
+  "last_run_at": "2026-12-17 07:38:09",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Spanish",
+  "last_prompt": "Hola Methyl, tengo un examen parcial de biología celular la próxima semana y me cuesta mucho diferenciar la mitosis de la meiosis y recordar qué ocurre en cada fase. ¿Me puedes ayudar a entenderlo claro y darme unas preguntas de práctica para repasar?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 113,
+  "total_corpus_samples": 114,
   "total_clusters": 10,
-  "vocab_size": 4845,
+  "vocab_size": 4932,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 8,
-    "identity_memory": 21,
+    "identity_memory": 22,
     "image_vision_media": 4,
     "general_dialogue": 24,
     "phone_automation": 8,
@@ -74,10 +75,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 102,
+    "step": 103,
     "target_steps": 2000,
-    "progress_pct": 29.52,
-    "total_tokens_trained": 6620,
+    "progress_pct": 29.31,
+    "total_tokens_trained": 6691,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -87,14 +88,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0194,
+    "current_loss": 2.0587,
     "best_loss": 0.7998,
-    "perplexity": 7.53,
+    "perplexity": 7.84,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 8,
-      "identity_memory": 14,
+      "identity_memory": 15,
       "image_vision_media": 4,
       "general_dialogue": 24,
       "phone_automation": 8,
@@ -106,18 +107,11 @@
       "hinglish": 45,
       "english": 24,
       "hindi_devanagari": 17,
-      "european_latin": 9,
+      "european_latin": 10,
       "indic_regional": 4,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 78,
-        "loss": 1.4671,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 32.16
-      },
       {
         "step": 79,
         "loss": 1.6458,
@@ -285,32 +279,39 @@
         "cluster": "multilingual_all",
         "language": "english",
         "progress_pct": 29.52
+      },
+      {
+        "step": 103,
+        "loss": 2.0587,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.31
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 113,
+    "current_samples": 114,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 387,
+        "remaining_samples": 386,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2887,
+        "remaining_samples": 2886,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9887,
+        "remaining_samples": 9886,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
