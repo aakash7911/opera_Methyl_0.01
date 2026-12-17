@@ -389,7 +389,8 @@ class CodeGenerationWorkflow:
             files=saved_files,
             attachments=output_attachments or None,
         )
-        storage.learn_tokens(user_id, user_message, reply_text)
+        if user_id != "auto_trainer_corpus":
+            storage.learn_tokens(user_id, user_message, reply_text)
         if github_sync is not None:
             github_sync.sync_chat_async(storage, user_id, chat_id)
         return reply_text, saved_files

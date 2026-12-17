@@ -137,6 +137,15 @@ _ERROR_STUB_MARKERS = (
     "encountered an error doing what you asked",
 )
 
+_WRAPPER_NOISE_MARKERS = (
+    "you are methyl ai founded by akash raj",
+    "you are methyl, an intelligent ai assistant founded by",
+    "task: create 1 brand-new training pair",
+    "create 1 unique training pair in",
+    "generate one unique user prompt/question",
+    "format strictly as -> question:",
+)
+
 CLUSTER_KEYWORDS: dict[str, frozenset[str]] = {
     "greeting_casual": frozenset(
         {
@@ -442,12 +451,14 @@ def classify_training_turn(prompt_text: str, reply_text: str = "") -> dict[str, 
     anchor_tok = next((t for t in p_tokens if t not in _COMMON_STOP_TOKENS and len(t) >= 3), "")
     subcluster = f"{best_cluster}/{anchor_tok[:20]}" if anchor_tok else best_cluster
 
+    low_prompt = (prompt_text or "").strip().lower()
     low_all = f"{prompt_text}\n{reply_text}".lower()
     has_sensitive = any(m in low_all for m in _SENSITIVE_MARKERS) or "********" in low_all
     is_error_stub = any(err in low_all for err in _ERROR_STUB_MARKERS)
+    is_wrapper_noise = any(w in low_prompt for w in _WRAPPER_NOISE_MARKERS)
 
     # Quality heuristic (0.0 .. 1.0) mirroring pre-training/SFT curation filtering
-    if not p_tokens or (not r_tokens and not has_code_blocks) or has_sensitive or is_error_stub:
+    if not p_tokens or (not r_tokens and not has_code_blocks) or has_sensitive or is_error_stub or is_wrapper_noise:
         quality = 0.0
     else:
         len_score = min(1.0, max(len(r_tokens), 12 if has_code_blocks else 0) / 14.0)
@@ -461,7 +472,7 @@ def classify_training_turn(prompt_text: str, reply_text: str = "") -> dict[str, 
         "subcluster": subcluster,
         "language": lang,
         "quality": quality,
-        "is_trainable": quality >= 0.35 and not has_sensitive and not is_error_stub,
+        "is_trainable": quality >= 0.35 and not has_sensitive and not is_error_stub and not is_wrapper_noise,
     }
 
 
@@ -658,9 +669,7 @@ class TokenBrain:
     def learn(self, prompt_text: str, reply_text: str) -> dict[str, Any]:
         """Break prompt and reply into tokens, register vocab IDs, and cluster training patterns."""
         meta = classify_training_turn(prompt_text, reply_text)
-        if any(err in (reply_text or "").lower() for err in _ERROR_STUB_MARKERS):
-            return {"learned_prompt_tokens": 0, "learned_reply_tokens": 0, "cluster": meta["cluster"]}
-        if any(sec in f"{prompt_text}\n{reply_text}".lower() for sec in _SENSITIVE_MARKERS) or "********" in f"{prompt_text}\n{reply_text}":
+        if not meta["is_trainable"]:
             return {"learned_prompt_tokens": 0, "learned_reply_tokens": 0, "cluster": meta["cluster"]}
 
         prompt_prose = _extract_prose_for_learning(prompt_text)

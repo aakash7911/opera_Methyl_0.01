@@ -502,6 +502,13 @@ class TestStorageAndMemoryChat(unittest.TestCase):
             self.assertIn("Akash Portfolio", reply)
             self.assertIn("index.html", files)
 
+            # 3. Verify internal teacher wrapper prompts are never admitted to training_corpus
+            from token_brain import classify_training_turn
+            wrapper_p = "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi for domain 'detailed_code_gen'."
+            self.assertFalse(classify_training_turn(wrapper_p, "QUESTION: hi || ANSWER: hello")["is_trainable"])
+            res_wrap = storage.learn_tokens("akash", wrapper_p, "QUESTION: hi || ANSWER: hello")
+            self.assertEqual(res_wrap["learned_prompt_tokens"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
