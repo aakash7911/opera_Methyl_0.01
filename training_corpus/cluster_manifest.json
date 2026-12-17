@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 07:46:32",
-  "total_samples": 115,
+  "updated_at": "2026-12-17 07:54:08",
+  "total_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 5005,
+  "vocab_size": 5104,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -85,10 +85,10 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 23,
+      "samples": 24,
       "languages": {
         "hinglish": 7,
-        "hindi_devanagari": 5,
+        "hindi_devanagari": 6,
         "english": 3,
         "cjk_japanese": 1,
         "european_latin": 7
@@ -107,8 +107,8 @@
         "cerámica",
         "comparar"
       ],
-      "avg_quality": 0.97,
-      "updated_at": "2026-12-17 07:46:32"
+      "avg_quality": 0.971,
+      "updated_at": "2026-12-17 07:54:08"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -372,6 +372,7 @@
     "fb1addeacc04752378304276",
     "32ffde3c6808b27b5a6c850c",
     "0d74929745e2ffce595e409b",
-    "dd76c814f9b6b986f7953459"
+    "dd76c814f9b6b986f7953459",
+    "dd43c9dfcdade3610de5b7cb"
   ]
 }
