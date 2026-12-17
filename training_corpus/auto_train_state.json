@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 66,
-  "samples_added": 111,
-  "ai_generated_questions": 50,
+  "cycles_completed": 67,
+  "samples_added": 112,
+  "ai_generated_questions": 51,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -57,22 +57,23 @@
     "メチル、来月マイクロ経済学の期末試験があるのですが、需要と供給の価格弾力性と、それが企業の値上げ戦略にどうつながるかを分かりやすく整理してもらえますか？",
     "Hey Methyl, agle mahine mera operating systems ka exam hai aur process scheduling algorithms (FCFS, SJF, Round Robin) mein mujhe kaafi confusion ho raha hai. Kya tu inka difference aur exam ke liye key points easy Hinglish mein samjha sakta hai?",
     "मेथिल, मुझे एक नए ई-कॉमर्स स्टार्टअप के लिए प्रतिस्पर्धी कंपनियों (competitors) के प्राइसिंग मॉडल और शिपिंग नीतियों पर वेब रिसर्च करनी है। मैं विश्वसनीय जानकारी जल्दी और सटीक तरीके से कैसे इकट्ठा कर सकता हूँ?",
-    "Methyl, I'm comparing headless browser libraries for a web scraping project that needs to bypass basic bot checks and render heavy JavaScript—can you break down Playwright vs. Puppeteer vs. Selenium for this in 2026, and tell me what else I should look for?"
+    "Methyl, I'm comparing headless browser libraries for a web scraping project that needs to bypass basic bot checks and render heavy JavaScript—can you break down Playwright vs. Puppeteer vs. Selenium for this in 2026, and tell me what else I should look for?",
+    "Methyl, necesito investigar qué alternativas de código abierto a Notion existen en 2026 para autohospedar una base de conocimiento personal y de equipo. ¿Qué debería comparar exactamente y cómo estructurar la búsqueda web para no perderme detalles importantes?"
   ],
-  "last_run_at": "2026-12-17 08:37:55",
+  "last_run_at": "2026-12-17 08:46:19",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm comparing headless browser libraries for a web scraping project that needs to bypass basic bot checks and render heavy JavaScript—can you break down Playwright vs. Puppeteer vs. Selenium for this in 2026, and tell me what else I should look for?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito investigar qué alternativas de código abierto a Notion existen en 2026 para autohospedar una base de conocimiento personal y de equipo. ¿Qué debería comparar exactamente y cómo estructurar la búsqueda web para no perderme detalles importantes?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 122,
+  "total_corpus_samples": 123,
   "total_clusters": 10,
-  "vocab_size": 5489,
+  "vocab_size": 5566,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 9,
-    "identity_memory": 24,
+    "identity_memory": 25,
     "image_vision_media": 4,
     "general_dialogue": 28,
     "phone_automation": 8,
@@ -83,10 +84,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 111,
+    "step": 112,
     "target_steps": 2000,
-    "progress_pct": 29.23,
-    "total_tokens_trained": 7259,
+    "progress_pct": 28.06,
+    "total_tokens_trained": 7330,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -96,14 +97,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1137,
+    "current_loss": 2.3078,
     "best_loss": 0.7998,
-    "perplexity": 8.28,
+    "perplexity": 10.05,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 9,
-      "identity_memory": 17,
+      "identity_memory": 18,
       "image_vision_media": 4,
       "general_dialogue": 28,
       "phone_automation": 8,
@@ -115,18 +116,11 @@
       "hinglish": 46,
       "english": 25,
       "hindi_devanagari": 20,
-      "european_latin": 11,
+      "european_latin": 12,
       "indic_regional": 5,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 87,
-        "loss": 1.9215,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.64
-      },
       {
         "step": 88,
         "loss": 1.9023,
@@ -294,32 +288,39 @@
         "cluster": "coding_web_dev",
         "language": "english",
         "progress_pct": 29.23
+      },
+      {
+        "step": 112,
+        "loss": 2.3078,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.06
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 122,
+    "current_samples": 123,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 378,
+        "remaining_samples": 377,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2878,
+        "remaining_samples": 2877,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9878,
+        "remaining_samples": 9877,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
