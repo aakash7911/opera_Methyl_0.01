@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 191,
-  "samples_added": 203,
-  "ai_generated_questions": 144,
+  "cycles_completed": 192,
+  "samples_added": 204,
+  "ai_generated_questions": 145,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -149,22 +149,23 @@
     "மெத்தில், நான் ஒரு சின்ன வீட்டு பேக்கரி (home bakery) ஆரம்பிக்கப் போறேன். Instagram-ல ஆர்டர் எடுக்கவும், பில்லிங் மற்றும் டெலிவரி ஷெட்யூலிங்கை எளிமையாக்கவும் என்ன மாதிரியான வொர்க்ஃப்ளோ மற்றும் டூல்ஸ் பயன்படுத்தலாம்?",
     "メチル、来週からインドのバンガロールとチェンナイに1週間出張に行くのですが、現地での移動や決済、ちょっとしたヒンディー語や英語のフレーズについて実用的なアドバイスを教えてもらえますか？",
     "Methyl, mujhe ek multilingual customer support workflow banana hai jo Hindi, English, Tamil aur Marathi mein incoming tickets ko auto-detect kare, translate kare, aur right team ko route kare—kya tu step-by-step architecture, Python logic, aur real-world edge cases samjha sakta hai?",
-    "मिथाइल, मैं अगले महीने UPSC प्रीलिम्स और स्टेट पीसीएस की तैयारी शुरू कर रहा हूँ, और मेरे पास दिन में लगभग 6 से 7 घंटे पढ़ाई के लिए हैं। क्या तुम मुझे एक व्यावहारिक साप्ताहिक टाइम-टेबल और रिवीजन स्ट्रैटेजी बना कर दे सकते हो ताकि करंट अफेयर्स, स्टैटिक सिलेबस और MCQ प्रैक्टिस तीनों का संतुलन बना रहे?"
+    "मिथाइल, मैं अगले महीने UPSC प्रीलिम्स और स्टेट पीसीएस की तैयारी शुरू कर रहा हूँ, और मेरे पास दिन में लगभग 6 से 7 घंटे पढ़ाई के लिए हैं। क्या तुम मुझे एक व्यावहारिक साप्ताहिक टाइम-टेबल और रिवीजन स्ट्रैटेजी बना कर दे सकते हो ताकि करंट अफेयर्स, स्टैटिक सिलेबस और MCQ प्रैक्टिस तीनों का संतुलन बना रहे?",
+    "Methyl, I have about six weeks left until my university organic chemistry and biochemistry exams, and I keep getting tripped up by reaction mechanisms and metabolic pathways. How can I build a practical daily study plan and active-recall routine to actually retain this material instead of just rereading notes?"
   ],
-  "last_run_at": "2026-12-17 22:05:17",
+  "last_run_at": "2026-12-17 22:12:49",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मिथाइल, मैं अगले महीने UPSC प्रीलिम्स और स्टेट पीसीएस की तैयारी शुरू कर रहा हूँ, और मेरे पास दिन में लगभग 6 से 7 घंटे पढ़ाई के लिए हैं। क्या तुम मुझे एक व्यावहारिक साप्ताहिक टाइम-टेबल और रिवीजन स्ट्रैटेजी बना कर दे सकते हो ताकि करंट अफेयर्स, स्टैटिक सिलेबस और MCQ प्रैक्टिस तीनों का संतुलन बना रहे?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I have about six weeks left until my university organic chemistry and biochemistry exams, and I keep getting tripped up by reaction mechanisms and metabolic pathways. How can I build a practical daily study plan and active-recall routine to actually retain this material instead of just rereading notes?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 233,
+  "total_corpus_samples": 234,
   "total_clusters": 10,
-  "vocab_size": 10949,
+  "vocab_size": 11007,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
     "coding_web_dev": 22,
-    "identity_memory": 69,
+    "identity_memory": 70,
     "image_vision_media": 7,
     "general_dialogue": 66,
     "phone_automation": 8,
@@ -175,10 +176,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 203,
+    "step": 204,
     "target_steps": 2000,
-    "progress_pct": 30.2,
-    "total_tokens_trained": 13791,
+    "progress_pct": 28.85,
+    "total_tokens_trained": 13862,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -188,14 +189,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4401,
+    "current_loss": 2.6639,
     "best_loss": 0.7998,
-    "perplexity": 11.47,
+    "perplexity": 14.35,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 22,
-      "identity_memory": 45,
+      "identity_memory": 46,
       "image_vision_media": 6,
       "general_dialogue": 66,
       "phone_automation": 8,
@@ -205,20 +206,13 @@
     },
     "languages_trained": {
       "hinglish": 56,
-      "english": 33,
+      "english": 34,
       "hindi_devanagari": 52,
       "european_latin": 33,
       "indic_regional": 16,
       "cjk_japanese": 13
     },
     "loss_history": [
-      {
-        "step": 179,
-        "loss": 2.6319,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 28.23
-      },
       {
         "step": 180,
         "loss": 2.6638,
@@ -386,32 +380,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.2
+      },
+      {
+        "step": 204,
+        "loss": 2.6639,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 28.85
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 233,
+    "current_samples": 234,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 267,
+        "remaining_samples": 266,
         "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2767,
+        "remaining_samples": 2766,
         "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9767,
+        "remaining_samples": 9766,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
