@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 48,
-  "samples_added": 94,
-  "ai_generated_questions": 33,
+  "cycles_completed": 49,
+  "samples_added": 95,
+  "ai_generated_questions": 34,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -40,22 +40,23 @@
     "மெத்தில், நான் கோவையில் ஒரு சிறிய கைத்தறிப் புடவை மற்றும் வீட்டு உபயோகத் துணிகள் ஆன்லைன் கடையைத் தொடங்கத் திட்டமிட்டுள்ளேன். தமிழகத்தின் கைத்தறித் தொகுப்புகளை (handloom clusters) எப்படி ஆராய்வது, நம்பகமான நெசவாளர் கூட்டுறவு சங்கங்கள் அல்லது நேரடி நெசவாளர்களை எப்படிக் கண்டறிவது, மற்றும் கப்பல் அனுப்புதல் (shipping), பேக்கேஜிங் மற்றும் டிஜிட்டல் சந்தைப்படுத்தல் ஆகியவற்றில் என்னென்ன விஷயங்களைக் கவனிக",
     "メチル、日本の伝統工芸品を扱う小さなECサイトを立ち上げようと思っています。競合調査や仕入れルートの探し方、初期費用や法規制についてWebリサーチを手伝ってもらえますか？",
     "Hey Methyl, main ek chhota sa skincare brand start karne ki soch raha hoon jo niacinamide serums aur barrier-repair moisturizers par focus karega. Kya tum mujhe bata sakte ho ki market mein kya trends chal rahe hain, main competitors kaise analyze karoon, aur ingredient sourcing ya regulations ke liye kya check karna chahiye?",
-    "Hey Methyl, I'm comparing electric standing desks for a small home office setup in the US—can you research the most reliable dual-motor models under $600 right now and show me how their weight capacities, desk sizes, and warranty terms stack up?"
+    "Hey Methyl, I'm comparing electric standing desks for a small home office setup in the US—can you research the most reliable dual-motor models under $600 right now and show me how their weight capacities, desk sizes, and warranty terms stack up?",
+    "Hola Methyl, estoy investigando proveedores de empaques compostables para un negocio pequeño de comida para llevar y quiero comparar sus opciones de forma ordenada. ¿Cómo puedo investigar bien a los proveedores en la web, verificar sus certificaciones ambientales y armar una tabla comparativa para tomar una decisión?"
   ],
-  "last_run_at": "2026-12-17 06:25:15",
+  "last_run_at": "2026-12-17 06:32:25",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Hey Methyl, I'm comparing electric standing desks for a small home office setup in the US—can you research the most reliable dual-motor models under $600 right now and show me how their weight capacities, desk sizes, and warranty terms stack up?",
+  "last_language": "Spanish",
+  "last_prompt": "Hola Methyl, estoy investigando proveedores de empaques compostables para un negocio pequeño de comida para llevar y quiero comparar sus opciones de forma ordenada. ¿Cómo puedo investigar bien a los proveedores en la web, verificar sus certificaciones ambientales y armar una tabla comparativa para tomar una decisión?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 105,
+  "total_corpus_samples": 106,
   "total_clusters": 10,
-  "vocab_size": 4210,
+  "vocab_size": 4276,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 3,
     "coding_web_dev": 8,
-    "identity_memory": 20,
+    "identity_memory": 21,
     "image_vision_media": 4,
     "general_dialogue": 20,
     "phone_automation": 8,
@@ -66,10 +67,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 94,
+    "step": 95,
     "target_steps": 2000,
-    "progress_pct": 29.69,
-    "total_tokens_trained": 6052,
+    "progress_pct": 29.11,
+    "total_tokens_trained": 6123,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -79,14 +80,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.951,
+    "current_loss": 2.0494,
     "best_loss": 0.7998,
-    "perplexity": 7.04,
+    "perplexity": 7.76,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 2,
       "coding_web_dev": 8,
-      "identity_memory": 13,
+      "identity_memory": 14,
       "image_vision_media": 4,
       "general_dialogue": 20,
       "phone_automation": 8,
@@ -98,18 +99,11 @@
       "hinglish": 44,
       "english": 23,
       "hindi_devanagari": 14,
-      "european_latin": 7,
+      "european_latin": 8,
       "indic_regional": 3,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 70,
-        "loss": 1.5986,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.09
-      },
       {
         "step": 71,
         "loss": 1.1161,
@@ -277,32 +271,39 @@
         "cluster": "greeting_casual",
         "language": "english",
         "progress_pct": 29.69
+      },
+      {
+        "step": 95,
+        "loss": 2.0494,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.11
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 105,
+    "current_samples": 106,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 395,
+        "remaining_samples": 394,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2895,
+        "remaining_samples": 2894,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9895,
+        "remaining_samples": 9894,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
