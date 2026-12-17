@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 100,
-  "samples_added": 135,
-  "ai_generated_questions": 75,
+  "cycles_completed": 101,
+  "samples_added": 136,
+  "ai_generated_questions": 76,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -81,21 +81,22 @@
     "Methyl, j'ai un dossier contenant plus de mille photos de famille et de voyages au format RAW et JPEG, et je veux trier automatiquement les images floues, convertir les fichiers en WebP léger pour une galerie web tout en gardant les originaux intactes, et extraire les dates de prise de vue depuis les métadonnées EXIF. Comment puis-je mettre en place ce pipeline proprement en Python ?",
     "মিথাইল, আমার ফোনে তোলা হাজারখানেক RAW ও HEIC ছবি আছে, যেগুলো ল্যাপটপে নিয়ে দ্রুত JPEG বা WebP-এ রূপান্তর করতে চাই এবং অপ্রয়োজনীয় এক্সিফ (EXIF) ডেটা মুছে ফেলতে চাই। কোনো কোড বা অটোমেশন পদ্ধতি দিয়ে এটা সহজে কীভাবে করা যায়?",
     "メチル、旅行中に撮った数百枚の動画クリップからハイライトリールを自動生成したいんだけど、FFmpegとPythonを組み合わせた効率的なワークフローを教えてくれない？",
-    "Methyl, mere paas ek chhota e-commerce store hai aur har product ke liye 5-6 alag angles ki photos hain—kya main un sabka background hatakar, size standardize karke, aur watermark add karke ek clean batch pipeline bana sakta hoon?"
+    "Methyl, mere paas ek chhota e-commerce store hai aur har product ke liye 5-6 alag angles ki photos hain—kya main un sabka background hatakar, size standardize karke, aur watermark add karke ek clean batch pipeline bana sakta hoon?",
+    "मेथाइल, मेरे पास पुराने पारिवारिक फोटो एल्बम की सैकड़ों स्कैन की हुई तस्वीरें हैं, जिनमें कई टेढ़ी हैं, किनारों पर धब्बे हैं और रंग फीके पड़ गए हैं। क्या हम Python और OpenCV या किसी आसान वर्कफ़्लो से इन्हें ऑटोमैटिक सीधा, साफ़ और बेहतर क्वालिटी में सेव कर सकते हैं?"
   ],
-  "last_run_at": "2026-12-17 11:55:17",
+  "last_run_at": "2026-12-17 12:02:38",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mere paas ek chhota e-commerce store hai aur har product ke liye 5-6 alag angles ki photos hain—kya main un sabka background hatakar, size standardize karke, aur watermark add karke ek clean batch pipeline bana sakta hoon?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथाइल, मेरे पास पुराने पारिवारिक फोटो एल्बम की सैकड़ों स्कैन की हुई तस्वीरें हैं, जिनमें कई टेढ़ी हैं, किनारों पर धब्बे हैं और रंग फीके पड़ गए हैं। क्या हम Python और OpenCV या किसी आसान वर्कफ़्लो से इन्हें ऑटोमैटिक सीधा, साफ़ और बेहतर क्वालिटी में सेव कर सकते हैं?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 153,
+  "total_corpus_samples": 154,
   "total_clusters": 10,
-  "vocab_size": 6895,
+  "vocab_size": 6959,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
-    "coding_web_dev": 18,
+    "coding_web_dev": 19,
     "identity_memory": 38,
     "image_vision_media": 4,
     "general_dialogue": 32,
@@ -107,10 +108,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 135,
+    "step": 136,
     "target_steps": 2000,
-    "progress_pct": 29.55,
-    "total_tokens_trained": 8963,
+    "progress_pct": 28.41,
+    "total_tokens_trained": 9034,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -120,13 +121,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1883,
+    "current_loss": 2.3775,
     "best_loss": 0.7998,
-    "perplexity": 8.92,
+    "perplexity": 10.78,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 18,
+      "coding_web_dev": 19,
       "identity_memory": 24,
       "image_vision_media": 4,
       "general_dialogue": 32,
@@ -138,19 +139,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 26,
-      "hindi_devanagari": 28,
+      "hindi_devanagari": 29,
       "european_latin": 18,
       "indic_regional": 7,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 111,
-        "loss": 2.1137,
-        "cluster": "coding_web_dev",
-        "language": "english",
-        "progress_pct": 29.23
-      },
       {
         "step": 112,
         "loss": 2.3078,
@@ -318,32 +312,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 29.55
+      },
+      {
+        "step": 136,
+        "loss": 2.3775,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.41
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 153,
+    "current_samples": 154,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 347,
+        "remaining_samples": 346,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2847,
+        "remaining_samples": 2846,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9847,
+        "remaining_samples": 9846,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
