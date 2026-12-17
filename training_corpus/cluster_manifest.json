@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 06:25:15",
-  "total_samples": 105,
+  "updated_at": "2026-12-17 06:32:24",
+  "total_samples": 106,
   "total_clusters": 10,
-  "vocab_size": 4210,
+  "vocab_size": 4276,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,30 +84,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 20,
+      "samples": 21,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 5,
         "english": 3,
         "cjk_japanese": 1,
-        "european_latin": 4
+        "european_latin": 5
       },
       "top_tokens": [
         "de",
         "en",
         "et",
         "kiya",
+        "cómo",
         "name",
         "आणि",
         "artesanal",
         "can",
         "cerámica",
-        "cómo",
-        "अलग",
-        "के"
+        "comparar",
+        "अलग"
       ],
-      "avg_quality": 0.973,
-      "updated_at": "2026-12-17 05:35:40"
+      "avg_quality": 0.971,
+      "updated_at": "2026-12-17 06:32:24"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -361,6 +361,7 @@
     "6af2b923e8fffd66556b3aaf",
     "ee289fbf2775e7ab4a81f239",
     "b45cbf30499a0e3350416c0f",
-    "e7d58ae53efc202b5f97689c"
+    "e7d58ae53efc202b5f97689c",
+    "5adf071557450f05835785b2"
   ]
 }
