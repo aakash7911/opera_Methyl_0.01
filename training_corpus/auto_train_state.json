@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 28,
-  "samples_added": 76,
-  "ai_generated_questions": 14,
+  "cycles_completed": 29,
+  "samples_added": 77,
+  "ai_generated_questions": 15,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -22,24 +22,25 @@
     "আমি কীভাবে বাংলা, হিন্দি/হিংলিশ এবং ইংরেজির মিশ্রণে দৈনন্দিন কাজের রুটিন, কোডিং প্র্যাকটিস এবং গুরুত্বপূর্ণ নোট একসাথে গুছিয়ে রাখতে পারি?",
     "मी एक लहानसा ऑनलाईन व्यवसाय चालवतो आणि मला मराठी, हिंग्लिश आणि इंग्रजीमध्ये ग्राहकांशी बोलायचे आहे तसेच ऑर्डर ट्रॅकिंग आणि इन्व्हेंटरी अपडेट्स स्वयंचलित (automate) करायचे आहेत. मी हे कसे सुरू करू शकतो?",
     "日本語、ヒングリッシュ（ローマ字ヒンディー語）、英語を混ぜて日常のタスク管理やメモ、簡単な自動化をしたいとき、どう整理して進めるのが一番効率的ですか？",
-    "Main apni freelance web development agency ke liye Hindi, Hinglish, aur English mein client proposals, invoices, aur daily project updates kaise smooth aur professional tarike se manage kar sakta hoon?"
+    "Main apni freelance web development agency ke liye Hindi, Hinglish, aur English mein client proposals, invoices, aur daily project updates kaise smooth aur professional tarike se manage kar sakta hoon?",
+    "मैं अपने नए शैक्षणिक ऐप के लिए भारत के ऑनलाइन ट्यूशन बाज़ार में प्रतिस्पर्धियों, कीमतों और उपयोगकर्ताओं की प्राथमिकताओं पर वेब रिसर्च कैसे करूँ ताकि एक ठोस लॉन्च रणनीति बना सकूँ?"
   ],
-  "last_run_at": "2026-12-17 04:03:48",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Main apni freelance web development agency ke liye Hindi, Hinglish, aur English mein client proposals, invoices, aur daily project updates kaise smooth aur professional tarike se manage kar sakta hoon?",
+  "last_run_at": "2026-12-17 04:10:54",
+  "last_cluster": "web_research_task",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मैं अपने नए शैक्षणिक ऐप के लिए भारत के ऑनलाइन ट्यूशन बाज़ार में प्रतिस्पर्धियों, कीमतों और उपयोगकर्ताओं की प्राथमिकताओं पर वेब रिसर्च कैसे करूँ ताकि एक ठोस लॉन्च रणनीति बना सकूँ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 87,
+  "total_corpus_samples": 88,
   "total_clusters": 10,
-  "vocab_size": 2578,
+  "vocab_size": 2650,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 15,
     "image_vision_media": 4,
-    "general_dialogue": 10,
+    "general_dialogue": 11,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -48,11 +49,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 76,
+    "step": 77,
     "target_steps": 2000,
-    "progress_pct": 31.7,
-    "total_tokens_trained": 4774,
-    "vocab_size": 497,
+    "progress_pct": 29.9,
+    "total_tokens_trained": 4845,
+    "vocab_size": 501,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -61,16 +62,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.5316,
+    "current_loss": 1.8265,
     "best_loss": 0.7998,
-    "perplexity": 4.63,
+    "perplexity": 6.21,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 8,
       "image_vision_media": 4,
-      "general_dialogue": 10,
+      "general_dialogue": 11,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -79,19 +80,12 @@
     "languages_trained": {
       "hinglish": 42,
       "english": 21,
-      "hindi_devanagari": 8,
+      "hindi_devanagari": 9,
       "european_latin": 3,
       "indic_regional": 1,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 52,
-        "loss": 6.186,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.09
-      },
       {
         "step": 53,
         "loss": 6.1889,
@@ -259,32 +253,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 31.7
+      },
+      {
+        "step": 77,
+        "loss": 1.8265,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.9
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 87,
+    "current_samples": 88,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 413,
+        "remaining_samples": 412,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2913,
+        "remaining_samples": 2912,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9913,
+        "remaining_samples": 9912,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
