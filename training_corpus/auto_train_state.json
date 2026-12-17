@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 71,
-  "samples_added": 116,
-  "ai_generated_questions": 55,
+  "cycles_completed": 72,
+  "samples_added": 117,
+  "ai_generated_questions": 56,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -62,24 +62,25 @@
     "Methyl, je dois faire une veille web rapide sur les meilleures façons d'extraire des données structurées depuis des sites dynamiques qui chargent leur contenu en JavaScript, sans me faire bloquer trop vite. Par où je commence et quelles sont les options les plus fiables ?",
     "মিথাইল, আমি একটি নতুন অনলাইন কোর্স প্ল্যাটফর্ম চালু করার আগে বাজারে বিদ্যমান প্রতিযোগীদের কোর্সের দাম, ফিচার এবং শিক্ষার্থীদের রিভিউ নিয়ে একটি ওয়েব রিসার্চ করতে চাই। কী কী ধাপে এবং কোন কোন সোর্স থেকে তথ্য সংগ্রহ করলে রিসার্চটি সবচেয়ে কার্যকর হবে?",
     "मेथिल, मला एका नवीन मराठी आरोग्य आणि फिटनेस ब्लॉगसाठी वेब रिसर्च करायचा आहे. सध्या कोणते फिटनेस ट्रेंड्स, आहार पद्धती आणि कंटेंट फॉर्मॅट्स जास्त लोकप्रिय आहेत आणि मी प्रभावी रिसर्च कसा करू शकतो?",
-    "மெத்தில், நான் சென்னையில் ஒரு புதிய ஸ்பெஷாலிட்டி காபி கடையைத் தொடங்க இருக்கிறேன். என் பகுதியில் உள்ள போட்டியாளர்களின் விலை நிர்ணயம், வாடிக்கையாளர் விமர்சனங்கள் மற்றும் பிரபலமான பானங்களை ஆராய எனக்கு ஒரு வெப் ரிசர்ச் திட்டம் தயார் செய்து கொடுங்கள்."
+    "மெத்தில், நான் சென்னையில் ஒரு புதிய ஸ்பெஷாலிட்டி காபி கடையைத் தொடங்க இருக்கிறேன். என் பகுதியில் உள்ள போட்டியாளர்களின் விலை நிர்ணயம், வாடிக்கையாளர் விமர்சனங்கள் மற்றும் பிரபலமான பானங்களை ஆராய எனக்கு ஒரு வெப் ரிசர்ச் திட்டம் தயார் செய்து கொடுங்கள்.",
+    "メチル、個人開発のSaaS向けに決済代行サービス（Stripe、Kommu、Pay.jpなど）を調査したいんだけど、日本の個人開発者によく使われている選択肢と、手数料や導入時の注意点を整理してもらえる？"
   ],
-  "last_run_at": "2026-12-17 09:15:03",
+  "last_run_at": "2026-12-17 09:22:08",
   "last_cluster": "web_research_task",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் சென்னையில் ஒரு புதிய ஸ்பெஷாலிட்டி காபி கடையைத் தொடங்க இருக்கிறேன். என் பகுதியில் உள்ள போட்டியாளர்களின் விலை நிர்ணயம், வாடிக்கையாளர் விமர்சனங்கள் மற்றும் பிரபலமான பானங்களை ஆராய எனக்கு ஒரு வெப் ரிசர்ச் திட்டம் தயார் செய்து கொடுங்கள்.",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、個人開発のSaaS向けに決済代行サービス（Stripe、Kommu、Pay.jpなど）を調査したいんだけど、日本の個人開発者によく使われている選択肢と、手数料や導入時の注意点を整理してもらえる？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 127,
+  "total_corpus_samples": 128,
   "total_clusters": 10,
-  "vocab_size": 5914,
+  "vocab_size": 5967,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 10,
     "identity_memory": 25,
     "image_vision_media": 4,
-    "general_dialogue": 31,
+    "general_dialogue": 32,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -88,10 +89,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 116,
+    "step": 117,
     "target_steps": 2000,
-    "progress_pct": 28.98,
-    "total_tokens_trained": 7614,
+    "progress_pct": 31.0,
+    "total_tokens_trained": 7685,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -101,16 +102,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1805,
+    "current_loss": 1.8596,
     "best_loss": 0.7998,
-    "perplexity": 8.85,
+    "perplexity": 6.42,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 10,
       "identity_memory": 18,
       "image_vision_media": 4,
-      "general_dialogue": 31,
+      "general_dialogue": 32,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 1,
@@ -122,16 +123,9 @@
       "hindi_devanagari": 22,
       "european_latin": 13,
       "indic_regional": 6,
-      "cjk_japanese": 4
+      "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 92,
-        "loss": 1.7388,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.94
-      },
       {
         "step": 93,
         "loss": 1.9169,
@@ -299,33 +293,40 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.98
+      },
+      {
+        "step": 117,
+        "loss": 1.8596,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 31.0
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 127,
+    "current_samples": 128,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 373,
+        "remaining_samples": 372,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2873,
+        "remaining_samples": 2872,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9873,
-        "estimated_days_left": 54.9,
+        "remaining_samples": 9872,
+        "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
