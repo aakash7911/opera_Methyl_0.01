@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 08:30:52",
-  "total_samples": 121,
+  "updated_at": "2026-12-17 08:37:54",
+  "total_samples": 122,
   "total_clusters": 10,
-  "vocab_size": 5433,
+  "vocab_size": 5489,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -59,10 +59,10 @@
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 8,
+      "samples": 9,
       "languages": {
         "hinglish": 5,
-        "english": 1,
+        "english": 2,
         "hindi_devanagari": 1,
         "indic_regional": 1
       },
@@ -76,12 +76,12 @@
         "website",
         "yad",
         "এবং",
+        "2026",
         "ane",
-        "aur",
-        "banao"
+        "aur"
       ],
       "avg_quality": 0.985,
-      "updated_at": "2026-12-17 02:59:37"
+      "updated_at": "2026-12-17 08:37:54"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
@@ -378,6 +378,7 @@
     "ce94d813477a8cd466cc04a5",
     "4a7cc8b424b8bf0b5bf1eb56",
     "01c95036787507e40a51d1dd",
-    "5906004b7f2bc6b507ae67bc"
+    "5906004b7f2bc6b507ae67bc",
+    "61b84c0fff67679715c2a430"
   ]
 }
