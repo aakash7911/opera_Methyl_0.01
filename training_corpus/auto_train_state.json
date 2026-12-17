@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 25,
+  "cycles_completed": 26,
   "samples_added": 74,
-  "ai_generated_questions": 11,
+  "ai_generated_questions": 12,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -22,20 +22,20 @@
     "আমি কীভাবে বাংলা, হিন্দি/হিংলিশ এবং ইংরেজির মিশ্রণে দৈনন্দিন কাজের রুটিন, কোডিং প্র্যাকটিস এবং গুরুত্বপূর্ণ নোট একসাথে গুছিয়ে রাখতে পারি?",
     "मी एक लहानसा ऑनलाईन व्यवसाय चालवतो आणि मला मराठी, हिंग्लिश आणि इंग्रजीमध्ये ग्राहकांशी बोलायचे आहे तसेच ऑर्डर ट्रॅकिंग आणि इन्व्हेंटरी अपडेट्स स्वयंचलित (automate) करायचे आहेत. मी हे कसे सुरू करू शकतो?"
   ],
-  "last_run_at": "2026-12-17 03:48:30",
+  "last_run_at": "2026-12-17 03:53:18",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मी एक लहानसा ऑनलाईन व्यवसाय चालवतो आणि मला मराठी, हिंग्लिश आणि इंग्रजीमध्ये ग्राहकांशी बोलायचे आहे तसेच ऑर्डर ट्रॅकिंग आणि इन्व्हेंटरी अपडेट्स स्वयंचलित (automate) करायचे आहेत. मी हे कसे सुरू करू शकतो?",
+  "last_language": "Tamil",
+  "last_prompt": "நான் ஒரு சிறிய ஆன்லைன் வியாபாரம் நடத்துகிறேன்; தமிழ், ஹிங்லிஷ் மற்றும் ஆங்கிலம் கலந்த வாடிக்கையாளர் சேவை, தினசரி ஆர்டர் கணக்கு, பைதான் ஆட்டோமேஷன் ஸ்கிரிப்ட் மற்றும் வாடிக்கையாளர்களுக்கு அனுப்பும் இமெயில் டெம்ப்ளேட்களை ஒரே இடத்தில் எப்படி ஒழுங்கமைப்பது?",
   "last_teacher": "browser_teacher",
-  "last_error": "",
-  "total_corpus_samples": 83,
+  "last_error": "teacher_output_filtered_low_quality",
+  "total_corpus_samples": 84,
   "total_clusters": 10,
-  "vocab_size": 2415,
+  "vocab_size": 1136,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 8,
-    "identity_memory": 12,
+    "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 10,
     "phone_automation": 8,
@@ -261,27 +261,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 83,
+    "current_samples": 84,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 417,
+        "remaining_samples": 416,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2917,
+        "remaining_samples": 2916,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9917,
+        "remaining_samples": 9916,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
