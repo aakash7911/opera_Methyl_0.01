@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 123,
-  "samples_added": 155,
-  "ai_generated_questions": 95,
+  "cycles_completed": 124,
+  "samples_added": 156,
+  "ai_generated_questions": 96,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -101,24 +101,25 @@
     "Methyl, I took a bunch of product photos of my handmade leather wallets on my phone under warm indoor lamps, and the colors look way too yellow while the shadows hide the stitching details. How can I fix the lighting and color balance cleanly without making the leather look fake?",
     "Methyl, tomé varias fotos de mi cerámica artesanal con luz cálida de interior y el color del esmalte azul salió verdoso y apagado. ¿Cómo puedo corregir el balance de blancos y mejorar la iluminación para que se vea fiel a la realidad?",
     "Methyl, j'ai pris plusieurs photos de mes bougies parfumées faites maison pour ma boutique en ligne, mais les reflets sur les pots en verre et la lumière irrégulière rendent les images peu attrayantes. Comment puis-je améliorer mes photos et retoucher les images existantes sans perdre les couleurs naturelles de la cire ?",
-    "মিথাইল, আমি নিজের হাতে তৈরি কিছু মাটির গয়নার ছবি তুলেছি অনলাইন পেজে দেওয়ার জন্য, কিন্তু ছবির রঙ ঠিকমতো বোঝা যাচ্ছে না আর ব্যাকগ্রাউন্ডটাও বেশ অগোছালো লাগছে। ছবিগুলো কীভাবে আরও পরিষ্কার ও আকর্ষণীয় করে এডিট করা যায় তার সহজ উপায় বলে দাও।"
+    "মিথাইল, আমি নিজের হাতে তৈরি কিছু মাটির গয়নার ছবি তুলেছি অনলাইন পেজে দেওয়ার জন্য, কিন্তু ছবির রঙ ঠিকমতো বোঝা যাচ্ছে না আর ব্যাকগ্রাউন্ডটাও বেশ অগোছালো লাগছে। ছবিগুলো কীভাবে আরও পরিষ্কার ও আকর্ষণীয় করে এডিট করা যায় তার সহজ উপায় বলে দাও।",
+    "मेथाइल, मी माझ्या हाताने विणलेल्या लोकरीच्या स्वेटरचे आणि मफलरचे काही फोटो काढले आहेत, पण ते खूप गडद आणि पिवळसर दिसत आहेत. ऑनलाइन विक्रीसाठी या फोटोंचा दर्जा सुधारण्यासाठी मी काय करू?"
   ],
-  "last_run_at": "2026-12-17 14:46:20",
+  "last_run_at": "2026-12-17 14:54:58",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি নিজের হাতে তৈরি কিছু মাটির গয়নার ছবি তুলেছি অনলাইন পেজে দেওয়ার জন্য, কিন্তু ছবির রঙ ঠিকমতো বোঝা যাচ্ছে না আর ব্যাকগ্রাউন্ডটাও বেশ অগোছালো লাগছে। ছবিগুলো কীভাবে আরও পরিষ্কার ও আকর্ষণীয় করে এডিট করা যায় তার সহজ উপায় বলে দাও।",
+  "last_language": "Marathi",
+  "last_prompt": "मेथाइल, मी माझ्या हाताने विणलेल्या लोकरीच्या स्वेटरचे आणि मफलरचे काही फोटो काढले आहेत, पण ते खूप गडद आणि पिवळसर दिसत आहेत. ऑनलाइन विक्रीसाठी या फोटोंचा दर्जा सुधारण्यासाठी मी काय करू?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 173,
+  "total_corpus_samples": 174,
   "total_clusters": 10,
-  "vocab_size": 8222,
+  "vocab_size": 8300,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 45,
     "image_vision_media": 5,
-    "general_dialogue": 40,
+    "general_dialogue": 41,
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -127,10 +128,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 155,
+    "step": 156,
     "target_steps": 2000,
-    "progress_pct": 28.71,
-    "total_tokens_trained": 10383,
+    "progress_pct": 29.29,
+    "total_tokens_trained": 10454,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -140,16 +141,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4291,
+    "current_loss": 2.3404,
     "best_loss": 0.7998,
-    "perplexity": 11.35,
+    "perplexity": 10.39,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 31,
       "image_vision_media": 5,
-      "general_dialogue": 40,
+      "general_dialogue": 41,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -158,19 +159,12 @@
     "languages_trained": {
       "hinglish": 52,
       "english": 28,
-      "hindi_devanagari": 35,
+      "hindi_devanagari": 36,
       "european_latin": 23,
       "indic_regional": 9,
       "cjk_japanese": 8
     },
     "loss_history": [
-      {
-        "step": 131,
-        "loss": 2.1458,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.68
-      },
       {
         "step": 132,
         "loss": 2.3835,
@@ -338,32 +332,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.71
+      },
+      {
+        "step": 156,
+        "loss": 2.3404,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.29
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 173,
+    "current_samples": 174,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 327,
+        "remaining_samples": 326,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2827,
+        "remaining_samples": 2826,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9827,
+        "remaining_samples": 9826,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
