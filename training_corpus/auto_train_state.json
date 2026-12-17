@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 93,
-  "samples_added": 130,
-  "ai_generated_questions": 70,
+  "cycles_completed": 94,
+  "samples_added": 131,
+  "ai_generated_questions": 71,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -76,22 +76,23 @@
     "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு சிறிய கடைக்கான சரக்கு மேலாண்மை (Inventory Management) அமைப்பை உருவாக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்துத் தாருங்கள்.",
     "Methyl, mujhe Python ke standard library (`argparse`, `json`, `pathlib`) ka use karke ek complete, detailed, aur runnable CLI Habit & Daily Goal Tracker bana kar do jisme add, complete, list, streak calculation, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks me do.",
     "मिथाइल, मेरे फ़ोन और लैपटॉप में सैकड़ों हाई-रेज़ोल्यूशन फ़ोटो और वीडियो भरे पड़े हैं, जिससे स्टोरेज भर रहा है। क्या तुम मुझे Python की मदद से एक ऐसा स्क्रिप्ट दे सकते हो जो बिना क्वालिटी ज़्यादा खराब किए फ़ोटो का साइज़ कम करे, उन्हें WebP या JPEG में बदले, और एक व्यवस्थित फ़ोल्डर में सेव कर दे?",
-    "Methyl, I'm building a media pipeline for a photography portfolio and need to convert raw/high-res JPEGs into modern web formats while keeping color accuracy and stripping sensitive GPS EXIF data. How should I compare WebP and AVIF, and what's a clean way to automate batch conversion and metadata cleanup in Python?"
+    "Methyl, I'm building a media pipeline for a photography portfolio and need to convert raw/high-res JPEGs into modern web formats while keeping color accuracy and stripping sensitive GPS EXIF data. How should I compare WebP and AVIF, and what's a clean way to automate batch conversion and metadata cleanup in Python?",
+    "Methyl, ¿cómo puedo organizar y convertir automáticamente cientos de fotos en formato RAW y HEIC a JPEG ligeros para la web sin perder nitidez ni borrar mis archivos originales?"
   ],
-  "last_run_at": "2026-12-17 11:04:18",
+  "last_run_at": "2026-12-17 11:11:31",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm building a media pipeline for a photography portfolio and need to convert raw/high-res JPEGs into modern web formats while keeping color accuracy and stripping sensitive GPS EXIF data. How should I compare WebP and AVIF, and what's a clean way to automate batch conversion and metadata cleanup in Python?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, ¿cómo puedo organizar y convertir automáticamente cientos de fotos en formato RAW y HEIC a JPEG ligeros para la web sin perder nitidez ni borrar mis archivos originales?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 148,
+  "total_corpus_samples": 149,
   "total_clusters": 10,
-  "vocab_size": 6609,
+  "vocab_size": 6676,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 16,
-    "identity_memory": 35,
+    "identity_memory": 36,
     "image_vision_media": 4,
     "general_dialogue": 32,
     "phone_automation": 8,
@@ -102,10 +103,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 130,
+    "step": 131,
     "target_steps": 2000,
-    "progress_pct": 28.07,
-    "total_tokens_trained": 8608,
+    "progress_pct": 29.68,
+    "total_tokens_trained": 8679,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -115,14 +116,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4,
+    "current_loss": 2.1458,
     "best_loss": 0.7998,
-    "perplexity": 11.02,
+    "perplexity": 8.55,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 16,
-      "identity_memory": 21,
+      "identity_memory": 22,
       "image_vision_media": 4,
       "general_dialogue": 32,
       "phone_automation": 8,
@@ -134,18 +135,11 @@
       "hinglish": 49,
       "english": 26,
       "hindi_devanagari": 27,
-      "european_latin": 16,
+      "european_latin": 17,
       "indic_regional": 7,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 106,
-        "loss": 2.2176,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.42
-      },
       {
         "step": 107,
         "loss": 2.2212,
@@ -313,32 +307,39 @@
         "cluster": "detailed_code_gen",
         "language": "english",
         "progress_pct": 28.07
+      },
+      {
+        "step": 131,
+        "loss": 2.1458,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.68
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 148,
+    "current_samples": 149,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 352,
-        "estimated_days_left": 2.0,
+        "remaining_samples": 351,
+        "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2852,
+        "remaining_samples": 2851,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9852,
+        "remaining_samples": 9851,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
