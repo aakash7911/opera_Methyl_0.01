@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 13:48:20",
-  "total_samples": 165,
+  "updated_at": "2026-12-17 13:55:34",
+  "total_samples": 166,
   "total_clusters": 10,
-  "vocab_size": 7748,
+  "vocab_size": 7845,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -114,15 +114,17 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 4,
+      "samples": 5,
       "languages": {
         "english": 1,
-        "hinglish": 3
+        "hinglish": 3,
+        "indic_regional": 1
       },
       "top_tokens": [
         "ek",
         "ho",
         "image",
+        "படங்களைத்",
         "banao",
         "betha",
         "bola",
@@ -130,11 +132,10 @@
         "breanch",
         "city",
         "cosmic",
-        "creat",
-        "cyberpunk"
+        "creat"
       ],
-      "avg_quality": 0.984,
-      "updated_at": "2026-12-16 15:28:43"
+      "avg_quality": 0.98,
+      "updated_at": "2026-12-17 13:55:34"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -426,6 +427,7 @@
     "e547ff5877ddd2e406863db1",
     "421d571f0c1dd123b85b52a1",
     "6d329d48667916a38e93d39b",
-    "2446374d41803f6d95706d17"
+    "2446374d41803f6d95706d17",
+    "a0c388535fca3e2b833aad78"
   ]
 }
