@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 170,
-  "samples_added": 185,
-  "ai_generated_questions": 126,
+  "cycles_completed": 171,
+  "samples_added": 186,
+  "ai_generated_questions": 127,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -131,21 +131,22 @@
     "Methyl, j'ai besoin d'optimiser une collection de 120 photos de plats de restaurant pour un nouveau menu numérique et une application de livraison : comment dois-je structurer la retouche, le cadrage et l'exportation pour qu'elles soient rapides à charger et appétissantes sur mobile ?",
     "মিথাইল, আমার অনলাইন স্টোরের জন্য প্রায় ২০০টি প্রোডাক্টের ছবি ওয়েবসাইটে আপলোড করব। ছবিগুলোর মান ঠিক রেখে সাইজ কমিয়ে পেজ লোডিং দ্রুত করার জন্য কোন ফরম্যাট, রেজোলিউশন এবং টুল বা স্ক্রিপ্ট ব্যবহার করা সবচেয়ে ভালো হবে?",
     "मिथाइल, माझ्या लहान ऑनलाईन कपड्यांच्या व्यवसायासाठी मला सुमारे १५० उत्पादनांचे फोटो (product photos) वेगवेगळ्या पार्श्वभूमीवर (backgrounds) तयार करायचे आहेत आणि वेबसाइटसाठी त्यांचा आकार (size) कमी करायचा आहे. मी हे काम सोप्या आणि जलद पद्धतीने कसे करू शकतो?",
-    "மெத்தில், என் YouTube வீடியோக்களுக்கு கூர்மையான, கவனத்தை ஈர்க்கும் தம்ப்நெயில்கள் (thumbnails) உருவாக்கவும், ஒரே மாதிரியான வண்ணத் தரம் (color grading) பராமரிக்கவும் ஒரு எளிமையான நடைமுறையைச் சொல்ல முடியுமா?"
+    "மெத்தில், என் YouTube வீடியோக்களுக்கு கூர்மையான, கவனத்தை ஈர்க்கும் தம்ப்நெயில்கள் (thumbnails) உருவாக்கவும், ஒரே மாதிரியான வண்ணத் தரம் (color grading) பராமரிக்கவும் ஒரு எளிமையான நடைமுறையைச் சொல்ல முடியுமா?",
+    "メチル、先月の旅行で撮った約300枚のJPEGとRAW写真がフォルダに混在しています。Webサイト掲載用にリサイズ・圧縮しつつ、撮影日ごとにフォルダ分けして重複も減らす実用的な手順やスクリプトを教えてもらえますか？"
   ],
-  "last_run_at": "2026-12-17 19:52:27",
+  "last_run_at": "2026-12-17 19:59:37",
   "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், என் YouTube வீடியோக்களுக்கு கூர்மையான, கவனத்தை ஈர்க்கும் தம்ப்நெயில்கள் (thumbnails) உருவாக்கவும், ஒரே மாதிரியான வண்ணத் தரம் (color grading) பராமரிக்கவும் ஒரு எளிமையான நடைமுறையைச் சொல்ல முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、先月の旅行で撮った約300枚のJPEGとRAW写真がフォルダに混在しています。Webサイト掲載用にリサイズ・圧縮しつつ、撮影日ごとにフォルダ分けして重複も減らす実用的な手順やスクリプトを教えてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 208,
+  "total_corpus_samples": 209,
   "total_clusters": 10,
-  "vocab_size": 9984,
+  "vocab_size": 10011,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
-    "coding_web_dev": 21,
+    "coding_web_dev": 22,
     "identity_memory": 56,
     "image_vision_media": 6,
     "general_dialogue": 57,
@@ -157,10 +158,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 185,
+    "step": 186,
     "target_steps": 2000,
-    "progress_pct": 30.04,
-    "total_tokens_trained": 12513,
+    "progress_pct": 30.25,
+    "total_tokens_trained": 12584,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -170,13 +171,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3707,
+    "current_loss": 2.3422,
     "best_loss": 0.7998,
-    "perplexity": 10.7,
+    "perplexity": 10.4,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 21,
+      "coding_web_dev": 22,
       "identity_memory": 38,
       "image_vision_media": 6,
       "general_dialogue": 57,
@@ -191,16 +192,9 @@
       "hindi_devanagari": 46,
       "european_latin": 29,
       "indic_regional": 14,
-      "cjk_japanese": 11
+      "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 161,
-        "loss": 2.4723,
-        "cluster": "image_vision_media",
-        "language": "hinglish",
-        "progress_pct": 28.63
-      },
       {
         "step": 162,
         "loss": 2.4247,
@@ -368,32 +362,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 30.04
+      },
+      {
+        "step": 186,
+        "loss": 2.3422,
+        "cluster": "coding_web_dev",
+        "language": "cjk_japanese",
+        "progress_pct": 30.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 208,
+    "current_samples": 209,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 292,
+        "remaining_samples": 291,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2792,
+        "remaining_samples": 2791,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9792,
+        "remaining_samples": 9791,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
