@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 20:24:53",
-  "total_samples": 212,
+  "updated_at": "2026-12-17 20:33:41",
+  "total_samples": 213,
   "total_clusters": 10,
-  "vocab_size": 10107,
+  "vocab_size": 10160,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,13 +87,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 58,
+      "samples": 59,
       "languages": {
         "hinglish": 15,
         "hindi_devanagari": 10,
         "english": 7,
         "cjk_japanese": 1,
-        "european_latin": 25
+        "european_latin": 26
       },
       "top_tokens": [
         "de",
@@ -105,12 +105,12 @@
         "can",
         "cerámica",
         "kiya",
+        "bien",
         "comparar",
-        "name",
-        "आणि"
+        "name"
       ],
       "avg_quality": 0.974,
-      "updated_at": "2026-12-17 20:24:53"
+      "updated_at": "2026-12-17 20:33:41"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -475,6 +475,7 @@
     "d7a7658f2733eaef9f2707ed",
     "d124fef087c2da90224e775d",
     "fde31d7d184452ad75b9e334",
-    "f45b564810c535dc90bbbe0d"
+    "f45b564810c535dc90bbbe0d",
+    "9affff070f97d4bb02812d69"
   ]
 }
