@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 108,
-  "samples_added": 143,
-  "ai_generated_questions": 83,
+  "cycles_completed": 109,
+  "samples_added": 144,
+  "ai_generated_questions": 84,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -89,22 +89,23 @@
     "মেথাইল, আমার কাছে পুকুর আর বনের হাজারখানেক বন্যপ্রাণীর ক্যামেরা-ট্র্যাপ ছবি আছে, যেগুলোর মধ্যে অর্ধেকের বেশি খালি বা শুধু বাতাসে নড়া ঘাসের ছবি। সঠিক প্রাণী শনাক্ত করে স্লাইডগুলো আলাদা করার জন্য আমি কী ওয়ার্কফ্লো বানাবো?",
     "मेथाइल, माझ्याकडे शेतातील पिकांच्या पानांचे आणि फळांचे सुमारे दीड हजार फोटो आहेत, ज्यामध्ये काही ठिकाणी किडींचा प्रादुर्भाव दिसतो आणि काही ठिकाणी पोषक तत्वांची कमतरता आहे. हे फोटो आपोआप तपासून रोग, कीड आणि कमतरतेनुसार वेगवेगळ्या फोल्डर्समध्ये कसे वर्गीकृत करायचे याबद्दल मला मार्गदर्शक तत्त्वे आणि एक स्क्रिप्ट हवी आहे.",
     "மெத்தைல், என்னிடம் ஒரு சின்ன ஆன்லைன் கைவினைப் பொருட்கள் கடை இருக்கு. தயாரித்த பொருட்களின் புகைப்படங்களை இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு முன், வெளிச்சம் சரியாக இல்லாத படங்களைச் சரிசெய்து, பின்னணியைச் சுத்தமாக்கி, ஒரே அளவில் ரீசைஸ் செய்ய எனக்கு ஒரு எளிய வழி சொல்ல முடியுமா?",
-    "メチル、旅行中にスマホで撮った街並みや食べ物の写真を整理して、ピンぼけや重複を消しつつ、SNS投稿用のベストショットとアルバム分けを効率よく進めたいのですが、どうすればいいですか？"
+    "メチル、旅行中にスマホで撮った街並みや食べ物の写真を整理して、ピンぼけや重複を消しつつ、SNS投稿用のベストショットとアルバム分けを効率よく進めたいのですが、どうすればいいですか？",
+    "Methyl, maine apne cafe ke menu items aur interiors ki 300+ photos phone se kheechi hain, par unmein kaafi photos mein lighting uneven hai, angles thode tedhe hain, aur Instagram reels ya posts ke liye best shots chhaantna mushkil ho raha hai. Kya tum in photos ko clean karne, best shots pick karne, aur social media ke hisaab se crop/color-grade karne ka ek smart workflow bana sakte ho—saath mein "
   ],
-  "last_run_at": "2026-12-17 12:56:04",
+  "last_run_at": "2026-12-17 13:04:19",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、旅行中にスマホで撮った街並みや食べ物の写真を整理して、ピンぼけや重複を消しつつ、SNS投稿用のベストショットとアルバム分けを効率よく進めたいのですが、どうすればいいですか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, maine apne cafe ke menu items aur interiors ki 300+ photos phone se kheechi hain, par unmein kaafi photos mein lighting uneven hai, angles thode tedhe hain, aur Instagram reels ya posts ke liye best shots chhaantna mushkil ho raha hai. Kya tum in photos ko clean karne, best shots pick karne, aur social media ke hisaab se crop/color-grade karne ka ek smart workflow bana sakte ho—saath mein ",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 161,
+  "total_corpus_samples": 162,
   "total_clusters": 10,
-  "vocab_size": 7483,
+  "vocab_size": 7527,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
-    "identity_memory": 40,
+    "identity_memory": 41,
     "image_vision_media": 4,
     "general_dialogue": 35,
     "phone_automation": 8,
@@ -115,10 +116,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 143,
+    "step": 144,
     "target_steps": 2000,
-    "progress_pct": 29.41,
-    "total_tokens_trained": 9531,
+    "progress_pct": 28.86,
+    "total_tokens_trained": 9602,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -128,14 +129,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.252,
+    "current_loss": 2.3465,
     "best_loss": 0.7998,
-    "perplexity": 9.51,
+    "perplexity": 10.45,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
-      "identity_memory": 26,
+      "identity_memory": 27,
       "image_vision_media": 4,
       "general_dialogue": 35,
       "phone_automation": 8,
@@ -144,7 +145,7 @@
       "web_research_task": 5
     },
     "languages_trained": {
-      "hinglish": 50,
+      "hinglish": 51,
       "english": 27,
       "hindi_devanagari": 31,
       "european_latin": 20,
@@ -152,13 +153,6 @@
       "cjk_japanese": 7
     },
     "loss_history": [
-      {
-        "step": 119,
-        "loss": 2.347,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 28.05
-      },
       {
         "step": 120,
         "loss": 2.1832,
@@ -326,32 +320,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.41
+      },
+      {
+        "step": 144,
+        "loss": 2.3465,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 28.86
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 161,
+    "current_samples": 162,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 339,
+        "remaining_samples": 338,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2839,
+        "remaining_samples": 2838,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9839,
+        "remaining_samples": 9838,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
