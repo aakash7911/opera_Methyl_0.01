@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Mehta — Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Developer & UI Engineer</p>
+          <h1>Fast, accessible web apps built with clean craft.</h1>
+          <p class="lead">
+            I design and build responsive interfaces, resilient APIs, and smooth user experiences
+            that perform reliably across mobile and desktop screens.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for select freelance & full-time roles</span>
+          </div>
+          <div class="metrics">
+            <div>
+              <strong>4+ yrs</strong>
+              <span>Building web products</span>
+            </div>
+            <div>
+              <strong>28+</strong>
+              <span>Shipped apps & sites</span>
+            </div>
+            <div>
+              <strong>99/100</strong>
+              <span>Performance focus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">About</p>
+          <h2>Practical engineering with strong visual polish.</h2>
+        </div>
+        <p class="about-text">
+          I focus on turning complex workflows into clear, responsive interfaces. From semantic
+          markup and fluid layouts to maintainable client-side state, every layer is built to stay
+          fast as products grow.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Recent projects</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn is-active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="web">
+            <div class="project-meta">Web App • 2026</div>
+            <h3>PulseBoard Analytics</h3>
+            <p>
+              Real-time metrics dashboard with keyboard-friendly filtering, responsive charts,
+              and offline-ready caching.
+            </p>
+            <ul class="tag-list">
+              <li>HTML5</li>
+              <li>CSS Grid</li>
+              <li>TypeScript</li>
+            </ul>
+            <a href="#contact" class="text-link">Request case study</a>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <div class="project-meta">UI System • 2025</div>
+            <h3>Nova Design Tokens</h3>
+            <p>
+              Accessible component tokens, theme switcher, and spacing scales supporting light and
+              dark modes without layout shift.
+            </p>
+            <ul class="tag-list">
+              <li>CSS Variables</li>
+              <li>A11y</li>
+              <li>Documentation</li>
+            </ul>
+            <a href="#contact" class="text-link">Request case study</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-meta">Web App • 2025</div>
+            <h3>RouteCraft Planner</h3>
+            <p>
+              Multi-stop itinerary builder with instant search, mobile-first map drawer, and
+              shareable trip summaries.
+            </p>
+            <ul class="tag-list">
+              <li>Responsive UI</li>
+              <li>REST API</li>
+              <li>JavaScript</li>
+            </ul>
+            <a href="#contact" class="text-link">Request case study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Frontend & Layout</h3>
+            <ul>
+              <li>Semantic HTML5 & WCAG accessibility</li>
+              <li>Modern CSS Grid, Flexbox & clamp() typography</li>
+              <li>Interactive UI & progressive enhancement</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Application Engineering</h3>
+            <ul>
+              <li>Clean JavaScript architecture & state handling</li>
+              <li>API integration & resilient error states</li>
+              <li>Core Web Vitals & asset optimization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2>Let us build something useful.</h2>
+          <p class="lead">
+            Have a project idea, team role, or question? Send a note below.
+          </p>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Riya Sharma" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="riya@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your timeline and goals..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Aarav Mehta — Built with HTML, CSS, and JavaScript.</p>
+      <a href="#hero" class="text-link">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
