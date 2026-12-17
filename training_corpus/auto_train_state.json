@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 144,
+  "cycles_completed": 145,
   "samples_added": 165,
   "ai_generated_questions": 105,
   "consolidated_turns": 60,
@@ -113,20 +113,20 @@
     "মিথাইল, আগামী পরশু আমার ফিজিক্সের পরীক্ষা আছে আর নিউটনের গতির দ্বিতীয় সূত্র আর ভরবেগের সংরক্ষণ সূত্র নিয়ে খুব কনফিউশন হচ্ছে। সহজ ভাষায় বুঝিয়ে দিয়ে একটা ছোট উদাহরণ সহ বুঝিয়ে দেবে?",
     "மெத்தில், நாளை எனக்கு உயிரியல் தேர்வு இருக்கிறது. மைட்டோகாண்ட்ரியா மற்றும் குளோரோபிளாஸ்ட் இடையே உள்ள முக்கிய வேறுபாடுகள் என்னென்ன, எளிமையாக விளக்க முடியுமா?"
   ],
-  "last_run_at": "2026-12-17 16:49:03",
+  "last_run_at": "2026-12-17 16:50:19",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
+  "last_language": "Hinglish",
   "last_prompt": "1st sem web development exam ke important questions batao",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 186,
+  "total_corpus_samples": 187,
   "total_clusters": 10,
-  "vocab_size": 8843,
+  "vocab_size": 1593,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
-    "identity_memory": 49,
+    "identity_memory": 50,
     "image_vision_media": 6,
     "general_dialogue": 47,
     "phone_automation": 8,
@@ -353,27 +353,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 186,
+    "current_samples": 187,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 314,
+        "remaining_samples": 313,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2814,
+        "remaining_samples": 2813,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9814,
+        "remaining_samples": 9813,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
