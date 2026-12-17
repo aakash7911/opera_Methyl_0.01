@@ -1,0 +1,23 @@
+{
+  "chat_id": "7dda9b5381",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-17 16:54:02",
+  "updated_at": "2026-12-17 16:55:25",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
+      "timestamp": "2026-12-17 16:55:25",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Jab kisi website par login aur session verification safely kaam karta hai, to uske peeche kuch clear security steps hote hain taaki user ka account aur data safe rahe.\n\nLogin ka safe flow\n\n- User apna email ya username aur password enter karta hai aur connection hamesha HTTPS par hona chahiye taaki data encrypt rahe.\n\n- Server plain password kabhi store nahi karta; database mein sirf strong salted hash (jaise bcrypt ya Argon2) save hota hai.\n\n- Login ke waqt server entered password ko verify karta hai. Agar match kare, to ek secure session ya token generate hota hai.\n\n- Extra security ke liye MFA ya OTP use kiya ja sakta hai, aur brute-force attacks rokne ke liye rate limiting lagayi jaati hai.\n\nSession verification ka safe flow\n\n- Session-based auth mein server ek random, unguessable session ID banata hai aur usay HttpOnly, Secure, aur SameSite cookie mein browser ko bhejta hai.\n\n- Token-based auth (jaise short-lived access token + rotating refresh token) mein bhi tokens ko safe storage aur strict expiry ke saath handle kiya jaata hai.\n\n- Har protected request par server session ID ya token ko validate karta hai, check karta hai ki woh expire ya revoke to nahi hua, aur user ki permissions dekhta hai.\n\nZaroori security practices\n\n- Password kabhi logs, URL query strings, ya localStorage mein na rakhein.\n\n- Cookie flags jaise HttpOnly (XSS se bachav), Secure (sirf HTTPS), aur SameSite (CSRF se bachav) enable rakhein.\n\n- Logout par server side session ya refresh token ko invalidate karein, aur idle ya absolute timeout set rakhein.",
+      "timestamp": "2026-12-17 16:55:25",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
