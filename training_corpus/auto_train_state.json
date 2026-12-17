@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 114,
-  "samples_added": 146,
-  "ai_generated_questions": 86,
+  "cycles_completed": 115,
+  "samples_added": 147,
+  "ai_generated_questions": 87,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -92,24 +92,25 @@
     "メチル、旅行中にスマホで撮った街並みや食べ物の写真を整理して、ピンぼけや重複を消しつつ、SNS投稿用のベストショットとアルバム分けを効率よく進めたいのですが、どうすればいいですか？",
     "Methyl, maine apne cafe ke menu items aur interiors ki 300+ photos phone se kheechi hain, par unmein kaafi photos mein lighting uneven hai, angles thode tedhe hain, aur Instagram reels ya posts ke liye best shots chhaantna mushkil ho raha hai. Kya tum in photos ko clean karne, best shots pick karne, aur social media ke hisaab se crop/color-grade karne ka ek smart workflow bana sakte ho—saath mein ",
     "Methyl, tengo unas 450 fotos de un taller de cerámica artesanal en mi teléfono y en la nube: piezas crudas, esmaltes de prueba, horneadas terminadas y vídeos cortos del torno. ¿Cómo puedo organizarlas, limpiar las borrosas o repetidas y sacar un catálogo visual limpio junto con un par de clips cortos para redes?",
-    "মেথাইল, আমার পুরোনো পারিবারিক অ্যালবামের স্ক্যান করা ছবিগুলো খুব ঝাপসা, দাগ পড়া আর রঙ ফিকে হয়ে গেছে। এগুলো ঠিক করে ভালো মানের ডিজিটাল ছবিতে রূপান্তর করার জন্য আমাকে কী কী ধাপ অনুসরণ করতে হবে?"
+    "মেথাইল, আমার পুরোনো পারিবারিক অ্যালবামের স্ক্যান করা ছবিগুলো খুব ঝাপসা, দাগ পড়া আর রঙ ফিকে হয়ে গেছে। এগুলো ঠিক করে ভালো মানের ডিজিটাল ছবিতে রূপান্তর করার জন্য আমাকে কী কী ধাপ অনুসরণ করতে হবে?",
+    "मेथाइल, माझ्याकडे गेल्या महिन्यातील वाढदिवसाच्या पार्टीचे आणि कौटुंबिक सहलीचे सुमारे ६०० फोटो आहेत. त्यातील अस्पष्ट (blurry), एकाच दृश्याचे वारंवार आलेले आणि डोळे बंद असलेले फोटो वेगळे करून, चांगले फोटो कार्यक्रम आणि तारखेनुसार फोल्डरमध्ये कसे व्यवस्थित करता येतील? तसेच काही खास फोटोंसाठी रंगसंगती (color grading) आणि क्रॉपिंगचा उत्तम अंदाज कसा घ्यावा?"
   ],
-  "last_run_at": "2026-12-17 13:41:14",
+  "last_run_at": "2026-12-17 13:48:20",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মেথাইল, আমার পুরোনো পারিবারিক অ্যালবামের স্ক্যান করা ছবিগুলো খুব ঝাপসা, দাগ পড়া আর রঙ ফিকে হয়ে গেছে। এগুলো ঠিক করে ভালো মানের ডিজিটাল ছবিতে রূপান্তর করার জন্য আমাকে কী কী ধাপ অনুসরণ করতে হবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथाइल, माझ्याकडे गेल्या महिन्यातील वाढदिवसाच्या पार्टीचे आणि कौटुंबिक सहलीचे सुमारे ६०० फोटो आहेत. त्यातील अस्पष्ट (blurry), एकाच दृश्याचे वारंवार आलेले आणि डोळे बंद असलेले फोटो वेगळे करून, चांगले फोटो कार्यक्रम आणि तारखेनुसार फोल्डरमध्ये कसे व्यवस्थित करता येतील? तसेच काही खास फोटोंसाठी रंगसंगती (color grading) आणि क्रॉपिंगचा उत्तम अंदाज कसा घ्यावा?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 164,
+  "total_corpus_samples": 165,
   "total_clusters": 10,
-  "vocab_size": 7667,
+  "vocab_size": 7748,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 42,
     "image_vision_media": 4,
-    "general_dialogue": 36,
+    "general_dialogue": 37,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 6,
@@ -118,10 +119,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 146,
+    "step": 147,
     "target_steps": 2000,
-    "progress_pct": 28.13,
-    "total_tokens_trained": 9744,
+    "progress_pct": 29.06,
+    "total_tokens_trained": 9815,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -131,16 +132,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4758,
+    "current_loss": 2.3307,
     "best_loss": 0.7998,
-    "perplexity": 11.89,
+    "perplexity": 10.29,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 28,
       "image_vision_media": 4,
-      "general_dialogue": 36,
+      "general_dialogue": 37,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -149,19 +150,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 27,
-      "hindi_devanagari": 32,
+      "hindi_devanagari": 33,
       "european_latin": 21,
       "indic_regional": 8,
       "cjk_japanese": 7
     },
     "loss_history": [
-      {
-        "step": 122,
-        "loss": 2.4275,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.64
-      },
       {
         "step": 123,
         "loss": 2.3253,
@@ -329,32 +323,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.13
+      },
+      {
+        "step": 147,
+        "loss": 2.3307,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.06
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 164,
+    "current_samples": 165,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 336,
+        "remaining_samples": 335,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2836,
+        "remaining_samples": 2835,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9836,
+        "remaining_samples": 9835,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
