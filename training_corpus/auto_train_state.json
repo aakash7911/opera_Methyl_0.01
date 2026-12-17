@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 58,
-  "samples_added": 103,
-  "ai_generated_questions": 42,
+  "cycles_completed": 59,
+  "samples_added": 104,
+  "ai_generated_questions": 43,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -49,22 +49,23 @@
     "Hey Methyl, main Bangalore mein apna ek chhota artisanal sourdough bakery aur cafe launch karne ka plan kar raha hoon — kya tum mujhe equipment, flour sourcing, aur first-month launch checklist par ek practical roadmap de sakte ho?",
     "मेथिल, मैं जयपुर में अपना एक छोटा सा ब्लॉक-प्रिंटेड लिनन कपड़ों का ब्रांड शुरू कर रहा हूँ। शुरुआती प्लानिंग, सप्लायर ढूँढने, और सोशल मीडिया मार्केटिंग में मेरी कैसे मदद कर सकते हो?",
     "Hey Methyl, I'm launching a small handmade candle and home fragrance brand in Seattle and want to connect with customers across English, Spanish, and Hindi-speaking communities—how can I structure my product storytelling, multilingual launch messaging, and early online storefront setup without losing authenticity?",
-    "Hola Methyl, tengo un examen parcial de biología celular la próxima semana y me cuesta mucho diferenciar la mitosis de la meiosis y recordar qué ocurre en cada fase. ¿Me puedes ayudar a entenderlo claro y darme unas preguntas de práctica para repasar?"
+    "Hola Methyl, tengo un examen parcial de biología celular la próxima semana y me cuesta mucho diferenciar la mitosis de la meiosis y recordar qué ocurre en cada fase. ¿Me puedes ayudar a entenderlo claro y darme unas preguntas de práctica para repasar?",
+    "Salut Methyl, j'ai un examen de droit constitutionnel dans deux semaines et je n'arrive pas à bien distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori. Tu peux m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?"
   ],
-  "last_run_at": "2026-12-17 07:38:09",
+  "last_run_at": "2026-12-17 07:46:32",
   "last_cluster": "study_exam_qa",
-  "last_language": "Spanish",
-  "last_prompt": "Hola Methyl, tengo un examen parcial de biología celular la próxima semana y me cuesta mucho diferenciar la mitosis de la meiosis y recordar qué ocurre en cada fase. ¿Me puedes ayudar a entenderlo claro y darme unas preguntas de práctica para repasar?",
+  "last_language": "French",
+  "last_prompt": "Salut Methyl, j'ai un examen de droit constitutionnel dans deux semaines et je n'arrive pas à bien distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori. Tu peux m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 114,
+  "total_corpus_samples": 115,
   "total_clusters": 10,
-  "vocab_size": 4932,
+  "vocab_size": 5005,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 8,
-    "identity_memory": 22,
+    "identity_memory": 23,
     "image_vision_media": 4,
     "general_dialogue": 24,
     "phone_automation": 8,
@@ -75,10 +76,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 103,
+    "step": 104,
     "target_steps": 2000,
-    "progress_pct": 29.31,
-    "total_tokens_trained": 6691,
+    "progress_pct": 28.93,
+    "total_tokens_trained": 6762,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -88,14 +89,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0587,
+    "current_loss": 2.1262,
     "best_loss": 0.7998,
-    "perplexity": 7.84,
+    "perplexity": 8.38,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 8,
-      "identity_memory": 15,
+      "identity_memory": 16,
       "image_vision_media": 4,
       "general_dialogue": 24,
       "phone_automation": 8,
@@ -107,18 +108,11 @@
       "hinglish": 45,
       "english": 24,
       "hindi_devanagari": 17,
-      "european_latin": 10,
+      "european_latin": 11,
       "indic_regional": 4,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 79,
-        "loss": 1.6458,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 31.09
-      },
       {
         "step": 80,
         "loss": 1.8429,
@@ -286,32 +280,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.31
+      },
+      {
+        "step": 104,
+        "loss": 2.1262,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 114,
+    "current_samples": 115,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 386,
+        "remaining_samples": 385,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2886,
+        "remaining_samples": 2885,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9886,
+        "remaining_samples": 9885,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
