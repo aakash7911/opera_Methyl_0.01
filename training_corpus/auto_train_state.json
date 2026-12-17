@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 173,
-  "samples_added": 188,
-  "ai_generated_questions": 129,
+  "cycles_completed": 174,
+  "samples_added": 189,
+  "ai_generated_questions": 130,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -134,22 +134,23 @@
     "மெத்தில், என் YouTube வீடியோக்களுக்கு கூர்மையான, கவனத்தை ஈர்க்கும் தம்ப்நெயில்கள் (thumbnails) உருவாக்கவும், ஒரே மாதிரியான வண்ணத் தரம் (color grading) பராமரிக்கவும் ஒரு எளிமையான நடைமுறையைச் சொல்ல முடியுமா?",
     "メチル、先月の旅行で撮った約300枚のJPEGとRAW写真がフォルダに混在しています。Webサイト掲載用にリサイズ・圧縮しつつ、撮影日ごとにフォルダ分けして重複も減らす実用的な手順やスクリプトを教えてもらえますか？",
     "Methyl, mujhe apne food blog ke liye 150+ photos ka batch crop, color-correct, aur WebP mein convert karna hai taaki page load fast ho—is kaam ko batch mein automate karne ka best tarika kya hai?",
-    "मिथाइल, मैंने घर पर ही अपने नए हैंडमेड मिट्टी के बर्तनों और दीयों की करीब 80 तस्वीरें खींची हैं, लेकिन खिड़की से आती तेज़ धूप की वजह से कुछ हिस्सों में बहुत ज़्यादा चमक आ गई है और कुछ कोने अंधेरे हैं। बिना फोटोशॉप में घंटों लगाए, इन तस्वीरों की रोशनी संतुलित करने और रंगों को प्राकृतिक दिखाने का सबसे आसान और तेज़ तरीका क्या है?"
+    "मिथाइल, मैंने घर पर ही अपने नए हैंडमेड मिट्टी के बर्तनों और दीयों की करीब 80 तस्वीरें खींची हैं, लेकिन खिड़की से आती तेज़ धूप की वजह से कुछ हिस्सों में बहुत ज़्यादा चमक आ गई है और कुछ कोने अंधेरे हैं। बिना फोटोशॉप में घंटों लगाए, इन तस्वीरों की रोशनी संतुलित करने और रंगों को प्राकृतिक दिखाने का सबसे आसान और तेज़ तरीका क्या है?",
+    "Methyl, I filmed a two-hour podcast with two cameras—one angled on the host and one on the guest—and I want to turn the best moments into vertical short-form clips with dynamic speaker switching and clean captions. How should I structure my workflow so it doesn't take all weekend?"
   ],
-  "last_run_at": "2026-12-17 20:17:44",
+  "last_run_at": "2026-12-17 20:24:54",
   "last_cluster": "image_vision_media",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मिथाइल, मैंने घर पर ही अपने नए हैंडमेड मिट्टी के बर्तनों और दीयों की करीब 80 तस्वीरें खींची हैं, लेकिन खिड़की से आती तेज़ धूप की वजह से कुछ हिस्सों में बहुत ज़्यादा चमक आ गई है और कुछ कोने अंधेरे हैं। बिना फोटोशॉप में घंटों लगाए, इन तस्वीरों की रोशनी संतुलित करने और रंगों को प्राकृतिक दिखाने का सबसे आसान और तेज़ तरीका क्या है?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I filmed a two-hour podcast with two cameras—one angled on the host and one on the guest—and I want to turn the best moments into vertical short-form clips with dynamic speaker switching and clean captions. How should I structure my workflow so it doesn't take all weekend?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 211,
+  "total_corpus_samples": 212,
   "total_clusters": 10,
-  "vocab_size": 10069,
+  "vocab_size": 10107,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 22,
-    "identity_memory": 57,
+    "identity_memory": 58,
     "image_vision_media": 6,
     "general_dialogue": 58,
     "phone_automation": 8,
@@ -160,10 +161,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 188,
+    "step": 189,
     "target_steps": 2000,
-    "progress_pct": 29.45,
-    "total_tokens_trained": 12726,
+    "progress_pct": 27.85,
+    "total_tokens_trained": 12797,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -173,14 +174,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4825,
+    "current_loss": 2.7466,
     "best_loss": 0.7998,
-    "perplexity": 11.97,
+    "perplexity": 15.59,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 39,
+      "identity_memory": 40,
       "image_vision_media": 6,
       "general_dialogue": 58,
       "phone_automation": 8,
@@ -190,20 +191,13 @@
     },
     "languages_trained": {
       "hinglish": 55,
-      "english": 31,
+      "english": 32,
       "hindi_devanagari": 47,
       "european_latin": 29,
       "indic_regional": 14,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 164,
-        "loss": 2.5536,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.23
-      },
       {
         "step": 165,
         "loss": 2.3292,
@@ -371,32 +365,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.45
+      },
+      {
+        "step": 189,
+        "loss": 2.7466,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 27.85
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 211,
+    "current_samples": 212,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 289,
+        "remaining_samples": 288,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2789,
+        "remaining_samples": 2788,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9789,
+        "remaining_samples": 9788,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
