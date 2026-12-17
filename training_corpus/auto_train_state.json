@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 166,
-  "samples_added": 181,
-  "ai_generated_questions": 122,
+  "cycles_completed": 167,
+  "samples_added": 182,
+  "ai_generated_questions": 123,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -127,22 +127,23 @@
     "メチル、来月の経済学の試験に向けて、ミクロ経済学の「機会費用」と「限界効用逓減の法則」の違いと、試験でよく出るポイントや具体例をわかりやすく整理してもらえますか？",
     "Methyl, agle mahine mere operating systems ke exam ke liye deadlocks, mutual exclusion, aur deadlock avoidance vs deadlock prevention ke beech ka farak samjha do, saath mein exam mein aane wale important points bhi batao.",
     "Methyl, can you write a complete, runnable multi-file Python asynchronous task scheduler and worker pool backed by SQLite using only the standard library, complete with retry backoff, task cancellation, and a CLI entry point?",
-    "Methyl, necesito preparar un lote de 40 imágenes de producto para mi tienda online: algunas salieron oscuras, otras tienen fondos desordenados y quiero exportarlas en WebP y JPEG sin perder nitidez. ¿Qué flujo de trabajo me recomiendas y qué herramientas puedo usar?"
+    "Methyl, necesito preparar un lote de 40 imágenes de producto para mi tienda online: algunas salieron oscuras, otras tienen fondos desordenados y quiero exportarlas en WebP y JPEG sin perder nitidez. ¿Qué flujo de trabajo me recomiendas y qué herramientas puedo usar?",
+    "Methyl, j'ai besoin d'optimiser une collection de 120 photos de plats de restaurant pour un nouveau menu numérique et une application de livraison : comment dois-je structurer la retouche, le cadrage et l'exportation pour qu'elles soient rapides à charger et appétissantes sur mobile ?"
   ],
-  "last_run_at": "2026-12-17 19:22:18",
+  "last_run_at": "2026-12-17 19:31:00",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito preparar un lote de 40 imágenes de producto para mi tienda online: algunas salieron oscuras, otras tienen fondos desordenados y quiero exportarlas en WebP y JPEG sin perder nitidez. ¿Qué flujo de trabajo me recomiendas y qué herramientas puedo usar?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai besoin d'optimiser une collection de 120 photos de plats de restaurant pour un nouveau menu numérique et une application de livraison : comment dois-je structurer la retouche, le cadrage et l'exportation pour qu'elles soient rapides à charger et appétissantes sur mobile ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 204,
+  "total_corpus_samples": 205,
   "total_clusters": 10,
-  "vocab_size": 9730,
+  "vocab_size": 9793,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
-    "identity_memory": 55,
+    "identity_memory": 56,
     "image_vision_media": 6,
     "general_dialogue": 55,
     "phone_automation": 8,
@@ -153,10 +154,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 181,
+    "step": 182,
     "target_steps": 2000,
-    "progress_pct": 28.79,
-    "total_tokens_trained": 12229,
+    "progress_pct": 27.89,
+    "total_tokens_trained": 12300,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -166,14 +167,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5525,
+    "current_loss": 2.702,
     "best_loss": 0.7998,
-    "perplexity": 12.84,
+    "perplexity": 14.91,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
-      "identity_memory": 37,
+      "identity_memory": 38,
       "image_vision_media": 6,
       "general_dialogue": 55,
       "phone_automation": 8,
@@ -185,18 +186,11 @@
       "hinglish": 54,
       "english": 31,
       "hindi_devanagari": 44,
-      "european_latin": 28,
+      "european_latin": 29,
       "indic_regional": 13,
       "cjk_japanese": 11
     },
     "loss_history": [
-      {
-        "step": 157,
-        "loss": 2.3018,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 29.56
-      },
       {
         "step": 158,
         "loss": 2.4183,
@@ -364,32 +358,39 @@
         "cluster": "web_research_task",
         "language": "european_latin",
         "progress_pct": 28.79
+      },
+      {
+        "step": 182,
+        "loss": 2.702,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 27.89
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 204,
+    "current_samples": 205,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 296,
+        "remaining_samples": 295,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2796,
+        "remaining_samples": 2795,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9796,
+        "remaining_samples": 9795,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
