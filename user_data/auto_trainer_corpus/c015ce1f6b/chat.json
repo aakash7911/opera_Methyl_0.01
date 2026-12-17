@@ -1,0 +1,45 @@
+{
+  "chat_id": "c015ce1f6b",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-17 16:27:16",
+  "updated_at": "2026-12-17 16:29:04",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'multilingual_all'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u092e\u0947\u0925\u093e\u0907\u0932, \u092e\u0940 \u092e\u093e\u091d\u094d\u092f\u093e \u0939\u093e\u0924\u093e\u0928\u0947 \u0935\u093f\u0923\u0932\u0947\u0932\u094d\u092f\u093e \u0932\u094b\u0915\u0930\u0940\u091a\u094d\u092f\u093e \u0938\u094d\u0935\u0947\u091f\u0930\u091a\u0947 \u0906\u0923\u093f \u092e\u092b; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0ba8\u0bbe\u0ba9\u0bcd \u0b8e\u0ba9\u0bcd \u0b9a\u0bbf\u0bb1\u0bbf\u0baf \u0b86\u0ba9\u0bcd\u0bb2\u0bc8\u0ba9\u0bcd \u0b95\u0bc8\u0bb5\u0bbf\u0ba9\u0bc8\u0baa\u0bcd \u0baa\u0bca\u0bb0\u0bc1\u0b9f\u0bcd\u0b95\u0bb3\u0bcd \u0b95\u0b9f\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0b95; \u30e1\u30c1\u30eb\u3001\u30aa\u30f3\u30e9\u30a4\u30f3\u30b7\u30e7\u30c3\u30d7\u7528\u306b\u624b\u4f5c\u308a\u30a2\u30af\u30bb\u30b5\u30ea\u30fc\u306e\u5199\u771f\u3092\u4f55\u679a\u304b\u64ae\u3063\u305f\u3093\u3060\u3051\u3069\u3001\u80cc\u666f\u306e\u751f\u6d3b\u611f\u304c\u6d88\u3048\u306a\u304f\u3066\u56f0\u3063\u3066\u308b\u3093\u3060\u3088\u306d\u3002; \u092e\u0947\u0925\u093e\u0907\u0932, \u092e\u0948\u0902\u0928\u0947 \u0905\u092a\u0928\u0947 \u091b\u094b\u091f\u0947 \u0938\u0947 \u0939\u094b\u092e\u092e\u0947\u0921 \u0905\u091a\u093e\u0930 \u0914\u0930 \u092e\u0938\u093e\u0932\u094b\u0902 \u0915\u0947 \u092c\u093f\u091c\u0928\u0947\u0938 \u0915; Methyl, I took photos of my homemade sourdough loaves to pos; Methyl, maine apne chhote se candle-making business ke liye ]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-17 16:29:04",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Ye rahi aapki photo (methyl_photo.png)! Aap is par '\ud83c\udfa8 Studio' click karke filters/text edit bhi kar sakte hain.",
+      "timestamp": "2026-12-17 16:29:04",
+      "files": [],
+      "attachments": [
+        {
+          "name": "methyl_photo.png",
+          "kind": "image",
+          "mime": "image/png",
+          "size": 85885,
+          "summary": "methyl_photo.png | 768x768 (square) | PNG/RGB | 84KB | tone: dark | colors: #0d101d, #212235, #594564, #0d0a1e",
+          "source": "studio_render",
+          "uploaded_at": "2026-12-17 16:29:04"
+        }
+      ]
+    }
+  ],
+  "file_summaries": {},
+  "attachments": [
+    {
+      "name": "methyl_photo.png",
+      "kind": "image",
+      "mime": "image/png",
+      "size": 85885,
+      "summary": "methyl_photo.png | 768x768 (square) | PNG/RGB | 84KB | tone: dark | colors: #0d101d, #212235, #594564, #0d0a1e",
+      "extracted_text": "",
+      "source": "studio_render",
+      "uploaded_at": "2026-12-17 16:29:04"
+    }
+  ]
+}
