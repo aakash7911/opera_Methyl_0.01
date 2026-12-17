@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 68,
-  "samples_added": 113,
-  "ai_generated_questions": 52,
+  "cycles_completed": 69,
+  "samples_added": 114,
+  "ai_generated_questions": 53,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -59,24 +59,25 @@
     "मेथिल, मुझे एक नए ई-कॉमर्स स्टार्टअप के लिए प्रतिस्पर्धी कंपनियों (competitors) के प्राइसिंग मॉडल और शिपिंग नीतियों पर वेब रिसर्च करनी है। मैं विश्वसनीय जानकारी जल्दी और सटीक तरीके से कैसे इकट्ठा कर सकता हूँ?",
     "Methyl, I'm comparing headless browser libraries for a web scraping project that needs to bypass basic bot checks and render heavy JavaScript—can you break down Playwright vs. Puppeteer vs. Selenium for this in 2026, and tell me what else I should look for?",
     "Methyl, necesito investigar qué alternativas de código abierto a Notion existen en 2026 para autohospedar una base de conocimiento personal y de equipo. ¿Qué debería comparar exactamente y cómo estructurar la búsqueda web para no perderme detalles importantes?",
-    "Methyl, je dois faire une veille web rapide sur les meilleures façons d'extraire des données structurées depuis des sites dynamiques qui chargent leur contenu en JavaScript, sans me faire bloquer trop vite. Par où je commence et quelles sont les options les plus fiables ?"
+    "Methyl, je dois faire une veille web rapide sur les meilleures façons d'extraire des données structurées depuis des sites dynamiques qui chargent leur contenu en JavaScript, sans me faire bloquer trop vite. Par où je commence et quelles sont les options les plus fiables ?",
+    "মিথাইল, আমি একটি নতুন অনলাইন কোর্স প্ল্যাটফর্ম চালু করার আগে বাজারে বিদ্যমান প্রতিযোগীদের কোর্সের দাম, ফিচার এবং শিক্ষার্থীদের রিভিউ নিয়ে একটি ওয়েব রিসার্চ করতে চাই। কী কী ধাপে এবং কোন কোন সোর্স থেকে তথ্য সংগ্রহ করলে রিসার্চটি সবচেয়ে কার্যকর হবে?"
   ],
-  "last_run_at": "2026-12-17 08:53:17",
+  "last_run_at": "2026-12-17 09:00:16",
   "last_cluster": "web_research_task",
-  "last_language": "French",
-  "last_prompt": "Methyl, je dois faire une veille web rapide sur les meilleures façons d'extraire des données structurées depuis des sites dynamiques qui chargent leur contenu en JavaScript, sans me faire bloquer trop vite. Par où je commence et quelles sont les options les plus fiables ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমি একটি নতুন অনলাইন কোর্স প্ল্যাটফর্ম চালু করার আগে বাজারে বিদ্যমান প্রতিযোগীদের কোর্সের দাম, ফিচার এবং শিক্ষার্থীদের রিভিউ নিয়ে একটি ওয়েব রিসার্চ করতে চাই। কী কী ধাপে এবং কোন কোন সোর্স থেকে তথ্য সংগ্রহ করলে রিসার্চটি সবচেয়ে কার্যকর হবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 124,
+  "total_corpus_samples": 125,
   "total_clusters": 10,
-  "vocab_size": 5638,
+  "vocab_size": 5715,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 10,
     "identity_memory": 25,
     "image_vision_media": 4,
-    "general_dialogue": 28,
+    "general_dialogue": 29,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -85,10 +86,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 113,
+    "step": 114,
     "target_steps": 2000,
-    "progress_pct": 27.83,
-    "total_tokens_trained": 7401,
+    "progress_pct": 27.72,
+    "total_tokens_trained": 7472,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -98,16 +99,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3511,
+    "current_loss": 2.3731,
     "best_loss": 0.7998,
-    "perplexity": 10.5,
+    "perplexity": 10.73,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 10,
       "identity_memory": 18,
       "image_vision_media": 4,
-      "general_dialogue": 28,
+      "general_dialogue": 29,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 1,
@@ -116,19 +117,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 25,
-      "hindi_devanagari": 20,
+      "hindi_devanagari": 21,
       "european_latin": 13,
       "indic_regional": 5,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 89,
-        "loss": 2.1852,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.07
-      },
       {
         "step": 90,
         "loss": 2.0162,
@@ -296,32 +290,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 27.83
+      },
+      {
+        "step": 114,
+        "loss": 2.3731,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 124,
+    "current_samples": 125,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 376,
+        "remaining_samples": 375,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2876,
+        "remaining_samples": 2875,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9876,
+        "remaining_samples": 9875,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
