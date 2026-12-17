@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 33,
-  "samples_added": 80,
-  "ai_generated_questions": 19,
+  "cycles_completed": 34,
+  "samples_added": 81,
+  "ai_generated_questions": 20,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -26,24 +26,25 @@
     "मैं अपने नए शैक्षणिक ऐप के लिए भारत के ऑनलाइन ट्यूशन बाज़ार में प्रतिस्पर्धियों, कीमतों और उपयोगकर्ताओं की प्राथमिकताओं पर वेब रिसर्च कैसे करूँ ताकि एक ठोस लॉन्च रणनीति बना सकूँ?",
     "Estoy lanzando una pequeña tienda en línea de cerámica artesanal en España y quiero investigar qué envases ecológicos resisten mejor el envío de piezas frágiles. ¿Cómo puedo organizar esta búsqueda web para obtener datos fiables, opciones reales de proveedores y una comparación clara de costos?",
     "Bonjour Methyl, je lance une petite boutique en ligne de papeterie artisanale vendue en France et dans l'Union européenne. Peux-tu faire une recherche sur le web et m'expliquer les principales obligations numériques et de protection des données à respecter (comme le RGPD, les cookies et le Digital Services Act), tout en me montrant comment organiser mon suivi et mes automatisations web si je trava",
-    "আমি একটি ছোট অনলাইন হ্যান্ডমেড চকলেট ও বেকিং ব্র্যান্ড শুরু করতে চাই। পশ্চিমবঙ্গ ও ভারতের বাকি অংশে প্রতিযোগীদের দাম, প্যাকেজিং ট্রেন্ড এবং কোন অনলাইন মার্কেটপ্লেসে বিক্রি করলে লাভ বেশি হবে—তা গবেষণা করে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?"
+    "আমি একটি ছোট অনলাইন হ্যান্ডমেড চকলেট ও বেকিং ব্র্যান্ড শুরু করতে চাই। পশ্চিমবঙ্গ ও ভারতের বাকি অংশে প্রতিযোগীদের দাম, প্যাকেজিং ট্রেন্ড এবং কোন অনলাইন মার্কেটপ্লেসে বিক্রি করলে লাভ বেশি হবে—তা গবেষণা করে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?",
+    "मी पुण्यातील माझ्या लहान सेंद्रिय कॉफी रोस्टिंग व्यवसायासाठी महाराष्ट्रातील कॅफे आणि ऑनलाइन ग्राहकांचे बाजार संशोधन कसे करू?"
   ],
-  "last_run_at": "2026-12-17 04:38:05",
+  "last_run_at": "2026-12-17 04:45:27",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "আমি একটি ছোট অনলাইন হ্যান্ডমেড চকলেট ও বেকিং ব্র্যান্ড শুরু করতে চাই। পশ্চিমবঙ্গ ও ভারতের বাকি অংশে প্রতিযোগীদের দাম, প্যাকেজিং ট্রেন্ড এবং কোন অনলাইন মার্কেটপ্লেসে বিক্রি করলে লাভ বেশি হবে—তা গবেষণা করে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मी पुण्यातील माझ्या लहान सेंद्रिय कॉफी रोस्टिंग व्यवसायासाठी महाराष्ट्रातील कॅफे आणि ऑनलाइन ग्राहकांचे बाजार संशोधन कसे करू?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 91,
+  "total_corpus_samples": 92,
   "total_clusters": 10,
-  "vocab_size": 2993,
+  "vocab_size": 3087,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 17,
     "image_vision_media": 4,
-    "general_dialogue": 12,
+    "general_dialogue": 13,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -52,11 +53,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 80,
+    "step": 81,
     "target_steps": 2000,
-    "progress_pct": 29.9,
-    "total_tokens_trained": 5058,
-    "vocab_size": 513,
+    "progress_pct": 29.47,
+    "total_tokens_trained": 5129,
+    "vocab_size": 517,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -65,16 +66,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8429,
+    "current_loss": 1.9183,
     "best_loss": 0.7998,
-    "perplexity": 6.31,
+    "perplexity": 6.81,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 10,
       "image_vision_media": 4,
-      "general_dialogue": 12,
+      "general_dialogue": 13,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -83,19 +84,12 @@
     "languages_trained": {
       "hinglish": 42,
       "english": 21,
-      "hindi_devanagari": 10,
+      "hindi_devanagari": 11,
       "european_latin": 5,
       "indic_regional": 1,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 56,
-        "loss": 6.2048,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.1
-      },
       {
         "step": 57,
         "loss": 6.2021,
@@ -263,32 +257,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.9
+      },
+      {
+        "step": 81,
+        "loss": 1.9183,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.47
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 91,
+    "current_samples": 92,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 409,
+        "remaining_samples": 408,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2909,
+        "remaining_samples": 2908,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9909,
+        "remaining_samples": 9908,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
