@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 152,
-  "samples_added": 169,
-  "ai_generated_questions": 109,
+  "cycles_completed": 153,
+  "samples_added": 170,
+  "ai_generated_questions": 110,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -115,24 +115,25 @@
     "मेथाइल, अगले हफ्ते मेरी केमिस्ट्री की परीक्षा है और मुझे रासायनिक साम्यावस्था (Chemical Equilibrium) और ले शातेलिए के सिद्धांत (Le Chatelier's Principle) में सबसे ज़्यादा उलझन होती है। क्या तुम इसे आसान शब्दों में और परीक्षा में आने वाले उदाहरणों के साथ समझा सकते हो?",
     "Methyl, j'ai un examen d'histoire européenne demain et j'ai du mal à retenir les grandes étapes entre la Révolution française et les révolutions de 1848. Peux-tu m'aider à structurer ces événements et à comprendre les liens entre eux ?",
     "মিথাইল, আগামীকাল আমার ভূগোলের পরীক্ষা আছে আর বায়ুমণ্ডলের স্তরগুলো ও গ্রিনহাউস প্রভাবের মধ্যে পার্থক্য নিয়ে খুব কনফিউজড। সহজভাবে বুঝিয়ে দাও আর পরীক্ষার জন্য কী কী পয়েন্ট মনে রাখব তা বলে দাও।",
-    "மெத்தில், அடுத்த வாரம் எனக்கு கணக்குத் தேர்வு இருக்கு. வகைக்கெழு சமன்பாடுகள் (Differential Equations) பாடத்துல இருக்குற முக்கியமான வகைகளையும், அதை எளிதா புரிஞ்சுக்கிட்டு வேகமா கணக்கு போடுறதுக்கான டிப்ஸையும் சொல்ல முடியுமா?"
+    "மெத்தில், அடுத்த வாரம் எனக்கு கணக்குத் தேர்வு இருக்கு. வகைக்கெழு சமன்பாடுகள் (Differential Equations) பாடத்துல இருக்குற முக்கியமான வகைகளையும், அதை எளிதா புரிஞ்சுக்கிட்டு வேகமா கணக்கு போடுறதுக்கான டிப்ஸையும் சொல்ல முடியுமா?",
+    "メチル、来週の日本史のテストで鎌倉時代から室町時代への移行を整理したいんだけど、重要なポイントと覚え方のコツを教えてくれない？"
   ],
-  "last_run_at": "2026-12-17 17:32:34",
+  "last_run_at": "2026-12-17 17:39:43",
   "last_cluster": "study_exam_qa",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், அடுத்த வாரம் எனக்கு கணக்குத் தேர்வு இருக்கு. வகைக்கெழு சமன்பாடுகள் (Differential Equations) பாடத்துல இருக்குற முக்கியமான வகைகளையும், அதை எளிதா புரிஞ்சுக்கிட்டு வேகமா கணக்கு போடுறதுக்கான டிப்ஸையும் சொல்ல முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来週の日本史のテストで鎌倉時代から室町時代への移行を整理したいんだけど、重要なポイントと覚え方のコツを教えてくれない？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 192,
+  "total_corpus_samples": 193,
   "total_clusters": 10,
-  "vocab_size": 9155,
+  "vocab_size": 9194,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
     "identity_memory": 52,
     "image_vision_media": 6,
-    "general_dialogue": 50,
+    "general_dialogue": 51,
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -141,10 +142,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 169,
+    "step": 170,
     "target_steps": 2000,
-    "progress_pct": 29.16,
-    "total_tokens_trained": 11377,
+    "progress_pct": 29.72,
+    "total_tokens_trained": 11448,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -154,16 +155,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4289,
+    "current_loss": 2.3449,
     "best_loss": 0.7998,
-    "perplexity": 11.35,
+    "perplexity": 10.43,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 34,
       "image_vision_media": 6,
-      "general_dialogue": 50,
+      "general_dialogue": 51,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -175,16 +176,9 @@
       "hindi_devanagari": 41,
       "european_latin": 25,
       "indic_regional": 12,
-      "cjk_japanese": 9
+      "cjk_japanese": 10
     },
     "loss_history": [
-      {
-        "step": 145,
-        "loss": 2.3024,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.17
-      },
       {
         "step": 146,
         "loss": 2.4758,
@@ -352,32 +346,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.16
+      },
+      {
+        "step": 170,
+        "loss": 2.3449,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 192,
+    "current_samples": 193,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 308,
+        "remaining_samples": 307,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2808,
+        "remaining_samples": 2807,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9808,
+        "remaining_samples": 9807,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
