@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 04:24:01",
-  "total_samples": 89,
+  "updated_at": "2026-12-17 04:31:00",
+  "total_samples": 90,
   "total_clusters": 10,
-  "vocab_size": 2754,
+  "vocab_size": 2861,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,30 +84,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 16,
+      "samples": 17,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 5,
         "english": 2,
         "cjk_japanese": 1,
-        "european_latin": 1
+        "european_latin": 2
       },
       "top_tokens": [
         "de",
+        "en",
+        "et",
         "kiya",
         "name",
         "आणि",
-        "en",
         "अलग",
         "के",
         "acha",
         "artesanal",
-        "automate",
-        "broken",
-        "búsqueda"
+        "artisanale",
+        "automate"
       ],
-      "avg_quality": 0.975,
-      "updated_at": "2026-12-17 04:24:01"
+      "avg_quality": 0.974,
+      "updated_at": "2026-12-17 04:31:00"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -343,6 +343,7 @@
     "76d5c1e777d0a7efdee607d6",
     "3496f912e2738e4f6af95aee",
     "22d49179566669dc74d45b59",
-    "c55773d036cbc04348eb7919"
+    "c55773d036cbc04348eb7919",
+    "5bfc9462a5b40e52609767cd"
   ]
 }
