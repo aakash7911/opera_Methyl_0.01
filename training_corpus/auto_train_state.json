@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 72,
-  "samples_added": 117,
-  "ai_generated_questions": 56,
+  "cycles_completed": 73,
+  "samples_added": 118,
+  "ai_generated_questions": 57,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -63,20 +63,21 @@
     "মিথাইল, আমি একটি নতুন অনলাইন কোর্স প্ল্যাটফর্ম চালু করার আগে বাজারে বিদ্যমান প্রতিযোগীদের কোর্সের দাম, ফিচার এবং শিক্ষার্থীদের রিভিউ নিয়ে একটি ওয়েব রিসার্চ করতে চাই। কী কী ধাপে এবং কোন কোন সোর্স থেকে তথ্য সংগ্রহ করলে রিসার্চটি সবচেয়ে কার্যকর হবে?",
     "मेथिल, मला एका नवीन मराठी आरोग्य आणि फिटनेस ब्लॉगसाठी वेब रिसर्च करायचा आहे. सध्या कोणते फिटनेस ट्रेंड्स, आहार पद्धती आणि कंटेंट फॉर्मॅट्स जास्त लोकप्रिय आहेत आणि मी प्रभावी रिसर्च कसा करू शकतो?",
     "மெத்தில், நான் சென்னையில் ஒரு புதிய ஸ்பெஷாலிட்டி காபி கடையைத் தொடங்க இருக்கிறேன். என் பகுதியில் உள்ள போட்டியாளர்களின் விலை நிர்ணயம், வாடிக்கையாளர் விமர்சனங்கள் மற்றும் பிரபலமான பானங்களை ஆராய எனக்கு ஒரு வெப் ரிசர்ச் திட்டம் தயார் செய்து கொடுங்கள்.",
-    "メチル、個人開発のSaaS向けに決済代行サービス（Stripe、Kommu、Pay.jpなど）を調査したいんだけど、日本の個人開発者によく使われている選択肢と、手数料や導入時の注意点を整理してもらえる？"
+    "メチル、個人開発のSaaS向けに決済代行サービス（Stripe、Kommu、Pay.jpなど）を調査したいんだけど、日本の個人開発者によく使われている選択肢と、手数料や導入時の注意点を整理してもらえる？",
+    "Methyl, mujhe apne naye Hindi tech YouTube channel ke liye best wireless lavalier mics (under Rs 5,000) ka ek quick web research chahiye, taaki audio quality clean rahe aur budget bhi tight rahe. Kya tum options compare karke ek clean breakdown de sakte ho?"
   ],
-  "last_run_at": "2026-12-17 09:22:08",
+  "last_run_at": "2026-12-17 09:29:50",
   "last_cluster": "web_research_task",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、個人開発のSaaS向けに決済代行サービス（Stripe、Kommu、Pay.jpなど）を調査したいんだけど、日本の個人開発者によく使われている選択肢と、手数料や導入時の注意点を整理してもらえる？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe apne naye Hindi tech YouTube channel ke liye best wireless lavalier mics (under Rs 5,000) ka ek quick web research chahiye, taaki audio quality clean rahe aur budget bhi tight rahe. Kya tum options compare karke ek clean breakdown de sakte ho?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 128,
+  "total_corpus_samples": 129,
   "total_clusters": 10,
-  "vocab_size": 5967,
+  "vocab_size": 6020,
   "cluster_counts": {
     "greeting_casual": 34,
-    "multilingual_all": 4,
+    "multilingual_all": 5,
     "coding_web_dev": 10,
     "identity_memory": 25,
     "image_vision_media": 4,
@@ -89,10 +90,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 117,
+    "step": 118,
     "target_steps": 2000,
-    "progress_pct": 31.0,
-    "total_tokens_trained": 7685,
+    "progress_pct": 29.97,
+    "total_tokens_trained": 7756,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -102,12 +103,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8596,
+    "current_loss": 2.0306,
     "best_loss": 0.7998,
-    "perplexity": 6.42,
+    "perplexity": 7.62,
     "clusters_trained": {
       "greeting_casual": 34,
-      "multilingual_all": 3,
+      "multilingual_all": 4,
       "coding_web_dev": 10,
       "identity_memory": 18,
       "image_vision_media": 4,
@@ -118,7 +119,7 @@
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 46,
+      "hinglish": 47,
       "english": 25,
       "hindi_devanagari": 22,
       "european_latin": 13,
@@ -126,13 +127,6 @@
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 93,
-        "loss": 1.9169,
-        "cluster": "greeting_casual",
-        "language": "hinglish",
-        "progress_pct": 29.87
-      },
       {
         "step": 94,
         "loss": 1.951,
@@ -300,32 +294,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 31.0
+      },
+      {
+        "step": 118,
+        "loss": 2.0306,
+        "cluster": "multilingual_all",
+        "language": "hinglish",
+        "progress_pct": 29.97
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 128,
+    "current_samples": 129,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 372,
+        "remaining_samples": 371,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2872,
-        "estimated_days_left": 16.0,
+        "remaining_samples": 2871,
+        "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9872,
+        "remaining_samples": 9871,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
