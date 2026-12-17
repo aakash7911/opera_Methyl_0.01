@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 138,
-  "samples_added": 162,
-  "ai_generated_questions": 102,
+  "cycles_completed": 139,
+  "samples_added": 163,
+  "ai_generated_questions": 103,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -108,22 +108,23 @@
     "मेथाइल, मैंने अपने छोटे से होममेड अचार और मसालों के बिजनेस के लिए कांच की जारों की कुछ तस्वीरें खींची हैं, लेकिन उनमें शीशे पर चमक और परछाईं आ रही है—इन्हें साफ और आकर्षक कैसे बनाऊं?",
     "Methyl, I took photos of my homemade sourdough loaves to post on my neighborhood bake sale page, but the crust looks dull and the interior crumb shot is slightly blurry. How can I make the photos look crisp and appetizing without buying studio lighting?",
     "Methyl, maine apne chhote se candle-making business ke liye soy wax candles ke photos phone se liye hain, par glass jar pe window ki reflection aur shadow aa rahi hai. Bina expensive studio lights ke clean photos kaise lun?",
-    "मेथाइल, मैंने घर पर ही प्राकृतिक सामग्री से साबुन बनाने का छोटा सा काम शुरू किया है और इसके लिए हिंदी, हिंग्लिश और अंग्रेज़ी तीनों भाषाओं में प्रोडक्ट विवरण और सोशल मीडिया पोस्ट तैयार करने हैं। क्या आप मेरी मदद कर सकते हैं कि हर भाषा में ग्राहक के हिसाब से सही टोन कैसे रखी जाए?"
+    "मेथाइल, मैंने घर पर ही प्राकृतिक सामग्री से साबुन बनाने का छोटा सा काम शुरू किया है और इसके लिए हिंदी, हिंग्लिश और अंग्रेज़ी तीनों भाषाओं में प्रोडक्ट विवरण और सोशल मीडिया पोस्ट तैयार करने हैं। क्या आप मेरी मदद कर सकते हैं कि हर भाषा में ग्राहक के हिसाब से सही टोन कैसे रखी जाए?",
+    "Methyl, mañana tengo un examen importante de biología celular y todavía me confundo muchísimo con las diferencias entre la mitosis y la meiosis, especialmente en cómo se reparten los cromosomas. ¿Me lo podrías explicar de forma clara y darme algún truco para no equivocarme en las preguntas tipo test?"
   ],
-  "last_run_at": "2026-12-17 16:30:07",
-  "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
-  "last_teacher": "skipped:user_busy",
+  "last_run_at": "2026-12-17 16:34:39",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, mañana tengo un examen importante de biología celular y todavía me confundo muchísimo con las diferencias entre la mitosis y la meiosis, especialmente en cómo se reparten los cromosomas. ¿Me lo podrías explicar de forma clara y darme algún truco para no equivocarme en las preguntas tipo test?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 181,
+  "total_corpus_samples": 183,
   "total_clusters": 10,
-  "vocab_size": 1553,
+  "vocab_size": 8681,
   "cluster_counts": {
     "greeting_casual": 34,
-    "multilingual_all": 5,
+    "multilingual_all": 6,
     "coding_web_dev": 20,
-    "identity_memory": 47,
+    "identity_memory": 48,
     "image_vision_media": 6,
     "general_dialogue": 45,
     "phone_automation": 8,
@@ -134,10 +135,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 162,
+    "step": 163,
     "target_steps": 2000,
-    "progress_pct": 28.96,
-    "total_tokens_trained": 10880,
+    "progress_pct": 29.15,
+    "total_tokens_trained": 10951,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -147,14 +148,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4247,
+    "current_loss": 2.4001,
     "best_loss": 0.7998,
-    "perplexity": 11.3,
+    "perplexity": 11.02,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
-      "identity_memory": 32,
+      "identity_memory": 33,
       "image_vision_media": 6,
       "general_dialogue": 45,
       "phone_automation": 8,
@@ -166,18 +167,11 @@
       "hinglish": 53,
       "english": 29,
       "hindi_devanagari": 38,
-      "european_latin": 23,
+      "european_latin": 24,
       "indic_regional": 10,
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 138,
-        "loss": 2.3626,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.57
-      },
       {
         "step": 139,
         "loss": 2.4649,
@@ -345,32 +339,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.96
+      },
+      {
+        "step": 163,
+        "loss": 2.4001,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.15
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 181,
+    "current_samples": 183,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 319,
+        "remaining_samples": 317,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2819,
+        "remaining_samples": 2817,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9819,
+        "remaining_samples": 9817,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
