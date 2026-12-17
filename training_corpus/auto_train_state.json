@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 129,
-  "samples_added": 160,
-  "ai_generated_questions": 100,
+  "cycles_completed": 136,
+  "samples_added": 161,
+  "ai_generated_questions": 101,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -106,23 +106,24 @@
     "மெத்தில், நான் என் சிறிய ஆன்லைன் கைவினைப் பொருட்கள் கடைக்காக எடுத்த பித்தளை விளக்குகள் மற்றும் சிலைகளின் புகைப்படங்கள் கொஞ்சம் மங்கலாகவும், வெளிச்சம் குறைவாகவும் இருக்கின்றன. இன்ஸ்டாகிராம் மற்றும் இணையதளத்தில் பதிவேற்ற இவற்றை எப்படித் தெளிவாகவும் கவர்ச்சியாகவும் மாற்றுவது என்று எனக்குச் சொல்ல முடியுமா?",
     "メチル、オンラインショップ用に手作りアクセサリーの写真を何枚か撮ったんだけど、背景の生活感が消えなくて困ってるんだよね。スマホと無料アプリだけで、自然でプロっぽい商品写真に整えるコツと手順を教えてくれる？",
     "मेथाइल, मैंने अपने छोटे से होममेड अचार और मसालों के बिजनेस के लिए कांच की जारों की कुछ तस्वीरें खींची हैं, लेकिन उनमें शीशे पर चमक और परछाईं आ रही है—इन्हें साफ और आकर्षक कैसे बनाऊं?",
-    "Methyl, I took photos of my homemade sourdough loaves to post on my neighborhood bake sale page, but the crust looks dull and the interior crumb shot is slightly blurry. How can I make the photos look crisp and appetizing without buying studio lighting?"
+    "Methyl, I took photos of my homemade sourdough loaves to post on my neighborhood bake sale page, but the crust looks dull and the interior crumb shot is slightly blurry. How can I make the photos look crisp and appetizing without buying studio lighting?",
+    "Methyl, maine apne chhote se candle-making business ke liye soy wax candles ke photos phone se liye hain, par glass jar pe window ki reflection aur shadow aa rahi hai. Bina expensive studio lights ke clean photos kaise lun?"
   ],
-  "last_run_at": "2026-12-17 15:33:20",
+  "last_run_at": "2026-12-17 16:24:53",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, I took photos of my homemade sourdough loaves to post on my neighborhood bake sale page, but the crust looks dull and the interior crumb shot is slightly blurry. How can I make the photos look crisp and appetizing without buying studio lighting?",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, maine apne chhote se candle-making business ke liye soy wax candles ke photos phone se liye hain, par glass jar pe window ki reflection aur shadow aa rahi hai. Bina expensive studio lights ke clean photos kaise lun?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 178,
+  "total_corpus_samples": 179,
   "total_clusters": 10,
-  "vocab_size": 8547,
+  "vocab_size": 8582,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 46,
-    "image_vision_media": 5,
+    "image_vision_media": 6,
     "general_dialogue": 44,
     "phone_automation": 8,
     "study_exam_qa": 5,
@@ -132,10 +133,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 160,
+    "step": 161,
     "target_steps": 2000,
-    "progress_pct": 28.52,
-    "total_tokens_trained": 10738,
+    "progress_pct": 28.63,
+    "total_tokens_trained": 10809,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -145,15 +146,15 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4858,
+    "current_loss": 2.4723,
     "best_loss": 0.7998,
-    "perplexity": 12.01,
+    "perplexity": 11.85,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 32,
-      "image_vision_media": 5,
+      "image_vision_media": 6,
       "general_dialogue": 44,
       "phone_automation": 8,
       "study_exam_qa": 5,
@@ -161,7 +162,7 @@
       "web_research_task": 5
     },
     "languages_trained": {
-      "hinglish": 52,
+      "hinglish": 53,
       "english": 29,
       "hindi_devanagari": 37,
       "european_latin": 23,
@@ -169,13 +170,6 @@
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 136,
-        "loss": 2.3775,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.41
-      },
       {
         "step": 137,
         "loss": 2.5426,
@@ -343,32 +337,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 28.52
+      },
+      {
+        "step": 161,
+        "loss": 2.4723,
+        "cluster": "image_vision_media",
+        "language": "hinglish",
+        "progress_pct": 28.63
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 178,
+    "current_samples": 179,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 322,
+        "remaining_samples": 321,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2822,
+        "remaining_samples": 2821,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9822,
+        "remaining_samples": 9821,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
