@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 182,
-  "samples_added": 194,
-  "ai_generated_questions": 135,
+  "cycles_completed": 183,
+  "samples_added": 195,
+  "ai_generated_questions": 136,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -140,22 +140,23 @@
     "Methyl, j'ai filmé des séquences d'architecture en 4K 60 ips en extérieur sous un soleil très fort, et les hautes lumières sont brûlées sur les façades blanches. Comment récupérer un maximum de détails et harmoniser les couleurs au montage sans alourdir mon flux de travail ?",
     "মিথাইল, আমি একদিনের পিকনিকের প্রায় ৪০০টি ছবি আর কিছু শর্ট ভিডিও তুলেছি। যেগুলো ঝাপসা, চোখ বন্ধ করা বা ডুপ্লিকেট, সেগুলো আলাদা করে সেরা ছবিগুলো কীভাবে দ্রুত বাছাই করব?",
     "मिथाइल, मी माझ्या लहान मुलाच्या वाढदिवसाच्या पार्टीचे जवळपास ३०० फोटो आणि काही व्हिडिओ क्लिप्स काढल्या आहेत. त्यातून सर्वोत्तम फोटो निवडण्यासाठी, खराब फोटो काढून टाकण्यासाठी आणि एक छोटासा हायलाइट व्हिडिओ बनवण्यासाठी मला एक सोपा वर्कफ्लो सांगशील का?",
-    "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்குறேன். தமிழ், ஹிந்தி, ஆங்கிலம் மூணு மொழியிலும் வாடிக்கையாளர்களிடம் பேசவும், ஆர்டர் விவரங்களைச் சரிசெய்யவும் எனக்கு ஒரு எளிய வழி சொல்ல முடியுமா?"
+    "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்குறேன். தமிழ், ஹிந்தி, ஆங்கிலம் மூணு மொழியிலும் வாடிக்கையாளர்களிடம் பேசவும், ஆர்டர் விவரங்களைச் சரிசெய்யவும் எனக்கு ஒரு எளிய வழி சொல்ல முடியுமா?",
+    "Methyl, I'm hosting a hybrid team workshop with people joining from Bengaluru, Berlin, and New York, and I need help planning a 3-hour agenda that balances live brainstorming, async-friendly notes, and timezone fairness without burning everyone out."
   ],
-  "last_run_at": "2026-12-17 21:04:23",
+  "last_run_at": "2026-12-17 21:08:11",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
-  "last_teacher": "consolidation_only",
-  "last_error": "Target crashed during response poll: Page.evaluate: Target crashed ",
-  "total_corpus_samples": 221,
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm hosting a hybrid team workshop with people joining from Bengaluru, Berlin, and New York, and I need help planning a 3-hour agenda that balances live brainstorming, async-friendly notes, and timezone fairness without burning everyone out.",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 223,
   "total_clusters": 10,
-  "vocab_size": 1677,
+  "vocab_size": 10492,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 22,
-    "identity_memory": 63,
+    "identity_memory": 65,
     "image_vision_media": 7,
     "general_dialogue": 61,
     "phone_automation": 8,
@@ -166,10 +167,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 194,
+    "step": 195,
     "target_steps": 2000,
-    "progress_pct": 29.93,
-    "total_tokens_trained": 13152,
+    "progress_pct": 29.46,
+    "total_tokens_trained": 13223,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -179,14 +180,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4356,
+    "current_loss": 2.5182,
     "best_loss": 0.7998,
-    "perplexity": 11.42,
+    "perplexity": 12.41,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 42,
+      "identity_memory": 43,
       "image_vision_media": 6,
       "general_dialogue": 61,
       "phone_automation": 8,
@@ -196,20 +197,13 @@
     },
     "languages_trained": {
       "hinglish": 55,
-      "english": 32,
+      "english": 33,
       "hindi_devanagari": 49,
       "european_latin": 31,
       "indic_regional": 15,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 170,
-        "loss": 2.3449,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.72
-      },
       {
         "step": 171,
         "loss": 2.5831,
@@ -377,32 +371,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.93
+      },
+      {
+        "step": 195,
+        "loss": 2.5182,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 29.46
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 221,
+    "current_samples": 223,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 279,
-        "estimated_days_left": 1.6,
+        "remaining_samples": 277,
+        "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2779,
+        "remaining_samples": 2777,
         "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9779,
+        "remaining_samples": 9777,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
