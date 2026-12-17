@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 156,
-  "samples_added": 172,
-  "ai_generated_questions": 112,
+  "cycles_completed": 157,
+  "samples_added": 173,
+  "ai_generated_questions": 113,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -118,22 +118,23 @@
     "மெத்தில், அடுத்த வாரம் எனக்கு கணக்குத் தேர்வு இருக்கு. வகைக்கெழு சமன்பாடுகள் (Differential Equations) பாடத்துல இருக்குற முக்கியமான வகைகளையும், அதை எளிதா புரிஞ்சுக்கிட்டு வேகமா கணக்கு போடுறதுக்கான டிப்ஸையும் சொல்ல முடியுமா?",
     "メチル、来週の日本史のテストで鎌倉時代から室町時代への移行を整理したいんだけど、重要なポイントと覚え方のコツを教えてくれない？",
     "मेथाइल, अगले महीने मेरी अर्थशास्त्र की परीक्षा है और मांग की लोच तथा आपूर्ति की लोच के बीच के मुख्य अंतर को आसान उदाहरण के साथ समझाइए।",
-    "Methyl, I have a biology exam coming up on Friday and I always mix up glycolysis, the Krebs cycle, and oxidative phosphorylation. Can you break down where each happens, what goes in and comes out, and how to keep them straight on test day?"
+    "Methyl, I have a biology exam coming up on Friday and I always mix up glycolysis, the Krebs cycle, and oxidative phosphorylation. Can you break down where each happens, what goes in and comes out, and how to keep them straight on test day?",
+    "Methyl, la próxima semana tengo mi examen de química orgánica y siempre confundo la sustitución nucleofílica unimolecular y la eliminación bimolecular. ¿Me ayudas a diferenciarlas de forma clara y darme trucos para no equivocarme en el examen?"
   ],
-  "last_run_at": "2026-12-17 18:05:02",
+  "last_run_at": "2026-12-17 18:12:23",
   "last_cluster": "study_exam_qa",
-  "last_language": "English",
-  "last_prompt": "Methyl, I have a biology exam coming up on Friday and I always mix up glycolysis, the Krebs cycle, and oxidative phosphorylation. Can you break down where each happens, what goes in and comes out, and how to keep them straight on test day?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, la próxima semana tengo mi examen de química orgánica y siempre confundo la sustitución nucleofílica unimolecular y la eliminación bimolecular. ¿Me ayudas a diferenciarlas de forma clara y darme trucos para no equivocarme en el examen?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 195,
+  "total_corpus_samples": 196,
   "total_clusters": 10,
-  "vocab_size": 9292,
+  "vocab_size": 9348,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
-    "identity_memory": 53,
+    "identity_memory": 54,
     "image_vision_media": 6,
     "general_dialogue": 51,
     "phone_automation": 8,
@@ -144,10 +145,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 172,
+    "step": 173,
     "target_steps": 2000,
-    "progress_pct": 29.01,
-    "total_tokens_trained": 11590,
+    "progress_pct": 29.66,
+    "total_tokens_trained": 11661,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -157,14 +158,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4691,
+    "current_loss": 2.37,
     "best_loss": 0.7998,
-    "perplexity": 11.81,
+    "perplexity": 10.7,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
-      "identity_memory": 35,
+      "identity_memory": 36,
       "image_vision_media": 6,
       "general_dialogue": 51,
       "phone_automation": 8,
@@ -176,18 +177,11 @@
       "hinglish": 53,
       "english": 30,
       "hindi_devanagari": 42,
-      "european_latin": 25,
+      "european_latin": 26,
       "indic_regional": 12,
       "cjk_japanese": 10
     },
     "loss_history": [
-      {
-        "step": 148,
-        "loss": 2.3815,
-        "cluster": "image_vision_media",
-        "language": "indic_regional",
-        "progress_pct": 28.77
-      },
       {
         "step": 149,
         "loss": 2.2548,
@@ -355,32 +349,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 29.01
+      },
+      {
+        "step": 173,
+        "loss": 2.37,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.66
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 195,
+    "current_samples": 196,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 305,
+        "remaining_samples": 304,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2805,
+        "remaining_samples": 2804,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9805,
+        "remaining_samples": 9804,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
