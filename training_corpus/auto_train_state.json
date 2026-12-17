@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 106,
-  "samples_added": 141,
-  "ai_generated_questions": 81,
+  "cycles_completed": 107,
+  "samples_added": 142,
+  "ai_generated_questions": 82,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -87,24 +87,25 @@
     "Methyl, tengo una carpeta con más de ochocientas fotos tomadas con dron de una finca agrícola y quiero detectar automáticamente cuáles tienen zonas con estrés hídrico o maleza densa usando visión por computadora y Python. ¿Cómo puedo armar este flujo de procesamiento de imágenes y qué modelos o librerías me recomiendas?",
     "Methyl, j'ai plus de mille photos de concert prises en basse lumière dans plusieurs dossiers et je veux les trier pour garder seulement les images nettes, sans flou de bougé ni bruit excessif, tout en convertissant celles qui sont utiles en JPEG léger pour les partager. Comment automatiser ça proprement avec Python ?",
     "মেথাইল, আমার কাছে পুকুর আর বনের হাজারখানেক বন্যপ্রাণীর ক্যামেরা-ট্র্যাপ ছবি আছে, যেগুলোর মধ্যে অর্ধেকের বেশি খালি বা শুধু বাতাসে নড়া ঘাসের ছবি। সঠিক প্রাণী শনাক্ত করে স্লাইডগুলো আলাদা করার জন্য আমি কী ওয়ার্কফ্লো বানাবো?",
-    "मेथाइल, माझ्याकडे शेतातील पिकांच्या पानांचे आणि फळांचे सुमारे दीड हजार फोटो आहेत, ज्यामध्ये काही ठिकाणी किडींचा प्रादुर्भाव दिसतो आणि काही ठिकाणी पोषक तत्वांची कमतरता आहे. हे फोटो आपोआप तपासून रोग, कीड आणि कमतरतेनुसार वेगवेगळ्या फोल्डर्समध्ये कसे वर्गीकृत करायचे याबद्दल मला मार्गदर्शक तत्त्वे आणि एक स्क्रिप्ट हवी आहे."
+    "मेथाइल, माझ्याकडे शेतातील पिकांच्या पानांचे आणि फळांचे सुमारे दीड हजार फोटो आहेत, ज्यामध्ये काही ठिकाणी किडींचा प्रादुर्भाव दिसतो आणि काही ठिकाणी पोषक तत्वांची कमतरता आहे. हे फोटो आपोआप तपासून रोग, कीड आणि कमतरतेनुसार वेगवेगळ्या फोल्डर्समध्ये कसे वर्गीकृत करायचे याबद्दल मला मार्गदर्शक तत्त्वे आणि एक स्क्रिप्ट हवी आहे.",
+    "மெத்தைல், என்னிடம் ஒரு சின்ன ஆன்லைன் கைவினைப் பொருட்கள் கடை இருக்கு. தயாரித்த பொருட்களின் புகைப்படங்களை இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு முன், வெளிச்சம் சரியாக இல்லாத படங்களைச் சரிசெய்து, பின்னணியைச் சுத்தமாக்கி, ஒரே அளவில் ரீசைஸ் செய்ய எனக்கு ஒரு எளிய வழி சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-17 12:41:51",
+  "last_run_at": "2026-12-17 12:48:55",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मेथाइल, माझ्याकडे शेतातील पिकांच्या पानांचे आणि फळांचे सुमारे दीड हजार फोटो आहेत, ज्यामध्ये काही ठिकाणी किडींचा प्रादुर्भाव दिसतो आणि काही ठिकाणी पोषक तत्वांची कमतरता आहे. हे फोटो आपोआप तपासून रोग, कीड आणि कमतरतेनुसार वेगवेगळ्या फोल्डर्समध्ये कसे वर्गीकृत करायचे याबद्दल मला मार्गदर्शक तत्त्वे आणि एक स्क्रिप्ट हवी आहे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தைல், என்னிடம் ஒரு சின்ன ஆன்லைன் கைவினைப் பொருட்கள் கடை இருக்கு. தயாரித்த பொருட்களின் புகைப்படங்களை இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு முன், வெளிச்சம் சரியாக இல்லாத படங்களைச் சரிசெய்து, பின்னணியைச் சுத்தமாக்கி, ஒரே அளவில் ரீசைஸ் செய்ய எனக்கு ஒரு எளிய வழி சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 159,
+  "total_corpus_samples": 160,
   "total_clusters": 10,
-  "vocab_size": 7324,
+  "vocab_size": 7442,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 40,
     "image_vision_media": 4,
-    "general_dialogue": 33,
+    "general_dialogue": 34,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 6,
@@ -113,10 +114,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 141,
+    "step": 142,
     "target_steps": 2000,
-    "progress_pct": 28.66,
-    "total_tokens_trained": 9389,
+    "progress_pct": 29.26,
+    "total_tokens_trained": 9460,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -126,16 +127,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3639,
+    "current_loss": 2.2722,
     "best_loss": 0.7998,
-    "perplexity": 10.63,
+    "perplexity": 9.7,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 26,
       "image_vision_media": 4,
-      "general_dialogue": 33,
+      "general_dialogue": 34,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -146,17 +147,10 @@
       "english": 27,
       "hindi_devanagari": 31,
       "european_latin": 20,
-      "indic_regional": 7,
+      "indic_regional": 8,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 117,
-        "loss": 1.8596,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 31.0
-      },
       {
         "step": 118,
         "loss": 2.0306,
@@ -324,32 +318,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.66
+      },
+      {
+        "step": 142,
+        "loss": 2.2722,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 29.26
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 159,
+    "current_samples": 160,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 341,
+        "remaining_samples": 340,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2841,
+        "remaining_samples": 2840,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9841,
+        "remaining_samples": 9840,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
