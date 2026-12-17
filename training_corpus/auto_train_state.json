@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 75,
-  "samples_added": 119,
-  "ai_generated_questions": 59,
+  "cycles_completed": 76,
+  "samples_added": 120,
+  "ai_generated_questions": 60,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -65,22 +65,23 @@
     "மெத்தில், நான் சென்னையில் ஒரு புதிய ஸ்பெஷாலிட்டி காபி கடையைத் தொடங்க இருக்கிறேன். என் பகுதியில் உள்ள போட்டியாளர்களின் விலை நிர்ணயம், வாடிக்கையாளர் விமர்சனங்கள் மற்றும் பிரபலமான பானங்களை ஆராய எனக்கு ஒரு வெப் ரிசர்ச் திட்டம் தயார் செய்து கொடுங்கள்.",
     "メチル、個人開発のSaaS向けに決済代行サービス（Stripe、Kommu、Pay.jpなど）を調査したいんだけど、日本の個人開発者によく使われている選択肢と、手数料や導入時の注意点を整理してもらえる？",
     "Methyl, mujhe apne naye Hindi tech YouTube channel ke liye best wireless lavalier mics (under Rs 5,000) ka ek quick web research chahiye, taaki audio quality clean rahe aur budget bhi tight rahe. Kya tum options compare karke ek clean breakdown de sakte ho?",
-    "Methyl, I'm building a lightweight self-hosted bookmark and read-it-later app for personal use and want to compare popular open-source alternatives like Linkwarden, Karakeep, and Wallabag before writing my own. What should I look for in their architecture, search capabilities, and archiving features, and how should I structure a quick web research pass on GitHub and self-hosting forums?"
+    "Methyl, I'm building a lightweight self-hosted bookmark and read-it-later app for personal use and want to compare popular open-source alternatives like Linkwarden, Karakeep, and Wallabag before writing my own. What should I look for in their architecture, search capabilities, and archiving features, and how should I structure a quick web research pass on GitHub and self-hosting forums?",
+    "Methyl, voy a lanzar una tienda online de cerámica artesanal hecha a mano y quiero hacer una investigación web sobre cómo vender en mercados internacionales (especialmente EE. UU. y Europa) sin que los costos de envío y las aduanas se coman todo mi margen. ¿Qué me recomiendas investigar y cómo podemos estructurar el análisis?"
   ],
-  "last_run_at": "2026-12-17 09:43:51",
+  "last_run_at": "2026-12-17 09:51:02",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm building a lightweight self-hosted bookmark and read-it-later app for personal use and want to compare popular open-source alternatives like Linkwarden, Karakeep, and Wallabag before writing my own. What should I look for in their architecture, search capabilities, and archiving features, and how should I structure a quick web research pass on GitHub and self-hosting forums?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, voy a lanzar una tienda online de cerámica artesanal hecha a mano y quiero hacer una investigación web sobre cómo vender en mercados internacionales (especialmente EE. UU. y Europa) sin que los costos de envío y las aduanas se coman todo mi margen. ¿Qué me recomiendas investigar y cómo podemos estructurar el análisis?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 130,
+  "total_corpus_samples": 131,
   "total_clusters": 10,
-  "vocab_size": 6087,
+  "vocab_size": 6149,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 10,
-    "identity_memory": 26,
+    "identity_memory": 27,
     "image_vision_media": 4,
     "general_dialogue": 32,
     "phone_automation": 8,
@@ -91,10 +92,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 119,
+    "step": 120,
     "target_steps": 2000,
-    "progress_pct": 28.05,
-    "total_tokens_trained": 7827,
+    "progress_pct": 29.09,
+    "total_tokens_trained": 7898,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -104,14 +105,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.347,
+    "current_loss": 2.1832,
     "best_loss": 0.7998,
-    "perplexity": 10.45,
+    "perplexity": 8.87,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 10,
-      "identity_memory": 19,
+      "identity_memory": 20,
       "image_vision_media": 4,
       "general_dialogue": 32,
       "phone_automation": 8,
@@ -123,18 +124,11 @@
       "hinglish": 48,
       "english": 25,
       "hindi_devanagari": 22,
-      "european_latin": 13,
+      "european_latin": 14,
       "indic_regional": 6,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 95,
-        "loss": 2.0494,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.11
-      },
       {
         "step": 96,
         "loss": 1.9752,
@@ -302,32 +296,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 28.05
+      },
+      {
+        "step": 120,
+        "loss": 2.1832,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.09
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 130,
+    "current_samples": 131,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 370,
-        "estimated_days_left": 2.1,
+        "remaining_samples": 369,
+        "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2870,
+        "remaining_samples": 2869,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9870,
+        "remaining_samples": 9869,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
