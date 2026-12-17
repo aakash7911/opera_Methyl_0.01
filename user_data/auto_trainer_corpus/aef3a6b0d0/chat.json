@@ -1,0 +1,23 @@
+{
+  "chat_id": "aef3a6b0d0",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-17 16:49:03",
+  "updated_at": "2026-12-17 16:50:56",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-17 16:50:56",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question c\u00f3mo puedo comparar de un art\u00edculo o p\u00e1gina web es confiable antes de dos herramientas",
+      "timestamp": "2026-12-17 16:50:56",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
