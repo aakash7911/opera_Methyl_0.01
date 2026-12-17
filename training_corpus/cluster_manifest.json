@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 11:04:18",
-  "total_samples": 148,
+  "updated_at": "2026-12-17 11:11:30",
+  "total_samples": 149,
   "total_clusters": 10,
-  "vocab_size": 6609,
+  "vocab_size": 6676,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,30 +86,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 35,
+      "samples": 36,
       "languages": {
         "hinglish": 11,
         "hindi_devanagari": 9,
         "english": 3,
         "cjk_japanese": 1,
-        "european_latin": 11
+        "european_latin": 12
       },
       "top_tokens": [
-        "ai",
-        "akash",
-        "answer",
-        "by",
-        "founded",
-        "methyl",
-        "raj",
-        "you",
-        "helpful",
-        "hindi",
-        "kisi",
-        "asked"
+        "de",
+        "en",
+        "et",
+        "cómo",
+        "kiya",
+        "artesanal",
+        "cerámica",
+        "comparar",
+        "name",
+        "आणि",
+        "bien",
+        "búsqueda"
       ],
-      "avg_quality": 0.977,
-      "updated_at": "2026-12-17 10:21:38"
+      "avg_quality": 0.973,
+      "updated_at": "2026-12-17 11:11:30"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -407,6 +407,7 @@
     "984c1a14440f0e1943e80a20",
     "baf7df763bc3bdb4c890a18e",
     "9b41fdeb6f97b08f15f1ceb6",
-    "9af56526a983a28c29b3db52"
+    "9af56526a983a28c29b3db52",
+    "8c1dd534c9d58ed592c38414"
   ]
 }
