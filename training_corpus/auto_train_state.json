@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 60,
-  "samples_added": 105,
-  "ai_generated_questions": 44,
+  "cycles_completed": 61,
+  "samples_added": 106,
+  "ai_generated_questions": 45,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -51,24 +51,25 @@
     "Hey Methyl, I'm launching a small handmade candle and home fragrance brand in Seattle and want to connect with customers across English, Spanish, and Hindi-speaking communities—how can I structure my product storytelling, multilingual launch messaging, and early online storefront setup without losing authenticity?",
     "Hola Methyl, tengo un examen parcial de biología celular la próxima semana y me cuesta mucho diferenciar la mitosis de la meiosis y recordar qué ocurre en cada fase. ¿Me puedes ayudar a entenderlo claro y darme unas preguntas de práctica para repasar?",
     "Salut Methyl, j'ai un examen de droit constitutionnel dans deux semaines et je n'arrive pas à bien distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori. Tu peux m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?",
-    "মেথিল, আমার সামনের মাসে রাষ্ট্রবিজ্ঞানের সেমিস্টার পরীক্ষা আছে। সংবিধানের মৌলিক অধিকার আর নির্দেশমূলক নীতির মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দিতে পারবে, যাতে পরীক্ষার খাতায় ভালোভাবে লিখতে পারি?"
+    "মেথিল, আমার সামনের মাসে রাষ্ট্রবিজ্ঞানের সেমিস্টার পরীক্ষা আছে। সংবিধানের মৌলিক অধিকার আর নির্দেশমূলক নীতির মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দিতে পারবে, যাতে পরীক্ষার খাতায় ভালোভাবে লিখতে পারি?",
+    "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र आणि भारतीय संविधानाची सेमिस्टर परीक्षा आहे. मूलभूत हक्क (Fundamental Rights) आणि मार्गदर्शक तत्त्वे (DPSP) यांमधील महत्त्वाचे फरक मला सोप्या भाषेत समजावून सांगशील का, जेणेकरून परीक्षेत उत्तर लिहायला मदत होईल?"
   ],
-  "last_run_at": "2026-12-17 07:54:08",
+  "last_run_at": "2026-12-17 08:01:11",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমার সামনের মাসে রাষ্ট্রবিজ্ঞানের সেমিস্টার পরীক্ষা আছে। সংবিধানের মৌলিক অধিকার আর নির্দেশমূলক নীতির মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দিতে পারবে, যাতে পরীক্ষার খাতায় ভালোভাবে লিখতে পারি?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र आणि भारतीय संविधानाची सेमिस्टर परीक्षा आहे. मूलभूत हक्क (Fundamental Rights) आणि मार्गदर्शक तत्त्वे (DPSP) यांमधील महत्त्वाचे फरक मला सोप्या भाषेत समजावून सांगशील का, जेणेकरून परीक्षेत उत्तर लिहायला मदत होईल?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 116,
+  "total_corpus_samples": 117,
   "total_clusters": 10,
-  "vocab_size": 5104,
+  "vocab_size": 5198,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 8,
     "identity_memory": 24,
     "image_vision_media": 4,
-    "general_dialogue": 24,
+    "general_dialogue": 25,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -77,10 +78,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 105,
+    "step": 106,
     "target_steps": 2000,
-    "progress_pct": 27.78,
-    "total_tokens_trained": 6833,
+    "progress_pct": 28.42,
+    "total_tokens_trained": 6904,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -90,16 +91,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3158,
+    "current_loss": 2.2176,
     "best_loss": 0.7998,
-    "perplexity": 10.13,
+    "perplexity": 9.19,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 17,
       "image_vision_media": 4,
-      "general_dialogue": 24,
+      "general_dialogue": 25,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -108,19 +109,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 24,
-      "hindi_devanagari": 18,
+      "hindi_devanagari": 19,
       "european_latin": 11,
       "indic_regional": 4,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 81,
-        "loss": 1.9183,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.47
-      },
       {
         "step": 82,
         "loss": 1.954,
@@ -288,32 +282,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 27.78
+      },
+      {
+        "step": 106,
+        "loss": 2.2176,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.42
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 116,
+    "current_samples": 117,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 384,
+        "remaining_samples": 383,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2884,
+        "remaining_samples": 2883,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9884,
+        "remaining_samples": 9883,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
