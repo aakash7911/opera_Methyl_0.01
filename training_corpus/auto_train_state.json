@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 40,
-  "samples_added": 87,
-  "ai_generated_questions": 26,
+  "cycles_completed": 41,
+  "samples_added": 88,
+  "ai_generated_questions": 27,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -33,22 +33,23 @@
     "Hey Methyl, main apna ek chhota sa online skincare aur herbal soap brand start karne ki soch raha hoon. Kya aap mujhe batate ho ki market research kaise karun, kaunse ingredients abhi trend mein hain, aur competitors ki pricing aur packaging ko kaise analyze karun?",
     "नमस्ते मेथिल, मैं जयपुर में अपना एक छोटा सा ब्लॉक-प्रिंटेड होम लिनन और बेडिंग ब्रांड शुरू करने की योजना बना रहा हूँ। ऑनलाइन रिसर्च के ज़रिए मुझे किन मुख्य बातों की जाँच करनी चाहिए ताकि मैं सही फ़ैब्रिक सप्लायर, प्रतिस्पर्धी कीमतें और ग्राहक पसंद समझ सकूँ?",
     "Methyl, I am planning to launch a niche subscription box for specialty tea lovers in the US. Can you research typical pricing models, common fulfillment challenges, and key customer retention strategies for tea subscription businesses?",
-    "Hola Methyl, quiero abrir una pequeña tienda en línea de cerámica artesanal hecha a mano en Valencia y necesito investigar cómo funcionan los envíos frágiles, qué plataformas de comercio electrónico conviene comparar y qué tendencias de decoración están tirando más ahora mismo. ¿Me ayudas a estructurar esta investigación web?"
+    "Hola Methyl, quiero abrir una pequeña tienda en línea de cerámica artesanal hecha a mano en Valencia y necesito investigar cómo funcionan los envíos frágiles, qué plataformas de comercio electrónico conviene comparar y qué tendencias de decoración están tirando más ahora mismo. ¿Me ayudas a estructurar esta investigación web?",
+    "Salut Methyl, je lance une petite marque de produits d'entretien ménager écologiques et rechargeables en France. Peux-tu m'aider à faire une recherche web rapide sur les réglementations clés, les labels fiables et les attentes des consommateurs français pour ce secteur ?"
   ],
-  "last_run_at": "2026-12-17 05:28:38",
+  "last_run_at": "2026-12-17 05:35:41",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Hola Methyl, quiero abrir una pequeña tienda en línea de cerámica artesanal hecha a mano en Valencia y necesito investigar cómo funcionan los envíos frágiles, qué plataformas de comercio electrónico conviene comparar y qué tendencias de decoración están tirando más ahora mismo. ¿Me ayudas a estructurar esta investigación web?",
+  "last_language": "French",
+  "last_prompt": "Salut Methyl, je lance une petite marque de produits d'entretien ménager écologiques et rechargeables en France. Peux-tu m'aider à faire une recherche web rapide sur les réglementations clés, les labels fiables et les attentes des consommateurs français pour ce secteur ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 98,
+  "total_corpus_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3613,
+  "vocab_size": 3695,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 8,
-    "identity_memory": 19,
+    "identity_memory": 20,
     "image_vision_media": 4,
     "general_dialogue": 16,
     "phone_automation": 8,
@@ -59,10 +60,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 87,
+    "step": 88,
     "target_steps": 2000,
-    "progress_pct": 29.64,
-    "total_tokens_trained": 5555,
+    "progress_pct": 29.79,
+    "total_tokens_trained": 5626,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -72,14 +73,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9215,
+    "current_loss": 1.9023,
     "best_loss": 0.7998,
-    "perplexity": 6.83,
+    "perplexity": 6.7,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 8,
-      "identity_memory": 12,
+      "identity_memory": 13,
       "image_vision_media": 4,
       "general_dialogue": 16,
       "phone_automation": 8,
@@ -91,18 +92,11 @@
       "hinglish": 43,
       "english": 22,
       "hindi_devanagari": 12,
-      "european_latin": 6,
+      "european_latin": 7,
       "indic_regional": 2,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 63,
-        "loss": 6.2207,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 2.23
-      },
       {
         "step": 64,
         "loss": 6.2625,
@@ -270,32 +264,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.64
+      },
+      {
+        "step": 88,
+        "loss": 1.9023,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.79
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 98,
+    "current_samples": 99,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 402,
+        "remaining_samples": 401,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2902,
+        "remaining_samples": 2901,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9902,
+        "remaining_samples": 9901,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
