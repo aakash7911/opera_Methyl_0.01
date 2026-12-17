@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 122,
-  "samples_added": 154,
-  "ai_generated_questions": 94,
+  "cycles_completed": 123,
+  "samples_added": 155,
+  "ai_generated_questions": 95,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -100,24 +100,25 @@
     "मेथाइल, मैंने घर पर एक छोटे से ऑनलाइन बेकरी स्टोर के लिए केक और पेस्ट्री की करीब 300 फ़ोटो खींची हैं, लेकिन कुछ में रोशनी कम है और कुछ का बैकग्राउंड अव्यवस्थित है। मैं इन्हें एक ही स्टाइल में साफ और आकर्षक कैसे बनाऊँ?",
     "Methyl, I took a bunch of product photos of my handmade leather wallets on my phone under warm indoor lamps, and the colors look way too yellow while the shadows hide the stitching details. How can I fix the lighting and color balance cleanly without making the leather look fake?",
     "Methyl, tomé varias fotos de mi cerámica artesanal con luz cálida de interior y el color del esmalte azul salió verdoso y apagado. ¿Cómo puedo corregir el balance de blancos y mejorar la iluminación para que se vea fiel a la realidad?",
-    "Methyl, j'ai pris plusieurs photos de mes bougies parfumées faites maison pour ma boutique en ligne, mais les reflets sur les pots en verre et la lumière irrégulière rendent les images peu attrayantes. Comment puis-je améliorer mes photos et retoucher les images existantes sans perdre les couleurs naturelles de la cire ?"
+    "Methyl, j'ai pris plusieurs photos de mes bougies parfumées faites maison pour ma boutique en ligne, mais les reflets sur les pots en verre et la lumière irrégulière rendent les images peu attrayantes. Comment puis-je améliorer mes photos et retoucher les images existantes sans perdre les couleurs naturelles de la cire ?",
+    "মিথাইল, আমি নিজের হাতে তৈরি কিছু মাটির গয়নার ছবি তুলেছি অনলাইন পেজে দেওয়ার জন্য, কিন্তু ছবির রঙ ঠিকমতো বোঝা যাচ্ছে না আর ব্যাকগ্রাউন্ডটাও বেশ অগোছালো লাগছে। ছবিগুলো কীভাবে আরও পরিষ্কার ও আকর্ষণীয় করে এডিট করা যায় তার সহজ উপায় বলে দাও।"
   ],
-  "last_run_at": "2026-12-17 14:39:02",
+  "last_run_at": "2026-12-17 14:46:20",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai pris plusieurs photos de mes bougies parfumées faites maison pour ma boutique en ligne, mais les reflets sur les pots en verre et la lumière irrégulière rendent les images peu attrayantes. Comment puis-je améliorer mes photos et retoucher les images existantes sans perdre les couleurs naturelles de la cire ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমি নিজের হাতে তৈরি কিছু মাটির গয়নার ছবি তুলেছি অনলাইন পেজে দেওয়ার জন্য, কিন্তু ছবির রঙ ঠিকমতো বোঝা যাচ্ছে না আর ব্যাকগ্রাউন্ডটাও বেশ অগোছালো লাগছে। ছবিগুলো কীভাবে আরও পরিষ্কার ও আকর্ষণীয় করে এডিট করা যায় তার সহজ উপায় বলে দাও।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 172,
+  "total_corpus_samples": 173,
   "total_clusters": 10,
-  "vocab_size": 8149,
+  "vocab_size": 8222,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 45,
     "image_vision_media": 5,
-    "general_dialogue": 39,
+    "general_dialogue": 40,
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -126,10 +127,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 154,
+    "step": 155,
     "target_steps": 2000,
-    "progress_pct": 27.54,
-    "total_tokens_trained": 10312,
+    "progress_pct": 28.71,
+    "total_tokens_trained": 10383,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -139,16 +140,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6116,
+    "current_loss": 2.4291,
     "best_loss": 0.7998,
-    "perplexity": 13.62,
+    "perplexity": 11.35,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 31,
       "image_vision_media": 5,
-      "general_dialogue": 39,
+      "general_dialogue": 40,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -157,19 +158,12 @@
     "languages_trained": {
       "hinglish": 52,
       "english": 28,
-      "hindi_devanagari": 34,
+      "hindi_devanagari": 35,
       "european_latin": 23,
       "indic_regional": 9,
       "cjk_japanese": 8
     },
     "loss_history": [
-      {
-        "step": 130,
-        "loss": 2.4,
-        "cluster": "detailed_code_gen",
-        "language": "english",
-        "progress_pct": 28.07
-      },
       {
         "step": 131,
         "loss": 2.1458,
@@ -337,32 +331,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 27.54
+      },
+      {
+        "step": 155,
+        "loss": 2.4291,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 172,
+    "current_samples": 173,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 328,
+        "remaining_samples": 327,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2828,
+        "remaining_samples": 2827,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9828,
+        "remaining_samples": 9827,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
