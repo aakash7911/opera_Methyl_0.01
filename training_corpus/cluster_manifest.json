@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 19:15:05",
-  "total_samples": 203,
+  "updated_at": "2026-12-17 19:22:18",
+  "total_samples": 204,
   "total_clusters": 10,
-  "vocab_size": 9688,
+  "vocab_size": 9730,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -239,9 +239,9 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 6,
+      "samples": 7,
       "languages": {
-        "european_latin": 4,
+        "european_latin": 5,
         "english": 1,
         "hindi_devanagari": 1
       },
@@ -249,18 +249,18 @@
         "de",
         "et",
         "je",
+        "en",
+        "puedo",
+        "un",
         "approfondie",
         "confiable",
         "cómo",
         "des",
-        "en",
         "faire",
-        "fournisseurs",
-        "información",
-        "o"
+        "fournisseurs"
       ],
       "avg_quality": 0.967,
-      "updated_at": "2026-12-17 17:56:17"
+      "updated_at": "2026-12-17 19:22:18"
     }
   },
   "dedup_hashes": [
@@ -466,6 +466,7 @@
     "b92725d8580a68ef22962c99",
     "8b0d1096d16375c3a7aff96b",
     "291f0c3894eb0317f933471e",
-    "f5161c99d310972b82ce7615"
+    "f5161c99d310972b82ce7615",
+    "db036b8a57ededbd29ffbe33"
   ]
 }
