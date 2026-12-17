@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 78,
-  "samples_added": 122,
-  "ai_generated_questions": 62,
+  "cycles_completed": 79,
+  "samples_added": 123,
+  "ai_generated_questions": 63,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -68,22 +68,23 @@
     "Methyl, I'm building a lightweight self-hosted bookmark and read-it-later app for personal use and want to compare popular open-source alternatives like Linkwarden, Karakeep, and Wallabag before writing my own. What should I look for in their architecture, search capabilities, and archiving features, and how should I structure a quick web research pass on GitHub and self-hosting forums?",
     "Methyl, voy a lanzar una tienda online de cerámica artesanal hecha a mano y quiero hacer una investigación web sobre cómo vender en mercados internacionales (especialmente EE. UU. y Europa) sin que los costos de envío y las aduanas se coman todo mi margen. ¿Qué me recomiendas investigar y cómo podemos estructurar el análisis?",
     "Methyl, je prépare le lancement d'une boutique de vélos électriques urbains et de vélos cargos à Lyon et je veux faire une recherche web approfondie sur le marché local, la réglementation et les fournisseurs : par où commencer ?",
-    "মিথাইল, আমি Python এবং FastAPI ব্যবহার করে একটি সম্পূর্ণ ও চালানোযোগ্য (runnable) মাল্টি-ফাইল ব্যক্তিগত খরচ ও বাজেট ট্র্যাকার REST API তৈরি করতে চাই, যেখানে SQLite ডাটাবেস, Pydantic ভ্যালিডেশন, এবং pytest ইউনিট টেস্ট থাকবে। প্রতিটি ফাইলের জন্য `FILE: path` সহ সম্পূর্ণ কোড দাও।"
+    "মিথাইল, আমি Python এবং FastAPI ব্যবহার করে একটি সম্পূর্ণ ও চালানোযোগ্য (runnable) মাল্টি-ফাইল ব্যক্তিগত খরচ ও বাজেট ট্র্যাকার REST API তৈরি করতে চাই, যেখানে SQLite ডাটাবেস, Pydantic ভ্যালিডেশন, এবং pytest ইউনিট টেস্ট থাকবে। প্রতিটি ফাইলের জন্য `FILE: path` সহ সম্পূর্ণ কোড দাও।",
+    "मिथाइल, मला Python आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवण्यासाठी पूर्ण, चालवता येईल असा (runnable) मल्टी-फाइल CLI आणि JSON रिपोर्टिंग प्रकल्प तयार करून दे. त्यामध्ये `FILE: path` आणि कोड ब्लॉक्स वापरून डेटाबेस हाताळणी, खर्च जोडणे, एकूण खर्च मोजणे आणि JSON मध्ये एक्सपोर्ट करणे हे सर्व समाविष्ट असू दे."
   ],
-  "last_run_at": "2026-12-17 10:00:53",
+  "last_run_at": "2026-12-17 10:05:20",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি Python এবং FastAPI ব্যবহার করে একটি সম্পূর্ণ ও চালানোযোগ্য (runnable) মাল্টি-ফাইল ব্যক্তিগত খরচ ও বাজেট ট্র্যাকার REST API তৈরি করতে চাই, যেখানে SQLite ডাটাবেস, Pydantic ভ্যালিডেশন, এবং pytest ইউনিট টেস্ট থাকবে। প্রতিটি ফাইলের জন্য `FILE: path` সহ সম্পূর্ণ কোড দাও।",
+  "last_language": "Marathi",
+  "last_prompt": "मिथाइल, मला Python आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवण्यासाठी पूर्ण, चालवता येईल असा (runnable) मल्टी-फाइल CLI आणि JSON रिपोर्टिंग प्रकल्प तयार करून दे. त्यामध्ये `FILE: path` आणि कोड ब्लॉक्स वापरून डेटाबेस हाताळणी, खर्च जोडणे, एकूण खर्च मोजणे आणि JSON मध्ये एक्सपोर्ट करणे हे सर्व समाविष्ट असू दे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 134,
+  "total_corpus_samples": 136,
   "total_clusters": 10,
-  "vocab_size": 6253,
+  "vocab_size": 6301,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
-    "coding_web_dev": 11,
-    "identity_memory": 28,
+    "coding_web_dev": 12,
+    "identity_memory": 29,
     "image_vision_media": 4,
     "general_dialogue": 32,
     "phone_automation": 8,
@@ -94,10 +95,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 122,
+    "step": 123,
     "target_steps": 2000,
-    "progress_pct": 27.64,
-    "total_tokens_trained": 8040,
+    "progress_pct": 28.31,
+    "total_tokens_trained": 8111,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -107,13 +108,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4275,
+    "current_loss": 2.3253,
     "best_loss": 0.7998,
-    "perplexity": 11.33,
+    "perplexity": 10.23,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 11,
+      "coding_web_dev": 12,
       "identity_memory": 20,
       "image_vision_media": 4,
       "general_dialogue": 32,
@@ -125,19 +126,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 25,
-      "hindi_devanagari": 23,
+      "hindi_devanagari": 24,
       "european_latin": 15,
       "indic_regional": 6,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 98,
-        "loss": 2.1617,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.51
-      },
       {
         "step": 99,
         "loss": 2.0823,
@@ -305,32 +299,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 27.64
+      },
+      {
+        "step": 123,
+        "loss": 2.3253,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.31
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 134,
+    "current_samples": 136,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 366,
+        "remaining_samples": 364,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2866,
+        "remaining_samples": 2864,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9866,
+        "remaining_samples": 9864,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
