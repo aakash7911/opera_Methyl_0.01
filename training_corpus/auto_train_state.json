@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 158,
-  "samples_added": 174,
-  "ai_generated_questions": 114,
+  "cycles_completed": 159,
+  "samples_added": 175,
+  "ai_generated_questions": 115,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -120,24 +120,25 @@
     "मेथाइल, अगले महीने मेरी अर्थशास्त्र की परीक्षा है और मांग की लोच तथा आपूर्ति की लोच के बीच के मुख्य अंतर को आसान उदाहरण के साथ समझाइए।",
     "Methyl, I have a biology exam coming up on Friday and I always mix up glycolysis, the Krebs cycle, and oxidative phosphorylation. Can you break down where each happens, what goes in and comes out, and how to keep them straight on test day?",
     "Methyl, la próxima semana tengo mi examen de química orgánica y siempre confundo la sustitución nucleofílica unimolecular y la eliminación bimolecular. ¿Me ayudas a diferenciarlas de forma clara y darme trucos para no equivocarme en el examen?",
-    "Methyl, j'ai un examen de droit constitutionnel la semaine prochaine et j'ai toujours du mal à distinguer le contrôle de constitutionnalité a priori et a posteriori en France. Tu peux m'expliquer clairement la différence et me donner une méthode pour ne plus les confondre ?"
+    "Methyl, j'ai un examen de droit constitutionnel la semaine prochaine et j'ai toujours du mal à distinguer le contrôle de constitutionnalité a priori et a posteriori en France. Tu peux m'expliquer clairement la différence et me donner une méthode pour ne plus les confondre ?",
+    "মিথাইল, সামনের সপ্তাহে আমার ফিজিক্স পরীক্ষার জন্য নিউটনের গতির সূত্রগুলো আর ফ্রি বডি ডায়াগ্রাম কীভাবে আঁকতে হয় তা নিয়ে খুব দুশ্চিন্তায় আছি। সহজে বোঝার মতো করে গুছিয়ে সাহায্য করবে?"
   ],
-  "last_run_at": "2026-12-17 18:20:53",
+  "last_run_at": "2026-12-17 18:28:03",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai un examen de droit constitutionnel la semaine prochaine et j'ai toujours du mal à distinguer le contrôle de constitutionnalité a priori et a posteriori en France. Tu peux m'expliquer clairement la différence et me donner une méthode pour ne plus les confondre ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, সামনের সপ্তাহে আমার ফিজিক্স পরীক্ষার জন্য নিউটনের গতির সূত্রগুলো আর ফ্রি বডি ডায়াগ্রাম কীভাবে আঁকতে হয় তা নিয়ে খুব দুশ্চিন্তায় আছি। সহজে বোঝার মতো করে গুছিয়ে সাহায্য করবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 197,
+  "total_corpus_samples": 198,
   "total_clusters": 10,
-  "vocab_size": 9376,
+  "vocab_size": 9437,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
     "identity_memory": 55,
     "image_vision_media": 6,
-    "general_dialogue": 51,
+    "general_dialogue": 52,
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -146,10 +147,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 174,
+    "step": 175,
     "target_steps": 2000,
-    "progress_pct": 29.16,
-    "total_tokens_trained": 11732,
+    "progress_pct": 28.64,
+    "total_tokens_trained": 11803,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -159,16 +160,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4564,
+    "current_loss": 2.5451,
     "best_loss": 0.7998,
-    "perplexity": 11.66,
+    "perplexity": 12.74,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 37,
       "image_vision_media": 6,
-      "general_dialogue": 51,
+      "general_dialogue": 52,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -177,19 +178,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 30,
-      "hindi_devanagari": 42,
+      "hindi_devanagari": 43,
       "european_latin": 27,
       "indic_regional": 12,
       "cjk_japanese": 10
     },
     "loss_history": [
-      {
-        "step": 150,
-        "loss": 2.2853,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 29.44
-      },
       {
         "step": 151,
         "loss": 2.3397,
@@ -357,32 +351,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.16
+      },
+      {
+        "step": 175,
+        "loss": 2.5451,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.64
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 197,
+    "current_samples": 198,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 303,
+        "remaining_samples": 302,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2803,
+        "remaining_samples": 2802,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9803,
+        "remaining_samples": 9802,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
