@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 12:56:04",
-  "total_samples": 161,
+  "updated_at": "2026-12-17 13:04:18",
+  "total_samples": 162,
   "total_clusters": 10,
-  "vocab_size": 7483,
+  "vocab_size": 7527,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,9 +87,9 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 40,
+      "samples": 41,
       "languages": {
-        "hinglish": 12,
+        "hinglish": 13,
         "hindi_devanagari": 9,
         "english": 3,
         "cjk_japanese": 1,
@@ -100,17 +100,17 @@
         "en",
         "et",
         "cómo",
+        "aur",
         "kiya",
         "artesanal",
         "cerámica",
         "comparar",
         "name",
         "आणि",
-        "armar",
-        "aur"
+        "angles"
       ],
-      "avg_quality": 0.977,
-      "updated_at": "2026-12-17 12:24:28"
+      "avg_quality": 0.978,
+      "updated_at": "2026-12-17 13:04:18"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -422,6 +422,7 @@
     "9e274b3379ced48416bda6f9",
     "8790f4119fbaa210f43d1366",
     "5eb501e612d18168f30fdff3",
-    "b8d0bf9a7d3bd545440b48da"
+    "b8d0bf9a7d3bd545440b48da",
+    "e547ff5877ddd2e406863db1"
   ]
 }
