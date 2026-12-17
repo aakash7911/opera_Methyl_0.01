@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 95,
-  "samples_added": 132,
-  "ai_generated_questions": 72,
+  "cycles_completed": 96,
+  "samples_added": 133,
+  "ai_generated_questions": 73,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -78,21 +78,22 @@
     "मिथाइल, मेरे फ़ोन और लैपटॉप में सैकड़ों हाई-रेज़ोल्यूशन फ़ोटो और वीडियो भरे पड़े हैं, जिससे स्टोरेज भर रहा है। क्या तुम मुझे Python की मदद से एक ऐसा स्क्रिप्ट दे सकते हो जो बिना क्वालिटी ज़्यादा खराब किए फ़ोटो का साइज़ कम करे, उन्हें WebP या JPEG में बदले, और एक व्यवस्थित फ़ोल्डर में सेव कर दे?",
     "Methyl, I'm building a media pipeline for a photography portfolio and need to convert raw/high-res JPEGs into modern web formats while keeping color accuracy and stripping sensitive GPS EXIF data. How should I compare WebP and AVIF, and what's a clean way to automate batch conversion and metadata cleanup in Python?",
     "Methyl, ¿cómo puedo organizar y convertir automáticamente cientos de fotos en formato RAW y HEIC a JPEG ligeros para la web sin perder nitidez ni borrar mis archivos originales?",
-    "Methyl, j'ai un dossier contenant plus de mille photos de famille et de voyages au format RAW et JPEG, et je veux trier automatiquement les images floues, convertir les fichiers en WebP léger pour une galerie web tout en gardant les originaux intactes, et extraire les dates de prise de vue depuis les métadonnées EXIF. Comment puis-je mettre en place ce pipeline proprement en Python ?"
+    "Methyl, j'ai un dossier contenant plus de mille photos de famille et de voyages au format RAW et JPEG, et je veux trier automatiquement les images floues, convertir les fichiers en WebP léger pour une galerie web tout en gardant les originaux intactes, et extraire les dates de prise de vue depuis les métadonnées EXIF. Comment puis-je mettre en place ce pipeline proprement en Python ?",
+    "মিথাইল, আমার ফোনে তোলা হাজারখানেক RAW ও HEIC ছবি আছে, যেগুলো ল্যাপটপে নিয়ে দ্রুত JPEG বা WebP-এ রূপান্তর করতে চাই এবং অপ্রয়োজনীয় এক্সিফ (EXIF) ডেটা মুছে ফেলতে চাই। কোনো কোড বা অটোমেশন পদ্ধতি দিয়ে এটা সহজে কীভাবে করা যায়?"
   ],
-  "last_run_at": "2026-12-17 11:18:43",
+  "last_run_at": "2026-12-17 11:25:52",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai un dossier contenant plus de mille photos de famille et de voyages au format RAW et JPEG, et je veux trier automatiquement les images floues, convertir les fichiers en WebP léger pour une galerie web tout en gardant les originaux intactes, et extraire les dates de prise de vue depuis les métadonnées EXIF. Comment puis-je mettre en place ce pipeline proprement en Python ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমার ফোনে তোলা হাজারখানেক RAW ও HEIC ছবি আছে, যেগুলো ল্যাপটপে নিয়ে দ্রুত JPEG বা WebP-এ রূপান্তর করতে চাই এবং অপ্রয়োজনীয় এক্সিফ (EXIF) ডেটা মুছে ফেলতে চাই। কোনো কোড বা অটোমেশন পদ্ধতি দিয়ে এটা সহজে কীভাবে করা যায়?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 150,
+  "total_corpus_samples": 151,
   "total_clusters": 10,
-  "vocab_size": 6743,
+  "vocab_size": 6818,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
-    "coding_web_dev": 16,
+    "coding_web_dev": 17,
     "identity_memory": 37,
     "image_vision_media": 4,
     "general_dialogue": 32,
@@ -104,10 +105,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 132,
+    "step": 133,
     "target_steps": 2000,
-    "progress_pct": 28.24,
-    "total_tokens_trained": 8750,
+    "progress_pct": 28.53,
+    "total_tokens_trained": 8821,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -117,13 +118,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3835,
+    "current_loss": 2.3419,
     "best_loss": 0.7998,
-    "perplexity": 10.84,
+    "perplexity": 10.4,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 16,
+      "coding_web_dev": 17,
       "identity_memory": 23,
       "image_vision_media": 4,
       "general_dialogue": 32,
@@ -135,19 +136,12 @@
     "languages_trained": {
       "hinglish": 49,
       "english": 26,
-      "hindi_devanagari": 27,
+      "hindi_devanagari": 28,
       "european_latin": 18,
       "indic_regional": 7,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 108,
-        "loss": 2.0705,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.4
-      },
       {
         "step": 109,
         "loss": 2.2592,
@@ -315,32 +309,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.24
+      },
+      {
+        "step": 133,
+        "loss": 2.3419,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.53
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 150,
+    "current_samples": 151,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 350,
+        "remaining_samples": 349,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2850,
+        "remaining_samples": 2849,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9850,
+        "remaining_samples": 9849,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
