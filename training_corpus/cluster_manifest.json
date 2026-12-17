@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 03:23:29",
-  "total_samples": 68,
+  "updated_at": "2026-12-17 03:24:17",
+  "total_samples": 73,
   "total_clusters": 10,
-  "vocab_size": 1822,
+  "vocab_size": 1930,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -30,7 +30,7 @@
         "koi"
       ],
       "avg_quality": 0.936,
-      "updated_at": "2026-12-17 03:23:29"
+      "updated_at": "2026-12-16 15:28:44"
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
@@ -52,7 +52,7 @@
         "usko"
       ],
       "avg_quality": 0.969,
-      "updated_at": "2026-12-17 03:23:28"
+      "updated_at": "2026-12-16 15:28:43"
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
@@ -78,31 +78,31 @@
         "banao"
       ],
       "avg_quality": 0.985,
-      "updated_at": "2026-12-17 03:23:29"
+      "updated_at": "2026-12-17 02:59:37"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 5,
+      "samples": 7,
       "languages": {
-        "hinglish": 4,
+        "hinglish": 6,
         "hindi_devanagari": 1
       },
       "top_tokens": [
-        "kiya",
-        "name",
-        "अलग",
-        "के",
-        "acha",
-        "ho",
-        "hosted",
-        "mena",
-        "platfform",
-        "policy",
-        "tum",
-        "tumhari"
+        "ai",
+        "akash",
+        "by",
+        "founded",
+        "methyl",
+        "raj",
+        "you",
+        "answer",
+        "hindi",
+        "helpful",
+        "asked",
+        "clear"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-17 03:23:29"
+      "avg_quality": 0.982,
+      "updated_at": "2026-12-17 03:15:05"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -126,14 +126,14 @@
         "cyberpunk"
       ],
       "avg_quality": 0.984,
-      "updated_at": "2026-12-17 03:23:28"
+      "updated_at": "2026-12-16 15:28:43"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
-      "samples": 7,
+      "samples": 8,
       "languages": {
         "english": 2,
-        "hindi_devanagari": 2,
+        "hindi_devanagari": 3,
         "hinglish": 3
       },
       "top_tokens": [
@@ -150,8 +150,8 @@
         "dx",
         "int"
       ],
-      "avg_quality": 0.904,
-      "updated_at": "2026-12-17 03:23:29"
+      "avg_quality": 0.914,
+      "updated_at": "2026-12-17 03:24:17"
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
@@ -174,7 +174,7 @@
         "hello"
       ],
       "avg_quality": 0.941,
-      "updated_at": "2026-12-17 03:23:29"
+      "updated_at": "2026-12-16 15:28:44"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
@@ -199,30 +199,31 @@
         "ek"
       ],
       "avg_quality": 0.951,
-      "updated_at": "2026-12-17 03:23:29"
+      "updated_at": "2026-12-17 03:12:21"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 1,
+      "samples": 3,
       "languages": {
-        "hinglish": 1
+        "hinglish": 2,
+        "hindi_devanagari": 1
       },
       "top_tokens": [
-        "y",
-        "x",
-        "b",
-        "point",
-        "2",
-        "2d",
-        "aa",
-        "bhi",
-        "continuity",
-        "direction",
-        "f",
-        "functionstheorylimit"
+        "code",
+        "detailed",
+        "file",
+        "question",
+        "answer",
+        "1",
+        "ai",
+        "akash",
+        "ask",
+        "avoid",
+        "blocks",
+        "by"
       ],
-      "avg_quality": 0.948,
-      "updated_at": "2026-12-17 03:23:28"
+      "avg_quality": 0.997,
+      "updated_at": "2026-12-17 03:13:25"
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
@@ -245,7 +246,7 @@
         "puedo"
       ],
       "avg_quality": 0.974,
-      "updated_at": "2026-12-17 03:23:29"
+      "updated_at": "2026-12-16 15:38:04"
     }
   },
   "dedup_hashes": [
@@ -315,7 +316,12 @@
     "2d99b11852bcf77dadd18c1b",
     "4d0051baa4a6923d31c6398c",
     "15b286fec6565de69251671b",
+    "b0df0d958977e6fc2788a333",
+    "840929daf3ff3ec1e4d50d06",
     "9b858973b78e33747cb046de",
-    "cff5209cd80494a9110ca705"
+    "08317ca0b4030de9a570bdbb",
+    "54d769e516c132ae05c82577",
+    "cff5209cd80494a9110ca705",
+    "f6343ac815920ee6670a9bd9"
   ]
 }
