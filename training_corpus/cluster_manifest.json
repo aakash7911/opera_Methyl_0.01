@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 11:47:30",
-  "total_samples": 152,
+  "updated_at": "2026-12-17 11:55:16",
+  "total_samples": 153,
   "total_clusters": 10,
-  "vocab_size": 6851,
+  "vocab_size": 6895,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,9 +87,9 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 37,
+      "samples": 38,
       "languages": {
-        "hinglish": 11,
+        "hinglish": 12,
         "hindi_devanagari": 9,
         "english": 3,
         "cjk_japanese": 1,
@@ -106,11 +106,11 @@
         "comparar",
         "name",
         "आणि",
-        "bien",
-        "búsqueda"
+        "aur",
+        "bien"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-17 11:18:43"
+      "avg_quality": 0.975,
+      "updated_at": "2026-12-17 11:55:16"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -412,6 +412,7 @@
     "8c1dd534c9d58ed592c38414",
     "409beab48a56486ff5a1d436",
     "c272a3e9936d9e99d907b1f2",
-    "15f0655ab389e7851d91b18f"
+    "15f0655ab389e7851d91b18f",
+    "a34cd77663596045211179e8"
   ]
 }
