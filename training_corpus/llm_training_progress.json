@@ -1,10 +1,10 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 127,
+  "step": 128,
   "target_steps": 2000,
-  "progress_pct": 28.93,
-  "total_tokens_trained": 8395,
+  "progress_pct": 28.7,
+  "total_tokens_trained": 8466,
   "vocab_size": 521,
   "max_vocab": 521,
   "architecture": {
@@ -14,9 +14,9 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 2.2465,
+  "current_loss": 2.2894,
   "best_loss": 0.7998,
-  "perplexity": 9.45,
+  "perplexity": 9.87,
   "clusters_trained": {
     "greeting_casual": 34,
     "multilingual_all": 4,
@@ -26,11 +26,11 @@
     "general_dialogue": 32,
     "phone_automation": 8,
     "study_exam_qa": 4,
-    "detailed_code_gen": 1,
+    "detailed_code_gen": 2,
     "web_research_task": 4
   },
   "languages_trained": {
-    "hinglish": 48,
+    "hinglish": 49,
     "english": 25,
     "hindi_devanagari": 26,
     "european_latin": 16,
@@ -38,13 +38,6 @@
     "cjk_japanese": 5
   },
   "loss_history": [
-    {
-      "step": 103,
-      "loss": 2.0587,
-      "cluster": "identity_memory",
-      "language": "european_latin",
-      "progress_pct": 29.31
-    },
     {
       "step": 104,
       "loss": 2.1262,
@@ -212,6 +205,13 @@
       "cluster": "coding_web_dev",
       "language": "indic_regional",
       "progress_pct": 28.93
+    },
+    {
+      "step": 128,
+      "loss": 2.2894,
+      "cluster": "detailed_code_gen",
+      "language": "hinglish",
+      "progress_pct": 28.7
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
