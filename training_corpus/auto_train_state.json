@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 88,
-  "samples_added": 126,
-  "ai_generated_questions": 66,
+  "cycles_completed": 89,
+  "samples_added": 127,
+  "ai_generated_questions": 67,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -72,21 +72,22 @@
     "मिथाइल, मला Python आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवण्यासाठी पूर्ण, चालवता येईल असा (runnable) मल्टी-फाइल CLI आणि JSON रिपोर्टिंग प्रकल्प तयार करून दे. त्यामध्ये `FILE: path` आणि कोड ब्लॉक्स वापरून डेटाबेस हाताळणी, खर्च जोडणे, एकूण खर्च मोजणे आणि JSON मध्ये एक्सपोर्ट करणे हे सर्व समाविष्ट असू दे.",
     "मिथाइल, मुझे Python के मानक पुस्तकालय (standard library) और SQLite का उपयोग करके एक पूर्ण, चलने योग्य (runnable) दैनिक आदत और स्ट्रीक ट्रैकर (Daily Habit & Streak Tracker) CLI टूल का पूरा कोड चाहिए, जिसमें आदत जोड़ना, पूरा करना, स्ट्रीक गिनना और रिपोर्ट देखना शामिल हो। कृपया इसे `FILE: path` और कोड ब्लॉक्स के साथ कई फ़ाइलों में दें।",
     "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas recurrentes y recordatorios vía API REST, incluyendo validación con Pydantic, programación en segundo plano y pruebas automatizadas. Dame la estructura multifichero usando `FILE: ruta` y bloques de código listos para correr.",
-    "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररीचा वापर करून एक पूर्ण, तपशीलवार आणि थेट चालणारा (runnable) दैनंदिन सवयींचा मागोवा घेणारा (Habit Tracker) CLI प्रकल्प तयार करून दे. त्यात सवय जोडणे, आजची सवय पूर्ण झाली म्हणून नोंदवणे, सवयींची यादी आणि सलग दिवसांची मालिका (streak) पाहणे, तसेच युनिट टेस्ट्स असणे आवश्यक आहे. `FILE: path` स्वरूपात अनेक फाइल्स आणि पूर्ण कोड दे."
+    "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररीचा वापर करून एक पूर्ण, तपशीलवार आणि थेट चालणारा (runnable) दैनंदिन सवयींचा मागोवा घेणारा (Habit Tracker) CLI प्रकल्प तयार करून दे. त्यात सवय जोडणे, आजची सवय पूर्ण झाली म्हणून नोंदवणे, सवयींची यादी आणि सलग दिवसांची मालिका (streak) पाहणे, तसेच युनिट टेस्ट्स असणे आवश्यक आहे. `FILE: path` स्वरूपात अनेक फाइल्स आणि पूर्ण कोड दे.",
+    "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு சிறிய கடைக்கான சரக்கு மேலாண்மை (Inventory Management) அமைப்பை உருவாக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்துத் தாருங்கள்."
   ],
-  "last_run_at": "2026-12-17 10:27:59",
+  "last_run_at": "2026-12-17 10:35:13",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररीचा वापर करून एक पूर्ण, तपशीलवार आणि थेट चालणारा (runnable) दैनंदिन सवयींचा मागोवा घेणारा (Habit Tracker) CLI प्रकल्प तयार करून दे. त्यात सवय जोडणे, आजची सवय पूर्ण झाली म्हणून नोंदवणे, सवयींची यादी आणि सलग दिवसांची मालिका (streak) पाहणे, तसेच युनिट टेस्ट्स असणे आवश्यक आहे. `FILE: path` स्वरूपात अनेक फाइल्स आणि पूर्ण कोड दे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு சிறிய கடைக்கான சரக்கு மேலாண்மை (Inventory Management) அமைப்பை உருவாக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்துத் தாருங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 144,
+  "total_corpus_samples": 145,
   "total_clusters": 10,
-  "vocab_size": 6407,
+  "vocab_size": 6448,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
-    "coding_web_dev": 14,
+    "coding_web_dev": 15,
     "identity_memory": 35,
     "image_vision_media": 4,
     "general_dialogue": 32,
@@ -98,10 +99,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 126,
+    "step": 127,
     "target_steps": 2000,
-    "progress_pct": 28.08,
-    "total_tokens_trained": 8324,
+    "progress_pct": 28.93,
+    "total_tokens_trained": 8395,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -111,13 +112,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3784,
+    "current_loss": 2.2465,
     "best_loss": 0.7998,
-    "perplexity": 10.79,
+    "perplexity": 9.45,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 14,
+      "coding_web_dev": 15,
       "identity_memory": 21,
       "image_vision_media": 4,
       "general_dialogue": 32,
@@ -131,17 +132,10 @@
       "english": 25,
       "hindi_devanagari": 26,
       "european_latin": 16,
-      "indic_regional": 6,
+      "indic_regional": 7,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 102,
-        "loss": 2.0194,
-        "cluster": "multilingual_all",
-        "language": "english",
-        "progress_pct": 29.52
-      },
       {
         "step": 103,
         "loss": 2.0587,
@@ -309,32 +303,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.08
+      },
+      {
+        "step": 127,
+        "loss": 2.2465,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 28.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 144,
+    "current_samples": 145,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 356,
+        "remaining_samples": 355,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2856,
+        "remaining_samples": 2855,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9856,
+        "remaining_samples": 9855,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
