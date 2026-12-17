@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 145,
-  "samples_added": 165,
-  "ai_generated_questions": 105,
+  "cycles_completed": 146,
+  "samples_added": 166,
+  "ai_generated_questions": 106,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -111,24 +111,25 @@
     "मेथाइल, मैंने घर पर ही प्राकृतिक सामग्री से साबुन बनाने का छोटा सा काम शुरू किया है और इसके लिए हिंदी, हिंग्लिश और अंग्रेज़ी तीनों भाषाओं में प्रोडक्ट विवरण और सोशल मीडिया पोस्ट तैयार करने हैं। क्या आप मेरी मदद कर सकते हैं कि हर भाषा में ग्राहक के हिसाब से सही टोन कैसे रखी जाए?",
     "Methyl, mañana tengo un examen importante de biología celular y todavía me confundo muchísimo con las diferencias entre la mitosis y la meiosis, especialmente en cómo se reparten los cromosomas. ¿Me lo podrías explicar de forma clara y darme algún truco para no equivocarme en las preguntas tipo test?",
     "মিথাইল, আগামী পরশু আমার ফিজিক্সের পরীক্ষা আছে আর নিউটনের গতির দ্বিতীয় সূত্র আর ভরবেগের সংরক্ষণ সূত্র নিয়ে খুব কনফিউশন হচ্ছে। সহজ ভাষায় বুঝিয়ে দিয়ে একটা ছোট উদাহরণ সহ বুঝিয়ে দেবে?",
-    "மெத்தில், நாளை எனக்கு உயிரியல் தேர்வு இருக்கிறது. மைட்டோகாண்ட்ரியா மற்றும் குளோரோபிளாஸ்ட் இடையே உள்ள முக்கிய வேறுபாடுகள் என்னென்ன, எளிமையாக விளக்க முடியுமா?"
+    "மெத்தில், நாளை எனக்கு உயிரியல் தேர்வு இருக்கிறது. மைட்டோகாண்ட்ரியா மற்றும் குளோரோபிளாஸ்ட் இடையே உள்ள முக்கிய வேறுபாடுகள் என்னென்ன, எளிமையாக விளக்க முடியுமா?",
+    "मेथाइल, अगले हफ्ते मेरी केमिस्ट्री की परीक्षा है और मुझे रासायनिक साम्यावस्था (Chemical Equilibrium) और ले शातेलिए के सिद्धांत (Le Chatelier's Principle) में सबसे ज़्यादा उलझन होती है। क्या तुम इसे आसान शब्दों में और परीक्षा में आने वाले उदाहरणों के साथ समझा सकते हो?"
   ],
-  "last_run_at": "2026-12-17 16:50:19",
+  "last_run_at": "2026-12-17 16:54:05",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "1st sem web development exam ke important questions batao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथाइल, अगले हफ्ते मेरी केमिस्ट्री की परीक्षा है और मुझे रासायनिक साम्यावस्था (Chemical Equilibrium) और ले शातेलिए के सिद्धांत (Le Chatelier's Principle) में सबसे ज़्यादा उलझन होती है। क्या तुम इसे आसान शब्दों में और परीक्षा में आने वाले उदाहरणों के साथ समझा सकते हो?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 187,
+  "total_corpus_samples": 189,
   "total_clusters": 10,
-  "vocab_size": 1593,
+  "vocab_size": 8908,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
-    "identity_memory": 50,
+    "identity_memory": 51,
     "image_vision_media": 6,
-    "general_dialogue": 47,
+    "general_dialogue": 48,
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -137,10 +138,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 165,
+    "step": 166,
     "target_steps": 2000,
-    "progress_pct": 29.65,
-    "total_tokens_trained": 11093,
+    "progress_pct": 28.0,
+    "total_tokens_trained": 11164,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -150,16 +151,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3292,
+    "current_loss": 2.6017,
     "best_loss": 0.7998,
-    "perplexity": 10.27,
+    "perplexity": 13.49,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 33,
       "image_vision_media": 6,
-      "general_dialogue": 47,
+      "general_dialogue": 48,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -168,19 +169,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 29,
-      "hindi_devanagari": 39,
+      "hindi_devanagari": 40,
       "european_latin": 24,
       "indic_regional": 11,
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 141,
-        "loss": 2.3639,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.66
-      },
       {
         "step": 142,
         "loss": 2.2722,
@@ -348,32 +342,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.65
+      },
+      {
+        "step": 166,
+        "loss": 2.6017,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.0
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 187,
+    "current_samples": 189,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 313,
+        "remaining_samples": 311,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2813,
+        "remaining_samples": 2811,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9813,
+        "remaining_samples": 9811,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
