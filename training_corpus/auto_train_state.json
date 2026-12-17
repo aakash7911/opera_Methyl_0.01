@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 167,
-  "samples_added": 182,
-  "ai_generated_questions": 123,
+  "cycles_completed": 168,
+  "samples_added": 183,
+  "ai_generated_questions": 124,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -128,21 +128,22 @@
     "Methyl, agle mahine mere operating systems ke exam ke liye deadlocks, mutual exclusion, aur deadlock avoidance vs deadlock prevention ke beech ka farak samjha do, saath mein exam mein aane wale important points bhi batao.",
     "Methyl, can you write a complete, runnable multi-file Python asynchronous task scheduler and worker pool backed by SQLite using only the standard library, complete with retry backoff, task cancellation, and a CLI entry point?",
     "Methyl, necesito preparar un lote de 40 imágenes de producto para mi tienda online: algunas salieron oscuras, otras tienen fondos desordenados y quiero exportarlas en WebP y JPEG sin perder nitidez. ¿Qué flujo de trabajo me recomiendas y qué herramientas puedo usar?",
-    "Methyl, j'ai besoin d'optimiser une collection de 120 photos de plats de restaurant pour un nouveau menu numérique et une application de livraison : comment dois-je structurer la retouche, le cadrage et l'exportation pour qu'elles soient rapides à charger et appétissantes sur mobile ?"
+    "Methyl, j'ai besoin d'optimiser une collection de 120 photos de plats de restaurant pour un nouveau menu numérique et une application de livraison : comment dois-je structurer la retouche, le cadrage et l'exportation pour qu'elles soient rapides à charger et appétissantes sur mobile ?",
+    "মিথাইল, আমার অনলাইন স্টোরের জন্য প্রায় ২০০টি প্রোডাক্টের ছবি ওয়েবসাইটে আপলোড করব। ছবিগুলোর মান ঠিক রেখে সাইজ কমিয়ে পেজ লোডিং দ্রুত করার জন্য কোন ফরম্যাট, রেজোলিউশন এবং টুল বা স্ক্রিপ্ট ব্যবহার করা সবচেয়ে ভালো হবে?"
   ],
-  "last_run_at": "2026-12-17 19:31:00",
+  "last_run_at": "2026-12-17 19:38:18",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai besoin d'optimiser une collection de 120 photos de plats de restaurant pour un nouveau menu numérique et une application de livraison : comment dois-je structurer la retouche, le cadrage et l'exportation pour qu'elles soient rapides à charger et appétissantes sur mobile ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমার অনলাইন স্টোরের জন্য প্রায় ২০০টি প্রোডাক্টের ছবি ওয়েবসাইটে আপলোড করব। ছবিগুলোর মান ঠিক রেখে সাইজ কমিয়ে পেজ লোডিং দ্রুত করার জন্য কোন ফরম্যাট, রেজোলিউশন এবং টুল বা স্ক্রিপ্ট ব্যবহার করা সবচেয়ে ভালো হবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 205,
+  "total_corpus_samples": 206,
   "total_clusters": 10,
-  "vocab_size": 9793,
+  "vocab_size": 9850,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
-    "coding_web_dev": 20,
+    "coding_web_dev": 21,
     "identity_memory": 56,
     "image_vision_media": 6,
     "general_dialogue": 55,
@@ -154,10 +155,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 182,
+    "step": 183,
     "target_steps": 2000,
-    "progress_pct": 27.89,
-    "total_tokens_trained": 12300,
+    "progress_pct": 28.76,
+    "total_tokens_trained": 12371,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -167,13 +168,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.702,
+    "current_loss": 2.5673,
     "best_loss": 0.7998,
-    "perplexity": 14.91,
+    "perplexity": 13.03,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 20,
+      "coding_web_dev": 21,
       "identity_memory": 38,
       "image_vision_media": 6,
       "general_dialogue": 55,
@@ -185,19 +186,12 @@
     "languages_trained": {
       "hinglish": 54,
       "english": 31,
-      "hindi_devanagari": 44,
+      "hindi_devanagari": 45,
       "european_latin": 29,
       "indic_regional": 13,
       "cjk_japanese": 11
     },
     "loss_history": [
-      {
-        "step": 158,
-        "loss": 2.4183,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 28.87
-      },
       {
         "step": 159,
         "loss": 2.4912,
@@ -365,32 +359,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 27.89
+      },
+      {
+        "step": 183,
+        "loss": 2.5673,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.76
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 205,
+    "current_samples": 206,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 295,
+        "remaining_samples": 294,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2795,
+        "remaining_samples": 2794,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9795,
+        "remaining_samples": 9794,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
