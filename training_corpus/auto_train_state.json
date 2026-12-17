@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 112,
-  "samples_added": 145,
-  "ai_generated_questions": 85,
+  "cycles_completed": 114,
+  "samples_added": 146,
+  "ai_generated_questions": 86,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -91,24 +91,25 @@
     "மெத்தைல், என்னிடம் ஒரு சின்ன ஆன்லைன் கைவினைப் பொருட்கள் கடை இருக்கு. தயாரித்த பொருட்களின் புகைப்படங்களை இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு முன், வெளிச்சம் சரியாக இல்லாத படங்களைச் சரிசெய்து, பின்னணியைச் சுத்தமாக்கி, ஒரே அளவில் ரீசைஸ் செய்ய எனக்கு ஒரு எளிய வழி சொல்ல முடியுமா?",
     "メチル、旅行中にスマホで撮った街並みや食べ物の写真を整理して、ピンぼけや重複を消しつつ、SNS投稿用のベストショットとアルバム分けを効率よく進めたいのですが、どうすればいいですか？",
     "Methyl, maine apne cafe ke menu items aur interiors ki 300+ photos phone se kheechi hain, par unmein kaafi photos mein lighting uneven hai, angles thode tedhe hain, aur Instagram reels ya posts ke liye best shots chhaantna mushkil ho raha hai. Kya tum in photos ko clean karne, best shots pick karne, aur social media ke hisaab se crop/color-grade karne ka ek smart workflow bana sakte ho—saath mein ",
-    "Methyl, tengo unas 450 fotos de un taller de cerámica artesanal en mi teléfono y en la nube: piezas crudas, esmaltes de prueba, horneadas terminadas y vídeos cortos del torno. ¿Cómo puedo organizarlas, limpiar las borrosas o repetidas y sacar un catálogo visual limpio junto con un par de clips cortos para redes?"
+    "Methyl, tengo unas 450 fotos de un taller de cerámica artesanal en mi teléfono y en la nube: piezas crudas, esmaltes de prueba, horneadas terminadas y vídeos cortos del torno. ¿Cómo puedo organizarlas, limpiar las borrosas o repetidas y sacar un catálogo visual limpio junto con un par de clips cortos para redes?",
+    "মেথাইল, আমার পুরোনো পারিবারিক অ্যালবামের স্ক্যান করা ছবিগুলো খুব ঝাপসা, দাগ পড়া আর রঙ ফিকে হয়ে গেছে। এগুলো ঠিক করে ভালো মানের ডিজিটাল ছবিতে রূপান্তর করার জন্য আমাকে কী কী ধাপ অনুসরণ করতে হবে?"
   ],
-  "last_run_at": "2026-12-17 13:26:19",
+  "last_run_at": "2026-12-17 13:41:14",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, tengo unas 450 fotos de un taller de cerámica artesanal en mi teléfono y en la nube: piezas crudas, esmaltes de prueba, horneadas terminadas y vídeos cortos del torno. ¿Cómo puedo organizarlas, limpiar las borrosas o repetidas y sacar un catálogo visual limpio junto con un par de clips cortos para redes?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথাইল, আমার পুরোনো পারিবারিক অ্যালবামের স্ক্যান করা ছবিগুলো খুব ঝাপসা, দাগ পড়া আর রঙ ফিকে হয়ে গেছে। এগুলো ঠিক করে ভালো মানের ডিজিটাল ছবিতে রূপান্তর করার জন্য আমাকে কী কী ধাপ অনুসরণ করতে হবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 163,
+  "total_corpus_samples": 164,
   "total_clusters": 10,
-  "vocab_size": 7593,
+  "vocab_size": 7667,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 42,
     "image_vision_media": 4,
-    "general_dialogue": 35,
+    "general_dialogue": 36,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 6,
@@ -117,10 +118,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 145,
+    "step": 146,
     "target_steps": 2000,
-    "progress_pct": 29.17,
-    "total_tokens_trained": 9673,
+    "progress_pct": 28.13,
+    "total_tokens_trained": 9744,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -130,16 +131,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3024,
+    "current_loss": 2.4758,
     "best_loss": 0.7998,
-    "perplexity": 10.0,
+    "perplexity": 11.89,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 28,
       "image_vision_media": 4,
-      "general_dialogue": 35,
+      "general_dialogue": 36,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -148,19 +149,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 27,
-      "hindi_devanagari": 31,
+      "hindi_devanagari": 32,
       "european_latin": 21,
       "indic_regional": 8,
       "cjk_japanese": 7
     },
     "loss_history": [
-      {
-        "step": 121,
-        "loss": 2.2759,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 28.55
-      },
       {
         "step": 122,
         "loss": 2.4275,
@@ -328,32 +322,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.17
+      },
+      {
+        "step": 146,
+        "loss": 2.4758,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.13
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 163,
+    "current_samples": 164,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 337,
+        "remaining_samples": 336,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2837,
+        "remaining_samples": 2836,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9837,
+        "remaining_samples": 9836,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
