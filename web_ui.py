@@ -3214,8 +3214,18 @@ def stop_auto_training() -> dict:
 
 
 @app.api_route("/api/training/auto/tick", methods=["GET", "POST"])
-def tick_auto_training(allow_browser: int = Query(1)) -> dict:
-    """Trigger one autonomous consolidation + curriculum distillation step immediately."""
+def tick_auto_training(allow_browser: int = Query(1), background: int = Query(0)) -> dict:
+    """Trigger one autonomous consolidation + curriculum distillation step immediately (or async for cron pingers)."""
+    if background:
+        threading.Thread(
+            target=lambda: AUTO_TRAINER.run_cycle(
+                allow_browser=bool(allow_browser),
+                sync_github=True,
+                force_browser=bool(allow_browser),
+            ),
+            daemon=True,
+        ).start()
+        return {"ok": True, "queued": True}
     return AUTO_TRAINER.run_cycle(allow_browser=bool(allow_browser), sync_github=True, force_browser=bool(allow_browser))
 
 
