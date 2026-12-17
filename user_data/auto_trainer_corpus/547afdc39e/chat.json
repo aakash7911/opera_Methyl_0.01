@@ -1,0 +1,23 @@
+{
+  "chat_id": "547afdc39e",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-17 10:09:05",
+  "updated_at": "2026-12-17 10:10:48",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-17 10:10:48",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo comparar de forma fiable varias fuentes en l\u00ednea para investigar una tendencia de mercado y evitar informaci\u00f3n desactualizada o sesgada? || ANSWER: Para investigar una tendencia de mercado con rigor, empieza por cruzar al menos tres o cuatro tipos de fuentes distintas en lugar de depender de un solo art\u00edculo o publicaci\u00f3n en redes sociales. Revisa primero datos primarios o informes oficiales de organismos p\u00fablicos, asociaciones del sector o estudios metodol\u00f3gicos transparentes, y comprueba siempre la fecha de publicaci\u00f3n y el periodo que cubren las cifras. Contrastar medios especializados con an\u00e1lisis independientes o reportes de empresas que operan en el mercado ayuda a detectar sesgos comerciales o interpretaciones exageradas. Adem\u00e1s, verifica si una supuesta tendencia aparece respaldada por cambios concretos en la demanda, precios, regulaci\u00f3n o adopci\u00f3n real, o si solo responde a un pico temporal de atenci\u00f3n medi\u00e1tica. Documentar cada fuente junto con su fecha, contexto y posibles conflictos de inter\u00e9s te permitir\u00e1 construir una s\u00edntesis clara, equilibrada y \u00fatil para tomar decisiones.",
+      "timestamp": "2026-12-17 10:10:48",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
