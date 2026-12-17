@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 177,
-  "samples_added": 192,
-  "ai_generated_questions": 133,
+  "cycles_completed": 178,
+  "samples_added": 193,
+  "ai_generated_questions": 134,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -138,24 +138,25 @@
     "Methyl, I filmed a two-hour podcast with two cameras—one angled on the host and one on the guest—and I want to turn the best moments into vertical short-form clips with dynamic speaker switching and clean captions. How should I structure my workflow so it doesn't take all weekend?",
     "Methyl, acabo de grabar un video de 45 minutos con mi cámara de acción en una ruta en bicicleta y la imagen salió bastante movida y con sombras muy oscuras bajo los árboles. ¿Cómo puedo estabilizarlo, recuperar detalle en las sombras y exportarlo bien para Instagram y YouTube sin que pierda nitidez?",
     "Methyl, j'ai filmé des séquences d'architecture en 4K 60 ips en extérieur sous un soleil très fort, et les hautes lumières sont brûlées sur les façades blanches. Comment récupérer un maximum de détails et harmoniser les couleurs au montage sans alourdir mon flux de travail ?",
-    "মিথাইল, আমি একদিনের পিকনিকের প্রায় ৪০০টি ছবি আর কিছু শর্ট ভিডিও তুলেছি। যেগুলো ঝাপসা, চোখ বন্ধ করা বা ডুপ্লিকেট, সেগুলো আলাদা করে সেরা ছবিগুলো কীভাবে দ্রুত বাছাই করব?"
+    "মিথাইল, আমি একদিনের পিকনিকের প্রায় ৪০০টি ছবি আর কিছু শর্ট ভিডিও তুলেছি। যেগুলো ঝাপসা, চোখ বন্ধ করা বা ডুপ্লিকেট, সেগুলো আলাদা করে সেরা ছবিগুলো কীভাবে দ্রুত বাছাই করব?",
+    "मिथाइल, मी माझ्या लहान मुलाच्या वाढदिवसाच्या पार्टीचे जवळपास ३०० फोटो आणि काही व्हिडिओ क्लिप्स काढल्या आहेत. त्यातून सर्वोत्तम फोटो निवडण्यासाठी, खराब फोटो काढून टाकण्यासाठी आणि एक छोटासा हायलाइट व्हिडिओ बनवण्यासाठी मला एक सोपा वर्कफ्लो सांगशील का?"
   ],
-  "last_run_at": "2026-12-17 20:46:15",
-  "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি একদিনের পিকনিকের প্রায় ৪০০টি ছবি আর কিছু শর্ট ভিডিও তুলেছি। যেগুলো ঝাপসা, চোখ বন্ধ করা বা ডুপ্লিকেট, সেগুলো আলাদা করে সেরা ছবিগুলো কীভাবে দ্রুত বাছাই করব?",
+  "last_run_at": "2026-12-17 20:51:09",
+  "last_cluster": "multilingual_all",
+  "last_language": "Marathi",
+  "last_prompt": "मिथाइल, मी माझ्या लहान मुलाच्या वाढदिवसाच्या पार्टीचे जवळपास ३०० फोटो आणि काही व्हिडिओ क्लिप्स काढल्या आहेत. त्यातून सर्वोत्तम फोटो निवडण्यासाठी, खराब फोटो काढून टाकण्यासाठी आणि एक छोटासा हायलाइट व्हिडिओ बनवण्यासाठी मला एक सोपा वर्कफ्लो सांगशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 215,
+  "total_corpus_samples": 218,
   "total_clusters": 10,
-  "vocab_size": 10283,
+  "vocab_size": 10353,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 22,
-    "identity_memory": 60,
-    "image_vision_media": 6,
-    "general_dialogue": 59,
+    "identity_memory": 61,
+    "image_vision_media": 7,
+    "general_dialogue": 60,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -164,10 +165,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 192,
+    "step": 193,
     "target_steps": 2000,
-    "progress_pct": 29.11,
-    "total_tokens_trained": 13010,
+    "progress_pct": 29.29,
+    "total_tokens_trained": 13081,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -177,16 +178,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5578,
+    "current_loss": 2.5337,
     "best_loss": 0.7998,
-    "perplexity": 12.91,
+    "perplexity": 12.6,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 42,
       "image_vision_media": 6,
-      "general_dialogue": 59,
+      "general_dialogue": 60,
       "phone_automation": 8,
       "study_exam_qa": 6,
       "detailed_code_gen": 4,
@@ -195,19 +196,12 @@
     "languages_trained": {
       "hinglish": 55,
       "english": 32,
-      "hindi_devanagari": 48,
+      "hindi_devanagari": 49,
       "european_latin": 31,
       "indic_regional": 14,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 168,
-        "loss": 2.6497,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.76
-      },
       {
         "step": 169,
         "loss": 2.4289,
@@ -375,33 +369,40 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.11
+      },
+      {
+        "step": 193,
+        "loss": 2.5337,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.29
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 215,
+    "current_samples": 218,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 285,
+        "remaining_samples": 282,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2785,
+        "remaining_samples": 2782,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9785,
-        "estimated_days_left": 54.4,
+        "remaining_samples": 9782,
+        "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
