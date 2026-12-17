@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 16,
+  "cycles_completed": 19,
   "samples_added": 69,
   "ai_generated_questions": 6,
   "consolidated_turns": 60,
@@ -17,15 +17,15 @@
     "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?",
     "मला रोजच्या कामांचा, मीटिंग्सचा आणि खर्चाचा ताळमेळ ठेवण्यासाठी एक सोपी आणि प्रभावी साप्ताहिक दिनचर्या कशी तयार करता येईल?"
   ],
-  "last_run_at": "2026-12-17 03:24:18",
+  "last_run_at": "2026-12-17 03:28:18",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मला रोजच्या कामांचा, मीटिंग्सचा आणि खर्चाचा ताळमेळ ठेवण्यासाठी एक सोपी आणि प्रभावी साप्ताहिक दिनचर्या कशी तयार करता येईल?",
-  "last_teacher": "browser_teacher",
+  "last_language": "Hinglish",
+  "last_prompt": "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 73,
+  "total_corpus_samples": 74,
   "total_clusters": 10,
-  "vocab_size": 1930,
+  "vocab_size": 948,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
@@ -35,7 +35,7 @@
     "general_dialogue": 8,
     "phone_automation": 8,
     "study_exam_qa": 3,
-    "detailed_code_gen": 3,
+    "detailed_code_gen": 4,
     "web_research_task": 1
   },
   "llm_progress": {
@@ -256,27 +256,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 73,
+    "current_samples": 74,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 427,
+        "remaining_samples": 426,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2927,
+        "remaining_samples": 2926,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9927,
+        "remaining_samples": 9926,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
