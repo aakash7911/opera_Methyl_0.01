@@ -1,0 +1,23 @@
+{
+  "chat_id": "95ee05d51d",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-17 21:03:44",
+  "updated_at": "2026-12-17 21:05:34",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-17 21:05:34",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo comparar los precios actuales y las caracter\u00edsticas t\u00e9cnicas de tres modelos de laptops para programaci\u00f3n consultando fuentes confiables en la web? || ANSWER: Para comparar tres modelos de laptops de forma precisa, empieza definiendo los criterios clave que importan al programar: procesador (n\u00facleos, rendimiento por n\u00facleo y eficiencia t\u00e9rmica), memoria RAM (idealmente 16 GB o m\u00e1s y si es ampliable), almacenamiento SSD, calidad del teclado, pantalla y autonom\u00eda real. Luego, busca en la web fuentes confiables y variadas en lugar de quedarte con un solo anuncio: revisa las especificaciones oficiales de cada fabricante para confirmar puertos, peso y variantes exactas, consulta rese\u00f1as t\u00e9cnicas independientes que midan temperaturas, ruido de ventiladores y duraci\u00f3n de bater\u00eda bajo carga, y compara precios en tiendas minoristas reconocidas o comparadores establecidos verificando impuestos, env\u00edos y disponibilidad. Al reunir los datos, organiza una tabla o lista lado a lado con los mismos campos para cada modelo, anota la fecha o el contexto de cada precio y eval\u00faa qu\u00e9 equipo ofrece mejor equilibrio entre potencia sostenida, portabilidad y presupuesto para tu flujo de trabajo.",
+      "timestamp": "2026-12-17 21:05:34",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
