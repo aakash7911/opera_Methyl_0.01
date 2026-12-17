@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 89,
-  "samples_added": 127,
-  "ai_generated_questions": 67,
+  "cycles_completed": 91,
+  "samples_added": 128,
+  "ai_generated_questions": 68,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -73,17 +73,18 @@
     "मिथाइल, मुझे Python के मानक पुस्तकालय (standard library) और SQLite का उपयोग करके एक पूर्ण, चलने योग्य (runnable) दैनिक आदत और स्ट्रीक ट्रैकर (Daily Habit & Streak Tracker) CLI टूल का पूरा कोड चाहिए, जिसमें आदत जोड़ना, पूरा करना, स्ट्रीक गिनना और रिपोर्ट देखना शामिल हो। कृपया इसे `FILE: path` और कोड ब्लॉक्स के साथ कई फ़ाइलों में दें।",
     "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas recurrentes y recordatorios vía API REST, incluyendo validación con Pydantic, programación en segundo plano y pruebas automatizadas. Dame la estructura multifichero usando `FILE: ruta` y bloques de código listos para correr.",
     "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररीचा वापर करून एक पूर्ण, तपशीलवार आणि थेट चालणारा (runnable) दैनंदिन सवयींचा मागोवा घेणारा (Habit Tracker) CLI प्रकल्प तयार करून दे. त्यात सवय जोडणे, आजची सवय पूर्ण झाली म्हणून नोंदवणे, सवयींची यादी आणि सलग दिवसांची मालिका (streak) पाहणे, तसेच युनिट टेस्ट्स असणे आवश्यक आहे. `FILE: path` स्वरूपात अनेक फाइल्स आणि पूर्ण कोड दे.",
-    "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு சிறிய கடைக்கான சரக்கு மேலாண்மை (Inventory Management) அமைப்பை உருவாக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்துத் தாருங்கள்."
+    "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு சிறிய கடைக்கான சரக்கு மேலாண்மை (Inventory Management) அமைப்பை உருவாக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்துத் தாருங்கள்.",
+    "Methyl, mujhe Python ke standard library (`argparse`, `json`, `pathlib`) ka use karke ek complete, detailed, aur runnable CLI Habit & Daily Goal Tracker bana kar do jisme add, complete, list, streak calculation, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks me do."
   ],
-  "last_run_at": "2026-12-17 10:35:13",
+  "last_run_at": "2026-12-17 10:50:11",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு சிறிய கடைக்கான சரக்கு மேலாண்மை (Inventory Management) அமைப்பை உருவாக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்துத் தாருங்கள்.",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Python ke standard library (`argparse`, `json`, `pathlib`) ka use karke ek complete, detailed, aur runnable CLI Habit & Daily Goal Tracker bana kar do jisme add, complete, list, streak calculation, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks me do.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 145,
+  "total_corpus_samples": 146,
   "total_clusters": 10,
-  "vocab_size": 6448,
+  "vocab_size": 6465,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
@@ -93,16 +94,16 @@
     "general_dialogue": 32,
     "phone_automation": 8,
     "study_exam_qa": 4,
-    "detailed_code_gen": 4,
+    "detailed_code_gen": 5,
     "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 127,
+    "step": 128,
     "target_steps": 2000,
-    "progress_pct": 28.93,
-    "total_tokens_trained": 8395,
+    "progress_pct": 28.7,
+    "total_tokens_trained": 8466,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -112,9 +113,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2465,
+    "current_loss": 2.2894,
     "best_loss": 0.7998,
-    "perplexity": 9.45,
+    "perplexity": 9.87,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
@@ -124,11 +125,11 @@
       "general_dialogue": 32,
       "phone_automation": 8,
       "study_exam_qa": 4,
-      "detailed_code_gen": 1,
+      "detailed_code_gen": 2,
       "web_research_task": 4
     },
     "languages_trained": {
-      "hinglish": 48,
+      "hinglish": 49,
       "english": 25,
       "hindi_devanagari": 26,
       "european_latin": 16,
@@ -136,13 +137,6 @@
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 103,
-        "loss": 2.0587,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.31
-      },
       {
         "step": 104,
         "loss": 2.1262,
@@ -310,33 +304,40 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 28.93
+      },
+      {
+        "step": 128,
+        "loss": 2.2894,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 28.7
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 145,
+    "current_samples": 146,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 355,
+        "remaining_samples": 354,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2855,
+        "remaining_samples": 2854,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9855,
-        "estimated_days_left": 54.8,
+        "remaining_samples": 9854,
+        "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
