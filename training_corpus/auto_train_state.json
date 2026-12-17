@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 149,
-  "samples_added": 167,
-  "ai_generated_questions": 107,
+  "cycles_completed": 150,
+  "samples_added": 168,
+  "ai_generated_questions": 108,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -113,24 +113,25 @@
     "মিথাইল, আগামী পরশু আমার ফিজিক্সের পরীক্ষা আছে আর নিউটনের গতির দ্বিতীয় সূত্র আর ভরবেগের সংরক্ষণ সূত্র নিয়ে খুব কনফিউশন হচ্ছে। সহজ ভাষায় বুঝিয়ে দিয়ে একটা ছোট উদাহরণ সহ বুঝিয়ে দেবে?",
     "மெத்தில், நாளை எனக்கு உயிரியல் தேர்வு இருக்கிறது. மைட்டோகாண்ட்ரியா மற்றும் குளோரோபிளாஸ்ட் இடையே உள்ள முக்கிய வேறுபாடுகள் என்னென்ன, எளிமையாக விளக்க முடியுமா?",
     "मेथाइल, अगले हफ्ते मेरी केमिस्ट्री की परीक्षा है और मुझे रासायनिक साम्यावस्था (Chemical Equilibrium) और ले शातेलिए के सिद्धांत (Le Chatelier's Principle) में सबसे ज़्यादा उलझन होती है। क्या तुम इसे आसान शब्दों में और परीक्षा में आने वाले उदाहरणों के साथ समझा सकते हो?",
-    "Methyl, j'ai un examen d'histoire européenne demain et j'ai du mal à retenir les grandes étapes entre la Révolution française et les révolutions de 1848. Peux-tu m'aider à structurer ces événements et à comprendre les liens entre eux ?"
+    "Methyl, j'ai un examen d'histoire européenne demain et j'ai du mal à retenir les grandes étapes entre la Révolution française et les révolutions de 1848. Peux-tu m'aider à structurer ces événements et à comprendre les liens entre eux ?",
+    "মিথাইল, আগামীকাল আমার ভূগোলের পরীক্ষা আছে আর বায়ুমণ্ডলের স্তরগুলো ও গ্রিনহাউস প্রভাবের মধ্যে পার্থক্য নিয়ে খুব কনফিউজড। সহজভাবে বুঝিয়ে দাও আর পরীক্ষার জন্য কী কী পয়েন্ট মনে রাখব তা বলে দাও।"
   ],
-  "last_run_at": "2026-12-17 17:11:27",
+  "last_run_at": "2026-12-17 17:18:33",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai un examen d'histoire européenne demain et j'ai du mal à retenir les grandes étapes entre la Révolution française et les révolutions de 1848. Peux-tu m'aider à structurer ces événements et à comprendre les liens entre eux ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আগামীকাল আমার ভূগোলের পরীক্ষা আছে আর বায়ুমণ্ডলের স্তরগুলো ও গ্রিনহাউস প্রভাবের মধ্যে পার্থক্য নিয়ে খুব কনফিউজড। সহজভাবে বুঝিয়ে দাও আর পরীক্ষার জন্য কী কী পয়েন্ট মনে রাখব তা বলে দাও।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 190,
+  "total_corpus_samples": 191,
   "total_clusters": 10,
-  "vocab_size": 8987,
+  "vocab_size": 9074,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
     "identity_memory": 52,
     "image_vision_media": 6,
-    "general_dialogue": 48,
+    "general_dialogue": 49,
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -139,10 +140,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 167,
+    "step": 168,
     "target_steps": 2000,
-    "progress_pct": 28.69,
-    "total_tokens_trained": 11235,
+    "progress_pct": 27.76,
+    "total_tokens_trained": 11306,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -152,16 +153,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.495,
+    "current_loss": 2.6497,
     "best_loss": 0.7998,
-    "perplexity": 12.12,
+    "perplexity": 14.15,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 34,
       "image_vision_media": 6,
-      "general_dialogue": 48,
+      "general_dialogue": 49,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -170,19 +171,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 29,
-      "hindi_devanagari": 40,
+      "hindi_devanagari": 41,
       "european_latin": 25,
       "indic_regional": 11,
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 143,
-        "loss": 2.252,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.41
-      },
       {
         "step": 144,
         "loss": 2.3465,
@@ -350,32 +344,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.69
+      },
+      {
+        "step": 168,
+        "loss": 2.6497,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.76
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 190,
+    "current_samples": 191,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 310,
+        "remaining_samples": 309,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2810,
+        "remaining_samples": 2809,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9810,
+        "remaining_samples": 9809,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
