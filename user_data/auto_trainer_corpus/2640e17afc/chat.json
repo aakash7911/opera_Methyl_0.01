@@ -1,0 +1,23 @@
+{
+  "chat_id": "2640e17afc",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-17 03:11:25",
+  "updated_at": "2026-12-17 03:13:25",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-17 03:13:25",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question mujhe python mein ek complete detailed aur daily task aur runnable multi file cli habit",
+      "timestamp": "2026-12-17 03:13:25",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
