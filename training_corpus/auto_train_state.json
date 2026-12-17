@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 162,
-  "samples_added": 178,
-  "ai_generated_questions": 118,
+  "cycles_completed": 163,
+  "samples_added": 179,
+  "ai_generated_questions": 119,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -124,17 +124,18 @@
     "মিথাইল, সামনের সপ্তাহে আমার ফিজিক্স পরীক্ষার জন্য নিউটনের গতির সূত্রগুলো আর ফ্রি বডি ডায়াগ্রাম কীভাবে আঁকতে হয় তা নিয়ে খুব দুশ্চিন্তায় আছি। সহজে বোঝার মতো করে গুছিয়ে সাহায্য করবে?",
     "मेथाइल, पुढच्या महिन्यात माझी महाराष्ट्राचा भूगोल या विषयाची परीक्षा आहे आणि मला कोकण किनारपट्टी आणि सह्याद्री पर्वतरांगांमधील मुख्य फरक व परीक्षेसाठी महत्त्वाचे मुद्दे सोप्या भाषेत समजून घ्यायचे आहेत. तू मला मदत करशील का?",
     "மெத்தில், அடுத்த வாரம் எனக்கு இந்திய அரசியலமைப்புச் சட்டம் தேர்வில் அடிப்படை உரிமைகள் மற்றும் அடிப்படைக் கடமைகள் பற்றி கேள்விகள் வரும். இரண்டிற்கும் உள்ள முக்கிய வேறுபாடுகளையும், எளிதாக நினைவில் வைத்துக்கொள்ள ஒரு படிப்புத் திட்டத்தையும் தர முடியுமா?",
-    "メチル、来月の経済学の試験に向けて、ミクロ経済学の「機会費用」と「限界効用逓減の法則」の違いと、試験でよく出るポイントや具体例をわかりやすく整理してもらえますか？"
+    "メチル、来月の経済学の試験に向けて、ミクロ経済学の「機会費用」と「限界効用逓減の法則」の違いと、試験でよく出るポイントや具体例をわかりやすく整理してもらえますか？",
+    "Methyl, agle mahine mere operating systems ke exam ke liye deadlocks, mutual exclusion, aur deadlock avoidance vs deadlock prevention ke beech ka farak samjha do, saath mein exam mein aane wale important points bhi batao."
   ],
-  "last_run_at": "2026-12-17 18:51:37",
+  "last_run_at": "2026-12-17 19:00:15",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月の経済学の試験に向けて、ミクロ経済学の「機会費用」と「限界効用逓減の法則」の違いと、試験でよく出るポイントや具体例をわかりやすく整理してもらえますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, agle mahine mere operating systems ke exam ke liye deadlocks, mutual exclusion, aur deadlock avoidance vs deadlock prevention ke beech ka farak samjha do, saath mein exam mein aane wale important points bhi batao.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 201,
+  "total_corpus_samples": 202,
   "total_clusters": 10,
-  "vocab_size": 9634,
+  "vocab_size": 9666,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
@@ -143,17 +144,17 @@
     "image_vision_media": 6,
     "general_dialogue": 55,
     "phone_automation": 8,
-    "study_exam_qa": 5,
+    "study_exam_qa": 6,
     "detailed_code_gen": 6,
     "web_research_task": 6
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 178,
+    "step": 179,
     "target_steps": 2000,
-    "progress_pct": 29.78,
-    "total_tokens_trained": 12016,
+    "progress_pct": 28.23,
+    "total_tokens_trained": 12087,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -163,9 +164,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3772,
+    "current_loss": 2.6319,
     "best_loss": 0.7998,
-    "perplexity": 10.77,
+    "perplexity": 13.9,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
@@ -174,12 +175,12 @@
       "image_vision_media": 6,
       "general_dialogue": 55,
       "phone_automation": 8,
-      "study_exam_qa": 5,
+      "study_exam_qa": 6,
       "detailed_code_gen": 3,
       "web_research_task": 6
     },
     "languages_trained": {
-      "hinglish": 53,
+      "hinglish": 54,
       "english": 30,
       "hindi_devanagari": 44,
       "european_latin": 27,
@@ -187,13 +188,6 @@
       "cjk_japanese": 11
     },
     "loss_history": [
-      {
-        "step": 154,
-        "loss": 2.6116,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.54
-      },
       {
         "step": 155,
         "loss": 2.4291,
@@ -361,32 +355,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.78
+      },
+      {
+        "step": 179,
+        "loss": 2.6319,
+        "cluster": "study_exam_qa",
+        "language": "hinglish",
+        "progress_pct": 28.23
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 201,
+    "current_samples": 202,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 299,
+        "remaining_samples": 298,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2799,
-        "estimated_days_left": 15.6,
+        "remaining_samples": 2798,
+        "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9799,
+        "remaining_samples": 9798,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
