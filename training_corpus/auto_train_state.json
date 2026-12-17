@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 188,
-  "samples_added": 200,
-  "ai_generated_questions": 141,
+  "cycles_completed": 189,
+  "samples_added": 201,
+  "ai_generated_questions": 142,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -146,24 +146,25 @@
     "Methyl, j'organise une réunion d'équipe franco-indienne de trois jours sur place et à distance, et j'aimerais savoir comment coordonner les fuseaux horaires, les traductions en direct et les notes de réunion sans perdre personne en route.",
     "মিথাইল, আমি আগামী মাসে কলকাতা, শিলিগুড়ি আর দার্জিলিংয়ে এক সপ্তাহের পারিবারিক ভ্রমণের পরিকল্পনা করছি। ট্রেন বা গাড়ির রুট, হোটেল বুকিং আর আবহাওয়া অনুযায়ী কী কী প্যাক করব—একটা সহজ ও গোছানো গাইড তৈরি করে দিতে পারবে?",
     "मिथाइल, मी माझ्या कुटुंबासोबत पुण्याहून कोकणात तीन दिवसांच्या सहलीला जात आहे, पण आमच्या गटात काही जणांना फक्त मराठी समजते, काहींना हिंदी आणि काहींना इंग्रजी. प्रवास, हॉटेल बुकिंग, ठिकाणांची माहिती आणि मेसेज/अपडेट्स शेअर करण्यासाठी मला मराठी, हिंदी आणि इंग्रजी तिन्ही भाषांमध्ये सुसंगत प्लॅन आणि मेसेज कसे तयार करता येतील?",
-    "மெத்தில், நான் ஒரு சின்ன வீட்டு பேக்கரி (home bakery) ஆரம்பிக்கப் போறேன். Instagram-ல ஆர்டர் எடுக்கவும், பில்லிங் மற்றும் டெலிவரி ஷெட்யூலிங்கை எளிமையாக்கவும் என்ன மாதிரியான வொர்க்ஃப்ளோ மற்றும் டூல்ஸ் பயன்படுத்தலாம்?"
+    "மெத்தில், நான் ஒரு சின்ன வீட்டு பேக்கரி (home bakery) ஆரம்பிக்கப் போறேன். Instagram-ல ஆர்டர் எடுக்கவும், பில்லிங் மற்றும் டெலிவரி ஷெட்யூலிங்கை எளிமையாக்கவும் என்ன மாதிரியான வொர்க்ஃப்ளோ மற்றும் டூல்ஸ் பயன்படுத்தலாம்?",
+    "メチル、来週からインドのバンガロールとチェンナイに1週間出張に行くのですが、現地での移動や決済、ちょっとしたヒンディー語や英語のフレーズについて実用的なアドバイスを教えてもらえますか？"
   ],
-  "last_run_at": "2026-12-17 21:42:03",
+  "last_run_at": "2026-12-17 21:50:48",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் ஒரு சின்ன வீட்டு பேக்கரி (home bakery) ஆரம்பிக்கப் போறேன். Instagram-ல ஆர்டர் எடுக்கவும், பில்லிங் மற்றும் டெலிவரி ஷெட்யூலிங்கை எளிமையாக்கவும் என்ன மாதிரியான வொர்க்ஃப்ளோ மற்றும் டூல்ஸ் பயன்படுத்தலாம்?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来週からインドのバンガロールとチェンナイに1週間出張に行くのですが、現地での移動や決済、ちょっとしたヒンディー語や英語のフレーズについて実用的なアドバイスを教えてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 230,
+  "total_corpus_samples": 231,
   "total_clusters": 10,
-  "vocab_size": 10833,
+  "vocab_size": 10858,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 22,
     "identity_memory": 69,
     "image_vision_media": 7,
-    "general_dialogue": 64,
+    "general_dialogue": 65,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -172,10 +173,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 200,
+    "step": 201,
     "target_steps": 2000,
-    "progress_pct": 30.52,
-    "total_tokens_trained": 13578,
+    "progress_pct": 29.38,
+    "total_tokens_trained": 13649,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -185,16 +186,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.372,
+    "current_loss": 2.5624,
     "best_loss": 0.7998,
-    "perplexity": 10.72,
+    "perplexity": 12.97,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 45,
       "image_vision_media": 6,
-      "general_dialogue": 64,
+      "general_dialogue": 65,
       "phone_automation": 8,
       "study_exam_qa": 6,
       "detailed_code_gen": 4,
@@ -206,16 +207,9 @@
       "hindi_devanagari": 51,
       "european_latin": 33,
       "indic_regional": 16,
-      "cjk_japanese": 12
+      "cjk_japanese": 13
     },
     "loss_history": [
-      {
-        "step": 176,
-        "loss": 2.4433,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.3
-      },
       {
         "step": 177,
         "loss": 2.4544,
@@ -383,32 +377,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 30.52
+      },
+      {
+        "step": 201,
+        "loss": 2.5624,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.38
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 230,
+    "current_samples": 231,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 270,
+        "remaining_samples": 269,
         "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2770,
+        "remaining_samples": 2769,
         "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9770,
+        "remaining_samples": 9769,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
