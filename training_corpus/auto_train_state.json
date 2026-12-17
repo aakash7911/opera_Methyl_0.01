@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 116,
-  "samples_added": 148,
-  "ai_generated_questions": 88,
+  "cycles_completed": 117,
+  "samples_added": 149,
+  "ai_generated_questions": 89,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -94,24 +94,25 @@
     "Methyl, tengo unas 450 fotos de un taller de cerámica artesanal en mi teléfono y en la nube: piezas crudas, esmaltes de prueba, horneadas terminadas y vídeos cortos del torno. ¿Cómo puedo organizarlas, limpiar las borrosas o repetidas y sacar un catálogo visual limpio junto con un par de clips cortos para redes?",
     "মেথাইল, আমার পুরোনো পারিবারিক অ্যালবামের স্ক্যান করা ছবিগুলো খুব ঝাপসা, দাগ পড়া আর রঙ ফিকে হয়ে গেছে। এগুলো ঠিক করে ভালো মানের ডিজিটাল ছবিতে রূপান্তর করার জন্য আমাকে কী কী ধাপ অনুসরণ করতে হবে?",
     "मेथाइल, माझ्याकडे गेल्या महिन्यातील वाढदिवसाच्या पार्टीचे आणि कौटुंबिक सहलीचे सुमारे ६०० फोटो आहेत. त्यातील अस्पष्ट (blurry), एकाच दृश्याचे वारंवार आलेले आणि डोळे बंद असलेले फोटो वेगळे करून, चांगले फोटो कार्यक्रम आणि तारखेनुसार फोल्डरमध्ये कसे व्यवस्थित करता येतील? तसेच काही खास फोटोंसाठी रंगसंगती (color grading) आणि क्रॉपिंगचा उत्तम अंदाज कसा घ्यावा?",
-    "மெத்தைல், என் புகைப்படத் தொகுப்பில் இருக்கும் பழைய மங்கலான படங்களைத் தெளிவாக்கி, சமூக வலைத்தளங்களில் பதிவிடத் தகுந்த சிறந்த படங்களைத் தேர்ந்தெடுக்கவும், அவற்றின் அளவுகளைப் பல்வேறு தளங்களுக்கு ஏற்றவாறு மாற்றவும் என்ன வழிமுறைகளைப் பின்பற்றலாம்?"
+    "மெத்தைல், என் புகைப்படத் தொகுப்பில் இருக்கும் பழைய மங்கலான படங்களைத் தெளிவாக்கி, சமூக வலைத்தளங்களில் பதிவிடத் தகுந்த சிறந்த படங்களைத் தேர்ந்தெடுக்கவும், அவற்றின் அளவுகளைப் பல்வேறு தளங்களுக்கு ஏற்றவாறு மாற்றவும் என்ன வழிமுறைகளைப் பின்பற்றலாம்?",
+    "メチル、来月の基本情報技術者試験に向けてアルゴリズムと疑似言語の対策をしているんだけど、「二分探索（バイナリーサーチ）」の計算量がなぜ O(log⁡n)O(\\log n) になるのかが直感的にピンとこないんだ。線形探索との違いも含めて、初心者でもわかりやすく解説してくれない？あと、試験でよくひっかけられるポイントも教えて！"
   ],
-  "last_run_at": "2026-12-17 13:55:34",
-  "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தைல், என் புகைப்படத் தொகுப்பில் இருக்கும் பழைய மங்கலான படங்களைத் தெளிவாக்கி, சமூக வலைத்தளங்களில் பதிவிடத் தகுந்த சிறந்த படங்களைத் தேர்ந்தெடுக்கவும், அவற்றின் அளவுகளைப் பல்வேறு தளங்களுக்கு ஏற்றவாறு மாற்றவும் என்ன வழிமுறைகளைப் பின்பற்றலாம்?",
+  "last_run_at": "2026-12-17 14:03:21",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月の基本情報技術者試験に向けてアルゴリズムと疑似言語の対策をしているんだけど、「二分探索（バイナリーサーチ）」の計算量がなぜ O(log⁡n)O(\\log n) になるのかが直感的にピンとこないんだ。線形探索との違いも含めて、初心者でもわかりやすく解説してくれない？あと、試験でよくひっかけられるポイントも教えて！",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 166,
+  "total_corpus_samples": 167,
   "total_clusters": 10,
-  "vocab_size": 7845,
+  "vocab_size": 7875,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 42,
     "image_vision_media": 5,
-    "general_dialogue": 37,
+    "general_dialogue": 38,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 6,
@@ -120,10 +121,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 148,
+    "step": 149,
     "target_steps": 2000,
-    "progress_pct": 28.77,
-    "total_tokens_trained": 9886,
+    "progress_pct": 29.59,
+    "total_tokens_trained": 9957,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -133,16 +134,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3815,
+    "current_loss": 2.2548,
     "best_loss": 0.7998,
-    "perplexity": 10.82,
+    "perplexity": 9.53,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 28,
       "image_vision_media": 5,
-      "general_dialogue": 37,
+      "general_dialogue": 38,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -154,16 +155,9 @@
       "hindi_devanagari": 33,
       "european_latin": 21,
       "indic_regional": 9,
-      "cjk_japanese": 7
+      "cjk_japanese": 8
     },
     "loss_history": [
-      {
-        "step": 124,
-        "loss": 2.4309,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.69
-      },
       {
         "step": 125,
         "loss": 2.1902,
@@ -331,32 +325,39 @@
         "cluster": "image_vision_media",
         "language": "indic_regional",
         "progress_pct": 28.77
+      },
+      {
+        "step": 149,
+        "loss": 2.2548,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.59
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 166,
+    "current_samples": 167,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 334,
+        "remaining_samples": 333,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2834,
+        "remaining_samples": 2833,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9834,
+        "remaining_samples": 9833,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
