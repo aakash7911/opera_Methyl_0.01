@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 147,
-  "samples_added": 166,
-  "ai_generated_questions": 106,
+  "cycles_completed": 149,
+  "samples_added": 167,
+  "ai_generated_questions": 107,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -112,22 +112,23 @@
     "Methyl, mañana tengo un examen importante de biología celular y todavía me confundo muchísimo con las diferencias entre la mitosis y la meiosis, especialmente en cómo se reparten los cromosomas. ¿Me lo podrías explicar de forma clara y darme algún truco para no equivocarme en las preguntas tipo test?",
     "মিথাইল, আগামী পরশু আমার ফিজিক্সের পরীক্ষা আছে আর নিউটনের গতির দ্বিতীয় সূত্র আর ভরবেগের সংরক্ষণ সূত্র নিয়ে খুব কনফিউশন হচ্ছে। সহজ ভাষায় বুঝিয়ে দিয়ে একটা ছোট উদাহরণ সহ বুঝিয়ে দেবে?",
     "மெத்தில், நாளை எனக்கு உயிரியல் தேர்வு இருக்கிறது. மைட்டோகாண்ட்ரியா மற்றும் குளோரோபிளாஸ்ட் இடையே உள்ள முக்கிய வேறுபாடுகள் என்னென்ன, எளிமையாக விளக்க முடியுமா?",
-    "मेथाइल, अगले हफ्ते मेरी केमिस्ट्री की परीक्षा है और मुझे रासायनिक साम्यावस्था (Chemical Equilibrium) और ले शातेलिए के सिद्धांत (Le Chatelier's Principle) में सबसे ज़्यादा उलझन होती है। क्या तुम इसे आसान शब्दों में और परीक्षा में आने वाले उदाहरणों के साथ समझा सकते हो?"
+    "मेथाइल, अगले हफ्ते मेरी केमिस्ट्री की परीक्षा है और मुझे रासायनिक साम्यावस्था (Chemical Equilibrium) और ले शातेलिए के सिद्धांत (Le Chatelier's Principle) में सबसे ज़्यादा उलझन होती है। क्या तुम इसे आसान शब्दों में और परीक्षा में आने वाले उदाहरणों के साथ समझा सकते हो?",
+    "Methyl, j'ai un examen d'histoire européenne demain et j'ai du mal à retenir les grandes étapes entre la Révolution française et les révolutions de 1848. Peux-tu m'aider à structurer ces événements et à comprendre les liens entre eux ?"
   ],
-  "last_run_at": "2026-12-17 16:55:22",
+  "last_run_at": "2026-12-17 17:11:27",
   "last_cluster": "study_exam_qa",
-  "last_language": "English",
-  "last_prompt": "1st sem web development exam ke important questions batao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai un examen d'histoire européenne demain et j'ai du mal à retenir les grandes étapes entre la Révolution française et les révolutions de 1848. Peux-tu m'aider à structurer ces événements et à comprendre les liens entre eux ?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 189,
+  "total_corpus_samples": 190,
   "total_clusters": 10,
-  "vocab_size": 8908,
+  "vocab_size": 8987,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 20,
-    "identity_memory": 51,
+    "identity_memory": 52,
     "image_vision_media": 6,
     "general_dialogue": 48,
     "phone_automation": 8,
@@ -138,10 +139,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 166,
+    "step": 167,
     "target_steps": 2000,
-    "progress_pct": 28.0,
-    "total_tokens_trained": 11164,
+    "progress_pct": 28.69,
+    "total_tokens_trained": 11235,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -151,14 +152,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6017,
+    "current_loss": 2.495,
     "best_loss": 0.7998,
-    "perplexity": 13.49,
+    "perplexity": 12.12,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
-      "identity_memory": 33,
+      "identity_memory": 34,
       "image_vision_media": 6,
       "general_dialogue": 48,
       "phone_automation": 8,
@@ -170,18 +171,11 @@
       "hinglish": 53,
       "english": 29,
       "hindi_devanagari": 40,
-      "european_latin": 24,
+      "european_latin": 25,
       "indic_regional": 11,
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 142,
-        "loss": 2.2722,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 29.26
-      },
       {
         "step": 143,
         "loss": 2.252,
@@ -349,32 +343,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.0
+      },
+      {
+        "step": 167,
+        "loss": 2.495,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.69
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 189,
+    "current_samples": 190,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 311,
+        "remaining_samples": 310,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2811,
+        "remaining_samples": 2810,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9811,
+        "remaining_samples": 9810,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
