@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 194,
-  "samples_added": 206,
-  "ai_generated_questions": 147,
+  "cycles_completed": 195,
+  "samples_added": 207,
+  "ai_generated_questions": 148,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -152,24 +152,25 @@
     "मिथाइल, मैं अगले महीने UPSC प्रीलिम्स और स्टेट पीसीएस की तैयारी शुरू कर रहा हूँ, और मेरे पास दिन में लगभग 6 से 7 घंटे पढ़ाई के लिए हैं। क्या तुम मुझे एक व्यावहारिक साप्ताहिक टाइम-टेबल और रिवीजन स्ट्रैटेजी बना कर दे सकते हो ताकि करंट अफेयर्स, स्टैटिक सिलेबस और MCQ प्रैक्टिस तीनों का संतुलन बना रहे?",
     "Methyl, I have about six weeks left until my university organic chemistry and biochemistry exams, and I keep getting tripped up by reaction mechanisms and metabolic pathways. How can I build a practical daily study plan and active-recall routine to actually retain this material instead of just rereading notes?",
     "Metil, tengo un examen de cálculo integral en tres semanas y me cuesta mucho saber cuándo usar integración por partes, sustitución trigonométrica o fracciones parciales. ¿Cómo puedo organizar mi repaso y distinguir cada método rápido?",
-    "Methyl, j'ai mon examen de droit constitutionnel dans trois semaines et j'ai du mal à retenir les différences entre le contrôle de constitutionnalité a priori et a posteriori en France, ainsi que la jurisprudence clé. Tu peux m'aider à structurer mes révisions ?"
+    "Methyl, j'ai mon examen de droit constitutionnel dans trois semaines et j'ai du mal à retenir les différences entre le contrôle de constitutionnalité a priori et a posteriori en France, ainsi que la jurisprudence clé. Tu peux m'aider à structurer mes révisions ?",
+    "মিথাইল, আর চার সপ্তাহ পর আমার বিশ্ববিদ্যালয়ের অর্থনীতির সেমিস্টার পরীক্ষা আছে। সামষ্টিক অর্থনীতি বা ম্যাক্রোইকোনমিক্সের বড় বড় অধ্যায়গুলো দ্রুত গুছিয়ে রিভিশন দেওয়ার জন্য এবং উত্তর লেখার মান বাড়ানোর জন্য আমাকে একটা কার্যকর স্টাডি প্ল্যান বানিয়ে দাও তো।"
   ],
-  "last_run_at": "2026-12-17 22:27:40",
+  "last_run_at": "2026-12-17 22:35:05",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai mon examen de droit constitutionnel dans trois semaines et j'ai du mal à retenir les différences entre le contrôle de constitutionnalité a priori et a posteriori en France, ainsi que la jurisprudence clé. Tu peux m'aider à structurer mes révisions ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আর চার সপ্তাহ পর আমার বিশ্ববিদ্যালয়ের অর্থনীতির সেমিস্টার পরীক্ষা আছে। সামষ্টিক অর্থনীতি বা ম্যাক্রোইকোনমিক্সের বড় বড় অধ্যায়গুলো দ্রুত গুছিয়ে রিভিশন দেওয়ার জন্য এবং উত্তর লেখার মান বাড়ানোর জন্য আমাকে একটা কার্যকর স্টাডি প্ল্যান বানিয়ে দাও তো।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 236,
+  "total_corpus_samples": 237,
   "total_clusters": 10,
-  "vocab_size": 11077,
+  "vocab_size": 11159,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
     "coding_web_dev": 22,
     "identity_memory": 71,
     "image_vision_media": 7,
-    "general_dialogue": 67,
+    "general_dialogue": 68,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -178,10 +179,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 206,
+    "step": 207,
     "target_steps": 2000,
-    "progress_pct": 29.79,
-    "total_tokens_trained": 14004,
+    "progress_pct": 28.69,
+    "total_tokens_trained": 14075,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -191,16 +192,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5217,
+    "current_loss": 2.7048,
     "best_loss": 0.7998,
-    "perplexity": 12.45,
+    "perplexity": 14.95,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 22,
       "identity_memory": 47,
       "image_vision_media": 6,
-      "general_dialogue": 67,
+      "general_dialogue": 68,
       "phone_automation": 8,
       "study_exam_qa": 6,
       "detailed_code_gen": 4,
@@ -209,19 +210,12 @@
     "languages_trained": {
       "hinglish": 56,
       "english": 34,
-      "hindi_devanagari": 52,
+      "hindi_devanagari": 53,
       "european_latin": 35,
       "indic_regional": 16,
       "cjk_japanese": 13
     },
     "loss_history": [
-      {
-        "step": 182,
-        "loss": 2.702,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.89
-      },
       {
         "step": 183,
         "loss": 2.5673,
@@ -389,32 +383,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.79
+      },
+      {
+        "step": 207,
+        "loss": 2.7048,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.69
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 236,
+    "current_samples": 237,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 264,
+        "remaining_samples": 263,
         "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2764,
-        "estimated_days_left": 15.4,
+        "remaining_samples": 2763,
+        "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9764,
+        "remaining_samples": 9763,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
