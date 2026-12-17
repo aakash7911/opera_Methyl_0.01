@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 99,
-  "samples_added": 134,
-  "ai_generated_questions": 74,
+  "cycles_completed": 100,
+  "samples_added": 135,
+  "ai_generated_questions": 75,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -80,22 +80,23 @@
     "Methyl, ¿cómo puedo organizar y convertir automáticamente cientos de fotos en formato RAW y HEIC a JPEG ligeros para la web sin perder nitidez ni borrar mis archivos originales?",
     "Methyl, j'ai un dossier contenant plus de mille photos de famille et de voyages au format RAW et JPEG, et je veux trier automatiquement les images floues, convertir les fichiers en WebP léger pour une galerie web tout en gardant les originaux intactes, et extraire les dates de prise de vue depuis les métadonnées EXIF. Comment puis-je mettre en place ce pipeline proprement en Python ?",
     "মিথাইল, আমার ফোনে তোলা হাজারখানেক RAW ও HEIC ছবি আছে, যেগুলো ল্যাপটপে নিয়ে দ্রুত JPEG বা WebP-এ রূপান্তর করতে চাই এবং অপ্রয়োজনীয় এক্সিফ (EXIF) ডেটা মুছে ফেলতে চাই। কোনো কোড বা অটোমেশন পদ্ধতি দিয়ে এটা সহজে কীভাবে করা যায়?",
-    "メチル、旅行中に撮った数百枚の動画クリップからハイライトリールを自動生成したいんだけど、FFmpegとPythonを組み合わせた効率的なワークフローを教えてくれない？"
+    "メチル、旅行中に撮った数百枚の動画クリップからハイライトリールを自動生成したいんだけど、FFmpegとPythonを組み合わせた効率的なワークフローを教えてくれない？",
+    "Methyl, mere paas ek chhota e-commerce store hai aur har product ke liye 5-6 alag angles ki photos hain—kya main un sabka background hatakar, size standardize karke, aur watermark add karke ek clean batch pipeline bana sakta hoon?"
   ],
-  "last_run_at": "2026-12-17 11:47:30",
+  "last_run_at": "2026-12-17 11:55:17",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、旅行中に撮った数百枚の動画クリップからハイライトリールを自動生成したいんだけど、FFmpegとPythonを組み合わせた効率的なワークフローを教えてくれない？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mere paas ek chhota e-commerce store hai aur har product ke liye 5-6 alag angles ki photos hain—kya main un sabka background hatakar, size standardize karke, aur watermark add karke ek clean batch pipeline bana sakta hoon?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 152,
+  "total_corpus_samples": 153,
   "total_clusters": 10,
-  "vocab_size": 6851,
+  "vocab_size": 6895,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 18,
-    "identity_memory": 37,
+    "identity_memory": 38,
     "image_vision_media": 4,
     "general_dialogue": 32,
     "phone_automation": 8,
@@ -106,10 +107,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 134,
+    "step": 135,
     "target_steps": 2000,
-    "progress_pct": 29.29,
-    "total_tokens_trained": 8892,
+    "progress_pct": 29.55,
+    "total_tokens_trained": 8963,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -119,14 +120,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2248,
+    "current_loss": 2.1883,
     "best_loss": 0.7998,
-    "perplexity": 9.25,
+    "perplexity": 8.92,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 18,
-      "identity_memory": 23,
+      "identity_memory": 24,
       "image_vision_media": 4,
       "general_dialogue": 32,
       "phone_automation": 8,
@@ -135,7 +136,7 @@
       "web_research_task": 4
     },
     "languages_trained": {
-      "hinglish": 49,
+      "hinglish": 50,
       "english": 26,
       "hindi_devanagari": 28,
       "european_latin": 18,
@@ -143,13 +144,6 @@
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 110,
-        "loss": 2.1562,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.94
-      },
       {
         "step": 111,
         "loss": 2.1137,
@@ -317,32 +311,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 29.29
+      },
+      {
+        "step": 135,
+        "loss": 2.1883,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 29.55
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 152,
+    "current_samples": 153,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 348,
+        "remaining_samples": 347,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2848,
+        "remaining_samples": 2847,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9848,
+        "remaining_samples": 9847,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
