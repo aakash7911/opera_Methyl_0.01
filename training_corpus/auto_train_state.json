@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 64,
-  "samples_added": 109,
-  "ai_generated_questions": 48,
+  "cycles_completed": 65,
+  "samples_added": 110,
+  "ai_generated_questions": 49,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -55,24 +55,25 @@
     "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र आणि भारतीय संविधानाची सेमिस्टर परीक्षा आहे. मूलभूत हक्क (Fundamental Rights) आणि मार्गदर्शक तत्त्वे (DPSP) यांमधील महत्त्वाचे फरक मला सोप्या भाषेत समजावून सांगशील का, जेणेकरून परीक्षेत उत्तर लिहायला मदत होईल?",
     "மெத்தில், அடுத்த வாரம் எனக்கு உயிரியல் (Biology) தேர்வு இருக்கு. தாவரங்களில் ஒளிச்சேர்க்கை (Photosynthesis) பாடத்தில் முக்கியமான டாபிக்ஸ் மற்றும் எக்ஸாமில் ஈஸியா ஞாபகம் வச்சிக்க ஒரு ஸ்டடி பிளான் சொல்ல முடியுமா?",
     "メチル、来月マイクロ経済学の期末試験があるのですが、需要と供給の価格弾力性と、それが企業の値上げ戦略にどうつながるかを分かりやすく整理してもらえますか？",
-    "Hey Methyl, agle mahine mera operating systems ka exam hai aur process scheduling algorithms (FCFS, SJF, Round Robin) mein mujhe kaafi confusion ho raha hai. Kya tu inka difference aur exam ke liye key points easy Hinglish mein samjha sakta hai?"
+    "Hey Methyl, agle mahine mera operating systems ka exam hai aur process scheduling algorithms (FCFS, SJF, Round Robin) mein mujhe kaafi confusion ho raha hai. Kya tu inka difference aur exam ke liye key points easy Hinglish mein samjha sakta hai?",
+    "मेथिल, मुझे एक नए ई-कॉमर्स स्टार्टअप के लिए प्रतिस्पर्धी कंपनियों (competitors) के प्राइसिंग मॉडल और शिपिंग नीतियों पर वेब रिसर्च करनी है। मैं विश्वसनीय जानकारी जल्दी और सटीक तरीके से कैसे इकट्ठा कर सकता हूँ?"
   ],
-  "last_run_at": "2026-12-17 08:23:47",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Hey Methyl, agle mahine mera operating systems ka exam hai aur process scheduling algorithms (FCFS, SJF, Round Robin) mein mujhe kaafi confusion ho raha hai. Kya tu inka difference aur exam ke liye key points easy Hinglish mein samjha sakta hai?",
+  "last_run_at": "2026-12-17 08:30:53",
+  "last_cluster": "web_research_task",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे एक नए ई-कॉमर्स स्टार्टअप के लिए प्रतिस्पर्धी कंपनियों (competitors) के प्राइसिंग मॉडल और शिपिंग नीतियों पर वेब रिसर्च करनी है। मैं विश्वसनीय जानकारी जल्दी और सटीक तरीके से कैसे इकट्ठा कर सकता हूँ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 120,
+  "total_corpus_samples": 121,
   "total_clusters": 10,
-  "vocab_size": 5394,
+  "vocab_size": 5433,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 8,
     "identity_memory": 24,
     "image_vision_media": 4,
-    "general_dialogue": 27,
+    "general_dialogue": 28,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -81,10 +82,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 109,
+    "step": 110,
     "target_steps": 2000,
-    "progress_pct": 28.26,
-    "total_tokens_trained": 7117,
+    "progress_pct": 28.94,
+    "total_tokens_trained": 7188,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -94,16 +95,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2592,
+    "current_loss": 2.1562,
     "best_loss": 0.7998,
-    "perplexity": 9.58,
+    "perplexity": 8.64,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 17,
       "image_vision_media": 4,
-      "general_dialogue": 27,
+      "general_dialogue": 28,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 1,
@@ -112,19 +113,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 24,
-      "hindi_devanagari": 19,
+      "hindi_devanagari": 20,
       "european_latin": 11,
       "indic_regional": 5,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 85,
-        "loss": 2.0666,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.68
-      },
       {
         "step": 86,
         "loss": 1.911,
@@ -292,32 +286,39 @@
         "cluster": "study_exam_qa",
         "language": "hinglish",
         "progress_pct": 28.26
+      },
+      {
+        "step": 110,
+        "loss": 2.1562,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.94
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 120,
+    "current_samples": 121,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 380,
+        "remaining_samples": 379,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2880,
+        "remaining_samples": 2879,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9880,
+        "remaining_samples": 9879,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
