@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 136,
-  "samples_added": 161,
-  "ai_generated_questions": 101,
+  "cycles_completed": 137,
+  "samples_added": 162,
+  "ai_generated_questions": 102,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -107,24 +107,25 @@
     "メチル、オンラインショップ用に手作りアクセサリーの写真を何枚か撮ったんだけど、背景の生活感が消えなくて困ってるんだよね。スマホと無料アプリだけで、自然でプロっぽい商品写真に整えるコツと手順を教えてくれる？",
     "मेथाइल, मैंने अपने छोटे से होममेड अचार और मसालों के बिजनेस के लिए कांच की जारों की कुछ तस्वीरें खींची हैं, लेकिन उनमें शीशे पर चमक और परछाईं आ रही है—इन्हें साफ और आकर्षक कैसे बनाऊं?",
     "Methyl, I took photos of my homemade sourdough loaves to post on my neighborhood bake sale page, but the crust looks dull and the interior crumb shot is slightly blurry. How can I make the photos look crisp and appetizing without buying studio lighting?",
-    "Methyl, maine apne chhote se candle-making business ke liye soy wax candles ke photos phone se liye hain, par glass jar pe window ki reflection aur shadow aa rahi hai. Bina expensive studio lights ke clean photos kaise lun?"
+    "Methyl, maine apne chhote se candle-making business ke liye soy wax candles ke photos phone se liye hain, par glass jar pe window ki reflection aur shadow aa rahi hai. Bina expensive studio lights ke clean photos kaise lun?",
+    "मेथाइल, मैंने घर पर ही प्राकृतिक सामग्री से साबुन बनाने का छोटा सा काम शुरू किया है और इसके लिए हिंदी, हिंग्लिश और अंग्रेज़ी तीनों भाषाओं में प्रोडक्ट विवरण और सोशल मीडिया पोस्ट तैयार करने हैं। क्या आप मेरी मदद कर सकते हैं कि हर भाषा में ग्राहक के हिसाब से सही टोन कैसे रखी जाए?"
   ],
-  "last_run_at": "2026-12-17 16:24:53",
-  "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, maine apne chhote se candle-making business ke liye soy wax candles ke photos phone se liye hain, par glass jar pe window ki reflection aur shadow aa rahi hai. Bina expensive studio lights ke clean photos kaise lun?",
+  "last_run_at": "2026-12-17 16:28:25",
+  "last_cluster": "multilingual_all",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथाइल, मैंने घर पर ही प्राकृतिक सामग्री से साबुन बनाने का छोटा सा काम शुरू किया है और इसके लिए हिंदी, हिंग्लिश और अंग्रेज़ी तीनों भाषाओं में प्रोडक्ट विवरण और सोशल मीडिया पोस्ट तैयार करने हैं। क्या आप मेरी मदद कर सकते हैं कि हर भाषा में ग्राहक के हिसाब से सही टोन कैसे रखी जाए?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 179,
+  "total_corpus_samples": 180,
   "total_clusters": 10,
-  "vocab_size": 8582,
+  "vocab_size": 8635,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
     "identity_memory": 46,
     "image_vision_media": 6,
-    "general_dialogue": 44,
+    "general_dialogue": 45,
     "phone_automation": 8,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -133,10 +134,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 161,
+    "step": 162,
     "target_steps": 2000,
-    "progress_pct": 28.63,
-    "total_tokens_trained": 10809,
+    "progress_pct": 28.96,
+    "total_tokens_trained": 10880,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -146,16 +147,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4723,
+    "current_loss": 2.4247,
     "best_loss": 0.7998,
-    "perplexity": 11.85,
+    "perplexity": 11.3,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 32,
       "image_vision_media": 6,
-      "general_dialogue": 44,
+      "general_dialogue": 45,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -164,19 +165,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 29,
-      "hindi_devanagari": 37,
+      "hindi_devanagari": 38,
       "european_latin": 23,
       "indic_regional": 10,
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 137,
-        "loss": 2.5426,
-        "cluster": "web_research_task",
-        "language": "english",
-        "progress_pct": 27.42
-      },
       {
         "step": 138,
         "loss": 2.3626,
@@ -344,32 +338,39 @@
         "cluster": "image_vision_media",
         "language": "hinglish",
         "progress_pct": 28.63
+      },
+      {
+        "step": 162,
+        "loss": 2.4247,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 179,
+    "current_samples": 180,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 321,
+        "remaining_samples": 320,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2821,
+        "remaining_samples": 2820,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9821,
+        "remaining_samples": 9820,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
