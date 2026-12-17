@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 29,
-  "samples_added": 77,
-  "ai_generated_questions": 15,
+  "cycles_completed": 31,
+  "samples_added": 78,
+  "ai_generated_questions": 17,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -23,22 +23,23 @@
     "मी एक लहानसा ऑनलाईन व्यवसाय चालवतो आणि मला मराठी, हिंग्लिश आणि इंग्रजीमध्ये ग्राहकांशी बोलायचे आहे तसेच ऑर्डर ट्रॅकिंग आणि इन्व्हेंटरी अपडेट्स स्वयंचलित (automate) करायचे आहेत. मी हे कसे सुरू करू शकतो?",
     "日本語、ヒングリッシュ（ローマ字ヒンディー語）、英語を混ぜて日常のタスク管理やメモ、簡単な自動化をしたいとき、どう整理して進めるのが一番効率的ですか？",
     "Main apni freelance web development agency ke liye Hindi, Hinglish, aur English mein client proposals, invoices, aur daily project updates kaise smooth aur professional tarike se manage kar sakta hoon?",
-    "मैं अपने नए शैक्षणिक ऐप के लिए भारत के ऑनलाइन ट्यूशन बाज़ार में प्रतिस्पर्धियों, कीमतों और उपयोगकर्ताओं की प्राथमिकताओं पर वेब रिसर्च कैसे करूँ ताकि एक ठोस लॉन्च रणनीति बना सकूँ?"
+    "मैं अपने नए शैक्षणिक ऐप के लिए भारत के ऑनलाइन ट्यूशन बाज़ार में प्रतिस्पर्धियों, कीमतों और उपयोगकर्ताओं की प्राथमिकताओं पर वेब रिसर्च कैसे करूँ ताकि एक ठोस लॉन्च रणनीति बना सकूँ?",
+    "Estoy lanzando una pequeña tienda en línea de cerámica artesanal en España y quiero investigar qué envases ecológicos resisten mejor el envío de piezas frágiles. ¿Cómo puedo organizar esta búsqueda web para obtener datos fiables, opciones reales de proveedores y una comparación clara de costos?"
   ],
-  "last_run_at": "2026-12-17 04:10:54",
+  "last_run_at": "2026-12-17 04:24:02",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मैं अपने नए शैक्षणिक ऐप के लिए भारत के ऑनलाइन ट्यूशन बाज़ार में प्रतिस्पर्धियों, कीमतों और उपयोगकर्ताओं की प्राथमिकताओं पर वेब रिसर्च कैसे करूँ ताकि एक ठोस लॉन्च रणनीति बना सकूँ?",
+  "last_language": "Spanish",
+  "last_prompt": "Estoy lanzando una pequeña tienda en línea de cerámica artesanal en España y quiero investigar qué envases ecológicos resisten mejor el envío de piezas frágiles. ¿Cómo puedo organizar esta búsqueda web para obtener datos fiables, opciones reales de proveedores y una comparación clara de costos?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 88,
+  "total_corpus_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 2650,
+  "vocab_size": 2754,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
-    "identity_memory": 15,
+    "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 11,
     "phone_automation": 8,
@@ -49,11 +50,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 77,
+    "step": 78,
     "target_steps": 2000,
-    "progress_pct": 29.9,
-    "total_tokens_trained": 4845,
-    "vocab_size": 501,
+    "progress_pct": 32.16,
+    "total_tokens_trained": 4916,
+    "vocab_size": 505,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -62,14 +63,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8265,
+    "current_loss": 1.4671,
     "best_loss": 0.7998,
-    "perplexity": 6.21,
+    "perplexity": 4.34,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
-      "identity_memory": 8,
+      "identity_memory": 9,
       "image_vision_media": 4,
       "general_dialogue": 11,
       "phone_automation": 8,
@@ -81,18 +82,11 @@
       "hinglish": 42,
       "english": 21,
       "hindi_devanagari": 9,
-      "european_latin": 3,
+      "european_latin": 4,
       "indic_regional": 1,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -260,32 +254,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.9
+      },
+      {
+        "step": 78,
+        "loss": 1.4671,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 32.16
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 88,
+    "current_samples": 89,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 412,
+        "remaining_samples": 411,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2912,
+        "remaining_samples": 2911,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9912,
+        "remaining_samples": 9911,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
