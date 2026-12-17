@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 14:24:42",
-  "total_samples": 170,
+  "updated_at": "2026-12-17 14:31:48",
+  "total_samples": 171,
   "total_clusters": 10,
-  "vocab_size": 8008,
+  "vocab_size": 8071,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,13 +87,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 43,
+      "samples": 44,
       "languages": {
         "hinglish": 13,
         "hindi_devanagari": 9,
         "english": 4,
         "cjk_japanese": 1,
-        "european_latin": 16
+        "european_latin": 17
       },
       "top_tokens": [
         "de",
@@ -101,8 +101,8 @@
         "et",
         "cómo",
         "artesanal",
-        "aur",
         "cerámica",
+        "aur",
         "kiya",
         "can",
         "comparar",
@@ -110,7 +110,7 @@
         "आणि"
       ],
       "avg_quality": 0.976,
-      "updated_at": "2026-12-17 14:24:42"
+      "updated_at": "2026-12-17 14:31:48"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -432,6 +432,7 @@
     "b9b05c90dcf85d192da9c292",
     "6e5abf177676d53885b975e3",
     "7b50f10a3ec43d27eda71036",
-    "87dd6cc91b815ee34bf32dcf"
+    "87dd6cc91b815ee34bf32dcf",
+    "2a7b27d10aa751a5f92b09ef"
   ]
 }
