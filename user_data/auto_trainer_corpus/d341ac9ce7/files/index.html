@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">Aarav<span>.dev</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Full-Stack &amp; UI Engineer</p>
+          <h1>Building fast, accessible, and thoughtful web products.</h1>
+          <p class="lead">
+            I help teams ship clean front-end interfaces and reliable APIs with strong attention to performance, clarity, and detail.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat-row">
+            <div>
+              <strong>5+ yrs</strong>
+              <span>Production Web</span>
+            </div>
+            <div>
+              <strong>24</strong>
+              <span>Shipped Apps</span>
+            </div>
+            <div>
+              <strong>99/100</strong>
+              <span>Avg Lighthouse</span>
+            </div>
+          </div>
+          <p class="card-note">
+            Currently available for select freelance builds and product engineering roles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About</h2>
+        <p>
+          I focus on turning complex workflows into calm, responsive interfaces backed by predictable architecture. Whether designing a component system or optimizing a slow page load, I prioritize maintainability and real user speed.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Selected Projects</h2>
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Apps</button>
+            <button class="filter-btn" data-filter="ui">UI Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>PulseTrack Analytics</h3>
+            <p>Real-time event dashboard with keyboard-first filtering, CSV export, and sub-50ms chart updates.</p>
+            <ul class="stack-list">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>PostgreSQL</li>
+            </ul>
+            <a href="#contact" class="text-link">Case study notes →</a>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <span class="tag">UI System</span>
+            <h3>Monolith Design Tokens</h3>
+            <p>Accessible component primitives, high-contrast themes, and automated visual regression checks.</p>
+            <ul class="stack-list">
+              <li>CSS Grid</li>
+              <li>ARIA</li>
+              <li>Storybook</li>
+            </ul>
+            <a href="#contact" class="text-link">Explore architecture →</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>DocketFlow Billing</h3>
+            <p>Invoice automation and recurring payment portal built for small studios and independent contractors.</p>
+            <ul class="stack-list">
+              <li>Node.js</li>
+              <li>Stripe</li>
+              <li>REST API</li>
+            </ul>
+            <a href="#contact" class="text-link">Request walkthrough →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Core Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Front-End</h3>
+            <p>Semantic HTML, modern CSS (Grid, Flexbox, custom properties), responsive layouts, and accessible interactive UI.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Back-End &amp; Data</h3>
+            <p>REST and GraphQL services, relational schema design, caching strategies, and clean error handling.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Performance &amp; Quality</h3>
+            <p>Core Web Vitals optimization, bundle trimming, automated testing, and clear technical documentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container narrow">
+        <h2>Contact</h2>
+        <p class="lead-sm">Have a project in mind or want to connect? Send a note below.</p>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or timeline..." required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Aarav Sharma</span>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
