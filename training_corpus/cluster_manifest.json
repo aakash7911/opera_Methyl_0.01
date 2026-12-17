@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 05:14:04",
-  "total_samples": 96,
+  "updated_at": "2026-12-17 05:21:15",
+  "total_samples": 97,
   "total_clusters": 10,
-  "vocab_size": 3441,
+  "vocab_size": 3529,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,11 +84,11 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 17,
+      "samples": 18,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 5,
-        "english": 2,
+        "english": 3,
         "cjk_japanese": 1,
         "european_latin": 2
       },
@@ -99,15 +99,15 @@
         "kiya",
         "name",
         "आणि",
+        "can",
         "अलग",
         "के",
         "acha",
         "artesanal",
-        "artisanale",
-        "automate"
+        "artisanale"
       ],
       "avg_quality": 0.974,
-      "updated_at": "2026-12-17 04:31:00"
+      "updated_at": "2026-12-17 05:21:15"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -352,6 +352,7 @@
     "67265da4ff772757ae5d00f1",
     "70d80f56911ff474aae68b1c",
     "fcea4e9bfae50d2cceaa2a09",
-    "cc8cd0e104f435695cf6332c"
+    "cc8cd0e104f435695cf6332c",
+    "6186c1ad67be4ff6f24a4eab"
   ]
 }
