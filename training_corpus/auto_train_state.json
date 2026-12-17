@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 45,
-  "samples_added": 92,
-  "ai_generated_questions": 31,
+  "cycles_completed": 46,
+  "samples_added": 93,
+  "ai_generated_questions": 32,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -38,19 +38,20 @@
     "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগ ও অ্যাক্সেসরিজের অনলাইন ব্র্যান্ড শুরু করতে চাই। বাজারে প্রতিযোগীদের দাম, জনপ্রিয় ব্যাগের ধরন এবং কাঁচামাল বা ডেলিভারি নিয়ে কোন বিষয়গুলো গবেষণা করা উচিত, একটু গুছিয়ে বলবে?",
     "नमस्कार मेथिल, मी पुण्यात एक लहानसा खास चहा आणि कॉफी रोस्टिंगचा व्यवसाय सुरू करण्याचा विचार करतो आहे. पॅकेजिंगसाठी चांगले पुरवठादार, परवाने आणि स्थानिक बाजारपेठेचा अभ्यास करण्यासाठी मी वेबवर कोणकोणत्या गोष्टी आणि स्रोतांचा सखोल अभ्यास करावा?",
     "மெத்தில், நான் கோவையில் ஒரு சிறிய கைத்தறிப் புடவை மற்றும் வீட்டு உபயோகத் துணிகள் ஆன்லைன் கடையைத் தொடங்கத் திட்டமிட்டுள்ளேன். தமிழகத்தின் கைத்தறித் தொகுப்புகளை (handloom clusters) எப்படி ஆராய்வது, நம்பகமான நெசவாளர் கூட்டுறவு சங்கங்கள் அல்லது நேரடி நெசவாளர்களை எப்படிக் கண்டறிவது, மற்றும் கப்பல் அனுப்புதல் (shipping), பேக்கேஜிங் மற்றும் டிஜிட்டல் சந்தைப்படுத்தல் ஆகியவற்றில் என்னென்ன விஷயங்களைக் கவனிக",
-    "メチル、日本の伝統工芸品を扱う小さなECサイトを立ち上げようと思っています。競合調査や仕入れルートの探し方、初期費用や法規制についてWebリサーチを手伝ってもらえますか？"
+    "メチル、日本の伝統工芸品を扱う小さなECサイトを立ち上げようと思っています。競合調査や仕入れルートの探し方、初期費用や法規制についてWebリサーチを手伝ってもらえますか？",
+    "Hey Methyl, main ek chhota sa skincare brand start karne ki soch raha hoon jo niacinamide serums aur barrier-repair moisturizers par focus karega. Kya tum mujhe bata sakte ho ki market mein kya trends chal rahe hain, main competitors kaise analyze karoon, aur ingredient sourcing ya regulations ke liye kya check karna chahiye?"
   ],
-  "last_run_at": "2026-12-17 06:03:07",
+  "last_run_at": "2026-12-17 06:10:14",
   "last_cluster": "web_research_task",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、日本の伝統工芸品を扱う小さなECサイトを立ち上げようと思っています。競合調査や仕入れルートの探し方、初期費用や法規制についてWebリサーチを手伝ってもらえますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Hey Methyl, main ek chhota sa skincare brand start karne ki soch raha hoon jo niacinamide serums aur barrier-repair moisturizers par focus karega. Kya tum mujhe bata sakte ho ki market mein kya trends chal rahe hain, main competitors kaise analyze karoon, aur ingredient sourcing ya regulations ke liye kya check karna chahiye?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 103,
+  "total_corpus_samples": 104,
   "total_clusters": 10,
-  "vocab_size": 4082,
+  "vocab_size": 4134,
   "cluster_counts": {
-    "greeting_casual": 31,
+    "greeting_casual": 32,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 20,
@@ -64,10 +65,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 92,
+    "step": 93,
     "target_steps": 2000,
-    "progress_pct": 30.94,
-    "total_tokens_trained": 5910,
+    "progress_pct": 29.87,
+    "total_tokens_trained": 5981,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -77,11 +78,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7388,
+    "current_loss": 1.9169,
     "best_loss": 0.7998,
-    "perplexity": 5.69,
+    "perplexity": 6.8,
     "clusters_trained": {
-      "greeting_casual": 31,
+      "greeting_casual": 32,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 13,
@@ -93,7 +94,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 43,
+      "hinglish": 44,
       "english": 22,
       "hindi_devanagari": 14,
       "european_latin": 7,
@@ -101,13 +102,6 @@
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 68,
-        "loss": 1.1415,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 33.86
-      },
       {
         "step": 69,
         "loss": 1.4699,
@@ -275,32 +269,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 30.94
+      },
+      {
+        "step": 93,
+        "loss": 1.9169,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 29.87
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 103,
+    "current_samples": 104,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 397,
+        "remaining_samples": 396,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2897,
+        "remaining_samples": 2896,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9897,
+        "remaining_samples": 9896,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
