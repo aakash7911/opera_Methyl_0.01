@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 70,
-  "samples_added": 115,
-  "ai_generated_questions": 54,
+  "cycles_completed": 71,
+  "samples_added": 116,
+  "ai_generated_questions": 55,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -61,24 +61,25 @@
     "Methyl, necesito investigar qué alternativas de código abierto a Notion existen en 2026 para autohospedar una base de conocimiento personal y de equipo. ¿Qué debería comparar exactamente y cómo estructurar la búsqueda web para no perderme detalles importantes?",
     "Methyl, je dois faire une veille web rapide sur les meilleures façons d'extraire des données structurées depuis des sites dynamiques qui chargent leur contenu en JavaScript, sans me faire bloquer trop vite. Par où je commence et quelles sont les options les plus fiables ?",
     "মিথাইল, আমি একটি নতুন অনলাইন কোর্স প্ল্যাটফর্ম চালু করার আগে বাজারে বিদ্যমান প্রতিযোগীদের কোর্সের দাম, ফিচার এবং শিক্ষার্থীদের রিভিউ নিয়ে একটি ওয়েব রিসার্চ করতে চাই। কী কী ধাপে এবং কোন কোন সোর্স থেকে তথ্য সংগ্রহ করলে রিসার্চটি সবচেয়ে কার্যকর হবে?",
-    "मेथिल, मला एका नवीन मराठी आरोग्य आणि फिटनेस ब्लॉगसाठी वेब रिसर्च करायचा आहे. सध्या कोणते फिटनेस ट्रेंड्स, आहार पद्धती आणि कंटेंट फॉर्मॅट्स जास्त लोकप्रिय आहेत आणि मी प्रभावी रिसर्च कसा करू शकतो?"
+    "मेथिल, मला एका नवीन मराठी आरोग्य आणि फिटनेस ब्लॉगसाठी वेब रिसर्च करायचा आहे. सध्या कोणते फिटनेस ट्रेंड्स, आहार पद्धती आणि कंटेंट फॉर्मॅट्स जास्त लोकप्रिय आहेत आणि मी प्रभावी रिसर्च कसा करू शकतो?",
+    "மெத்தில், நான் சென்னையில் ஒரு புதிய ஸ்பெஷாலிட்டி காபி கடையைத் தொடங்க இருக்கிறேன். என் பகுதியில் உள்ள போட்டியாளர்களின் விலை நிர்ணயம், வாடிக்கையாளர் விமர்சனங்கள் மற்றும் பிரபலமான பானங்களை ஆராய எனக்கு ஒரு வெப் ரிசர்ச் திட்டம் தயார் செய்து கொடுங்கள்."
   ],
-  "last_run_at": "2026-12-17 09:07:32",
+  "last_run_at": "2026-12-17 09:15:03",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला एका नवीन मराठी आरोग्य आणि फिटनेस ब्लॉगसाठी वेब रिसर्च करायचा आहे. सध्या कोणते फिटनेस ट्रेंड्स, आहार पद्धती आणि कंटेंट फॉर्मॅट्स जास्त लोकप्रिय आहेत आणि मी प्रभावी रिसर्च कसा करू शकतो?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் சென்னையில் ஒரு புதிய ஸ்பெஷாலிட்டி காபி கடையைத் தொடங்க இருக்கிறேன். என் பகுதியில் உள்ள போட்டியாளர்களின் விலை நிர்ணயம், வாடிக்கையாளர் விமர்சனங்கள் மற்றும் பிரபலமான பானங்களை ஆராய எனக்கு ஒரு வெப் ரிசர்ச் திட்டம் தயார் செய்து கொடுங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 126,
+  "total_corpus_samples": 127,
   "total_clusters": 10,
-  "vocab_size": 5811,
+  "vocab_size": 5914,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 10,
     "identity_memory": 25,
     "image_vision_media": 4,
-    "general_dialogue": 30,
+    "general_dialogue": 31,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -87,10 +88,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 115,
+    "step": 116,
     "target_steps": 2000,
-    "progress_pct": 28.56,
-    "total_tokens_trained": 7543,
+    "progress_pct": 28.98,
+    "total_tokens_trained": 7614,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -100,16 +101,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2433,
+    "current_loss": 2.1805,
     "best_loss": 0.7998,
-    "perplexity": 9.42,
+    "perplexity": 8.85,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 10,
       "identity_memory": 18,
       "image_vision_media": 4,
-      "general_dialogue": 30,
+      "general_dialogue": 31,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 1,
@@ -120,17 +121,10 @@
       "english": 25,
       "hindi_devanagari": 22,
       "european_latin": 13,
-      "indic_regional": 5,
+      "indic_regional": 6,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 91,
-        "loss": 2.1277,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.49
-      },
       {
         "step": 92,
         "loss": 1.7388,
@@ -298,32 +292,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.56
+      },
+      {
+        "step": 116,
+        "loss": 2.1805,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 28.98
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 126,
+    "current_samples": 127,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 374,
+        "remaining_samples": 373,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2874,
+        "remaining_samples": 2873,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9874,
+        "remaining_samples": 9873,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
