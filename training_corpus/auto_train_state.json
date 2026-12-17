@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 199,
-  "samples_added": 211,
-  "ai_generated_questions": 152,
+  "cycles_completed": 200,
+  "samples_added": 212,
+  "ai_generated_questions": 153,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -157,21 +157,22 @@
     "मिथाइल, मला पुढच्या महिन्यात MPSC राज्यसेवा पूर्व परीक्षेसाठी भारतातील पंचवार्षिक योजना आणि नीती आयोग यावर सखोल उजळणी करायची आहे. मुख्य मुद्दे, फरक आणि परीक्षेत येणारे संभाव्य प्रश्न कसे तयार करता येतील ते सांगशील का?",
     "மிதைல், எனக்கு இன்னும் ஐந்து வாரங்களில் பல்கலைக்கழகத் தரவுக் கட்டமைப்புகள் மற்றும் அல்காரிதம்கள் (Data Structures and Algorithms) தேர்வு வருகிறது. அடிப்படைகளை வேகமாகத் திருப்பிப் பார்த்து, கோட் (code) எழுதிப் பழக ஒரு நடைமுறைப் படிப்புத் திட்டம் தர முடியுமா?",
     "メチル、来月大学の統計学の期末試験があるんだけど、限られた時間で効率よく復習して過去問を解けるようになる勉強法を教えてくれない？",
-    "Methyl, agle mahine mere college ke Operating Systems aur DBMS ke final exams hain, aur syllabus kaafi bada lag raha hai. Kam time mein smartly revision karke achha score karne ke liye mujhe ek practical study plan bata sakte ho?"
+    "Methyl, agle mahine mere college ke Operating Systems aur DBMS ke final exams hain, aur syllabus kaafi bada lag raha hai. Kam time mein smartly revision karke achha score karne ke liye mujhe ek practical study plan bata sakte ho?",
+    "मिथाइल, मुझे Python और FastAPI का उपयोग करके एक पूरा और चलने योग्य (runnable) टू-डू (To-Do) टास्क मैनेजर REST API बनाना है जिसमें SQLite डेटाबेस (SQLAlchemy के साथ), Pydantic वैलिडेशन, और CRUD (Create, Read, Update, Delete) एंडपॉइंट्स हों। कृपया इसे मल्टी-फ़ाइल स्ट्रक्चर में `FILE: path` और कोड ब्लॉक्स के साथ पूरा लिखें।"
   ],
-  "last_run_at": "2026-12-17 23:03:44",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, agle mahine mere college ke Operating Systems aur DBMS ke final exams hain, aur syllabus kaafi bada lag raha hai. Kam time mein smartly revision karke achha score karne ke liye mujhe ek practical study plan bata sakte ho?",
+  "last_run_at": "2026-12-17 23:10:58",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मिथाइल, मुझे Python और FastAPI का उपयोग करके एक पूरा और चलने योग्य (runnable) टू-डू (To-Do) टास्क मैनेजर REST API बनाना है जिसमें SQLite डेटाबेस (SQLAlchemy के साथ), Pydantic वैलिडेशन, और CRUD (Create, Read, Update, Delete) एंडपॉइंट्स हों। कृपया इसे मल्टी-फ़ाइल स्ट्रक्चर में `FILE: path` और कोड ब्लॉक्स के साथ पूरा लिखें।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 241,
+  "total_corpus_samples": 242,
   "total_clusters": 10,
-  "vocab_size": 11374,
+  "vocab_size": 11394,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
-    "coding_web_dev": 23,
+    "coding_web_dev": 24,
     "identity_memory": 71,
     "image_vision_media": 7,
     "general_dialogue": 70,
@@ -183,10 +184,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 211,
+    "step": 212,
     "target_steps": 2000,
-    "progress_pct": 30.61,
-    "total_tokens_trained": 14359,
+    "progress_pct": 28.95,
+    "total_tokens_trained": 14430,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -196,13 +197,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4152,
+    "current_loss": 2.6897,
     "best_loss": 0.7998,
-    "perplexity": 11.19,
+    "perplexity": 14.73,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
-      "coding_web_dev": 23,
+      "coding_web_dev": 24,
       "identity_memory": 47,
       "image_vision_media": 6,
       "general_dialogue": 70,
@@ -214,19 +215,12 @@
     "languages_trained": {
       "hinglish": 57,
       "english": 34,
-      "hindi_devanagari": 54,
+      "hindi_devanagari": 55,
       "european_latin": 35,
       "indic_regional": 17,
       "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 187,
-        "loss": 2.4397,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 29.68
-      },
       {
         "step": 188,
         "loss": 2.4825,
@@ -394,32 +388,39 @@
         "cluster": "study_exam_qa",
         "language": "hinglish",
         "progress_pct": 30.61
+      },
+      {
+        "step": 212,
+        "loss": 2.6897,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.95
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 241,
+    "current_samples": 242,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 259,
+        "remaining_samples": 258,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2759,
+        "remaining_samples": 2758,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9759,
+        "remaining_samples": 9758,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
