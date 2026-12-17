@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 37,
-  "samples_added": 84,
-  "ai_generated_questions": 23,
+  "cycles_completed": 38,
+  "samples_added": 85,
+  "ai_generated_questions": 24,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -30,24 +30,25 @@
     "मी पुण्यातील माझ्या लहान सेंद्रिय कॉफी रोस्टिंग व्यवसायासाठी महाराष्ट्रातील कॅफे आणि ऑनलाइन ग्राहकांचे बाजार संशोधन कसे करू?",
     "வணக்கம் மெத்தில், நான் சென்னையில் ஒரு சிறிய பாரம்பரிய கைத்தறி புடவை ஆன்லைன் ஸ்டோர் தொடங்கப் போகிறேன். தமிழ்நாட்டில் கைத்தறி புடவைகளுக்கான தற்போதைய ஆன்லைன் சந்தை நிலவரம், பிரபலமான விற்பனைத் தளங்கள் மற்றும் வாடிக்கையாளர்களை ஈர்க்கும் முக்கிய வழிகள் பற்றி எனக்கு விரிவாக ஆராய்ச்சி செய்து சொல்ல முடியுமா?",
     "日本で新しくアウトドアギアのレンタルサービスを始めようとしています。競合他社の料金体系や人気のあるキャンプ用品のトレンド、集客チャネルについてWebリサーチを手伝ってもらえますか？",
-    "Hey Methyl, main apna ek chhota sa online skincare aur herbal soap brand start karne ki soch raha hoon. Kya aap mujhe batate ho ki market research kaise karun, kaunse ingredients abhi trend mein hain, aur competitors ki pricing aur packaging ko kaise analyze karun?"
+    "Hey Methyl, main apna ek chhota sa online skincare aur herbal soap brand start karne ki soch raha hoon. Kya aap mujhe batate ho ki market research kaise karun, kaunse ingredients abhi trend mein hain, aur competitors ki pricing aur packaging ko kaise analyze karun?",
+    "नमस्ते मेथिल, मैं जयपुर में अपना एक छोटा सा ब्लॉक-प्रिंटेड होम लिनन और बेडिंग ब्रांड शुरू करने की योजना बना रहा हूँ। ऑनलाइन रिसर्च के ज़रिए मुझे किन मुख्य बातों की जाँच करनी चाहिए ताकि मैं सही फ़ैब्रिक सप्लायर, प्रतिस्पर्धी कीमतें और ग्राहक पसंद समझ सकूँ?"
   ],
-  "last_run_at": "2026-12-17 05:06:49",
+  "last_run_at": "2026-12-17 05:14:05",
   "last_cluster": "web_research_task",
-  "last_language": "Hinglish",
-  "last_prompt": "Hey Methyl, main apna ek chhota sa online skincare aur herbal soap brand start karne ki soch raha hoon. Kya aap mujhe batate ho ki market research kaise karun, kaunse ingredients abhi trend mein hain, aur competitors ki pricing aur packaging ko kaise analyze karun?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "नमस्ते मेथिल, मैं जयपुर में अपना एक छोटा सा ब्लॉक-प्रिंटेड होम लिनन और बेडिंग ब्रांड शुरू करने की योजना बना रहा हूँ। ऑनलाइन रिसर्च के ज़रिए मुझे किन मुख्य बातों की जाँच करनी चाहिए ताकि मैं सही फ़ैब्रिक सप्लायर, प्रतिस्पर्धी कीमतें और ग्राहक पसंद समझ सकूँ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 95,
+  "total_corpus_samples": 96,
   "total_clusters": 10,
-  "vocab_size": 3373,
+  "vocab_size": 3441,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 17,
     "image_vision_media": 4,
-    "general_dialogue": 15,
+    "general_dialogue": 16,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -56,10 +57,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 84,
+    "step": 85,
     "target_steps": 2000,
-    "progress_pct": 30.24,
-    "total_tokens_trained": 5342,
+    "progress_pct": 28.68,
+    "total_tokens_trained": 5413,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -69,16 +70,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8087,
+    "current_loss": 2.0666,
     "best_loss": 0.7998,
-    "perplexity": 6.1,
+    "perplexity": 7.9,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 10,
       "image_vision_media": 4,
-      "general_dialogue": 15,
+      "general_dialogue": 16,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -87,19 +88,12 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 21,
-      "hindi_devanagari": 11,
+      "hindi_devanagari": 12,
       "european_latin": 5,
       "indic_regional": 2,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 60,
-        "loss": 6.2162,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.16
-      },
       {
         "step": 61,
         "loss": 6.2083,
@@ -267,32 +261,39 @@
         "cluster": "greeting_casual",
         "language": "hinglish",
         "progress_pct": 30.24
+      },
+      {
+        "step": 85,
+        "loss": 2.0666,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.68
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 95,
+    "current_samples": 96,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 405,
+        "remaining_samples": 404,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2905,
+        "remaining_samples": 2904,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9905,
+        "remaining_samples": 9904,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
