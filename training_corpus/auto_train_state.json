@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 105,
-  "samples_added": 140,
-  "ai_generated_questions": 80,
+  "cycles_completed": 106,
+  "samples_added": 141,
+  "ai_generated_questions": 81,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -86,21 +86,22 @@
     "Methyl, I have a folder of thousands of architectural site photos taken over two years with mixed smartphone and DSLR cameras, and I need a reliable pipeline to deduplicate near-identical shots, tag structural stages automatically, and export clean web-ready previews without losing camera metadata. How should I build this?",
     "Methyl, tengo una carpeta con más de ochocientas fotos tomadas con dron de una finca agrícola y quiero detectar automáticamente cuáles tienen zonas con estrés hídrico o maleza densa usando visión por computadora y Python. ¿Cómo puedo armar este flujo de procesamiento de imágenes y qué modelos o librerías me recomiendas?",
     "Methyl, j'ai plus de mille photos de concert prises en basse lumière dans plusieurs dossiers et je veux les trier pour garder seulement les images nettes, sans flou de bougé ni bruit excessif, tout en convertissant celles qui sont utiles en JPEG léger pour les partager. Comment automatiser ça proprement avec Python ?",
-    "মেথাইল, আমার কাছে পুকুর আর বনের হাজারখানেক বন্যপ্রাণীর ক্যামেরা-ট্র্যাপ ছবি আছে, যেগুলোর মধ্যে অর্ধেকের বেশি খালি বা শুধু বাতাসে নড়া ঘাসের ছবি। সঠিক প্রাণী শনাক্ত করে স্লাইডগুলো আলাদা করার জন্য আমি কী ওয়ার্কফ্লো বানাবো?"
+    "মেথাইল, আমার কাছে পুকুর আর বনের হাজারখানেক বন্যপ্রাণীর ক্যামেরা-ট্র্যাপ ছবি আছে, যেগুলোর মধ্যে অর্ধেকের বেশি খালি বা শুধু বাতাসে নড়া ঘাসের ছবি। সঠিক প্রাণী শনাক্ত করে স্লাইডগুলো আলাদা করার জন্য আমি কী ওয়ার্কফ্লো বানাবো?",
+    "मेथाइल, माझ्याकडे शेतातील पिकांच्या पानांचे आणि फळांचे सुमारे दीड हजार फोटो आहेत, ज्यामध्ये काही ठिकाणी किडींचा प्रादुर्भाव दिसतो आणि काही ठिकाणी पोषक तत्वांची कमतरता आहे. हे फोटो आपोआप तपासून रोग, कीड आणि कमतरतेनुसार वेगवेगळ्या फोल्डर्समध्ये कसे वर्गीकृत करायचे याबद्दल मला मार्गदर्शक तत्त्वे आणि एक स्क्रिप्ट हवी आहे."
   ],
-  "last_run_at": "2026-12-17 12:32:57",
+  "last_run_at": "2026-12-17 12:41:51",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মেথাইল, আমার কাছে পুকুর আর বনের হাজারখানেক বন্যপ্রাণীর ক্যামেরা-ট্র্যাপ ছবি আছে, যেগুলোর মধ্যে অর্ধেকের বেশি খালি বা শুধু বাতাসে নড়া ঘাসের ছবি। সঠিক প্রাণী শনাক্ত করে স্লাইডগুলো আলাদা করার জন্য আমি কী ওয়ার্কফ্লো বানাবো?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथाइल, माझ्याकडे शेतातील पिकांच्या पानांचे आणि फळांचे सुमारे दीड हजार फोटो आहेत, ज्यामध्ये काही ठिकाणी किडींचा प्रादुर्भाव दिसतो आणि काही ठिकाणी पोषक तत्वांची कमतरता आहे. हे फोटो आपोआप तपासून रोग, कीड आणि कमतरतेनुसार वेगवेगळ्या फोल्डर्समध्ये कसे वर्गीकृत करायचे याबद्दल मला मार्गदर्शक तत्त्वे आणि एक स्क्रिप्ट हवी आहे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 158,
+  "total_corpus_samples": 159,
   "total_clusters": 10,
-  "vocab_size": 7237,
+  "vocab_size": 7324,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
-    "coding_web_dev": 19,
+    "coding_web_dev": 20,
     "identity_memory": 40,
     "image_vision_media": 4,
     "general_dialogue": 33,
@@ -112,10 +113,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 140,
+    "step": 141,
     "target_steps": 2000,
-    "progress_pct": 28.35,
-    "total_tokens_trained": 9318,
+    "progress_pct": 28.66,
+    "total_tokens_trained": 9389,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -125,13 +126,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4087,
+    "current_loss": 2.3639,
     "best_loss": 0.7998,
-    "perplexity": 11.12,
+    "perplexity": 10.63,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 19,
+      "coding_web_dev": 20,
       "identity_memory": 26,
       "image_vision_media": 4,
       "general_dialogue": 33,
@@ -143,19 +144,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 27,
-      "hindi_devanagari": 30,
+      "hindi_devanagari": 31,
       "european_latin": 20,
       "indic_regional": 7,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 116,
-        "loss": 2.1805,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.98
-      },
       {
         "step": 117,
         "loss": 1.8596,
@@ -323,32 +317,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.35
+      },
+      {
+        "step": 141,
+        "loss": 2.3639,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.66
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 158,
+    "current_samples": 159,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 342,
+        "remaining_samples": 341,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2842,
+        "remaining_samples": 2841,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9842,
+        "remaining_samples": 9841,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
