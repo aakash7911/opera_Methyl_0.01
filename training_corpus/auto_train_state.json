@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 203,
-  "samples_added": 215,
-  "ai_generated_questions": 156,
+  "cycles_completed": 204,
+  "samples_added": 216,
+  "ai_generated_questions": 157,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -161,21 +161,22 @@
     "मिथाइल, मुझे Python और FastAPI का उपयोग करके एक पूरा और चलने योग्य (runnable) टू-डू (To-Do) टास्क मैनेजर REST API बनाना है जिसमें SQLite डेटाबेस (SQLAlchemy के साथ), Pydantic वैलिडेशन, और CRUD (Create, Read, Update, Delete) एंडपॉइंट्स हों। कृपया इसे मल्टी-फ़ाइल स्ट्रक्चर में `FILE: path` और कोड ब्लॉक्स के साथ पूरा लिखें।",
     "Methyl, can you build a complete, runnable Python CLI and SQLite-backed task and habit tracker with recurring schedules, streak tracking, and CSV export split cleanly across multiple files?",
     "Methyl, ¿puedes crear una API REST completa, detallada y ejecutable con Node.js, Express y SQLite para gestionar un sistema de reservas de salas de reuniones, incluyendo validación de solapamiento de horarios, manejo de errores y pruebas unitarias básicas? Organiza el código en múltiples archivos usando el formato `FILE: ruta` seguido de bloques de código.",
-    "Methyl, peux-tu créer un outil en ligne de commande (CLI) complet, détaillé et exécutable en Python avec SQLite pour suivre un budget personnel et des dépenses (ajout, liste par catégorie, résumé mensuel et export CSV), organisé en plusieurs fichiers ?"
+    "Methyl, peux-tu créer un outil en ligne de commande (CLI) complet, détaillé et exécutable en Python avec SQLite pour suivre un budget personnel et des dépenses (ajout, liste par catégorie, résumé mensuel et export CSV), organisé en plusieurs fichiers ?",
+    "মিথাইল, আমাকে Node.js, Express এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) বাজেট ও খরচ ট্র্যাকার REST API তৈরি করে দাও, যেখানে একাধিক ফাইল (`FILE: path`) থাকবে, ইনপুট ভ্যালিডেশন, ক্যাটাগরি অনুযায়ী সারসংক্ষেপ এবং এরর হ্যান্ডলিং যুক্ত থাকবে।"
   ],
-  "last_run_at": "2026-12-17 23:33:54",
+  "last_run_at": "2026-12-17 23:41:31",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu créer un outil en ligne de commande (CLI) complet, détaillé et exécutable en Python avec SQLite pour suivre un budget personnel et des dépenses (ajout, liste par catégorie, résumé mensuel et export CSV), organisé en plusieurs fichiers ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমাকে Node.js, Express এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) বাজেট ও খরচ ট্র্যাকার REST API তৈরি করে দাও, যেখানে একাধিক ফাইল (`FILE: path`) থাকবে, ইনপুট ভ্যালিডেশন, ক্যাটাগরি অনুযায়ী সারসংক্ষেপ এবং এরর হ্যান্ডলিং যুক্ত থাকবে।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 245,
+  "total_corpus_samples": 246,
   "total_clusters": 10,
-  "vocab_size": 11461,
+  "vocab_size": 11476,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
-    "coding_web_dev": 27,
+    "coding_web_dev": 28,
     "identity_memory": 71,
     "image_vision_media": 7,
     "general_dialogue": 70,
@@ -187,10 +188,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 215,
+    "step": 216,
     "target_steps": 2000,
-    "progress_pct": 29.82,
-    "total_tokens_trained": 14643,
+    "progress_pct": 28.78,
+    "total_tokens_trained": 14714,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -200,13 +201,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.564,
+    "current_loss": 2.7375,
     "best_loss": 0.7998,
-    "perplexity": 12.99,
+    "perplexity": 15.45,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
-      "coding_web_dev": 27,
+      "coding_web_dev": 28,
       "identity_memory": 47,
       "image_vision_media": 6,
       "general_dialogue": 70,
@@ -218,19 +219,12 @@
     "languages_trained": {
       "hinglish": 57,
       "english": 35,
-      "hindi_devanagari": 55,
+      "hindi_devanagari": 56,
       "european_latin": 37,
       "indic_regional": 17,
       "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 191,
-        "loss": 2.4164,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.96
-      },
       {
         "step": 192,
         "loss": 2.5578,
@@ -398,32 +392,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 29.82
+      },
+      {
+        "step": 216,
+        "loss": 2.7375,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.78
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 245,
+    "current_samples": 246,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 255,
+        "remaining_samples": 254,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2755,
+        "remaining_samples": 2754,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9755,
+        "remaining_samples": 9754,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
