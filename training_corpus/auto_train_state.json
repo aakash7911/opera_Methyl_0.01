@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 117,
-  "samples_added": 149,
-  "ai_generated_questions": 89,
+  "cycles_completed": 118,
+  "samples_added": 150,
+  "ai_generated_questions": 90,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -95,17 +95,18 @@
     "মেথাইল, আমার পুরোনো পারিবারিক অ্যালবামের স্ক্যান করা ছবিগুলো খুব ঝাপসা, দাগ পড়া আর রঙ ফিকে হয়ে গেছে। এগুলো ঠিক করে ভালো মানের ডিজিটাল ছবিতে রূপান্তর করার জন্য আমাকে কী কী ধাপ অনুসরণ করতে হবে?",
     "मेथाइल, माझ्याकडे गेल्या महिन्यातील वाढदिवसाच्या पार्टीचे आणि कौटुंबिक सहलीचे सुमारे ६०० फोटो आहेत. त्यातील अस्पष्ट (blurry), एकाच दृश्याचे वारंवार आलेले आणि डोळे बंद असलेले फोटो वेगळे करून, चांगले फोटो कार्यक्रम आणि तारखेनुसार फोल्डरमध्ये कसे व्यवस्थित करता येतील? तसेच काही खास फोटोंसाठी रंगसंगती (color grading) आणि क्रॉपिंगचा उत्तम अंदाज कसा घ्यावा?",
     "மெத்தைல், என் புகைப்படத் தொகுப்பில் இருக்கும் பழைய மங்கலான படங்களைத் தெளிவாக்கி, சமூக வலைத்தளங்களில் பதிவிடத் தகுந்த சிறந்த படங்களைத் தேர்ந்தெடுக்கவும், அவற்றின் அளவுகளைப் பல்வேறு தளங்களுக்கு ஏற்றவாறு மாற்றவும் என்ன வழிமுறைகளைப் பின்பற்றலாம்?",
-    "メチル、来月の基本情報技術者試験に向けてアルゴリズムと疑似言語の対策をしているんだけど、「二分探索（バイナリーサーチ）」の計算量がなぜ O(log⁡n)O(\\log n) になるのかが直感的にピンとこないんだ。線形探索との違いも含めて、初心者でもわかりやすく解説してくれない？あと、試験でよくひっかけられるポイントも教えて！"
+    "メチル、来月の基本情報技術者試験に向けてアルゴリズムと疑似言語の対策をしているんだけど、「二分探索（バイナリーサーチ）」の計算量がなぜ O(log⁡n)O(\\log n) になるのかが直感的にピンとこないんだ。線形探索との違いも含めて、初心者でもわかりやすく解説してくれない？あと、試験でよくひっかけられるポイントも教えて！",
+    "Methyl, agle mahine mere semester exam mein Operating Systems ka Deadlock topic aane wala hai, kya tu mujhe Deadlock ke char necessary conditions aur Banker's Algorithm ek simple example ke saath samjha sakta hai?"
   ],
-  "last_run_at": "2026-12-17 14:03:21",
+  "last_run_at": "2026-12-17 14:10:29",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月の基本情報技術者試験に向けてアルゴリズムと疑似言語の対策をしているんだけど、「二分探索（バイナリーサーチ）」の計算量がなぜ O(log⁡n)O(\\log n) になるのかが直感的にピンとこないんだ。線形探索との違いも含めて、初心者でもわかりやすく解説してくれない？あと、試験でよくひっかけられるポイントも教えて！",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, agle mahine mere semester exam mein Operating Systems ka Deadlock topic aane wala hai, kya tu mujhe Deadlock ke char necessary conditions aur Banker's Algorithm ek simple example ke saath samjha sakta hai?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 167,
+  "total_corpus_samples": 168,
   "total_clusters": 10,
-  "vocab_size": 7875,
+  "vocab_size": 7907,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
@@ -114,17 +115,17 @@
     "image_vision_media": 5,
     "general_dialogue": 38,
     "phone_automation": 8,
-    "study_exam_qa": 4,
+    "study_exam_qa": 5,
     "detailed_code_gen": 6,
     "web_research_task": 5
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 149,
+    "step": 150,
     "target_steps": 2000,
-    "progress_pct": 29.59,
-    "total_tokens_trained": 9957,
+    "progress_pct": 29.44,
+    "total_tokens_trained": 10028,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -134,9 +135,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2548,
+    "current_loss": 2.2853,
     "best_loss": 0.7998,
-    "perplexity": 9.53,
+    "perplexity": 9.83,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
@@ -145,12 +146,12 @@
       "image_vision_media": 5,
       "general_dialogue": 38,
       "phone_automation": 8,
-      "study_exam_qa": 4,
+      "study_exam_qa": 5,
       "detailed_code_gen": 3,
       "web_research_task": 5
     },
     "languages_trained": {
-      "hinglish": 51,
+      "hinglish": 52,
       "english": 27,
       "hindi_devanagari": 33,
       "european_latin": 21,
@@ -158,13 +159,6 @@
       "cjk_japanese": 8
     },
     "loss_history": [
-      {
-        "step": 125,
-        "loss": 2.1902,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.21
-      },
       {
         "step": 126,
         "loss": 2.3784,
@@ -332,32 +326,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.59
+      },
+      {
+        "step": 150,
+        "loss": 2.2853,
+        "cluster": "study_exam_qa",
+        "language": "hinglish",
+        "progress_pct": 29.44
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 167,
+    "current_samples": 168,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 333,
-        "estimated_days_left": 1.9,
+        "remaining_samples": 332,
+        "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2833,
+        "remaining_samples": 2832,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9833,
+        "remaining_samples": 9832,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
