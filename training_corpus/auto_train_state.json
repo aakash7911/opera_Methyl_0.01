@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 76,
-  "samples_added": 120,
-  "ai_generated_questions": 60,
+  "cycles_completed": 77,
+  "samples_added": 121,
+  "ai_generated_questions": 61,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -66,17 +66,18 @@
     "メチル、個人開発のSaaS向けに決済代行サービス（Stripe、Kommu、Pay.jpなど）を調査したいんだけど、日本の個人開発者によく使われている選択肢と、手数料や導入時の注意点を整理してもらえる？",
     "Methyl, mujhe apne naye Hindi tech YouTube channel ke liye best wireless lavalier mics (under Rs 5,000) ka ek quick web research chahiye, taaki audio quality clean rahe aur budget bhi tight rahe. Kya tum options compare karke ek clean breakdown de sakte ho?",
     "Methyl, I'm building a lightweight self-hosted bookmark and read-it-later app for personal use and want to compare popular open-source alternatives like Linkwarden, Karakeep, and Wallabag before writing my own. What should I look for in their architecture, search capabilities, and archiving features, and how should I structure a quick web research pass on GitHub and self-hosting forums?",
-    "Methyl, voy a lanzar una tienda online de cerámica artesanal hecha a mano y quiero hacer una investigación web sobre cómo vender en mercados internacionales (especialmente EE. UU. y Europa) sin que los costos de envío y las aduanas se coman todo mi margen. ¿Qué me recomiendas investigar y cómo podemos estructurar el análisis?"
+    "Methyl, voy a lanzar una tienda online de cerámica artesanal hecha a mano y quiero hacer una investigación web sobre cómo vender en mercados internacionales (especialmente EE. UU. y Europa) sin que los costos de envío y las aduanas se coman todo mi margen. ¿Qué me recomiendas investigar y cómo podemos estructurar el análisis?",
+    "Methyl, je prépare le lancement d'une boutique de vélos électriques urbains et de vélos cargos à Lyon et je veux faire une recherche web approfondie sur le marché local, la réglementation et les fournisseurs : par où commencer ?"
   ],
-  "last_run_at": "2026-12-17 09:51:02",
+  "last_run_at": "2026-12-17 09:57:36",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, voy a lanzar una tienda online de cerámica artesanal hecha a mano y quiero hacer una investigación web sobre cómo vender en mercados internacionales (especialmente EE. UU. y Europa) sin que los costos de envío y las aduanas se coman todo mi margen. ¿Qué me recomiendas investigar y cómo podemos estructurar el análisis?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je prépare le lancement d'une boutique de vélos électriques urbains et de vélos cargos à Lyon et je veux faire une recherche web approfondie sur le marché local, la réglementation et les fournisseurs : par où commencer ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 131,
+  "total_corpus_samples": 132,
   "total_clusters": 10,
-  "vocab_size": 6149,
+  "vocab_size": 6215,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
@@ -87,15 +88,15 @@
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
-    "web_research_task": 3
+    "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 120,
+    "step": 121,
     "target_steps": 2000,
-    "progress_pct": 29.09,
-    "total_tokens_trained": 7898,
+    "progress_pct": 28.55,
+    "total_tokens_trained": 7969,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -105,9 +106,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1832,
+    "current_loss": 2.2759,
     "best_loss": 0.7998,
-    "perplexity": 8.87,
+    "perplexity": 9.74,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
@@ -118,24 +119,17 @@
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 1,
-      "web_research_task": 3
+      "web_research_task": 4
     },
     "languages_trained": {
       "hinglish": 48,
       "english": 25,
       "hindi_devanagari": 22,
-      "european_latin": 14,
+      "european_latin": 15,
       "indic_regional": 6,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 96,
-        "loss": 1.9752,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 29.6
-      },
       {
         "step": 97,
         "loss": 2.1605,
@@ -303,32 +297,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.09
+      },
+      {
+        "step": 121,
+        "loss": 2.2759,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 28.55
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 131,
+    "current_samples": 132,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 369,
+        "remaining_samples": 368,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2869,
+        "remaining_samples": 2868,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9869,
+        "remaining_samples": 9868,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
