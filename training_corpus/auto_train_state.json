@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 91,
-  "samples_added": 128,
-  "ai_generated_questions": 68,
+  "cycles_completed": 92,
+  "samples_added": 129,
+  "ai_generated_questions": 69,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -74,21 +74,22 @@
     "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas recurrentes y recordatorios vía API REST, incluyendo validación con Pydantic, programación en segundo plano y pruebas automatizadas. Dame la estructura multifichero usando `FILE: ruta` y bloques de código listos para correr.",
     "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररीचा वापर करून एक पूर्ण, तपशीलवार आणि थेट चालणारा (runnable) दैनंदिन सवयींचा मागोवा घेणारा (Habit Tracker) CLI प्रकल्प तयार करून दे. त्यात सवय जोडणे, आजची सवय पूर्ण झाली म्हणून नोंदवणे, सवयींची यादी आणि सलग दिवसांची मालिका (streak) पाहणे, तसेच युनिट टेस्ट्स असणे आवश्यक आहे. `FILE: path` स्वरूपात अनेक फाइल्स आणि पूर्ण कोड दे.",
     "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு சிறிய கடைக்கான சரக்கு மேலாண்மை (Inventory Management) அமைப்பை உருவாக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்துத் தாருங்கள்.",
-    "Methyl, mujhe Python ke standard library (`argparse`, `json`, `pathlib`) ka use karke ek complete, detailed, aur runnable CLI Habit & Daily Goal Tracker bana kar do jisme add, complete, list, streak calculation, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks me do."
+    "Methyl, mujhe Python ke standard library (`argparse`, `json`, `pathlib`) ka use karke ek complete, detailed, aur runnable CLI Habit & Daily Goal Tracker bana kar do jisme add, complete, list, streak calculation, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks me do.",
+    "मिथाइल, मेरे फ़ोन और लैपटॉप में सैकड़ों हाई-रेज़ोल्यूशन फ़ोटो और वीडियो भरे पड़े हैं, जिससे स्टोरेज भर रहा है। क्या तुम मुझे Python की मदद से एक ऐसा स्क्रिप्ट दे सकते हो जो बिना क्वालिटी ज़्यादा खराब किए फ़ोटो का साइज़ कम करे, उन्हें WebP या JPEG में बदले, और एक व्यवस्थित फ़ोल्डर में सेव कर दे?"
   ],
-  "last_run_at": "2026-12-17 10:50:11",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe Python ke standard library (`argparse`, `json`, `pathlib`) ka use karke ek complete, detailed, aur runnable CLI Habit & Daily Goal Tracker bana kar do jisme add, complete, list, streak calculation, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks me do.",
+  "last_run_at": "2026-12-17 10:57:14",
+  "last_cluster": "image_vision_media",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मिथाइल, मेरे फ़ोन और लैपटॉप में सैकड़ों हाई-रेज़ोल्यूशन फ़ोटो और वीडियो भरे पड़े हैं, जिससे स्टोरेज भर रहा है। क्या तुम मुझे Python की मदद से एक ऐसा स्क्रिप्ट दे सकते हो जो बिना क्वालिटी ज़्यादा खराब किए फ़ोटो का साइज़ कम करे, उन्हें WebP या JPEG में बदले, और एक व्यवस्थित फ़ोल्डर में सेव कर दे?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 146,
+  "total_corpus_samples": 147,
   "total_clusters": 10,
-  "vocab_size": 6465,
+  "vocab_size": 6538,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
-    "coding_web_dev": 15,
+    "coding_web_dev": 16,
     "identity_memory": 35,
     "image_vision_media": 4,
     "general_dialogue": 32,
@@ -100,10 +101,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 128,
+    "step": 129,
     "target_steps": 2000,
-    "progress_pct": 28.7,
-    "total_tokens_trained": 8466,
+    "progress_pct": 27.86,
+    "total_tokens_trained": 8537,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -113,13 +114,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2894,
+    "current_loss": 2.4299,
     "best_loss": 0.7998,
-    "perplexity": 9.87,
+    "perplexity": 11.36,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 15,
+      "coding_web_dev": 16,
       "identity_memory": 21,
       "image_vision_media": 4,
       "general_dialogue": 32,
@@ -131,19 +132,12 @@
     "languages_trained": {
       "hinglish": 49,
       "english": 25,
-      "hindi_devanagari": 26,
+      "hindi_devanagari": 27,
       "european_latin": 16,
       "indic_regional": 7,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 104,
-        "loss": 2.1262,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.93
-      },
       {
         "step": 105,
         "loss": 2.3158,
@@ -311,32 +305,39 @@
         "cluster": "detailed_code_gen",
         "language": "hinglish",
         "progress_pct": 28.7
+      },
+      {
+        "step": 129,
+        "loss": 2.4299,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.86
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 146,
+    "current_samples": 147,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 354,
+        "remaining_samples": 353,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2854,
-        "estimated_days_left": 15.9,
+        "remaining_samples": 2853,
+        "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9854,
+        "remaining_samples": 9853,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
