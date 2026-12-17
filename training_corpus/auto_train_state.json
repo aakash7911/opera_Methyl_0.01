@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 61,
-  "samples_added": 106,
-  "ai_generated_questions": 45,
+  "cycles_completed": 62,
+  "samples_added": 107,
+  "ai_generated_questions": 46,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -52,24 +52,25 @@
     "Hola Methyl, tengo un examen parcial de biología celular la próxima semana y me cuesta mucho diferenciar la mitosis de la meiosis y recordar qué ocurre en cada fase. ¿Me puedes ayudar a entenderlo claro y darme unas preguntas de práctica para repasar?",
     "Salut Methyl, j'ai un examen de droit constitutionnel dans deux semaines et je n'arrive pas à bien distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori. Tu peux m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?",
     "মেথিল, আমার সামনের মাসে রাষ্ট্রবিজ্ঞানের সেমিস্টার পরীক্ষা আছে। সংবিধানের মৌলিক অধিকার আর নির্দেশমূলক নীতির মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দিতে পারবে, যাতে পরীক্ষার খাতায় ভালোভাবে লিখতে পারি?",
-    "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र आणि भारतीय संविधानाची सेमिस्टर परीक्षा आहे. मूलभूत हक्क (Fundamental Rights) आणि मार्गदर्शक तत्त्वे (DPSP) यांमधील महत्त्वाचे फरक मला सोप्या भाषेत समजावून सांगशील का, जेणेकरून परीक्षेत उत्तर लिहायला मदत होईल?"
+    "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र आणि भारतीय संविधानाची सेमिस्टर परीक्षा आहे. मूलभूत हक्क (Fundamental Rights) आणि मार्गदर्शक तत्त्वे (DPSP) यांमधील महत्त्वाचे फरक मला सोप्या भाषेत समजावून सांगशील का, जेणेकरून परीक्षेत उत्तर लिहायला मदत होईल?",
+    "மெத்தில், அடுத்த வாரம் எனக்கு உயிரியல் (Biology) தேர்வு இருக்கு. தாவரங்களில் ஒளிச்சேர்க்கை (Photosynthesis) பாடத்தில் முக்கியமான டாபிக்ஸ் மற்றும் எக்ஸாமில் ஈஸியா ஞாபகம் வச்சிக்க ஒரு ஸ்டடி பிளான் சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-17 08:01:11",
+  "last_run_at": "2026-12-17 08:08:21",
   "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र आणि भारतीय संविधानाची सेमिस्टर परीक्षा आहे. मूलभूत हक्क (Fundamental Rights) आणि मार्गदर्शक तत्त्वे (DPSP) यांमधील महत्त्वाचे फरक मला सोप्या भाषेत समजावून सांगशील का, जेणेकरून परीक्षेत उत्तर लिहायला मदत होईल?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், அடுத்த வாரம் எனக்கு உயிரியல் (Biology) தேர்வு இருக்கு. தாவரங்களில் ஒளிச்சேர்க்கை (Photosynthesis) பாடத்தில் முக்கியமான டாபிக்ஸ் மற்றும் எக்ஸாமில் ஈஸியா ஞாபகம் வச்சிக்க ஒரு ஸ்டடி பிளான் சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 117,
+  "total_corpus_samples": 118,
   "total_clusters": 10,
-  "vocab_size": 5198,
+  "vocab_size": 5317,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 8,
     "identity_memory": 24,
     "image_vision_media": 4,
-    "general_dialogue": 25,
+    "general_dialogue": 26,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -78,10 +79,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 106,
+    "step": 107,
     "target_steps": 2000,
-    "progress_pct": 28.42,
-    "total_tokens_trained": 6904,
+    "progress_pct": 28.44,
+    "total_tokens_trained": 6975,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -91,16 +92,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2176,
+    "current_loss": 2.2212,
     "best_loss": 0.7998,
-    "perplexity": 9.19,
+    "perplexity": 9.22,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 17,
       "image_vision_media": 4,
-      "general_dialogue": 25,
+      "general_dialogue": 26,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -111,17 +112,10 @@
       "english": 24,
       "hindi_devanagari": 19,
       "european_latin": 11,
-      "indic_regional": 4,
+      "indic_regional": 5,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 82,
-        "loss": 1.954,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 29.28
-      },
       {
         "step": 83,
         "loss": 1.722,
@@ -289,32 +283,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.42
+      },
+      {
+        "step": 107,
+        "loss": 2.2212,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 28.44
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 117,
+    "current_samples": 118,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 383,
+        "remaining_samples": 382,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2883,
+        "remaining_samples": 2882,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9883,
+        "remaining_samples": 9882,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
