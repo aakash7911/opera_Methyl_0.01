@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 137,
+  "cycles_completed": 138,
   "samples_added": 162,
   "ai_generated_questions": 102,
   "consolidated_turns": 60,
@@ -110,20 +110,20 @@
     "Methyl, maine apne chhote se candle-making business ke liye soy wax candles ke photos phone se liye hain, par glass jar pe window ki reflection aur shadow aa rahi hai. Bina expensive studio lights ke clean photos kaise lun?",
     "मेथाइल, मैंने घर पर ही प्राकृतिक सामग्री से साबुन बनाने का छोटा सा काम शुरू किया है और इसके लिए हिंदी, हिंग्लिश और अंग्रेज़ी तीनों भाषाओं में प्रोडक्ट विवरण और सोशल मीडिया पोस्ट तैयार करने हैं। क्या आप मेरी मदद कर सकते हैं कि हर भाषा में ग्राहक के हिसाब से सही टोन कैसे रखी जाए?"
   ],
-  "last_run_at": "2026-12-17 16:28:25",
+  "last_run_at": "2026-12-17 16:30:07",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथाइल, मैंने घर पर ही प्राकृतिक सामग्री से साबुन बनाने का छोटा सा काम शुरू किया है और इसके लिए हिंदी, हिंग्लिश और अंग्रेज़ी तीनों भाषाओं में प्रोडक्ट विवरण और सोशल मीडिया पोस्ट तैयार करने हैं। क्या आप मेरी मदद कर सकते हैं कि हर भाषा में ग्राहक के हिसाब से सही टोन कैसे रखी जाए?",
-  "last_teacher": "browser_teacher",
+  "last_language": "English",
+  "last_prompt": "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 180,
+  "total_corpus_samples": 181,
   "total_clusters": 10,
-  "vocab_size": 8635,
+  "vocab_size": 1553,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 5,
     "coding_web_dev": 20,
-    "identity_memory": 46,
+    "identity_memory": 47,
     "image_vision_media": 6,
     "general_dialogue": 45,
     "phone_automation": 8,
@@ -350,28 +350,28 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 180,
+    "current_samples": 181,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 320,
+        "remaining_samples": 319,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2820,
+        "remaining_samples": 2819,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9820,
-        "estimated_days_left": 54.6,
+        "remaining_samples": 9819,
+        "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
