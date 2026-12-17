@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 174,
-  "samples_added": 189,
-  "ai_generated_questions": 130,
+  "cycles_completed": 175,
+  "samples_added": 190,
+  "ai_generated_questions": 131,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -135,22 +135,23 @@
     "メチル、先月の旅行で撮った約300枚のJPEGとRAW写真がフォルダに混在しています。Webサイト掲載用にリサイズ・圧縮しつつ、撮影日ごとにフォルダ分けして重複も減らす実用的な手順やスクリプトを教えてもらえますか？",
     "Methyl, mujhe apne food blog ke liye 150+ photos ka batch crop, color-correct, aur WebP mein convert karna hai taaki page load fast ho—is kaam ko batch mein automate karne ka best tarika kya hai?",
     "मिथाइल, मैंने घर पर ही अपने नए हैंडमेड मिट्टी के बर्तनों और दीयों की करीब 80 तस्वीरें खींची हैं, लेकिन खिड़की से आती तेज़ धूप की वजह से कुछ हिस्सों में बहुत ज़्यादा चमक आ गई है और कुछ कोने अंधेरे हैं। बिना फोटोशॉप में घंटों लगाए, इन तस्वीरों की रोशनी संतुलित करने और रंगों को प्राकृतिक दिखाने का सबसे आसान और तेज़ तरीका क्या है?",
-    "Methyl, I filmed a two-hour podcast with two cameras—one angled on the host and one on the guest—and I want to turn the best moments into vertical short-form clips with dynamic speaker switching and clean captions. How should I structure my workflow so it doesn't take all weekend?"
+    "Methyl, I filmed a two-hour podcast with two cameras—one angled on the host and one on the guest—and I want to turn the best moments into vertical short-form clips with dynamic speaker switching and clean captions. How should I structure my workflow so it doesn't take all weekend?",
+    "Methyl, acabo de grabar un video de 45 minutos con mi cámara de acción en una ruta en bicicleta y la imagen salió bastante movida y con sombras muy oscuras bajo los árboles. ¿Cómo puedo estabilizarlo, recuperar detalle en las sombras y exportarlo bien para Instagram y YouTube sin que pierda nitidez?"
   ],
-  "last_run_at": "2026-12-17 20:24:54",
+  "last_run_at": "2026-12-17 20:33:42",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, I filmed a two-hour podcast with two cameras—one angled on the host and one on the guest—and I want to turn the best moments into vertical short-form clips with dynamic speaker switching and clean captions. How should I structure my workflow so it doesn't take all weekend?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, acabo de grabar un video de 45 minutos con mi cámara de acción en una ruta en bicicleta y la imagen salió bastante movida y con sombras muy oscuras bajo los árboles. ¿Cómo puedo estabilizarlo, recuperar detalle en las sombras y exportarlo bien para Instagram y YouTube sin que pierda nitidez?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 212,
+  "total_corpus_samples": 213,
   "total_clusters": 10,
-  "vocab_size": 10107,
+  "vocab_size": 10160,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 6,
     "coding_web_dev": 22,
-    "identity_memory": 58,
+    "identity_memory": 59,
     "image_vision_media": 6,
     "general_dialogue": 58,
     "phone_automation": 8,
@@ -161,10 +162,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 189,
+    "step": 190,
     "target_steps": 2000,
-    "progress_pct": 27.85,
-    "total_tokens_trained": 12797,
+    "progress_pct": 29.04,
+    "total_tokens_trained": 12868,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -174,14 +175,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.7466,
+    "current_loss": 2.5587,
     "best_loss": 0.7998,
-    "perplexity": 15.59,
+    "perplexity": 12.92,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 40,
+      "identity_memory": 41,
       "image_vision_media": 6,
       "general_dialogue": 58,
       "phone_automation": 8,
@@ -193,18 +194,11 @@
       "hinglish": 55,
       "english": 32,
       "hindi_devanagari": 47,
-      "european_latin": 29,
+      "european_latin": 30,
       "indic_regional": 14,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 165,
-        "loss": 2.3292,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 29.65
-      },
       {
         "step": 166,
         "loss": 2.6017,
@@ -372,32 +366,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 27.85
+      },
+      {
+        "step": 190,
+        "loss": 2.5587,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.04
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 212,
+    "current_samples": 213,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 288,
+        "remaining_samples": 287,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2788,
+        "remaining_samples": 2787,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9788,
+        "remaining_samples": 9787,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
