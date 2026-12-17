@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-17 03:06:40",
-  "total_samples": 67,
+  "updated_at": "2026-12-17 03:08:55",
+  "total_samples": 68,
   "total_clusters": 10,
-  "vocab_size": 869,
+  "vocab_size": 914,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -82,27 +82,27 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 5,
+      "samples": 6,
       "languages": {
-        "hinglish": 4,
+        "hinglish": 5,
         "hindi_devanagari": 1
       },
       "top_tokens": [
-        "kiya",
-        "name",
-        "अलग",
-        "के",
-        "acha",
-        "ho",
-        "hosted",
-        "mena",
-        "platfform",
-        "policy",
-        "tum",
-        "tumhari"
+        "ai",
+        "akash",
+        "by",
+        "founded",
+        "methyl",
+        "raj",
+        "you",
+        "answer",
+        "helpful",
+        "hindi",
+        "kisi",
+        "asked"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-16 15:30:47"
+      "avg_quality": 0.981,
+      "updated_at": "2026-12-17 03:08:55"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -313,6 +313,7 @@
     "2d99b11852bcf77dadd18c1b",
     "4d0051baa4a6923d31c6398c",
     "15b286fec6565de69251671b",
-    "b0df0d958977e6fc2788a333"
+    "b0df0d958977e6fc2788a333",
+    "840929daf3ff3ec1e4d50d06"
   ]
 }
