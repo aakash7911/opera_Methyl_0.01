@@ -1,0 +1,27 @@
+{
+  "chat_id": "5e9ebccb13",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-17 20:51:16",
+  "updated_at": "2026-12-17 20:52:35",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-17 20:52:35",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ke liye main step-by-step web research aur data extraction ka process use karta hoon:\n\n- Pehle main query ke hisaab se relevant aur fresh sources dhoondhta hoon, jaise official websites, news pages, documentation, ya recent updates.\n\n- Agar page ka structure direct readable text ya HTML mein hai, to uske main content, dates, aur latest sections ko parse karke zaroori points nikaalta hoon.\n\n- Agar site dynamic hai ya API/structured data deti hai, to wahan se clean information fetch karke verify karta hoon ki data purana ya cached to nahi hai.\n\n- Akhir mein extracted info ko cross-check karke simple, accurate, aur clear summary mein present karta hoon.\n\nYahan ek chhota sa Python example hai jo kisi webpage se latest text aur headings nikaalne ka basic tareeka dikhata hai.\n\nFILE: fetch_latest_info.py\n\n```python\nimport urllib.request\nfrom bs4 import BeautifulSoup\n\ndef get_latest_headlines(url: str, limit: int = 5) -> list[str]:\n    req = urllib.request.Request(\n        url,\n        headers={\"User-Agent\": \"Mozilla/5.0\"}\n    )\n    with urllib.request.urlopen(req, timeout=10) as response:\n        html = response.read().decode(\"utf-8\", errors=\"ignore\")\n\n    soup = BeautifulSoup(html, \"html.parser\")\n    items = []\n\n    for tag in soup.find_all([\"h1\", \"h2\", \"h3\", \"a\"]):\n        text = \" \".join(tag.get_text().split())\n        if len(text) > 25 and text not in items:\n            items.append(text)\n        if len(items) >= limit:\n            break\n\n    return items\n\nif __name__ == \"__main__\":\n    sample_url = \"https://example.com\"\n    for line in get_latest_headlines(sample_url):\n        print(\"-\", line)\n```\nKya aap kisi specific website ya topic ki latest information nikalne ke liye custom script ya research workflow chahte hain?",
+      "timestamp": "2026-12-17 20:52:35",
+      "files": [
+        "fetch_latest_info.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "fetch_latest_info.py": "fetch_latest_info.py: def get_latest_headlines(url, limit)"
+  },
+  "attachments": []
+}
