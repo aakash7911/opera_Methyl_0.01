@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 85,
-  "samples_added": 119,
-  "ai_generated_questions": 58,
+  "cycles_completed": 87,
+  "samples_added": 120,
+  "ai_generated_questions": 59,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -65,24 +65,25 @@
     "Methyl, mujhe apne handmade leather wallets aur bags ki product photos phone se leni hain taaki Instagram aur online store par acche dikhein—lighting, background, aur editing ke liye best tips bata sakte ho?",
     "मेथिल, मुझे अपने नए खोले गए मिट्टी के बर्तनों और टेराकोटा सजावट के सामान के लिए घर पर ही साफ-सुथरी प्रोडक्ट फ़ोटोग्राफ़ी करनी है। बिना महंगी स्टूडियो लाइटिंग के सही रोशनी, बैकग्राउंड और रंगों को असली दिखाने के लिए क्या तरीके अपनाऊँ?",
     "Methyl, I'm trying to take clean, true-to-color photos of watercolor paintings and gouache illustrations on textured paper at home without glare or skewed edges. What lighting setup, camera settings, and editing steps do you recommend?",
-    "Methyl, estoy intentando tomar fotos nítidas y con colores reales de mis velas artesanales de cera de soya y frascos de vidrio para mi tienda online, pero siempre salen reflejos molestos de la ventana o el vidrio se ve oscuro. ¿Cómo puedo iluminarlas y editarlas mejor?"
+    "Methyl, estoy intentando tomar fotos nítidas y con colores reales de mis velas artesanales de cera de soya y frascos de vidrio para mi tienda online, pero siempre salen reflejos molestos de la ventana o el vidrio se ve oscuro. ¿Cómo puedo iluminarlas y editarlas mejor?",
+    "মিথাইল, আমি আমার তৈরি করা হ্যান্ডমেড কাঠের ওয়াল বা হ্যাংইং ল্যাম্পের ছবি স্মার্টফোনে তুলতে চাই যাতে রঙ, কাঠের টেক্সচার আর আলোর আভা একদম স্বাভাবিক ও প্রিমিয়াম দেখায়। ঘরের সাধারণ আলোতে কীভাবে সেরা ছবি তুলব আর এডিটিংয়ে কী কী খেয়াল রাখব?"
   ],
-  "last_run_at": "2026-12-18 19:17:19",
+  "last_run_at": "2026-12-18 19:33:27",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, estoy intentando tomar fotos nítidas y con colores reales de mis velas artesanales de cera de soya y frascos de vidrio para mi tienda online, pero siempre salen reflejos molestos de la ventana o el vidrio se ve oscuro. ¿Cómo puedo iluminarlas y editarlas mejor?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমি আমার তৈরি করা হ্যান্ডমেড কাঠের ওয়াল বা হ্যাংইং ল্যাম্পের ছবি স্মার্টফোনে তুলতে চাই যাতে রঙ, কাঠের টেক্সচার আর আলোর আভা একদম স্বাভাবিক ও প্রিমিয়াম দেখায়। ঘরের সাধারণ আলোতে কীভাবে সেরা ছবি তুলব আর এডিটিংয়ে কী কী খেয়াল রাখব?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 133,
+  "total_corpus_samples": 134,
   "total_clusters": 10,
-  "vocab_size": 5429,
+  "vocab_size": 5516,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 28,
     "image_vision_media": 4,
-    "general_dialogue": 23,
+    "general_dialogue": 24,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -91,10 +92,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 119,
+    "step": 120,
     "target_steps": 2000,
-    "progress_pct": 29.82,
-    "total_tokens_trained": 7827,
+    "progress_pct": 28.61,
+    "total_tokens_trained": 7898,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -104,16 +105,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0602,
+    "current_loss": 2.2608,
     "best_loss": 0.8317,
-    "perplexity": 7.85,
+    "perplexity": 9.59,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 16,
       "image_vision_media": 4,
-      "general_dialogue": 23,
+      "general_dialogue": 24,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -122,19 +123,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 27,
-      "hindi_devanagari": 25,
+      "hindi_devanagari": 26,
       "european_latin": 14,
       "cjk_japanese": 3,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 95,
-        "loss": 1.8762,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 30.18
-      },
       {
         "step": 96,
         "loss": 2.0224,
@@ -302,32 +296,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.82
+      },
+      {
+        "step": 120,
+        "loss": 2.2608,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.61
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 133,
+    "current_samples": 134,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 367,
+        "remaining_samples": 366,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2867,
+        "remaining_samples": 2866,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9867,
+        "remaining_samples": 9866,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
