@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 268,
-  "samples_added": 270,
-  "ai_generated_questions": 211,
+  "cycles_completed": 269,
+  "samples_added": 271,
+  "ai_generated_questions": 212,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -216,24 +216,25 @@
     "Methyl, ayer tomé varias fotos de mi perro en el parque con luz solar muy dura al mediodía y las sombras en su cara quedaron demasiado marcadas. ¿Cómo puedo rescatarlas y darles un acabado más suave y natural sin que se vea artificial?",
     "Methyl, j'ai pris plusieurs photos de plats faits maison sous une lumière de cuisine un peu jaune et terne, et j'aimerais qu'ils aient l'air appétissants sans avoir besoin d'un éclairage studio. Comment puis-je les retoucher facilement ?",
     "মিথাইল, আমি আজ সন্ধ্যায় বাড়ির ছাদে বেশ কয়েকটি সন্ধ্যার আকাশ আর প্রদীপ জ্বালানো ছবি তুলেছি, কিন্তু সেগুলোতে আলোর ঝলকানি একটু বেশি হয়ে গেছে আর রঙগুলো ঠিক মনের মতো আসছে না। এই ছবিগুলোকে নরম, উষ্ণ আর স্বাভাবিক দেখানোর জন্য কী কী পরিবর্তন করা উচিত?",
-    "मिथाइल, मी काल संध्याकाळी पाऊस पडत असताना घराच्या खिडकीतून काढलेले झाडांचे आणि रस्त्याचे काही फोटो आहेत. ते थोडे गडद आणि अस्पष्ट आले आहेत, तर ते अधिक स्पष्ट आणि नैसर्गिक दिसण्यासाठी मी काय करू?"
+    "मिथाइल, मी काल संध्याकाळी पाऊस पडत असताना घराच्या खिडकीतून काढलेले झाडांचे आणि रस्त्याचे काही फोटो आहेत. ते थोडे गडद आणि अस्पष्ट आले आहेत, तर ते अधिक स्पष्ट आणि नैसर्गिक दिसण्यासाठी मी काय करू?",
+    "மெத்தில், நான் எனது சிறிய கைவினைப் பொருட்கள் கடையில் உள்ள களிமண் கலைப்பொருட்களையும், கையால் நெய்த கூடைகளையும் பல கோணங்களில் புகைப்படம் எடுத்துள்ளேன். இவற்றை ஆன்லைனில் விற்பனை செய்யும்போது, எந்தப் படங்களை முதலில் பதிவேற்றலாம், வெளிச்சம் மற்றும் பின்னணியை எவ்வாறு மேம்படுத்தலாம் என்று எனக்கு வழிகாட்டுகிறாயா?"
   ],
-  "last_run_at": "2026-12-18 06:06:16",
+  "last_run_at": "2026-12-18 06:13:29",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मिथाइल, मी काल संध्याकाळी पाऊस पडत असताना घराच्या खिडकीतून काढलेले झाडांचे आणि रस्त्याचे काही फोटो आहेत. ते थोडे गडद आणि अस्पष्ट आले आहेत, तर ते अधिक स्पष्ट आणि नैसर्गिक दिसण्यासाठी मी काय करू?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் எனது சிறிய கைவினைப் பொருட்கள் கடையில் உள்ள களிமண் கலைப்பொருட்களையும், கையால் நெய்த கூடைகளையும் பல கோணங்களில் புகைப்படம் எடுத்துள்ளேன். இவற்றை ஆன்லைனில் விற்பனை செய்யும்போது, எந்தப் படங்களை முதலில் பதிவேற்றலாம், வெளிச்சம் மற்றும் பின்னணியை எவ்வாறு மேம்படுத்தலாம் என்று எனக்கு வழிகாட்டுகிறாயா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 311,
+  "total_corpus_samples": 312,
   "total_clusters": 10,
-  "vocab_size": 13581,
+  "vocab_size": 13643,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
     "identity_memory": 96,
     "image_vision_media": 8,
-    "general_dialogue": 90,
+    "general_dialogue": 91,
     "phone_automation": 8,
     "study_exam_qa": 8,
     "detailed_code_gen": 11,
@@ -242,10 +243,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 270,
+    "step": 271,
     "target_steps": 2000,
-    "progress_pct": 31.07,
-    "total_tokens_trained": 18548,
+    "progress_pct": 32.93,
+    "total_tokens_trained": 18619,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -255,16 +256,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6508,
+    "current_loss": 2.3555,
     "best_loss": 0.7998,
-    "perplexity": 14.17,
+    "perplexity": 10.54,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
       "identity_memory": 67,
       "image_vision_media": 7,
-      "general_dialogue": 90,
+      "general_dialogue": 91,
       "phone_automation": 8,
       "study_exam_qa": 8,
       "detailed_code_gen": 4,
@@ -275,17 +276,10 @@
       "english": 41,
       "hindi_devanagari": 74,
       "european_latin": 50,
-      "indic_regional": 23,
+      "indic_regional": 24,
       "cjk_japanese": 19
     },
     "loss_history": [
-      {
-        "step": 246,
-        "loss": 2.6464,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 30.32
-      },
       {
         "step": 247,
         "loss": 2.8521,
@@ -453,32 +447,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 31.07
+      },
+      {
+        "step": 271,
+        "loss": 2.3555,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 32.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 311,
+    "current_samples": 312,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 189,
-        "estimated_days_left": 1.1,
+        "remaining_samples": 188,
+        "estimated_days_left": 1.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2689,
+        "remaining_samples": 2688,
         "estimated_days_left": 14.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9689,
+        "remaining_samples": 9688,
         "estimated_days_left": 53.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
