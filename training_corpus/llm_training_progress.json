@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 73,
+  "step": 74,
   "target_steps": 2000,
-  "progress_pct": 30.05,
-  "total_tokens_trained": 4561,
-  "vocab_size": 485,
+  "progress_pct": 30.8,
+  "total_tokens_trained": 4632,
+  "vocab_size": 489,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,16 +14,16 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.7827,
+  "current_loss": 1.6656,
   "best_loss": 0.8317,
-  "perplexity": 5.95,
+  "perplexity": 5.29,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 7,
     "identity_memory": 6,
     "image_vision_media": 4,
-    "general_dialogue": 10,
+    "general_dialogue": 11,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 1,
@@ -34,16 +34,10 @@
     "english": 20,
     "hindi_devanagari": 8,
     "european_latin": 4,
-    "cjk_japanese": 1
+    "cjk_japanese": 1,
+    "indic_regional": 1
   },
   "loss_history": [
-    {
-      "step": 49,
-      "loss": 6.2191,
-      "cluster": "coding_web_dev",
-      "language": "hinglish",
-      "progress_pct": 1.79
-    },
     {
       "step": 50,
       "loss": 6.1866,
@@ -211,6 +205,13 @@
       "cluster": "general_dialogue",
       "language": "hindi_devanagari",
       "progress_pct": 30.05
+    },
+    {
+      "step": 74,
+      "loss": 1.6656,
+      "cluster": "general_dialogue",
+      "language": "indic_regional",
+      "progress_pct": 30.8
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -227,7 +228,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 485,
+    "vocab_size": 489,
     "merges": [
       [
         110,
@@ -1328,6 +1329,26 @@
         439,
         137,
         484
+      ],
+      [
+        233,
+        183,
+        485
+      ],
+      [
+        233,
+        184,
+        486
+      ],
+      [
+        486,
+        150,
+        487
+      ],
+      [
+        41,
+        485,
+        488
       ]
     ]
   }
