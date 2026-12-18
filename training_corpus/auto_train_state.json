@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 297,
-  "samples_added": 296,
-  "ai_generated_questions": 237,
+  "cycles_completed": 298,
+  "samples_added": 297,
+  "ai_generated_questions": 238,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -242,17 +242,18 @@
     "Methyl, j'aimerais automatiser mon téléphone Android pour qu'il passe automatiquement en mode « Ne pas déranger » et active le Wi-Fi chaque soir à 22 h 30 en semaine, puis qu'il revienne à la normale à 7 h 00. Comment mettre cela en place facilement ?",
     "मेथाइल, मी माझ्या अँड्रॉइड फोनवर काम करत असताना कामाच्या वेळेत (सोमवार ते शुक्रवार, सकाळी ९ ते संध्याकाळी ६) महत्त्वाचे कॉल आणि एसएमएस सोडून इतर अनावश्यक नोटिफिकेशन्स आपोआप कसे सायलेंट किंवा ब्लॉक करू शकतो?",
     "மெத்தில், நான் என் ஆண்ட்ராய்டு போனில் தினமும் இரவு 10:30 மணிக்குப் பிறகு தானாகவே 'Do Not Disturb' பயன்முறை செயல்படும்படியும், சார்ஜ் 20% கீழே குறையும்போது தேவையற்ற பின்னணி செயலிகளை நிறுத்தி வைக்கும்படியும் ஒரு ஆட்டோமேஷன் அமைக்க வேண்டும். இதை எப்படி எளிதாகச் செய்வது?",
-    "メチル、通勤中に電車に乗ったら自動でBluetoothイヤホンに接続して、ポッドキャストの再生を始め、通知をサイレントモードに切り替えるようなスマホ自動化をAndroidで作るにはどうすればいいですか？"
+    "メチル、通勤中に電車に乗ったら自動でBluetoothイヤホンに接続して、ポッドキャストの再生を始め、通知をサイレントモードに切り替えるようなスマホ自動化をAndroidで作るにはどうすればいいですか？",
+    "Methyl, jab main office se nikal kar car connect karta hoon toh kya tu automatically Google Maps pe ghar ka route open kar sakta hai, Do Not Disturb off kar sakta hai, aur mera favorite playlist chala sakta hai?"
   ],
-  "last_run_at": "2026-12-18 09:38:14",
+  "last_run_at": "2026-12-18 09:45:19",
   "last_cluster": "phone_automation",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、通勤中に電車に乗ったら自動でBluetoothイヤホンに接続して、ポッドキャストの再生を始め、通知をサイレントモードに切り替えるようなスマホ自動化をAndroidで作るにはどうすればいいですか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, jab main office se nikal kar car connect karta hoon toh kya tu automatically Google Maps pe ghar ka route open kar sakta hai, Do Not Disturb off kar sakta hai, aur mera favorite playlist chala sakta hai?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 337,
+  "total_corpus_samples": 338,
   "total_clusters": 10,
-  "vocab_size": 14691,
+  "vocab_size": 14707,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 9,
@@ -260,7 +261,7 @@
     "identity_memory": 103,
     "image_vision_media": 9,
     "general_dialogue": 105,
-    "phone_automation": 8,
+    "phone_automation": 9,
     "study_exam_qa": 8,
     "detailed_code_gen": 13,
     "web_research_task": 8
@@ -268,10 +269,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 296,
+    "step": 297,
     "target_steps": 2000,
-    "progress_pct": 31.98,
-    "total_tokens_trained": 20394,
+    "progress_pct": 31.19,
+    "total_tokens_trained": 20465,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -281,9 +282,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6407,
+    "current_loss": 2.7728,
     "best_loss": 0.7998,
-    "perplexity": 14.02,
+    "perplexity": 16.0,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 6,
@@ -291,13 +292,13 @@
       "identity_memory": 74,
       "image_vision_media": 8,
       "general_dialogue": 105,
-      "phone_automation": 8,
+      "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 6,
       "web_research_task": 8
     },
     "languages_trained": {
-      "hinglish": 66,
+      "hinglish": 67,
       "english": 43,
       "hindi_devanagari": 81,
       "european_latin": 56,
@@ -305,13 +306,6 @@
       "cjk_japanese": 23
     },
     "loss_history": [
-      {
-        "step": 272,
-        "loss": 2.7279,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.66
-      },
       {
         "step": 273,
         "loss": 2.6637,
@@ -479,32 +473,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 31.98
+      },
+      {
+        "step": 297,
+        "loss": 2.7728,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 31.19
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 337,
+    "current_samples": 338,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 163,
+        "remaining_samples": 162,
         "estimated_days_left": 0.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2663,
+        "remaining_samples": 2662,
         "estimated_days_left": 14.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9663,
+        "remaining_samples": 9662,
         "estimated_days_left": 53.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
