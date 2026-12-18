@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 105,
-  "samples_added": 135,
-  "ai_generated_questions": 74,
+  "cycles_completed": 106,
+  "samples_added": 136,
+  "ai_generated_questions": 75,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -81,24 +81,25 @@
     "मेथिल, मुझे घर पर बने देसी घी और अचार की पैकिंग व शेल्फ-लाइफ बढ़ाने के लिए आसान तरीके बताओ, ताकि ऑनलाइन ऑर्डर भेजते समय वे खराब न हों।",
     "Methyl, I'm hosting a bilingual workshop in English and Hindi for small business owners on setting up customer support workflows—how can I structure my slides and live demos so everyone stays engaged without feeling lost in jargon?",
     "Methyl, tengo un examen de biología celular la próxima semana y me cuesta diferenciar entre la mitosis y la meiosis, especialmente en las etapas de metafase y anafase. ¿Me ayudas a entenderlo de forma clara y a armar un plan de repaso rápido?",
-    "মেথিল, আমার সামনের মাসে কম্পিউটার সায়েন্স ও অ্যালগরিদমের সেমিস্টার পরীক্ষা আছে, আর ডায়নামিক প্রোগ্রামিং ও গ্রাফ অ্যালগরিদম নিয়ে খুব চাপ লাগছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার এবং পরীক্ষার হলে দ্রুত সমাধান বের করার কার্যকর কৌশলগুলো কী কী হতে পারে?"
+    "মেথিল, আমার সামনের মাসে কম্পিউটার সায়েন্স ও অ্যালগরিদমের সেমিস্টার পরীক্ষা আছে, আর ডায়নামিক প্রোগ্রামিং ও গ্রাফ অ্যালগরিদম নিয়ে খুব চাপ লাগছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার এবং পরীক্ষার হলে দ্রুত সমাধান বের করার কার্যকর কৌশলগুলো কী কী হতে পারে?",
+    "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षेची तयारी आहे आणि भारतीय राज्यघटनेतील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील फरक आणि परीक्षेसाठी महत्त्वाचे मुद्दे सोप्या भाषेत समजावून सांगशील का?"
   ],
-  "last_run_at": "2026-12-18 21:13:45",
+  "last_run_at": "2026-12-18 21:17:53",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমার সামনের মাসে কম্পিউটার সায়েন্স ও অ্যালগরিদমের সেমিস্টার পরীক্ষা আছে, আর ডায়নামিক প্রোগ্রামিং ও গ্রাফ অ্যালগরিদম নিয়ে খুব চাপ লাগছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার এবং পরীক্ষার হলে দ্রুত সমাধান বের করার কার্যকর কৌশলগুলো কী কী হতে পারে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षेची तयारी आहे आणि भारतीय राज्यघटनेतील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील फरक आणि परीक्षेसाठी महत्त्वाचे मुद्दे सोप्या भाषेत समजावून सांगशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 153,
+  "total_corpus_samples": 155,
   "total_clusters": 10,
-  "vocab_size": 6401,
+  "vocab_size": 6501,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 22,
-    "identity_memory": 35,
+    "identity_memory": 36,
     "image_vision_media": 5,
-    "general_dialogue": 34,
+    "general_dialogue": 35,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -107,10 +108,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 135,
+    "step": 136,
     "target_steps": 2000,
-    "progress_pct": 27.72,
-    "total_tokens_trained": 8963,
+    "progress_pct": 28.61,
+    "total_tokens_trained": 9034,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -120,16 +121,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4838,
+    "current_loss": 2.3449,
     "best_loss": 0.8317,
-    "perplexity": 11.99,
+    "perplexity": 10.43,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 22,
       "identity_memory": 20,
       "image_vision_media": 4,
-      "general_dialogue": 34,
+      "general_dialogue": 35,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -138,19 +139,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 28,
-      "hindi_devanagari": 32,
+      "hindi_devanagari": 33,
       "european_latin": 17,
       "cjk_japanese": 5,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 111,
-        "loss": 2.283,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.18
-      },
       {
         "step": 112,
         "loss": 2.3001,
@@ -318,32 +312,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 27.72
+      },
+      {
+        "step": 136,
+        "loss": 2.3449,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.61
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 153,
+    "current_samples": 155,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 347,
+        "remaining_samples": 345,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2847,
+        "remaining_samples": 2845,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9847,
+        "remaining_samples": 9845,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
