@@ -3,8 +3,8 @@
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
   "cycles_completed": 206,
-  "samples_added": 217,
-  "ai_generated_questions": 158,
+  "samples_added": 218,
+  "ai_generated_questions": 159,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -163,21 +163,22 @@
     "Methyl, ¿puedes crear una API REST completa, detallada y ejecutable con Node.js, Express y SQLite para gestionar un sistema de reservas de salas de reuniones, incluyendo validación de solapamiento de horarios, manejo de errores y pruebas unitarias básicas? Organiza el código en múltiples archivos usando el formato `FILE: ruta` seguido de bloques de código.",
     "Methyl, peux-tu créer un outil en ligne de commande (CLI) complet, détaillé et exécutable en Python avec SQLite pour suivre un budget personnel et des dépenses (ajout, liste par catégorie, résumé mensuel et export CSV), organisé en plusieurs fichiers ?",
     "মিথাইল, আমাকে Node.js, Express এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) বাজেট ও খরচ ট্র্যাকার REST API তৈরি করে দাও, যেখানে একাধিক ফাইল (`FILE: path`) থাকবে, ইনপুট ভ্যালিডেশন, ক্যাটাগরি অনুযায়ী সারসংক্ষেপ এবং এরর হ্যান্ডলিং যুক্ত থাকবে।",
-    "मिथाइल, मला Python आणि SQLite वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च ट्रॅकर CLI ॲप तयार करून देऊ शकशील का? मला त्यात खर्च जोडणे, श्रेणीप्रमाणे (category) एकूण खर्च पाहणे, आणि मासिक अहवाल (monthly report) तयार करणे हे सर्व फीचर्स हवे आहेत, तसेच सर्व फाइल्स `FILE: path` स्वरूपात वेगवेगळ्या द्या."
+    "मिथाइल, मला Python आणि SQLite वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च ट्रॅकर CLI ॲप तयार करून देऊ शकशील का? मला त्यात खर्च जोडणे, श्रेणीप्रमाणे (category) एकूण खर्च पाहणे, आणि मासिक अहवाल (monthly report) तयार करणे हे सर्व फीचर्स हवे आहेत, तसेच सर्व फाइल्स `FILE: path` स्वरूपात वेगवेगळ्या द्या.",
+    "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) தனிப்பட்ட செலவு கண்காணிப்பு CLI (Expense Tracker CLI) செயலியை பல கோப்புகளில் (multi-file `FILE: path` வடிவத்தில்) உருவாக்கித் தர முடியுமா? சேர்க்கவும், பட்டியலிடவும், வகை வாரியாகக் கூட்டவும், மற்றும் JSON வடிவில் ஏற்றுமதி செய்யவும் வசதிகள் இருக்க வேண்டும்."
   ],
-  "last_run_at": "2026-12-17 23:58:26",
+  "last_run_at": "2026-12-18 00:00:22",
   "last_cluster": "detailed_code_gen",
   "last_language": "Tamil",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
-  "last_teacher": "consolidation_only",
-  "last_error": "Render workflow job poll timeout",
-  "total_corpus_samples": 247,
+  "last_prompt": "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) தனிப்பட்ட செலவு கண்காணிப்பு CLI (Expense Tracker CLI) செயலியை பல கோப்புகளில் (multi-file `FILE: path` வடிவத்தில்) உருவாக்கித் தர முடியுமா? சேர்க்கவும், பட்டியலிடவும், வகை வாரியாகக் கூட்டவும், மற்றும் JSON வடிவில் ஏற்றுமதி செய்யவும் வசதிகள் இருக்க வேண்டும்.",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 248,
   "total_clusters": 10,
-  "vocab_size": 11487,
+  "vocab_size": 11502,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
-    "coding_web_dev": 29,
+    "coding_web_dev": 30,
     "identity_memory": 71,
     "image_vision_media": 7,
     "general_dialogue": 70,
@@ -188,11 +189,11 @@
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "numpy",
-    "step": 217,
+    "backend": "pure_python",
+    "step": 218,
     "target_steps": 2000,
-    "progress_pct": 29.87,
-    "total_tokens_trained": 14785,
+    "progress_pct": 30.44,
+    "total_tokens_trained": 14856,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -202,13 +203,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5664,
+    "current_loss": 2.4792,
     "best_loss": 0.7998,
-    "perplexity": 13.02,
+    "perplexity": 11.93,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
-      "coding_web_dev": 29,
+      "coding_web_dev": 30,
       "identity_memory": 47,
       "image_vision_media": 6,
       "general_dialogue": 70,
@@ -222,17 +223,10 @@
       "english": 35,
       "hindi_devanagari": 57,
       "european_latin": 37,
-      "indic_regional": 17,
+      "indic_regional": 18,
       "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 193,
-        "loss": 2.5337,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.29
-      },
       {
         "step": 194,
         "loss": 2.4356,
@@ -400,32 +394,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.87
+      },
+      {
+        "step": 218,
+        "loss": 2.4792,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 30.44
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 247,
+    "current_samples": 248,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 253,
+        "remaining_samples": 252,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2753,
+        "remaining_samples": 2752,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9753,
+        "remaining_samples": 9752,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
