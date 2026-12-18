@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 212,
-  "samples_added": 220,
-  "ai_generated_questions": 161,
+  "cycles_completed": 213,
+  "samples_added": 221,
+  "ai_generated_questions": 162,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -166,21 +166,22 @@
     "मिथाइल, मला Python आणि SQLite वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च ट्रॅकर CLI ॲप तयार करून देऊ शकशील का? मला त्यात खर्च जोडणे, श्रेणीप्रमाणे (category) एकूण खर्च पाहणे, आणि मासिक अहवाल (monthly report) तयार करणे हे सर्व फीचर्स हवे आहेत, तसेच सर्व फाइल्स `FILE: path` स्वरूपात वेगवेगळ्या द्या.",
     "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) தனிப்பட்ட செலவு கண்காணிப்பு CLI (Expense Tracker CLI) செயலியை பல கோப்புகளில் (multi-file `FILE: path` வடிவத்தில்) உருவாக்கித் தர முடியுமா? சேர்க்கவும், பட்டியலிடவும், வகை வாரியாகக் கூட்டவும், மற்றும் JSON வடிவில் ஏற்றுமதி செய்யவும் வசதிகள் இருக்க வேண்டும்.",
     "Methyl, necesito preparar un lote de fotografías de producto para una tienda online y un catálogo en PDF: ¿cómo puedo redimensionarlas, optimizar su peso sin perder demasiada nitidez y convertirlas a formatos adecuados sin que se deformen?",
-    "Methyl, comment puis-je optimiser et redimensionner efficacement un grand dossier d'images (JPG et PNG) pour un site web et des réseaux sociaux sans perdre trop de qualité visuelle ?"
+    "Methyl, comment puis-je optimiser et redimensionner efficacement un grand dossier d'images (JPG et PNG) pour un site web et des réseaux sociaux sans perdre trop de qualité visuelle ?",
+    "মিথাইল, আমার একটি ওয়েবসাইটের ছবির গ্যালারির জন্য হাজারখানেক হাই-রেজোলিউশন JPEG ও PNG ছবি দ্রুত অপ্টিমাইজ, রিসাইজ এবং WebP ফরম্যাটে রূপান্তর করার একটি নির্ভরযোগ্য ওয়েবফ্লো বা Python স্ক্রিপ্ট তৈরি করে দিতে পারবে?"
   ],
-  "last_run_at": "2026-12-18 00:16:40",
+  "last_run_at": "2026-12-18 00:21:23",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, comment puis-je optimiser et redimensionner efficacement un grand dossier d'images (JPG et PNG) pour un site web et des réseaux sociaux sans perdre trop de qualité visuelle ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমার একটি ওয়েবসাইটের ছবির গ্যালারির জন্য হাজারখানেক হাই-রেজোলিউশন JPEG ও PNG ছবি দ্রুত অপ্টিমাইজ, রিসাইজ এবং WebP ফরম্যাটে রূপান্তর করার একটি নির্ভরযোগ্য ওয়েবফ্লো বা Python স্ক্রিপ্ট তৈরি করে দিতে পারবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 255,
+  "total_corpus_samples": 256,
   "total_clusters": 10,
-  "vocab_size": 11591,
+  "vocab_size": 11634,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
-    "coding_web_dev": 31,
+    "coding_web_dev": 32,
     "identity_memory": 73,
     "image_vision_media": 7,
     "general_dialogue": 70,
@@ -192,10 +193,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 220,
+    "step": 221,
     "target_steps": 2000,
-    "progress_pct": 31.01,
-    "total_tokens_trained": 14998,
+    "progress_pct": 30.22,
+    "total_tokens_trained": 15069,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -205,13 +206,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3988,
+    "current_loss": 2.5304,
     "best_loss": 0.7998,
-    "perplexity": 11.01,
+    "perplexity": 12.56,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
-      "coding_web_dev": 30,
+      "coding_web_dev": 31,
       "identity_memory": 48,
       "image_vision_media": 6,
       "general_dialogue": 70,
@@ -223,19 +224,12 @@
     "languages_trained": {
       "hinglish": 57,
       "english": 35,
-      "hindi_devanagari": 57,
+      "hindi_devanagari": 58,
       "european_latin": 39,
       "indic_regional": 18,
       "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 196,
-        "loss": 2.3012,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 30.83
-      },
       {
         "step": 197,
         "loss": 2.6405,
@@ -403,32 +397,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 31.01
+      },
+      {
+        "step": 221,
+        "loss": 2.5304,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.22
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 255,
+    "current_samples": 256,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 245,
+        "remaining_samples": 244,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2745,
+        "remaining_samples": 2744,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9745,
+        "remaining_samples": 9744,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
