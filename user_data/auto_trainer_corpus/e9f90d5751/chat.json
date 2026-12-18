@@ -1,0 +1,23 @@
+{
+  "chat_id": "e9f90d5751",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=stud",
+  "created_at": "2026-12-18 11:08:43",
+  "updated_at": "2026-12-18 11:10:35",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=study_exam_qa). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: 1st sem web development exam ke important questions batao",
+      "timestamp": "2026-12-18 11:10:35",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "1st semester web development exams usually test core concepts of HTML, CSS, basic JavaScript, how the web works, and simple page structure.\n\nHere are the most important exam questions and topics you should prepare:\n\n### How the Web Works and HTML Basics\n\n- Difference between frontend and backend development.\n\n- How a browser renders a webpage (DNS, HTTP/HTTPS, request-response cycle).\n\n- Core HTML tags and structure: DOCTYPE, html, head, body, headings, paragraphs, links, images, lists, and tables.\n\n- Semantic HTML tags (header, nav, main, section, article, footer) and why they matter for accessibility and SEO.\n\n- HTML forms and input types (text, password, email, radio, checkbox, submit, label, form attributes like action and method).\n\n### CSS Fundamentals and Layout\n\n- Ways to apply CSS: inline, internal, and external stylesheets (and priority or specificity).\n\n- CSS selectors: element, class, ID, descendant, and pseudo-classes like hover.\n\n- The CSS Box Model: content, padding, border, and margin (plus box-sizing: border-box).\n\n- Positioning and layout: static, relative, absolute, fixed, sticky, Flexbox, and CSS Grid.\n\n- Responsive design basics: media queries, relative units (%, em, rem, vw, vh), and viewport meta tag.\n\n### Basic JavaScript and DOM\n\n- Variables and data types: var, let, const; primitive vs. non-primitive types.\n\n- Operators, conditionals (if-else, switch), and loops (for, while, for-of).\n\n- Functions: normal functions, parameters/return values, and arrow functions.\n\n- Arrays and objects: basic methods and accessing properties.\n\n- DOM manipulation and events: getElementById, querySelector, innerText/innerHTML, and addEventListener (click, submit, input).\n\n### Common Short and Practical Questions\n\n- Difference between id and class in HTML/CSS.\n\n- Difference between block-level and inline elements (and inline-block).\n\n- Difference between margin and padding.\n\n- Difference between == and === in JavaScript.\n\n- Practical questions: build a registration or login form, a navigation bar with Flexbox, or a simple button click counter or form validator in JavaScript.\n\nQuick study tip: practice writing small HTML, CSS, and JS snippets on paper or in a basic editor without autocomplete, because exams often ask you to predict output or spot syntax errors.",
+      "timestamp": "2026-12-18 11:10:35",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
