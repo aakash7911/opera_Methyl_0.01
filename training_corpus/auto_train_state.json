@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 286,
-  "samples_added": 287,
-  "ai_generated_questions": 228,
+  "cycles_completed": 287,
+  "samples_added": 288,
+  "ai_generated_questions": 229,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -233,24 +233,25 @@
     "Methyl, el mes que viene empiezo mi primer trabajo remoto como desarrollador de software con un equipo en Ciudad de México y Madrid, y quiero organizar mi rutina diaria, mis notas técnicas y el seguimiento de tareas sin perderme entre zonas horarias. ¿Cómo me recomiendas estructurarlo?",
     "Methyl, le mois prochain je commence mon tout premier stage en développement web et j'aimerais structurer mon organisation pour progresser vite sans m'épuiser. Comment tu me conseilles de m'y prendre ?",
     "মিথাইল, আগামী মাস থেকে আমার প্রথম ফুল-টাইম রিমোট সফটওয়্যার ইঞ্জিনিয়ারের চাকরি শুরু হচ্ছে। আমি ইংরেজিতে ডকুমেন্টেশন দ্রুত পড়তে চাই, কাজের ফাঁকে কোডিং প্র্যাকটিস ধরে রাখতে চাই আর মিটিংগুলোর ওয়ার্কফ্লো গুছিয়ে নিতে চাই। একটা বাস্তবসম্মত রুটিন আর কাজের ধরন সাজিয়ে দিতে পারবে?",
-    "मिथाइल, मला माझा मराठी, हिंदी आणि इंग्रजीचा सराव एकाच वेळी करायचा आहे—जसे की मी एकाच संभाषणात किंवा नोट्समध्ये तीनही भाषा नैसर्गिकरीत्या वापरू शकेन. यासाठी मी रोजची कोणती प्रॅक्टिस रूटीन ठेवू शकतो आणि तू मला त्यात कशी मदत करू शकतोस?"
+    "मिथाइल, मला माझा मराठी, हिंदी आणि इंग्रजीचा सराव एकाच वेळी करायचा आहे—जसे की मी एकाच संभाषणात किंवा नोट्समध्ये तीनही भाषा नैसर्गिकरीत्या वापरू शकेन. यासाठी मी रोजची कोणती प्रॅक्टिस रूटीन ठेवू शकतो आणि तू मला त्यात कशी मदत करू शकतोस?",
+    "மெத்தில், அடுத்த வாரம் என் அலுவலகத்தில் பெங்களூரு, மும்பை மற்றும் அமெரிக்காவிலிருந்து வரும் சக ஊழியர்களுடன் ஒரு முக்கியமான கூட்டம் நடக்கிறது. தமிழ், இந்தி, ஹிங்லிஷ் மற்றும் ஆங்கிலம் கலந்த சூழலில் எப்படி இயல்பாகவும் தெளிவாகவும் உரையாடுவது, மேலும் கூட்டக் குறிப்புகளையும் செயல்திட்டங்களையும் எவ்வாறு சுலபமாக ஒழுங்கமைப்பது என்பதற்கு உதவி செய்வாயா?"
   ],
-  "last_run_at": "2026-12-18 08:17:31",
+  "last_run_at": "2026-12-18 08:24:52",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मिथाइल, मला माझा मराठी, हिंदी आणि इंग्रजीचा सराव एकाच वेळी करायचा आहे—जसे की मी एकाच संभाषणात किंवा नोट्समध्ये तीनही भाषा नैसर्गिकरीत्या वापरू शकेन. यासाठी मी रोजची कोणती प्रॅक्टिस रूटीन ठेवू शकतो आणि तू मला त्यात कशी मदत करू शकतोस?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், அடுத்த வாரம் என் அலுவலகத்தில் பெங்களூரு, மும்பை மற்றும் அமெரிக்காவிலிருந்து வரும் சக ஊழியர்களுடன் ஒரு முக்கியமான கூட்டம் நடக்கிறது. தமிழ், இந்தி, ஹிங்லிஷ் மற்றும் ஆங்கிலம் கலந்த சூழலில் எப்படி இயல்பாகவும் தெளிவாகவும் உரையாடுவது, மேலும் கூட்டக் குறிப்புகளையும் செயல்திட்டங்களையும் எவ்வாறு சுலபமாக ஒழுங்கமைப்பது என்பதற்கு உதவி செய்வாயா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 328,
+  "total_corpus_samples": 329,
   "total_clusters": 10,
-  "vocab_size": 14334,
+  "vocab_size": 14417,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
     "identity_memory": 102,
     "image_vision_media": 9,
-    "general_dialogue": 99,
+    "general_dialogue": 100,
     "phone_automation": 8,
     "study_exam_qa": 8,
     "detailed_code_gen": 12,
@@ -259,10 +260,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 287,
+    "step": 288,
     "target_steps": 2000,
-    "progress_pct": 32.46,
-    "total_tokens_trained": 19755,
+    "progress_pct": 33.42,
+    "total_tokens_trained": 19826,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -272,16 +273,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5155,
+    "current_loss": 2.3658,
     "best_loss": 0.7998,
-    "perplexity": 12.37,
+    "perplexity": 10.65,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
       "identity_memory": 73,
       "image_vision_media": 8,
-      "general_dialogue": 99,
+      "general_dialogue": 100,
       "phone_automation": 8,
       "study_exam_qa": 8,
       "detailed_code_gen": 5,
@@ -292,17 +293,10 @@
       "english": 43,
       "hindi_devanagari": 79,
       "european_latin": 54,
-      "indic_regional": 25,
+      "indic_regional": 26,
       "cjk_japanese": 21
     },
     "loss_history": [
-      {
-        "step": 263,
-        "loss": 2.5351,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.56
-      },
       {
         "step": 264,
         "loss": 2.7733,
@@ -470,32 +464,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 32.46
+      },
+      {
+        "step": 288,
+        "loss": 2.3658,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 33.42
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 328,
+    "current_samples": 329,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 172,
-        "estimated_days_left": 1.0,
+        "remaining_samples": 171,
+        "estimated_days_left": 0.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2672,
+        "remaining_samples": 2671,
         "estimated_days_left": 14.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9672,
+        "remaining_samples": 9671,
         "estimated_days_left": 53.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
