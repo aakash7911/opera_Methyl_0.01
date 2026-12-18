@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 122,
-  "samples_added": 148,
-  "ai_generated_questions": 89,
+  "cycles_completed": 125,
+  "samples_added": 149,
+  "ai_generated_questions": 91,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -94,21 +94,22 @@
     "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य मल्टी-फ़ाइल टास्क मैनेजर CLI टूल लिखकर दो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा JSON फ़ाइल स्टोरेज के साथ हो। `FILE: path` फ़ॉर्मेट और कोड ब्लॉक्स का स्पष्ट उपयोग करना।",
     "Methyl, can you write a complete, detailed, and runnable Python program using only the standard library that implements an asynchronous background job queue backed by SQLite with exponential backoff retries, concurrency limits, graceful shutdown, and a simple CLI/demo runner?",
     "Methyl, ¿puedes escribir un programa completo, detallado y ejecutable en Python con varios archivos usando solo la biblioteca estándar para gestionar tareas desde la terminal con prioridades, fechas límite, filtros y persistencia en JSON? Incluye `FILE: ruta` y bloques de código.",
-    "Methyl, peux-tu me fournir un programme Python complet, détaillé et exécutable en ligne de commande pour gérer un suivi d'habitudes quotidiennes avec persistance JSON et tests unitaires ? Organise-le en plusieurs fichiers avec `FILE: chemin` et des blocs de code."
+    "Methyl, peux-tu me fournir un programme Python complet, détaillé et exécutable en ligne de commande pour gérer un suivi d'habitudes quotidiennes avec persistance JSON et tests unitaires ? Organise-le en plusieurs fichiers avec `FILE: chemin` et des blocs de code.",
+    "மெத்தில், SQLite மற்றும் Python நிலையான நூலகங்களைப் பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் உடனே இயக்கக்கூடிய பல-கோப்பு (multi-file) பணி மேலாண்மை (Task Manager) செயலியை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்து முழுமையான குறியீட்டைத் தாருங்கள்."
   ],
-  "last_run_at": "2026-12-18 23:24:24",
+  "last_run_at": "2026-12-18 23:48:20",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu me fournir un programme Python complet, détaillé et exécutable en ligne de commande pour gérer un suivi d'habitudes quotidiennes avec persistance JSON et tests unitaires ? Organise-le en plusieurs fichiers avec `FILE: chemin` et des blocs de code.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், SQLite மற்றும் Python நிலையான நூலகங்களைப் பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் உடனே இயக்கக்கூடிய பல-கோப்பு (multi-file) பணி மேலாண்மை (Task Manager) செயலியை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்து முழுமையான குறியீட்டைத் தாருங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 167,
+  "total_corpus_samples": 168,
   "total_clusters": 10,
-  "vocab_size": 6957,
+  "vocab_size": 6979,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
-    "coding_web_dev": 28,
+    "coding_web_dev": 29,
     "identity_memory": 37,
     "image_vision_media": 5,
     "general_dialogue": 38,
@@ -120,10 +121,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 148,
+    "step": 149,
     "target_steps": 2000,
-    "progress_pct": 28.75,
-    "total_tokens_trained": 9886,
+    "progress_pct": 29.07,
+    "total_tokens_trained": 9957,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -133,13 +134,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.386,
+    "current_loss": 2.3394,
     "best_loss": 0.8317,
-    "perplexity": 10.87,
+    "perplexity": 10.38,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
-      "coding_web_dev": 28,
+      "coding_web_dev": 29,
       "identity_memory": 21,
       "image_vision_media": 4,
       "general_dialogue": 38,
@@ -154,16 +155,9 @@
       "hindi_devanagari": 36,
       "european_latin": 21,
       "cjk_japanese": 6,
-      "indic_regional": 8
+      "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 124,
-        "loss": 2.2421,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 28.86
-      },
       {
         "step": 125,
         "loss": 2.3278,
@@ -331,32 +325,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 28.75
+      },
+      {
+        "step": 149,
+        "loss": 2.3394,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.07
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 167,
+    "current_samples": 168,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 333,
-        "estimated_days_left": 1.9,
+        "remaining_samples": 332,
+        "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2833,
+        "remaining_samples": 2832,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9833,
+        "remaining_samples": 9832,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
