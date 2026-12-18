@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 283,
-  "samples_added": 284,
-  "ai_generated_questions": 225,
+  "cycles_completed": 284,
+  "samples_added": 285,
+  "ai_generated_questions": 226,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -230,22 +230,23 @@
     "Methyl, agle mahine se meri pehli full-time remote software engineering job shuru ho rahi hai aur mujhe English mein daily standups, code reviews aur client calls handle karne hain. Saath hi mujhe apna home office setup aur daily routine bhi smooth rakhna hai, toh ek practical guide de sakte ho?",
     "मिथाइल, अगले हफ्ते से मेरा एक अंतरराष्ट्रीय क्लाइंट के साथ नया प्रोजेक्ट शुरू हो रहा है, जिसमें मुझे हिंदी, हिंग्लिश और अंग्रेजी तीनों में मीटिंग्स और ईमेल संभालने पड़ेंगे, साथ ही थोड़ा ऑटोमेशन और कोडिंग भी करनी है—मैं इसकी तैयारी कैसे करूँ?",
     "Methyl, I'm hosting a casual potluck dinner for friends from different countries next weekend and want a few crowd-pleasing dishes that bridge Indian, Western, and East Asian flavors without requiring me to spend all afternoon in the kitchen. Can you give me a balanced menu and prep plan?",
-    "Methyl, el mes que viene empiezo mi primer trabajo remoto como desarrollador de software con un equipo en Ciudad de México y Madrid, y quiero organizar mi rutina diaria, mis notas técnicas y el seguimiento de tareas sin perderme entre zonas horarias. ¿Cómo me recomiendas estructurarlo?"
+    "Methyl, el mes que viene empiezo mi primer trabajo remoto como desarrollador de software con un equipo en Ciudad de México y Madrid, y quiero organizar mi rutina diaria, mis notas técnicas y el seguimiento de tareas sin perderme entre zonas horarias. ¿Cómo me recomiendas estructurarlo?",
+    "Methyl, le mois prochain je commence mon tout premier stage en développement web et j'aimerais structurer mon organisation pour progresser vite sans m'épuiser. Comment tu me conseilles de m'y prendre ?"
   ],
-  "last_run_at": "2026-12-18 07:54:28",
+  "last_run_at": "2026-12-18 08:03:18",
   "last_cluster": "multilingual_all",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, el mes que viene empiezo mi primer trabajo remoto como desarrollador de software con un equipo en Ciudad de México y Madrid, y quiero organizar mi rutina diaria, mis notas técnicas y el seguimiento de tareas sin perderme entre zonas horarias. ¿Cómo me recomiendas estructurarlo?",
+  "last_language": "French",
+  "last_prompt": "Methyl, le mois prochain je commence mon tout premier stage en développement web et j'aimerais structurer mon organisation pour progresser vite sans m'épuiser. Comment tu me conseilles de m'y prendre ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 325,
+  "total_corpus_samples": 326,
   "total_clusters": 10,
-  "vocab_size": 14176,
+  "vocab_size": 14223,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
-    "identity_memory": 101,
+    "identity_memory": 102,
     "image_vision_media": 9,
     "general_dialogue": 97,
     "phone_automation": 8,
@@ -256,10 +257,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 284,
+    "step": 285,
     "target_steps": 2000,
-    "progress_pct": 30.42,
-    "total_tokens_trained": 19542,
+    "progress_pct": 30.47,
+    "total_tokens_trained": 19613,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -269,14 +270,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.8301,
+    "current_loss": 2.8273,
     "best_loss": 0.7998,
-    "perplexity": 16.95,
+    "perplexity": 16.9,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
-      "identity_memory": 72,
+      "identity_memory": 73,
       "image_vision_media": 8,
       "general_dialogue": 97,
       "phone_automation": 8,
@@ -288,18 +289,11 @@
       "hinglish": 65,
       "english": 43,
       "hindi_devanagari": 77,
-      "european_latin": 53,
+      "european_latin": 54,
       "indic_regional": 25,
       "cjk_japanese": 21
     },
     "loss_history": [
-      {
-        "step": 260,
-        "loss": 2.5196,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 31.56
-      },
       {
         "step": 261,
         "loss": 2.7825,
@@ -467,33 +461,40 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 30.42
+      },
+      {
+        "step": 285,
+        "loss": 2.8273,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 30.47
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 325,
+    "current_samples": 326,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 175,
+        "remaining_samples": 174,
         "estimated_days_left": 1.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2675,
+        "remaining_samples": 2674,
         "estimated_days_left": 14.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9675,
-        "estimated_days_left": 53.8,
+        "remaining_samples": 9674,
+        "estimated_days_left": 53.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
