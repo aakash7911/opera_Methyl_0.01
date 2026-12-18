@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 228,
-  "samples_added": 236,
-  "ai_generated_questions": 177,
+  "cycles_completed": 229,
+  "samples_added": 237,
+  "ai_generated_questions": 178,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -182,22 +182,23 @@
     "メチル、先日の京都旅行で撮った約400枚の風景や寺院の写真があるんだけど、手ブレ補正や露出の調整、それにSNS投稿用に縦長や正方形へトリミングする作業を効率よく進めたいんだよね。どんな手順やツールを組み合わせるのがいいかな？",
     "Methyl, maine apni wedding photography client ke liye outdoor golden hour mein lagbhag 300 photos click ki hain, lekin kuch mein harsh sunlight aur thoda motion blur aa gaya hai. Inhe batch mein clean aur color-consistent kaise banaun?",
     "मिथाइल, मेरे छोटे से होम-बेक्ड केक और कुकीज़ के बिज़नेस के लिए लगभग 150 फ़ोटो ली गई हैं, लेकिन कई फ़ोटो में पीली लाइटिंग और कम शार्पनेस की समस्या है; क्या आप इन्हें व्यवस्थित करने, रंग व शार्पनेस सुधारने और इंस्टाग्राम व कैटलॉग के हिसाब से अलग-अलग साइज़ में तैयार करने का एक व्यावहारिक तरीका बता सकते हैं?",
-    "Methyl, I have about 150 photos from a family camping trip in the Pacific Northwest, and many of them are underexposed around the campfire or have harsh midday shadows under the trees. Can you help me plan a clean editing workflow and decide which shots to print for a photo album?"
+    "Methyl, I have about 150 photos from a family camping trip in the Pacific Northwest, and many of them are underexposed around the campfire or have harsh midday shadows under the trees. Can you help me plan a clean editing workflow and decide which shots to print for a photo album?",
+    "Methyl, acabo de tomar unas 180 fotos de piezas de cerámica artesanal bajo luz natural irregular y necesito organizarlas, corregir el balance de blancos, recortarlas en formato cuadrado para mi tienda online y exportar versiones ligeras sin perder nitidez. ¿Cómo me recomiendas estructurar el flujo de trabajo?"
   ],
-  "last_run_at": "2026-12-18 02:11:35",
+  "last_run_at": "2026-12-18 02:18:42",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, I have about 150 photos from a family camping trip in the Pacific Northwest, and many of them are underexposed around the campfire or have harsh midday shadows under the trees. Can you help me plan a clean editing workflow and decide which shots to print for a photo album?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, acabo de tomar unas 180 fotos de piezas de cerámica artesanal bajo luz natural irregular y necesito organizarlas, corregir el balance de blancos, recortarlas en formato cuadrado para mi tienda online y exportar versiones ligeras sin perder nitidez. ¿Cómo me recomiendas estructurar el flujo de trabajo?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 272,
+  "total_corpus_samples": 273,
   "total_clusters": 10,
-  "vocab_size": 12169,
+  "vocab_size": 12210,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
     "coding_web_dev": 36,
-    "identity_memory": 78,
+    "identity_memory": 79,
     "image_vision_media": 7,
     "general_dialogue": 75,
     "phone_automation": 8,
@@ -208,10 +209,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 236,
+    "step": 237,
     "target_steps": 2000,
-    "progress_pct": 30.0,
-    "total_tokens_trained": 16134,
+    "progress_pct": 29.68,
+    "total_tokens_trained": 16205,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -221,14 +222,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6455,
+    "current_loss": 2.7028,
     "best_loss": 0.7998,
-    "perplexity": 14.09,
+    "perplexity": 14.92,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 35,
-      "identity_memory": 53,
+      "identity_memory": 54,
       "image_vision_media": 6,
       "general_dialogue": 75,
       "phone_automation": 8,
@@ -240,18 +241,11 @@
       "hinglish": 59,
       "english": 37,
       "hindi_devanagari": 63,
-      "european_latin": 41,
+      "european_latin": 42,
       "indic_regional": 20,
       "cjk_japanese": 16
     },
     "loss_history": [
-      {
-        "step": 212,
-        "loss": 2.6897,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.95
-      },
       {
         "step": 213,
         "loss": 2.6528,
@@ -419,32 +413,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 30.0
+      },
+      {
+        "step": 237,
+        "loss": 2.7028,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.68
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 272,
+    "current_samples": 273,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 228,
+        "remaining_samples": 227,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2728,
+        "remaining_samples": 2727,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9728,
+        "remaining_samples": 9727,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
