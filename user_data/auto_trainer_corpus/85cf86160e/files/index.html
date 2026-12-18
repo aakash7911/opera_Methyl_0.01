@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Mehta — Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="brand">Aarav.dev</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Frontend Developer & UI Engineer</p>
+          <h1>Fast, clean, and responsive web experiences.</h1>
+          <p class="lead">
+            I build accessible interfaces, interactive web apps, and modern design systems that work smoothly across mobile and desktop screens.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span>Available for freelance & full-time roles</span>
+          </div>
+          <dl class="stats-grid">
+            <div>
+              <dt>Experience</dt>
+              <dd>4+ Years</dd>
+            </div>
+            <div>
+              <dt>Shipped Apps</dt>
+              <dd>28+</dd>
+            </div>
+            <div>
+              <dt>Lighthouse Score</dt>
+              <dd>98/100</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-text">
+          I focus on turning complex product ideas into clear, responsive interfaces. My workflow prioritizes semantic HTML, maintainable CSS architecture, and snappy JavaScript interactions without unnecessary bloat.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="cards-grid">
+          <article class="card">
+            <p class="card-tag">Web App</p>
+            <h3>TaskFlow Board</h3>
+            <p>Kanban workflow board with drag-and-drop columns, keyboard shortcuts, and local persistence.</p>
+            <ul class="tags">
+              <li>HTML5</li>
+              <li>CSS Grid</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="card-tag">Design System</p>
+            <h3>Pulse UI Kit</h3>
+            <p>Responsive component library with accessible modals, tabs, and adaptive spacing tokens.</p>
+            <ul class="tags">
+              <li>CSS Variables</li>
+              <li>ARIA</li>
+              <li>Responsive</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="card-tag">Analytics</p>
+            <h3>MetricPulse</h3>
+            <p>Lightweight performance dashboard displaying real-time latency, uptime, and error trends.</p>
+            <ul class="tags">
+              <li>REST API</li>
+              <li>Flexbox</li>
+              <li>ES Modules</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title">Core Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Markup & Styling</h3>
+            <p>Semantic HTML5, CSS Custom Properties, Flexbox, CSS Grid, Fluid Typography, Responsive Media Queries</p>
+          </div>
+          <div class="skill-box">
+            <h3>JavaScript</h3>
+            <p>Modern ES6+, DOM Manipulation, Event Delegation, Fetch API, State Management, Web Accessibility</p>
+          </div>
+          <div class="skill-box">
+            <h3>Performance & UX</h3>
+            <p>Core Web Vitals optimization, clean layout hierarchy, mobile-first breakpoints, smooth micro-interactions</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-wrapper">
+        <div>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-text">
+            Have a project in mind or need help polishing a web product? Send a message below.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>© <span id="year"></span> Aarav Mehta. All rights reserved.</p>
+      <a href="#hero">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
