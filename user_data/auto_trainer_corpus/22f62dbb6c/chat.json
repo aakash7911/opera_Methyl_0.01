@@ -1,0 +1,23 @@
+{
+  "chat_id": "22f62dbb6c",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-17 23:55:53",
+  "updated_at": "2026-12-18 00:01:43",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Tamil for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: [\u092e\u093f\u0925\u093e\u0907\u0932, \u092e\u0941\u091d\u0947 Python \u0914\u0930 FastAPI \u0915\u093e \u0909\u092a\u092f\u094b\u0917 \u0915\u0930\u0915\u0947 \u090f\u0915 \u092a\u0942\u0930\u093e \u0914\u0930 \u091a\u0932\u0928\u0947; Methyl, can you build a complete, runnable Python CLI and SQ; Methyl, \u00bfpuedes crear una API REST completa, detallada y eje; Methyl, peux-tu cr\u00e9er un outil en ligne de commande (CLI) co; \u09ae\u09bf\u09a5\u09be\u0987\u09b2, \u0986\u09ae\u09be\u0995\u09c7 Node.js, Express \u098f\u09ac\u0982 SQLite \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c7 \u098f\u0995\u099f\u09bf \u09b8; \u092e\u093f\u0925\u093e\u0907\u0932, \u092e\u0932\u093e Python \u0906\u0923\u093f SQLite \u0935\u093e\u092a\u0930\u0942\u0928 \u090f\u0915 \u092a\u0942\u0930\u094d\u0923, \u0924\u092a\u0936\u0940\u0932\u0935\u093e\u0930 \u0906\u0923\u093f ]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-18 00:01:43",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question mujhe python mein ek complete aur daily task aur runnable multi file cli habit tracker",
+      "timestamp": "2026-12-18 00:01:43",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
