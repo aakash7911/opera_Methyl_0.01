@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 119,
-  "samples_added": 145,
-  "ai_generated_questions": 86,
+  "cycles_completed": 120,
+  "samples_added": 146,
+  "ai_generated_questions": 87,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -91,21 +91,22 @@
     "Methyl, ¿puedes investigar qué diferencia realmente a HTTP/3 de HTTP/2 en el rendimiento web y cuándo conviene activarlo en un sitio o API?",
     "Methyl, peux-tu m'écrire un programme Python complet, détaillé et exécutable en plusieurs fichiers pour gérer un suivi d'habitudes quotidiennes avec persistance SQLite, calcul de série (streak) et statistiques en ligne de commande ? Utilise le format `FILE: chemin` suivi de blocs de code.",
     "मेथिल, मला Python मध्ये SQLite वापरून एक पूर्ण, सविस्तर आणि थेट चालणारा (runnable) खर्च व्यवस्थापन CLI प्रोग्राम (Expense Tracker) हवा आहे. त्यामध्ये अनेक फाइल्स (`FILE: path` सह), इनपुट व्हॅलिडेशन, श्रेणीनिहाय एकूण खर्च गणना, मासिक अहवाल आणि युनिट टेस्ट्स असतील तर उत्तम होईल. पूर्ण कोड देशील का?",
-    "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य मल्टी-फ़ाइल टास्क मैनेजर CLI टूल लिखकर दो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा JSON फ़ाइल स्टोरेज के साथ हो। `FILE: path` फ़ॉर्मेट और कोड ब्लॉक्स का स्पष्ट उपयोग करना।"
+    "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य मल्टी-फ़ाइल टास्क मैनेजर CLI टूल लिखकर दो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा JSON फ़ाइल स्टोरेज के साथ हो। `FILE: path` फ़ॉर्मेट और कोड ब्लॉक्स का स्पष्ट उपयोग करना।",
+    "Methyl, can you write a complete, detailed, and runnable Python program using only the standard library that implements an asynchronous background job queue backed by SQLite with exponential backoff retries, concurrency limits, graceful shutdown, and a simple CLI/demo runner?"
   ],
-  "last_run_at": "2026-12-18 22:58:38",
+  "last_run_at": "2026-12-18 23:07:17",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य मल्टी-फ़ाइल टास्क मैनेजर CLI टूल लिखकर दो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा JSON फ़ाइल स्टोरेज के साथ हो। `FILE: path` फ़ॉर्मेट और कोड ब्लॉक्स का स्पष्ट उपयोग करना।",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you write a complete, detailed, and runnable Python program using only the standard library that implements an asynchronous background job queue backed by SQLite with exponential backoff retries, concurrency limits, graceful shutdown, and a simple CLI/demo runner?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 164,
+  "total_corpus_samples": 165,
   "total_clusters": 10,
-  "vocab_size": 6902,
+  "vocab_size": 6939,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
-    "coding_web_dev": 25,
+    "coding_web_dev": 26,
     "identity_memory": 37,
     "image_vision_media": 5,
     "general_dialogue": 38,
@@ -117,10 +118,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 145,
+    "step": 146,
     "target_steps": 2000,
-    "progress_pct": 28.63,
-    "total_tokens_trained": 9673,
+    "progress_pct": 28.19,
+    "total_tokens_trained": 9744,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -130,13 +131,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3894,
+    "current_loss": 2.4648,
     "best_loss": 0.8317,
-    "perplexity": 10.91,
+    "perplexity": 11.76,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
-      "coding_web_dev": 25,
+      "coding_web_dev": 26,
       "identity_memory": 21,
       "image_vision_media": 4,
       "general_dialogue": 38,
@@ -147,20 +148,13 @@
     },
     "languages_trained": {
       "hinglish": 47,
-      "english": 29,
+      "english": 30,
       "hindi_devanagari": 36,
       "european_latin": 19,
       "cjk_japanese": 6,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 121,
-        "loss": 2.1864,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.11
-      },
       {
         "step": 122,
         "loss": 2.2427,
@@ -328,32 +322,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.63
+      },
+      {
+        "step": 146,
+        "loss": 2.4648,
+        "cluster": "coding_web_dev",
+        "language": "english",
+        "progress_pct": 28.19
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 164,
+    "current_samples": 165,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 336,
+        "remaining_samples": 335,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2836,
+        "remaining_samples": 2835,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9836,
+        "remaining_samples": 9835,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
