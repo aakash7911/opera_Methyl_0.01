@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 74,
-  "samples_added": 108,
-  "ai_generated_questions": 47,
+  "cycles_completed": 75,
+  "samples_added": 109,
+  "ai_generated_questions": 48,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -54,22 +54,23 @@
     "மெத்தில், என் ஆன்லைன் கைவினைப் பொருட்கள் கடைக்கு (online craft store) வாடிக்கையாளர்கள் பதிவேற்றும் தயாரிப்புப் படங்களின் அளவைக் குறைக்கவும் (compress), அவற்றை WebP வடிவத்திற்கு மாற்றவும், மற்றும் தேவையற்ற பின்னணியை நீக்கவும் ஒரு பைதான் (Python) ஸ்கிரிப்ட் எழுத முடியுமா?",
     "メチル、フリマアプリに出品するヴィンテージカメラの写真を撮るのですが、レンズの曇りやカビ、ボディの傷が buyers に伝わりやすい撮り方や照明の工夫を教えてください。",
     "Methyl, main ek small café chalata hoon aur Instagram reels ke liye coffee, pastries aur table lighting ke videos shoot karta hoon, par indoor lighting mein food colors dull aate hain aur camera shake bhi dikhta hai—is setup ko improve karne ke liye practical tips batao.",
-    "मेथिल, मैं अपने घर की छत पर लगे पौधों की पत्तियों पर पड़ने वाले पीले धब्बों और कीड़ों की पहचान फ़ोन के कैमरे से करना चाहता हूँ ताकि सही समय पर जैविक उपचार कर सकूँ। कैमरे से सही फ़ोटो लेने और बीमारी पहचानने का सबसे अच्छा तरीका क्या है?"
+    "मेथिल, मैं अपने घर की छत पर लगे पौधों की पत्तियों पर पड़ने वाले पीले धब्बों और कीड़ों की पहचान फ़ोन के कैमरे से करना चाहता हूँ ताकि सही समय पर जैविक उपचार कर सकूँ। कैमरे से सही फ़ोटो लेने और बीमारी पहचानने का सबसे अच्छा तरीका क्या है?",
+    "Methyl, I'm cataloging a box of old handwritten family recipes from the 1960s on faded index cards—some have grease stains and faint ink. How can I photograph and process them so they stay legible and organized?"
   ],
-  "last_run_at": "2026-12-18 17:56:44",
+  "last_run_at": "2026-12-18 18:03:15",
   "last_cluster": "image_vision_media",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अपने घर की छत पर लगे पौधों की पत्तियों पर पड़ने वाले पीले धब्बों और कीड़ों की पहचान फ़ोन के कैमरे से करना चाहता हूँ ताकि सही समय पर जैविक उपचार कर सकूँ। कैमरे से सही फ़ोटो लेने और बीमारी पहचानने का सबसे अच्छा तरीका क्या है?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm cataloging a box of old handwritten family recipes from the 1960s on faded index cards—some have grease stains and faint ink. How can I photograph and process them so they stay legible and organized?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 122,
+  "total_corpus_samples": 123,
   "total_clusters": 10,
-  "vocab_size": 4625,
+  "vocab_size": 4691,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 23,
+    "identity_memory": 24,
     "image_vision_media": 4,
     "general_dialogue": 18,
     "phone_automation": 8,
@@ -80,10 +81,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 108,
+    "step": 109,
     "target_steps": 2000,
-    "progress_pct": 28.98,
-    "total_tokens_trained": 7046,
+    "progress_pct": 28.36,
+    "total_tokens_trained": 7117,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -93,14 +94,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1379,
+    "current_loss": 2.2433,
     "best_loss": 0.8317,
-    "perplexity": 8.48,
+    "perplexity": 9.42,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 11,
+      "identity_memory": 12,
       "image_vision_media": 4,
       "general_dialogue": 18,
       "phone_automation": 8,
@@ -110,20 +111,13 @@
     },
     "languages_trained": {
       "hinglish": 44,
-      "english": 25,
+      "english": 26,
       "hindi_devanagari": 22,
       "european_latin": 11,
       "cjk_japanese": 2,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 84,
-        "loss": 1.7436,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 30.65
-      },
       {
         "step": 85,
         "loss": 2.0021,
@@ -291,32 +285,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.98
+      },
+      {
+        "step": 109,
+        "loss": 2.2433,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 28.36
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 122,
+    "current_samples": 123,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 378,
+        "remaining_samples": 377,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2878,
+        "remaining_samples": 2877,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9878,
+        "remaining_samples": 9877,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
