@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 277,
-  "samples_added": 278,
-  "ai_generated_questions": 219,
+  "cycles_completed": 278,
+  "samples_added": 279,
+  "ai_generated_questions": 220,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -224,24 +224,25 @@
     "Methyl, I'm hosting a small family dinner tomorrow night with both English-speaking friends and relatives who are much more comfortable in Hindi and Hinglish. Can you help me plan a crowd-pleasing menu, write a polite invitation message in both English and Hinglish, and give me a quick prep checklist so I don't get overwhelmed?",
     "Methyl, mañana empiezo un trabajo remoto desde casa y quiero organizar bien mi escritorio y mis horarios para no quemarme la primera semana. ¿Cómo me recomiendas estructurar el día y qué hábitos conviene fijar desde el inicio?",
     "Methyl, j'organise un petit dîner entre amis samedi soir et j'ai un budget serré, mais je veux servir un repas maison vraiment réussi. Peux-tu me proposer un menu complet de saison, une liste de courses organisée par rayon et un planning de préparation pour ne pas passer toute la soirée en cuisine ?",
-    "मिथाइल, मला उद्या सकाळी पुण्याहून मुंबईला महत्त्वाच्या मीटिंगसाठी जायचे आहे. ट्रेन, बस आणि स्वतःच्या कारने जाण्याचे पर्याय आहेत; मी वेळेवर आणि कमी ताणाशिवाय कसे पोहोचू? शिवाय प्रवासात मी ईमेल्स आणि प्रेझेंटेशनची तयारी कशी करू शकेन?"
+    "मिथाइल, मला उद्या सकाळी पुण्याहून मुंबईला महत्त्वाच्या मीटिंगसाठी जायचे आहे. ट्रेन, बस आणि स्वतःच्या कारने जाण्याचे पर्याय आहेत; मी वेळेवर आणि कमी ताणाशिवाय कसे पोहोचू? शिवाय प्रवासात मी ईमेल्स आणि प्रेझेंटेशनची तयारी कशी करू शकेन?",
+    "மிதைல், நான் அடுத்த மாதம் முதல் முறையாகத் தனியாக ஒரு புதிய நகரத்திற்கு வேலைக்காக மாறுகிறேன். வீடு தேடுவது, பட்ஜெட் போடுவது, மற்றும் புதிய சூழலுக்குப் பழகுவது ஆகியவற்றில் எனக்கு எப்படித் திட்டமிட உதவ முடியும்?"
   ],
-  "last_run_at": "2026-12-18 07:11:21",
+  "last_run_at": "2026-12-18 07:18:27",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मिथाइल, मला उद्या सकाळी पुण्याहून मुंबईला महत्त्वाच्या मीटिंगसाठी जायचे आहे. ट्रेन, बस आणि स्वतःच्या कारने जाण्याचे पर्याय आहेत; मी वेळेवर आणि कमी ताणाशिवाय कसे पोहोचू? शिवाय प्रवासात मी ईमेल्स आणि प्रेझेंटेशनची तयारी कशी करू शकेन?",
+  "last_language": "Tamil",
+  "last_prompt": "மிதைல், நான் அடுத்த மாதம் முதல் முறையாகத் தனியாக ஒரு புதிய நகரத்திற்கு வேலைக்காக மாறுகிறேன். வீடு தேடுவது, பட்ஜெட் போடுவது, மற்றும் புதிய சூழலுக்குப் பழகுவது ஆகியவற்றில் எனக்கு எப்படித் திட்டமிட உதவ முடியும்?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 319,
+  "total_corpus_samples": 320,
   "total_clusters": 10,
-  "vocab_size": 13942,
+  "vocab_size": 14020,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
     "identity_memory": 99,
     "image_vision_media": 9,
-    "general_dialogue": 94,
+    "general_dialogue": 95,
     "phone_automation": 8,
     "study_exam_qa": 8,
     "detailed_code_gen": 11,
@@ -250,10 +251,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 278,
+    "step": 279,
     "target_steps": 2000,
-    "progress_pct": 33.15,
-    "total_tokens_trained": 19116,
+    "progress_pct": 32.35,
+    "total_tokens_trained": 19187,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -263,16 +264,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3565,
+    "current_loss": 2.491,
     "best_loss": 0.7998,
-    "perplexity": 10.55,
+    "perplexity": 12.07,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
       "identity_memory": 70,
       "image_vision_media": 8,
-      "general_dialogue": 94,
+      "general_dialogue": 95,
       "phone_automation": 8,
       "study_exam_qa": 8,
       "detailed_code_gen": 4,
@@ -283,17 +284,10 @@
       "english": 42,
       "hindi_devanagari": 76,
       "european_latin": 52,
-      "indic_regional": 24,
+      "indic_regional": 25,
       "cjk_japanese": 20
     },
     "loss_history": [
-      {
-        "step": 254,
-        "loss": 2.8388,
-        "cluster": "image_vision_media",
-        "language": "english",
-        "progress_pct": 29.39
-      },
       {
         "step": 255,
         "loss": 2.3415,
@@ -461,32 +455,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 33.15
+      },
+      {
+        "step": 279,
+        "loss": 2.491,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 32.35
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 319,
+    "current_samples": 320,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 181,
+        "remaining_samples": 180,
         "estimated_days_left": 1.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2681,
+        "remaining_samples": 2680,
         "estimated_days_left": 14.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9681,
+        "remaining_samples": 9680,
         "estimated_days_left": 53.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
