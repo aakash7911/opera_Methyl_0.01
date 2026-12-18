@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 80,
-  "samples_added": 114,
-  "ai_generated_questions": 53,
+  "cycles_completed": 81,
+  "samples_added": 115,
+  "ai_generated_questions": 54,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -60,24 +60,25 @@
     "Methyl, je prépare des photos de mes meubles en bois massif restaurés pour les publier sur une plateforme d'occasion. Comment puis-je éclairer et cadrer mes photos pour que les acheteurs voient bien la teinte du bois, les grains et les éventuelles petites marques d'usure sans créer d'ombres trompeuses ?",
     "মেথিল, আমি আমার হাতে বানানো কাঁসার গয়না আর সিল্কের শাড়ির ছবি তুলে অনলাইন ক্যাটালগে সাজাতে চাই। ঘরের সাধারণ আলোতেই কী ভাবে ছবি তুললে আসল রং আর শাড়ির বুনন ঠিকঠাক বোঝা যাবে?",
     "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रीचे फोटो काढतो, पण प्रकाशात आणि रंगात थोडा फरक पडतो. हे फोटो अधिक आकर्षक आणि नैसर्गिक दिसण्यासाठी मी काय करू?",
-    "மெத்தில், என் வீட்டின் மாடியில் வளரும் செடிகளின் இலைகளில் விழும் வெயிலின் மாற்றங்களையும், மாலை நேரப் பறவைகளின் கூட்டத்தையும் தெளிவாகப் படம் பிடிக்க கேமரா செட்டிங்ஸ் மற்றும் போஸ்/பிரேமிங் பற்றி என்ன டிப்ஸ் தர முடியும்?"
+    "மெத்தில், என் வீட்டின் மாடியில் வளரும் செடிகளின் இலைகளில் விழும் வெயிலின் மாற்றங்களையும், மாலை நேரப் பறவைகளின் கூட்டத்தையும் தெளிவாகப் படம் பிடிக்க கேமரா செட்டிங்ஸ் மற்றும் போஸ்/பிரேமிங் பற்றி என்ன டிப்ஸ் தர முடியும்?",
+    "メチル、古くなったフィルムカメラのネガをスマホで高画質にデジタル化したいんだけど、光の当て方や色補正のコツを教えてくれる？"
   ],
-  "last_run_at": "2026-12-18 18:40:13",
+  "last_run_at": "2026-12-18 18:47:11",
   "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், என் வீட்டின் மாடியில் வளரும் செடிகளின் இலைகளில் விழும் வெயிலின் மாற்றங்களையும், மாலை நேரப் பறவைகளின் கூட்டத்தையும் தெளிவாகப் படம் பிடிக்க கேமரா செட்டிங்ஸ் மற்றும் போஸ்/பிரேமிங் பற்றி என்ன டிப்ஸ் தர முடியும்?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、古くなったフィルムカメラのネガをスマホで高画質にデジタル化したいんだけど、光の当て方や色補正のコツを教えてくれる？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 128,
+  "total_corpus_samples": 129,
   "total_clusters": 10,
-  "vocab_size": 5174,
+  "vocab_size": 5209,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 26,
     "image_vision_media": 4,
-    "general_dialogue": 21,
+    "general_dialogue": 22,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -86,10 +87,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 114,
+    "step": 115,
     "target_steps": 2000,
-    "progress_pct": 29.18,
-    "total_tokens_trained": 7472,
+    "progress_pct": 28.37,
+    "total_tokens_trained": 7543,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -99,16 +100,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1378,
+    "current_loss": 2.274,
     "best_loss": 0.8317,
-    "perplexity": 8.48,
+    "perplexity": 9.72,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 14,
       "image_vision_media": 4,
-      "general_dialogue": 21,
+      "general_dialogue": 22,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -119,17 +120,10 @@
       "english": 26,
       "hindi_devanagari": 24,
       "european_latin": 13,
-      "cjk_japanese": 2,
+      "cjk_japanese": 3,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 90,
-        "loss": 1.8517,
-        "cluster": "detailed_code_gen",
-        "language": "hinglish",
-        "progress_pct": 30.17
-      },
       {
         "step": 91,
         "loss": 2.0718,
@@ -297,32 +291,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.18
+      },
+      {
+        "step": 115,
+        "loss": 2.274,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 28.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 128,
+    "current_samples": 129,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 372,
+        "remaining_samples": 371,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2872,
-        "estimated_days_left": 16.0,
+        "remaining_samples": 2871,
+        "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9872,
+        "remaining_samples": 9871,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
