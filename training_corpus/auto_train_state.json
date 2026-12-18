@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 27,
-  "samples_added": 75,
-  "ai_generated_questions": 14,
+  "cycles_completed": 28,
+  "samples_added": 76,
+  "ai_generated_questions": 15,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -21,20 +21,21 @@
     "মিথাইল, আমি বাংলা আর ইংরেজি মিশিয়ে কাজ করি—আমার দৈনন্দিন ইমেইল সামারি আর মিটিং নোটগুলো কীভাবে সহজে অটোমেট করা যায়, আর আমি চাইলে কি এগুলো ভবিষ্যতের প্রজেক্টের জন্য মনে রাখতে পারি?",
     "मेथिल, मला माझ्या दैनंदिन कामात मराठी, हिंदी आणि इंग्रजी या तिन्ही भाषांमध्ये नोट्स, ईमेल आणि कोडिंग डॉक्युमेंटेशन तयार करावे लागते. वेगवेगळ्या भाषांमध्ये माहिती बदलताना अर्थ न हरवता आणि तांत्रिक शब्द योग्य ठेवून काम कसे सोपे करता येईल, याचा एखादा चांगला मार्ग सांगशील का?",
     "மெத்தில், என் அன்றாட வேலை மற்றும் கற்றலில் தமிழ், ஆங்கிலம் மற்றும் இந்தி/ஹிங்லிஷ் ஆகியவற்றை கலந்து பயன்படுத்துகிறேன். மின்னஞ்சல் எழுதுவது, குறிப்புகள் எடுப்பது மற்றும் குறியீட்டுக் கருத்துகளைப் புரிந்துகொள்வது ஆகியவற்றில் எப்படி ஒரு சீரான முறையை உருவாக்குவது என்று வழிகாட்ட முடியுமா?",
-    "メチル、日本語、英語、ヒンディー語を混ぜてノートを取りながら、小さなPythonツールを作ったり、スマホのブラウザ操作を自動化したりしたいのですが、一番効率よく進めるコツを教えてください。"
+    "メチル、日本語、英語、ヒンディー語を混ぜてノートを取りながら、小さなPythonツールを作ったり、スマホのブラウザ操作を自動化したりしたいのですが、一番効率よく進めるコツを教えてください。",
+    "Methyl, mujhe apne startup ke liye pitch deck aur customer onboarding emails English mein likhne hain, lekin team ke saath brainstorming aur feedback Hindi/Hinglish mein chalta hai—main in dono workflows ko smoothly kaise manage karoon taaki tone aur context dono sharp rahen?"
   ],
-  "last_run_at": "2026-12-18 12:53:41",
+  "last_run_at": "2026-12-18 13:00:48",
   "last_cluster": "multilingual_all",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、日本語、英語、ヒンディー語を混ぜてノートを取りながら、小さなPythonツールを作ったり、スマホのブラウザ操作を自動化したりしたいのですが、一番効率よく進めるコツを教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe apne startup ke liye pitch deck aur customer onboarding emails English mein likhne hain, lekin team ke saath brainstorming aur feedback Hindi/Hinglish mein chalta hai—main in dono workflows ko smoothly kaise manage karoon taaki tone aur context dono sharp rahen?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 82,
+  "total_corpus_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 2629,
+  "vocab_size": 2703,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 2,
+    "multilingual_all": 3,
     "coding_web_dev": 7,
     "identity_memory": 11,
     "image_vision_media": 4,
@@ -47,11 +48,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 75,
+    "step": 76,
     "target_steps": 2000,
-    "progress_pct": 32.25,
-    "total_tokens_trained": 4703,
-    "vocab_size": 493,
+    "progress_pct": 31.96,
+    "total_tokens_trained": 4774,
+    "vocab_size": 497,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -60,12 +61,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4374,
+    "current_loss": 1.4897,
     "best_loss": 0.8317,
-    "perplexity": 4.21,
+    "perplexity": 4.44,
     "clusters_trained": {
       "greeting_casual": 30,
-      "multilingual_all": 2,
+      "multilingual_all": 3,
       "coding_web_dev": 7,
       "identity_memory": 6,
       "image_vision_media": 4,
@@ -76,7 +77,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 40,
+      "hinglish": 41,
       "english": 20,
       "hindi_devanagari": 9,
       "european_latin": 4,
@@ -84,13 +85,6 @@
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 51,
-        "loss": 6.2139,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 1.88
-      },
       {
         "step": 52,
         "loss": 6.186,
@@ -258,32 +252,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 32.25
+      },
+      {
+        "step": 76,
+        "loss": 1.4897,
+        "cluster": "multilingual_all",
+        "language": "hinglish",
+        "progress_pct": 31.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 82,
+    "current_samples": 83,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 418,
+        "remaining_samples": 417,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2918,
+        "remaining_samples": 2917,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9918,
+        "remaining_samples": 9917,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
