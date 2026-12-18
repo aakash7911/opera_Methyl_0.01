@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 107,
-  "samples_added": 137,
-  "ai_generated_questions": 76,
+  "cycles_completed": 108,
+  "samples_added": 138,
+  "ai_generated_questions": 77,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -83,24 +83,25 @@
     "Methyl, tengo un examen de biología celular la próxima semana y me cuesta diferenciar entre la mitosis y la meiosis, especialmente en las etapas de metafase y anafase. ¿Me ayudas a entenderlo de forma clara y a armar un plan de repaso rápido?",
     "মেথিল, আমার সামনের মাসে কম্পিউটার সায়েন্স ও অ্যালগরিদমের সেমিস্টার পরীক্ষা আছে, আর ডায়নামিক প্রোগ্রামিং ও গ্রাফ অ্যালগরিদম নিয়ে খুব চাপ লাগছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার এবং পরীক্ষার হলে দ্রুত সমাধান বের করার কার্যকর কৌশলগুলো কী কী হতে পারে?",
     "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षेची तयारी आहे आणि भारतीय राज्यघटनेतील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील फरक आणि परीक्षेसाठी महत्त्वाचे मुद्दे सोप्या भाषेत समजावून सांगशील का?",
-    "மெத்தில், அடுத்த மாதம் எனக்கு TNPSC குரூப் 2 முதன்மைத் தேர்வு நடக்கிறது. குறைந்த நாட்களில் இந்திய அரசியலமைப்பு மற்றும் தமிழக வரலாறு பாடங்களைச் சிறப்பாகத் திருப்புதல் செய்யவும், விடைகளை வேகமாக எழுதவும் ஒரு படிப்பதற்கான திட்டத்தைத் தர முடியுமா?"
+    "மெத்தில், அடுத்த மாதம் எனக்கு TNPSC குரூப் 2 முதன்மைத் தேர்வு நடக்கிறது. குறைந்த நாட்களில் இந்திய அரசியலமைப்பு மற்றும் தமிழக வரலாறு பாடங்களைச் சிறப்பாகத் திருப்புதல் செய்யவும், விடைகளை வேகமாக எழுதவும் ஒரு படிப்பதற்கான திட்டத்தைத் தர முடியுமா?",
+    "メチル、来月の情報処理技術者試験（応用情報）に向けて、ネットワーク分野のTCPとUDPの違い、およびサブネット計算のコツを教えてください。"
   ],
-  "last_run_at": "2026-12-18 21:25:49",
+  "last_run_at": "2026-12-18 21:32:54",
   "last_cluster": "study_exam_qa",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், அடுத்த மாதம் எனக்கு TNPSC குரூப் 2 முதன்மைத் தேர்வு நடக்கிறது. குறைந்த நாட்களில் இந்திய அரசியலமைப்பு மற்றும் தமிழக வரலாறு பாடங்களைச் சிறப்பாகத் திருப்புதல் செய்யவும், விடைகளை வேகமாக எழுதவும் ஒரு படிப்பதற்கான திட்டத்தைத் தர முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月の情報処理技術者試験（応用情報）に向けて、ネットワーク分野のTCPとUDPの違い、およびサブネット計算のコツを教えてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 156,
+  "total_corpus_samples": 157,
   "total_clusters": 10,
-  "vocab_size": 6608,
+  "vocab_size": 6657,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 22,
     "identity_memory": 36,
     "image_vision_media": 5,
-    "general_dialogue": 36,
+    "general_dialogue": 37,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -109,10 +110,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 137,
+    "step": 138,
     "target_steps": 2000,
-    "progress_pct": 28.6,
-    "total_tokens_trained": 9105,
+    "progress_pct": 29.25,
+    "total_tokens_trained": 9176,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -122,16 +123,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3524,
+    "current_loss": 2.2528,
     "best_loss": 0.8317,
-    "perplexity": 10.51,
+    "perplexity": 9.51,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 22,
       "identity_memory": 20,
       "image_vision_media": 4,
-      "general_dialogue": 36,
+      "general_dialogue": 37,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -142,17 +143,10 @@
       "english": 28,
       "hindi_devanagari": 33,
       "european_latin": 17,
-      "cjk_japanese": 5,
+      "cjk_japanese": 6,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 113,
-        "loss": 2.2681,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.34
-      },
       {
         "step": 114,
         "loss": 2.1378,
@@ -320,32 +314,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.6
+      },
+      {
+        "step": 138,
+        "loss": 2.2528,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 156,
+    "current_samples": 157,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 344,
+        "remaining_samples": 343,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2844,
+        "remaining_samples": 2843,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9844,
+        "remaining_samples": 9843,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
