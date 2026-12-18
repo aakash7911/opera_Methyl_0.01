@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 33,
-  "samples_added": 81,
-  "ai_generated_questions": 20,
+  "cycles_completed": 34,
+  "samples_added": 82,
+  "ai_generated_questions": 21,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -27,21 +27,22 @@
     "Methyl, I am evaluating headless browser automation frameworks like Playwright, Puppeteer, and Selenium for a web scraping and research pipeline. Can you compare their strengths, weaknesses, and best-fit use cases?",
     "Methyl, necesito un gestor de tareas en línea de comandos escrito en Python con SQLite para organizar mis pendientes diarios y proyectos. Dame el código completo, detallado y listo para ejecutar en varios archivos usando `FILE: ruta` y bloques de código, incluyendo creación, listado, marcado como completada y eliminación de tareas.",
     "Methyl, j'ai besoin d'un outil complet et exécutable en Python pour suivre mes dépenses quotidiennes et générer un résumé mensuel par catégorie depuis le terminal. Peux-tu me fournir le code détaillé sur plusieurs fichiers avec `FILE: path` et des blocs de code ?",
-    "মেথিল, আমার ব্যক্তিগত খরচের হিসাব রাখার জন্য Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ ও চালানো যায় এমন কমান্ড-লাইন অ্যাপ্লিকেশন তৈরি করে দাও। একাধিক ফাইলে সাজিয়ে (প্রতিটি ফাইলের আগে `FILE: path` দিয়ে) বিস্তারিত কোড দাও যাতে আমি খরচ যোগ করতে, ক্যাটাগরি অনুযায়ী সারসংক্ষেপ দেখতে এবং CSV ফাইল হিসেবে এক্সপোর্ট করতে পারি।"
+    "মেথিল, আমার ব্যক্তিগত খরচের হিসাব রাখার জন্য Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ ও চালানো যায় এমন কমান্ড-লাইন অ্যাপ্লিকেশন তৈরি করে দাও। একাধিক ফাইলে সাজিয়ে (প্রতিটি ফাইলের আগে `FILE: path` দিয়ে) বিস্তারিত কোড দাও যাতে আমি খরচ যোগ করতে, ক্যাটাগরি অনুযায়ী সারসংক্ষেপ দেখতে এবং CSV ফাইল হিসেবে এক্সপোর্ট করতে পারি।",
+    "मेथिल, मला माझ्या लहान किराणा दुकानासाठी इन्व्हेंटरी आणि कमी स्टॉक सूचना व्यवस्थापित करणारा संपूर्ण, चालवता येण्याजोगा Python CLI प्रकल्प हवा आहे. कृपया मल्टी-फाइल रचना (`FILE: path` आणि कोड ब्लॉक्ससह) देऊन सर्व आवश्यक मॉड्यूल्स, डेटा स्टोरेज आणि वापरण्याची माहिती सविस्तर लिहा."
   ],
-  "last_run_at": "2026-12-18 13:38:31",
+  "last_run_at": "2026-12-18 13:46:17",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমার ব্যক্তিগত খরচের হিসাব রাখার জন্য Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ ও চালানো যায় এমন কমান্ড-লাইন অ্যাপ্লিকেশন তৈরি করে দাও। একাধিক ফাইলে সাজিয়ে (প্রতিটি ফাইলের আগে `FILE: path` দিয়ে) বিস্তারিত কোড দাও যাতে আমি খরচ যোগ করতে, ক্যাটাগরি অনুযায়ী সারসংক্ষেপ দেখতে এবং CSV ফাইল হিসেবে এক্সপোর্ট করতে পারি।",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला माझ्या लहान किराणा दुकानासाठी इन्व्हेंटरी आणि कमी स्टॉक सूचना व्यवस्थापित करणारा संपूर्ण, चालवता येण्याजोगा Python CLI प्रकल्प हवा आहे. कृपया मल्टी-फाइल रचना (`FILE: path` आणि कोड ब्लॉक्ससह) देऊन सर्व आवश्यक मॉड्यूल्स, डेटा स्टोरेज आणि वापरण्याची माहिती सविस्तर लिहा.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 88,
+  "total_corpus_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 3011,
+  "vocab_size": 3083,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 9,
+    "coding_web_dev": 10,
     "identity_memory": 12,
     "image_vision_media": 4,
     "general_dialogue": 13,
@@ -53,11 +54,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 81,
+    "step": 82,
     "target_steps": 2000,
-    "progress_pct": 30.54,
-    "total_tokens_trained": 5129,
-    "vocab_size": 517,
+    "progress_pct": 30.49,
+    "total_tokens_trained": 5200,
+    "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -66,13 +67,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7451,
+    "current_loss": 1.7581,
     "best_loss": 0.8317,
-    "perplexity": 5.73,
+    "perplexity": 5.8,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 9,
+      "coding_web_dev": 10,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 13,
@@ -84,19 +85,12 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 21,
-      "hindi_devanagari": 11,
+      "hindi_devanagari": 12,
       "european_latin": 6,
       "cjk_japanese": 1,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 57,
-        "loss": 6.2021,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 2.15
-      },
       {
         "step": 58,
         "loss": 6.1802,
@@ -264,32 +258,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 30.54
+      },
+      {
+        "step": 82,
+        "loss": 1.7581,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.49
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 88,
+    "current_samples": 89,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 412,
+        "remaining_samples": 411,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2912,
+        "remaining_samples": 2911,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9912,
+        "remaining_samples": 9911,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
