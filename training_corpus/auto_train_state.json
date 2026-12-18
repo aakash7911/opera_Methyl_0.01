@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 285,
-  "samples_added": 286,
-  "ai_generated_questions": 227,
+  "cycles_completed": 286,
+  "samples_added": 287,
+  "ai_generated_questions": 228,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -232,24 +232,25 @@
     "Methyl, I'm hosting a casual potluck dinner for friends from different countries next weekend and want a few crowd-pleasing dishes that bridge Indian, Western, and East Asian flavors without requiring me to spend all afternoon in the kitchen. Can you give me a balanced menu and prep plan?",
     "Methyl, el mes que viene empiezo mi primer trabajo remoto como desarrollador de software con un equipo en Ciudad de México y Madrid, y quiero organizar mi rutina diaria, mis notas técnicas y el seguimiento de tareas sin perderme entre zonas horarias. ¿Cómo me recomiendas estructurarlo?",
     "Methyl, le mois prochain je commence mon tout premier stage en développement web et j'aimerais structurer mon organisation pour progresser vite sans m'épuiser. Comment tu me conseilles de m'y prendre ?",
-    "মিথাইল, আগামী মাস থেকে আমার প্রথম ফুল-টাইম রিমোট সফটওয়্যার ইঞ্জিনিয়ারের চাকরি শুরু হচ্ছে। আমি ইংরেজিতে ডকুমেন্টেশন দ্রুত পড়তে চাই, কাজের ফাঁকে কোডিং প্র্যাকটিস ধরে রাখতে চাই আর মিটিংগুলোর ওয়ার্কফ্লো গুছিয়ে নিতে চাই। একটা বাস্তবসম্মত রুটিন আর কাজের ধরন সাজিয়ে দিতে পারবে?"
+    "মিথাইল, আগামী মাস থেকে আমার প্রথম ফুল-টাইম রিমোট সফটওয়্যার ইঞ্জিনিয়ারের চাকরি শুরু হচ্ছে। আমি ইংরেজিতে ডকুমেন্টেশন দ্রুত পড়তে চাই, কাজের ফাঁকে কোডিং প্র্যাকটিস ধরে রাখতে চাই আর মিটিংগুলোর ওয়ার্কফ্লো গুছিয়ে নিতে চাই। একটা বাস্তবসম্মত রুটিন আর কাজের ধরন সাজিয়ে দিতে পারবে?",
+    "मिथाइल, मला माझा मराठी, हिंदी आणि इंग्रजीचा सराव एकाच वेळी करायचा आहे—जसे की मी एकाच संभाषणात किंवा नोट्समध्ये तीनही भाषा नैसर्गिकरीत्या वापरू शकेन. यासाठी मी रोजची कोणती प्रॅक्टिस रूटीन ठेवू शकतो आणि तू मला त्यात कशी मदत करू शकतोस?"
   ],
-  "last_run_at": "2026-12-18 08:10:27",
+  "last_run_at": "2026-12-18 08:17:31",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আগামী মাস থেকে আমার প্রথম ফুল-টাইম রিমোট সফটওয়্যার ইঞ্জিনিয়ারের চাকরি শুরু হচ্ছে। আমি ইংরেজিতে ডকুমেন্টেশন দ্রুত পড়তে চাই, কাজের ফাঁকে কোডিং প্র্যাকটিস ধরে রাখতে চাই আর মিটিংগুলোর ওয়ার্কফ্লো গুছিয়ে নিতে চাই। একটা বাস্তবসম্মত রুটিন আর কাজের ধরন সাজিয়ে দিতে পারবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मिथाइल, मला माझा मराठी, हिंदी आणि इंग्रजीचा सराव एकाच वेळी करायचा आहे—जसे की मी एकाच संभाषणात किंवा नोट्समध्ये तीनही भाषा नैसर्गिकरीत्या वापरू शकेन. यासाठी मी रोजची कोणती प्रॅक्टिस रूटीन ठेवू शकतो आणि तू मला त्यात कशी मदत करू शकतोस?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 327,
+  "total_corpus_samples": 328,
   "total_clusters": 10,
-  "vocab_size": 14273,
+  "vocab_size": 14334,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
     "identity_memory": 102,
     "image_vision_media": 9,
-    "general_dialogue": 98,
+    "general_dialogue": 99,
     "phone_automation": 8,
     "study_exam_qa": 8,
     "detailed_code_gen": 12,
@@ -258,10 +259,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 286,
+    "step": 287,
     "target_steps": 2000,
-    "progress_pct": 30.77,
-    "total_tokens_trained": 19684,
+    "progress_pct": 32.46,
+    "total_tokens_trained": 19755,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -271,16 +272,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.7841,
+    "current_loss": 2.5155,
     "best_loss": 0.7998,
-    "perplexity": 16.19,
+    "perplexity": 12.37,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
       "identity_memory": 73,
       "image_vision_media": 8,
-      "general_dialogue": 98,
+      "general_dialogue": 99,
       "phone_automation": 8,
       "study_exam_qa": 8,
       "detailed_code_gen": 5,
@@ -289,19 +290,12 @@
     "languages_trained": {
       "hinglish": 65,
       "english": 43,
-      "hindi_devanagari": 78,
+      "hindi_devanagari": 79,
       "european_latin": 54,
       "indic_regional": 25,
       "cjk_japanese": 21
     },
     "loss_history": [
-      {
-        "step": 262,
-        "loss": 2.6523,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 30.8
-      },
       {
         "step": 263,
         "loss": 2.5351,
@@ -469,32 +463,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.77
+      },
+      {
+        "step": 287,
+        "loss": 2.5155,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 32.46
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 327,
+    "current_samples": 328,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 173,
+        "remaining_samples": 172,
         "estimated_days_left": 1.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2673,
+        "remaining_samples": 2672,
         "estimated_days_left": 14.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9673,
+        "remaining_samples": 9672,
         "estimated_days_left": 53.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
