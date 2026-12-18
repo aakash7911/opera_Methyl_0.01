@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 222,
-  "samples_added": 230,
-  "ai_generated_questions": 171,
+  "cycles_completed": 223,
+  "samples_added": 231,
+  "ai_generated_questions": 172,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -176,24 +176,25 @@
     "Methyl, I have about 300 architectural interior photos from a residential renovation project—mostly bright window light mixed with warm indoor lamps—and I want to batch-color-grade them cleanly, generate clean thumbnails for a portfolio grid, and strip out GPS coordinates from the image metadata before uploading them publicly. How would you set up a reliable workflow for that?",
     "Methyl, necesito preparar unas 250 fotos de recetas y platos para una app de cocina y redes sociales sin perder nitidez ni quemar los colores. ¿Cómo me recomiendas organizar el procesamiento por lotes y qué ajustes me convienen?",
     "Methyl, j'ai environ 200 photos de produits d'artisanat prises dans un studio maison avec un éclairage un peu inégal. Comment puis-je uniformiser la luminosité, corriger la balance des blancs et les exporter proprement pour ma boutique en ligne ?",
-    "মিথাইল, আমার একটি অনলাইন ফ্যাশন বুটিকের জন্য তোলা প্রায় ১৮০টি প্রোডাক্টের ছবিতে ব্যাকগ্রাউন্ড রিমুভ করে সবগুলোকে একসাথে সাদা বা হালকা ব্যাকগ্রাউন্ডে সেট করতে এবং একই সাইজে ক্রপ করতে চাই। কীভাবে দ্রুত ও পরিষ্কারভাবে কাজটি করা যায়?"
+    "মিথাইল, আমার একটি অনলাইন ফ্যাশন বুটিকের জন্য তোলা প্রায় ১৮০টি প্রোডাক্টের ছবিতে ব্যাকগ্রাউন্ড রিমুভ করে সবগুলোকে একসাথে সাদা বা হালকা ব্যাকগ্রাউন্ডে সেট করতে এবং একই সাইজে ক্রপ করতে চাই। কীভাবে দ্রুত ও পরিষ্কারভাবে কাজটি করা যায়?",
+    "मिथाइल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी घेतलेल्या सुमारे २५० स्ट्रीट फोटोग्राफीच्या RAW आणि JPEG फाईल्स व्यवस्थित वेगळ्या करायच्या, रंग सुधारायचे आणि सोशल मीडियासाठी तयार करायचे आहेत. या संपूर्ण कामासाठी मी कोणता वर्कफ्लो आणि कोणती टूल्स वापरू?"
   ],
-  "last_run_at": "2026-12-18 01:26:23",
+  "last_run_at": "2026-12-18 01:33:39",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমার একটি অনলাইন ফ্যাশন বুটিকের জন্য তোলা প্রায় ১৮০টি প্রোডাক্টের ছবিতে ব্যাকগ্রাউন্ড রিমুভ করে সবগুলোকে একসাথে সাদা বা হালকা ব্যাকগ্রাউন্ডে সেট করতে এবং একই সাইজে ক্রপ করতে চাই। কীভাবে দ্রুত ও পরিষ্কারভাবে কাজটি করা যায়?",
+  "last_language": "Marathi",
+  "last_prompt": "मिथाइल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी घेतलेल्या सुमारे २५० स्ट्रीट फोटोग्राफीच्या RAW आणि JPEG फाईल्स व्यवस्थित वेगळ्या करायच्या, रंग सुधारायचे आणि सोशल मीडियासाठी तयार करायचे आहेत. या संपूर्ण कामासाठी मी कोणता वर्कफ्लो आणि कोणती टूल्स वापरू?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 266,
+  "total_corpus_samples": 267,
   "total_clusters": 10,
-  "vocab_size": 11948,
+  "vocab_size": 11999,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
     "coding_web_dev": 36,
     "identity_memory": 77,
     "image_vision_media": 7,
-    "general_dialogue": 71,
+    "general_dialogue": 72,
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 11,
@@ -202,10 +203,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 230,
+    "step": 231,
     "target_steps": 2000,
-    "progress_pct": 30.49,
-    "total_tokens_trained": 15708,
+    "progress_pct": 31.53,
+    "total_tokens_trained": 15779,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -215,16 +216,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5341,
+    "current_loss": 2.3719,
     "best_loss": 0.7998,
-    "perplexity": 12.61,
+    "perplexity": 10.72,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 35,
       "identity_memory": 52,
       "image_vision_media": 6,
-      "general_dialogue": 71,
+      "general_dialogue": 72,
       "phone_automation": 8,
       "study_exam_qa": 7,
       "detailed_code_gen": 4,
@@ -233,19 +234,12 @@
     "languages_trained": {
       "hinglish": 58,
       "english": 36,
-      "hindi_devanagari": 61,
+      "hindi_devanagari": 62,
       "european_latin": 41,
       "indic_regional": 19,
       "cjk_japanese": 15
     },
     "loss_history": [
-      {
-        "step": 206,
-        "loss": 2.5217,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.79
-      },
       {
         "step": 207,
         "loss": 2.7048,
@@ -413,32 +407,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 30.49
+      },
+      {
+        "step": 231,
+        "loss": 2.3719,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.53
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 266,
+    "current_samples": 267,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 234,
+        "remaining_samples": 233,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2734,
+        "remaining_samples": 2733,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9734,
+        "remaining_samples": 9733,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
