@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 248,
-  "samples_added": 256,
-  "ai_generated_questions": 197,
+  "cycles_completed": 249,
+  "samples_added": 257,
+  "ai_generated_questions": 198,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -202,21 +202,22 @@
     "मिथाइल, मैंने हाल ही में एक नया कैमरा खरीदा है और मैं घर के अंदर कम रोशनी में परिवार के सदस्यों की साफ़ फ़ोटो खींचना चाहता हूँ। बिना फ्लैश का इस्तेमाल किए बेहतर शार्पनेस और प्राकृतिक रंग पाने के लिए मुझे किन सेटिंग्स और तरीकों पर ध्यान देना चाहिए?",
     "Methyl, I'm shooting a short promotional reel for my handmade ceramic mug shop using just my smartphone and natural window light. How can I frame the shots, control highlights on glossy glaze, and edit the clips so they look cohesive without expensive gear?",
     "Methyl, estoy preparando un taller de cerámica de fin de semana para principiantes y quiero que los participantes se lleven una pieza terminada y esmaltada a casa, pero solo tengo un horno eléctrico pequeño y tres horas por sesión. ¿Cómo puedo organizar los tiempos, elegir las técnicas y preparar los materiales para que no se rompan ni queden a medias?",
-    "Methyl, j'organise une petite exposition photo sur le thème des marchés de rue à Lyon et j'aimerais savoir comment choisir le format des tirages, l'éclairage de la salle et la mise en page des légendes pour un budget limité."
+    "Methyl, j'organise une petite exposition photo sur le thème des marchés de rue à Lyon et j'aimerais savoir comment choisir le format des tirages, l'éclairage de la salle et la mise en page des légendes pour un budget limité.",
+    "মিথাইল, আমি একটা ছোট লোকাল বইয়ের দোকানের জন্য ইনভেন্টরি ট্র্যাকিং আর কাস্টমারদের ফলো-আপ মেসেজ পাঠানোর কাজ অটোমেট করতে চাই। পাইথন স্ক্রিপ্ট, হোয়াটসঅ্যাপ/ইমেইল অটোমেশন আর সহজ ডাটাবেস দিয়ে কীভাবে শুরু করা যায় তা একটু বুঝিয়ে বলবে?"
   ],
-  "last_run_at": "2026-12-18 04:39:06",
+  "last_run_at": "2026-12-18 04:46:19",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'organise une petite exposition photo sur le thème des marchés de rue à Lyon et j'aimerais savoir comment choisir le format des tirages, l'éclairage de la salle et la mise en page des légendes pour un budget limité.",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমি একটা ছোট লোকাল বইয়ের দোকানের জন্য ইনভেন্টরি ট্র্যাকিং আর কাস্টমারদের ফলো-আপ মেসেজ পাঠানোর কাজ অটোমেট করতে চাই। পাইথন স্ক্রিপ্ট, হোয়াটসঅ্যাপ/ইমেইল অটোমেশন আর সহজ ডাটাবেস দিয়ে কীভাবে শুরু করা যায় তা একটু বুঝিয়ে বলবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 292,
+  "total_corpus_samples": 293,
   "total_clusters": 10,
-  "vocab_size": 12986,
+  "vocab_size": 13031,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
-    "coding_web_dev": 36,
+    "coding_web_dev": 37,
     "identity_memory": 87,
     "image_vision_media": 8,
     "general_dialogue": 85,
@@ -228,10 +229,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 256,
+    "step": 257,
     "target_steps": 2000,
-    "progress_pct": 29.88,
-    "total_tokens_trained": 17554,
+    "progress_pct": 31.39,
+    "total_tokens_trained": 17625,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -241,13 +242,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.769,
+    "current_loss": 2.5319,
     "best_loss": 0.7998,
-    "perplexity": 15.94,
+    "perplexity": 12.58,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
-      "coding_web_dev": 35,
+      "coding_web_dev": 36,
       "identity_memory": 62,
       "image_vision_media": 7,
       "general_dialogue": 85,
@@ -259,19 +260,12 @@
     "languages_trained": {
       "hinglish": 61,
       "english": 39,
-      "hindi_devanagari": 69,
+      "hindi_devanagari": 70,
       "european_latin": 47,
       "indic_regional": 22,
       "cjk_japanese": 18
     },
     "loss_history": [
-      {
-        "step": 232,
-        "loss": 2.4471,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 31.1
-      },
       {
         "step": 233,
         "loss": 2.5643,
@@ -439,32 +433,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.88
+      },
+      {
+        "step": 257,
+        "loss": 2.5319,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.39
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 292,
+    "current_samples": 293,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 208,
-        "estimated_days_left": 1.2,
+        "remaining_samples": 207,
+        "estimated_days_left": 1.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2708,
+        "remaining_samples": 2707,
         "estimated_days_left": 15.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9708,
+        "remaining_samples": 9707,
         "estimated_days_left": 53.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
