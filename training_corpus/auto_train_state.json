@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 38,
-  "samples_added": 85,
-  "ai_generated_questions": 24,
+  "cycles_completed": 39,
+  "samples_added": 86,
+  "ai_generated_questions": 25,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -31,21 +31,22 @@
     "मेथिल, मला माझ्या लहान किराणा दुकानासाठी इन्व्हेंटरी आणि कमी स्टॉक सूचना व्यवस्थापित करणारा संपूर्ण, चालवता येण्याजोगा Python CLI प्रकल्प हवा आहे. कृपया मल्टी-फाइल रचना (`FILE: path` आणि कोड ब्लॉक्ससह) देऊन सर्व आवश्यक मॉड्यूल्स, डेटा स्टोरेज आणि वापरण्याची माहिती सविस्तर लिहा.",
     "மெத்தில், சிறிய கடையின் பில்லிங் மற்றும் சரக்கு (inventory) மேலாண்மைக்காக Python மற்றும் SQLite பயன்படுத்தி முழுமையாக இயங்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) CLI செயலியை உருவாக்கிக் கொடுங்கள். பில் உருவாக்கும்போது இருப்பு குறைவதையும், குறைந்த இருப்பு (low stock) எச்சரிக்கையையும், CSV அறிக்கை ஏற்றுமதியையும் ஆதரிக்க வேண்டும்.",
     "Methyl, mujhe Python aur SQLite ke saath ek complete, runnable multi-file expense aur settlement tracker banana hai jo CLI se chal sake. Poora detailed code de do jisme database layer, business logic, aur tests alag files mein hon.",
-    "मेथिल, मुझे Python के साथ एक पूरा, चलने वाला कमांड-लाइन हैबिट और स्टडी ट्रैकर बना कर दो जिसमें JSON में डेटा सेव हो और यूनिट टेस्ट भी हों। हर फ़ाइल को `FILE: path` और कोड ब्लॉक के साथ दिखाओ।"
+    "मेथिल, मुझे Python के साथ एक पूरा, चलने वाला कमांड-लाइन हैबिट और स्टडी ट्रैकर बना कर दो जिसमें JSON में डेटा सेव हो और यूनिट टेस्ट भी हों। हर फ़ाइल को `FILE: path` और कोड ब्लॉक के साथ दिखाओ।",
+    "Methyl, I need a complete, detailed, runnable Python CLI tool using SQLite to log Pomodoro focus sessions, track daily focus minutes, and view weekly summaries. Please structure it across multiple files using FILE: path headers and standard-library code blocks."
   ],
-  "last_run_at": "2026-12-18 14:16:20",
+  "last_run_at": "2026-12-18 14:23:36",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे Python के साथ एक पूरा, चलने वाला कमांड-लाइन हैबिट और स्टडी ट्रैकर बना कर दो जिसमें JSON में डेटा सेव हो और यूनिट टेस्ट भी हों। हर फ़ाइल को `FILE: path` और कोड ब्लॉक के साथ दिखाओ।",
+  "last_language": "English",
+  "last_prompt": "Methyl, I need a complete, detailed, runnable Python CLI tool using SQLite to log Pomodoro focus sessions, track daily focus minutes, and view weekly summaries. Please structure it across multiple files using FILE: path headers and standard-library code blocks.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 92,
+  "total_corpus_samples": 93,
   "total_clusters": 10,
-  "vocab_size": 3203,
+  "vocab_size": 3233,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 13,
+    "coding_web_dev": 14,
     "identity_memory": 12,
     "image_vision_media": 4,
     "general_dialogue": 13,
@@ -57,10 +58,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 85,
+    "step": 86,
     "target_steps": 2000,
-    "progress_pct": 29.08,
-    "total_tokens_trained": 5413,
+    "progress_pct": 29.72,
+    "total_tokens_trained": 5484,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -70,13 +71,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0021,
+    "current_loss": 1.9029,
     "best_loss": 0.8317,
-    "perplexity": 7.4,
+    "perplexity": 6.71,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 13,
+      "coding_web_dev": 14,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 13,
@@ -87,20 +88,13 @@
     },
     "languages_trained": {
       "hinglish": 42,
-      "english": 21,
+      "english": 22,
       "hindi_devanagari": 13,
       "european_latin": 6,
       "cjk_japanese": 1,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 61,
-        "loss": 6.2083,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 2.24
-      },
       {
         "step": 62,
         "loss": 6.2414,
@@ -268,32 +262,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.08
+      },
+      {
+        "step": 86,
+        "loss": 1.9029,
+        "cluster": "coding_web_dev",
+        "language": "english",
+        "progress_pct": 29.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 92,
+    "current_samples": 93,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 408,
+        "remaining_samples": 407,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2908,
-        "estimated_days_left": 16.2,
+        "remaining_samples": 2907,
+        "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9908,
+        "remaining_samples": 9907,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
