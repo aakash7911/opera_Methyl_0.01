@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 00:07:45",
-  "total_samples": 48,
+  "updated_at": "2026-12-18 00:13:44",
+  "total_samples": 49,
   "total_clusters": 6,
-  "vocab_size": 1815,
+  "vocab_size": 1848,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -36,19 +36,20 @@
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 9,
+      "samples": 10,
       "languages": {
         "hindi_devanagari": 5,
         "cjk_japanese": 2,
-        "hinglish": 2
+        "hinglish": 2,
+        "european_latin": 1
       },
       "top_tokens": [
         "code",
         "detailed",
         "file",
+        "complete",
         "question",
         "answer",
-        "complete",
         "1",
         "ai",
         "akash",
@@ -56,8 +57,8 @@
         "avoid",
         "blocks"
       ],
-      "avg_quality": 0.995,
-      "updated_at": "2026-12-18 00:03:14"
+      "avg_quality": 0.996,
+      "updated_at": "2026-12-18 00:13:44"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
@@ -200,6 +201,7 @@
     "5329c03997bdb9224f80b1cc",
     "7af6899e61409524a56e3ff2",
     "c5bb340b7bc0e26e329e3be0",
-    "31ba3fdb8fbbd9efa0c0dc0e"
+    "31ba3fdb8fbbd9efa0c0dc0e",
+    "a93f2bfc3b32fe6d2871a4eb"
   ]
 }
