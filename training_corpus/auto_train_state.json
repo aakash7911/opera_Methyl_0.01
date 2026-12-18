@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 244,
-  "samples_added": 252,
-  "ai_generated_questions": 193,
+  "cycles_completed": 245,
+  "samples_added": 253,
+  "ai_generated_questions": 194,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -198,24 +198,25 @@
     "मिथाइल, मी नुकताच एका लहानशा पुण्याच्या बेकरीसाठी केक आणि पेस्ट्रीचे काही फोटो काढले आहेत, पण ते थोडे फिके आणि कमी प्रकाशातले वाटत आहेत. कोणतेही महागडे सॉफ्टवेअर न वापरता हे फोटो अधिक आकर्षक कसे करायचे आणि सोशल मीडियावर पोस्ट करण्यासाठी योग्य कसे बनवायचे, याबद्दल तू मला मदत करशील का?",
     "மித்தைல், நான் சமீபத்தில் ஒரு சிறிய ஆன்லைன் கைவினைப் பொருட்கள் கடை தொடங்கியிருக்கிறேன். என் மண் பாண்டங்கள் மற்றும் டெரகோட்டா நகைகளின் புகைப்படங்களை இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் பதிவேற்ற எடுக்கும்போது வெளிச்சம் சரியாக அமைவதில்லை; சில படங்கள் மங்கலாகவும், நிறங்கள் அசலை விட வித்தியாசமாகவும் வருகின்றன. இயற்கையான ஒளியில் நல்ல படங்கள் எடுக்கவும், எடிட் செய்யவும், ஃபைல் சைஸை குறைக்கவும் எனக்கு ஒரு ",
     "メチル、先週末に京都の古い町並みをフィルムカメラで撮影してきたよ。逆光や薄暗い路地での露出の決め方と、スキャン後の色調補正で気をつけるべきポイントを教えてもらえるかな？",
-    "Methyl, main apne cafe ke menu ke liye coffee aur breakfast dishes ki photos khud phone aur natural light se click kar raha hoon, par photos flat aur dull lag rahi hain. Bina heavy editing ya costly gear ke shots ko appetizing aur crisp kaise banaya jaaye?"
+    "Methyl, main apne cafe ke menu ke liye coffee aur breakfast dishes ki photos khud phone aur natural light se click kar raha hoon, par photos flat aur dull lag rahi hain. Bina heavy editing ya costly gear ke shots ko appetizing aur crisp kaise banaya jaaye?",
+    "मिथाइल, मैंने हाल ही में एक नया कैमरा खरीदा है और मैं घर के अंदर कम रोशनी में परिवार के सदस्यों की साफ़ फ़ोटो खींचना चाहता हूँ। बिना फ्लैश का इस्तेमाल किए बेहतर शार्पनेस और प्राकृतिक रंग पाने के लिए मुझे किन सेटिंग्स और तरीकों पर ध्यान देना चाहिए?"
   ],
-  "last_run_at": "2026-12-18 04:09:09",
+  "last_run_at": "2026-12-18 04:17:38",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, main apne cafe ke menu ke liye coffee aur breakfast dishes ki photos khud phone aur natural light se click kar raha hoon, par photos flat aur dull lag rahi hain. Bina heavy editing ya costly gear ke shots ko appetizing aur crisp kaise banaya jaaye?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मिथाइल, मैंने हाल ही में एक नया कैमरा खरीदा है और मैं घर के अंदर कम रोशनी में परिवार के सदस्यों की साफ़ फ़ोटो खींचना चाहता हूँ। बिना फ्लैश का इस्तेमाल किए बेहतर शार्पनेस और प्राकृतिक रंग पाने के लिए मुझे किन सेटिंग्स और तरीकों पर ध्यान देना चाहिए?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 288,
+  "total_corpus_samples": 289,
   "total_clusters": 10,
-  "vocab_size": 12828,
+  "vocab_size": 12871,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
     "coding_web_dev": 36,
     "identity_memory": 85,
     "image_vision_media": 7,
-    "general_dialogue": 84,
+    "general_dialogue": 85,
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 11,
@@ -224,10 +225,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 252,
+    "step": 253,
     "target_steps": 2000,
-    "progress_pct": 30.24,
-    "total_tokens_trained": 17270,
+    "progress_pct": 30.72,
+    "total_tokens_trained": 17341,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -237,16 +238,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6911,
+    "current_loss": 2.6191,
     "best_loss": 0.7998,
-    "perplexity": 14.75,
+    "perplexity": 13.72,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 35,
       "identity_memory": 60,
       "image_vision_media": 6,
-      "general_dialogue": 84,
+      "general_dialogue": 85,
       "phone_automation": 8,
       "study_exam_qa": 7,
       "detailed_code_gen": 4,
@@ -255,19 +256,12 @@
     "languages_trained": {
       "hinglish": 61,
       "english": 38,
-      "hindi_devanagari": 68,
+      "hindi_devanagari": 69,
       "european_latin": 45,
       "indic_regional": 22,
       "cjk_japanese": 18
     },
     "loss_history": [
-      {
-        "step": 228,
-        "loss": 2.2031,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 32.48
-      },
       {
         "step": 229,
         "loss": 2.646,
@@ -435,32 +429,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 30.24
+      },
+      {
+        "step": 253,
+        "loss": 2.6191,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 288,
+    "current_samples": 289,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 212,
+        "remaining_samples": 211,
         "estimated_days_left": 1.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2712,
+        "remaining_samples": 2711,
         "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9712,
+        "remaining_samples": 9711,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
