@@ -1,0 +1,23 @@
+{
+  "chat_id": "48f3261fce",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-18 17:03:03",
+  "updated_at": "2026-12-18 17:04:57",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-18 17:04:57",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo verificar si una fuente o noticia en internet es confiable antes de usarla en una investigaci\u00f3n? || ANSWER: Para comprobar si una fuente en l\u00ednea es confiable, revisa primero qui\u00e9n la publica y cu\u00e1l es su prop\u00f3sito: busca si hay autores identificados con experiencia en el tema, una secci\u00f3n editorial o institucional clara y si el sitio tiene fines informativos, acad\u00e9micos o comerciales. Despu\u00e9s, contrasta el dato con al menos dos o tres medios o documentos independientes que reporten lo mismo y revisa la fecha de publicaci\u00f3n o actualizaci\u00f3n para asegurarte de que la informaci\u00f3n siga vigente. Tambi\u00e9n conviene revisar las fuentes o enlaces que cita el art\u00edculo, distinguir entre una noticia o dato verificado y una columna de opini\u00f3n, y desconfiar de titulares sensacionalistas o p\u00e1ginas sin respaldo que no citan evidencias.",
+      "timestamp": "2026-12-18 17:04:57",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
