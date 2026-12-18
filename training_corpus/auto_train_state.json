@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 76,
-  "samples_added": 110,
-  "ai_generated_questions": 49,
+  "cycles_completed": 77,
+  "samples_added": 111,
+  "ai_generated_questions": 50,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -56,22 +56,23 @@
     "Methyl, main ek small café chalata hoon aur Instagram reels ke liye coffee, pastries aur table lighting ke videos shoot karta hoon, par indoor lighting mein food colors dull aate hain aur camera shake bhi dikhta hai—is setup ko improve karne ke liye practical tips batao.",
     "मेथिल, मैं अपने घर की छत पर लगे पौधों की पत्तियों पर पड़ने वाले पीले धब्बों और कीड़ों की पहचान फ़ोन के कैमरे से करना चाहता हूँ ताकि सही समय पर जैविक उपचार कर सकूँ। कैमरे से सही फ़ोटो लेने और बीमारी पहचानने का सबसे अच्छा तरीका क्या है?",
     "Methyl, I'm cataloging a box of old handwritten family recipes from the 1960s on faded index cards—some have grease stains and faint ink. How can I photograph and process them so they stay legible and organized?",
-    "Methyl, estoy organizando las fotos de mis productos de cerámica artesanal para mi tienda en línea y quiero saber cómo evaluar si la iluminación y el encuadre muestran bien los esmaltes sin exagerar los colores. ¿En qué me debería fijar al revisar cada imagen?"
+    "Methyl, estoy organizando las fotos de mis productos de cerámica artesanal para mi tienda en línea y quiero saber cómo evaluar si la iluminación y el encuadre muestran bien los esmaltes sin exagerar los colores. ¿En qué me debería fijar al revisar cada imagen?",
+    "Methyl, je prépare des photos de mes meubles en bois massif restaurés pour les publier sur une plateforme d'occasion. Comment puis-je éclairer et cadrer mes photos pour que les acheteurs voient bien la teinte du bois, les grains et les éventuelles petites marques d'usure sans créer d'ombres trompeuses ?"
   ],
-  "last_run_at": "2026-12-18 18:10:43",
+  "last_run_at": "2026-12-18 18:17:44",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, estoy organizando las fotos de mis productos de cerámica artesanal para mi tienda en línea y quiero saber cómo evaluar si la iluminación y el encuadre muestran bien los esmaltes sin exagerar los colores. ¿En qué me debería fijar al revisar cada imagen?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je prépare des photos de mes meubles en bois massif restaurés pour les publier sur une plateforme d'occasion. Comment puis-je éclairer et cadrer mes photos pour que les acheteurs voient bien la teinte du bois, les grains et les éventuelles petites marques d'usure sans créer d'ombres trompeuses ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 124,
+  "total_corpus_samples": 125,
   "total_clusters": 10,
-  "vocab_size": 4774,
+  "vocab_size": 4869,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 25,
+    "identity_memory": 26,
     "image_vision_media": 4,
     "general_dialogue": 18,
     "phone_automation": 8,
@@ -82,10 +83,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 110,
+    "step": 111,
     "target_steps": 2000,
-    "progress_pct": 29.21,
-    "total_tokens_trained": 7188,
+    "progress_pct": 28.18,
+    "total_tokens_trained": 7259,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -95,14 +96,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.112,
+    "current_loss": 2.283,
     "best_loss": 0.8317,
-    "perplexity": 8.26,
+    "perplexity": 9.81,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 13,
+      "identity_memory": 14,
       "image_vision_media": 4,
       "general_dialogue": 18,
       "phone_automation": 8,
@@ -114,18 +115,11 @@
       "hinglish": 44,
       "english": 26,
       "hindi_devanagari": 22,
-      "european_latin": 12,
+      "european_latin": 13,
       "cjk_japanese": 2,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 86,
-        "loss": 1.9029,
-        "cluster": "coding_web_dev",
-        "language": "english",
-        "progress_pct": 29.72
-      },
       {
         "step": 87,
         "loss": 1.7425,
@@ -293,32 +287,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.21
+      },
+      {
+        "step": 111,
+        "loss": 2.283,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.18
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 124,
+    "current_samples": 125,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 376,
+        "remaining_samples": 375,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2876,
+        "remaining_samples": 2875,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9876,
+        "remaining_samples": 9875,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
