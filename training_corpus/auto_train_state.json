@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 92,
-  "samples_added": 125,
-  "ai_generated_questions": 64,
+  "cycles_completed": 94,
+  "samples_added": 126,
+  "ai_generated_questions": 65,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -71,22 +71,23 @@
     "மெத்தில், நான் என் கைவினைப் பித்தளை விளக்குகள் மற்றும் வெண்கலச் சிலைகளின் உண்மையான நிறமும் பிரகாசமும் மாறாமல் தெளிவான புகைப்படங்கள் எடுக்க விரும்புகிறேன்; அதற்கான சிறந்த வெளிச்சம் மற்றும் கேமரா அமைப்புகளைச் சொல்ல முடியுமா?",
     "メチル、手描きの陶器のマグカップや花瓶を、実物に近い自然な色合いで綺麗に撮影したいのですが、光の当て方やカメラ設定のコツを教えてください。",
     "Methyl, mujhe apne handmade silver jewelry aur oxidised earrings ke clean, accurate-color photos lene hain online catalog ke liye—lighting aur camera settings ke best tips kya honge?",
-    "मेथिल, मैं अपने हाथ से बने सुगंधित सोया वैक्स मोमबत्तियों और टेराकोटा होल्डर्स की साफ़ और असली रंगों वाली फ़ोटो लेना चाहता हूँ। रोशनी, बैकग्राउंड और फ़ोन या कैमरे की सेटिंग्स के लिए क्या टिप्स हैं?"
+    "मेथिल, मैं अपने हाथ से बने सुगंधित सोया वैक्स मोमबत्तियों और टेराकोटा होल्डर्स की साफ़ और असली रंगों वाली फ़ोटो लेना चाहता हूँ। रोशनी, बैकग्राउंड और फ़ोन या कैमरे की सेटिंग्स के लिए क्या टिप्स हैं?",
+    "Methyl, quiero tomar fotos de mis piezas de cerámica esmaltada hechas a mano para publicarlas en mi tienda online, pero el brillo del esmalte siempre crea reflejos blancos molestos y distorsiona los colores reales. ¿Cómo puedo iluminarlas y configurar la cámara para que se vean nítidas y fieles al original?"
   ],
-  "last_run_at": "2026-12-18 20:08:36",
+  "last_run_at": "2026-12-18 20:23:46",
   "last_cluster": "image_vision_media",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अपने हाथ से बने सुगंधित सोया वैक्स मोमबत्तियों और टेराकोटा होल्डर्स की साफ़ और असली रंगों वाली फ़ोटो लेना चाहता हूँ। रोशनी, बैकग्राउंड और फ़ोन या कैमरे की सेटिंग्स के लिए क्या टिप्स हैं?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, quiero tomar fotos de mis piezas de cerámica esmaltada hechas a mano para publicarlas en mi tienda online, pero el brillo del esmalte siempre crea reflejos blancos molestos y distorsiona los colores reales. ¿Cómo puedo iluminarlas y configurar la cámara para que se vean nítidas y fieles al original?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 139,
+  "total_corpus_samples": 140,
   "total_clusters": 10,
-  "vocab_size": 5817,
+  "vocab_size": 5857,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 29,
+    "identity_memory": 30,
     "image_vision_media": 4,
     "general_dialogue": 28,
     "phone_automation": 9,
@@ -97,10 +98,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 125,
+    "step": 126,
     "target_steps": 2000,
-    "progress_pct": 28.36,
-    "total_tokens_trained": 8253,
+    "progress_pct": 29.77,
+    "total_tokens_trained": 8324,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -110,14 +111,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3278,
+    "current_loss": 2.1047,
     "best_loss": 0.8317,
-    "perplexity": 10.26,
+    "perplexity": 8.2,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 17,
+      "identity_memory": 18,
       "image_vision_media": 4,
       "general_dialogue": 28,
       "phone_automation": 9,
@@ -129,18 +130,11 @@
       "hinglish": 46,
       "english": 27,
       "hindi_devanagari": 28,
-      "european_latin": 14,
+      "european_latin": 15,
       "cjk_japanese": 4,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 101,
-        "loss": 2.1543,
-        "cluster": "detailed_code_gen",
-        "language": "indic_regional",
-        "progress_pct": 28.65
-      },
       {
         "step": 102,
         "loss": 2.2248,
@@ -308,32 +302,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.36
+      },
+      {
+        "step": 126,
+        "loss": 2.1047,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.77
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 139,
+    "current_samples": 140,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 361,
+        "remaining_samples": 360,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2861,
+        "remaining_samples": 2860,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9861,
+        "remaining_samples": 9860,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
