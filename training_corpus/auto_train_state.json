@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 100,
-  "samples_added": 131,
-  "ai_generated_questions": 70,
+  "cycles_completed": 101,
+  "samples_added": 132,
+  "ai_generated_questions": 71,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -77,24 +77,25 @@
     "মেথিল, আমি আমার হাতে বানানো টেরাকোটা মাটির পাত্র এবং ডোকরা শিল্পকর্মের ছবি তুলতে চাই যাতে রঙ আর বুনন ঠিকঠাক বোঝা যায়। ঘরের ভেতর কী কী আলোর ব্যবস্থা আর ক্যামেরার সেটিংস ব্যবহার করলে ছবিগুলো পরিষ্কার আর আকর্ষণীয় হবে?",
     "मेथिल, मला माझ्या हाताने विणलेल्या पैठणी साड्या आणि जरीच्या पदराचे फोटो नैसर्गिक रंगात आणि नीट पोत (texture) दिसेल असे काढायचे आहेत. त्यासाठी प्रकाशयोजना, कॅमेरा सेटिंग्ज आणि फ्रेमिंगच्या टिप्स देशील का?",
     "மெத்தில், நான் எடுத்த குடும்ப விழா மற்றும் பயணப் புகைப்படங்களில் வெளிச்சம் குறைவாகவும், பின்னணி சற்று கலவையாகவும் உள்ளது. அவற்றை இயல்பான நிறங்களுடன் தெளிவாக மாற்றி, ஆல்பமாகத் தொகுக்க என்ன வழிமுறைகளைப் பின்பற்றலாம்?",
-    "メチル、自分で作った木製のカッティングボードや小物入れの角や木目をなめらかに仕上げるコツを教えてください。サンドペーパーの番手の進め方や、オイル仕上げ・ワックス仕上げの手順も知りたいです。"
+    "メチル、自分で作った木製のカッティングボードや小物入れの角や木目をなめらかに仕上げるコツを教えてください。サンドペーパーの番手の進め方や、オイル仕上げ・ワックス仕上げの手順も知りたいです。",
+    "मेथिल, मुझे घर पर बने देसी घी और अचार की पैकिंग व शेल्फ-लाइफ बढ़ाने के लिए आसान तरीके बताओ, ताकि ऑनलाइन ऑर्डर भेजते समय वे खराब न हों।"
   ],
-  "last_run_at": "2026-12-18 20:57:27",
+  "last_run_at": "2026-12-18 21:01:00",
   "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे घर पर बने देसी घी और अचार की पैकिंग व शेल्फ-लाइफ बढ़ाने के लिए आसान तरीके बताओ, ताकि ऑनलाइन ऑर्डर भेजते समय वे खराब न हों।",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 147,
+  "total_corpus_samples": 149,
   "total_clusters": 10,
-  "vocab_size": 6179,
+  "vocab_size": 6237,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 32,
+    "identity_memory": 33,
     "image_vision_media": 5,
-    "general_dialogue": 32,
+    "general_dialogue": 33,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -103,10 +104,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 131,
+    "step": 132,
     "target_steps": 2000,
-    "progress_pct": 28.61,
-    "total_tokens_trained": 8679,
+    "progress_pct": 29.06,
+    "total_tokens_trained": 8750,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -116,16 +117,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3195,
+    "current_loss": 2.251,
     "best_loss": 0.8317,
-    "perplexity": 10.17,
+    "perplexity": 9.5,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 32,
+      "general_dialogue": 33,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -134,19 +135,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 27,
-      "hindi_devanagari": 30,
+      "hindi_devanagari": 31,
       "european_latin": 16,
       "cjk_japanese": 5,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 107,
-        "loss": 2.0977,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.2
-      },
       {
         "step": 108,
         "loss": 2.1379,
@@ -314,32 +308,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 28.61
+      },
+      {
+        "step": 132,
+        "loss": 2.251,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.06
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 147,
+    "current_samples": 149,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 353,
-        "estimated_days_left": 2.0,
+        "remaining_samples": 351,
+        "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2853,
+        "remaining_samples": 2851,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9853,
+        "remaining_samples": 9851,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
