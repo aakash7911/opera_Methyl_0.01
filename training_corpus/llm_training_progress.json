@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
-  "backend": "numpy",
-  "step": 64,
+  "backend": "pure_python",
+  "step": 65,
   "target_steps": 2000,
-  "progress_pct": 2.08,
-  "total_tokens_trained": 3922,
-  "vocab_size": 449,
+  "progress_pct": 35.68,
+  "total_tokens_trained": 3993,
+  "vocab_size": 453,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,9 +14,9 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 6.2625,
-  "best_loss": 6.1802,
-  "perplexity": 524.53,
+  "current_loss": 0.8317,
+  "best_loss": 0.8317,
+  "perplexity": 2.3,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 1,
@@ -25,7 +25,7 @@
     "image_vision_media": 4,
     "general_dialogue": 6,
     "phone_automation": 8,
-    "study_exam_qa": 2,
+    "study_exam_qa": 3,
     "detailed_code_gen": 1,
     "web_research_task": 1
   },
@@ -33,16 +33,9 @@
     "hinglish": 40,
     "english": 20,
     "hindi_devanagari": 3,
-    "european_latin": 1
+    "european_latin": 2
   },
   "loss_history": [
-    {
-      "step": 40,
-      "loss": 6.2077,
-      "cluster": "phone_automation",
-      "language": "hinglish",
-      "progress_pct": 1.56
-    },
     {
       "step": 41,
       "loss": 6.2232,
@@ -210,6 +203,13 @@
       "cluster": "coding_web_dev",
       "language": "hindi_devanagari",
       "progress_pct": 2.08
+    },
+    {
+      "step": 65,
+      "loss": 0.8317,
+      "cluster": "study_exam_qa",
+      "language": "european_latin",
+      "progress_pct": 35.68
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -226,7 +226,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 449,
+    "vocab_size": 453,
     "merges": [
       [
         110,
@@ -1147,6 +1147,26 @@
         445,
         199,
         448
+      ],
+      [
+        109,
+        265,
+        449
+      ],
+      [
+        318,
+        110,
+        450
+      ],
+      [
+        120,
+        118,
+        451
+      ],
+      [
+        118,
+        321,
+        452
       ]
     ]
   }
