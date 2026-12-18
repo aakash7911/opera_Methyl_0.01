@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 273,
-  "samples_added": 275,
-  "ai_generated_questions": 216,
+  "cycles_completed": 274,
+  "samples_added": 276,
+  "ai_generated_questions": 217,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -221,22 +221,23 @@
     "メチル、カフェのメニューボードをスマホで撮ったんだけど、照明の反射や斜めの角度で文字が読みにくいんだ。写真から文字をきれいに読み取って、整理されたメニュー表にまとめてくれる？",
     "Methyl, maine aaj shaam market se jo fresh vegetables aur fruits kharide hain, unki photo dekh kar bata sakte ho ki kaunsi cheez kitni fresh lag rahi hai aur use kaise store karna chahiye?",
     "मिथाइल, मैंने आज अपनी छोटी सी बेकरी में बने अलग-अलग केक और पेस्ट्री की कई तस्वीरें ली हैं, लेकिन कुछ में रोशनी की चमक है और कुछ में कोण सही नहीं है। क्या तुम मुझे इन्हें एक साफ-सुथरे ऑनलाइन कैटलॉग और सोशल मीडिया पोस्ट के लिए व्यवस्थित और बेहतर बनाने में मदद कर सकते हो?",
-    "Methyl, I'm hosting a small family dinner tomorrow night with both English-speaking friends and relatives who are much more comfortable in Hindi and Hinglish. Can you help me plan a crowd-pleasing menu, write a polite invitation message in both English and Hinglish, and give me a quick prep checklist so I don't get overwhelmed?"
+    "Methyl, I'm hosting a small family dinner tomorrow night with both English-speaking friends and relatives who are much more comfortable in Hindi and Hinglish. Can you help me plan a crowd-pleasing menu, write a polite invitation message in both English and Hinglish, and give me a quick prep checklist so I don't get overwhelmed?",
+    "Methyl, mañana empiezo un trabajo remoto desde casa y quiero organizar bien mi escritorio y mis horarios para no quemarme la primera semana. ¿Cómo me recomiendas estructurar el día y qué hábitos conviene fijar desde el inicio?"
   ],
-  "last_run_at": "2026-12-18 06:41:48",
+  "last_run_at": "2026-12-18 06:49:07",
   "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm hosting a small family dinner tomorrow night with both English-speaking friends and relatives who are much more comfortable in Hindi and Hinglish. Can you help me plan a crowd-pleasing menu, write a polite invitation message in both English and Hinglish, and give me a quick prep checklist so I don't get overwhelmed?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, mañana empiezo un trabajo remoto desde casa y quiero organizar bien mi escritorio y mis horarios para no quemarme la primera semana. ¿Cómo me recomiendas estructurar el día y qué hábitos conviene fijar desde el inicio?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 316,
+  "total_corpus_samples": 317,
   "total_clusters": 10,
-  "vocab_size": 13754,
+  "vocab_size": 13804,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
-    "identity_memory": 97,
+    "identity_memory": 98,
     "image_vision_media": 9,
     "general_dialogue": 93,
     "phone_automation": 8,
@@ -247,10 +248,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 275,
+    "step": 276,
     "target_steps": 2000,
-    "progress_pct": 30.57,
-    "total_tokens_trained": 18903,
+    "progress_pct": 30.77,
+    "total_tokens_trained": 18974,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -260,14 +261,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.7577,
+    "current_loss": 2.7311,
     "best_loss": 0.7998,
-    "perplexity": 15.76,
+    "perplexity": 15.35,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
-      "identity_memory": 68,
+      "identity_memory": 69,
       "image_vision_media": 8,
       "general_dialogue": 93,
       "phone_automation": 8,
@@ -279,18 +280,11 @@
       "hinglish": 64,
       "english": 42,
       "hindi_devanagari": 75,
-      "european_latin": 50,
+      "european_latin": 51,
       "indic_regional": 24,
       "cjk_japanese": 20
     },
     "loss_history": [
-      {
-        "step": 251,
-        "loss": 2.5568,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 31.04
-      },
       {
         "step": 252,
         "loss": 2.6911,
@@ -458,32 +452,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 30.57
+      },
+      {
+        "step": 276,
+        "loss": 2.7311,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 30.77
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 316,
+    "current_samples": 317,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 184,
+        "remaining_samples": 183,
         "estimated_days_left": 1.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2684,
+        "remaining_samples": 2683,
         "estimated_days_left": 14.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9684,
+        "remaining_samples": 9683,
         "estimated_days_left": 53.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
