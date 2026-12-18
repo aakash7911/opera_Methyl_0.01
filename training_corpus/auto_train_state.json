@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 69,
-  "samples_added": 103,
-  "ai_generated_questions": 42,
+  "cycles_completed": 70,
+  "samples_added": 104,
+  "ai_generated_questions": 43,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -49,21 +49,22 @@
     "मेथिल, मला एका छोट्या ई-कॉमर्स किंवा बिलिंग सिस्टमसाठी Node.js आणि Express वापरून REST API तयार करायचा आहे ज्यामध्ये उत्पादनांची (products) CRUD ऑपरेशन्स आणि JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय असेल. कृपया मला पूर्ण, तपशीलवार आणि चालवता येणारा (runnable) कोड मल्टी-फाइल `FILE: path` स्वरूपात दे.",
     "மெத்தில், ஒரு சிறிய சரக்கு மேலாண்மை (inventory management) செயலிக்காக FastAPI மற்றும் SQLite பயன்படுத்தி முழுமையான, விரிவான, இயக்கக்கூடிய Python குறியீட்டை பல கோப்புகளாக (`FILE: path`) தர முடியுமா? CRUD செயல்பாடுகள், உள்ளீட்டுச் சரிபார்ப்பு, மற்றும் பிழை கையாளுதல் ஆகியவை அதில் இருக்க வேண்டும்.",
     "Methyl, I'm building a product photo upload pipeline for an online store and want to convert user images to WebP while keeping sharp text on labels and small thumbnails fast to load. What resizing, compression, and quality settings should I start with?",
-    "মেথিল, আমি একটি ই-কমার্স অ্যাপের জন্য প্রোডাক্ট ছবি স্বয়ংক্রিয়ভাবে ক্রপ, রিসাইজ, ব্যাকগ্রাউন্ড রিমুভ এবং কোয়ালিটি চেক করার জন্য একটি ইমেজ ভিশন ও মিডিয়া পাইপলাইন তৈরি করতে চাই। পাইথন ব্যবহার করে এটি কীভাবে সাজাব এবং কোন কোন লাইব্রেরি বা টুল ব্যবহার করা সবচেয়ে ভালো হবে?"
+    "মেথিল, আমি একটি ই-কমার্স অ্যাপের জন্য প্রোডাক্ট ছবি স্বয়ংক্রিয়ভাবে ক্রপ, রিসাইজ, ব্যাকগ্রাউন্ড রিমুভ এবং কোয়ালিটি চেক করার জন্য একটি ইমেজ ভিশন ও মিডিয়া পাইপলাইন তৈরি করতে চাই। পাইথন ব্যবহার করে এটি কীভাবে সাজাব এবং কোন কোন লাইব্রেরি বা টুল ব্যবহার করা সবচেয়ে ভালো হবে?",
+    "मेथिल, मी माझ्या लहान फोटोग्राफी स्टुडिओसाठी क्लायंटचे फोटो बॅचमध्ये रीसाईझ, वॉटरमार्क आणि WebP मध्ये कन्व्हर्ट करणारी एक स्वयंचलित पाइपलाइन तयार करतो आहे. Python वापरून Pillow आणि ffmpeg सोबत ही प्रक्रिया कशी करावी ते समजावून सांगशील का?"
   ],
-  "last_run_at": "2026-12-18 17:20:34",
+  "last_run_at": "2026-12-18 17:27:47",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি একটি ই-কমার্স অ্যাপের জন্য প্রোডাক্ট ছবি স্বয়ংক্রিয়ভাবে ক্রপ, রিসাইজ, ব্যাকগ্রাউন্ড রিমুভ এবং কোয়ালিটি চেক করার জন্য একটি ইমেজ ভিশন ও মিডিয়া পাইপলাইন তৈরি করতে চাই। পাইথন ব্যবহার করে এটি কীভাবে সাজাব এবং কোন কোন লাইব্রেরি বা টুল ব্যবহার করা সবচেয়ে ভালো হবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी माझ्या लहान फोटोग्राफी स्टुडिओसाठी क्लायंटचे फोटो बॅचमध्ये रीसाईझ, वॉटरमार्क आणि WebP मध्ये कन्व्हर्ट करणारी एक स्वयंचलित पाइपलाइन तयार करतो आहे. Python वापरून Pillow आणि ffmpeg सोबत ही प्रक्रिया कशी करावी ते समजावून सांगशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 117,
+  "total_corpus_samples": 118,
   "total_clusters": 10,
-  "vocab_size": 4223,
+  "vocab_size": 4311,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 20,
+    "coding_web_dev": 21,
     "identity_memory": 22,
     "image_vision_media": 4,
     "general_dialogue": 16,
@@ -75,10 +76,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 103,
+    "step": 104,
     "target_steps": 2000,
-    "progress_pct": 28.62,
-    "total_tokens_trained": 6691,
+    "progress_pct": 28.7,
+    "total_tokens_trained": 6762,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -88,13 +89,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.17,
+    "current_loss": 2.1627,
     "best_loss": 0.8317,
-    "perplexity": 8.76,
+    "perplexity": 8.69,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 20,
+      "coding_web_dev": 21,
       "identity_memory": 10,
       "image_vision_media": 4,
       "general_dialogue": 16,
@@ -106,19 +107,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 25,
-      "hindi_devanagari": 20,
+      "hindi_devanagari": 21,
       "european_latin": 10,
       "cjk_japanese": 1,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 79,
-        "loss": 1.5341,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 31.78
-      },
       {
         "step": 80,
         "loss": 1.7382,
@@ -286,32 +280,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.62
+      },
+      {
+        "step": 104,
+        "loss": 2.1627,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.7
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 117,
+    "current_samples": 118,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 383,
+        "remaining_samples": 382,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2883,
+        "remaining_samples": 2882,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9883,
+        "remaining_samples": 9882,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
