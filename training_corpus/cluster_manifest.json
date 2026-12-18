@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 04:17:38",
-  "total_samples": 289,
+  "updated_at": "2026-12-18 04:24:55",
+  "total_samples": 290,
   "total_clusters": 10,
-  "vocab_size": 12871,
+  "vocab_size": 12897,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -114,28 +114,28 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 7,
+      "samples": 8,
       "languages": {
-        "english": 1,
+        "english": 2,
         "hinglish": 5,
         "indic_regional": 1
       },
       "top_tokens": [
-        "ai",
-        "akash",
-        "answer",
-        "asked",
+        "ek",
+        "expensive",
+        "ho",
+        "image",
+        "liye",
+        "படங்களைத்",
+        "aa",
+        "apne",
+        "aur",
         "banao",
-        "by",
-        "city",
-        "clear",
-        "cluster",
-        "clutter",
-        "cyberpunk",
-        "ek"
+        "betha",
+        "bina"
       ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-17 20:48:02"
+      "avg_quality": 0.975,
+      "updated_at": "2026-12-18 04:24:55"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -554,6 +554,7 @@
     "9e1d11e77ebe68dc269685d1",
     "f75dd81193a15cdfe3753b31",
     "884f2521fee12a6d406138d0",
-    "247d6ce404f993e1c499fcc6"
+    "247d6ce404f993e1c499fcc6",
+    "1c9056173620f019f17ef2fc"
   ]
 }
