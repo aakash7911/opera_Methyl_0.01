@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 224,
-  "samples_added": 232,
-  "ai_generated_questions": 173,
+  "cycles_completed": 225,
+  "samples_added": 233,
+  "ai_generated_questions": 174,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -178,24 +178,25 @@
     "Methyl, j'ai environ 200 photos de produits d'artisanat prises dans un studio maison avec un éclairage un peu inégal. Comment puis-je uniformiser la luminosité, corriger la balance des blancs et les exporter proprement pour ma boutique en ligne ?",
     "মিথাইল, আমার একটি অনলাইন ফ্যাশন বুটিকের জন্য তোলা প্রায় ১৮০টি প্রোডাক্টের ছবিতে ব্যাকগ্রাউন্ড রিমুভ করে সবগুলোকে একসাথে সাদা বা হালকা ব্যাকগ্রাউন্ডে সেট করতে এবং একই সাইজে ক্রপ করতে চাই। কীভাবে দ্রুত ও পরিষ্কারভাবে কাজটি করা যায়?",
     "मिथाइल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी घेतलेल्या सुमारे २५० स्ट्रीट फोटोग्राफीच्या RAW आणि JPEG फाईल्स व्यवस्थित वेगळ्या करायच्या, रंग सुधारायचे आणि सोशल मीडियासाठी तयार करायचे आहेत. या संपूर्ण कामासाठी मी कोणता वर्कफ्लो आणि कोणती टूल्स वापरू?",
-    "மித்தைல், என் யூடியூப் சமையல் சேனலுக்காக எடுத்த சுமார் 220 உணவுப் படங்கள் மற்றும் சில சமையல் வீடியோ கிளிப்புகள் உள்ளன. இவற்றை எவ்வாறு வேகமாக ஒழுங்கமைத்து, வண்ணம் திருத்தி (color grading), சமூக வலைத்தளங்களுக்கு ஏற்றவாறு அளவு மாற்றித் தயார் செய்வது?"
+    "மித்தைல், என் யூடியூப் சமையல் சேனலுக்காக எடுத்த சுமார் 220 உணவுப் படங்கள் மற்றும் சில சமையல் வீடியோ கிளிப்புகள் உள்ளன. இவற்றை எவ்வாறு வேகமாக ஒழுங்கமைத்து, வண்ணம் திருத்தி (color grading), சமூக வலைத்தளங்களுக்கு ஏற்றவாறு அளவு மாற்றித் தயார் செய்வது?",
+    "メチル、先日の京都旅行で撮った約400枚の風景や寺院の写真があるんだけど、手ブレ補正や露出の調整、それにSNS投稿用に縦長や正方形へトリミングする作業を効率よく進めたいんだよね。どんな手順やツールを組み合わせるのがいいかな？"
   ],
-  "last_run_at": "2026-12-18 01:40:57",
+  "last_run_at": "2026-12-18 01:49:57",
   "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "மித்தைல், என் யூடியூப் சமையல் சேனலுக்காக எடுத்த சுமார் 220 உணவுப் படங்கள் மற்றும் சில சமையல் வீடியோ கிளிப்புகள் உள்ளன. இவற்றை எவ்வாறு வேகமாக ஒழுங்கமைத்து, வண்ணம் திருத்தி (color grading), சமூக வலைத்தளங்களுக்கு ஏற்றவாறு அளவு மாற்றித் தயார் செய்வது?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、先日の京都旅行で撮った約400枚の風景や寺院の写真があるんだけど、手ブレ補正や露出の調整、それにSNS投稿用に縦長や正方形へトリミングする作業を効率よく進めたいんだよね。どんな手順やツールを組み合わせるのがいいかな？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 268,
+  "total_corpus_samples": 269,
   "total_clusters": 10,
-  "vocab_size": 12070,
+  "vocab_size": 12086,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
     "coding_web_dev": 36,
     "identity_memory": 77,
     "image_vision_media": 7,
-    "general_dialogue": 73,
+    "general_dialogue": 74,
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 11,
@@ -204,10 +205,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 232,
+    "step": 233,
     "target_steps": 2000,
-    "progress_pct": 31.1,
-    "total_tokens_trained": 15850,
+    "progress_pct": 30.4,
+    "total_tokens_trained": 15921,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -217,16 +218,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4471,
+    "current_loss": 2.5643,
     "best_loss": 0.7998,
-    "perplexity": 11.55,
+    "perplexity": 12.99,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 35,
       "identity_memory": 52,
       "image_vision_media": 6,
-      "general_dialogue": 73,
+      "general_dialogue": 74,
       "phone_automation": 8,
       "study_exam_qa": 7,
       "detailed_code_gen": 4,
@@ -238,16 +239,9 @@
       "hindi_devanagari": 62,
       "european_latin": 41,
       "indic_regional": 20,
-      "cjk_japanese": 15
+      "cjk_japanese": 16
     },
     "loss_history": [
-      {
-        "step": 208,
-        "loss": 2.3969,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 30.63
-      },
       {
         "step": 209,
         "loss": 2.3664,
@@ -415,32 +409,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 31.1
+      },
+      {
+        "step": 233,
+        "loss": 2.5643,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.4
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 268,
+    "current_samples": 269,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 232,
+        "remaining_samples": 231,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2732,
+        "remaining_samples": 2731,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9732,
+        "remaining_samples": 9731,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
