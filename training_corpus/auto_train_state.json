@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 240,
-  "samples_added": 248,
-  "ai_generated_questions": 189,
+  "cycles_completed": 241,
+  "samples_added": 249,
+  "ai_generated_questions": 190,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -194,24 +194,25 @@
     "Methyl, I just came back from a road trip along the Oregon coast and took around 450 photos on my mirrorless camera and phone. How can I quickly cull the best shots, batch-fix exposure and horizon tilt, and keep a consistent warm film look across my travel album without spending my whole weekend editing?",
     "Methyl, acabo de volver de una sesión de fotos en el mercado de flores y tengo unas 180 imágenes en RAW y JPG. ¿Cómo puedo filtrar las mejores tomas, unificar la paleta de colores cálidos y preparar versiones listas para un portafolio web y para redes sociales sin perder nitidez?",
     "Methyl, je viens de rentrer d'une exposition d'art contemporain à Lyon et j'ai pris environ 180 photos de sculptures et d'installations lumineuses, mais beaucoup ont des reflets sur les vitrines et des dominantes de couleur très différentes. Comment puis-je trier rapidement les meilleures images, corriger les reflets et harmoniser la lumière pour mon portfolio et mes réseaux sociaux ?",
-    "মিথাইল, আমি সম্প্রতি একটি নতুন ফটোগ্রাফি স্টুডিও খুলেছি এবং প্রথম প্রজেক্ট হিসেবে একটি জুয়েলারি ব্র্যান্ডের প্রায় ১৮০টি প্রোডাক্টের ছবি তুলেছি—ই-কমার্স ওয়েবসাইট ও ইনস্টাগ্রামের জন্য কোন ছবিগুলো সেরা হবে তা বেছে নিতে, আলো ও রঙের সামঞ্জস্য ঠিক করতে এবং ব্যাকগ্রাউন্ড পরিষ্কার করার একটি পরিষ্কার কর্মপদ্ধতি দিয়ে আমাকে সাহায্য করবে?"
+    "মিথাইল, আমি সম্প্রতি একটি নতুন ফটোগ্রাফি স্টুডিও খুলেছি এবং প্রথম প্রজেক্ট হিসেবে একটি জুয়েলারি ব্র্যান্ডের প্রায় ১৮০টি প্রোডাক্টের ছবি তুলেছি—ই-কমার্স ওয়েবসাইট ও ইনস্টাগ্রামের জন্য কোন ছবিগুলো সেরা হবে তা বেছে নিতে, আলো ও রঙের সামঞ্জস্য ঠিক করতে এবং ব্যাকগ্রাউন্ড পরিষ্কার করার একটি পরিষ্কার কর্মপদ্ধতি দিয়ে আমাকে সাহায্য করবে?",
+    "मिथाइल, मी नुकताच एका लहानशा पुण्याच्या बेकरीसाठी केक आणि पेस्ट्रीचे काही फोटो काढले आहेत, पण ते थोडे फिके आणि कमी प्रकाशातले वाटत आहेत. कोणतेही महागडे सॉफ्टवेअर न वापरता हे फोटो अधिक आकर्षक कसे करायचे आणि सोशल मीडियावर पोस्ट करण्यासाठी योग्य कसे बनवायचे, याबद्दल तू मला मदत करशील का?"
   ],
-  "last_run_at": "2026-12-18 03:39:09",
+  "last_run_at": "2026-12-18 03:47:51",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি সম্প্রতি একটি নতুন ফটোগ্রাফি স্টুডিও খুলেছি এবং প্রথম প্রজেক্ট হিসেবে একটি জুয়েলারি ব্র্যান্ডের প্রায় ১৮০টি প্রোডাক্টের ছবি তুলেছি—ই-কমার্স ওয়েবসাইট ও ইনস্টাগ্রামের জন্য কোন ছবিগুলো সেরা হবে তা বেছে নিতে, আলো ও রঙের সামঞ্জস্য ঠিক করতে এবং ব্যাকগ্রাউন্ড পরিষ্কার করার একটি পরিষ্কার কর্মপদ্ধতি দিয়ে আমাকে সাহায্য করবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मिथाइल, मी नुकताच एका लहानशा पुण्याच्या बेकरीसाठी केक आणि पेस्ट्रीचे काही फोटो काढले आहेत, पण ते थोडे फिके आणि कमी प्रकाशातले वाटत आहेत. कोणतेही महागडे सॉफ्टवेअर न वापरता हे फोटो अधिक आकर्षक कसे करायचे आणि सोशल मीडियावर पोस्ट करण्यासाठी योग्य कसे बनवायचे, याबद्दल तू मला मदत करशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 284,
+  "total_corpus_samples": 285,
   "total_clusters": 10,
-  "vocab_size": 12687,
+  "vocab_size": 12742,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
     "coding_web_dev": 36,
     "identity_memory": 84,
     "image_vision_media": 7,
-    "general_dialogue": 81,
+    "general_dialogue": 82,
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 11,
@@ -220,10 +221,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 248,
+    "step": 249,
     "target_steps": 2000,
-    "progress_pct": 30.21,
-    "total_tokens_trained": 16986,
+    "progress_pct": 31.03,
+    "total_tokens_trained": 17057,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -233,16 +234,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6737,
+    "current_loss": 2.5476,
     "best_loss": 0.7998,
-    "perplexity": 14.49,
+    "perplexity": 12.78,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 35,
       "identity_memory": 59,
       "image_vision_media": 6,
-      "general_dialogue": 81,
+      "general_dialogue": 82,
       "phone_automation": 8,
       "study_exam_qa": 7,
       "detailed_code_gen": 4,
@@ -251,19 +252,12 @@
     "languages_trained": {
       "hinglish": 60,
       "english": 38,
-      "hindi_devanagari": 67,
+      "hindi_devanagari": 68,
       "european_latin": 45,
       "indic_regional": 21,
       "cjk_japanese": 17
     },
     "loss_history": [
-      {
-        "step": 224,
-        "loss": 2.5548,
-        "cluster": "coding_web_dev",
-        "language": "cjk_japanese",
-        "progress_pct": 30.17
-      },
       {
         "step": 225,
         "loss": 2.4682,
@@ -431,32 +425,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.21
+      },
+      {
+        "step": 249,
+        "loss": 2.5476,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.03
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 284,
+    "current_samples": 285,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 216,
+        "remaining_samples": 215,
         "estimated_days_left": 1.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2716,
+        "remaining_samples": 2715,
         "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9716,
+        "remaining_samples": 9715,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
