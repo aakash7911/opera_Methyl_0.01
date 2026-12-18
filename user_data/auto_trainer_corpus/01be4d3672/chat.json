@@ -1,0 +1,45 @@
+{
+  "chat_id": "01be4d3672",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-18 20:50:51",
+  "updated_at": "2026-12-18 20:52:35",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Tamil for domain 'image_vision_media'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, mujhe apne handmade silver jewelry aur oxidised earr; \u092e\u0947\u0925\u093f\u0932, \u092e\u0948\u0902 \u0905\u092a\u0928\u0947 \u0939\u093e\u0925 \u0938\u0947 \u092c\u0928\u0947 \u0938\u0941\u0917\u0902\u0927\u093f\u0924 \u0938\u094b\u092f\u093e \u0935\u0948\u0915\u094d\u0938 \u092e\u094b\u092e\u092c\u0924\u094d\u0924\u093f\u092f\u094b\u0902 \u0914\u0930; Methyl, quiero tomar fotos de mis piezas de cer\u00e1mica esmalta; Methyl, j'aimerais prendre de belles photos de mes tableaux ; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09ae\u09bf \u0986\u09ae\u09be\u09b0 \u09b9\u09be\u09a4\u09c7 \u09ac\u09be\u09a8\u09be\u09a8\u09cb \u099f\u09c7\u09b0\u09be\u0995\u09cb\u099f\u09be \u09ae\u09be\u099f\u09bf\u09b0 \u09aa\u09be\u09a4\u09cd\u09b0 \u098f\u09ac\u0982 \u09a1\u09cb\u0995\u09b0\u09be \u09b6; \u092e\u0947\u0925\u093f\u0932, \u092e\u0932\u093e \u092e\u093e\u091d\u094d\u092f\u093e \u0939\u093e\u0924\u093e\u0928\u0947 \u0935\u093f\u0923\u0932\u0947\u0932\u094d\u092f\u093e \u092a\u0948\u0920\u0923\u0940 \u0938\u093e\u0921\u094d\u092f\u093e \u0906\u0923\u093f \u091c\u0930\u0940\u091a\u094d\u092f\u093e ]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-18 20:52:35",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Ye rahi aapki photo (methyl_photo.jpg)! Aap is par '\ud83c\udfa8 Studio' click karke filters/text edit bhi kar sakte hain.",
+      "timestamp": "2026-12-18 20:52:35",
+      "files": [],
+      "attachments": [
+        {
+          "name": "methyl_photo.jpg",
+          "kind": "image",
+          "mime": "image/jpeg",
+          "size": 113478,
+          "summary": "methyl_photo.jpg | 768x724 (landscape) | JPEG/RGB | 111KB | tone: balanced | colors: #8a9099, #71737b, #a1abb4, #453a3e",
+          "source": "ai_generated",
+          "uploaded_at": "2026-12-18 20:52:35"
+        }
+      ]
+    }
+  ],
+  "file_summaries": {},
+  "attachments": [
+    {
+      "name": "methyl_photo.jpg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "size": 113478,
+      "summary": "methyl_photo.jpg | 768x724 (landscape) | JPEG/RGB | 111KB | tone: balanced | colors: #8a9099, #71737b, #a1abb4, #453a3e",
+      "extracted_text": "",
+      "source": "ai_generated",
+      "uploaded_at": "2026-12-18 20:52:35"
+    }
+  ]
+}
