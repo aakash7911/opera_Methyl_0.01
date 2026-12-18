@@ -1,0 +1,23 @@
+{
+  "chat_id": "3949fda21c",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-18 16:45:23",
+  "updated_at": "2026-12-18 16:46:57",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in French for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: [Methyl, tengo un examen de biolog\u00eda celular la pr\u00f3xima seman; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09ae\u09be\u09b0 \u09b8\u09be\u09ae\u09a8\u09c7 \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac\u09aa\u09c2\u09b0\u09cd\u09a3 \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0986\u09b8\u099b\u09c7 \u098f\u09ac\u0982 \u0986\u09ae\u09bf \u0987\u09a4\u09bf\u09b9\u09be\u09b8 \u0993; Methyl, agle mahine mere GATE Computer Science ke exam mein ; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 \u090f\u0915 \u091b\u094b\u091f\u0947 \u0908-\u0915\u0949\u092e\u0930\u094d\u0938 \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0915\u0947 \u0932\u093f\u090f \u092d\u093e\u0930\u0924 \u092e\u0947\u0902 \u092a\u0947\u092e\u0947\u0902; Methyl, I'm comparing headless browser libraries like Playwr; Methyl, necesito el c\u00f3digo completo y ejecutable en Python c]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-18 16:46:57",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question crea un gestor de tareas completo en node js con servidor http sin dependencias externas",
+      "timestamp": "2026-12-18 16:46:57",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
