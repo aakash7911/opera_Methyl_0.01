@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 236,
-  "samples_added": 244,
-  "ai_generated_questions": 185,
+  "cycles_completed": 237,
+  "samples_added": 245,
+  "ai_generated_questions": 186,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -190,22 +190,23 @@
     "மித்தைல், எனது கைவினைப் பட்டுப் புடவைகள் மற்றும் நகைகளுக்கான ஆன்லைன் ஸ்டோரில் தயாரிப்புப் படங்களை ஒரே மாதிரியாகவும் தெளிவாகவும் வைத்திருக்க என்ன செய்ய வேண்டும்? எந்த ஒளி அமைப்பு மற்றும் பின்னணி சிறப்பாக இருக்கும்?",
     "メチル、先日の京都の紅葉巡りで撮った約220枚の写真の中から、SNS投稿用のベストショットを選びつつ、色味や構図を統一して整理したいんだけど、どんな流れで進めるのが一番効率的かな？",
     "Methyl, maine apni cousin ki shaadi mein DSLR aur phone dono se lagbhag 450 photos aur 25 short video clips shoot kiye hain. Inmein se best moments chhantne, blur ya dark shots alag karne, aur ek clean wedding highlight reel ke liye photos aur clips organize karne ka smart workflow batao.",
-    "मिथाइल, मैंने हाल ही में एक छोटे से कैफ़े के मेन्यू और सोशल मीडिया पोस्ट्स के लिए लगभग 140 फ़ूड फ़ोटो खींची हैं। इनमें से कई तस्वीरों में हल्की रोशनी की कमी है, कुछ थोड़ी धुंधली हैं और सबका रंग-रूप एक जैसा नहीं दिख रहा। क्या तुम मुझे इन तस्वीरों को छांटने, बेस्ट शॉट्स चुनने और एक जैसा साफ़-सुथरा लुक देने का आसान तरीका बता सकते हो?"
+    "मिथाइल, मैंने हाल ही में एक छोटे से कैफ़े के मेन्यू और सोशल मीडिया पोस्ट्स के लिए लगभग 140 फ़ूड फ़ोटो खींची हैं। इनमें से कई तस्वीरों में हल्की रोशनी की कमी है, कुछ थोड़ी धुंधली हैं और सबका रंग-रूप एक जैसा नहीं दिख रहा। क्या तुम मुझे इन तस्वीरों को छांटने, बेस्ट शॉट्स चुनने और एक जैसा साफ़-सुथरा लुक देने का आसान तरीका बता सकते हो?",
+    "Methyl, I just came back from a road trip along the Oregon coast and took around 450 photos on my mirrorless camera and phone. How can I quickly cull the best shots, batch-fix exposure and horizon tilt, and keep a consistent warm film look across my travel album without spending my whole weekend editing?"
   ],
-  "last_run_at": "2026-12-18 03:09:10",
+  "last_run_at": "2026-12-18 03:17:36",
   "last_cluster": "image_vision_media",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मिथाइल, मैंने हाल ही में एक छोटे से कैफ़े के मेन्यू और सोशल मीडिया पोस्ट्स के लिए लगभग 140 फ़ूड फ़ोटो खींची हैं। इनमें से कई तस्वीरों में हल्की रोशनी की कमी है, कुछ थोड़ी धुंधली हैं और सबका रंग-रूप एक जैसा नहीं दिख रहा। क्या तुम मुझे इन तस्वीरों को छांटने, बेस्ट शॉट्स चुनने और एक जैसा साफ़-सुथरा लुक देने का आसान तरीका बता सकते हो?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I just came back from a road trip along the Oregon coast and took around 450 photos on my mirrorless camera and phone. How can I quickly cull the best shots, batch-fix exposure and horizon tilt, and keep a consistent warm film look across my travel album without spending my whole weekend editing?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 280,
+  "total_corpus_samples": 281,
   "total_clusters": 10,
-  "vocab_size": 12511,
+  "vocab_size": 12553,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
     "coding_web_dev": 36,
-    "identity_memory": 81,
+    "identity_memory": 82,
     "image_vision_media": 7,
     "general_dialogue": 80,
     "phone_automation": 8,
@@ -216,10 +217,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 244,
+    "step": 245,
     "target_steps": 2000,
-    "progress_pct": 30.94,
-    "total_tokens_trained": 16702,
+    "progress_pct": 29.42,
+    "total_tokens_trained": 16773,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -229,14 +230,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5348,
+    "current_loss": 2.7858,
     "best_loss": 0.7998,
-    "perplexity": 12.61,
+    "perplexity": 16.21,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 35,
-      "identity_memory": 56,
+      "identity_memory": 57,
       "image_vision_media": 6,
       "general_dialogue": 80,
       "phone_automation": 8,
@@ -246,20 +247,13 @@
     },
     "languages_trained": {
       "hinglish": 60,
-      "english": 37,
+      "english": 38,
       "hindi_devanagari": 66,
       "european_latin": 43,
       "indic_regional": 21,
       "cjk_japanese": 17
     },
     "loss_history": [
-      {
-        "step": 220,
-        "loss": 2.3988,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 31.01
-      },
       {
         "step": 221,
         "loss": 2.5304,
@@ -427,32 +421,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.94
+      },
+      {
+        "step": 245,
+        "loss": 2.7858,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 29.42
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 280,
+    "current_samples": 281,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 220,
+        "remaining_samples": 219,
         "estimated_days_left": 1.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2720,
+        "remaining_samples": 2719,
         "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9720,
+        "remaining_samples": 9719,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
