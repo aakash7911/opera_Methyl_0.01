@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Frontend Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#home" class="logo">Aarav<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <p class="eyebrow">Creative Frontend Developer</p>
+      <h1>Clean, fast aur responsive web experiences banata hoon.</h1>
+      <p class="hero-copy">
+        Main modern HTML, CSS aur JavaScript ke saath accessible aur user-friendly interfaces design aur build karta hoon.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn primary">Projects Dekho</a>
+        <a href="#contact" class="btn secondary">Baat Karein</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <p class="section-lead">
+        Mujhe clean layouts, smooth micro-interactions aur performance-focused code pasand hai.
+      </p>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Frontend Core</h3>
+          <p>Semantic HTML5, modern CSS Grid/Flexbox, aur clean vanilla JavaScript.</p>
+        </div>
+        <div class="card">
+          <h3>Responsive Design</h3>
+          <p>Mobile-first approach jo har screen size par sharp aur balanced dikhe.</p>
+        </div>
+        <div class="card">
+          <h3>UI & Accessibility</h3>
+          <p>Clear hierarchy, readable contrast, aur keyboard-friendly controls.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Featured Projects</h2>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web Apps</button>
+        <button class="filter-btn" data-filter="ui">UI Systems</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <h2>Contact</h2>
+      <p class="section-lead">Kisi project ya collaboration ke liye neeche form bharo.</p>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Naam</label>
+          <input id="name" name="name" type="text" placeholder="Tumhara naam" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="tum@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Project ke baare mein likho..." required></textarea>
+        </div>
+        <button type="submit" class="btn primary">Message Bhejo</button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Aarav Sharma. Sabhi adhikar surakshit.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
