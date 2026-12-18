@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 238,
-  "samples_added": 246,
-  "ai_generated_questions": 187,
+  "cycles_completed": 239,
+  "samples_added": 247,
+  "ai_generated_questions": 188,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -192,22 +192,23 @@
     "Methyl, maine apni cousin ki shaadi mein DSLR aur phone dono se lagbhag 450 photos aur 25 short video clips shoot kiye hain. Inmein se best moments chhantne, blur ya dark shots alag karne, aur ek clean wedding highlight reel ke liye photos aur clips organize karne ka smart workflow batao.",
     "मिथाइल, मैंने हाल ही में एक छोटे से कैफ़े के मेन्यू और सोशल मीडिया पोस्ट्स के लिए लगभग 140 फ़ूड फ़ोटो खींची हैं। इनमें से कई तस्वीरों में हल्की रोशनी की कमी है, कुछ थोड़ी धुंधली हैं और सबका रंग-रूप एक जैसा नहीं दिख रहा। क्या तुम मुझे इन तस्वीरों को छांटने, बेस्ट शॉट्स चुनने और एक जैसा साफ़-सुथरा लुक देने का आसान तरीका बता सकते हो?",
     "Methyl, I just came back from a road trip along the Oregon coast and took around 450 photos on my mirrorless camera and phone. How can I quickly cull the best shots, batch-fix exposure and horizon tilt, and keep a consistent warm film look across my travel album without spending my whole weekend editing?",
-    "Methyl, acabo de volver de una sesión de fotos en el mercado de flores y tengo unas 180 imágenes en RAW y JPG. ¿Cómo puedo filtrar las mejores tomas, unificar la paleta de colores cálidos y preparar versiones listas para un portafolio web y para redes sociales sin perder nitidez?"
+    "Methyl, acabo de volver de una sesión de fotos en el mercado de flores y tengo unas 180 imágenes en RAW y JPG. ¿Cómo puedo filtrar las mejores tomas, unificar la paleta de colores cálidos y preparar versiones listas para un portafolio web y para redes sociales sin perder nitidez?",
+    "Methyl, je viens de rentrer d'une exposition d'art contemporain à Lyon et j'ai pris environ 180 photos de sculptures et d'installations lumineuses, mais beaucoup ont des reflets sur les vitrines et des dominantes de couleur très différentes. Comment puis-je trier rapidement les meilleures images, corriger les reflets et harmoniser la lumière pour mon portfolio et mes réseaux sociaux ?"
   ],
-  "last_run_at": "2026-12-18 03:24:41",
+  "last_run_at": "2026-12-18 03:31:52",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, acabo de volver de una sesión de fotos en el mercado de flores y tengo unas 180 imágenes en RAW y JPG. ¿Cómo puedo filtrar las mejores tomas, unificar la paleta de colores cálidos y preparar versiones listas para un portafolio web y para redes sociales sin perder nitidez?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je viens de rentrer d'une exposition d'art contemporain à Lyon et j'ai pris environ 180 photos de sculptures et d'installations lumineuses, mais beaucoup ont des reflets sur les vitrines et des dominantes de couleur très différentes. Comment puis-je trier rapidement les meilleures images, corriger les reflets et harmoniser la lumière pour mon portfolio et mes réseaux sociaux ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 282,
+  "total_corpus_samples": 283,
   "total_clusters": 10,
-  "vocab_size": 12603,
+  "vocab_size": 12646,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
     "coding_web_dev": 36,
-    "identity_memory": 83,
+    "identity_memory": 84,
     "image_vision_media": 7,
     "general_dialogue": 80,
     "phone_automation": 8,
@@ -218,10 +219,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 246,
+    "step": 247,
     "target_steps": 2000,
-    "progress_pct": 30.32,
-    "total_tokens_trained": 16844,
+    "progress_pct": 29.08,
+    "total_tokens_trained": 16915,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -231,14 +232,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6464,
+    "current_loss": 2.8521,
     "best_loss": 0.7998,
-    "perplexity": 14.1,
+    "perplexity": 17.32,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 35,
-      "identity_memory": 58,
+      "identity_memory": 59,
       "image_vision_media": 6,
       "general_dialogue": 80,
       "phone_automation": 8,
@@ -250,18 +251,11 @@
       "hinglish": 60,
       "english": 38,
       "hindi_devanagari": 66,
-      "european_latin": 44,
+      "european_latin": 45,
       "indic_regional": 21,
       "cjk_japanese": 17
     },
     "loss_history": [
-      {
-        "step": 222,
-        "loss": 2.573,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.99
-      },
       {
         "step": 223,
         "loss": 2.3919,
@@ -429,32 +423,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 30.32
+      },
+      {
+        "step": 247,
+        "loss": 2.8521,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.08
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 282,
+    "current_samples": 283,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 218,
+        "remaining_samples": 217,
         "estimated_days_left": 1.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2718,
+        "remaining_samples": 2717,
         "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9718,
+        "remaining_samples": 9717,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
