@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 280,
-  "samples_added": 281,
-  "ai_generated_questions": 222,
+  "cycles_completed": 281,
+  "samples_added": 282,
+  "ai_generated_questions": 223,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -227,24 +227,25 @@
     "मिथाइल, मला उद्या सकाळी पुण्याहून मुंबईला महत्त्वाच्या मीटिंगसाठी जायचे आहे. ट्रेन, बस आणि स्वतःच्या कारने जाण्याचे पर्याय आहेत; मी वेळेवर आणि कमी ताणाशिवाय कसे पोहोचू? शिवाय प्रवासात मी ईमेल्स आणि प्रेझेंटेशनची तयारी कशी करू शकेन?",
     "மிதைல், நான் அடுத்த மாதம் முதல் முறையாகத் தனியாக ஒரு புதிய நகரத்திற்கு வேலைக்காக மாறுகிறேன். வீடு தேடுவது, பட்ஜெட் போடுவது, மற்றும் புதிய சூழலுக்குப் பழகுவது ஆகியவற்றில் எனக்கு எப்படித் திட்டமிட உதவ முடியும்?",
     "メチル、来週から新しいプログラミングスクールに通い始めて、英語のドキュメントも読めるようになりたいんだけど、学習スケジュールや効率的なコツを一緒に考えてもらえる？",
-    "Methyl, agle mahine se meri pehli full-time remote software engineering job shuru ho rahi hai aur mujhe English mein daily standups, code reviews aur client calls handle karne hain. Saath hi mujhe apna home office setup aur daily routine bhi smooth rakhna hai, toh ek practical guide de sakte ho?"
+    "Methyl, agle mahine se meri pehli full-time remote software engineering job shuru ho rahi hai aur mujhe English mein daily standups, code reviews aur client calls handle karne hain. Saath hi mujhe apna home office setup aur daily routine bhi smooth rakhna hai, toh ek practical guide de sakte ho?",
+    "मिथाइल, अगले हफ्ते से मेरा एक अंतरराष्ट्रीय क्लाइंट के साथ नया प्रोजेक्ट शुरू हो रहा है, जिसमें मुझे हिंदी, हिंग्लिश और अंग्रेजी तीनों में मीटिंग्स और ईमेल संभालने पड़ेंगे, साथ ही थोड़ा ऑटोमेशन और कोडिंग भी करनी है—मैं इसकी तैयारी कैसे करूँ?"
   ],
-  "last_run_at": "2026-12-18 07:32:46",
+  "last_run_at": "2026-12-18 07:39:59",
   "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, agle mahine se meri pehli full-time remote software engineering job shuru ho rahi hai aur mujhe English mein daily standups, code reviews aur client calls handle karne hain. Saath hi mujhe apna home office setup aur daily routine bhi smooth rakhna hai, toh ek practical guide de sakte ho?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मिथाइल, अगले हफ्ते से मेरा एक अंतरराष्ट्रीय क्लाइंट के साथ नया प्रोजेक्ट शुरू हो रहा है, जिसमें मुझे हिंदी, हिंग्लिश और अंग्रेजी तीनों में मीटिंग्स और ईमेल संभालने पड़ेंगे, साथ ही थोड़ा ऑटोमेशन और कोडिंग भी करनी है—मैं इसकी तैयारी कैसे करूँ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 322,
+  "total_corpus_samples": 323,
   "total_clusters": 10,
-  "vocab_size": 14057,
+  "vocab_size": 14090,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
     "identity_memory": 99,
     "image_vision_media": 9,
-    "general_dialogue": 96,
+    "general_dialogue": 97,
     "phone_automation": 8,
     "study_exam_qa": 8,
     "detailed_code_gen": 12,
@@ -253,10 +254,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 281,
+    "step": 282,
     "target_steps": 2000,
-    "progress_pct": 30.61,
-    "total_tokens_trained": 19329,
+    "progress_pct": 31.53,
+    "total_tokens_trained": 19400,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -266,16 +267,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.7827,
+    "current_loss": 2.64,
     "best_loss": 0.7998,
-    "perplexity": 16.16,
+    "perplexity": 14.01,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
       "identity_memory": 70,
       "image_vision_media": 8,
-      "general_dialogue": 96,
+      "general_dialogue": 97,
       "phone_automation": 8,
       "study_exam_qa": 8,
       "detailed_code_gen": 5,
@@ -284,19 +285,12 @@
     "languages_trained": {
       "hinglish": 65,
       "english": 42,
-      "hindi_devanagari": 76,
+      "hindi_devanagari": 77,
       "european_latin": 52,
       "indic_regional": 25,
       "cjk_japanese": 21
     },
     "loss_history": [
-      {
-        "step": 257,
-        "loss": 2.5319,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.39
-      },
       {
         "step": 258,
         "loss": 2.3252,
@@ -464,32 +458,39 @@
         "cluster": "detailed_code_gen",
         "language": "hinglish",
         "progress_pct": 30.61
+      },
+      {
+        "step": 282,
+        "loss": 2.64,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.53
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 322,
+    "current_samples": 323,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 178,
+        "remaining_samples": 177,
         "estimated_days_left": 1.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2678,
+        "remaining_samples": 2677,
         "estimated_days_left": 14.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9678,
+        "remaining_samples": 9677,
         "estimated_days_left": 53.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
