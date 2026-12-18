@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 215,
-  "samples_added": 223,
-  "ai_generated_questions": 164,
+  "cycles_completed": 216,
+  "samples_added": 224,
+  "ai_generated_questions": 165,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -169,21 +169,22 @@
     "Methyl, comment puis-je optimiser et redimensionner efficacement un grand dossier d'images (JPG et PNG) pour un site web et des réseaux sociaux sans perdre trop de qualité visuelle ?",
     "মিথাইল, আমার একটি ওয়েবসাইটের ছবির গ্যালারির জন্য হাজারখানেক হাই-রেজোলিউশন JPEG ও PNG ছবি দ্রুত অপ্টিমাইজ, রিসাইজ এবং WebP ফরম্যাটে রূপান্তর করার একটি নির্ভরযোগ্য ওয়েবফ্লো বা Python স্ক্রিপ্ট তৈরি করে দিতে পারবে?",
     "मिथाइल, माझ्या ई-कॉमर्स वेबसाइटसाठी शेकडो उत्पादनांचे फोटो वेगवेगळ्या आकारांमध्ये (sizes) बदलण्यासाठी, कॉम्प्रेस करण्यासाठी आणि WebP फॉरमॅटमध्ये कन्व्हर्ट करण्यासाठी मला एक सोपी आणि वेगवान पद्धत किंवा Python स्क्रिप्ट सांगशील का?",
-    "மெத்தில், என் புகைப்படத் தொகுப்பில் உள்ள நூற்றுக்கணக்கான RAW மற்றும் JPG படங்களை விரைவாக WebP வடிவத்திற்கு மாற்றி, அவற்றின் அளவைக் குறைத்து சிறுபடங்களாக (thumbnails) உருவாக்க ஒரு சிறந்த வழி என்ன?"
+    "மெத்தில், என் புகைப்படத் தொகுப்பில் உள்ள நூற்றுக்கணக்கான RAW மற்றும் JPG படங்களை விரைவாக WebP வடிவத்திற்கு மாற்றி, அவற்றின் அளவைக் குறைத்து சிறுபடங்களாக (thumbnails) உருவாக்க ஒரு சிறந்த வழி என்ன?",
+    "メチル、ブログやSNS用に撮影した数百枚のJPEG写真を、画質をできるだけ保ったまま一括でリサイズしてWebP形式に変換し、ファイル名も日付順に整理したいのですが、Pythonスクリプトとコマンドラインツールのどちらがおすすめですか？手順も教えてください。"
   ],
-  "last_run_at": "2026-12-18 00:34:41",
+  "last_run_at": "2026-12-18 00:41:45",
   "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், என் புகைப்படத் தொகுப்பில் உள்ள நூற்றுக்கணக்கான RAW மற்றும் JPG படங்களை விரைவாக WebP வடிவத்திற்கு மாற்றி, அவற்றின் அளவைக் குறைத்து சிறுபடங்களாக (thumbnails) உருவாக்க ஒரு சிறந்த வழி என்ன?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、ブログやSNS用に撮影した数百枚のJPEG写真を、画質をできるだけ保ったまま一括でリサイズしてWebP形式に変換し、ファイル名も日付順に整理したいのですが、Pythonスクリプトとコマンドラインツールのどちらがおすすめですか？手順も教えてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 259,
+  "total_corpus_samples": 260,
   "total_clusters": 10,
-  "vocab_size": 11728,
+  "vocab_size": 11745,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 7,
-    "coding_web_dev": 34,
+    "coding_web_dev": 35,
     "identity_memory": 73,
     "image_vision_media": 7,
     "general_dialogue": 70,
@@ -195,10 +196,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 223,
+    "step": 224,
     "target_steps": 2000,
-    "progress_pct": 31.15,
-    "total_tokens_trained": 15211,
+    "progress_pct": 30.17,
+    "total_tokens_trained": 15282,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -208,13 +209,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3919,
+    "current_loss": 2.5548,
     "best_loss": 0.7998,
-    "perplexity": 10.93,
+    "perplexity": 12.87,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
-      "coding_web_dev": 33,
+      "coding_web_dev": 34,
       "identity_memory": 48,
       "image_vision_media": 6,
       "general_dialogue": 70,
@@ -229,16 +230,9 @@
       "hindi_devanagari": 59,
       "european_latin": 39,
       "indic_regional": 19,
-      "cjk_japanese": 14
+      "cjk_japanese": 15
     },
     "loss_history": [
-      {
-        "step": 199,
-        "loss": 2.4507,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 30.0
-      },
       {
         "step": 200,
         "loss": 2.372,
@@ -406,32 +400,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 31.15
+      },
+      {
+        "step": 224,
+        "loss": 2.5548,
+        "cluster": "coding_web_dev",
+        "language": "cjk_japanese",
+        "progress_pct": 30.17
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 259,
+    "current_samples": 260,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 241,
+        "remaining_samples": 240,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2741,
+        "remaining_samples": 2740,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9741,
+        "remaining_samples": 9740,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
