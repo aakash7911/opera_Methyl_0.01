@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 109,
-  "samples_added": 139,
-  "ai_generated_questions": 78,
+  "cycles_completed": 110,
+  "samples_added": 140,
+  "ai_generated_questions": 79,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -85,24 +85,25 @@
     "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षेची तयारी आहे आणि भारतीय राज्यघटनेतील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील फरक आणि परीक्षेसाठी महत्त्वाचे मुद्दे सोप्या भाषेत समजावून सांगशील का?",
     "மெத்தில், அடுத்த மாதம் எனக்கு TNPSC குரூப் 2 முதன்மைத் தேர்வு நடக்கிறது. குறைந்த நாட்களில் இந்திய அரசியலமைப்பு மற்றும் தமிழக வரலாறு பாடங்களைச் சிறப்பாகத் திருப்புதல் செய்யவும், விடைகளை வேகமாக எழுதவும் ஒரு படிப்பதற்கான திட்டத்தைத் தர முடியுமா?",
     "メチル、来月の情報処理技術者試験（応用情報）に向けて、ネットワーク分野のTCPとUDPの違い、およびサブネット計算のコツを教えてください。",
-    "Methyl, agle mahine mera GATE CS ka exam hai aur OS mein deadlocks ke char necessary conditions aur banker's algorithm ko aasan Hinglish mein samjha do, ek chhote example ke saath."
+    "Methyl, agle mahine mera GATE CS ka exam hai aur OS mein deadlocks ke char necessary conditions aur banker's algorithm ko aasan Hinglish mein samjha do, ek chhote example ke saath.",
+    "मेथिल, मुझे अगले हफ्ते एक नए डेटाबेस सिस्टम का बेंचमार्क टेस्ट करना है और मैं PostgreSQL और DuckDB के बीच सही तुलना के लिए विश्वसनीय स्रोत ढूँढ रहा हूँ। क्या तुम मुझे बता सकते हो कि वेब रिसर्च करते समय किन तकनीकी मानकों, आधिकारिक डॉक्यूमेंटेशन और स्वतंत्र बेंचमार्क रिपोर्ट्स पर ध्यान देना चाहिए?"
   ],
-  "last_run_at": "2026-12-18 21:40:16",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, agle mahine mera GATE CS ka exam hai aur OS mein deadlocks ke char necessary conditions aur banker's algorithm ko aasan Hinglish mein samjha do, ek chhote example ke saath.",
+  "last_run_at": "2026-12-18 21:48:31",
+  "last_cluster": "web_research_task",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे अगले हफ्ते एक नए डेटाबेस सिस्टम का बेंचमार्क टेस्ट करना है और मैं PostgreSQL और DuckDB के बीच सही तुलना के लिए विश्वसनीय स्रोत ढूँढ रहा हूँ। क्या तुम मुझे बता सकते हो कि वेब रिसर्च करते समय किन तकनीकी मानकों, आधिकारिक डॉक्यूमेंटेशन और स्वतंत्र बेंचमार्क रिपोर्ट्स पर ध्यान देना चाहिए?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 158,
+  "total_corpus_samples": 159,
   "total_clusters": 10,
-  "vocab_size": 6690,
+  "vocab_size": 6732,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 22,
     "identity_memory": 36,
     "image_vision_media": 5,
-    "general_dialogue": 37,
+    "general_dialogue": 38,
     "phone_automation": 9,
     "study_exam_qa": 5,
     "detailed_code_gen": 5,
@@ -111,10 +112,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 139,
+    "step": 140,
     "target_steps": 2000,
-    "progress_pct": 29.55,
-    "total_tokens_trained": 9247,
+    "progress_pct": 28.54,
+    "total_tokens_trained": 9318,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -124,16 +125,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2089,
+    "current_loss": 2.3766,
     "best_loss": 0.8317,
-    "perplexity": 9.11,
+    "perplexity": 10.77,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 22,
       "identity_memory": 20,
       "image_vision_media": 4,
-      "general_dialogue": 37,
+      "general_dialogue": 38,
       "phone_automation": 9,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
@@ -142,19 +143,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 28,
-      "hindi_devanagari": 33,
+      "hindi_devanagari": 34,
       "european_latin": 17,
       "cjk_japanese": 6,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 115,
-        "loss": 2.274,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 28.37
-      },
       {
         "step": 116,
         "loss": 2.253,
@@ -322,32 +316,39 @@
         "cluster": "study_exam_qa",
         "language": "hinglish",
         "progress_pct": 29.55
+      },
+      {
+        "step": 140,
+        "loss": 2.3766,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.54
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 158,
+    "current_samples": 159,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 342,
+        "remaining_samples": 341,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2842,
+        "remaining_samples": 2841,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9842,
+        "remaining_samples": 9841,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
