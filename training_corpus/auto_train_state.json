@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 23,
-  "samples_added": 71,
-  "ai_generated_questions": 10,
+  "cycles_completed": 24,
+  "samples_added": 72,
+  "ai_generated_questions": 11,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -17,24 +17,25 @@
     "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
     "मुझे अपने नए प्रोजेक्ट के लिए पब्लिक डेटासेट्स और ओपन-सोर्स टूल्स पर वेब रिसर्च करनी है, ताकि मैं सही विकल्प चुन सकूँ। मैं यह काम व्यवस्थित और भरोसेमंद तरीके से कैसे करूँ?",
     "Methyl, necesito investigar tendencias de movilidad eléctrica en América Latina para un informe de mercado. ¿Cómo puedo estructurar la búsqueda en la web y filtrar fuentes confiables sin perder horas revisando páginas irrelevantes?",
-    "Methyl, j'ai du mal à structurer mon apprentissage de Python en parallèle de mon travail à temps plein. Peux-tu me proposer un plan réaliste et m'expliquer comment automatiser mes révisions quotidiennes ?"
+    "Methyl, j'ai du mal à structurer mon apprentissage de Python en parallèle de mon travail à temps plein. Peux-tu me proposer un plan réaliste et m'expliquer comment automatiser mes révisions quotidiennes ?",
+    "মিথাইল, আমি বাংলা আর ইংরেজি মিশিয়ে কাজ করি—আমার দৈনন্দিন ইমেইল সামারি আর মিটিং নোটগুলো কীভাবে সহজে অটোমেট করা যায়, আর আমি চাইলে কি এগুলো ভবিষ্যতের প্রজেক্টের জন্য মনে রাখতে পারি?"
   ],
-  "last_run_at": "2026-12-18 12:24:26",
+  "last_run_at": "2026-12-18 12:31:31",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai du mal à structurer mon apprentissage de Python en parallèle de mon travail à temps plein. Peux-tu me proposer un plan réaliste et m'expliquer comment automatiser mes révisions quotidiennes ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমি বাংলা আর ইংরেজি মিশিয়ে কাজ করি—আমার দৈনন্দিন ইমেইল সামারি আর মিটিং নোটগুলো কীভাবে সহজে অটোমেট করা যায়, আর আমি চাইলে কি এগুলো ভবিষ্যতের প্রজেক্টের জন্য মনে রাখতে পারি?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 78,
+  "total_corpus_samples": 79,
   "total_clusters": 10,
-  "vocab_size": 2137,
+  "vocab_size": 2272,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 7,
     "identity_memory": 11,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -43,11 +44,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 71,
+    "step": 72,
     "target_steps": 2000,
-    "progress_pct": 32.26,
-    "total_tokens_trained": 4419,
-    "vocab_size": 477,
+    "progress_pct": 32.95,
+    "total_tokens_trained": 4490,
+    "vocab_size": 481,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -56,16 +57,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4142,
+    "current_loss": 1.3083,
     "best_loss": 0.8317,
-    "perplexity": 4.11,
+    "perplexity": 3.7,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 7,
       "identity_memory": 6,
       "image_vision_media": 4,
-      "general_dialogue": 8,
+      "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -74,18 +75,11 @@
     "languages_trained": {
       "hinglish": 40,
       "english": 20,
-      "hindi_devanagari": 6,
+      "hindi_devanagari": 7,
       "european_latin": 4,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 47,
-        "loss": 6.2021,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 1.83
-      },
       {
         "step": 48,
         "loss": 6.204,
@@ -253,32 +247,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 32.26
+      },
+      {
+        "step": 72,
+        "loss": 1.3083,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 32.95
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 78,
+    "current_samples": 79,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 422,
+        "remaining_samples": 421,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2922,
+        "remaining_samples": 2921,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9922,
+        "remaining_samples": 9921,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
