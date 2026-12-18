@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 03:09:10",
-  "total_samples": 280,
+  "updated_at": "2026-12-18 03:17:35",
+  "total_samples": 281,
   "total_clusters": 10,
-  "vocab_size": 12511,
+  "vocab_size": 12553,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,11 +87,11 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 81,
+      "samples": 82,
       "languages": {
         "hinglish": 18,
         "hindi_devanagari": 13,
-        "english": 13,
+        "english": 14,
         "cjk_japanese": 1,
         "european_latin": 36
       },
@@ -106,11 +106,11 @@
         "cerámica",
         "kiya",
         "150",
-        "about",
-        "bien"
+        "450",
+        "about"
       ],
       "avg_quality": 0.975,
-      "updated_at": "2026-12-18 03:01:58"
+      "updated_at": "2026-12-18 03:17:35"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -545,6 +545,7 @@
     "0b6d9b9d6a0b21c23008bd2b",
     "132a0fe7601fcab65ad6ba34",
     "d831b5bb9ef8d42c6c47f08b",
-    "b7a816ef7196f3a52e2894ba"
+    "b7a816ef7196f3a52e2894ba",
+    "1def19511b2e43c66a732050"
   ]
 }
