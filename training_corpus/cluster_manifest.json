@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 21:55:58",
-  "total_samples": 160,
+  "updated_at": "2026-12-18 22:03:04",
+  "total_samples": 161,
   "total_clusters": 10,
-  "vocab_size": 6783,
+  "vocab_size": 6835,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -237,27 +237,27 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 4,
+      "samples": 5,
       "languages": {
-        "european_latin": 2,
+        "european_latin": 3,
         "english": 2
       },
       "top_tokens": [
         "de",
         "web",
+        "en",
+        "methyl",
         "browser",
         "la",
-        "methyl",
+        "un",
         "automation",
         "can",
         "cómo",
-        "en",
         "headless",
-        "para",
-        "puedo"
+        "para"
       ],
-      "avg_quality": 0.964,
-      "updated_at": "2026-12-18 16:34:08"
+      "avg_quality": 0.96,
+      "updated_at": "2026-12-18 22:03:04"
     }
   },
   "dedup_hashes": [
@@ -420,6 +420,7 @@
     "7e8e04dd928de815468be24a",
     "42387463017a5c59efe6f2cb",
     "0206abea0ac3e93e240e47d0",
-    "ff26368636a407a5ef2a1af1"
+    "ff26368636a407a5ef2a1af1",
+    "53c500675b5999f84b7e6932"
   ]
 }
