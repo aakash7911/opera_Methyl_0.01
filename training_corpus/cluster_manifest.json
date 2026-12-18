@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 00:07:45",
-  "total_samples": 252,
+  "updated_at": "2026-12-18 00:12:17",
+  "total_samples": 253,
   "total_clusters": 10,
-  "vocab_size": 1815,
+  "vocab_size": 11544,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -240,28 +240,28 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 7,
+      "samples": 8,
       "languages": {
-        "european_latin": 5,
+        "european_latin": 6,
         "english": 1,
         "hindi_devanagari": 1
       },
       "top_tokens": [
         "de",
         "et",
-        "je",
-        "en",
-        "puedo",
         "un",
+        "en",
+        "je",
+        "puedo",
+        "cómo",
         "approfondie",
         "confiable",
-        "cómo",
         "des",
         "faire",
         "fournisseurs"
       ],
-      "avg_quality": 0.967,
-      "updated_at": "2026-12-17 19:22:18"
+      "avg_quality": 0.968,
+      "updated_at": "2026-12-18 00:12:17"
     }
   },
   "dedup_hashes": [
@@ -516,6 +516,7 @@
     "5329c03997bdb9224f80b1cc",
     "7af6899e61409524a56e3ff2",
     "c5bb340b7bc0e26e329e3be0",
-    "31ba3fdb8fbbd9efa0c0dc0e"
+    "31ba3fdb8fbbd9efa0c0dc0e",
+    "22a026d99c2e5825e9bc8a73"
   ]
 }
