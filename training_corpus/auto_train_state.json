@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 254,
-  "samples_added": 260,
-  "ai_generated_questions": 201,
+  "cycles_completed": 255,
+  "samples_added": 261,
+  "ai_generated_questions": 202,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -206,36 +206,37 @@
     "মিথাইল, আমি একটা ছোট লোকাল বইয়ের দোকানের জন্য ইনভেন্টরি ট্র্যাকিং আর কাস্টমারদের ফলো-আপ মেসেজ পাঠানোর কাজ অটোমেট করতে চাই। পাইথন স্ক্রিপ্ট, হোয়াটসঅ্যাপ/ইমেইল অটোমেশন আর সহজ ডাটাবেস দিয়ে কীভাবে শুরু করা যায় তা একটু বুঝিয়ে বলবে?",
     "मिथाइल, मी माझ्या छोट्या घरातून एक लहानसा बेकरीचा व्यवसाय सुरू करत आहे, पण मला ऑर्डर ट्रॅकिंग, बिलिंग आणि सोशल मीडियावर पोस्ट्स कशा मॅनेज करायच्या हे समजत नाहीये. तू मला यामध्ये कशी मदत करू शकतोस?",
     "மெத்தைல், நான் ஒரு சிறிய ஆன்லைன் தையல் மற்றும் எம்பிராய்டரி கடை நடத்திக்கிட்டு இருக்கேன். வாடிக்கையாளர்களிடம் இருந்து வரும் ஆர்டர்களை WhatsApp-லிருந்து எடுத்து, ஒரு Google Sheet-ல ஒழுங்கா பதிவு செய்யவும், அப்புறம் ஒரு சின்ன Python script வச்சு வார இறுதியில எவ்வளவு வருமானம் வந்திருக்குன்னு சுருக்கமா கணக்கு பார்க்கவும் எனக்கு உதவ முடியுமா?",
-    "Methyl, mujhe apne home-based tiffin service ke liye weekly menu aur Instagram captions banana hai, saath mein ek simple Python script bhi chahiye jo orders track kare—kya tu ismein help kar sakta hai?"
+    "Methyl, mujhe apne home-based tiffin service ke liye weekly menu aur Instagram captions banana hai, saath mein ek simple Python script bhi chahiye jo orders track kare—kya tu ismein help kar sakta hai?",
+    "Methyl, I have a biochemistry exam in three weeks covering enzyme kinetics, metabolic pathways, and acid-base buffers, and I keep getting tripped up on Michaelis-Menten plots and pH buffer calculations. How should I structure my study plan so I actually understand the concepts instead of just memorizing formulas?"
   ],
-  "last_run_at": "2026-12-18 05:03:50",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
-  "last_teacher": "skipped:user_busy",
+  "last_run_at": "2026-12-18 05:07:23",
+  "last_cluster": "study_exam_qa",
+  "last_language": "English",
+  "last_prompt": "Methyl, I have a biochemistry exam in three weeks covering enzyme kinetics, metabolic pathways, and acid-base buffers, and I keep getting tripped up on Michaelis-Menten plots and pH buffer calculations. How should I structure my study plan so I actually understand the concepts instead of just memorizing formulas?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 297,
+  "total_corpus_samples": 299,
   "total_clusters": 10,
-  "vocab_size": 1874,
+  "vocab_size": 13237,
   "cluster_counts": {
     "greeting_casual": 35,
-    "multilingual_all": 7,
+    "multilingual_all": 8,
     "coding_web_dev": 39,
     "identity_memory": 88,
     "image_vision_media": 8,
     "general_dialogue": 86,
     "phone_automation": 8,
-    "study_exam_qa": 7,
+    "study_exam_qa": 8,
     "detailed_code_gen": 11,
     "web_research_task": 8
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 260,
+    "step": 261,
     "target_steps": 2000,
-    "progress_pct": 31.56,
-    "total_tokens_trained": 17838,
+    "progress_pct": 29.96,
+    "total_tokens_trained": 17909,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -245,9 +246,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5196,
+    "current_loss": 2.7825,
     "best_loss": 0.7998,
-    "perplexity": 12.42,
+    "perplexity": 16.16,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
@@ -256,26 +257,19 @@
       "image_vision_media": 7,
       "general_dialogue": 86,
       "phone_automation": 8,
-      "study_exam_qa": 7,
+      "study_exam_qa": 8,
       "detailed_code_gen": 4,
       "web_research_task": 8
     },
     "languages_trained": {
       "hinglish": 62,
-      "english": 39,
+      "english": 40,
       "hindi_devanagari": 71,
       "european_latin": 47,
       "indic_regional": 23,
       "cjk_japanese": 18
     },
     "loss_history": [
-      {
-        "step": 236,
-        "loss": 2.6455,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 30.0
-      },
       {
         "step": 237,
         "loss": 2.7028,
@@ -443,32 +437,39 @@
         "cluster": "coding_web_dev",
         "language": "hinglish",
         "progress_pct": 31.56
+      },
+      {
+        "step": 261,
+        "loss": 2.7825,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 29.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 297,
+    "current_samples": 299,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 203,
+        "remaining_samples": 201,
         "estimated_days_left": 1.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2703,
+        "remaining_samples": 2701,
         "estimated_days_left": 15.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9703,
+        "remaining_samples": 9701,
         "estimated_days_left": 53.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
