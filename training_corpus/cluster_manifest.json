@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 16:46:57",
-  "total_samples": 107,
+  "updated_at": "2026-12-18 16:49:24",
+  "total_samples": 108,
   "total_clusters": 10,
-  "vocab_size": 269,
+  "vocab_size": 305,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,12 +86,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 15,
+      "samples": 16,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 4,
         "cjk_japanese": 1,
-        "european_latin": 3
+        "european_latin": 3,
+        "english": 1
       },
       "top_tokens": [
         "methyl",
@@ -102,13 +103,13 @@
         "founded",
         "raj",
         "you",
-        "question",
         "thorough",
         "user",
-        "android"
+        "blocks",
+        "english"
       ],
-      "avg_quality": 0.982,
-      "updated_at": "2026-12-18 16:46:57"
+      "avg_quality": 0.985,
+      "updated_at": "2026-12-18 16:49:24"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -364,6 +365,7 @@
     "d3e460f5002bbf5e44880fb9",
     "62bbe177922a93e7818f12f2",
     "7c126f44821d60b297a94859",
-    "4471f429ed2bc6f83b8ca784"
+    "4471f429ed2bc6f83b8ca784",
+    "577eb1db0846843a2b5150b8"
   ]
 }
