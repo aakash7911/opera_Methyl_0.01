@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 90,
-  "samples_added": 123,
-  "ai_generated_questions": 62,
+  "cycles_completed": 91,
+  "samples_added": 124,
+  "ai_generated_questions": 63,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -69,22 +69,23 @@
     "মিথাইল, আমি আমার তৈরি করা হ্যান্ডমেড কাঠের ওয়াল বা হ্যাংইং ল্যাম্পের ছবি স্মার্টফোনে তুলতে চাই যাতে রঙ, কাঠের টেক্সচার আর আলোর আভা একদম স্বাভাবিক ও প্রিমিয়াম দেখায়। ঘরের সাধারণ আলোতে কীভাবে সেরা ছবি তুলব আর এডিটিংয়ে কী কী খেয়াল রাখব?",
     "मेथिल, मला माझ्या हाताने विणलेल्या पैठणी साड्यांचे आणि कापसाच्या दुपट्ट्यांचे फोटो खूप स्वच्छ आणि खऱ्या रंगात काढायचे आहेत. घरच्या घरी किंवा छोट्या सेटअपमध्ये चांगले फोटो कसे काढावेत आणि एडिटिंगमध्ये रंगांची अचूकता कशी राखावी?",
     "மெத்தில், நான் என் கைவினைப் பித்தளை விளக்குகள் மற்றும் வெண்கலச் சிலைகளின் உண்மையான நிறமும் பிரகாசமும் மாறாமல் தெளிவான புகைப்படங்கள் எடுக்க விரும்புகிறேன்; அதற்கான சிறந்த வெளிச்சம் மற்றும் கேமரா அமைப்புகளைச் சொல்ல முடியுமா?",
-    "メチル、手描きの陶器のマグカップや花瓶を、実物に近い自然な色合いで綺麗に撮影したいのですが、光の当て方やカメラ設定のコツを教えてください。"
+    "メチル、手描きの陶器のマグカップや花瓶を、実物に近い自然な色合いで綺麗に撮影したいのですが、光の当て方やカメラ設定のコツを教えてください。",
+    "Methyl, mujhe apne handmade silver jewelry aur oxidised earrings ke clean, accurate-color photos lene hain online catalog ke liye—lighting aur camera settings ke best tips kya honge?"
   ],
-  "last_run_at": "2026-12-18 19:54:19",
+  "last_run_at": "2026-12-18 20:01:35",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、手描きの陶器のマグカップや花瓶を、実物に近い自然な色合いで綺麗に撮影したいのですが、光の当て方やカメラ設定のコツを教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe apne handmade silver jewelry aur oxidised earrings ke clean, accurate-color photos lene hain online catalog ke liye—lighting aur camera settings ke best tips kya honge?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 137,
+  "total_corpus_samples": 138,
   "total_clusters": 10,
-  "vocab_size": 5752,
+  "vocab_size": 5773,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 28,
+    "identity_memory": 29,
     "image_vision_media": 4,
     "general_dialogue": 27,
     "phone_automation": 9,
@@ -95,10 +96,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 123,
+    "step": 124,
     "target_steps": 2000,
-    "progress_pct": 29.83,
-    "total_tokens_trained": 8111,
+    "progress_pct": 28.86,
+    "total_tokens_trained": 8182,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -108,14 +109,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0796,
+    "current_loss": 2.2421,
     "best_loss": 0.8317,
-    "perplexity": 8.0,
+    "perplexity": 9.41,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 16,
+      "identity_memory": 17,
       "image_vision_media": 4,
       "general_dialogue": 27,
       "phone_automation": 9,
@@ -124,7 +125,7 @@
       "web_research_task": 4
     },
     "languages_trained": {
-      "hinglish": 45,
+      "hinglish": 46,
       "english": 27,
       "hindi_devanagari": 27,
       "european_latin": 14,
@@ -132,13 +133,6 @@
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 99,
-        "loss": 2.1076,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 28.88
-      },
       {
         "step": 100,
         "loss": 2.069,
@@ -306,32 +300,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.83
+      },
+      {
+        "step": 124,
+        "loss": 2.2421,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 28.86
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 137,
+    "current_samples": 138,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 363,
+        "remaining_samples": 362,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2863,
+        "remaining_samples": 2862,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9863,
+        "remaining_samples": 9862,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
