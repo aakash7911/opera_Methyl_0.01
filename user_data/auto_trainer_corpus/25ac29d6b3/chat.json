@@ -1,0 +1,23 @@
+{
+  "chat_id": "25ac29d6b3",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-18 05:21:28",
+  "updated_at": "2026-12-18 05:22:47",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u092d\u093e\u0930\u0924 \u092e\u0947\u0902 \u0938\u094c\u0930 \u090a\u0930\u094d\u091c\u093e \u092a\u0930\u093f\u092f\u094b\u091c\u0928\u093e\u0913\u0902 \u0915\u0947 \u0932\u093f\u090f \u092a\u094d\u0930\u092e\u0941\u0916 \u0938\u0930\u0915\u093e\u0930\u0940 \u092f\u094b\u091c\u0928\u093e\u090f\u0902 \u0914; kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-18 05:22:47",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo comparar de forma fiable las pol\u00edticas de devoluci\u00f3n y garant\u00eda de tres tiendas online antes de comprar un monitor? || ANSWER: Para comparar las pol\u00edticas de devoluci\u00f3n y garant\u00eda de tres tiendas online con precisi\u00f3n, revisa primero las p\u00e1ginas oficiales de t\u00e9rminos de venta, devoluciones y garant\u00eda legal o comercial de cada comercio, fij\u00e1ndote en las fechas de \u00faltima actualizaci\u00f3n. Anota el plazo exacto para devolver el producto sin abrir y abierto, qui\u00e9n asume los gastos de env\u00edo de devoluci\u00f3n o recogida, si aplican tarifas por reposici\u00f3n o desprecintado, y c\u00f3mo se tramita un defecto de f\u00e1brica o aver\u00eda durante el periodo de garant\u00eda. Verifica tambi\u00e9n si el soporte y la reparaci\u00f3n dependen directamente de la tienda o del fabricante del monitor, y guarda capturas o enlaces de las condiciones vigentes antes de completar el pedido para evitar cambios posteriores.",
+      "timestamp": "2026-12-18 05:22:47",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
