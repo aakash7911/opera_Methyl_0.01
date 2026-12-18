@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 42,
-  "samples_added": 88,
-  "ai_generated_questions": 27,
+  "cycles_completed": 43,
+  "samples_added": 89,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -34,21 +34,22 @@
     "मेथिल, मुझे Python के साथ एक पूरा, चलने वाला कमांड-लाइन हैबिट और स्टडी ट्रैकर बना कर दो जिसमें JSON में डेटा सेव हो और यूनिट टेस्ट भी हों। हर फ़ाइल को `FILE: path` और कोड ब्लॉक के साथ दिखाओ।",
     "Methyl, I need a complete, detailed, runnable Python CLI tool using SQLite to log Pomodoro focus sessions, track daily focus minutes, and view weekly summaries. Please structure it across multiple files using FILE: path headers and standard-library code blocks.",
     "Methyl, necesito un código completo, detallado y ejecutable en Python para una aplicación CLI de gestión de tareas y bloques de trabajo (estilo Pomodoro) con persistencia en JSON, estadísticas diarias y pruebas unitarias. Organízalo en múltiples archivos usando `FILE: ruta` y bloques de código.",
-    "মেথিল, আমাকে Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী কমান্ড-লাইন ব্যক্তিগত বাজেট ও খরচ ট্র্যাকার তৈরি করে দাও। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) সম্পূর্ণ কোড দাও যাতে আয়, খরচ, ক্যাটাগরি এবং মাসিক সারসংক্ষেপ দেখা যায়।"
+    "মেথিল, আমাকে Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী কমান্ড-লাইন ব্যক্তিগত বাজেট ও খরচ ট্র্যাকার তৈরি করে দাও। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) সম্পূর্ণ কোড দাও যাতে আয়, খরচ, ক্যাটাগরি এবং মাসিক সারসংক্ষেপ দেখা যায়।",
+    "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा कमांड-लाइन खर्च आणि बजेट ट्रॅकर (expense and budget tracker) हवा आहे ज्यामध्ये मासिक बजेट सेट करणे, खर्च जोडणे, श्रेणी (category) नुसार सारांश पाहणे आणि CSV मध्ये डेटा एक्सपोर्ट करणे हे सर्व समाविष्ट असेल. कृपया मला `FILE: path` फॉरमॅटमध्ये सर्व फाइल्ससह संपूर्ण, सविस्तर आणि चालणारा कोड दे."
   ],
-  "last_run_at": "2026-12-18 14:46:31",
+  "last_run_at": "2026-12-18 14:54:08",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমাকে Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী কমান্ড-লাইন ব্যক্তিগত বাজেট ও খরচ ট্র্যাকার তৈরি করে দাও। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) সম্পূর্ণ কোড দাও যাতে আয়, খরচ, ক্যাটাগরি এবং মাসিক সারসংক্ষেপ দেখা যায়।",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा कमांड-लाइन खर्च आणि बजेट ट्रॅकर (expense and budget tracker) हवा आहे ज्यामध्ये मासिक बजेट सेट करणे, खर्च जोडणे, श्रेणी (category) नुसार सारांश पाहणे आणि CSV मध्ये डेटा एक्सपोर्ट करणे हे सर्व समाविष्ट असेल. कृपया मला `FILE: path` फॉरमॅटमध्ये सर्व फाइल्ससह संपूर्ण, सविस्तर आणि चालणारा कोड दे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 95,
+  "total_corpus_samples": 96,
   "total_clusters": 10,
-  "vocab_size": 3299,
+  "vocab_size": 3337,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 15,
+    "coding_web_dev": 16,
     "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 13,
@@ -60,10 +61,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 88,
+    "step": 89,
     "target_steps": 2000,
-    "progress_pct": 29.05,
-    "total_tokens_trained": 5626,
+    "progress_pct": 29.15,
+    "total_tokens_trained": 5697,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -73,13 +74,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0222,
+    "current_loss": 2.0116,
     "best_loss": 0.8317,
-    "perplexity": 7.55,
+    "perplexity": 7.48,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 15,
+      "coding_web_dev": 16,
       "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 13,
@@ -91,19 +92,12 @@
     "languages_trained": {
       "hinglish": 42,
       "english": 22,
-      "hindi_devanagari": 14,
+      "hindi_devanagari": 15,
       "european_latin": 7,
       "cjk_japanese": 1,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 64,
-        "loss": 6.2625,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.08
-      },
       {
         "step": 65,
         "loss": 0.8317,
@@ -271,32 +265,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.05
+      },
+      {
+        "step": 89,
+        "loss": 2.0116,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.15
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 95,
+    "current_samples": 96,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 405,
+        "remaining_samples": 404,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2905,
+        "remaining_samples": 2904,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9905,
+        "remaining_samples": 9904,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
