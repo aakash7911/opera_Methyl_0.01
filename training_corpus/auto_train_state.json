@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 271,
-  "samples_added": 273,
-  "ai_generated_questions": 214,
+  "cycles_completed": 272,
+  "samples_added": 274,
+  "ai_generated_questions": 215,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -219,24 +219,25 @@
     "मिथाइल, मी काल संध्याकाळी पाऊस पडत असताना घराच्या खिडकीतून काढलेले झाडांचे आणि रस्त्याचे काही फोटो आहेत. ते थोडे गडद आणि अस्पष्ट आले आहेत, तर ते अधिक स्पष्ट आणि नैसर्गिक दिसण्यासाठी मी काय करू?",
     "மெத்தில், நான் எனது சிறிய கைவினைப் பொருட்கள் கடையில் உள்ள களிமண் கலைப்பொருட்களையும், கையால் நெய்த கூடைகளையும் பல கோணங்களில் புகைப்படம் எடுத்துள்ளேன். இவற்றை ஆன்லைனில் விற்பனை செய்யும்போது, எந்தப் படங்களை முதலில் பதிவேற்றலாம், வெளிச்சம் மற்றும் பின்னணியை எவ்வாறு மேம்படுத்தலாம் என்று எனக்கு வழிகாட்டுகிறாயா?",
     "メチル、カフェのメニューボードをスマホで撮ったんだけど、照明の反射や斜めの角度で文字が読みにくいんだ。写真から文字をきれいに読み取って、整理されたメニュー表にまとめてくれる？",
-    "Methyl, maine aaj shaam market se jo fresh vegetables aur fruits kharide hain, unki photo dekh kar bata sakte ho ki kaunsi cheez kitni fresh lag rahi hai aur use kaise store karna chahiye?"
+    "Methyl, maine aaj shaam market se jo fresh vegetables aur fruits kharide hain, unki photo dekh kar bata sakte ho ki kaunsi cheez kitni fresh lag rahi hai aur use kaise store karna chahiye?",
+    "मिथाइल, मैंने आज अपनी छोटी सी बेकरी में बने अलग-अलग केक और पेस्ट्री की कई तस्वीरें ली हैं, लेकिन कुछ में रोशनी की चमक है और कुछ में कोण सही नहीं है। क्या तुम मुझे इन्हें एक साफ-सुथरे ऑनलाइन कैटलॉग और सोशल मीडिया पोस्ट के लिए व्यवस्थित और बेहतर बनाने में मदद कर सकते हो?"
   ],
-  "last_run_at": "2026-12-18 06:27:29",
-  "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, maine aaj shaam market se jo fresh vegetables aur fruits kharide hain, unki photo dekh kar bata sakte ho ki kaunsi cheez kitni fresh lag rahi hai aur use kaise store karna chahiye?",
+  "last_run_at": "2026-12-18 06:34:40",
+  "last_cluster": "multilingual_all",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मिथाइल, मैंने आज अपनी छोटी सी बेकरी में बने अलग-अलग केक और पेस्ट्री की कई तस्वीरें ली हैं, लेकिन कुछ में रोशनी की चमक है और कुछ में कोण सही नहीं है। क्या तुम मुझे इन्हें एक साफ-सुथरे ऑनलाइन कैटलॉग और सोशल मीडिया पोस्ट के लिए व्यवस्थित और बेहतर बनाने में मदद कर सकते हो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 314,
+  "total_corpus_samples": 315,
   "total_clusters": 10,
-  "vocab_size": 13678,
+  "vocab_size": 13695,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
     "identity_memory": 96,
     "image_vision_media": 9,
-    "general_dialogue": 92,
+    "general_dialogue": 93,
     "phone_automation": 8,
     "study_exam_qa": 8,
     "detailed_code_gen": 11,
@@ -245,10 +246,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 273,
+    "step": 274,
     "target_steps": 2000,
-    "progress_pct": 31.09,
-    "total_tokens_trained": 18761,
+    "progress_pct": 31.77,
+    "total_tokens_trained": 18832,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -258,16 +259,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6637,
+    "current_loss": 2.5583,
     "best_loss": 0.7998,
-    "perplexity": 14.35,
+    "perplexity": 12.91,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
       "identity_memory": 67,
       "image_vision_media": 8,
-      "general_dialogue": 92,
+      "general_dialogue": 93,
       "phone_automation": 8,
       "study_exam_qa": 8,
       "detailed_code_gen": 4,
@@ -276,19 +277,12 @@
     "languages_trained": {
       "hinglish": 64,
       "english": 41,
-      "hindi_devanagari": 74,
+      "hindi_devanagari": 75,
       "european_latin": 50,
       "indic_regional": 24,
       "cjk_japanese": 20
     },
     "loss_history": [
-      {
-        "step": 249,
-        "loss": 2.5476,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.03
-      },
       {
         "step": 250,
         "loss": 2.3584,
@@ -456,32 +450,39 @@
         "cluster": "image_vision_media",
         "language": "hinglish",
         "progress_pct": 31.09
+      },
+      {
+        "step": 274,
+        "loss": 2.5583,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.77
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 314,
+    "current_samples": 315,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 186,
+        "remaining_samples": 185,
         "estimated_days_left": 1.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2686,
+        "remaining_samples": 2685,
         "estimated_days_left": 14.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9686,
+        "remaining_samples": 9685,
         "estimated_days_left": 53.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
