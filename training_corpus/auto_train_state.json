@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 265,
-  "samples_added": 267,
-  "ai_generated_questions": 208,
+  "cycles_completed": 266,
+  "samples_added": 268,
+  "ai_generated_questions": 209,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -213,22 +213,23 @@
     "メチル、夕方に出かけたときに撮った街灯と雨に濡れた石畳の写真があるのですが、フィルムカメラのような落ち着いた雰囲気に補正したいです。色味やコントラスト、粒状感の調整ポイントを教えてください。",
     "Methyl, maine apni chhoti si cafe ke menu boards aur cold coffee reels ke liye pichle hafte DSLR aur phone se kaafi photos kheenche hain, par unme lighting uneven lag rahi hai aur background thoda clutter hai—kya tum mujhe bata sakte ho ki main inhe clean, appetizing aur consistent look mein kaise edit karun?",
     "Methyl, I'm launching an online thrift store for vintage streetwear and took a bunch of photos of hoodies and jackets on a wooden hanger against a textured brick wall—can you help me plan a clean, consistent editing and lighting workflow so the colors look true-to-life and the feed feels cohesive?",
-    "Methyl, ayer tomé varias fotos de mi perro en el parque con luz solar muy dura al mediodía y las sombras en su cara quedaron demasiado marcadas. ¿Cómo puedo rescatarlas y darles un acabado más suave y natural sin que se vea artificial?"
+    "Methyl, ayer tomé varias fotos de mi perro en el parque con luz solar muy dura al mediodía y las sombras en su cara quedaron demasiado marcadas. ¿Cómo puedo rescatarlas y darles un acabado más suave y natural sin que se vea artificial?",
+    "Methyl, j'ai pris plusieurs photos de plats faits maison sous une lumière de cuisine un peu jaune et terne, et j'aimerais qu'ils aient l'air appétissants sans avoir besoin d'un éclairage studio. Comment puis-je les retoucher facilement ?"
   ],
-  "last_run_at": "2026-12-18 05:44:35",
+  "last_run_at": "2026-12-18 05:51:43",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, ayer tomé varias fotos de mi perro en el parque con luz solar muy dura al mediodía y las sombras en su cara quedaron demasiado marcadas. ¿Cómo puedo rescatarlas y darles un acabado más suave y natural sin que se vea artificial?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai pris plusieurs photos de plats faits maison sous une lumière de cuisine un peu jaune et terne, et j'aimerais qu'ils aient l'air appétissants sans avoir besoin d'un éclairage studio. Comment puis-je les retoucher facilement ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 308,
+  "total_corpus_samples": 309,
   "total_clusters": 10,
-  "vocab_size": 13450,
+  "vocab_size": 13487,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 8,
     "coding_web_dev": 39,
-    "identity_memory": 95,
+    "identity_memory": 96,
     "image_vision_media": 8,
     "general_dialogue": 88,
     "phone_automation": 8,
@@ -239,10 +240,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 267,
+    "step": 268,
     "target_steps": 2000,
-    "progress_pct": 29.03,
-    "total_tokens_trained": 18335,
+    "progress_pct": 28.8,
+    "total_tokens_trained": 18406,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -252,14 +253,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.9646,
+    "current_loss": 3.0072,
     "best_loss": 0.7998,
-    "perplexity": 19.39,
+    "perplexity": 20.23,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 38,
-      "identity_memory": 66,
+      "identity_memory": 67,
       "image_vision_media": 7,
       "general_dialogue": 88,
       "phone_automation": 8,
@@ -271,18 +272,11 @@
       "hinglish": 63,
       "english": 41,
       "hindi_devanagari": 72,
-      "european_latin": 49,
+      "european_latin": 50,
       "indic_regional": 23,
       "cjk_japanese": 19
     },
     "loss_history": [
-      {
-        "step": 243,
-        "loss": 2.5786,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 30.64
-      },
       {
         "step": 244,
         "loss": 2.5348,
@@ -450,32 +444,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.03
+      },
+      {
+        "step": 268,
+        "loss": 3.0072,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.8
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 308,
+    "current_samples": 309,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 192,
+        "remaining_samples": 191,
         "estimated_days_left": 1.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2692,
-        "estimated_days_left": 15.0,
+        "remaining_samples": 2691,
+        "estimated_days_left": 14.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9692,
+        "remaining_samples": 9691,
         "estimated_days_left": 53.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
