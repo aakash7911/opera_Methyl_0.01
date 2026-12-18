@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ব্যক্তিগত বাজেট ট্র্যাকার</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>ব্যক্তিগত বাজেট ট্র্যাকার</h1>
+
+    <div class="summary">
+      <div class="card income">
+        <span>মোট আয়</span>
+        <strong>{{ "%.2f"|format(total_income) }}</strong>
+      </div>
+      <div class="card expense">
+        <span>মোট ব্যয়</span>
+        <strong>{{ "%.2f"|format(total_expense) }}</strong>
+      </div>
+      <div class="card balance">
+        <span>অবশিষ্ট ব্যালেন্স</span>
+        <strong>{{ "%.2f"|format(balance) }}</strong>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('index') }}" class="tx-form">
+      <input type="text" name="title" placeholder="বিবরণ (যেমন: বেতন বা বাজার)" required />
+      <select name="tx_type">
+        <option value="income">আয়</option>
+        <option value="expense">ব্যয়</option>
+      </select>
+      <input type="number" step="0.01" min="0.01" name="amount" placeholder="পরিমাণ" required />
+      <button type="submit">যোগ করুন</button>
+    </form>
+
+    <ul class="tx-list">
+      {% for tx in transactions %}
+      <li class="tx-item {{ tx.type }}">
+        <div>
+          <span class="tx-title">{{ tx.title }}</span>
+          <span class="tx-badge">{{ "আয়" if tx.type == "income" else "ব্যয়" }}</span>
+        </div>
+        <div class="tx-right">
+          <span class="tx-amount">{{ "%.2f"|format(tx.amount) }}</span>
+          <form method="POST" action="{{ url_for('delete_transaction', idx=loop.index0) }}" class="inline-form">
+            <button type="submit" class="del-btn">মুছুন</button>
+          </form>
+        </div>
+      </li>
+      {% else %}
+      <li class="empty">এখনও কোনো লেনদেন যোগ করা হয়নি।</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
