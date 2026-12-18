@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 101,
-  "samples_added": 132,
-  "ai_generated_questions": 71,
+  "cycles_completed": 102,
+  "samples_added": 133,
+  "ai_generated_questions": 72,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -78,20 +78,21 @@
     "मेथिल, मला माझ्या हाताने विणलेल्या पैठणी साड्या आणि जरीच्या पदराचे फोटो नैसर्गिक रंगात आणि नीट पोत (texture) दिसेल असे काढायचे आहेत. त्यासाठी प्रकाशयोजना, कॅमेरा सेटिंग्ज आणि फ्रेमिंगच्या टिप्स देशील का?",
     "மெத்தில், நான் எடுத்த குடும்ப விழா மற்றும் பயணப் புகைப்படங்களில் வெளிச்சம் குறைவாகவும், பின்னணி சற்று கலவையாகவும் உள்ளது. அவற்றை இயல்பான நிறங்களுடன் தெளிவாக மாற்றி, ஆல்பமாகத் தொகுக்க என்ன வழிமுறைகளைப் பின்பற்றலாம்?",
     "メチル、自分で作った木製のカッティングボードや小物入れの角や木目をなめらかに仕上げるコツを教えてください。サンドペーパーの番手の進め方や、オイル仕上げ・ワックス仕上げの手順も知りたいです。",
-    "मेथिल, मुझे घर पर बने देसी घी और अचार की पैकिंग व शेल्फ-लाइफ बढ़ाने के लिए आसान तरीके बताओ, ताकि ऑनलाइन ऑर्डर भेजते समय वे खराब न हों।"
+    "मेथिल, मुझे घर पर बने देसी घी और अचार की पैकिंग व शेल्फ-लाइफ बढ़ाने के लिए आसान तरीके बताओ, ताकि ऑनलाइन ऑर्डर भेजते समय वे खराब न हों।",
+    "Methyl, I'm hosting a bilingual workshop in English and Hindi for small business owners on setting up customer support workflows—how can I structure my slides and live demos so everyone stays engaged without feeling lost in jargon?"
   ],
-  "last_run_at": "2026-12-18 21:01:00",
+  "last_run_at": "2026-12-18 21:03:20",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे घर पर बने देसी घी और अचार की पैकिंग व शेल्फ-लाइफ बढ़ाने के लिए आसान तरीके बताओ, ताकि ऑनलाइन ऑर्डर भेजते समय वे खराब न हों।",
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm hosting a bilingual workshop in English and Hindi for small business owners on setting up customer support workflows—how can I structure my slides and live demos so everyone stays engaged without feeling lost in jargon?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 149,
+  "total_corpus_samples": 150,
   "total_clusters": 10,
-  "vocab_size": 6237,
+  "vocab_size": 6279,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 4,
+    "multilingual_all": 5,
     "coding_web_dev": 22,
     "identity_memory": 33,
     "image_vision_media": 5,
@@ -104,10 +105,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 132,
+    "step": 133,
     "target_steps": 2000,
-    "progress_pct": 29.06,
-    "total_tokens_trained": 8750,
+    "progress_pct": 28.65,
+    "total_tokens_trained": 8821,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -117,12 +118,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.251,
+    "current_loss": 2.3223,
     "best_loss": 0.8317,
-    "perplexity": 9.5,
+    "perplexity": 10.2,
     "clusters_trained": {
       "greeting_casual": 30,
-      "multilingual_all": 4,
+      "multilingual_all": 5,
       "coding_web_dev": 22,
       "identity_memory": 19,
       "image_vision_media": 4,
@@ -134,20 +135,13 @@
     },
     "languages_trained": {
       "hinglish": 46,
-      "english": 27,
+      "english": 28,
       "hindi_devanagari": 31,
       "european_latin": 16,
       "cjk_japanese": 5,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 108,
-        "loss": 2.1379,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.98
-      },
       {
         "step": 109,
         "loss": 2.2433,
@@ -315,32 +309,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.06
+      },
+      {
+        "step": 133,
+        "loss": 2.3223,
+        "cluster": "multilingual_all",
+        "language": "english",
+        "progress_pct": 28.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 149,
+    "current_samples": 150,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 351,
+        "remaining_samples": 350,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2851,
+        "remaining_samples": 2850,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9851,
+        "remaining_samples": 9850,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
