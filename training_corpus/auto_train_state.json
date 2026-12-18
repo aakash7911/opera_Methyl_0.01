@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 233,
-  "samples_added": 241,
-  "ai_generated_questions": 182,
+  "cycles_completed": 234,
+  "samples_added": 242,
+  "ai_generated_questions": 183,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -187,24 +187,25 @@
     "Methyl, j'ai environ 260 photos d'architecture urbaine prises à Lyon sous une lumière d'automne changeante et j'aimerais les trier, corriger les perspectives et préparer une série cohérente pour mon portfolio et une exposition locale. Par où commencer ?",
     "মিথাইল, গত সপ্তাহে আমি সুন্দরবনের বোট সফরে প্রায় ৩২০টি ছবি তুলেছি, যার মধ্যে নদী, ম্যানগ্রোভ গাছ আর দূর থেকে দেখা পাখির ছবি আছে। কিন্তু নৌকার দুলুনিতে অনেক ছবিতে হালকা মোশন ব্লার এসেছে আর রোদের কারণে হাইলাইটস পুড়ে গেছে। এগুলো দ্রুত বাছাই, এক্সপোজার ঠিক করা এবং ইনস্টাগ্রাম রিলস বা ক্যারোসেলের জন্য ফরম্যাট করার একটা কার্যকর ওয়ার্কফ্লো বানিয়ে দিতে পারবে?",
     "मिथाइल, मी माझ्या हस्तनिर्मित मातीच्या भांड्यांची आणि सजावटीच्या वस्तूंची सुमारे २०० नवीन फोटो काढली आहेत, पण काहींमध्ये प्रकाश कमी आहे आणि काहींमध्ये पार्श्वभूमी गोंधळलेली आहे. या फोटोंची छाननी करून, खराब फोटो वेगळे काढून आणि सोशल मीडियासाठी तयार करता येतील असे स्वच्छ फोटो निवडण्यासाठी मी कशी व्यवस्था करू?",
-    "மித்தைல், எனது கைவினைப் பட்டுப் புடவைகள் மற்றும் நகைகளுக்கான ஆன்லைன் ஸ்டோரில் தயாரிப்புப் படங்களை ஒரே மாதிரியாகவும் தெளிவாகவும் வைத்திருக்க என்ன செய்ய வேண்டும்? எந்த ஒளி அமைப்பு மற்றும் பின்னணி சிறப்பாக இருக்கும்?"
+    "மித்தைல், எனது கைவினைப் பட்டுப் புடவைகள் மற்றும் நகைகளுக்கான ஆன்லைன் ஸ்டோரில் தயாரிப்புப் படங்களை ஒரே மாதிரியாகவும் தெளிவாகவும் வைத்திருக்க என்ன செய்ய வேண்டும்? எந்த ஒளி அமைப்பு மற்றும் பின்னணி சிறப்பாக இருக்கும்?",
+    "メチル、先日の京都の紅葉巡りで撮った約220枚の写真の中から、SNS投稿用のベストショットを選びつつ、色味や構図を統一して整理したいんだけど、どんな流れで進めるのが一番効率的かな？"
   ],
-  "last_run_at": "2026-12-18 02:47:41",
+  "last_run_at": "2026-12-18 02:54:47",
   "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "மித்தைல், எனது கைவினைப் பட்டுப் புடவைகள் மற்றும் நகைகளுக்கான ஆன்லைன் ஸ்டோரில் தயாரிப்புப் படங்களை ஒரே மாதிரியாகவும் தெளிவாகவும் வைத்திருக்க என்ன செய்ய வேண்டும்? எந்த ஒளி அமைப்பு மற்றும் பின்னணி சிறப்பாக இருக்கும்?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、先日の京都の紅葉巡りで撮った約220枚の写真の中から、SNS投稿用のベストショットを選びつつ、色味や構図を統一して整理したいんだけど、どんな流れで進めるのが一番効率的かな？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 277,
+  "total_corpus_samples": 278,
   "total_clusters": 10,
-  "vocab_size": 12424,
+  "vocab_size": 12442,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
     "coding_web_dev": 36,
     "identity_memory": 80,
     "image_vision_media": 7,
-    "general_dialogue": 78,
+    "general_dialogue": 79,
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 11,
@@ -213,10 +214,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 241,
+    "step": 242,
     "target_steps": 2000,
-    "progress_pct": 30.88,
-    "total_tokens_trained": 16489,
+    "progress_pct": 30.73,
+    "total_tokens_trained": 16560,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -226,16 +227,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5288,
+    "current_loss": 2.5582,
     "best_loss": 0.7998,
-    "perplexity": 12.54,
+    "perplexity": 12.91,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 35,
       "identity_memory": 55,
       "image_vision_media": 6,
-      "general_dialogue": 78,
+      "general_dialogue": 79,
       "phone_automation": 8,
       "study_exam_qa": 7,
       "detailed_code_gen": 4,
@@ -247,16 +248,9 @@
       "hindi_devanagari": 65,
       "european_latin": 43,
       "indic_regional": 21,
-      "cjk_japanese": 16
+      "cjk_japanese": 17
     },
     "loss_history": [
-      {
-        "step": 217,
-        "loss": 2.5664,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.87
-      },
       {
         "step": 218,
         "loss": 2.4792,
@@ -424,32 +418,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 30.88
+      },
+      {
+        "step": 242,
+        "loss": 2.5582,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.73
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 277,
+    "current_samples": 278,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 223,
+        "remaining_samples": 222,
         "estimated_days_left": 1.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2723,
+        "remaining_samples": 2722,
         "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9723,
+        "remaining_samples": 9722,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
