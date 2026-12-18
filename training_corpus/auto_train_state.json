@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 57,
-  "samples_added": 97,
-  "ai_generated_questions": 36,
+  "cycles_completed": 58,
+  "samples_added": 98,
+  "ai_generated_questions": 37,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -43,21 +43,22 @@
     "মেথিল, আমার সামনে গুরুত্বপূর্ণ পরীক্ষা আসছে এবং আমি ইতিহাস ও বিজ্ঞানের বড় সিলেবাস কীভাবে কম সময়ে গুছিয়ে পড়ব বুঝতে পারছি না। তুমি কি আমাকে একটি কার্যকরী রিভিশন রুটিন ও স্মার্ট পড়ার কৌশল বুঝিয়ে বলবে?",
     "Methyl, agle mahine mere GATE Computer Science ke exam mein Operating Systems aur DBMS ke kaafi chapters baaki hain, aur mujhe samajh nahi aa raha ki kam time mein high-weightage topics kaise cover karun taaki revision ke liye bhi waqt bache. Kya tum mujhe ek practical study aur revision plan bana kar de sakte ho?",
     "मेथिल, मुझे एक छोटे ई-कॉमर्स प्रोजेक्ट के लिए भारत में पेमेंट गेटवे चुनने पर वेब रिसर्च करनी है। रेज़रपे, कैशफ़्री और पेयू की फीस, सेटलमेंट टाइम और डेवलपर इंटीग्रेशन के बीच मुख्य अंतर क्या हैं, और मुझे किन बातों पर ध्यान देना चाहिए?",
-    "Methyl, I'm comparing headless browser libraries like Playwright and Puppeteer for a web scraping and automation pipeline—can you give me a clear breakdown of how they differ in multi-browser support, speed, auto-waiting, and debugging, along with a practical recommendation?"
+    "Methyl, I'm comparing headless browser libraries like Playwright and Puppeteer for a web scraping and automation pipeline—can you give me a clear breakdown of how they differ in multi-browser support, speed, auto-waiting, and debugging, along with a practical recommendation?",
+    "Methyl, necesito el código completo y ejecutable en Python con FastAPI y SQLite para una pequeña API de seguimiento de gastos personales con filtros por categoría y fecha, validación con Pydantic y pruebas automatizadas con pytest. Organízalo en varios archivos usando `FILE: ruta` y bloques de código."
   ],
-  "last_run_at": "2026-12-18 16:34:08",
-  "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm comparing headless browser libraries like Playwright and Puppeteer for a web scraping and automation pipeline—can you give me a clear breakdown of how they differ in multi-browser support, speed, auto-waiting, and debugging, along with a practical recommendation?",
+  "last_run_at": "2026-12-18 16:41:28",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito el código completo y ejecutable en Python con FastAPI y SQLite para una pequeña API de seguimiento de gastos personales con filtros por categoría y fecha, validación con Pydantic y pruebas automatizadas con pytest. Organízalo en varios archivos usando `FILE: ruta` y bloques de código.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 104,
+  "total_corpus_samples": 105,
   "total_clusters": 10,
-  "vocab_size": 3931,
+  "vocab_size": 3959,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 16,
+    "coding_web_dev": 17,
     "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 16,
@@ -69,10 +70,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 97,
+    "step": 98,
     "target_steps": 2000,
-    "progress_pct": 30.77,
-    "total_tokens_trained": 6265,
+    "progress_pct": 29.4,
+    "total_tokens_trained": 6336,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -82,13 +83,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7923,
+    "current_loss": 2.0184,
     "best_loss": 0.8317,
-    "perplexity": 6.0,
+    "perplexity": 7.53,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 16,
+      "coding_web_dev": 17,
       "identity_memory": 9,
       "image_vision_media": 4,
       "general_dialogue": 16,
@@ -101,18 +102,11 @@
       "hinglish": 44,
       "english": 24,
       "hindi_devanagari": 18,
-      "european_latin": 8,
+      "european_latin": 9,
       "cjk_japanese": 1,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 73,
-        "loss": 1.7827,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 30.05
-      },
       {
         "step": 74,
         "loss": 1.6656,
@@ -280,32 +274,39 @@
         "cluster": "web_research_task",
         "language": "english",
         "progress_pct": 30.77
+      },
+      {
+        "step": 98,
+        "loss": 2.0184,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 29.4
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 104,
+    "current_samples": 105,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 396,
+        "remaining_samples": 395,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2896,
+        "remaining_samples": 2895,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9896,
+        "remaining_samples": 9895,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
