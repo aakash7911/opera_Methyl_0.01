@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 13:16:31",
-  "total_samples": 85,
+  "updated_at": "2026-12-18 13:23:40",
+  "total_samples": 86,
   "total_clusters": 10,
-  "vocab_size": 2852,
+  "vocab_size": 2915,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,28 +84,29 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 11,
+      "samples": 12,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 3,
-        "cjk_japanese": 1
+        "cjk_japanese": 1,
+        "european_latin": 1
       },
       "top_tokens": [
         "kiya",
+        "de",
+        "en",
         "name",
         "す",
+        "código",
+        "para",
         "अलग",
         "के",
         "い",
         "う",
-        "し",
-        "た",
-        "acha",
-        "ho",
-        "hosted"
+        "し"
       ],
-      "avg_quality": 0.972,
-      "updated_at": "2026-12-18 11:47:32"
+      "avg_quality": 0.976,
+      "updated_at": "2026-12-18 13:23:40"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -339,6 +340,7 @@
     "5f9652573298fd2196b84fdf",
     "80b466cfa593810ef2264bcb",
     "00f6235b32e1908b5c1216c2",
-    "461093d9170bc76ec664179d"
+    "461093d9170bc76ec664179d",
+    "44732af2ad20fab0ce64a125"
   ]
 }
