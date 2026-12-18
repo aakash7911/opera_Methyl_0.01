@@ -1,0 +1,23 @@
+{
+  "chat_id": "a6c8e96716",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-18 21:13:56",
+  "updated_at": "2026-12-18 21:15:09",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-18 21:15:09",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo verificar si la informaci\u00f3n que encuentro en un art\u00edculo cient\u00edfico o sitio web es confiable y est\u00e1 actualizada? || ANSWER: Para comprobar la fiabilidad y actualidad de una fuente en la web, primero revisa la fecha de publicaci\u00f3n o \u00faltima actualizaci\u00f3n y el historial del autor o instituci\u00f3n que respalda el contenido. Compara los datos clave con otras fuentes independientes o estudios primarios para detectar sesgos, afirmaciones sin respaldo o informaci\u00f3n desactualizada. Tambi\u00e9n conviene examinar las citas o enlaces externos que usa el art\u00edculo: si remiten a investigaciones s\u00f3lidas y pertinentes, la credibilidad aumenta; si dependen de rumores o p\u00e1ginas sin rigor, conviene descartarlas o buscar una alternativa m\u00e1s s\u00f3lida.",
+      "timestamp": "2026-12-18 21:15:09",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
