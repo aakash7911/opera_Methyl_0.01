@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-18 21:32:53",
-  "total_samples": 157,
+  "updated_at": "2026-12-18 21:40:15",
+  "total_samples": 158,
   "total_clusters": 10,
-  "vocab_size": 6657,
+  "vocab_size": 6690,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -187,28 +187,28 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 4,
+      "samples": 5,
       "languages": {
         "english": 1,
-        "hinglish": 2,
+        "hinglish": 3,
         "european_latin": 1
       },
       "top_tokens": [
-        "de",
-        "aa",
         "aur",
-        "ek",
         "mein",
+        "de",
+        "ek",
         "methyl",
-        "par",
+        "aa",
         "agle",
-        "baaki",
-        "bache",
-        "bhi",
-        "chapters"
+        "exam",
+        "gate",
+        "mahine",
+        "par",
+        "aasan"
       ],
-      "avg_quality": 0.959,
-      "updated_at": "2026-12-18 16:19:56"
+      "avg_quality": 0.96,
+      "updated_at": "2026-12-18 21:40:15"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -417,6 +417,7 @@
     "2ea49920c9c65675dbe7aab0",
     "3c339b07526c7820e0329a77",
     "d7093d438f44f884dbb55e04",
-    "7e8e04dd928de815468be24a"
+    "7e8e04dd928de815468be24a",
+    "42387463017a5c59efe6f2cb"
   ]
 }
