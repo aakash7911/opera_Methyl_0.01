@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 61,
-  "samples_added": 100,
-  "ai_generated_questions": 39,
+  "cycles_completed": 62,
+  "samples_added": 101,
+  "ai_generated_questions": 40,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -46,36 +46,37 @@
     "Methyl, I'm comparing headless browser libraries like Playwright and Puppeteer for a web scraping and automation pipeline—can you give me a clear breakdown of how they differ in multi-browser support, speed, auto-waiting, and debugging, along with a practical recommendation?",
     "Methyl, necesito el código completo y ejecutable en Python con FastAPI y SQLite para una pequeña API de seguimiento de gastos personales con filtros por categoría y fecha, validación con Pydantic y pruebas automatizadas con pytest. Organízalo en varios archivos usando `FILE: ruta` y bloques de código.",
     "Methyl, peux-tu me fournir le code complet, détaillé et exécutable en Python pour un gestionnaire de dépenses personnelles en ligne de commande avec persistance SQLite, calcul des totaux par catégorie et tests unitaires ? Donne-moi la structure multi-fichiers avec `FILE: chemin` et des blocs de code complets.",
-    "मेथिल, मला एका छोट्या ई-कॉमर्स किंवा बिलिंग सिस्टमसाठी Node.js आणि Express वापरून REST API तयार करायचा आहे ज्यामध्ये उत्पादनांची (products) CRUD ऑपरेशन्स आणि JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय असेल. कृपया मला पूर्ण, तपशीलवार आणि चालवता येणारा (runnable) कोड मल्टी-फाइल `FILE: path` स्वरूपात दे."
+    "मेथिल, मला एका छोट्या ई-कॉमर्स किंवा बिलिंग सिस्टमसाठी Node.js आणि Express वापरून REST API तयार करायचा आहे ज्यामध्ये उत्पादनांची (products) CRUD ऑपरेशन्स आणि JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय असेल. कृपया मला पूर्ण, तपशीलवार आणि चालवता येणारा (runnable) कोड मल्टी-फाइल `FILE: path` स्वरूपात दे.",
+    "மெத்தில், ஒரு சிறிய சரக்கு மேலாண்மை (inventory management) செயலிக்காக FastAPI மற்றும் SQLite பயன்படுத்தி முழுமையான, விரிவான, இயக்கக்கூடிய Python குறியீட்டை பல கோப்புகளாக (`FILE: path`) தர முடியுமா? CRUD செயல்பாடுகள், உள்ளீட்டுச் சரிபார்ப்பு, மற்றும் பிழை கையாளுதல் ஆகியவை அதில் இருக்க வேண்டும்."
   ],
-  "last_run_at": "2026-12-18 16:52:21",
+  "last_run_at": "2026-12-18 16:59:24",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला एका छोट्या ई-कॉमर्स किंवा बिलिंग सिस्टमसाठी Node.js आणि Express वापरून REST API तयार करायचा आहे ज्यामध्ये उत्पादनांची (products) CRUD ऑपरेशन्स आणि JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय असेल. कृपया मला पूर्ण, तपशीलवार आणि चालवता येणारा (runnable) कोड मल्टी-फाइल `FILE: path` स्वरूपात दे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், ஒரு சிறிய சரக்கு மேலாண்மை (inventory management) செயலிக்காக FastAPI மற்றும் SQLite பயன்படுத்தி முழுமையான, விரிவான, இயக்கக்கூடிய Python குறியீட்டை பல கோப்புகளாக (`FILE: path`) தர முடியுமா? CRUD செயல்பாடுகள், உள்ளீட்டுச் சரிபார்ப்பு, மற்றும் பிழை கையாளுதல் ஆகியவை அதில் இருக்க வேண்டும்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 109,
+  "total_corpus_samples": 111,
   "total_clusters": 10,
-  "vocab_size": 4015,
+  "vocab_size": 4052,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 19,
-    "identity_memory": 16,
+    "identity_memory": 17,
     "image_vision_media": 4,
     "general_dialogue": 16,
     "phone_automation": 8,
     "study_exam_qa": 4,
-    "detailed_code_gen": 4,
+    "detailed_code_gen": 5,
     "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 100,
+    "step": 101,
     "target_steps": 2000,
-    "progress_pct": 29.15,
-    "total_tokens_trained": 6478,
+    "progress_pct": 28.65,
+    "total_tokens_trained": 6549,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -85,9 +86,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.069,
+    "current_loss": 2.1543,
     "best_loss": 0.8317,
-    "perplexity": 7.92,
+    "perplexity": 8.62,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
@@ -97,7 +98,7 @@
       "general_dialogue": 16,
       "phone_automation": 8,
       "study_exam_qa": 4,
-      "detailed_code_gen": 2,
+      "detailed_code_gen": 3,
       "web_research_task": 4
     },
     "languages_trained": {
@@ -106,16 +107,9 @@
       "hindi_devanagari": 19,
       "european_latin": 10,
       "cjk_japanese": 1,
-      "indic_regional": 2
+      "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 76,
-        "loss": 1.4897,
-        "cluster": "multilingual_all",
-        "language": "hinglish",
-        "progress_pct": 31.96
-      },
       {
         "step": 77,
         "loss": 2.0309,
@@ -283,33 +277,40 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.15
+      },
+      {
+        "step": 101,
+        "loss": 2.1543,
+        "cluster": "detailed_code_gen",
+        "language": "indic_regional",
+        "progress_pct": 28.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 109,
+    "current_samples": 111,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 391,
+        "remaining_samples": 389,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2891,
+        "remaining_samples": 2889,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9891,
-        "estimated_days_left": 55.0,
+        "remaining_samples": 9889,
+        "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
