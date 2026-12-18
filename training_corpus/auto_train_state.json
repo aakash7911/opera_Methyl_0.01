@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 293,
-  "samples_added": 293,
-  "ai_generated_questions": 234,
+  "cycles_completed": 295,
+  "samples_added": 294,
+  "ai_generated_questions": 235,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -239,24 +239,25 @@
     "Methyl, mujhe apne startup ke liye ek multilingual customer support workflow set up karna hai jo Hindi, Hinglish, aur English teeno mein smoothly reply kare, aur saath hi CRM tickets bhi auto-update kare. Tum iska architecture aur implementation step-by-step kaise design karoge?",
     "मेथाइल, मैं अपने एंड्रॉइड फ़ोन पर रोज़ सुबह 7:30 बजे एक ऑटोमेशन सेट करना चाहता हूँ जिससे अलार्म बंद करते ही वाई-फ़ाई चालू हो जाए, न्यूज़ ऐप खुले और दिन का मौसम दिखे। यह कैसे सेट करूँ?",
     "Methyl, necesito automatizar mi teléfono Android para que cada noche a las 22:30 active el modo No molestar, baje el brillo al 15 %, conecte los auriculares Bluetooth si están cerca y guarde un registro de mi hora de acostarme en una hoja de cálculo o nota. ¿Cómo puedo configurarlo sin que falle?",
-    "Methyl, j'aimerais automatiser mon téléphone Android pour qu'il passe automatiquement en mode « Ne pas déranger » et active le Wi-Fi chaque soir à 22 h 30 en semaine, puis qu'il revienne à la normale à 7 h 00. Comment mettre cela en place facilement ?"
+    "Methyl, j'aimerais automatiser mon téléphone Android pour qu'il passe automatiquement en mode « Ne pas déranger » et active le Wi-Fi chaque soir à 22 h 30 en semaine, puis qu'il revienne à la normale à 7 h 00. Comment mettre cela en place facilement ?",
+    "मेथाइल, मी माझ्या अँड्रॉइड फोनवर काम करत असताना कामाच्या वेळेत (सोमवार ते शुक्रवार, सकाळी ९ ते संध्याकाळी ६) महत्त्वाचे कॉल आणि एसएमएस सोडून इतर अनावश्यक नोटिफिकेशन्स आपोआप कसे सायलेंट किंवा ब्लॉक करू शकतो?"
   ],
-  "last_run_at": "2026-12-18 09:07:57",
+  "last_run_at": "2026-12-18 09:23:37",
   "last_cluster": "phone_automation",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'aimerais automatiser mon téléphone Android pour qu'il passe automatiquement en mode « Ne pas déranger » et active le Wi-Fi chaque soir à 22 h 30 en semaine, puis qu'il revienne à la normale à 7 h 00. Comment mettre cela en place facilement ?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथाइल, मी माझ्या अँड्रॉइड फोनवर काम करत असताना कामाच्या वेळेत (सोमवार ते शुक्रवार, सकाळी ९ ते संध्याकाळी ६) महत्त्वाचे कॉल आणि एसएमएस सोडून इतर अनावश्यक नोटिफिकेशन्स आपोआप कसे सायलेंट किंवा ब्लॉक करू शकतो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 334,
+  "total_corpus_samples": 335,
   "total_clusters": 10,
-  "vocab_size": 14573,
+  "vocab_size": 14617,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 9,
     "coding_web_dev": 39,
     "identity_memory": 103,
     "image_vision_media": 9,
-    "general_dialogue": 102,
+    "general_dialogue": 103,
     "phone_automation": 8,
     "study_exam_qa": 8,
     "detailed_code_gen": 13,
@@ -265,10 +266,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 293,
+    "step": 294,
     "target_steps": 2000,
-    "progress_pct": 31.14,
-    "total_tokens_trained": 20181,
+    "progress_pct": 33.79,
+    "total_tokens_trained": 20252,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -278,16 +279,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.7611,
+    "current_loss": 2.3378,
     "best_loss": 0.7998,
-    "perplexity": 15.82,
+    "perplexity": 10.36,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 6,
       "coding_web_dev": 38,
       "identity_memory": 74,
       "image_vision_media": 8,
-      "general_dialogue": 102,
+      "general_dialogue": 103,
       "phone_automation": 8,
       "study_exam_qa": 8,
       "detailed_code_gen": 6,
@@ -296,19 +297,12 @@
     "languages_trained": {
       "hinglish": 66,
       "english": 43,
-      "hindi_devanagari": 80,
+      "hindi_devanagari": 81,
       "european_latin": 56,
       "indic_regional": 26,
       "cjk_japanese": 22
     },
     "loss_history": [
-      {
-        "step": 269,
-        "loss": 2.5441,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.7
-      },
       {
         "step": 270,
         "loss": 2.6508,
@@ -476,32 +470,39 @@
         "cluster": "detailed_code_gen",
         "language": "european_latin",
         "progress_pct": 31.14
+      },
+      {
+        "step": 294,
+        "loss": 2.3378,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 33.79
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 334,
+    "current_samples": 335,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 166,
+        "remaining_samples": 165,
         "estimated_days_left": 0.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2666,
+        "remaining_samples": 2665,
         "estimated_days_left": 14.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9666,
+        "remaining_samples": 9665,
         "estimated_days_left": 53.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
