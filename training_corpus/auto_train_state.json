@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 253,
+  "cycles_completed": 254,
   "samples_added": 260,
   "ai_generated_questions": 201,
   "consolidated_turns": 60,
@@ -208,20 +208,20 @@
     "மெத்தைல், நான் ஒரு சிறிய ஆன்லைன் தையல் மற்றும் எம்பிராய்டரி கடை நடத்திக்கிட்டு இருக்கேன். வாடிக்கையாளர்களிடம் இருந்து வரும் ஆர்டர்களை WhatsApp-லிருந்து எடுத்து, ஒரு Google Sheet-ல ஒழுங்கா பதிவு செய்யவும், அப்புறம் ஒரு சின்ன Python script வச்சு வார இறுதியில எவ்வளவு வருமானம் வந்திருக்குன்னு சுருக்கமா கணக்கு பார்க்கவும் எனக்கு உதவ முடியுமா?",
     "Methyl, mujhe apne home-based tiffin service ke liye weekly menu aur Instagram captions banana hai, saath mein ek simple Python script bhi chahiye jo orders track kare—kya tu ismein help kar sakta hai?"
   ],
-  "last_run_at": "2026-12-18 05:01:02",
+  "last_run_at": "2026-12-18 05:03:50",
   "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe apne home-based tiffin service ke liye weekly menu aur Instagram captions banana hai, saath mein ek simple Python script bhi chahiye jo orders track kare—kya tu ismein help kar sakta hai?",
-  "last_teacher": "browser_teacher",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 296,
+  "total_corpus_samples": 297,
   "total_clusters": 10,
-  "vocab_size": 13189,
+  "vocab_size": 1874,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 7,
     "coding_web_dev": 39,
-    "identity_memory": 87,
+    "identity_memory": 88,
     "image_vision_media": 8,
     "general_dialogue": 86,
     "phone_automation": 8,
@@ -448,27 +448,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 296,
+    "current_samples": 297,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 204,
+        "remaining_samples": 203,
         "estimated_days_left": 1.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2704,
+        "remaining_samples": 2703,
         "estimated_days_left": 15.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9704,
+        "remaining_samples": 9703,
         "estimated_days_left": 53.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
