@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 63,
-  "samples_added": 91,
-  "ai_generated_questions": 32,
+  "cycles_completed": 64,
+  "samples_added": 92,
+  "ai_generated_questions": 33,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -37,20 +37,21 @@
     "Methyl yaar, aaj kal main apne daily tasks, gym routine, aur side-project coding ke beech kaafi stuck feel kar raha hoon. Kya tum mujhe ek smart weekly plan aur thoda automation idea de sakte ho taaki mera time waste kam ho aur consistency bani rahe?",
     "नमस्ते मेथिल! मुझे अपने ऑनलाइन कोर्स की पढ़ाई, कोडिंग प्रैक्टिस और रोज़मर्रा के कामों को एक साथ संभालने में दिक्कत हो रही है। क्या तुम मेरे लिए एक संतुलित साप्ताहिक योजना बना सकते हो और साथ में यह भी बता सकते हो कि मैं अपने फ़ोन या ब्राउज़र पर बार-बार होने वाले कामों को कैसे आसान बना सकता हूँ?",
     "¡Hola Methyl! Estoy intentando equilibrar mi trabajo remoto, mis prácticas de Python y mis entrenamientos semanales sin quemarme. ¿Cómo me recomiendas organizar mi semana y qué automatizaciones o hábitos me pueden ayudar a mantenerme constante?",
-    "மெத்தில், போட்டித் தேர்வுகளுக்குத் தயாராகும் போது, படித்த பாடங்களை மறக்காமல் நினைவில் வைத்துக் கொள்ளவும், குறைந்த நேரத்தில் அதிக புள்ளிகள் எடுக்கவும் என்ன மாதிரியான படிப்புத் திட்டத்தையும் ரிவிஷன் முறையையும் பின்பற்றலாம்?"
+    "மெத்தில், போட்டித் தேர்வுகளுக்குத் தயாராகும் போது, படித்த பாடங்களை மறக்காமல் நினைவில் வைத்துக் கொள்ளவும், குறைந்த நேரத்தில் அதிக புள்ளிகள் எடுக்கவும் என்ன மாதிரியான படிப்புத் திட்டத்தையும் ரிவிஷன் முறையையும் பின்பற்றலாம்?",
+    "Methyl yaar, UPSC aur GATE ke syllabus ke beech overlap kaise samjhu, aur dono ki taiyari saath mein manage karne ka realistic plan kya ho sakta hai?"
   ],
-  "last_run_at": "2026-12-19 10:42:45",
+  "last_run_at": "2026-12-19 10:46:38",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "1st sem web development exam ke important questions batao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl yaar, UPSC aur GATE ke syllabus ke beech overlap kaise samjhu, aur dono ki taiyari saath mein manage karne ka realistic plan kya ho sakta hai?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 100,
+  "total_corpus_samples": 102,
   "total_clusters": 10,
-  "vocab_size": 3439,
+  "vocab_size": 3495,
   "cluster_counts": {
-    "greeting_casual": 31,
-    "multilingual_all": 3,
+    "greeting_casual": 32,
+    "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 15,
     "image_vision_media": 4,
@@ -63,10 +64,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 91,
+    "step": 92,
     "target_steps": 2000,
-    "progress_pct": 28.47,
-    "total_tokens_trained": 5803,
+    "progress_pct": 30.54,
+    "total_tokens_trained": 5874,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -76,11 +77,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1317,
+    "current_loss": 1.8032,
     "best_loss": 0.7759,
-    "perplexity": 8.43,
+    "perplexity": 6.07,
     "clusters_trained": {
-      "greeting_casual": 31,
+      "greeting_casual": 32,
       "multilingual_all": 2,
       "coding_web_dev": 20,
       "identity_memory": 9,
@@ -92,7 +93,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 45,
+      "hinglish": 46,
       "english": 23,
       "hindi_devanagari": 10,
       "european_latin": 5,
@@ -100,13 +101,6 @@
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 67,
-        "loss": 0.9364,
-        "cluster": "coding_web_dev",
-        "language": "cjk_japanese",
-        "progress_pct": 35.09
-      },
       {
         "step": 68,
         "loss": 1.3082,
@@ -274,32 +268,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.47
+      },
+      {
+        "step": 92,
+        "loss": 1.8032,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 30.54
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 100,
+    "current_samples": 102,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 400,
+        "remaining_samples": 398,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2900,
+        "remaining_samples": 2898,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9900,
+        "remaining_samples": 9898,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
