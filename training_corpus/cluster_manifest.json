@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 22:32:33",
-  "total_samples": 72,
+  "updated_at": "2026-12-19 22:33:29",
+  "total_samples": 73,
   "total_clusters": 10,
-  "vocab_size": 1765,
+  "vocab_size": 440,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -34,27 +34,27 @@
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
         "hinglish": 1,
-        "hindi_devanagari": 1
+        "hindi_devanagari": 2
       },
       "top_tokens": [
         "hindi",
-        "yarr",
-        "1",
-        "2",
-        "ati",
-        "bach",
+        "hinglish",
+        "you",
+        "ai",
+        "akash",
+        "answer",
+        "asked",
         "bengali",
-        "day",
-        "every",
-        "french",
-        "grows",
-        "hinglish"
+        "by",
+        "clear",
+        "cluster",
+        "clutter"
       ],
-      "avg_quality": 0.984,
-      "updated_at": "2026-12-19 22:26:12"
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-19 22:33:29"
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
@@ -321,6 +321,7 @@
     "2663baa692db01e6b4b1f283",
     "3e59fe1ffa2d545e2aea91e7",
     "db1350b6558cd0d1820ab1bb",
-    "64b6426e8f081ab24ed7c257"
+    "64b6426e8f081ab24ed7c257",
+    "05493b59c4cc94f9d08af449"
   ]
 }
