@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 133,
+  "cycles_completed": 134,
   "samples_added": 153,
   "ai_generated_questions": 95,
   "consolidated_turns": 60,
@@ -101,20 +101,20 @@
     "Methyl, j'aimerais que tu crées un planificateur de tâches asynchrone avec API HTTP et persistance SQLite en utilisant uniquement la bibliothèque standard de Python. Donne-moi un code complet, détaillé et exécutable réparti sur plusieurs fichiers avec des balises `FILE: chemin` et des blocs de code.",
     "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प तयार करून दे. त्यात अनेक फायली (`FILE: path` स्वरूपात) असाव्यात ज्यामध्ये डेटाबेस हाताळणी, बजेट मर्यादा तपासणी आणि CSV एक्सपोर्टचा समावेश असेल."
   ],
-  "last_run_at": "2026-12-19 00:15:01",
+  "last_run_at": "2026-12-19 00:17:01",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प तयार करून दे. त्यात अनेक फायली (`FILE: path` स्वरूपात) असाव्यात ज्यामध्ये डेटाबेस हाताळणी, बजेट मर्यादा तपासणी आणि CSV एक्सपोर्टचा समावेश असेल.",
-  "last_teacher": "browser_teacher",
+  "last_language": "Tamil",
+  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 175,
+  "total_corpus_samples": 176,
   "total_clusters": 10,
-  "vocab_size": 7031,
+  "vocab_size": 970,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 32,
-    "identity_memory": 41,
+    "identity_memory": 42,
     "image_vision_media": 5,
     "general_dialogue": 38,
     "phone_automation": 9,
@@ -341,27 +341,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 175,
+    "current_samples": 176,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 325,
+        "remaining_samples": 324,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2825,
+        "remaining_samples": 2824,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9825,
+        "remaining_samples": 9824,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
