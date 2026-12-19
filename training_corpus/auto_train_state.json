@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 48,
-  "samples_added": 83,
-  "ai_generated_questions": 24,
+  "cycles_completed": 50,
+  "samples_added": 84,
+  "ai_generated_questions": 25,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -29,22 +29,23 @@
     "こんにちはMethyl！個人の毎月の収支と予算上限をJSONファイルで管理し、カテゴリ別集計と予算超過アラートを表示できる、実行可能なPythonのCLIアプリを複数ファイルで構成してください。",
     "Methyl, mujhe ek chhota sa CLI habit aur daily task tracker banana hai jisme tasks aur streaks ek JSON file mein save hon, aur command-line se task add, complete, aur list karne ka option ho. Kya tum mujhe iska complete, detailed, aur runnable Python code multi-file `FILE: path` format mein de sakte ho?",
     "नमस्ते मेथिल! मुझे Python और FastAPI का उपयोग करके एक पूरा, विस्तृत और चलने योग्य (runnable) पर्सनल बुकमाक्र्स और रीडिंग-लिस्ट मैनेजर REST API बनाना है, जिसमें SQLite डेटाबेस, टैग फ़िल्टरिंग और पढ़े गए लेखों (read status) को अपडेट करने की सुविधा हो। कृपया कई फ़ाइलों (`FILE: path`) में पूरा कोड दें।",
-    "Methyl, can you write a complete, runnable multi-file Python CLI personal expense and monthly budget tracker using SQLite and the standard library so I can log expenses, set category budgets, and view monthly summaries?"
+    "Methyl, can you write a complete, runnable multi-file Python CLI personal expense and monthly budget tracker using SQLite and the standard library so I can log expenses, set category budgets, and view monthly summaries?",
+    "Salut Methyl, j'aimerais organiser mes révisions et mes projets personnels sur la semaine sans m'épuiser, tout en gardant une trace de mes progrès. Comment structurer une routine réaliste et efficace ?"
   ],
-  "last_run_at": "2026-12-19 09:29:03",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "English",
-  "last_prompt": "Methyl, can you write a complete, runnable multi-file Python CLI personal expense and monthly budget tracker using SQLite and the standard library so I can log expenses, set category budgets, and view monthly summaries?",
+  "last_run_at": "2026-12-19 09:44:07",
+  "last_cluster": "multilingual_all",
+  "last_language": "French",
+  "last_prompt": "Salut Methyl, j'aimerais organiser mes révisions et mes projets personnels sur la semaine sans m'épuiser, tout en gardant une trace de mes progrès. Comment structurer une routine réaliste et efficace ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 88,
+  "total_corpus_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 2679,
+  "vocab_size": 2781,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
     "coding_web_dev": 18,
-    "identity_memory": 10,
+    "identity_memory": 11,
     "image_vision_media": 4,
     "general_dialogue": 7,
     "phone_automation": 9,
@@ -55,10 +56,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 83,
+    "step": 84,
     "target_steps": 2000,
-    "progress_pct": 30.88,
-    "total_tokens_trained": 5235,
+    "progress_pct": 30.24,
+    "total_tokens_trained": 5306,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -68,14 +69,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6998,
+    "current_loss": 1.8092,
     "best_loss": 0.7759,
-    "perplexity": 5.47,
+    "perplexity": 6.11,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 16,
-      "identity_memory": 7,
+      "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 7,
       "phone_automation": 9,
@@ -87,18 +88,11 @@
       "hinglish": 44,
       "english": 23,
       "hindi_devanagari": 7,
-      "european_latin": 3,
+      "european_latin": 4,
       "cjk_japanese": 3,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 59,
-        "loss": 6.1922,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.28
-      },
       {
         "step": 60,
         "loss": 6.2162,
@@ -266,32 +260,39 @@
         "cluster": "detailed_code_gen",
         "language": "english",
         "progress_pct": 30.88
+      },
+      {
+        "step": 84,
+        "loss": 1.8092,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 30.24
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 88,
+    "current_samples": 89,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 412,
+        "remaining_samples": 411,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2912,
+        "remaining_samples": 2911,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9912,
+        "remaining_samples": 9911,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
