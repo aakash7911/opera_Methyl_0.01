@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 16,
-  "samples_added": 66,
-  "ai_generated_questions": 5,
+  "cycles_completed": 18,
+  "samples_added": 67,
+  "ai_generated_questions": 6,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -12,21 +12,22 @@
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-    "मला Python वापरून एक संपूर्ण, चालवता येण्याजोगे (runnable) मल्टी-फाइल कमांड-लाइन खर्च आणि बचत ट्रॅकर (Expense & Savings CLI Tracker) तयार करून दे. त्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करणे, खर्च/उत्पन्न जोडणे, श्रेणीप्रमाणे (category-wise) अहवाल पाहणे आणि मासिक बचत लक्ष्य तपासणे हे सर्व पर्याय असावेत. प्रत्येक फाइल `FILE: path` स्वरूपात दे."
+    "मला Python वापरून एक संपूर्ण, चालवता येण्याजोगे (runnable) मल्टी-फाइल कमांड-लाइन खर्च आणि बचत ट्रॅकर (Expense & Savings CLI Tracker) तयार करून दे. त्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करणे, खर्च/उत्पन्न जोडणे, श्रेणीप्रमाणे (category-wise) अहवाल पाहणे आणि मासिक बचत लक्ष्य तपासणे हे सर्व पर्याय असावेत. प्रत्येक फाइल `FILE: path` स्वरूपात दे.",
+    "Pythonの標準ライブラリだけで動作する、複数ファイル構成の習慣トラッカー＆ポモドーロ記録CLIツールの完全で詳細な実行可能コードを作成してください。タスクの追加、完了記録、集中セッションのログ保存、サマリー表示ができるようにしてください。"
   ],
-  "last_run_at": "2026-12-19 05:20:23",
+  "last_run_at": "2026-12-19 05:38:38",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मला Python वापरून एक संपूर्ण, चालवता येण्याजोगे (runnable) मल्टी-फाइल कमांड-लाइन खर्च आणि बचत ट्रॅकर (Expense & Savings CLI Tracker) तयार करून दे. त्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करणे, खर्च/उत्पन्न जोडणे, श्रेणीप्रमाणे (category-wise) अहवाल पाहणे आणि मासिक बचत लक्ष्य तपासणे हे सर्व पर्याय असावेत. प्रत्येक फाइल `FILE: path` स्वरूपात दे.",
+  "last_language": "Japanese",
+  "last_prompt": "Pythonの標準ライブラリだけで動作する、複数ファイル構成の習慣トラッカー＆ポモドーロ記録CLIツールの完全で詳細な実行可能コードを作成してください。タスクの追加、完了記録、集中セッションのログ保存、サマリー表示ができるようにしてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 71,
+  "total_corpus_samples": 72,
   "total_clusters": 10,
-  "vocab_size": 1602,
+  "vocab_size": 1691,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
-    "coding_web_dev": 10,
+    "coding_web_dev": 11,
     "identity_memory": 8,
     "image_vision_media": 4,
     "general_dialogue": 6,
@@ -38,11 +39,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 66,
+    "step": 67,
     "target_steps": 2000,
-    "progress_pct": 34.45,
-    "total_tokens_trained": 4064,
-    "vocab_size": 457,
+    "progress_pct": 35.09,
+    "total_tokens_trained": 4135,
+    "vocab_size": 461,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -51,13 +52,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.035,
+    "current_loss": 0.9364,
     "best_loss": 0.7759,
-    "perplexity": 2.82,
+    "perplexity": 2.55,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
-      "coding_web_dev": 8,
+      "coding_web_dev": 9,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 6,
@@ -70,16 +71,10 @@
       "hinglish": 41,
       "english": 20,
       "hindi_devanagari": 4,
-      "european_latin": 1
+      "european_latin": 1,
+      "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 42,
-        "loss": 6.1995,
-        "cluster": "general_dialogue",
-        "language": "english",
-        "progress_pct": 1.68
-      },
       {
         "step": 43,
         "loss": 6.2039,
@@ -247,32 +242,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 34.45
+      },
+      {
+        "step": 67,
+        "loss": 0.9364,
+        "cluster": "coding_web_dev",
+        "language": "cjk_japanese",
+        "progress_pct": 35.09
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 71,
+    "current_samples": 72,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 429,
+        "remaining_samples": 428,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2929,
+        "remaining_samples": 2928,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9929,
+        "remaining_samples": 9928,
         "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
