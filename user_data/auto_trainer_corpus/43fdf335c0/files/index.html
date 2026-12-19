@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Frontend Developer & UI Designer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Available for freelance & full-time roles</p>
+          <h1>Building fast, clean, and accessible web experiences.</h1>
+          <p class="hero-subtitle">
+            Main Aarav hoon, ek frontend developer jo modern HTML, CSS, aur JavaScript ke zariye responsive websites aur interactive interfaces banata hai.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Hire Me</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat-box">
+            <span class="stat-number">4+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">25+</span>
+            <span class="stat-label">Completed Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Responsive Focus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About Me</p>
+          <h2>Code aur design ke beech ka bridge</h2>
+        </div>
+        <p class="about-text">
+          Mujhe clean typography, smooth layout transitions, aur maintainable frontend architecture pasand hai. Chahe mobile screen ho ya wide desktop monitor, har interface fast aur intuitive feel hona chahiye.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Core Skills</p>
+          <h2>Tools & Technologies</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="card">
+            <h3>Semantic HTML5</h3>
+            <p>Accessible landmarks, clean markup structure, aur SEO-friendly document outlines.</p>
+          </article>
+          <article class="card">
+            <h3>Modern CSS3</h3>
+            <p>CSS Grid, Flexbox, custom properties, fluid spacing, aur smooth hover/scroll states.</p>
+          </article>
+          <article class="card">
+            <h3>JavaScript (ES6+)</h3>
+            <p>DOM manipulation, interactive filtering, accessible menus, aur form validation.</p>
+          </article>
+          <article class="card">
+            <h3>Responsive UI</h3>
+            <p>Mobile-first layouts jo phones, tablets, aur laptops par bina layout shift ke chalte hain.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <div class="project-meta">Web App • JavaScript</div>
+            <h3>TaskFlow Workspace</h3>
+            <p>Lightweight daily planner aur task tracker jisme instant status toggle aur local storage support hai.</p>
+            <a href="#contact" class="text-link">Request Case Study</a>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <div class="project-meta">UI System • CSS Grid</div>
+            <h3>Studio Grid Kit</h3>
+            <p>Reusable cards, buttons, aur responsive spacing tokens ke sath ek clean design kit.</p>
+            <a href="#contact" class="text-link">Request Case Study</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-meta">Web App • API</div>
+            <h3>WeatherPulse Dashboard</h3>
+            <p>Clean forecast cards aur multi-city search view ke sath responsive weather dashboard.</p>
+            <a href="#contact" class="text-link">Request Case Study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container contact-box">
+        <div class="section-heading">
+          <p class="eyebrow">Get In Touch</p>
+          <h2>Let's work on something great</h2>
+        </div>
+        <p class="contact-sub">
+          Koi project idea ho ya team me role discuss karna ho, niche form bhar kar message bhej sakte hain.
+        </p>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="aarav@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Apne project ya timeline ke bare me likhein..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Aarav Sharma. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
