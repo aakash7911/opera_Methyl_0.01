@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 52,
-  "samples_added": 86,
-  "ai_generated_questions": 27,
+  "cycles_completed": 53,
+  "samples_added": 87,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -32,21 +32,22 @@
     "Methyl, can you write a complete, runnable multi-file Python CLI personal expense and monthly budget tracker using SQLite and the standard library so I can log expenses, set category budgets, and view monthly summaries?",
     "Salut Methyl, j'aimerais organiser mes révisions et mes projets personnels sur la semaine sans m'épuiser, tout en gardant une trace de mes progrès. Comment structurer une routine réaliste et efficace ?",
     "নমস্কার মেথিল! আমি আমার প্রতিদিনের কাজের গতি বাড়ানোর জন্য পাইথন ব্যবহার করে একটি সহজ লোকাল ফাইল অর্গানাইজার এবং ডুপ্লিকেট ফাইল ফাইন্ডার স্ক্রিপ্ট তৈরি করতে চাই—যেমন ডাউনলোড ফোল্ডারের PDF, ছবি, কোড ও ডকুমেন্টগুলো এক্সটেনশন অনুযায়ী আলাদা ফোল্ডারে সরানো এবং একই কনটেন্টের ডুপ্লিকেট ফাইল খুঁজে বের করা। তুমি কি আমাকে পরিষ্কার, রান করা যায় এমন একটি পাইথন স্ক্রিপ্ট লিখে দেবে এবং বুঝিয়ে বলবে কীভাবে এটি",
-    "नमस्ते मेथिल! मला मासिक खर्च आणि बचतीचा मागोवा ठेवण्यासाठी Python मध्ये एक सोपा आणि चालणारा CLI ट्रॅकर बनवून देशील का? यामध्ये उत्पन्न, खर्च, श्रेणीनिहाय (category-wise) बेरीज आणि बजेट ओलांडल्यास इशारा (alert) मिळावा."
+    "नमस्ते मेथिल! मला मासिक खर्च आणि बचतीचा मागोवा ठेवण्यासाठी Python मध्ये एक सोपा आणि चालणारा CLI ट्रॅकर बनवून देशील का? यामध्ये उत्पन्न, खर्च, श्रेणीनिहाय (category-wise) बेरीज आणि बजेट ओलांडल्यास इशारा (alert) मिळावा.",
+    "மெத்தில், என் தினசரி படிப்பு நேரத்தையும் வாராந்திர இலக்குகளையும் கண்காணிக்க Python மற்றும் SQLite பயன்படுத்தி ஒரு எளிய CLI கருவியை உருவாக்க முடியுமா? மேலும், தவறவிட்ட இலக்குகளை எப்படி மறுபரிசீலனை செய்வது என்பதையும் சொல்லுங்கள்."
   ],
-  "last_run_at": "2026-12-19 09:58:07",
+  "last_run_at": "2026-12-19 10:06:47",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "नमस्ते मेथिल! मला मासिक खर्च आणि बचतीचा मागोवा ठेवण्यासाठी Python मध्ये एक सोपा आणि चालणारा CLI ट्रॅकर बनवून देशील का? यामध्ये उत्पन्न, खर्च, श्रेणीनिहाय (category-wise) बेरीज आणि बजेट ओलांडल्यास इशारा (alert) मिळावा.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், என் தினசரி படிப்பு நேரத்தையும் வாராந்திர இலக்குகளையும் கண்காணிக்க Python மற்றும் SQLite பயன்படுத்தி ஒரு எளிய CLI கருவியை உருவாக்க முடியுமா? மேலும், தவறவிட்ட இலக்குகளை எப்படி மறுபரிசீலனை செய்வது என்பதையும் சொல்லுங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 91,
+  "total_corpus_samples": 92,
   "total_clusters": 10,
-  "vocab_size": 2999,
+  "vocab_size": 3092,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
-    "coding_web_dev": 20,
+    "coding_web_dev": 21,
     "identity_memory": 11,
     "image_vision_media": 4,
     "general_dialogue": 7,
@@ -58,10 +59,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 86,
+    "step": 87,
     "target_steps": 2000,
-    "progress_pct": 29.08,
-    "total_tokens_trained": 5448,
+    "progress_pct": 28.07,
+    "total_tokens_trained": 5519,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -71,13 +72,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0073,
+    "current_loss": 2.1759,
     "best_loss": 0.7759,
-    "perplexity": 7.44,
+    "perplexity": 8.81,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 18,
+      "coding_web_dev": 19,
       "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -92,16 +93,9 @@
       "hindi_devanagari": 9,
       "european_latin": 4,
       "cjk_japanese": 3,
-      "indic_regional": 3
+      "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 62,
-        "loss": 6.2414,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.07
-      },
       {
         "step": 63,
         "loss": 6.2207,
@@ -269,32 +263,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.08
+      },
+      {
+        "step": 87,
+        "loss": 2.1759,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 28.07
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 91,
+    "current_samples": 92,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 409,
+        "remaining_samples": 408,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2909,
+        "remaining_samples": 2908,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9909,
+        "remaining_samples": 9908,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
