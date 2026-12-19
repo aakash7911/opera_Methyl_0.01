@@ -1,0 +1,31 @@
+{
+  "chat_id": "5fd1fb9bb2",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-19 15:42:46",
+  "updated_at": "2026-12-19 15:44:39",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-19 15:44:39",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u090f\u0915 \u092a\u0942\u0930\u094d\u0923, \u0935\u093f\u0938\u094d\u0924\u0943\u0924 \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f \u0916\u0930\u094d\u091a \u091f\u094d\u0930\u0948\u0915\u0930 \u090f\u092a\u094d\u0932\u093f\u0915\u0947\u0936\u0928 \u092c\u0928\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092e\u0932\u094d\u091f\u0940-\u092b\u093c\u093e\u0907\u0932 \u0915\u094b\u0921 \u0926\u0940\u091c\u093f\u090f, \u091c\u093f\u0938\u092e\u0947\u0902 \u0921\u0947\u091f\u093e \u0938\u0947\u0935 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0938\u094d\u091f\u094b\u0930\u0947\u091c \u092e\u0949\u0921\u094d\u092f\u0942\u0932 \u0914\u0930 \u092e\u0941\u0916\u094d\u092f \u0932\u0949\u091c\u093f\u0915 \u0905\u0932\u0917-\u0905\u0932\u0917 \u092b\u093c\u093e\u0907\u0932\u094b\u0902 \u092e\u0947\u0902 \u0939\u094b\u0902\u0964 || ANSWER: \u092f\u0939\u093e\u0901 \u090f\u0915 \u091b\u094b\u091f\u093e \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f \u092e\u0932\u094d\u091f\u0940-\u092b\u093c\u093e\u0907\u0932 \u0916\u0930\u094d\u091a \u091f\u094d\u0930\u0948\u0915\u0930 \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964\n\nFILE: storage.js\n\n```javascript\nconst fs = require(\"fs\");\nconst path = require(\"path\");\n\nconst DATA_FILE = path.join(__dirname, \"expenses.json\");\n\nfunction loadExpenses() {\n  if (!fs.existsSync(DATA_FILE)) {\n    fs.writeFileSync(DATA_FILE, JSON.stringify([], null, 2), \"utf8\");\n  }\n  const raw = fs.readFileSync(DATA_FILE, \"utf8\");\n  return JSON.parse(raw);\n}\n\nfunction saveExpenses(expenses) {\n  fs.writeFileSync(DATA_FILE, JSON.stringify(expenses, null, 2), \"utf8\");\n}\n\nmodule.exports = {\n  loadExpenses,\n  saveExpenses\n};\n```\nFILE: tracker.js\n\n```javascript\nconst { loadExpenses, saveExpenses } = require(\"./storage\");\n\nfunction addExpense(title, amount, category = \"General\") {\n  if (!title || typeof amount !== \"number\" || Number.isNaN(amount) || amount <= 0) {\n    throw new Error(\"Valid title and positive numeric amount are required.\");\n  }\n  const expenses = loadExpenses();\n  const entry = {\n    id: Date.now().toString(),\n    title: title.trim(),\n    amount: Number(amount.toFixed(2)),\n    category: category.trim(),\n    createdAt: new Date().toISOString()\n  };\n  expenses.push(entry);\n  saveExpenses(expenses);\n  return entry;\n}\n\nfunction getSummary() {\n  const expenses = loadExpenses();\n  const total = expenses.reduce((sum, item) => sum + item.amount, 0);\n  const byCategory = expenses.reduce((acc, item) => {\n    acc[item.category] = Number(((acc[item.category] || 0) + item.amount).toFixed(2));\n    return acc;\n  }, {});\n  return {\n    count: expenses.length,\n    total: Number(total.toFixed(2)),\n    byCategory\n  };\n}\n\nfunction listExpenses() {\n  return loadExpenses();\n}\n\nmodule.exports = {\n  addExpense,\n  getSummary,\n  listExpenses\n};\n```\nFILE: index.js\n\n```javascript\nconst { addExpense, getSummary, listExpenses } = require(\"./tracker\");\n\nfunction runDemo() {\n  addExpense(\"Groceries\", 450, \"Food\");\n  addExpense(\"Metro Card\", 200, \"Travel\");\n  addExpense(\"Notebook\", 120, \"Study\");\n\n  console.log(\"All Expenses:\", listExpenses());\n  console.log(\"Summary:\", getSummary());\n}\n\nrunDemo();\n```",
+      "timestamp": "2026-12-19 15:44:39",
+      "files": [
+        "storage.js",
+        "tracker.js",
+        "index.js"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "storage.js": "storage.js: const fs = require(\"fs\"); | const path = require(\"path\"); | const DATA_FILE = path.join(__dirname, \"expenses.json\"); | function loadExpenses() { | const raw = fs.readFileSync(DATA_FILE, \"utf8\"); | function saveExpenses(expenses) {",
+    "tracker.js": "tracker.js: function addExpense(title, amount, category = \"General\") { | const expenses = loadExpenses(); | const entry = { | function getSummary() { | const expenses = loadExpenses(); | const total = expenses.reduce((sum, item) => sum + item.amount, 0); | const byCategory = expenses.reduce((acc, item) => { | function listExpenses() {",
+    "index.js": "index.js: function runDemo() {"
+  },
+  "attachments": []
+}
