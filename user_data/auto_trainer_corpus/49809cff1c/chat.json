@@ -1,0 +1,27 @@
+{
+  "chat_id": "49809cff1c",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-19 00:10:26",
+  "updated_at": "2026-12-19 00:12:00",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
+      "timestamp": "2026-12-19 00:12:00",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Agar kisi website par login aur session verification safely karna ho, to iska core flow credential verification, secure token/cookie issuance, aur har request par session validation ke aas-paas ghumta hai.\n\nLogin aur session flow kaise kaam karta hai\n\n- Credentials bhejna: User apna email/username aur password HTTPS (TLS) ke upar bhejta hai taaki network par data encrypted rahe.\n\n- Password verification: Server plain-text password store nahi karta; database mein stored cryptographic hash (jaise argon2 ya bcrypt) ke saath compare karke verify karta hai.\n\n- Session ya token banana: Login valid hone par server ek high-entropy random session ID banata hai aur server-side store (jaise Redis ya database) mein save karta hai, ya phir short-lived access token aur rotating refresh token issue karta hai.\n\n- Cookie ya header settings: Session ID ko HttpOnly, Secure, aur SameSite attributes ke saath cookie mein bheja jata hai taaki JavaScript (`document.cookie`) use read na kar sake aur XSS ka risk kam ho.\n\n- Har request par verification: Protected route par aane wali har request mein session ID ya token check hota hai, expiry aur user status verify hota hai, aur tabhi data return hota hai.\n\n- Logout aur rotation: Logout par server-side session delete ya token revoke kiya jata hai, aur privilege change ya refresh par session/token rotate kiya jata hai.\n\nEk simple runnable Node.js + Express example niche diya gaya hai:\n\nFILE: server.js\n\n```javascript\nconst express = require(\"express\");\nconst crypto = require(\"crypto\");\nconst cookieParser = require(\"cookie-parser\");\n\nconst app = express();\napp.use(express.json());\napp.use(cookieParser());\n\nconst users = new Map([\n  [\n    \"alice@example.com\",\n    {\n      id: \"u_101\",\n      passwordHash: crypto.scryptSync(\"CorrectHorseBatteryStaple\", \"salt_demo\", 64).toString(\"hex\"),\n      salt: \"salt_demo\"\n    }\n  ]\n]);\n\nconst sessions = new Map();\nconst SESSION_TTL_MS = 1000 * 60 * 30;\n\nfunction verifyPassword(plain, user) {\n  const derived = crypto.scryptSync(plain, user.salt, 64);\n  const stored = Buffer.from(user.passwordHash, \"hex\");\n  if (derived.length !== stored.length) return false;\n  return crypto.timingSafeEqual(derived, stored);\n}\n\nfunction requireAuth(req, res, next) {\n  const sid = req.cookies.sid;\n  if (!sid || !sessions.has(sid)) {\n    return res.status(401).json({ error: \"Unauthorized\" });\n  }\n\n  const session = sessions.get(sid);\n  if (Date.now() > session.expiresAt) {\n    sessions.delete(sid);\n    res.clearCookie(\"sid\");\n    return res.status(401).json({ error: \"Session expired\" });\n  }\n\n  session.expiresAt = Date.now() + SESSION_TTL_MS;\n  req.session = session;\n  next();\n}\n\napp.post(\"/login\", (req, res) => {\n  const { email, password } = req.body || {};\n  const user = users.get(email);\n\n  if (!user || !password || !verifyPassword(password, user)) {\n    return res.status(401).json({ error: \"Invalid credentials\" });\n  }\n\n  const sid = crypto.randomBytes(32).toString(\"hex\");\n  sessions.set(sid, {\n    userId: user.id,\n    email,\n    expiresAt: Date.now() + SESSION_TTL_MS\n  });\n\n  res.cookie(\"sid\", sid, {\n    httpOnly: true,\n    secure: process.env.NODE_ENV === \"production\",\n    sameSite: \"lax\",\n    maxAge: SESSION_TTL_MS\n  });\n\n  res.json({ message: \"Logged in\", userId: user.id });\n});\n\napp.get(\"/profile\", requireAuth, (req, res) => {\n  res.json({ userId: req.session.userId, email: req.session.email });\n});\n\napp.post(\"/logout\", requireAuth, (req, res) => {\n  sessions.delete(req.cookies.sid);\n  res.clearCookie(\"sid\");\n  res.json({ message: \"Logged out\" });\n});\n\napp.listen(3000, () => {\n  console.log(\"Auth server running on http://localhost:3000\");\n});\n```",
+      "timestamp": "2026-12-19 00:12:00",
+      "files": [
+        "server.js"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "server.js": "server.js: const express = require(\"express\"); | const crypto = require(\"crypto\"); | const cookieParser = require(\"cookie-parser\"); | const app = express(); | const users = new Map([ | const sessions = new Map(); | const SESSION_TTL_MS = 1000 * 60 * 30; | function verifyPassword(plain, user) { | const derived = crypto.scryptSync(plain, user.salt, 64); | const stored = Buffer.from(user.passwordHash, \"hex\"); | function requireAuth(req, res, next) { | const sid = req.cookies.sid; | const session = sessions.get(sid); | const user = users.get(email); | const sid = crypto.randomBytes(32).toString(\"hex\");"
+  },
+  "attachments": []
+}
