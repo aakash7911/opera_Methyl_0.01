@@ -1,0 +1,33 @@
+{
+  "chat_id": "eddca238ef",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-19 19:28:13",
+  "updated_at": "2026-12-19 19:33:09",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-19 19:33:09",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u090f\u0915 \u092a\u0942\u0930\u093e, \u0935\u093f\u0938\u094d\u0924\u0943\u0924 \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f FastAPI \u091f\u093e\u0938\u094d\u0915-\u092e\u0948\u0928\u0947\u091c\u0930 \u092c\u0948\u0915\u090f\u0902\u0921 \u0915\u094b\u0921 \u0932\u093f\u0916\u0947\u0902 \u091c\u093f\u0938\u092e\u0947\u0902 SQLite \u0921\u0947\u091f\u093e\u092c\u0947\u0938, Pydantic \u0935\u0948\u0932\u093f\u0921\u0947\u0936\u0928 \u0914\u0930 CRUD \u090f\u0902\u0921\u092a\u0949\u0907\u0902\u091f\u094d\u0938 \u0936\u093e\u092e\u093f\u0932 \u0939\u094b\u0902\u0964 || ANSWER: \u092f\u0939\u093e\u0901 \u092a\u0942\u0930\u093e \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f FastAPI \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0926\u093f\u092f\u093e \u0917\u092f\u093e \u0939\u0948\u0964\n\nFILE: requirements.txt\n\n```plaintext\nfastapi>=0.110.0\nuvicorn>=0.29.0\n```\nFILE: database.py\n\n```python\nimport sqlite3\nfrom contextlib import contextmanager\n\nDB_PATH = \"tasks.db\"\n\ndef init_db() -> None:\n    with sqlite3.connect(DB_PATH) as conn:\n        conn.execute(\n            \"\"\"\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                title TEXT NOT NULL,\n                description TEXT DEFAULT '',\n                completed INTEGER NOT NULL DEFAULT 0\n            )\n            \"\"\"\n        )\n        conn.commit()\n\n@contextmanager\ndef get_connection():\n    conn = sqlite3.connect(DB_PATH)\n    conn.row_factory = sqlite3.Row\n    try:\n        yield conn\n        conn.commit()\n    finally:\n        conn.close()\n```\nFILE: schemas.py\n\n```python\nfrom typing import Optional\nfrom pydantic import BaseModel, Field\n\nclass TaskCreate(BaseModel):\n    title: str = Field(..., min_length=1, max_length=120)\n    description: str = Field(default=\"\", max_length=500)\n\nclass TaskUpdate(BaseModel):\n    title: Optional[str] = Field(default=None, min_length=1, max_length=120)\n    description: Optional[str] = Field(default=None, max_length=500)\n    completed: Optional[bool] = None\n\nclass TaskOut(BaseModel):\n    id: int\n    title: str\n    description: str\n    completed: bool\n```\nFILE: main.py\n\n```python\nfrom typing import List\nfrom fastapi import FastAPI, HTTPException, status\nfrom database import get_connection, init_db\nfrom schemas import TaskCreate, TaskOut, TaskUpdate\n\napp = FastAPI(title=\"Methyl Task API\", version=\"1.0.0\")\n\n@app.on_event(\"startup\")\ndef on_startup() -> None:\n    init_db()\n\ndef _row_to_task(row) -> TaskOut:\n    return TaskOut(\n        id=row[\"id\"],\n        title=row[\"title\"],\n        description=row[\"description\"],\n        completed=bool(row[\"completed\"]),\n    )\n\n@app.post(\"/tasks\", response_model=TaskOut, status_code=status.HTTP_201_CREATED)\ndef create_task(payload: TaskCreate) -> TaskOut:\n    with get_connection() as conn:\n        cursor = conn.execute(\n            \"INSERT INTO tasks (title, description, completed) VALUES (?, ?, 0)\",\n            (payload.title, payload.description),\n        )\n        row = conn.execute(\"SELECT * FROM tasks WHERE id = ?\", (cursor.lastrowid,)).fetchone()\n        return _row_to_task(row)\n\n@app.get(\"/tasks\", response_model=List[TaskOut])\ndef list_tasks() -> List[TaskOut]:\n    with get_connection() as conn:\n        rows = conn.execute(\"SELECT * FROM tasks ORDER BY id ASC\").fetchall()\n        return [_row_to_task(r) for r in rows]\n\n@app.get(\"/tasks/{task_id}\", response_model=TaskOut)\ndef get_task(task_id: int) -> TaskOut:\n    with get_connection() as conn:\n        row = conn.execute(\"SELECT * FROM tasks WHERE id = ?\", (task_id,)).fetchone()\n        if not row:\n            raise HTTPException(status_code=404, detail=\"Task not found\")\n        return _row_to_task(row)\n\n@app.patch(\"/tasks/{task_id}\", response_model=TaskOut)\ndef update_task(task_id: int, payload: TaskUpdate) -> TaskOut:\n    with get_connection() as conn:\n        existing = conn.execute(\"SELECT * FROM tasks WHERE id = ?\", (task_id,)).fetchone()\n        if not existing:\n            raise HTTPException(status_code=404, detail=\"Task not found\")\n\n        title = payload.title if payload.title is not None else existing[\"title\"]\n        description = payload.description if payload.description is not None else existing[\"description\"]\n        completed_val = (\n            int(payload.completed) if payload.completed is not None else existing[\"completed\"]\n        )\n\n        conn.execute(\n            \"UPDATE tasks SET title = ?, description = ?, completed = ? WHERE id = ?\",\n            (title, description, completed_val, task_id),\n        )\n        updated = conn.execute(\"SELECT * FROM tasks WHERE id = ?\", (task_id,)).fetchone()\n        return _row_to_task(updated)\n\n@app.delete(\"/tasks/{task_id}\", status_code=status.HTTP_204_NO_CONTENT)\ndef delete_task(task_id: int) -> None:\n    with get_connection() as conn:\n        cursor = conn.execute(\"DELETE FROM tasks WHERE id = ?\", (task_id,))\n        if cursor.rowcount == 0:\n            raise HTTPException(status_code=404, detail=\"Task not found\")\n```",
+      "timestamp": "2026-12-19 19:33:09",
+      "files": [
+        "requirements.txt",
+        "database.py",
+        "schemas.py",
+        "main.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "requirements.txt": "requirements.txt: (2 lines implemented)",
+    "database.py": "database.py: def init_db(); def get_connection()",
+    "schemas.py": "schemas.py: class TaskCreate []; class TaskUpdate []; class TaskOut []",
+    "main.py": "main.py: def on_startup(); def _row_to_task(row); def create_task(payload); def list_tasks(); def get_task(task_id); def update_task(task_id, payload); def delete_task(task_id)"
+  },
+  "attachments": []
+}
