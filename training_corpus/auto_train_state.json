@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 139,
-  "samples_added": 157,
-  "ai_generated_questions": 99,
+  "cycles_completed": 140,
+  "samples_added": 158,
+  "ai_generated_questions": 100,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -103,22 +103,23 @@
     "メチル、Pythonの標準ライブラリだけを使って、JSONファイルで永続化できるマルチファイルのCLIタスク管理＆ポモドーロ記録ツールを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で、そのまま実行できる完全で詳細なコードを書いてください。",
     "मेथिल, क्या तुम Python की मानक लाइब्रेरी और JSON स्टोरेज का उपयोग करके एक पूरा, विस्तृत और सीधे चलने वाला मल्टी-फ़ाइल CLI बजट और खर्च ट्रैकर बना सकते हो, जिसमें बजट सेट करना, खर्च जोड़ना, श्रेणीवार सारांश देखना और CSV में एक्सपोर्ट करना शामिल हो?",
     "Methyl, can you write a complete, detailed, and runnable multi-file Python CLI expense tracker and monthly budget analyzer using only the Python standard library and CSV persistence, organized into clean modules?",
-    "Methyl, necesito preparar un lote de 80 fotos de producto para mi tienda online: recortar el fondo, mantener iluminación uniforme, corregir el balance de blancos y exportar en WebP y JPEG sin perder nitidez. ¿Cómo puedo estructurar un flujo de trabajo fiable y qué herramientas o scripts me recomiendas?"
+    "Methyl, necesito preparar un lote de 80 fotos de producto para mi tienda online: recortar el fondo, mantener iluminación uniforme, corregir el balance de blancos y exportar en WebP y JPEG sin perder nitidez. ¿Cómo puedo estructurar un flujo de trabajo fiable y qué herramientas o scripts me recomiendas?",
+    "Methyl, j'ai pris une série de photos d'intérieur en fin d'après-midi : certaines zones de la pièce sont sous-exposées dans les ombres, tandis que les fenêtres sont légèrement brûlées. Comment puis-je corriger cela efficacement sans donner un aspect artificiel ou trop HDR aux images ?"
   ],
-  "last_run_at": "2026-12-19 00:37:19",
+  "last_run_at": "2026-12-19 00:44:23",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito preparar un lote de 80 fotos de producto para mi tienda online: recortar el fondo, mantener iluminación uniforme, corregir el balance de blancos y exportar en WebP y JPEG sin perder nitidez. ¿Cómo puedo estructurar un flujo de trabajo fiable y qué herramientas o scripts me recomiendas?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai pris une série de photos d'intérieur en fin d'après-midi : certaines zones de la pièce sont sous-exposées dans les ombres, tandis que les fenêtres sont légèrement brûlées. Comment puis-je corriger cela efficacement sans donner un aspect artificiel ou trop HDR aux images ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 182,
+  "total_corpus_samples": 183,
   "total_clusters": 10,
-  "vocab_size": 7148,
+  "vocab_size": 7216,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 34,
-    "identity_memory": 45,
+    "identity_memory": 46,
     "image_vision_media": 5,
     "general_dialogue": 38,
     "phone_automation": 9,
@@ -129,10 +130,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 157,
+    "step": 158,
     "target_steps": 2000,
-    "progress_pct": 29.01,
-    "total_tokens_trained": 10525,
+    "progress_pct": 28.21,
+    "total_tokens_trained": 10596,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -142,14 +143,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3909,
+    "current_loss": 2.525,
     "best_loss": 0.8317,
-    "perplexity": 10.92,
+    "perplexity": 12.49,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 34,
-      "identity_memory": 23,
+      "identity_memory": 24,
       "image_vision_media": 4,
       "general_dialogue": 38,
       "phone_automation": 9,
@@ -161,18 +162,11 @@
       "hinglish": 48,
       "english": 32,
       "hindi_devanagari": 38,
-      "european_latin": 23,
+      "european_latin": 24,
       "cjk_japanese": 7,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 133,
-        "loss": 2.3223,
-        "cluster": "multilingual_all",
-        "language": "english",
-        "progress_pct": 28.65
-      },
       {
         "step": 134,
         "loss": 2.2916,
@@ -340,32 +334,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.01
+      },
+      {
+        "step": 158,
+        "loss": 2.525,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.21
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 182,
+    "current_samples": 183,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 318,
+        "remaining_samples": 317,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2818,
+        "remaining_samples": 2817,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9818,
+        "remaining_samples": 9817,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
