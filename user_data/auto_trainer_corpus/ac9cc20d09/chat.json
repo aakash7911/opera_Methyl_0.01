@@ -1,0 +1,37 @@
+{
+  "chat_id": "ac9cc20d09",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-19 19:34:13",
+  "updated_at": "2026-12-19 19:37:08",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-19 19:37:08",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Crea una API REST completa y ejecutable en Python con FastAPI y SQLite para gestionar tareas pendientes, incluyendo modelos de base de datos, endpoints CRUD, validacion de datos y configuracion inicial. || ANSWER: Aqui tienes una implementacion completa y lista para ejecutar dividida en varios archivos.\n\nFILE: requirements.txt\n\n```plaintext\nfastapi==0.115.6\nuvicorn==0.34.0\nsqlalchemy==2.0.36\npydantic==2.10.3\n```\nFILE: app/database.py\n\n```python\nfrom sqlalchemy import create_engine\nfrom sqlalchemy.orm import declarative_base, sessionmaker\n\nDATABASE_URL = \"sqlite:///./tareas.db\"\n\nengine = create_engine(\n    DATABASE_URL, connect_args={\"check_same_thread\": False}\n)\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nBase = declarative_base()\n\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n```\nFILE: app/models.py\n\n```python\nfrom sqlalchemy import Boolean, Column, Integer, String, Text\nfrom app.database import Base\n\nclass Tarea(Base):\n    __tablename__ = \"tareas\"\n\n    id = Column(Integer, primary_key=True, index=True)\n    titulo = Column(String(120), nullable=False, index=True)\n    descripcion = Column(Text, nullable=True)\n    completada = Column(Boolean, default=False, nullable=False)\n```\nFILE: app/schemas.py\n\n```python\nfrom typing import Optional\nfrom pydantic import BaseModel, ConfigDict, Field\n\nclass TareaBase(BaseModel):\n    titulo: str = Field(..., min_length=1, max_length=120)\n    descripcion: Optional[str] = Field(default=None, max_length=1000)\n    completada: bool = False\n\nclass TareaCreate(TareaBase):\n    pass\n\nclass TareaUpdate(BaseModel):\n    titulo: Optional[str] = Field(default=None, min_length=1, max_length=120)\n    descripcion: Optional[str] = Field(default=None, max_length=1000)\n    completada: Optional[bool] = None\n\nclass TareaResponse(TareaBase):\n    id: int\n    model_config = ConfigDict(from_attributes=True)\n```\nFILE: app/main.py\n\n```python\nfrom typing import List\nfrom fastapi import Depends, FastAPI, HTTPException, status\nfrom sqlalchemy.orm import Session\n\nfrom app.database import Base, engine, get_db\nfrom app.models import Tarea\nfrom app.schemas import TareaCreate, TareaResponse, TareaUpdate\n\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(title=\"API de Tareas\", version=\"1.0.0\")\n\n@app.post(\"/tareas\", response_model=TareaResponse, status_code=status.HTTP_201_CREATED)\ndef crear_tarea(tarea_in: TareaCreate, db: Session = Depends(get_db)):\n    tarea = Tarea(**tarea_in.model_dump())\n    db.add(tarea)\n    db.commit()\n    db.refresh(tarea)\n    return tarea\n\n@app.get(\"/tareas\", response_model=List[TareaResponse])\ndef listar_tareas(skip: int = 0, limit: int = 50, db: Session = Depends(get_db)):\n    return db.query(Tarea).offset(skip).limit(limit).all()\n\n@app.get(\"/tareas/{tarea_id}\", response_model=TareaResponse)\ndef obtener_tarea(tarea_id: int, db: Session = Depends(get_db)):\n    tarea = db.query(Tarea).filter(Tarea.id == tarea_id).first()\n    if not tarea:\n        raise HTTPException(status_code=404, detail=\"Tarea no encontrada\")\n    return tarea\n\n@app.patch(\"/tareas/{tarea_id}\", response_model=TareaResponse)\ndef actualizar_tarea(\n    tarea_id: int, tarea_in: TareaUpdate, db: Session = Depends(get_db)\n):\n    tarea = db.query(Tarea).filter(Tarea.id == tarea_id).first()\n    if not tarea:\n        raise HTTPException(status_code=404, detail=\"Tarea no encontrada\")\n\n    datos = tarea_in.model_dump(exclude_unset=True)\n    for campo, valor in datos.items():\n        setattr(tarea, campo, valor)\n\n    db.commit()\n    db.refresh(tarea)\n    return tarea\n\n@app.delete(\"/tareas/{tarea_id}\", status_code=status.HTTP_204_NO_CONTENT)\ndef eliminar_tarea(tarea_id: int, db: Session = Depends(get_db)):\n    tarea = db.query(Tarea).filter(Tarea.id == tarea_id).first()\n    if not tarea:\n        raise HTTPException(status_code=404, detail=\"Tarea no encontrada\")\n\n    db.delete(tarea)\n    db.commit()\n    return None\n```\nFILE: run.sh\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\npip install -r requirements.txt\nuvicorn app.main:app --reload --host 0.0.0.0 --port 8000\n```",
+      "timestamp": "2026-12-19 19:37:08",
+      "files": [
+        "requirements.txt",
+        "app/database.py",
+        "app/models.py",
+        "app/schemas.py",
+        "app/main.py",
+        "run.sh"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "requirements.txt": "requirements.txt: (4 lines implemented)",
+    "app/database.py": "app/database.py: def get_db()",
+    "app/models.py": "app/models.py: class Tarea []",
+    "app/schemas.py": "app/schemas.py: class TareaBase []; class TareaCreate []; class TareaUpdate []; class TareaResponse []",
+    "app/main.py": "app/main.py: def crear_tarea(tarea_in, db); def listar_tareas(skip, limit, db); def obtener_tarea(tarea_id, db); def actualizar_tarea(tarea_id, tarea_in, db); def eliminar_tarea(tarea_id, db)",
+    "run.sh": "run.sh: (4 lines implemented)"
+  },
+  "attachments": []
+}
