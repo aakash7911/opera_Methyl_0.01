@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 128,
-  "samples_added": 150,
-  "ai_generated_questions": 92,
+  "cycles_completed": 129,
+  "samples_added": 151,
+  "ai_generated_questions": 93,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -96,22 +96,23 @@
     "Methyl, ¿puedes escribir un programa completo, detallado y ejecutable en Python con varios archivos usando solo la biblioteca estándar para gestionar tareas desde la terminal con prioridades, fechas límite, filtros y persistencia en JSON? Incluye `FILE: ruta` y bloques de código.",
     "Methyl, peux-tu me fournir un programme Python complet, détaillé et exécutable en ligne de commande pour gérer un suivi d'habitudes quotidiennes avec persistance JSON et tests unitaires ? Organise-le en plusieurs fichiers avec `FILE: chemin` et des blocs de code.",
     "மெத்தில், SQLite மற்றும் Python நிலையான நூலகங்களைப் பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் உடனே இயக்கக்கூடிய பல-கோப்பு (multi-file) பணி மேலாண்மை (Task Manager) செயலியை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்து முழுமையான குறியீட்டைத் தாருங்கள்.",
-    "Methyl, mujhe Python ke standard library aur SQLite ka use karke ek complete, modular aur runnable CLI Expense & Budget Tracker banana hai jisme multi-file structure ho—kya tum poora detailed code likh doge?"
+    "Methyl, mujhe Python ke standard library aur SQLite ka use karke ek complete, modular aur runnable CLI Expense & Budget Tracker banana hai jisme multi-file structure ho—kya tum poora detailed code likh doge?",
+    "Methyl, can you build a complete, detailed, and runnable multi-file Python CLI application using only the Python standard library that schedules recurring tasks and HTTP webhook notifications backed by SQLite, with support for adding, listing, running due jobs, and viewing execution history?"
   ],
-  "last_run_at": "2026-12-19 00:01:54",
+  "last_run_at": "2026-12-19 00:06:06",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you build a complete, detailed, and runnable multi-file Python CLI application using only the Python standard library that schedules recurring tasks and HTTP webhook notifications backed by SQLite, with support for adding, listing, running due jobs, and viewing execution history?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 170,
+  "total_corpus_samples": 172,
   "total_clusters": 10,
-  "vocab_size": 6989,
+  "vocab_size": 7002,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 30,
-    "identity_memory": 38,
+    "identity_memory": 40,
     "image_vision_media": 5,
     "general_dialogue": 38,
     "phone_automation": 9,
@@ -122,10 +123,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 150,
+    "step": 151,
     "target_steps": 2000,
-    "progress_pct": 29.55,
-    "total_tokens_trained": 10028,
+    "progress_pct": 30.2,
+    "total_tokens_trained": 10099,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -135,14 +136,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2669,
+    "current_loss": 2.1664,
     "best_loss": 0.8317,
-    "perplexity": 9.65,
+    "perplexity": 8.73,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 30,
-      "identity_memory": 21,
+      "identity_memory": 22,
       "image_vision_media": 4,
       "general_dialogue": 38,
       "phone_automation": 9,
@@ -152,20 +153,13 @@
     },
     "languages_trained": {
       "hinglish": 48,
-      "english": 30,
+      "english": 31,
       "hindi_devanagari": 36,
       "european_latin": 21,
       "cjk_japanese": 6,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 126,
-        "loss": 2.1047,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.77
-      },
       {
         "step": 127,
         "loss": 2.2328,
@@ -333,32 +327,39 @@
         "cluster": "coding_web_dev",
         "language": "hinglish",
         "progress_pct": 29.55
+      },
+      {
+        "step": 151,
+        "loss": 2.1664,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 30.2
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 170,
+    "current_samples": 172,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 330,
+        "remaining_samples": 328,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2830,
+        "remaining_samples": 2828,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9830,
+        "remaining_samples": 9828,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
