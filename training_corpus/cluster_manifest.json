@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 20:35:30",
-  "total_samples": 82,
+  "updated_at": "2026-12-19 20:42:03",
+  "total_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 2355,
+  "vocab_size": 2455,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -233,27 +233,27 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
-        "european_latin": 1,
+        "european_latin": 2,
         "hinglish": 1
       },
       "top_tokens": [
-        "aur",
         "de",
+        "en",
+        "web",
+        "aur",
+        "et",
+        "je",
+        "la",
+        "les",
         "liye",
         "research",
         "step",
-        "web",
-        "2",
-        "antes",
-        "artículo",
-        "average",
-        "batao",
-        "best"
+        "2"
       ],
-      "avg_quality": 0.972,
-      "updated_at": "2026-12-19 20:13:24"
+      "avg_quality": 0.976,
+      "updated_at": "2026-12-19 20:42:03"
     }
   },
   "dedup_hashes": [
@@ -338,6 +338,7 @@
     "58eb47df05c995f9c6b1f48a",
     "e471c1e3bf4066afd2a7f15c",
     "43a3b5ae712ec5cc169159b3",
-    "5d2b755f74bb635e0061d634"
+    "5d2b755f74bb635e0061d634",
+    "cb1b87a18625faf49d3b06c4"
   ]
 }
