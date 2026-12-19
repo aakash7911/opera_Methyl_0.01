@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 14,
-  "samples_added": 69,
-  "ai_generated_questions": 5,
+  "cycles_completed": 16,
+  "samples_added": 70,
+  "ai_generated_questions": 6,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -15,22 +15,23 @@
     "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
     "I need to compare two cloud storage providers for a small team of 15 people, including pricing tiers, file-sync reliability, and security features. How should I conduct thorough web research so I don't miss hidden limitations or marketing spin?",
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-    "Peux-tu me donner le code complet, détaillé et exécutable d'une API REST de gestion de tâches (to-do) en Python avec FastAPI et SQLite, structurée sur plusieurs fichiers avec gestion des erreurs, validation Pydantic et filtres de recherche ?"
+    "Peux-tu me donner le code complet, détaillé et exécutable d'une API REST de gestion de tâches (to-do) en Python avec FastAPI et SQLite, structurée sur plusieurs fichiers avec gestion des erreurs, validation Pydantic et filtres de recherche ?",
+    "मला Python आणि SQLite वापरून एक संपूर्ण, चालवता येणारा (runnable) छोट्या किराणा मालाच्या दुकानाचा इन्व्हेंटरी आणि बिलिंग CLI प्रणालीचा कोड हवा आहे. त्यासाठी `FILE: path` वापरून वेगवेगळ्या फायलींमध्ये संपूर्ण कोड द्या."
   ],
-  "last_run_at": "2026-12-19 22:36:35",
+  "last_run_at": "2026-12-19 22:54:18",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Peux-tu me donner le code complet, détaillé et exécutable d'une API REST de gestion de tâches (to-do) en Python avec FastAPI et SQLite, structurée sur plusieurs fichiers avec gestion des erreurs, validation Pydantic et filtres de recherche ?",
+  "last_language": "Marathi",
+  "last_prompt": "मला Python आणि SQLite वापरून एक संपूर्ण, चालवता येणारा (runnable) छोट्या किराणा मालाच्या दुकानाचा इन्व्हेंटरी आणि बिलिंग CLI प्रणालीचा कोड हवा आहे. त्यासाठी `FILE: path` वापरून वेगवेगळ्या फायलींमध्ये संपूर्ण कोड द्या.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 74,
+  "total_corpus_samples": 76,
   "total_clusters": 10,
-  "vocab_size": 1827,
+  "vocab_size": 1872,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 8,
-    "identity_memory": 8,
+    "coding_web_dev": 9,
+    "identity_memory": 9,
     "image_vision_media": 4,
     "general_dialogue": 7,
     "phone_automation": 8,
@@ -41,11 +42,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 69,
+    "step": 70,
     "target_steps": 2000,
-    "progress_pct": 32.66,
-    "total_tokens_trained": 4277,
-    "vocab_size": 469,
+    "progress_pct": 31.57,
+    "total_tokens_trained": 4348,
+    "vocab_size": 473,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -54,13 +55,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.3396,
+    "current_loss": 1.5209,
     "best_loss": 0.8695,
-    "perplexity": 3.82,
+    "perplexity": 4.58,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 8,
+      "coding_web_dev": 9,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -72,17 +73,10 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 21,
-      "hindi_devanagari": 5,
+      "hindi_devanagari": 6,
       "european_latin": 2
     },
     "loss_history": [
-      {
-        "step": 45,
-        "loss": 6.182,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 1.88
-      },
       {
         "step": 46,
         "loss": 6.2272,
@@ -250,32 +244,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 32.66
+      },
+      {
+        "step": 70,
+        "loss": 1.5209,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.57
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 74,
+    "current_samples": 76,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 426,
+        "remaining_samples": 424,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2926,
-        "estimated_days_left": 16.3,
+        "remaining_samples": 2924,
+        "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9926,
+        "remaining_samples": 9924,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
