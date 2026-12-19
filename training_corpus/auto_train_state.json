@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 69,
-  "samples_added": 96,
-  "ai_generated_questions": 37,
+  "cycles_completed": 70,
+  "samples_added": 97,
+  "ai_generated_questions": 38,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -42,21 +42,22 @@
     "How can I structure a 6-week revision plan for an upcoming engineering exam when I still have three core subjects to cover and struggle with retaining formulas?",
     "¡Hola Methyl! Estoy investigando opciones de hosting económico para un pequeño blog de fotografía en WordPress y me pierdo entre tantos planes y términos. ¿Qué debería comparar en la web antes de decidirme y qué señales de alerta me conviene vigilar?",
     "Salut Methyl ! Peux-tu me fournir un code complet, détaillé et exécutable en Python (avec plusieurs fichiers structurés par `FILE: chemin`) pour créer une application en ligne de commande de gestion de tâches et de notes techniques sauvegardées dans une base SQLite locale, incluant l'ajout, la liste, la recherche, le marquage comme terminé et l'export JSON ?",
-    "মেথিল, একটি সম্পূর্ণ এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল Python FastAPI এবং SQLite খরচ ট্র্যাকার (Expense Tracker) API তৈরি করে দাও, যেখানে খরচ যোগ করা, তালিকা দেখা এবং ক্যাটাগরি অনুযায়ী মোট খরচের হিসাব পাওয়া যাবে। `FILE: path` ফরম্যাট এবং কোড ব্লক ব্যবহার করে পুরো কোড দাও।"
+    "মেথিল, একটি সম্পূর্ণ এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল Python FastAPI এবং SQLite খরচ ট্র্যাকার (Expense Tracker) API তৈরি করে দাও, যেখানে খরচ যোগ করা, তালিকা দেখা এবং ক্যাটাগরি অনুযায়ী মোট খরচের হিসাব পাওয়া যাবে। `FILE: path` ফরম্যাট এবং কোড ব্লক ব্যবহার করে পুরো কোড দাও।",
+    "मेथिल, मला एका पूर्ण, सविस्तर आणि थेट चालवता येण्याजोग्या (runnable) मल्टी-फाइल Python CLI Task Manager (SQLite वापरून) साठी कोड हवा आहे. कृपया प्रत्येक फाइल `FILE: path` स्वरूपात आणि कोड ब्लॉक्समध्ये दे."
   ],
-  "last_run_at": "2026-12-19 11:13:44",
+  "last_run_at": "2026-12-19 11:20:53",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, একটি সম্পূর্ণ এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল Python FastAPI এবং SQLite খরচ ট্র্যাকার (Expense Tracker) API তৈরি করে দাও, যেখানে খরচ যোগ করা, তালিকা দেখা এবং ক্যাটাগরি অনুযায়ী মোট খরচের হিসাব পাওয়া যাবে। `FILE: path` ফরম্যাট এবং কোড ব্লক ব্যবহার করে পুরো কোড দাও।",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला एका पूर्ण, सविस्तर आणि थेट चालवता येण्याजोग्या (runnable) मल्टी-फाइल Python CLI Task Manager (SQLite वापरून) साठी कोड हवा आहे. कृपया प्रत्येक फाइल `FILE: path` स्वरूपात आणि कोड ब्लॉक्समध्ये दे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 107,
+  "total_corpus_samples": 108,
   "total_clusters": 10,
-  "vocab_size": 3678,
+  "vocab_size": 3693,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 24,
+    "coding_web_dev": 25,
     "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -68,10 +69,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 96,
+    "step": 97,
     "target_steps": 2000,
-    "progress_pct": 28.38,
-    "total_tokens_trained": 6158,
+    "progress_pct": 28.56,
+    "total_tokens_trained": 6229,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -81,13 +82,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1725,
+    "current_loss": 2.1483,
     "best_loss": 0.7759,
-    "perplexity": 8.78,
+    "perplexity": 8.57,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 22,
+      "coding_web_dev": 23,
       "identity_memory": 9,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -99,19 +100,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 24,
-      "hindi_devanagari": 11,
+      "hindi_devanagari": 12,
       "european_latin": 7,
       "cjk_japanese": 3,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 72,
-        "loss": 1.7137,
-        "cluster": "identity_memory",
-        "language": "indic_regional",
-        "progress_pct": 30.44
-      },
       {
         "step": 73,
         "loss": 1.3678,
@@ -279,32 +273,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.38
+      },
+      {
+        "step": 97,
+        "loss": 2.1483,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.56
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 107,
+    "current_samples": 108,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 393,
+        "remaining_samples": 392,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2893,
+        "remaining_samples": 2892,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9893,
+        "remaining_samples": 9892,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
