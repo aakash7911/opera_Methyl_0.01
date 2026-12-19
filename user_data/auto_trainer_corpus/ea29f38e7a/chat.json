@@ -1,0 +1,23 @@
+{
+  "chat_id": "ea29f38e7a",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-19 00:15:01",
+  "updated_at": "2026-12-19 00:16:19",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l; \u0915\u093f\u0938\u0940 \u0938\u0930\u0915\u093e\u0930\u0940 \u092f\u094b\u091c\u0928\u093e \u0915\u0947 \u0928\u0935\u0940\u0928\u0924\u092e \u0928\u093f\u092f\u092e\u094b\u0902 \u0914\u0930 \u0906\u0935\u0947\u0926\u0928 \u0915\u0940 \u0905\u0902\u0924\u093f\u092e \u0924\u093f\u0925\u093f \u0915\u0940]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-19 00:16:19",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question c\u00f3mo puedo verificar si una fuente o noticia en node",
+      "timestamp": "2026-12-19 00:16:19",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
