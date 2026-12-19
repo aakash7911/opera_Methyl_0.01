@@ -1,0 +1,31 @@
+{
+  "chat_id": "7cb0e916e0",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-19 15:50:38",
+  "updated_at": "2026-12-19 15:52:07",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: [\u090f\u0915 \u092a\u0942\u0930\u094d\u0923, \u0935\u093f\u0938\u094d\u0924\u0943\u0924 \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f \u0916\u0930\u094d\u091a \u091f\u094d\u0930\u0948\u0915\u0930 \u090f\u092a\u094d\u0932\u093f\u0915\u0947\u0936\u0928 \u092c\u0928\u093e\u0928\u0947 ]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-19 15:52:07",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfPuedes crear un programa completo y ejecutable en Python con varios archivos para gestionar un cat\u00e1logo de libros en memoria con b\u00fasqueda y filtrado? || ANSWER: Aqu\u00ed tienes una implementaci\u00f3n completa y lista para ejecutar en Python.\n\nFILE: catalog/models.py\n\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Book:\n    isbn: str\n    title: str\n    author: str\n    year: int\n    genre: str\n```\nFILE: catalog/repository.py\n\n```python\nfrom typing import List, Optional\nfrom catalog.models import Book\n\nclass BookCatalog:\n    def __init__(self) -> None:\n        self._books: List[Book] = []\n\n    def add_book(self, book: Book) -> None:\n        if self.find_by_isbn(book.isbn) is not None:\n            raise ValueError(f\"Ya existe un libro con ISBN {book.isbn}\")\n        self._books.append(book)\n\n    def find_by_isbn(self, isbn: str) -> Optional[Book]:\n        for book in self._books:\n            if book.isbn == isbn:\n                return book\n        return None\n\n    def search(self, query: str = \"\", genre: str = \"\") -> List[Book]:\n        q = query.strip().lower()\n        g = genre.strip().lower()\n        results = []\n        for book in self._books:\n            matches_query = (\n                not q\n                or q in book.title.lower()\n                or q in book.author.lower()\n                or q in book.isbn.lower()\n            )\n            matches_genre = not g or g == book.genre.lower()\n            if matches_query and matches_genre:\n                results.append(book)\n        return results\n```\nFILE: main.py\n\n```python\nfrom catalog.models import Book\nfrom catalog.repository import BookCatalog\n\ndef main() -> None:\n    catalog = BookCatalog()\n    catalog.add_book(Book(\"978-8437604947\", \"Cien a\u00f1os de soledad\", \"Gabriel Garc\u00eda M\u00e1rquez\", 1967, \"Ficci\u00f3n\"))\n    catalog.add_book(Book(\"978-8420412146\", \"Don Quijote de la Mancha\", \"Miguel de Cervantes\", 1605, \"Cl\u00e1sico\"))\n    catalog.add_book(Book(\"978-8408172178\", \"La sombra del viento\", \"Carlos Ruiz Zaf\u00f3n\", 2001, \"Ficci\u00f3n\"))\n\n    print(\"Todos los libros en ficci\u00f3n:\")\n    for item in catalog.search(genre=\"Ficci\u00f3n\"):\n        print(f\"- {item.title} ({item.author}, {item.year}) [ISBN: {item.isbn}]\")\n\n    print(\"\\nB\u00fasqueda por 'Quijote':\")\n    for item in catalog.search(query=\"Quijote\"):\n        print(f\"- {item.title} de {item.author}\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+      "timestamp": "2026-12-19 15:52:07",
+      "files": [
+        "catalog/models.py",
+        "catalog/repository.py",
+        "main.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "catalog/models.py": "catalog/models.py: class Book []",
+    "catalog/repository.py": "catalog/repository.py: class BookCatalog [__init__, add_book, find_by_isbn, search]",
+    "main.py": "main.py: def main()"
+  },
+  "attachments": []
+}
