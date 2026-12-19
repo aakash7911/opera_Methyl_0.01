@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 18:33:38",
-  "total_samples": 84,
+  "updated_at": "2026-12-19 19:22:55",
+  "total_samples": 65,
   "total_clusters": 10,
-  "vocab_size": 2510,
+  "vocab_size": 1531,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -34,78 +34,74 @@
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
-      "samples": 2,
+      "samples": 1,
       "languages": {
-        "hinglish": 2
+        "hinglish": 1
       },
       "top_tokens": [
-        "aur",
-        "hindi",
         "yarr",
         "1",
         "2",
-        "apne",
         "ati",
-        "automate",
         "bach",
-        "beech",
-        "bina",
-        "daily"
+        "hindi",
+        "mai",
+        "muje",
+        "nhi",
+        "tamil",
+        "usko"
       ],
-      "avg_quality": 0.966,
-      "updated_at": "2026-12-19 18:33:38"
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-16 15:28:43"
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 16,
+      "samples": 7,
       "languages": {
-        "hinglish": 6,
+        "hinglish": 5,
         "english": 1,
-        "hindi_devanagari": 6,
-        "cjk_japanese": 1,
-        "european_latin": 2
+        "hindi_devanagari": 1
       },
       "top_tokens": [
-        "en",
-        "এবং",
-        "file",
-        "json",
-        "path",
         "aa",
-        "comment",
-        "de",
         "do",
         "js",
         "nhi",
-        "website"
+        "website",
+        "yad",
+        "এবং",
+        "ane",
+        "aur",
+        "banao",
+        "bhi",
+        "code"
       ],
-      "avg_quality": 0.992,
-      "updated_at": "2026-12-19 18:20:09"
+      "avg_quality": 0.983,
+      "updated_at": "2026-12-19 19:22:55"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 11,
+      "samples": 5,
       "languages": {
-        "hinglish": 6,
-        "hindi_devanagari": 4,
-        "european_latin": 1
+        "hinglish": 4,
+        "hindi_devanagari": 1
       },
       "top_tokens": [
         "kiya",
         "name",
-        "en",
         "अलग",
         "के",
-        "abrir",
         "acha",
-        "android",
-        "aplicaciones",
-        "automatizar",
-        "cada",
-        "cinco"
+        "ho",
+        "hosted",
+        "mena",
+        "platfform",
+        "policy",
+        "tum",
+        "tumhari"
       ],
-      "avg_quality": 0.971,
-      "updated_at": "2026-12-19 17:53:21"
+      "avg_quality": 0.974,
+      "updated_at": "2026-12-16 15:30:47"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -133,12 +129,11 @@
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
-      "samples": 8,
+      "samples": 6,
       "languages": {
         "english": 2,
-        "hindi_devanagari": 2,
-        "hinglish": 3,
-        "cjk_japanese": 1
+        "hindi_devanagari": 1,
+        "hinglish": 3
       },
       "top_tokens": [
         "x",
@@ -154,8 +149,8 @@
         "dx",
         "int"
       ],
-      "avg_quality": 0.915,
-      "updated_at": "2026-12-19 18:27:14"
+      "avg_quality": 0.896,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
@@ -204,27 +199,26 @@
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 2,
+      "samples": 1,
       "languages": {
-        "hinglish": 1,
-        "english": 1
+        "hinglish": 1
       },
       "top_tokens": [
         "y",
-        "file",
         "x",
         "b",
-        "line",
         "point",
-        "python",
         "2",
         "2d",
         "aa",
-        "application",
-        "bhi"
+        "bhi",
+        "continuity",
+        "direction",
+        "f",
+        "functionstheorylimit"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-19 17:46:58"
+      "avg_quality": 0.948,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
@@ -315,25 +309,6 @@
     "858150aeba57e30955c2db64",
     "e5f0081bcc738941c2f324ef",
     "2d99b11852bcf77dadd18c1b",
-    "885957f60e97a27e74142d2b",
-    "5ee5122d47fd5debcbb830aa",
-    "cd2a53e77750a0f595389b6d",
-    "174cb1106824419c5f838af6",
-    "ae64513a26c2f941368dd3d0",
-    "c4fe9a973f7a7618c6b4e4fc",
-    "4195c75ef42f06c05cfe1247",
-    "c26218341858c8cf3c718a30",
-    "9c07118e3d20bfbfa8cee786",
-    "98da36f6f4db6a820a059b71",
-    "15f8425c5938e7cf6192a484",
-    "5444f51d45413ed66b843827",
-    "a85bd15937ff43600365a8a5",
-    "2ae6d34ec84ece6a8c77fb32",
-    "466aebe48a1c22a6e888f6cd",
-    "a55ea60c0745e80223596464",
-    "2d8927ef549a27ed06b373be",
-    "0182b04212b5e1ab5b70dbc5",
-    "e242d446fe3674bb40ea2270",
-    "3f20b0729a03997c428b2e70"
+    "02433149072f56fafb0641bc"
   ]
 }
