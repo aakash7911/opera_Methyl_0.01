@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 21,
-  "samples_added": 74,
-  "ai_generated_questions": 10,
+  "cycles_completed": 22,
+  "samples_added": 75,
+  "ai_generated_questions": 11,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -20,17 +20,18 @@
     "FastAPI மற்றும் SQLite பயன்படுத்தி முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API செயலிக்கான பல-கோப்பு (multi-file) குறியீட்டைத் தாருங்கள். CRUD செயல்பாடுகள், Pydantic சரிபார்ப்பு (validation), SQLAlchemy ORM மற்றும் பிழை கையாளுதல் (error handling) ஆகியவை தெளிவாகவும் விரிவாகவும் இருக்க வேண்டும்.",
     "Pythonの標準ライブラリ（`http.server` と `sqlite3`）だけを使って、外部パッケージなしでそのまま実行できるシンプルなメモ・タスク管理REST APIを作ってください。複数ファイル構成（`FILE: path` 形式とコードブロック）で、完全で詳細な実行可能コードを教えてください。",
     "मुझे Python और SQLite का उपयोग करके एक संपूर्ण, चलने योग्य (runnable) मल्टी-फ़ाइल कमांड-लाइन टास्क मैनेजर ऐप बना कर दो जिसमें कार्य जोड़ना, सूची देखना, पूरा करना और हटाना शामिल हो। कृपया प्रत्येक फ़ाइल को `FILE: path` के साथ स्पष्ट रूप से दें।",
-    "Can you give me complete, detailed, and runnable Node.js code using Express and SQLite (`better-sqlite3`) to build a REST API for tracking daily tasks and completion streaks, with proper validation, error handling, and a runnable seed/test script?"
+    "Can you give me complete, detailed, and runnable Node.js code using Express and SQLite (`better-sqlite3`) to build a REST API for tracking daily tasks and completion streaks, with proper validation, error handling, and a runnable seed/test script?",
+    "¿Puedes darme un código completo, detallado y ejecutable con FastAPI y SQLite para gestionar tareas pendientes (CRUD con búsqueda y filtrado por estado), organizado en varios archivos usando `FILE: ruta`?"
   ],
-  "last_run_at": "2026-12-19 23:30:34",
+  "last_run_at": "2026-12-19 23:37:21",
   "last_cluster": "detailed_code_gen",
-  "last_language": "English",
-  "last_prompt": "Can you give me complete, detailed, and runnable Node.js code using Express and SQLite (`better-sqlite3`) to build a REST API for tracking daily tasks and completion streaks, with proper validation, error handling, and a runnable seed/test script?",
+  "last_language": "Spanish",
+  "last_prompt": "¿Puedes darme un código completo, detallado y ejecutable con FastAPI y SQLite para gestionar tareas pendientes (CRUD con búsqueda y filtrado por estado), organizado en varios archivos usando `FILE: ruta`?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 80,
+  "total_corpus_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 2118,
+  "vocab_size": 2169,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
@@ -40,17 +41,17 @@
     "general_dialogue": 7,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 2,
+    "detailed_code_gen": 3,
     "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 74,
+    "step": 75,
     "target_steps": 2000,
-    "progress_pct": 31.9,
-    "total_tokens_trained": 4632,
-    "vocab_size": 489,
+    "progress_pct": 31.38,
+    "total_tokens_trained": 4703,
+    "vocab_size": 493,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -59,9 +60,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4894,
+    "current_loss": 1.5774,
     "best_loss": 0.8695,
-    "perplexity": 4.43,
+    "perplexity": 4.84,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
@@ -71,25 +72,18 @@
       "general_dialogue": 7,
       "phone_automation": 8,
       "study_exam_qa": 2,
-      "detailed_code_gen": 1,
+      "detailed_code_gen": 2,
       "web_research_task": 2
     },
     "languages_trained": {
       "hinglish": 41,
       "english": 22,
       "hindi_devanagari": 7,
-      "european_latin": 2,
+      "european_latin": 3,
       "indic_regional": 1,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 50,
-        "loss": 6.1866,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.02
-      },
       {
         "step": 51,
         "loss": 6.2139,
@@ -257,32 +251,39 @@
         "cluster": "coding_web_dev",
         "language": "english",
         "progress_pct": 31.9
+      },
+      {
+        "step": 75,
+        "loss": 1.5774,
+        "cluster": "detailed_code_gen",
+        "language": "european_latin",
+        "progress_pct": 31.38
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 80,
+    "current_samples": 81,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 420,
+        "remaining_samples": 419,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2920,
+        "remaining_samples": 2919,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9920,
+        "remaining_samples": 9919,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
