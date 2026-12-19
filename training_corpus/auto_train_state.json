@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 22,
-  "samples_added": 68,
-  "ai_generated_questions": 6,
+  "cycles_completed": 24,
+  "samples_added": 69,
+  "ai_generated_questions": 7,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -14,21 +14,22 @@
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
     "मला Python मध्ये एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) कमांड-लाइन टास्क आणि डेडलाइन मॅनेजर अ‍ॅप तयार करून दे, ज्यामध्ये `FILE: path` वापरून वेगवेगळ्या फायलींमध्ये स्वच्छ कोड विभागलेला असेल आणि JSON मध्ये डेटा जतन करण्याची सुविधा असेल.",
     "FastAPIとSQLiteを使って、タスク管理と日課トラッカーの完全でそのまま実行可能なマルチファイルREST APIを作成してください。プロジェクト構成（`FILE: path`形式）と全コードブロックを含めてください。",
-    "Créame una aplicación completa, detallada y ejecutable en Python dividida en varios archivos (`FILE: ruta`) que funcione como un rastreador de hábitos y sesiones Pomodoro en la terminal con guardado persistente en JSON, rachas diarias y resúmenes en consola."
+    "Créame una aplicación completa, detallada y ejecutable en Python dividida en varios archivos (`FILE: ruta`) que funcione como un rastreador de hábitos y sesiones Pomodoro en la terminal con guardado persistente en JSON, rachas diarias y resúmenes en consola.",
+    "Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং সরাসরি চালানোর মতো স্মার্ট হ্যাবিট ও ফোকাস টাইমার CLI অ্যাপ্লিকেশন তৈরি করে দাও, যেখানে প্রতিটি ফাইলের শুরুতে `FILE: path` এবং কোড ব্লক থাকবে।"
   ],
-  "last_run_at": "2026-12-19 16:47:00",
+  "last_run_at": "2026-12-19 17:03:27",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Spanish",
-  "last_prompt": "Créame una aplicación completa, detallada y ejecutable en Python dividida en varios archivos (`FILE: ruta`) que funcione como un rastreador de hábitos y sesiones Pomodoro en la terminal con guardado persistente en JSON, rachas diarias y resúmenes en consola.",
+  "last_language": "Bengali",
+  "last_prompt": "Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং সরাসরি চালানোর মতো স্মার্ট হ্যাবিট ও ফোকাস টাইমার CLI অ্যাপ্লিকেশন তৈরি করে দাও, যেখানে প্রতিটি ফাইলের শুরুতে `FILE: path` এবং কোড ব্লক থাকবে।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 75,
+  "total_corpus_samples": 76,
   "total_clusters": 10,
-  "vocab_size": 1739,
+  "vocab_size": 1804,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
-    "coding_web_dev": 12,
+    "coding_web_dev": 13,
     "identity_memory": 10,
     "image_vision_media": 4,
     "general_dialogue": 6,
@@ -40,11 +41,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 68,
+    "step": 69,
     "target_steps": 2000,
-    "progress_pct": 34.59,
-    "total_tokens_trained": 4206,
-    "vocab_size": 465,
+    "progress_pct": 33.67,
+    "total_tokens_trained": 4277,
+    "vocab_size": 469,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -53,13 +54,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.0229,
+    "current_loss": 1.1773,
     "best_loss": 0.76,
-    "perplexity": 2.78,
+    "perplexity": 3.25,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 6,
@@ -71,18 +72,11 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 20,
-      "hindi_devanagari": 4,
+      "hindi_devanagari": 5,
       "european_latin": 2,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 44,
-        "loss": 6.1897,
-        "cluster": "detailed_code_gen",
-        "language": "hinglish",
-        "progress_pct": 1.8
-      },
       {
         "step": 45,
         "loss": 6.182,
@@ -250,32 +244,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 34.59
+      },
+      {
+        "step": 69,
+        "loss": 1.1773,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 33.67
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 75,
+    "current_samples": 76,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 425,
+        "remaining_samples": 424,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2925,
+        "remaining_samples": 2924,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9925,
+        "remaining_samples": 9924,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
