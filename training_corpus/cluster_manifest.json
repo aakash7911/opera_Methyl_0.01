@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 19:37:09",
-  "total_samples": 73,
+  "updated_at": "2026-12-19 19:39:45",
+  "total_samples": 74,
   "total_clusters": 10,
-  "vocab_size": 1457,
+  "vocab_size": 1630,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -178,25 +178,28 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
         "english": 1,
-        "hinglish": 1
+        "hinglish": 1,
+        "european_latin": 1
       },
       "top_tokens": [
         "aa",
+        "actions",
+        "claires",
         "college",
+        "comment",
+        "de",
+        "des",
+        "efficacement",
         "ek",
-        "gyi",
-        "h",
-        "kuch",
-        "ladki",
-        "nhi",
-        "pasand",
-        "yarr"
+        "et",
+        "extraire",
+        "gyi"
       ],
-      "avg_quality": 0.947,
-      "updated_at": "2026-12-16 15:28:44"
+      "avg_quality": 0.954,
+      "updated_at": "2026-12-19 19:39:45"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -320,6 +323,7 @@
     "388840b862b649da4146b64b",
     "5608fc7d1e8eff682581d5ea",
     "c26218341858c8cf3c718a30",
-    "ccaa6fe440cd703f4db33166"
+    "ccaa6fe440cd703f4db33166",
+    "a3e673a902deee96c1e9bbc4"
   ]
 }
