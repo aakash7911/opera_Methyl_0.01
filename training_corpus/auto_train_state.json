@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 76,
-  "samples_added": 102,
-  "ai_generated_questions": 43,
+  "cycles_completed": 77,
+  "samples_added": 103,
+  "ai_generated_questions": 44,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -48,21 +48,22 @@
     "メチル、PythonとSQLiteを使って、日々の学習時間と復習タスクを管理する完全で詳細なCLI（コマンドラインインターフェース）アプリを作ってください。マルチファイル構成（`FILE: path` 形式）で、そのまま実行できるコードをお願いします。",
     "मेथिल, मुझे Python और FastAPI का उपयोग करके एक छोटा लेकिन पूरा, विस्तृत और सीधे चलाने योग्य (runnable) टास्क और नोट्स मैनेजर REST API चाहिए जिसमें SQLite डेटाबेस (SQLAlchemy के साथ) हो। कृपया मल्टी-फ़ाइल संरचना (`FILE: path` और कोड ब्लॉक्स के साथ) में पूरा कोड दें ताकि मैं इसे तुरंत चला सकूँ।",
     "Methyl, can you write a complete, detailed, and runnable multi-file Python CLI application using SQLite that tracks daily study sessions, calculates topic totals, and supports listing, filtering, and deleting logs?",
-    "Methyl, ¿puedes escribir un código completo, detallado y ejecutable en múltiples archivos usando Python y SQLite para gestionar tareas diarias y hábitos con fechas límite y marcado de completado desde la terminal?"
+    "Methyl, ¿puedes escribir un código completo, detallado y ejecutable en múltiples archivos usando Python y SQLite para gestionar tareas diarias y hábitos con fechas límite y marcado de completado desde la terminal?",
+    "Méthyl, peux-tu écrire un code complet, détaillé et exécutable en plusieurs fichiers en Python (avec SQLite et la bibliothèque standard) pour gérer des tâches quotidiennes avec priorités, dates d'échéance et filtrage en ligne de commande ?"
   ],
-  "last_run_at": "2026-12-19 12:04:48",
+  "last_run_at": "2026-12-19 12:12:16",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, ¿puedes escribir un código completo, detallado y ejecutable en múltiples archivos usando Python y SQLite para gestionar tareas diarias y hábitos con fechas límite y marcado de completado desde la terminal?",
+  "last_language": "French",
+  "last_prompt": "Méthyl, peux-tu écrire un code complet, détaillé et exécutable en plusieurs fichiers en Python (avec SQLite et la bibliothèque standard) pour gérer des tâches quotidiennes avec priorités, dates d'échéance et filtrage en ligne de commande ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 113,
+  "total_corpus_samples": 114,
   "total_clusters": 10,
-  "vocab_size": 3808,
+  "vocab_size": 3824,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 29,
+    "coding_web_dev": 30,
     "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -74,10 +75,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 102,
+    "step": 103,
     "target_steps": 2000,
-    "progress_pct": 29.2,
-    "total_tokens_trained": 6584,
+    "progress_pct": 28.7,
+    "total_tokens_trained": 6655,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -87,13 +88,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.071,
+    "current_loss": 2.1581,
     "best_loss": 0.7759,
-    "perplexity": 7.93,
+    "perplexity": 8.65,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 27,
+      "coding_web_dev": 28,
       "identity_memory": 9,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -106,18 +107,11 @@
       "hinglish": 46,
       "english": 25,
       "hindi_devanagari": 13,
-      "european_latin": 8,
+      "european_latin": 9,
       "cjk_japanese": 4,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 78,
-        "loss": 1.6482,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 31.04
-      },
       {
         "step": 79,
         "loss": 1.8671,
@@ -285,32 +279,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 29.2
+      },
+      {
+        "step": 103,
+        "loss": 2.1581,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 28.7
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 113,
+    "current_samples": 114,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 387,
+        "remaining_samples": 386,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2887,
+        "remaining_samples": 2886,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9887,
+        "remaining_samples": 9886,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
