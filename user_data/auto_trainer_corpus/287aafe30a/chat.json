@@ -1,0 +1,23 @@
+{
+  "chat_id": "287aafe30a",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-19 19:16:14",
+  "updated_at": "2026-12-19 19:24:25",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in English for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Comment puis-je organiser efficacement mon apprentissage de ; \u0986\u09ae\u09bf \u09ab\u09cb\u09a8\u09c7 \u09aa\u09cd\u09b0\u09a4\u09bf\u09a6\u09bf\u09a8\u09c7\u09b0 \u0996\u09b0\u099a\u09c7\u09b0 \u09b9\u09bf\u09b8\u09be\u09ac \u0985\u099f\u09cb\u09ae\u09c7\u099f\u09bf\u0995 \u09b2\u0997 \u0995\u09b0\u09a4\u09c7 \u098f\u09ac\u0982 \u09b8\u09aa\u09cd\u09a4\u09be\u09b9 ; \u092e\u0940 \u0926\u0930\u0930\u094b\u091c \u0938\u0915\u093e\u0933\u0940 \u0911\u092b\u093f\u0938\u0932\u093e \u091c\u093e\u0923\u094d\u092f\u093e\u092a\u0942\u0930\u094d\u0935\u0940 \u092e\u093e\u091d\u094d\u092f\u093e \u0905\u0901\u0921\u094d\u0930\u0949\u0907\u0921 \u092b\u094b\u0928\u0935\u0930 \u0905\u091f\u094b; \u0ba8\u0bbe\u0ba9\u0bcd \u0ba4\u0bbf\u0ba9\u0bae\u0bc1\u0bae\u0bcd \u0baa\u0b9f\u0bbf\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0b86\u0b99\u0bcd\u0b95\u0bbf\u0bb2\u0bae\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0b87\u0ba8\u0bcd\u0ba4\u0bbf \u0bb5\u0bbe\u0bb0\u0bcd\u0ba4\u0bcd\u0ba4\u0bc8\u0b95\u0bb3\u0bc8 \u0bae\u0bb1; \u6bce\u6669\u5bdd\u308b\u524d\u306b\u30b9\u30de\u30db\u306e\u753b\u9762\u3092\u81ea\u52d5\u3067\u30e2\u30ce\u30af\u30ed\u306b\u3057\u3066\u3001\u901a\u77e5\u3092\u30aa\u30d5\u306b\u3057\u3064\u3064\u3001\u7fcc\u65e5\u306e\u4e88\u5b9a\u3068\u5929\u6c17\u306e\u30e1\u30e2\u3092\u81ea\u52d5\u3067\u6574\u7406\u3059\u308b\u4ed5\u7d44\u307f\u3092\u4f5c\u308b\u306b; Main apne phone aur laptop ke beech notes, reminders, aur da]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-19 19:24:25",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: How can I research reliable flight price trends and find the best booking window for a two-week trip to Japan next spring? || ANSWER: Start by checking flexible date calendars across several major flight aggregators and airline sites to establish a baseline fare range for your departure airport and preferred Japanese hubs like Tokyo or Osaka. Compare nonstop routes against one-stop itineraries, noting how layover airports and travel days midweek versus weekends shift prices. Track fares over a few weeks with price alerts so you can spot genuine drops rather than routine fluctuations, and cross-check seasonal travel patterns such as cherry blossom peaks and Golden Week, when demand pushes prices up early. Once you see a fare that fits your budget and comes with clear change or cancellation terms, book rather than waiting for a hypothetical dip.",
+      "timestamp": "2026-12-19 19:24:25",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
