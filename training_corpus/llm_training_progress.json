@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 75,
+  "step": 76,
   "target_steps": 2000,
-  "progress_pct": 31.38,
-  "total_tokens_trained": 4703,
-  "vocab_size": 493,
+  "progress_pct": 30.95,
+  "total_tokens_trained": 4774,
+  "vocab_size": 497,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,16 +14,16 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.5774,
+  "current_loss": 1.6519,
   "best_loss": 0.8695,
-  "perplexity": 4.84,
+  "perplexity": 5.22,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 13,
     "identity_memory": 5,
     "image_vision_media": 4,
-    "general_dialogue": 7,
+    "general_dialogue": 8,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -33,18 +33,11 @@
     "hinglish": 41,
     "english": 22,
     "hindi_devanagari": 7,
-    "european_latin": 3,
+    "european_latin": 4,
     "indic_regional": 1,
     "cjk_japanese": 1
   },
   "loss_history": [
-    {
-      "step": 51,
-      "loss": 6.2139,
-      "cluster": "phone_automation",
-      "language": "hinglish",
-      "progress_pct": 1.88
-    },
     {
       "step": 52,
       "loss": 6.186,
@@ -212,6 +205,13 @@
       "cluster": "detailed_code_gen",
       "language": "european_latin",
       "progress_pct": 31.38
+    },
+    {
+      "step": 76,
+      "loss": 1.6519,
+      "cluster": "general_dialogue",
+      "language": "european_latin",
+      "progress_pct": 30.95
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -228,7 +228,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 493,
+    "vocab_size": 497,
     "merges": [
       [
         110,
@@ -1369,6 +1369,26 @@
         442,
         41,
         492
+      ],
+      [
+        118,
+        321,
+        493
+      ],
+      [
+        123,
+        465,
+        494
+      ],
+      [
+        123,
+        106,
+        495
+      ],
+      [
+        110,
+        297,
+        496
       ]
     ]
   }
