@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 11,
-  "samples_added": 66,
-  "ai_generated_questions": 3,
+  "cycles_completed": 12,
+  "samples_added": 67,
+  "ai_generated_questions": 4,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -12,37 +12,38 @@
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
     "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?",
-    "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali"
+    "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
+    "I need to compare two cloud storage providers for a small team of 15 people, including pricing tiers, file-sync reliability, and security features. How should I conduct thorough web research so I don't miss hidden limitations or marketing spin?"
   ],
-  "last_run_at": "2026-12-19 22:26:12",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
+  "last_run_at": "2026-12-19 22:29:12",
+  "last_cluster": "web_research_task",
+  "last_language": "English",
+  "last_prompt": "I need to compare two cloud storage providers for a small team of 15 people, including pricing tiers, file-sync reliability, and security features. How should I conduct thorough web research so I don't miss hidden limitations or marketing spin?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 69,
+  "total_corpus_samples": 71,
   "total_clusters": 10,
-  "vocab_size": 1636,
+  "vocab_size": 1733,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 6,
-    "identity_memory": 7,
+    "identity_memory": 8,
     "image_vision_media": 4,
     "general_dialogue": 7,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
-    "web_research_task": 1
+    "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 66,
+    "step": 67,
     "target_steps": 2000,
-    "progress_pct": 35.48,
-    "total_tokens_trained": 4064,
-    "vocab_size": 457,
+    "progress_pct": 34.72,
+    "total_tokens_trained": 4135,
+    "vocab_size": 461,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -51,9 +52,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 0.8695,
+    "current_loss": 0.9966,
     "best_loss": 0.8695,
-    "perplexity": 2.39,
+    "perplexity": 2.71,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
@@ -64,22 +65,15 @@
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
-      "web_research_task": 1
+      "web_research_task": 2
     },
     "languages_trained": {
       "hinglish": 40,
-      "english": 20,
+      "english": 21,
       "hindi_devanagari": 5,
       "european_latin": 1
     },
     "loss_history": [
-      {
-        "step": 42,
-        "loss": 6.1995,
-        "cluster": "general_dialogue",
-        "language": "english",
-        "progress_pct": 1.68
-      },
       {
         "step": 43,
         "loss": 6.2039,
@@ -247,32 +241,39 @@
         "cluster": "multilingual_all",
         "language": "hindi_devanagari",
         "progress_pct": 35.48
+      },
+      {
+        "step": 67,
+        "loss": 0.9966,
+        "cluster": "web_research_task",
+        "language": "english",
+        "progress_pct": 34.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 69,
+    "current_samples": 71,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 431,
+        "remaining_samples": 429,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2931,
+        "remaining_samples": 2929,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9931,
+        "remaining_samples": 9929,
         "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
