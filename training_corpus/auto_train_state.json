@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 26,
-  "samples_added": 68,
-  "ai_generated_questions": 9,
+  "cycles_completed": 28,
+  "samples_added": 69,
+  "ai_generated_questions": 10,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -14,21 +14,22 @@
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
     "मला Python वापरून एक संपूर्ण, चालवता येण्याजोगे (runnable) मल्टी-फाइल कमांड-लाइन खर्च आणि बचत ट्रॅकर (Expense & Savings CLI Tracker) तयार करून दे. त्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करणे, खर्च/उत्पन्न जोडणे, श्रेणीप्रमाणे (category-wise) अहवाल पाहणे आणि मासिक बचत लक्ष्य तपासणे हे सर्व पर्याय असावेत. प्रत्येक फाइल `FILE: path` स्वरूपात दे.",
     "Pythonの標準ライブラリだけで動作する、複数ファイル構成の習慣トラッカー＆ポモドーロ記録CLIツールの完全で詳細な実行可能コードを作成してください。タスクの追加、完了記録、集中セッションのログ保存、サマリー表示ができるようにしてください。",
-    "பைதான் (Python) நிலையான நூலகங்களை (standard library) மட்டுமே பயன்படுத்தி, பல கோப்புகள் (multi-file) கொண்ட ஒரு முழுமையான, இயக்கக்கூடிய (runnable) செலவு மற்றும் மாதாந்திர பட்ஜெட் மேலாண்மை CLI செயலியை உருவாக்கவும். JSON தரவு சேமிப்பு, வகை வாரியான செலவு வரம்புகள், CSV ஏற்றுமதி, மாதாந்திர அறிக்கை மற்றும் `unittest` சோதனைகள் ஆகியவை `FILE: path` வடிவத்தில் தெளிவான குறியீட்டுத் தொகுதிகளுடன் (code blocks) "
+    "பைதான் (Python) நிலையான நூலகங்களை (standard library) மட்டுமே பயன்படுத்தி, பல கோப்புகள் (multi-file) கொண்ட ஒரு முழுமையான, இயக்கக்கூடிய (runnable) செலவு மற்றும் மாதாந்திர பட்ஜெட் மேலாண்மை CLI செயலியை உருவாக்கவும். JSON தரவு சேமிப்பு, வகை வாரியான செலவு வரம்புகள், CSV ஏற்றுமதி, மாதாந்திர அறிக்கை மற்றும் `unittest` சோதனைகள் ஆகியவை `FILE: path` வடிவத்தில் தெளிவான குறியீட்டுத் தொகுதிகளுடன் (code blocks) ",
+    "Mujhe Python (sirf standard library ka use karke) mein ek multi-file CLI task aur time-blocking tracker app ka complete, detailed aur runnable code chahiye jisme JSON storage, priority/tag filtering, due dates, aur live session timer ho. Har file ke liye `FILE: path` aur full code block dena."
   ],
-  "last_run_at": "2026-12-19 06:46:26",
+  "last_run_at": "2026-12-19 07:02:00",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "பைதான் (Python) நிலையான நூலகங்களை (standard library) மட்டுமே பயன்படுத்தி, பல கோப்புகள் (multi-file) கொண்ட ஒரு முழுமையான, இயக்கக்கூடிய (runnable) செலவு மற்றும் மாதாந்திர பட்ஜெட் மேலாண்மை CLI செயலியை உருவாக்கவும். JSON தரவு சேமிப்பு, வகை வாரியான செலவு வரம்புகள், CSV ஏற்றுமதி, மாதாந்திர அறிக்கை மற்றும் `unittest` சோதனைகள் ஆகியவை `FILE: path` வடிவத்தில் தெளிவான குறியீட்டுத் தொகுதிகளுடன் (code blocks) ",
+  "last_language": "Hinglish",
+  "last_prompt": "Mujhe Python (sirf standard library ka use karke) mein ek multi-file CLI task aur time-blocking tracker app ka complete, detailed aur runnable code chahiye jisme JSON storage, priority/tag filtering, due dates, aur live session timer ho. Har file ke liye `FILE: path` aur full code block dena.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 73,
+  "total_corpus_samples": 74,
   "total_clusters": 10,
-  "vocab_size": 1737,
+  "vocab_size": 1773,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
-    "coding_web_dev": 12,
+    "coding_web_dev": 13,
     "identity_memory": 8,
     "image_vision_media": 4,
     "general_dialogue": 6,
@@ -40,11 +41,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 68,
+    "step": 69,
     "target_steps": 2000,
-    "progress_pct": 32.82,
-    "total_tokens_trained": 4206,
-    "vocab_size": 465,
+    "progress_pct": 34.37,
+    "total_tokens_trained": 4277,
+    "vocab_size": 469,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -53,13 +54,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.3082,
+    "current_loss": 1.0631,
     "best_loss": 0.7759,
-    "perplexity": 3.7,
+    "perplexity": 2.9,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 6,
@@ -69,7 +70,7 @@
       "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 41,
+      "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 4,
       "european_latin": 1,
@@ -77,13 +78,6 @@
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 44,
-        "loss": 6.1897,
-        "cluster": "detailed_code_gen",
-        "language": "hinglish",
-        "progress_pct": 1.8
-      },
       {
         "step": 45,
         "loss": 6.182,
@@ -251,32 +245,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 32.82
+      },
+      {
+        "step": 69,
+        "loss": 1.0631,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 34.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 73,
+    "current_samples": 74,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 427,
+        "remaining_samples": 426,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2927,
+        "remaining_samples": 2926,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9927,
+        "remaining_samples": 9926,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
