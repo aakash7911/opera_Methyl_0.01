@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 16,
-  "samples_added": 70,
-  "ai_generated_questions": 6,
+  "cycles_completed": 17,
+  "samples_added": 71,
+  "ai_generated_questions": 7,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -16,21 +16,22 @@
     "I need to compare two cloud storage providers for a small team of 15 people, including pricing tiers, file-sync reliability, and security features. How should I conduct thorough web research so I don't miss hidden limitations or marketing spin?",
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
     "Peux-tu me donner le code complet, détaillé et exécutable d'une API REST de gestion de tâches (to-do) en Python avec FastAPI et SQLite, structurée sur plusieurs fichiers avec gestion des erreurs, validation Pydantic et filtres de recherche ?",
-    "मला Python आणि SQLite वापरून एक संपूर्ण, चालवता येणारा (runnable) छोट्या किराणा मालाच्या दुकानाचा इन्व्हेंटरी आणि बिलिंग CLI प्रणालीचा कोड हवा आहे. त्यासाठी `FILE: path` वापरून वेगवेगळ्या फायलींमध्ये संपूर्ण कोड द्या."
+    "मला Python आणि SQLite वापरून एक संपूर्ण, चालवता येणारा (runnable) छोट्या किराणा मालाच्या दुकानाचा इन्व्हेंटरी आणि बिलिंग CLI प्रणालीचा कोड हवा आहे. त्यासाठी `FILE: path` वापरून वेगवेगळ्या फायलींमध्ये संपूर्ण कोड द्या.",
+    "FastAPI மற்றும் SQLite பயன்படுத்தி முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API செயலிக்கான பல-கோப்பு (multi-file) குறியீட்டைத் தாருங்கள். CRUD செயல்பாடுகள், Pydantic சரிபார்ப்பு (validation), SQLAlchemy ORM மற்றும் பிழை கையாளுதல் (error handling) ஆகியவை தெளிவாகவும் விரிவாகவும் இருக்க வேண்டும்."
   ],
-  "last_run_at": "2026-12-19 22:54:18",
+  "last_run_at": "2026-12-19 23:01:10",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मला Python आणि SQLite वापरून एक संपूर्ण, चालवता येणारा (runnable) छोट्या किराणा मालाच्या दुकानाचा इन्व्हेंटरी आणि बिलिंग CLI प्रणालीचा कोड हवा आहे. त्यासाठी `FILE: path` वापरून वेगवेगळ्या फायलींमध्ये संपूर्ण कोड द्या.",
+  "last_language": "Tamil",
+  "last_prompt": "FastAPI மற்றும் SQLite பயன்படுத்தி முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API செயலிக்கான பல-கோப்பு (multi-file) குறியீட்டைத் தாருங்கள். CRUD செயல்பாடுகள், Pydantic சரிபார்ப்பு (validation), SQLAlchemy ORM மற்றும் பிழை கையாளுதல் (error handling) ஆகியவை தெளிவாகவும் விரிவாகவும் இருக்க வேண்டும்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 76,
+  "total_corpus_samples": 77,
   "total_clusters": 10,
-  "vocab_size": 1872,
+  "vocab_size": 1923,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 9,
+    "coding_web_dev": 10,
     "identity_memory": 9,
     "image_vision_media": 4,
     "general_dialogue": 7,
@@ -42,11 +43,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 70,
+    "step": 71,
     "target_steps": 2000,
-    "progress_pct": 31.57,
-    "total_tokens_trained": 4348,
-    "vocab_size": 473,
+    "progress_pct": 33.38,
+    "total_tokens_trained": 4419,
+    "vocab_size": 477,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -55,13 +56,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.5209,
+    "current_loss": 1.2334,
     "best_loss": 0.8695,
-    "perplexity": 4.58,
+    "perplexity": 3.43,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 9,
+      "coding_web_dev": 10,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -74,16 +75,10 @@
       "hinglish": 41,
       "english": 21,
       "hindi_devanagari": 6,
-      "european_latin": 2
+      "european_latin": 2,
+      "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 46,
-        "loss": 6.2272,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 1.64
-      },
       {
         "step": 47,
         "loss": 6.2021,
@@ -251,32 +246,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 31.57
+      },
+      {
+        "step": 71,
+        "loss": 1.2334,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 33.38
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 76,
+    "current_samples": 77,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 424,
+        "remaining_samples": 423,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2924,
+        "remaining_samples": 2923,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9924,
+        "remaining_samples": 9923,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
