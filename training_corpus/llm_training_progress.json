@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 73,
+  "step": 74,
   "target_steps": 2000,
-  "progress_pct": 31.77,
-  "total_tokens_trained": 4561,
-  "vocab_size": 485,
+  "progress_pct": 31.18,
+  "total_tokens_trained": 4632,
+  "vocab_size": 489,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,16 +14,16 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.5045,
+  "current_loss": 1.6043,
   "best_loss": 0.7714,
-  "perplexity": 4.5,
+  "perplexity": 4.97,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 9,
     "identity_memory": 5,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 1,
@@ -33,17 +33,10 @@
     "hinglish": 42,
     "english": 21,
     "hindi_devanagari": 7,
-    "european_latin": 2,
+    "european_latin": 3,
     "cjk_japanese": 1
   },
   "loss_history": [
-    {
-      "step": 49,
-      "loss": 6.2191,
-      "cluster": "coding_web_dev",
-      "language": "hinglish",
-      "progress_pct": 1.79
-    },
     {
       "step": 50,
       "loss": 6.1866,
@@ -211,6 +204,13 @@
       "cluster": "multilingual_all",
       "language": "english",
       "progress_pct": 31.77
+    },
+    {
+      "step": 74,
+      "loss": 1.6043,
+      "cluster": "general_dialogue",
+      "language": "european_latin",
+      "progress_pct": 31.18
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -227,7 +227,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 485,
+    "vocab_size": 489,
     "merges": [
       [
         110,
@@ -1328,6 +1328,26 @@
         109,
         114,
         484
+      ],
+      [
+        122,
+        126,
+        485
+      ],
+      [
+        321,
+        41,
+        486
+      ],
+      [
+        270,
+        486,
+        487
+      ],
+      [
+        108,
+        114,
+        488
       ]
     ]
   }
