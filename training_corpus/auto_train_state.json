@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 25,
-  "samples_added": 77,
-  "ai_generated_questions": 13,
+  "cycles_completed": 26,
+  "samples_added": 78,
+  "ai_generated_questions": 14,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -23,21 +23,22 @@
     "Quiero abrir una cafetería pequeña en Valencia y necesito investigar los requisitos legales, el alquiler de locales y la competencia en la zona. ¿Cómo puedo organizar esta búsqueda en internet para obtener datos fiables sin perderme entre tanta información?",
     "Je souhaite comparer les meilleures offres de forfaits fibre optique en France en fonction de mon budget et de la qualité réelle du débit en soirée. Comment puis-je mener cette recherche web efficacement et quelles sources consulter pour éviter les pièges marketing ?",
     "আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) Python প্রকল্প তৈরি করে দাও যা একটি লোকাল SQLite ডাটাবেস ব্যবহার করে দৈনন্দিন কাজ ও অভ্যাস ট্র্যাক করার জন্য REST API (FastAPI দিয়ে) এবং একটি CLI ইন্টারফেস দেবে। একাধিক ফাইল (`FILE: path` এবং কোড ব্লক) ব্যবহার করে পূর্ণাঙ্গ কোড লিখে দাও।",
-    "मला वैयक्तिक खर्चाचा हिशोब ठेवण्यासाठी (expense tracker) एक संपूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) Python CLI प्रकल्प हवा आहे, ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय, श्रेणीनिहाय (category-wise) अहवाल आणि युनिट टेस्ट्स (unit tests) असाव्यात. कृपया अनेक फाइल्समध्ये (`FILE: path`) पूर्ण कोड द्या."
+    "मला वैयक्तिक खर्चाचा हिशोब ठेवण्यासाठी (expense tracker) एक संपूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) Python CLI प्रकल्प हवा आहे, ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय, श्रेणीनिहाय (category-wise) अहवाल आणि युनिट टेस्ट्स (unit tests) असाव्यात. कृपया अनेक फाइल्समध्ये (`FILE: path`) पूर्ण कोड द्या.",
+    "ஒரு தனிப்பட்ட தினசரி படிப்பு மற்றும் வாசிப்பு கண்காணிப்பு செயலியை (Daily Study & Reading Tracker API) Python மற்றும் FastAPI பயன்படுத்தி பல கோப்புகளாக (`FILE: path` வடிவத்தில்) முழுமையாகவும், விரிவாகவும், உடனே இயக்கும்படியும் (runnable) எழுதித் தாருங்கள். SQLite தரவுத்தளத்துடன் பணிகள் சேர்க்க, முடிக்கப்பட்டதாகக் குறிக்க மற்றும் மொத்த நேரத்தைக் கணக்கிட endpoints இருக்க வேண்டும்."
   ],
-  "last_run_at": "2026-12-19 20:56:06",
+  "last_run_at": "2026-12-19 21:02:36",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मला वैयक्तिक खर्चाचा हिशोब ठेवण्यासाठी (expense tracker) एक संपूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) Python CLI प्रकल्प हवा आहे, ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय, श्रेणीनिहाय (category-wise) अहवाल आणि युनिट टेस्ट्स (unit tests) असाव्यात. कृपया अनेक फाइल्समध्ये (`FILE: path`) पूर्ण कोड द्या.",
+  "last_language": "Tamil",
+  "last_prompt": "ஒரு தனிப்பட்ட தினசரி படிப்பு மற்றும் வாசிப்பு கண்காணிப்பு செயலியை (Daily Study & Reading Tracker API) Python மற்றும் FastAPI பயன்படுத்தி பல கோப்புகளாக (`FILE: path` வடிவத்தில்) முழுமையாகவும், விரிவாகவும், உடனே இயக்கும்படியும் (runnable) எழுதித் தாருங்கள். SQLite தரவுத்தளத்துடன் பணிகள் சேர்க்க, முடிக்கப்பட்டதாகக் குறிக்க மற்றும் மொத்த நேரத்தைக் கணக்கிட endpoints இருக்க வேண்டும்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 85,
+  "total_corpus_samples": 86,
   "total_clusters": 10,
-  "vocab_size": 2606,
+  "vocab_size": 2659,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 11,
+    "coding_web_dev": 12,
     "identity_memory": 11,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -49,11 +50,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 77,
+    "step": 78,
     "target_steps": 2000,
-    "progress_pct": 29.98,
-    "total_tokens_trained": 4845,
-    "vocab_size": 501,
+    "progress_pct": 30.75,
+    "total_tokens_trained": 4916,
+    "vocab_size": 505,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -62,13 +63,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8139,
+    "current_loss": 1.6947,
     "best_loss": 0.7714,
-    "perplexity": 6.13,
+    "perplexity": 5.45,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 11,
+      "coding_web_dev": 12,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -82,16 +83,10 @@
       "english": 21,
       "hindi_devanagari": 9,
       "european_latin": 4,
-      "cjk_japanese": 1
+      "cjk_japanese": 1,
+      "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -259,32 +254,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.98
+      },
+      {
+        "step": 78,
+        "loss": 1.6947,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 30.75
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 85,
+    "current_samples": 86,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 415,
+        "remaining_samples": 414,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2915,
+        "remaining_samples": 2914,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9915,
+        "remaining_samples": 9914,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
