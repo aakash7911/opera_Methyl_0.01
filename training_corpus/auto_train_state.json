@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 33,
-  "samples_added": 73,
-  "ai_generated_questions": 11,
+  "cycles_completed": 34,
+  "samples_added": 74,
+  "ai_generated_questions": 12,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -19,24 +19,25 @@
     "Build a complete, detailed, and runnable multi-file Python application using SQLite and only the Python standard library to track focus sessions, breaks, and daily productivity goals from the command line, with clear `FILE: path` markers for every file.",
     "¿Cómo puedo automatizar una rutina diaria en mi teléfono Android o en la web para organizar recordatorios, revisar correos importantes y registrar mis gastos sin tener que abrir cinco aplicaciones distintas cada mañana?",
     "Comment puis-je organiser efficacement mon apprentissage de plusieurs langues en même temps sans m'embrouiller, et comment mettre en place un petit script Python pour suivre mes sessions quotidiennes ?",
-    "আমি ফোনে প্রতিদিনের খরচের হিসাব অটোমেটিক লগ করতে এবং সপ্তাহ শেষে একটি সহজ রিপোর্ট পেতে চাই। এর জন্য কীভাবে একটি সহজ ওয়ার্কফ্লো বা স্ক্রিপ্ট সেট আপ করতে পারি?"
+    "আমি ফোনে প্রতিদিনের খরচের হিসাব অটোমেটিক লগ করতে এবং সপ্তাহ শেষে একটি সহজ রিপোর্ট পেতে চাই। এর জন্য কীভাবে একটি সহজ ওয়ার্কফ্লো বা স্ক্রিপ্ট সেট আপ করতে পারি?",
+    "मी दररोज सकाळी ऑफिसला जाण्यापूर्वी माझ्या अँड्रॉइड फोनवर अटोमॅटिक हवामान, महत्त्वाचे ईमेल्स आणि दिवसाचे वेळापत्रक कसे तपासू शकतो? तसेच मला हे सर्व मराठी किंवा हिंग्लिशमध्ये वाचता येईल का?"
   ],
-  "last_run_at": "2026-12-19 18:06:51",
+  "last_run_at": "2026-12-19 18:13:48",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "আমি ফোনে প্রতিদিনের খরচের হিসাব অটোমেটিক লগ করতে এবং সপ্তাহ শেষে একটি সহজ রিপোর্ট পেতে চাই। এর জন্য কীভাবে একটি সহজ ওয়ার্কফ্লো বা স্ক্রিপ্ট সেট আপ করতে পারি?",
+  "last_language": "Marathi",
+  "last_prompt": "मी दररोज सकाळी ऑफिसला जाण्यापूर्वी माझ्या अँड्रॉइड फोनवर अटोमॅटिक हवामान, महत्त्वाचे ईमेल्स आणि दिवसाचे वेळापत्रक कसे तपासू शकतो? तसेच मला हे सर्व मराठी किंवा हिंग्लिशमध्ये वाचता येईल का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 80,
+  "total_corpus_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 2147,
+  "vocab_size": 2256,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 15,
     "identity_memory": 11,
     "image_vision_media": 4,
-    "general_dialogue": 6,
+    "general_dialogue": 7,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -45,11 +46,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 73,
+    "step": 74,
     "target_steps": 2000,
-    "progress_pct": 31.84,
-    "total_tokens_trained": 4561,
-    "vocab_size": 485,
+    "progress_pct": 30.77,
+    "total_tokens_trained": 4632,
+    "vocab_size": 489,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -58,16 +59,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4924,
+    "current_loss": 1.6716,
     "best_loss": 0.76,
-    "perplexity": 4.45,
+    "perplexity": 5.32,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 13,
       "identity_memory": 6,
       "image_vision_media": 4,
-      "general_dialogue": 6,
+      "general_dialogue": 7,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -76,18 +77,11 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 21,
-      "hindi_devanagari": 6,
+      "hindi_devanagari": 7,
       "european_latin": 4,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 49,
-        "loss": 6.2191,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 1.79
-      },
       {
         "step": 50,
         "loss": 6.1866,
@@ -255,32 +249,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 31.84
+      },
+      {
+        "step": 74,
+        "loss": 1.6716,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.77
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 80,
+    "current_samples": 81,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 420,
+        "remaining_samples": 419,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2920,
+        "remaining_samples": 2919,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9920,
+        "remaining_samples": 9919,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
