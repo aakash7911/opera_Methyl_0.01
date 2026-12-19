@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আরিফ হাসান | সফটওয়্যার ডেভেলপার</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">আরিফ.dev</a>
+      <nav class="nav-links">
+        <a href="#about">পরিচিতি</a>
+        <a href="#projects">প্রজেক্ট</a>
+        <a href="#contact">যোগাযোগ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>স্বাগতম, আমি আরিফ হাসান</h1>
+        <p>আমি ওয়েব অ্যাপ্লিকেশন, ইউজার ইন্টারফেস এবং স্কেলেবল সফটওয়্যার সিস্টেম তৈরি করি।</p>
+        <a href="#projects" class="btn primary-btn">প্রজেক্টসমূহ দেখুন</a>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>আমার সম্পর্কে</h2>
+      <p>
+        আমি আধুনিক ওয়েব প্রযুক্তি ব্যবহার করে দ্রুত, নিরাপদ এবং ব্যবহারবান্ধব ওয়েবসাইট ও অ্যাপ্লিকেশন তৈরি করি।
+        HTML, CSS, JavaScript এবং আধুনিক ফ্রেমওয়ার্ক নিয়ে কাজ করার অভিজ্ঞতা রয়েছে।
+      </p>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2>নির্বাচিত প্রজেক্ট</h2>
+      <div class="filter-buttons" role="group" aria-label="প্রজেক্ট ফিল্টার">
+        <button class="filter-btn active" data-filter="all">সব</button>
+        <button class="filter-btn" data-filter="web">ওয়েব অ্যাপ</button>
+        <button class="filter-btn" data-filter="ui">ইউআই ডিজাইন</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card" data-category="web">
+          <h3>টাস্ক ম্যানেজার অ্যাপ</h3>
+          <p>দৈনন্দিন কাজ ট্র্যাক করার জন্য লোকাল স্টোরেজ ভিত্তিক ওয়েব অ্যাপ্লিকেশন।</p>
+          <span class="tag">ওয়েব অ্যাপ</span>
+        </article>
+        <article class="project-card" data-category="ui">
+          <h3>ডার্ক ড্যাশবোর্ড সিস্টেম</h3>
+          <p>অ্যানালিটিক্স ডেটা সহজে বোঝার জন্য পরিচ্ছন্ন ও রেসপন্সিভ ড্যাশবোর্ড লেআউট।</p>
+          <span class="tag">ইউআই ডিজাইন</span>
+        </article>
+        <article class="project-card" data-category="web">
+          <h3>ওয়েদার ড্যাশবোর্ড</h3>
+          <p>শহরের আবহাওয়ার তথ্য ও পূর্বাভাস দেখানোর ইন্টারঅ্যাক্টিভ ওয়েব পেজ।</p>
+          <span class="tag">ওয়েব অ্যাপ</span>
+        </article>
+        <article class="project-card" data-category="ui">
+          <h3>পোর্টফোলিও টেমপ্লেট</h3>
+          <p>ফ্রিল্যান্সার ও ডেভেলপারদের জন্য মিনিমাল ও দ্রুতলোড পোর্টফোলিও ডিজাইন।</p>
+          <span class="tag">ইউআই ডিজাইন</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <h2>যোগাযোগ করুন</h2>
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">আপনার নাম</label>
+          <input type="text" id="name" name="name" placeholder="যেমন: তানভীর আহমেদ" required />
+        </div>
+        <div class="form-group">
+          <label for="email">ইমেইল ঠিকানা</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="message">বার্তা</label>
+          <textarea id="message" name="message" rows="4" placeholder="আপনার প্রজেক্ট বা বার্তা লিখুন..." required></textarea>
+        </div>
+        <button type="submit" class="btn primary-btn">বার্তা পাঠান</button>
+        <p id="formStatus" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 আরিফ হাসান। সর্বস্বত্ব সংরক্ষিত।</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
