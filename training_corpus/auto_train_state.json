@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 40,
-  "samples_added": 77,
-  "ai_generated_questions": 17,
+  "cycles_completed": 41,
+  "samples_added": 78,
+  "ai_generated_questions": 18,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -23,21 +23,22 @@
     "Bhai main apne ghar ke liye ek simple smart expense aur bill reminder tracker banana chahta hoon jo Hindi, English, aur Hinglish dono mein notes samajh le, aur saath hi mujhe bataye ki main isko apne phone par daily reminders ke saath kaise automate kar sakta hoon. Kya tum mujhe ek clean Python script aur practical setup guide de sakte ho?",
     "मैं एक छोटे ऑनलाइन बुकस्टोर और डिजिटल नोट्स की वेबसाइट चलाता हूँ, जहाँ ग्राहक हिंदी और अंग्रेज़ी दोनों भाषाओं में ऑर्डर करते हैं। मुझे अपने ग्राहक सेवा संदेशों का ऑटो-रिप्लाई सिस्टम, ऑर्डर ट्रैकिंग नोटिफिकेशन और साप्ताहिक बिक्री रिपोर्ट को एक साथ जोड़ने का एक व्यावहारिक तरीका चाहिए ताकि मेरा समय बचे। आप इसके लिए किस तरह का वर्कफ़्लो और कोड या ऑटोमेशन ढाँचा सुझाएंगे?",
     "I'm planning a three-week trip across northern India and Japan next spring and want to set up a single workflow that handles train and hotel bookings, translates casual local messages in Hindi, Hinglish, and Japanese without losing nuance, and keeps track of my preferences across both legs of the trip. How would you structure that so I don't miss anything?",
-    "Voy a montar un pequeño taller de cerámica artesanal en casa y quiero investigar qué normativas locales, permisos y requisitos de ventilación o seguridad necesito revisar antes de comprar el horno eléctrico y los materiales. ¿Cómo puedo organizar esta investigación en la web y qué puntos clave debo verificar?"
+    "Voy a montar un pequeño taller de cerámica artesanal en casa y quiero investigar qué normativas locales, permisos y requisitos de ventilación o seguridad necesito revisar antes de comprar el horno eléctrico y los materiales. ¿Cómo puedo organizar esta investigación en la web y qué puntos clave debo verificar?",
+    "Bonjour Methyl, peux-tu me fournir un code complet, détaillé et directement exécutable en Python (avec plusieurs fichiers structurés sous forme `FILE: chemin` et des blocs de code) pour un gestionnaire de tâches et de temps en ligne de commande basé sur SQLite (utilisant uniquement la bibliothèque standard Python), avec ajout de tâches, suivi du temps passé, filtrage par statut, marquage comme ter"
   ],
-  "last_run_at": "2026-12-19 08:28:17",
-  "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Voy a montar un pequeño taller de cerámica artesanal en casa y quiero investigar qué normativas locales, permisos y requisitos de ventilación o seguridad necesito revisar antes de comprar el horno eléctrico y los materiales. ¿Cómo puedo organizar esta investigación en la web y qué puntos clave debo verificar?",
+  "last_run_at": "2026-12-19 08:35:28",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "French",
+  "last_prompt": "Bonjour Methyl, peux-tu me fournir un code complet, détaillé et directement exécutable en Python (avec plusieurs fichiers structurés sous forme `FILE: chemin` et des blocs de code) pour un gestionnaire de tâches et de temps en ligne de commande basé sur SQLite (utilisant uniquement la bibliothèque standard Python), avec ajout de tâches, suivi du temps passé, filtrage par statut, marquage comme ter",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 82,
+  "total_corpus_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 2485,
+  "vocab_size": 2539,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
-    "coding_web_dev": 14,
+    "coding_web_dev": 15,
     "identity_memory": 9,
     "image_vision_media": 4,
     "general_dialogue": 7,
@@ -49,11 +50,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 77,
+    "step": 78,
     "target_steps": 2000,
-    "progress_pct": 32.0,
-    "total_tokens_trained": 4809,
-    "vocab_size": 498,
+    "progress_pct": 31.04,
+    "total_tokens_trained": 4880,
+    "vocab_size": 502,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -62,13 +63,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4876,
+    "current_loss": 1.6482,
     "best_loss": 0.7759,
-    "perplexity": 4.43,
+    "perplexity": 5.2,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 12,
+      "coding_web_dev": 13,
       "identity_memory": 6,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -81,18 +82,11 @@
       "hinglish": 43,
       "english": 22,
       "hindi_devanagari": 6,
-      "european_latin": 2,
+      "european_latin": 3,
       "cjk_japanese": 2,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -260,32 +254,39 @@
         "cluster": "web_research_task",
         "language": "european_latin",
         "progress_pct": 32.0
+      },
+      {
+        "step": 78,
+        "loss": 1.6482,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 31.04
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 82,
+    "current_samples": 83,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 418,
+        "remaining_samples": 417,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2918,
+        "remaining_samples": 2917,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9918,
+        "remaining_samples": 9917,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
