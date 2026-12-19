@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 41,
-  "samples_added": 78,
-  "ai_generated_questions": 18,
+  "cycles_completed": 44,
+  "samples_added": 79,
+  "ai_generated_questions": 20,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -24,21 +24,22 @@
     "मैं एक छोटे ऑनलाइन बुकस्टोर और डिजिटल नोट्स की वेबसाइट चलाता हूँ, जहाँ ग्राहक हिंदी और अंग्रेज़ी दोनों भाषाओं में ऑर्डर करते हैं। मुझे अपने ग्राहक सेवा संदेशों का ऑटो-रिप्लाई सिस्टम, ऑर्डर ट्रैकिंग नोटिफिकेशन और साप्ताहिक बिक्री रिपोर्ट को एक साथ जोड़ने का एक व्यावहारिक तरीका चाहिए ताकि मेरा समय बचे। आप इसके लिए किस तरह का वर्कफ़्लो और कोड या ऑटोमेशन ढाँचा सुझाएंगे?",
     "I'm planning a three-week trip across northern India and Japan next spring and want to set up a single workflow that handles train and hotel bookings, translates casual local messages in Hindi, Hinglish, and Japanese without losing nuance, and keeps track of my preferences across both legs of the trip. How would you structure that so I don't miss anything?",
     "Voy a montar un pequeño taller de cerámica artesanal en casa y quiero investigar qué normativas locales, permisos y requisitos de ventilación o seguridad necesito revisar antes de comprar el horno eléctrico y los materiales. ¿Cómo puedo organizar esta investigación en la web y qué puntos clave debo verificar?",
-    "Bonjour Methyl, peux-tu me fournir un code complet, détaillé et directement exécutable en Python (avec plusieurs fichiers structurés sous forme `FILE: chemin` et des blocs de code) pour un gestionnaire de tâches et de temps en ligne de commande basé sur SQLite (utilisant uniquement la bibliothèque standard Python), avec ajout de tâches, suivi du temps passé, filtrage par statut, marquage comme ter"
+    "Bonjour Methyl, peux-tu me fournir un code complet, détaillé et directement exécutable en Python (avec plusieurs fichiers structurés sous forme `FILE: chemin` et des blocs de code) pour un gestionnaire de tâches et de temps en ligne de commande basé sur SQLite (utilisant uniquement la bibliothèque standard Python), avec ajout de tâches, suivi du temps passé, filtrage par statut, marquage comme ter",
+    "வணக்கம் மெத்தில்! எனக்கு வீட்டுச் செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க ஒரு முழுமையான, இயக்கக்கூடிய (runnable) FastAPI + SQLite பின்தள (backend) செயலியை உருவாக்கித் தர முடியுமா? பல கோப்புகளாக (`FILE: path` வடிவத்தில்) விரிவான குறியீடுகளுடன் (code blocks) தரவும்."
   ],
-  "last_run_at": "2026-12-19 08:35:28",
+  "last_run_at": "2026-12-19 08:57:41",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Bonjour Methyl, peux-tu me fournir un code complet, détaillé et directement exécutable en Python (avec plusieurs fichiers structurés sous forme `FILE: chemin` et des blocs de code) pour un gestionnaire de tâches et de temps en ligne de commande basé sur SQLite (utilisant uniquement la bibliothèque standard Python), avec ajout de tâches, suivi du temps passé, filtrage par statut, marquage comme ter",
+  "last_language": "Tamil",
+  "last_prompt": "வணக்கம் மெத்தில்! எனக்கு வீட்டுச் செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க ஒரு முழுமையான, இயக்கக்கூடிய (runnable) FastAPI + SQLite பின்தள (backend) செயலியை உருவாக்கித் தர முடியுமா? பல கோப்புகளாக (`FILE: path` வடிவத்தில்) விரிவான குறியீடுகளுடன் (code blocks) தரவும்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 83,
+  "total_corpus_samples": 84,
   "total_clusters": 10,
-  "vocab_size": 2539,
+  "vocab_size": 2596,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
-    "coding_web_dev": 15,
+    "coding_web_dev": 16,
     "identity_memory": 9,
     "image_vision_media": 4,
     "general_dialogue": 7,
@@ -50,11 +51,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 78,
+    "step": 79,
     "target_steps": 2000,
-    "progress_pct": 31.04,
-    "total_tokens_trained": 4880,
-    "vocab_size": 502,
+    "progress_pct": 29.72,
+    "total_tokens_trained": 4951,
+    "vocab_size": 506,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -63,13 +64,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6482,
+    "current_loss": 1.8671,
     "best_loss": 0.7759,
-    "perplexity": 5.2,
+    "perplexity": 6.47,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 13,
+      "coding_web_dev": 14,
       "identity_memory": 6,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -84,16 +85,9 @@
       "hindi_devanagari": 6,
       "european_latin": 3,
       "cjk_japanese": 2,
-      "indic_regional": 2
+      "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 54,
-        "loss": 6.1845,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.16
-      },
       {
         "step": 55,
         "loss": 6.2329,
@@ -261,32 +255,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 31.04
+      },
+      {
+        "step": 79,
+        "loss": 1.8671,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 83,
+    "current_samples": 84,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 417,
+        "remaining_samples": 416,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2917,
+        "remaining_samples": 2916,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9917,
+        "remaining_samples": 9916,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
