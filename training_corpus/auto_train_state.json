@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 35,
-  "samples_added": 72,
-  "ai_generated_questions": 12,
+  "cycles_completed": 36,
+  "samples_added": 73,
+  "ai_generated_questions": 13,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -18,24 +18,25 @@
     "Mujhe Python (sirf standard library ka use karke) mein ek multi-file CLI task aur time-blocking tracker app ka complete, detailed aur runnable code chahiye jisme JSON storage, priority/tag filtering, due dates, aur live session timer ho. Har file ke liye `FILE: path` aur full code block dena.",
     "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
     "मला माझ्या लहान व्यवसायासाठी (होममेड मसाले आणि लोणची) WhatsApp आणि Instagram वर ऑर्डर घेण्यासाठी तसेच इन्व्हेंटरी ट्रॅक करण्यासाठी एक सोपा सिस्टम तयार करायचा आहे. मी मराठी, हिंदी आणि इंग्रजी या तिन्ही भाषांमध्ये ग्राहकांशी बोलतो. मी नेमकी सुरुवात कशी करू?",
-    "எனக்கு அடுத்த மாதம் சென்னையிலிருந்து பெங்களூருக்கு வேலை சம்பந்தமாக இடமாற்றம் கிடைத்திருக்கிறது. அங்கு குறைந்த செலவில் நல்ல தங்குமிடம் தேடவும், தினசரி பயணத்தைச் சமாளிக்கவும், அதே நேரத்தில் என் வார இறுதிப் பயணத் திட்டங்களை ஒழுங்கமைக்கவும் ஒரு எளிய திட்டத்தைத் தர முடியுமா?"
+    "எனக்கு அடுத்த மாதம் சென்னையிலிருந்து பெங்களூருக்கு வேலை சம்பந்தமாக இடமாற்றம் கிடைத்திருக்கிறது. அங்கு குறைந்த செலவில் நல்ல தங்குமிடம் தேடவும், தினசரி பயணத்தைச் சமாளிக்கவும், அதே நேரத்தில் என் வார இறுதிப் பயணத் திட்டங்களை ஒழுங்கமைக்கவும் ஒரு எளிய திட்டத்தைத் தர முடியுமா?",
+    "来月から在宅ワークとフリーランスの副業を両立させる予定です。タスク管理や時間の使い方を効率化し、燃え尽き症候群を防ぐための具体的な週間スケジュール例と、作業を自動化するスクリプトやツールのアイデアを教えてください。"
   ],
-  "last_run_at": "2026-12-19 07:53:34",
+  "last_run_at": "2026-12-19 08:00:48",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "எனக்கு அடுத்த மாதம் சென்னையிலிருந்து பெங்களூருக்கு வேலை சம்பந்தமாக இடமாற்றம் கிடைத்திருக்கிறது. அங்கு குறைந்த செலவில் நல்ல தங்குமிடம் தேடவும், தினசரி பயணத்தைச் சமாளிக்கவும், அதே நேரத்தில் என் வார இறுதிப் பயணத் திட்டங்களை ஒழுங்கமைக்கவும் ஒரு எளிய திட்டத்தைத் தர முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "来月から在宅ワークとフリーランスの副業を両立させる予定です。タスク管理や時間の使い方を効率化し、燃え尽き症候群を防ぐための具体的な週間スケジュール例と、作業を自動化するスクリプトやツールのアイデアを教えてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 77,
+  "total_corpus_samples": 78,
   "total_clusters": 10,
-  "vocab_size": 2057,
+  "vocab_size": 2143,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 13,
     "identity_memory": 9,
     "image_vision_media": 4,
-    "general_dialogue": 6,
+    "general_dialogue": 7,
     "phone_automation": 9,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -44,11 +45,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 72,
+    "step": 73,
     "target_steps": 2000,
-    "progress_pct": 30.44,
-    "total_tokens_trained": 4454,
-    "vocab_size": 478,
+    "progress_pct": 32.62,
+    "total_tokens_trained": 4525,
+    "vocab_size": 482,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -57,16 +58,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7137,
+    "current_loss": 1.3678,
     "best_loss": 0.7759,
-    "perplexity": 5.55,
+    "perplexity": 3.93,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 11,
       "identity_memory": 6,
       "image_vision_media": 4,
-      "general_dialogue": 6,
+      "general_dialogue": 7,
       "phone_automation": 9,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -77,17 +78,10 @@
       "english": 21,
       "hindi_devanagari": 5,
       "european_latin": 1,
-      "cjk_japanese": 1,
+      "cjk_japanese": 2,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 48,
-        "loss": 6.204,
-        "cluster": "general_dialogue",
-        "language": "hinglish",
-        "progress_pct": 1.85
-      },
       {
         "step": 49,
         "loss": 6.2191,
@@ -255,32 +249,39 @@
         "cluster": "identity_memory",
         "language": "indic_regional",
         "progress_pct": 30.44
+      },
+      {
+        "step": 73,
+        "loss": 1.3678,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 32.62
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 77,
+    "current_samples": 78,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 423,
-        "estimated_days_left": 2.4,
+        "remaining_samples": 422,
+        "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2923,
+        "remaining_samples": 2922,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9923,
+        "remaining_samples": 9922,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
