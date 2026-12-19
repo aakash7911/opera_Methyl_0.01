@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 141,
-  "samples_added": 159,
-  "ai_generated_questions": 101,
+  "cycles_completed": 142,
+  "samples_added": 160,
+  "ai_generated_questions": 102,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -105,24 +105,25 @@
     "Methyl, can you write a complete, detailed, and runnable multi-file Python CLI expense tracker and monthly budget analyzer using only the Python standard library and CSV persistence, organized into clean modules?",
     "Methyl, necesito preparar un lote de 80 fotos de producto para mi tienda online: recortar el fondo, mantener iluminación uniforme, corregir el balance de blancos y exportar en WebP y JPEG sin perder nitidez. ¿Cómo puedo estructurar un flujo de trabajo fiable y qué herramientas o scripts me recomiendas?",
     "Methyl, j'ai pris une série de photos d'intérieur en fin d'après-midi : certaines zones de la pièce sont sous-exposées dans les ombres, tandis que les fenêtres sont légèrement brûlées. Comment puis-je corriger cela efficacement sans donner un aspect artificiel ou trop HDR aux images ?",
-    "মিথাইল, আমি আমার অনলাইন কাপড়ের দোকানের জন্য প্রায় ৫০টি প্রোডাক্টের ছবি তুলেছি, কিন্তু আলো কম থাকায় কিছু ছবিতে হালকা নয়েজ আছে আর ব্যাকগ্রাউন্ডও ঠিকমতো সমান নয়। আমি চাই সব ছবির সাইজ, উজ্জ্বলতা এবং ব্যাকগ্রাউন্ড একরকম থাকুক যাতে ওয়েবসাইটে দেখতে প্রফেশনাল লাগে। তুমি কি আমাকে সহজ কোনো ওয়ার্কফ্লো বা Python স্ক্রিপ্টের মাধ্যমে ব্যাচ প্রসেসিংয়ের উপায় বলে দেবে?"
+    "মিথাইল, আমি আমার অনলাইন কাপড়ের দোকানের জন্য প্রায় ৫০টি প্রোডাক্টের ছবি তুলেছি, কিন্তু আলো কম থাকায় কিছু ছবিতে হালকা নয়েজ আছে আর ব্যাকগ্রাউন্ডও ঠিকমতো সমান নয়। আমি চাই সব ছবির সাইজ, উজ্জ্বলতা এবং ব্যাকগ্রাউন্ড একরকম থাকুক যাতে ওয়েবসাইটে দেখতে প্রফেশনাল লাগে। তুমি কি আমাকে সহজ কোনো ওয়ার্কফ্লো বা Python স্ক্রিপ্টের মাধ্যমে ব্যাচ প্রসেসিংয়ের উপায় বলে দেবে?",
+    "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रीचे सुमारे ४० फोटो आणि काही शॉर्ट रील व्हिडिओ घेतले आहेत. इंस्टाग्राम आणि वेबसाइटवर अपलोड करण्यापूर्वी त्यांचा आकार, रंग आणि क्वालिटी व्यवस्थित जुळवून घेण्यासाठी मी कशी तयारी करू?"
   ],
-  "last_run_at": "2026-12-19 00:51:29",
+  "last_run_at": "2026-12-19 00:58:51",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি আমার অনলাইন কাপড়ের দোকানের জন্য প্রায় ৫০টি প্রোডাক্টের ছবি তুলেছি, কিন্তু আলো কম থাকায় কিছু ছবিতে হালকা নয়েজ আছে আর ব্যাকগ্রাউন্ডও ঠিকমতো সমান নয়। আমি চাই সব ছবির সাইজ, উজ্জ্বলতা এবং ব্যাকগ্রাউন্ড একরকম থাকুক যাতে ওয়েবসাইটে দেখতে প্রফেশনাল লাগে। তুমি কি আমাকে সহজ কোনো ওয়ার্কফ্লো বা Python স্ক্রিপ্টের মাধ্যমে ব্যাচ প্রসেসিংয়ের উপায় বলে দেবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रीचे सुमारे ४० फोटो आणि काही शॉर्ट रील व्हिडिओ घेतले आहेत. इंस्टाग्राम आणि वेबसाइटवर अपलोड करण्यापूर्वी त्यांचा आकार, रंग आणि क्वालिटी व्यवस्थित जुळवून घेण्यासाठी मी कशी तयारी करू?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 184,
+  "total_corpus_samples": 185,
   "total_clusters": 10,
-  "vocab_size": 7276,
+  "vocab_size": 7349,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 35,
     "identity_memory": 46,
     "image_vision_media": 5,
-    "general_dialogue": 38,
+    "general_dialogue": 39,
     "phone_automation": 9,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -131,10 +132,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 159,
+    "step": 160,
     "target_steps": 2000,
-    "progress_pct": 28.68,
-    "total_tokens_trained": 10667,
+    "progress_pct": 29.18,
+    "total_tokens_trained": 10738,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -144,16 +145,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4542,
+    "current_loss": 2.3787,
     "best_loss": 0.8317,
-    "perplexity": 11.64,
+    "perplexity": 10.79,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 35,
       "identity_memory": 24,
       "image_vision_media": 4,
-      "general_dialogue": 38,
+      "general_dialogue": 39,
       "phone_automation": 9,
       "study_exam_qa": 5,
       "detailed_code_gen": 4,
@@ -162,19 +163,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 32,
-      "hindi_devanagari": 39,
+      "hindi_devanagari": 40,
       "european_latin": 24,
       "cjk_japanese": 7,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 135,
-        "loss": 2.4838,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.72
-      },
       {
         "step": 136,
         "loss": 2.3449,
@@ -342,32 +336,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.68
+      },
+      {
+        "step": 160,
+        "loss": 2.3787,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.18
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 184,
+    "current_samples": 185,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 316,
+        "remaining_samples": 315,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2816,
+        "remaining_samples": 2815,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9816,
+        "remaining_samples": 9815,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
