@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 07:38:59",
-  "total_samples": 75,
+  "updated_at": "2026-12-19 07:46:13",
+  "total_samples": 76,
   "total_clusters": 10,
-  "vocab_size": 1780,
+  "vocab_size": 1903,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -156,13 +156,15 @@
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
-      "samples": 8,
+      "samples": 9,
       "languages": {
-        "hinglish": 8
+        "hinglish": 8,
+        "hindi_devanagari": 1
       },
       "top_tokens": [
         "ho",
         "meri",
+        "आणि",
         "seting",
         "9pn",
         "agar",
@@ -171,11 +173,10 @@
         "do",
         "gyi",
         "gyii",
-        "hang",
-        "hello"
+        "hang"
       ],
-      "avg_quality": 0.941,
-      "updated_at": "2026-12-16 15:28:44"
+      "avg_quality": 0.945,
+      "updated_at": "2026-12-19 07:46:13"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
@@ -322,6 +323,7 @@
     "f776deaa24d33035776f50d2",
     "0d362f6cf9260397b0b4d968",
     "8235c1136e5416a1eaba1fdd",
-    "0c02bb39b84c93d0b7410323"
+    "0c02bb39b84c93d0b7410323",
+    "f3fc0ac75771131b9072bf7e"
   ]
 }
