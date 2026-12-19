@@ -1,39 +1,41 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 04:55:44",
-  "total_samples": 2,
+  "updated_at": "2026-12-19 04:57:47",
+  "total_samples": 3,
   "total_clusters": 1,
-  "vocab_size": 272,
+  "vocab_size": 369,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
-        "hindi_devanagari": 2
+        "hindi_devanagari": 2,
+        "hinglish": 1
       },
       "top_tokens": [
         "methyl",
+        "you",
         "question",
         "write",
-        "you",
-        "1",
         "ai",
         "akash",
-        "answer",
-        "avoid",
         "by",
-        "can",
-        "create"
+        "founded",
+        "raj",
+        "thorough",
+        "user",
+        "1"
       ],
-      "avg_quality": 0.964,
-      "updated_at": "2026-12-19 04:55:44"
+      "avg_quality": 0.976,
+      "updated_at": "2026-12-19 04:57:47"
     }
   },
   "dedup_hashes": [
     "37fe37a41c50e2b4add1539d",
-    "c165aec11e7d18fbaeb959be"
+    "c165aec11e7d18fbaeb959be",
+    "8dac14b90719c3c28b72f7bf"
   ]
 }
