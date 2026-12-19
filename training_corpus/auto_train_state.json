@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 72,
-  "samples_added": 99,
-  "ai_generated_questions": 40,
+  "cycles_completed": 74,
+  "samples_added": 100,
+  "ai_generated_questions": 41,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -45,21 +45,22 @@
     "মেথিল, একটি সম্পূর্ণ এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল Python FastAPI এবং SQLite খরচ ট্র্যাকার (Expense Tracker) API তৈরি করে দাও, যেখানে খরচ যোগ করা, তালিকা দেখা এবং ক্যাটাগরি অনুযায়ী মোট খরচের হিসাব পাওয়া যাবে। `FILE: path` ফরম্যাট এবং কোড ব্লক ব্যবহার করে পুরো কোড দাও।",
     "मेथिल, मला एका पूर्ण, सविस्तर आणि थेट चालवता येण्याजोग्या (runnable) मल्टी-फाइल Python CLI Task Manager (SQLite वापरून) साठी कोड हवा आहे. कृपया प्रत्येक फाइल `FILE: path` स्वरूपात आणि कोड ब्लॉक्समध्ये दे.",
     "மெத்தில், ஒரு சிறிய பட்ஜெட் மற்றும் செலவு கண்காணிப்பு CLI செயலிக்கான முழுமையான, விரிவான மற்றும் நேரடியாக இயக்கக்கூடிய பல-கோப்பு (multi-file) Python குறியீட்டைத் தர முடியுமா? இதில் செலவுகளைச் சேர்க்கவும், பட்டியலிடவும், வகை வாரியாகத் தொகுக்கவும் SQLite தரவுத்தளத்தைப் பயன்படுத்த வேண்டும்.",
-    "メチル、PythonとSQLiteを使って、日々の学習時間と復習タスクを管理する完全で詳細なCLI（コマンドラインインターフェース）アプリを作ってください。マルチファイル構成（`FILE: path` 形式）で、そのまま実行できるコードをお願いします。"
+    "メチル、PythonとSQLiteを使って、日々の学習時間と復習タスクを管理する完全で詳細なCLI（コマンドラインインターフェース）アプリを作ってください。マルチファイル構成（`FILE: path` 形式）で、そのまま実行できるコードをお願いします。",
+    "मेथिल, मुझे Python और FastAPI का उपयोग करके एक छोटा लेकिन पूरा, विस्तृत और सीधे चलाने योग्य (runnable) टास्क और नोट्स मैनेजर REST API चाहिए जिसमें SQLite डेटाबेस (SQLAlchemy के साथ) हो। कृपया मल्टी-फ़ाइल संरचना (`FILE: path` और कोड ब्लॉक्स के साथ) में पूरा कोड दें ताकि मैं इसे तुरंत चला सकूँ।"
   ],
-  "last_run_at": "2026-12-19 11:35:11",
+  "last_run_at": "2026-12-19 11:49:00",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、PythonとSQLiteを使って、日々の学習時間と復習タスクを管理する完全で詳細なCLI（コマンドラインインターフェース）アプリを作ってください。マルチファイル構成（`FILE: path` 形式）で、そのまま実行できるコードをお願いします。",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे Python और FastAPI का उपयोग करके एक छोटा लेकिन पूरा, विस्तृत और सीधे चलाने योग्य (runnable) टास्क और नोट्स मैनेजर REST API चाहिए जिसमें SQLite डेटाबेस (SQLAlchemy के साथ) हो। कृपया मल्टी-फ़ाइल संरचना (`FILE: path` और कोड ब्लॉक्स के साथ) में पूरा कोड दें ताकि मैं इसे तुरंत चला सकूँ।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 110,
+  "total_corpus_samples": 111,
   "total_clusters": 10,
-  "vocab_size": 3741,
+  "vocab_size": 3766,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 27,
+    "coding_web_dev": 28,
     "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -71,10 +72,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 99,
+    "step": 100,
     "target_steps": 2000,
-    "progress_pct": 29.86,
-    "total_tokens_trained": 6371,
+    "progress_pct": 28.99,
+    "total_tokens_trained": 6442,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -84,13 +85,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9486,
+    "current_loss": 2.0953,
     "best_loss": 0.7759,
-    "perplexity": 7.02,
+    "perplexity": 8.13,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 25,
+      "coding_web_dev": 26,
       "identity_memory": 9,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -102,19 +103,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 24,
-      "hindi_devanagari": 12,
+      "hindi_devanagari": 13,
       "european_latin": 7,
       "cjk_japanese": 4,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 75,
-        "loss": 1.8186,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.89
-      },
       {
         "step": 76,
         "loss": 1.4821,
@@ -282,32 +276,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 29.86
+      },
+      {
+        "step": 100,
+        "loss": 2.0953,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.99
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 110,
+    "current_samples": 111,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 390,
+        "remaining_samples": 389,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2890,
+        "remaining_samples": 2889,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9890,
+        "remaining_samples": 9889,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
