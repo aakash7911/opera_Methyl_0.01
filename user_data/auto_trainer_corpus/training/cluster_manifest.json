@@ -1,112 +1,38 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 00:25:28",
-  "total_samples": 25,
-  "total_clusters": 3,
-  "vocab_size": 1025,
+  "updated_at": "2026-12-19 04:54:26",
+  "total_samples": 1,
+  "total_clusters": 1,
+  "vocab_size": 154,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 22,
+      "samples": 1,
       "languages": {
-        "hindi_devanagari": 10,
-        "hinglish": 8,
-        "english": 1,
-        "european_latin": 3
+        "hindi_devanagari": 1
       },
       "top_tokens": [
-        "question",
         "methyl",
-        "ai",
-        "akash",
-        "by",
-        "founded",
-        "raj",
+        "question",
+        "write",
         "you",
-        "thorough",
-        "user",
-        "answer",
-        "helpful"
-      ],
-      "avg_quality": 0.976,
-      "updated_at": "2026-12-19 00:25:28"
-    },
-    "detailed_code_gen": {
-      "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 2,
-      "languages": {
-        "european_latin": 1,
-        "hinglish": 1
-      },
-      "top_tokens": [
-        "code",
-        "detailed",
-        "complete",
-        "file",
         "1",
         "ai",
         "akash",
         "answer",
-        "ask",
         "avoid",
-        "banao",
-        "blocks"
-      ],
-      "avg_quality": 0.993,
-      "updated_at": "2026-12-18 11:32:00"
-    },
-    "image_vision_media": {
-      "shard": "clusters/image_vision_media.jsonl",
-      "samples": 1,
-      "languages": {
-        "hinglish": 1
-      },
-      "top_tokens": [
-        "ai",
-        "akash",
-        "answer",
-        "asked",
-        "banao",
         "by",
-        "city",
-        "clear",
-        "cluster",
-        "clutter",
-        "cyberpunk",
-        "ek"
+        "can",
+        "create"
       ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-18 20:53:52"
+      "avg_quality": 0.964,
+      "updated_at": "2026-12-19 04:54:26"
     }
   },
   "dedup_hashes": [
-    "822062301fd31e3f898adbce",
-    "4e9f4459a5451cfee0e4ca65",
-    "acacff0741b9222e560c2b55",
-    "1d0d8fe526754051555245d9",
-    "9299135baaa0b353725595d4",
-    "58b1db494d6be5cf2bd56923",
-    "3059247ed2e3bc5971bc0397",
-    "4471f429ed2bc6f83b8ca784",
-    "577eb1db0846843a2b5150b8",
-    "30c8d6fcdfd1d88d8098c533",
-    "7875b599576db4c3062ac86e",
-    "7c0505bc8b8f793578936364",
-    "6810c1455fcab1ff8a2a2599",
-    "ec3e9f1278fb82c90db49f75",
-    "9d10400faba239553d37240c",
-    "c8511a014f80d03c5d277685",
-    "b92e00671be732f1554be834",
-    "57f51baf75e1de9886013217",
-    "2ea49920c9c65675dbe7aab0",
-    "a21d29c8f985bb23725b6bf8",
-    "a441c029d3ca1475012b2451",
-    "820c883e672db2c46bae21e1",
-    "0c322634b8c52e01791914a6",
-    "1b7b4fbac0cbc654c3160cbb",
-    "eb67fd4419139fb37c3fdaf9"
+    "37fe37a41c50e2b4add1539d"
   ]
 }
