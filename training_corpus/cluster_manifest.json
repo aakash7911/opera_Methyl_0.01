@@ -1,116 +1,107 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 13:30:12",
-  "total_samples": 121,
+  "updated_at": "2026-12-19 15:37:33",
+  "total_samples": 65,
   "total_clusters": 10,
-  "vocab_size": 4034,
+  "vocab_size": 1536,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "greeting_casual": {
       "shard": "clusters/greeting_casual.jsonl",
-      "samples": 32,
+      "samples": 30,
       "languages": {
-        "hinglish": 17,
+        "hinglish": 15,
         "english": 15
       },
       "top_tokens": [
         "hello",
-        "aur",
         "nhi",
         "hii",
+        "aa",
+        "btao",
+        "h",
         "hi",
         "ho",
-        "aa",
-        "apne",
-        "bhai",
-        "btao",
-        "dono",
-        "ek"
+        "kam",
+        "kese",
+        "kiya",
+        "koi"
       ],
-      "avg_quality": 0.938,
-      "updated_at": "2026-12-19 10:46:38"
+      "avg_quality": 0.936,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
-      "samples": 4,
+      "samples": 1,
       "languages": {
-        "hinglish": 1,
-        "english": 1,
-        "hindi_devanagari": 2
+        "hinglish": 1
       },
       "top_tokens": [
+        "yarr",
+        "1",
+        "2",
+        "ati",
+        "bach",
         "hindi",
-        "hinglish",
-        "you",
-        "ai",
-        "akash",
-        "answer",
-        "asked",
-        "bengali",
-        "by",
-        "clear",
-        "cluster",
-        "clutter"
+        "mai",
+        "muje",
+        "nhi",
+        "tamil",
+        "usko"
       ],
-      "avg_quality": 0.976,
-      "updated_at": "2026-12-19 10:43:13"
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-16 15:28:43"
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 35,
+      "samples": 7,
       "languages": {
-        "hinglish": 9,
+        "hinglish": 5,
         "english": 1,
-        "hindi_devanagari": 13,
-        "cjk_japanese": 2,
-        "indic_regional": 5,
-        "european_latin": 5
+        "hindi_devanagari": 1
       },
       "top_tokens": [
-        "file",
-        "de",
-        "aur",
-        "code",
-        "cli",
-        "et",
+        "aa",
+        "do",
+        "js",
+        "nhi",
+        "website",
+        "yad",
         "এবং",
-        "avec",
-        "ek",
-        "ho",
-        "json",
-        "complete"
+        "ane",
+        "aur",
+        "banao",
+        "bhi",
+        "code"
       ],
-      "avg_quality": 0.993,
-      "updated_at": "2026-12-19 13:30:12"
+      "avg_quality": 0.983,
+      "updated_at": "2026-12-19 15:37:33"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 16,
+      "samples": 5,
       "languages": {
-        "hinglish": 5,
-        "hindi_devanagari": 7,
-        "indic_regional": 1,
-        "cjk_japanese": 1,
-        "european_latin": 2
+        "hinglish": 4,
+        "hindi_devanagari": 1
       },
       "top_tokens": [
-        "question",
-        "methyl",
-        "you",
-        "ai",
-        "akash",
-        "by",
-        "founded",
-        "raj",
-        "thorough",
-        "user",
-        "write",
-        "answer"
+        "kiya",
+        "name",
+        "अलग",
+        "के",
+        "acha",
+        "ho",
+        "hosted",
+        "mena",
+        "platfform",
+        "policy",
+        "tum",
+        "tumhari"
       ],
-      "avg_quality": 0.973,
-      "updated_at": "2026-12-19 10:48:05"
+      "avg_quality": 0.974,
+      "updated_at": "2026-12-16 15:30:47"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -138,13 +129,11 @@
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
-      "samples": 9,
+      "samples": 6,
       "languages": {
         "english": 2,
-        "hindi_devanagari": 2,
-        "hinglish": 3,
-        "cjk_japanese": 1,
-        "indic_regional": 1
+        "hindi_devanagari": 1,
+        "hinglish": 3
       },
       "top_tokens": [
         "x",
@@ -160,20 +149,18 @@
         "dx",
         "int"
       ],
-      "avg_quality": 0.922,
-      "updated_at": "2026-12-19 10:41:50"
+      "avg_quality": 0.896,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
-      "samples": 9,
+      "samples": 8,
       "languages": {
-        "hinglish": 8,
-        "hindi_devanagari": 1
+        "hinglish": 8
       },
       "top_tokens": [
         "ho",
         "meri",
-        "आणि",
         "seting",
         "9pn",
         "agar",
@@ -182,81 +169,79 @@
         "do",
         "gyi",
         "gyii",
-        "hang"
+        "hang",
+        "hello"
       ],
-      "avg_quality": 0.945,
-      "updated_at": "2026-12-19 07:46:13"
+      "avg_quality": 0.941,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 4,
+      "samples": 2,
       "languages": {
-        "english": 3,
+        "english": 1,
         "hinglish": 1
       },
       "top_tokens": [
-        "can",
-        "i",
-        "6",
         "aa",
-        "application",
-        "calculates",
-        "cli",
         "college",
-        "complete",
-        "core",
-        "cover",
-        "daily"
+        "ek",
+        "gyi",
+        "h",
+        "kuch",
+        "ladki",
+        "nhi",
+        "pasand",
+        "yarr"
       ],
-      "avg_quality": 0.968,
-      "updated_at": "2026-12-19 11:57:26"
+      "avg_quality": 0.947,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 4,
+      "samples": 1,
       "languages": {
-        "hinglish": 1,
-        "english": 3
+        "hinglish": 1
       },
       "top_tokens": [
         "y",
-        "can",
-        "complete",
         "x",
         "b",
-        "cli",
-        "detailed",
-        "file",
         "point",
         "2",
         "2d",
-        "aa"
+        "aa",
+        "bhi",
+        "continuity",
+        "direction",
+        "f",
+        "functionstheorylimit"
       ],
-      "avg_quality": 0.908,
-      "updated_at": "2026-12-19 13:04:20"
+      "avg_quality": 0.948,
+      "updated_at": "2026-12-16 15:28:44"
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 4,
+      "samples": 1,
       "languages": {
-        "european_latin": 4
+        "european_latin": 1
       },
       "top_tokens": [
         "de",
-        "y",
-        "qué",
-        "en",
         "antes",
+        "artículo",
+        "confiable",
         "cómo",
+        "es",
+        "información",
         "investigación",
         "la",
-        "puedo",
-        "un",
-        "comparar",
-        "debería"
+        "o",
+        "para",
+        "puedo"
       ],
-      "avg_quality": 0.965,
-      "updated_at": "2026-12-19 13:13:34"
+      "avg_quality": 0.974,
+      "updated_at": "2026-12-16 15:38:04"
     }
   },
   "dedup_hashes": [
@@ -324,62 +309,6 @@
     "858150aeba57e30955c2db64",
     "e5f0081bcc738941c2f324ef",
     "2d99b11852bcf77dadd18c1b",
-    "cc5e2e06e99c14d81663e9e3",
-    "37fe37a41c50e2b4add1539d",
-    "c165aec11e7d18fbaeb959be",
-    "8dac14b90719c3c28b72f7bf",
-    "cb1de3c1375324e8706f8150",
-    "8dfa70e0cc24426fc4438e51",
-    "6d7bb9dd0176009fb16705aa",
-    "f776deaa24d33035776f50d2",
-    "0d362f6cf9260397b0b4d968",
-    "8235c1136e5416a1eaba1fdd",
-    "0c02bb39b84c93d0b7410323",
-    "f3fc0ac75771131b9072bf7e",
-    "8724c09e2370e7b75ac19997",
-    "6c3252d4ce25cc2ea32d8bac",
-    "ed8d927b511bbe572ef5dcb4",
-    "8103f50fcd343e6cad746228",
-    "f4ab836fe2e7056c6b71349b",
-    "121ada1fcd87012a16bbe871",
-    "f81b11345de7227bc0a0bbf8",
-    "cf3f88ad4927c256ccbe2412",
-    "1c7a334e829092f93fd23ea8",
-    "aea1c3c06ca230b5ad8982fe",
-    "54fdca72449c8733c09f21bb",
-    "7e8e9d3ff0025e1f4b37d87b",
-    "34a78c935f6a5e602fbb4961",
-    "162f8b5fcee9d715cc8a925f",
-    "e36b21c42a0da0c0fe3e3488",
-    "c47229bd7b1207e149e77a17",
-    "d985c475d45d0315bba56234",
-    "06860d61503dd97f466ea108",
-    "9508aafc62194e3756b203a6",
-    "9f64974c059f561393bbae3f",
-    "8b36e27548fd47aa6cb76041",
-    "f39c5ffef50a32b8cf334e4a",
-    "cd69f96532e42d985d72ae81",
-    "a9d9093eef351adcb8fa9127",
-    "b2c7a5f8383ec8f6646a671b",
-    "2a3cf6c58a86cdf1b0794077",
-    "45a6a66152a8ca67831fb55a",
-    "fe2ccc0ad5c6f9ab7dbe6cdb",
-    "9636986472935212c94586b6",
-    "02c37e988b05bf6fc228311c",
-    "2e09900ed082e2ea0dcf08ac",
-    "9a6b1576ac1a0517ce46f70d",
-    "428826f2e63ef74fdab480c8",
-    "6334131aa23813f54008a03f",
-    "340dd11e25519f78c56ce9b9",
-    "5dc167fce20926b4a71535ed",
-    "9a282c5a484b26a3f4671354",
-    "44206d014906585ae05ba3be",
-    "fc9e97f191f96e3207d88164",
-    "c3f3e72e08c24aadd1a7ab0e",
-    "843956293144c5b4595b01b8",
-    "fe9089bf3dcb5845d7444e4f",
-    "c5e70c94801e5461bf135357",
-    "57b6812b1d6db50b001163e8",
-    "1954b9ae5d775ad28603838e"
+    "885957f60e97a27e74142d2b"
   ]
 }
