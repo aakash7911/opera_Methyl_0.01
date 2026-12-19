@@ -1,0 +1,23 @@
+{
+  "chat_id": "aa7b5bbd8a",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-19 10:37:19",
+  "updated_at": "2026-12-19 10:38:57",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'multilingual_all'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u0924\u093e\u0913 \u0915\u093f \u0906\u0930\u094d\u091f\u093f\u092b\u093f\u0936\u093f\u092f\u0932 \u0907\u0902\u091f\u0947\u0932\u093f\u091c\u0947\u0902\u0938 \u0915\u0948\u0938\u0947 \u0938\u0940\u0916\u0924\u093e \u0939\u0948 \u0914\u0930 \u0928\u094d]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-19 10:38:57",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "-> QUESTION: \u00bfC\u00f3mo puedo organizar mejor mi tiempo de estudio cuando tengo varias materias dif\u00edciles al mismo tiempo? || ANSWER: Organizar varias materias dif\u00edciles requiere un sistema realista que priorice la constancia sobre las maratones largas. Empieza por listar todos los temas y ex\u00e1menes pr\u00f3ximos, y luego asigna bloques cortos de estudio enfocado, por ejemplo de 45 a 50 minutos, seguidos de descansos de 10 minutos para mantener la atenci\u00f3n. Alterna asignaturas distintas a lo largo del d\u00eda en lugar de estudiar una sola durante horas, ya que cambiar de tema ayuda a consolidar mejor lo aprendido y reduce el cansancio mental. Usa t\u00e9cnicas activas como hacer res\u00famenes con tus propias palabras, resolver ejercicios de pr\u00e1ctica o explicarle el tema a alguien m\u00e1s, en lugar de limitarte a releer apuntes. Por \u00faltimo, reserva un peque\u00f1o margen al final de la semana para repasar lo que te cost\u00f3 m\u00e1s trabajo y ajustar tu plan sin culpas si algo se atrasa.",
+      "timestamp": "2026-12-19 10:38:57",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
