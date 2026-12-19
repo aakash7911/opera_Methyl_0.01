@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 10:52:40",
-  "total_samples": 104,
+  "updated_at": "2026-12-19 10:59:40",
+  "total_samples": 105,
   "total_clusters": 10,
-  "vocab_size": 3558,
+  "vocab_size": 3635,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -237,26 +237,26 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
-        "european_latin": 2
+        "european_latin": 3
       },
       "top_tokens": [
         "de",
         "y",
-        "antes",
-        "cómo",
         "en",
-        "investigación",
+        "qué",
+        "antes",
         "la",
+        "un",
+        "cómo",
+        "investigación",
         "o",
         "puedo",
-        "qué",
-        "un",
-        "artesanal"
+        "alerta"
       ],
-      "avg_quality": 0.966,
-      "updated_at": "2026-12-19 08:28:17"
+      "avg_quality": 0.967,
+      "updated_at": "2026-12-19 10:59:40"
     }
   },
   "dedup_hashes": [
@@ -363,6 +363,7 @@
     "b2c7a5f8383ec8f6646a671b",
     "2a3cf6c58a86cdf1b0794077",
     "45a6a66152a8ca67831fb55a",
-    "fe2ccc0ad5c6f9ab7dbe6cdb"
+    "fe2ccc0ad5c6f9ab7dbe6cdb",
+    "9636986472935212c94586b6"
   ]
 }
