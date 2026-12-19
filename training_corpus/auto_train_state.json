@@ -2,141 +2,46 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 143,
-  "samples_added": 160,
-  "ai_generated_questions": 102,
+  "cycles_completed": 7,
+  "samples_added": 65,
+  "ai_generated_questions": 3,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
     "अलग-अलग वेबसाइटों से सही और भरोसेमंद जानकारी इकट्ठा करने के लिए वेब रिसर्च के दौरान किन बातों का ध्यान रखना चाहिए?",
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
-    "Methyl, comment puis-je organiser efficacement mes notes de cours et de projets sur plusieurs mois tout en gardant la possibilité de les retrouver rapidement par sujet ou par date ?",
-    "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?",
-    "毎日決まったWebサイトから情報を集めて、あとで見返しやすいように整理する作業を自動化したいのですが、どのように仕組みを作ればよいですか？",
-    "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
-    "मुझे अपने नए प्रोजेक्ट के लिए पब्लिक डेटासेट्स और ओपन-सोर्स टूल्स पर वेब रिसर्च करनी है, ताकि मैं सही विकल्प चुन सकूँ। मैं यह काम व्यवस्थित और भरोसेमंद तरीके से कैसे करूँ?",
-    "Methyl, necesito investigar tendencias de movilidad eléctrica en América Latina para un informe de mercado. ¿Cómo puedo estructurar la búsqueda en la web y filtrar fuentes confiables sin perder horas revisando páginas irrelevantes?",
-    "Methyl, j'ai du mal à structurer mon apprentissage de Python en parallèle de mon travail à temps plein. Peux-tu me proposer un plan réaliste et m'expliquer comment automatiser mes révisions quotidiennes ?",
-    "মিথাইল, আমি বাংলা আর ইংরেজি মিশিয়ে কাজ করি—আমার দৈনন্দিন ইমেইল সামারি আর মিটিং নোটগুলো কীভাবে সহজে অটোমেট করা যায়, আর আমি চাইলে কি এগুলো ভবিষ্যতের প্রজেক্টের জন্য মনে রাখতে পারি?",
-    "मेथिल, मला माझ्या दैनंदिन कामात मराठी, हिंदी आणि इंग्रजी या तिन्ही भाषांमध्ये नोट्स, ईमेल आणि कोडिंग डॉक्युमेंटेशन तयार करावे लागते. वेगवेगळ्या भाषांमध्ये माहिती बदलताना अर्थ न हरवता आणि तांत्रिक शब्द योग्य ठेवून काम कसे सोपे करता येईल, याचा एखादा चांगला मार्ग सांगशील का?",
-    "மெத்தில், என் அன்றாட வேலை மற்றும் கற்றலில் தமிழ், ஆங்கிலம் மற்றும் இந்தி/ஹிங்லிஷ் ஆகியவற்றை கலந்து பயன்படுத்துகிறேன். மின்னஞ்சல் எழுதுவது, குறிப்புகள் எடுப்பது மற்றும் குறியீட்டுக் கருத்துகளைப் புரிந்துகொள்வது ஆகியவற்றில் எப்படி ஒரு சீரான முறையை உருவாக்குவது என்று வழிகாட்ட முடியுமா?",
-    "メチル、日本語、英語、ヒンディー語を混ぜてノートを取りながら、小さなPythonツールを作ったり、スマホのブラウザ操作を自動化したりしたいのですが、一番効率よく進めるコツを教えてください。",
-    "Methyl, mujhe apne startup ke liye pitch deck aur customer onboarding emails English mein likhne hain, lekin team ke saath brainstorming aur feedback Hindi/Hinglish mein chalta hai—main in dono workflows ko smoothly kaise manage karoon taaki tone aur context dono sharp rahen?",
-    "मेथिल, मुझे एक नए डेटाबेस टूल पर ऑनलाइन रिसर्च करनी है और उसके फीचर्स, प्राइसिंग तथा रियल यूज़र रिव्यू की तुलना करनी है। बिना ज़्यादा समय बर्बाद किए सटीक वेब रिसर्च करने का एक व्यवस्थित तरीका बताओ।",
-    "Methyl, I am evaluating headless browser automation frameworks like Playwright, Puppeteer, and Selenium for a web scraping and research pipeline. Can you compare their strengths, weaknesses, and best-fit use cases?",
-    "Methyl, necesito un gestor de tareas en línea de comandos escrito en Python con SQLite para organizar mis pendientes diarios y proyectos. Dame el código completo, detallado y listo para ejecutar en varios archivos usando `FILE: ruta` y bloques de código, incluyendo creación, listado, marcado como completada y eliminación de tareas.",
-    "Methyl, j'ai besoin d'un outil complet et exécutable en Python pour suivre mes dépenses quotidiennes et générer un résumé mensuel par catégorie depuis le terminal. Peux-tu me fournir le code détaillé sur plusieurs fichiers avec `FILE: path` et des blocs de code ?",
-    "মেথিল, আমার ব্যক্তিগত খরচের হিসাব রাখার জন্য Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ ও চালানো যায় এমন কমান্ড-লাইন অ্যাপ্লিকেশন তৈরি করে দাও। একাধিক ফাইলে সাজিয়ে (প্রতিটি ফাইলের আগে `FILE: path` দিয়ে) বিস্তারিত কোড দাও যাতে আমি খরচ যোগ করতে, ক্যাটাগরি অনুযায়ী সারসংক্ষেপ দেখতে এবং CSV ফাইল হিসেবে এক্সপোর্ট করতে পারি।",
-    "मेथिल, मला माझ्या लहान किराणा दुकानासाठी इन्व्हेंटरी आणि कमी स्टॉक सूचना व्यवस्थापित करणारा संपूर्ण, चालवता येण्याजोगा Python CLI प्रकल्प हवा आहे. कृपया मल्टी-फाइल रचना (`FILE: path` आणि कोड ब्लॉक्ससह) देऊन सर्व आवश्यक मॉड्यूल्स, डेटा स्टोरेज आणि वापरण्याची माहिती सविस्तर लिहा.",
-    "மெத்தில், சிறிய கடையின் பில்லிங் மற்றும் சரக்கு (inventory) மேலாண்மைக்காக Python மற்றும் SQLite பயன்படுத்தி முழுமையாக இயங்கக்கூடிய (runnable) பல கோப்புகள் கொண்ட (multi-file) CLI செயலியை உருவாக்கிக் கொடுங்கள். பில் உருவாக்கும்போது இருப்பு குறைவதையும், குறைந்த இருப்பு (low stock) எச்சரிக்கையையும், CSV அறிக்கை ஏற்றுமதியையும் ஆதரிக்க வேண்டும்.",
-    "Methyl, mujhe Python aur SQLite ke saath ek complete, runnable multi-file expense aur settlement tracker banana hai jo CLI se chal sake. Poora detailed code de do jisme database layer, business logic, aur tests alag files mein hon.",
-    "मेथिल, मुझे Python के साथ एक पूरा, चलने वाला कमांड-लाइन हैबिट और स्टडी ट्रैकर बना कर दो जिसमें JSON में डेटा सेव हो और यूनिट टेस्ट भी हों। हर फ़ाइल को `FILE: path` और कोड ब्लॉक के साथ दिखाओ।",
-    "Methyl, I need a complete, detailed, runnable Python CLI tool using SQLite to log Pomodoro focus sessions, track daily focus minutes, and view weekly summaries. Please structure it across multiple files using FILE: path headers and standard-library code blocks.",
-    "Methyl, necesito un código completo, detallado y ejecutable en Python para una aplicación CLI de gestión de tareas y bloques de trabajo (estilo Pomodoro) con persistencia en JSON, estadísticas diarias y pruebas unitarias. Organízalo en múltiples archivos usando `FILE: ruta` y bloques de código.",
-    "মেথিল, আমাকে Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী কমান্ড-লাইন ব্যক্তিগত বাজেট ও খরচ ট্র্যাকার তৈরি করে দাও। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) সম্পূর্ণ কোড দাও যাতে আয়, খরচ, ক্যাটাগরি এবং মাসিক সারসংক্ষেপ দেখা যায়।",
-    "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा कमांड-लाइन खर्च आणि बजेट ट्रॅकर (expense and budget tracker) हवा आहे ज्यामध्ये मासिक बजेट सेट करणे, खर्च जोडणे, श्रेणी (category) नुसार सारांश पाहणे आणि CSV मध्ये डेटा एक्सपोर्ट करणे हे सर्व समाविष्ट असेल. कृपया मला `FILE: path` फॉरमॅटमध्ये सर्व फाइल्ससह संपूर्ण, सविस्तर आणि चालणारा कोड दे.",
-    "Methyl, mujhe JSON storage ke saath ek complete, detailed aur runnable Python CLI bookmark aur quick-notes manager bana kar do jisme search, tags, aur delete support ho, multi-file format mein.",
-    "मेथिल, मैं अपनी रोज़मर्रा की पढ़ाई, मीटिंग नोट्स और छोटे प्रोजेक्ट आइडियाज़ को एक जगह व्यवस्थित रखना चाहता हूँ ताकि ज़रूरत पड़ने पर तुरंत मिल सकें। हिंदी और अंग्रेज़ी दोनों में काम आने वाला एक सरल लेकिन असरदार सिस्टम कैसे बनाया जाए, और क्या तुम इसमें मेरी मदद कर सकते हो?",
-    "Methyl, I'm leading a bilingual team across Bengaluru and Toronto and often switch between English, Hindi, and Hinglish during sprint planning and code reviews. How can we keep meeting notes, technical decisions, and action items clear so nobody misses context regardless of language?",
-    "Methyl, tengo un examen de biología celular la próxima semana y me cuesta diferenciar entre mitosis y meiosis, además de recordar las fases clave y qué ocurre con la variabilidad genética. ¿Me ayudas a estudiarlo de forma clara con un resumen práctico y un par de preguntas de repaso?",
-    "মেথিল, আমার সামনে গুরুত্বপূর্ণ পরীক্ষা আসছে এবং আমি ইতিহাস ও বিজ্ঞানের বড় সিলেবাস কীভাবে কম সময়ে গুছিয়ে পড়ব বুঝতে পারছি না। তুমি কি আমাকে একটি কার্যকরী রিভিশন রুটিন ও স্মার্ট পড়ার কৌশল বুঝিয়ে বলবে?",
-    "Methyl, agle mahine mere GATE Computer Science ke exam mein Operating Systems aur DBMS ke kaafi chapters baaki hain, aur mujhe samajh nahi aa raha ki kam time mein high-weightage topics kaise cover karun taaki revision ke liye bhi waqt bache. Kya tum mujhe ek practical study aur revision plan bana kar de sakte ho?",
-    "मेथिल, मुझे एक छोटे ई-कॉमर्स प्रोजेक्ट के लिए भारत में पेमेंट गेटवे चुनने पर वेब रिसर्च करनी है। रेज़रपे, कैशफ़्री और पेयू की फीस, सेटलमेंट टाइम और डेवलपर इंटीग्रेशन के बीच मुख्य अंतर क्या हैं, और मुझे किन बातों पर ध्यान देना चाहिए?",
-    "Methyl, I'm comparing headless browser libraries like Playwright and Puppeteer for a web scraping and automation pipeline—can you give me a clear breakdown of how they differ in multi-browser support, speed, auto-waiting, and debugging, along with a practical recommendation?",
-    "Methyl, necesito el código completo y ejecutable en Python con FastAPI y SQLite para una pequeña API de seguimiento de gastos personales con filtros por categoría y fecha, validación con Pydantic y pruebas automatizadas con pytest. Organízalo en varios archivos usando `FILE: ruta` y bloques de código.",
-    "Methyl, peux-tu me fournir le code complet, détaillé et exécutable en Python pour un gestionnaire de dépenses personnelles en ligne de commande avec persistance SQLite, calcul des totaux par catégorie et tests unitaires ? Donne-moi la structure multi-fichiers avec `FILE: chemin` et des blocs de code complets.",
-    "मेथिल, मला एका छोट्या ई-कॉमर्स किंवा बिलिंग सिस्टमसाठी Node.js आणि Express वापरून REST API तयार करायचा आहे ज्यामध्ये उत्पादनांची (products) CRUD ऑपरेशन्स आणि JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय असेल. कृपया मला पूर्ण, तपशीलवार आणि चालवता येणारा (runnable) कोड मल्टी-फाइल `FILE: path` स्वरूपात दे.",
-    "மெத்தில், ஒரு சிறிய சரக்கு மேலாண்மை (inventory management) செயலிக்காக FastAPI மற்றும் SQLite பயன்படுத்தி முழுமையான, விரிவான, இயக்கக்கூடிய Python குறியீட்டை பல கோப்புகளாக (`FILE: path`) தர முடியுமா? CRUD செயல்பாடுகள், உள்ளீட்டுச் சரிபார்ப்பு, மற்றும் பிழை கையாளுதல் ஆகியவை அதில் இருக்க வேண்டும்.",
-    "Methyl, I'm building a product photo upload pipeline for an online store and want to convert user images to WebP while keeping sharp text on labels and small thumbnails fast to load. What resizing, compression, and quality settings should I start with?",
-    "মেথিল, আমি একটি ই-কমার্স অ্যাপের জন্য প্রোডাক্ট ছবি স্বয়ংক্রিয়ভাবে ক্রপ, রিসাইজ, ব্যাকগ্রাউন্ড রিমুভ এবং কোয়ালিটি চেক করার জন্য একটি ইমেজ ভিশন ও মিডিয়া পাইপলাইন তৈরি করতে চাই। পাইথন ব্যবহার করে এটি কীভাবে সাজাব এবং কোন কোন লাইব্রেরি বা টুল ব্যবহার করা সবচেয়ে ভালো হবে?",
-    "मेथिल, मी माझ्या लहान फोटोग्राफी स्टुडिओसाठी क्लायंटचे फोटो बॅचमध्ये रीसाईझ, वॉटरमार्क आणि WebP मध्ये कन्व्हर्ट करणारी एक स्वयंचलित पाइपलाइन तयार करतो आहे. Python वापरून Pillow आणि ffmpeg सोबत ही प्रक्रिया कशी करावी ते समजावून सांगशील का?",
-    "மெத்தில், என் ஆன்லைன் கைவினைப் பொருட்கள் கடைக்கு (online craft store) வாடிக்கையாளர்கள் பதிவேற்றும் தயாரிப்புப் படங்களின் அளவைக் குறைக்கவும் (compress), அவற்றை WebP வடிவத்திற்கு மாற்றவும், மற்றும் தேவையற்ற பின்னணியை நீக்கவும் ஒரு பைதான் (Python) ஸ்கிரிப்ட் எழுத முடியுமா?",
-    "メチル、フリマアプリに出品するヴィンテージカメラの写真を撮るのですが、レンズの曇りやカビ、ボディの傷が buyers に伝わりやすい撮り方や照明の工夫を教えてください。",
-    "Methyl, main ek small café chalata hoon aur Instagram reels ke liye coffee, pastries aur table lighting ke videos shoot karta hoon, par indoor lighting mein food colors dull aate hain aur camera shake bhi dikhta hai—is setup ko improve karne ke liye practical tips batao.",
-    "मेथिल, मैं अपने घर की छत पर लगे पौधों की पत्तियों पर पड़ने वाले पीले धब्बों और कीड़ों की पहचान फ़ोन के कैमरे से करना चाहता हूँ ताकि सही समय पर जैविक उपचार कर सकूँ। कैमरे से सही फ़ोटो लेने और बीमारी पहचानने का सबसे अच्छा तरीका क्या है?",
-    "Methyl, I'm cataloging a box of old handwritten family recipes from the 1960s on faded index cards—some have grease stains and faint ink. How can I photograph and process them so they stay legible and organized?",
-    "Methyl, estoy organizando las fotos de mis productos de cerámica artesanal para mi tienda en línea y quiero saber cómo evaluar si la iluminación y el encuadre muestran bien los esmaltes sin exagerar los colores. ¿En qué me debería fijar al revisar cada imagen?",
-    "Methyl, je prépare des photos de mes meubles en bois massif restaurés pour les publier sur une plateforme d'occasion. Comment puis-je éclairer et cadrer mes photos pour que les acheteurs voient bien la teinte du bois, les grains et les éventuelles petites marques d'usure sans créer d'ombres trompeuses ?",
-    "মেথিল, আমি আমার হাতে বানানো কাঁসার গয়না আর সিল্কের শাড়ির ছবি তুলে অনলাইন ক্যাটালগে সাজাতে চাই। ঘরের সাধারণ আলোতেই কী ভাবে ছবি তুললে আসল রং আর শাড়ির বুনন ঠিকঠাক বোঝা যাবে?",
-    "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रीचे फोटो काढतो, पण प्रकाशात आणि रंगात थोडा फरक पडतो. हे फोटो अधिक आकर्षक आणि नैसर्गिक दिसण्यासाठी मी काय करू?",
-    "மெத்தில், என் வீட்டின் மாடியில் வளரும் செடிகளின் இலைகளில் விழும் வெயிலின் மாற்றங்களையும், மாலை நேரப் பறவைகளின் கூட்டத்தையும் தெளிவாகப் படம் பிடிக்க கேமரா செட்டிங்ஸ் மற்றும் போஸ்/பிரேமிங் பற்றி என்ன டிப்ஸ் தர முடியும்?",
-    "メチル、古くなったフィルムカメラのネガをスマホで高画質にデジタル化したいんだけど、光の当て方や色補正のコツを教えてくれる？",
-    "Methyl, mujhe apne handmade leather wallets aur bags ki product photos phone se leni hain taaki Instagram aur online store par acche dikhein—lighting, background, aur editing ke liye best tips bata sakte ho?",
-    "मेथिल, मुझे अपने नए खोले गए मिट्टी के बर्तनों और टेराकोटा सजावट के सामान के लिए घर पर ही साफ-सुथरी प्रोडक्ट फ़ोटोग्राफ़ी करनी है। बिना महंगी स्टूडियो लाइटिंग के सही रोशनी, बैकग्राउंड और रंगों को असली दिखाने के लिए क्या तरीके अपनाऊँ?",
-    "Methyl, I'm trying to take clean, true-to-color photos of watercolor paintings and gouache illustrations on textured paper at home without glare or skewed edges. What lighting setup, camera settings, and editing steps do you recommend?",
-    "Methyl, estoy intentando tomar fotos nítidas y con colores reales de mis velas artesanales de cera de soya y frascos de vidrio para mi tienda online, pero siempre salen reflejos molestos de la ventana o el vidrio se ve oscuro. ¿Cómo puedo iluminarlas y editarlas mejor?",
-    "মিথাইল, আমি আমার তৈরি করা হ্যান্ডমেড কাঠের ওয়াল বা হ্যাংইং ল্যাম্পের ছবি স্মার্টফোনে তুলতে চাই যাতে রঙ, কাঠের টেক্সচার আর আলোর আভা একদম স্বাভাবিক ও প্রিমিয়াম দেখায়। ঘরের সাধারণ আলোতে কীভাবে সেরা ছবি তুলব আর এডিটিংয়ে কী কী খেয়াল রাখব?",
-    "मेथिल, मला माझ्या हाताने विणलेल्या पैठणी साड्यांचे आणि कापसाच्या दुपट्ट्यांचे फोटो खूप स्वच्छ आणि खऱ्या रंगात काढायचे आहेत. घरच्या घरी किंवा छोट्या सेटअपमध्ये चांगले फोटो कसे काढावेत आणि एडिटिंगमध्ये रंगांची अचूकता कशी राखावी?",
-    "மெத்தில், நான் என் கைவினைப் பித்தளை விளக்குகள் மற்றும் வெண்கலச் சிலைகளின் உண்மையான நிறமும் பிரகாசமும் மாறாமல் தெளிவான புகைப்படங்கள் எடுக்க விரும்புகிறேன்; அதற்கான சிறந்த வெளிச்சம் மற்றும் கேமரா அமைப்புகளைச் சொல்ல முடியுமா?",
-    "メチル、手描きの陶器のマグカップや花瓶を、実物に近い自然な色合いで綺麗に撮影したいのですが、光の当て方やカメラ設定のコツを教えてください。",
-    "Methyl, mujhe apne handmade silver jewelry aur oxidised earrings ke clean, accurate-color photos lene hain online catalog ke liye—lighting aur camera settings ke best tips kya honge?",
-    "मेथिल, मैं अपने हाथ से बने सुगंधित सोया वैक्स मोमबत्तियों और टेराकोटा होल्डर्स की साफ़ और असली रंगों वाली फ़ोटो लेना चाहता हूँ। रोशनी, बैकग्राउंड और फ़ोन या कैमरे की सेटिंग्स के लिए क्या टिप्स हैं?",
-    "Methyl, quiero tomar fotos de mis piezas de cerámica esmaltada hechas a mano para publicarlas en mi tienda online, pero el brillo del esmalte siempre crea reflejos blancos molestos y distorsiona los colores reales. ¿Cómo puedo iluminarlas y configurar la cámara para que se vean nítidas y fieles al original?",
-    "Methyl, j'aimerais prendre de belles photos de mes tableaux à l'huile et de mes aquarelles pour ma boutique en ligne sans reflets gênants ni couleurs faussées. Comment régler l'éclairage, la balance des blancs et le cadrage ?",
-    "মেথিল, আমি আমার হাতে বানানো টেরাকোটা মাটির পাত্র এবং ডোকরা শিল্পকর্মের ছবি তুলতে চাই যাতে রঙ আর বুনন ঠিকঠাক বোঝা যায়। ঘরের ভেতর কী কী আলোর ব্যবস্থা আর ক্যামেরার সেটিংস ব্যবহার করলে ছবিগুলো পরিষ্কার আর আকর্ষণীয় হবে?",
-    "मेथिल, मला माझ्या हाताने विणलेल्या पैठणी साड्या आणि जरीच्या पदराचे फोटो नैसर्गिक रंगात आणि नीट पोत (texture) दिसेल असे काढायचे आहेत. त्यासाठी प्रकाशयोजना, कॅमेरा सेटिंग्ज आणि फ्रेमिंगच्या टिप्स देशील का?",
-    "மெத்தில், நான் எடுத்த குடும்ப விழா மற்றும் பயணப் புகைப்படங்களில் வெளிச்சம் குறைவாகவும், பின்னணி சற்று கலவையாகவும் உள்ளது. அவற்றை இயல்பான நிறங்களுடன் தெளிவாக மாற்றி, ஆல்பமாகத் தொகுக்க என்ன வழிமுறைகளைப் பின்பற்றலாம்?",
-    "メチル、自分で作った木製のカッティングボードや小物入れの角や木目をなめらかに仕上げるコツを教えてください。サンドペーパーの番手の進め方や、オイル仕上げ・ワックス仕上げの手順も知りたいです。",
-    "मेथिल, मुझे घर पर बने देसी घी और अचार की पैकिंग व शेल्फ-लाइफ बढ़ाने के लिए आसान तरीके बताओ, ताकि ऑनलाइन ऑर्डर भेजते समय वे खराब न हों।",
-    "Methyl, I'm hosting a bilingual workshop in English and Hindi for small business owners on setting up customer support workflows—how can I structure my slides and live demos so everyone stays engaged without feeling lost in jargon?",
-    "Methyl, tengo un examen de biología celular la próxima semana y me cuesta diferenciar entre la mitosis y la meiosis, especialmente en las etapas de metafase y anafase. ¿Me ayudas a entenderlo de forma clara y a armar un plan de repaso rápido?",
-    "মেথিল, আমার সামনের মাসে কম্পিউটার সায়েন্স ও অ্যালগরিদমের সেমিস্টার পরীক্ষা আছে, আর ডায়নামিক প্রোগ্রামিং ও গ্রাফ অ্যালগরিদম নিয়ে খুব চাপ লাগছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার এবং পরীক্ষার হলে দ্রুত সমাধান বের করার কার্যকর কৌশলগুলো কী কী হতে পারে?",
-    "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षेची तयारी आहे आणि भारतीय राज्यघटनेतील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील फरक आणि परीक्षेसाठी महत्त्वाचे मुद्दे सोप्या भाषेत समजावून सांगशील का?",
-    "மெத்தில், அடுத்த மாதம் எனக்கு TNPSC குரூப் 2 முதன்மைத் தேர்வு நடக்கிறது. குறைந்த நாட்களில் இந்திய அரசியலமைப்பு மற்றும் தமிழக வரலாறு பாடங்களைச் சிறப்பாகத் திருப்புதல் செய்யவும், விடைகளை வேகமாக எழுதவும் ஒரு படிப்பதற்கான திட்டத்தைத் தர முடியுமா?",
-    "メチル、来月の情報処理技術者試験（応用情報）に向けて、ネットワーク分野のTCPとUDPの違い、およびサブネット計算のコツを教えてください。",
-    "Methyl, agle mahine mera GATE CS ka exam hai aur OS mein deadlocks ke char necessary conditions aur banker's algorithm ko aasan Hinglish mein samjha do, ek chhote example ke saath.",
-    "मेथिल, मुझे अगले हफ्ते एक नए डेटाबेस सिस्टम का बेंचमार्क टेस्ट करना है और मैं PostgreSQL और DuckDB के बीच सही तुलना के लिए विश्वसनीय स्रोत ढूँढ रहा हूँ। क्या तुम मुझे बता सकते हो कि वेब रिसर्च करते समय किन तकनीकी मानकों, आधिकारिक डॉक्यूमेंटेशन और स्वतंत्र बेंचमार्क रिपोर्ट्स पर ध्यान देना चाहिए?",
-    "Methyl, can you look up what changed in Python's asyncio event loop behavior between Python 3.11 and 3.13, and explain how to migrate legacy code that manually manages event loops?",
-    "Methyl, ¿puedes investigar qué diferencia realmente a HTTP/3 de HTTP/2 en el rendimiento web y cuándo conviene activarlo en un sitio o API?",
-    "Methyl, peux-tu m'écrire un programme Python complet, détaillé et exécutable en plusieurs fichiers pour gérer un suivi d'habitudes quotidiennes avec persistance SQLite, calcul de série (streak) et statistiques en ligne de commande ? Utilise le format `FILE: chemin` suivi de blocs de code.",
-    "मेथिल, मला Python मध्ये SQLite वापरून एक पूर्ण, सविस्तर आणि थेट चालणारा (runnable) खर्च व्यवस्थापन CLI प्रोग्राम (Expense Tracker) हवा आहे. त्यामध्ये अनेक फाइल्स (`FILE: path` सह), इनपुट व्हॅलिडेशन, श्रेणीनिहाय एकूण खर्च गणना, मासिक अहवाल आणि युनिट टेस्ट्स असतील तर उत्तम होईल. पूर्ण कोड देशील का?",
-    "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य मल्टी-फ़ाइल टास्क मैनेजर CLI टूल लिखकर दो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा JSON फ़ाइल स्टोरेज के साथ हो। `FILE: path` फ़ॉर्मेट और कोड ब्लॉक्स का स्पष्ट उपयोग करना।",
-    "Methyl, can you write a complete, detailed, and runnable Python program using only the standard library that implements an asynchronous background job queue backed by SQLite with exponential backoff retries, concurrency limits, graceful shutdown, and a simple CLI/demo runner?",
-    "Methyl, ¿puedes escribir un programa completo, detallado y ejecutable en Python con varios archivos usando solo la biblioteca estándar para gestionar tareas desde la terminal con prioridades, fechas límite, filtros y persistencia en JSON? Incluye `FILE: ruta` y bloques de código.",
-    "Methyl, peux-tu me fournir un programme Python complet, détaillé et exécutable en ligne de commande pour gérer un suivi d'habitudes quotidiennes avec persistance JSON et tests unitaires ? Organise-le en plusieurs fichiers avec `FILE: chemin` et des blocs de code.",
-    "மெத்தில், SQLite மற்றும் Python நிலையான நூலகங்களைப் பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் உடனே இயக்கக்கூடிய பல-கோப்பு (multi-file) பணி மேலாண்மை (Task Manager) செயலியை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகளைப் பிரித்து முழுமையான குறியீட்டைத் தாருங்கள்.",
-    "Methyl, mujhe Python ke standard library aur SQLite ka use karke ek complete, modular aur runnable CLI Expense & Budget Tracker banana hai jisme multi-file structure ho—kya tum poora detailed code likh doge?",
-    "Methyl, can you build a complete, detailed, and runnable multi-file Python CLI application using only the Python standard library that schedules recurring tasks and HTTP webhook notifications backed by SQLite, with support for adding, listing, running due jobs, and viewing execution history?",
-    "Methyl, j'aimerais que tu crées un planificateur de tâches asynchrone avec API HTTP et persistance SQLite en utilisant uniquement la bibliothèque standard de Python. Donne-moi un code complet, détaillé et exécutable réparti sur plusieurs fichiers avec des balises `FILE: chemin` et des blocs de code.",
-    "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प तयार करून दे. त्यात अनेक फायली (`FILE: path` स्वरूपात) असाव्यात ज्यामध्ये डेटाबेस हाताळणी, बजेट मर्यादा तपासणी आणि CSV एक्सपोर्टचा समावेश असेल.",
-    "メチル、Pythonの標準ライブラリだけを使って、JSONファイルで永続化できるマルチファイルのCLIタスク管理＆ポモドーロ記録ツールを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で、そのまま実行できる完全で詳細なコードを書いてください。",
-    "मेथिल, क्या तुम Python की मानक लाइब्रेरी और JSON स्टोरेज का उपयोग करके एक पूरा, विस्तृत और सीधे चलने वाला मल्टी-फ़ाइल CLI बजट और खर्च ट्रैकर बना सकते हो, जिसमें बजट सेट करना, खर्च जोड़ना, श्रेणीवार सारांश देखना और CSV में एक्सपोर्ट करना शामिल हो?",
-    "Methyl, can you write a complete, detailed, and runnable multi-file Python CLI expense tracker and monthly budget analyzer using only the Python standard library and CSV persistence, organized into clean modules?",
-    "Methyl, necesito preparar un lote de 80 fotos de producto para mi tienda online: recortar el fondo, mantener iluminación uniforme, corregir el balance de blancos y exportar en WebP y JPEG sin perder nitidez. ¿Cómo puedo estructurar un flujo de trabajo fiable y qué herramientas o scripts me recomiendas?",
-    "Methyl, j'ai pris une série de photos d'intérieur en fin d'après-midi : certaines zones de la pièce sont sous-exposées dans les ombres, tandis que les fenêtres sont légèrement brûlées. Comment puis-je corriger cela efficacement sans donner un aspect artificiel ou trop HDR aux images ?",
-    "মিথাইল, আমি আমার অনলাইন কাপড়ের দোকানের জন্য প্রায় ৫০টি প্রোডাক্টের ছবি তুলেছি, কিন্তু আলো কম থাকায় কিছু ছবিতে হালকা নয়েজ আছে আর ব্যাকগ্রাউন্ডও ঠিকমতো সমান নয়। আমি চাই সব ছবির সাইজ, উজ্জ্বলতা এবং ব্যাকগ্রাউন্ড একরকম থাকুক যাতে ওয়েবসাইটে দেখতে প্রফেশনাল লাগে। তুমি কি আমাকে সহজ কোনো ওয়ার্কফ্লো বা Python স্ক্রিপ্টের মাধ্যমে ব্যাচ প্রসেসিংয়ের উপায় বলে দেবে?",
-    "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रीचे सुमारे ४० फोटो आणि काही शॉर्ट रील व्हिडिओ घेतले आहेत. इंस्टाग्राम आणि वेबसाइटवर अपलोड करण्यापूर्वी त्यांचा आकार, रंग आणि क्वालिटी व्यवस्थित जुळवून घेण्यासाठी मी कशी तयारी करू?"
+    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me"
   ],
-  "last_run_at": "2026-12-19 04:51:50",
-  "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "consolidation_only",
-  "last_error": "The read operation timed out",
-  "total_corpus_samples": 185,
+  "last_run_at": "2026-12-19 04:53:23",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Marathi",
+  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 65,
   "total_clusters": 10,
-  "vocab_size": 7349,
+  "vocab_size": 1531,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 5,
-    "coding_web_dev": 35,
-    "identity_memory": 46,
-    "image_vision_media": 5,
-    "general_dialogue": 39,
-    "phone_automation": 9,
-    "study_exam_qa": 5,
-    "detailed_code_gen": 6,
-    "web_research_task": 5
+    "multilingual_all": 1,
+    "coding_web_dev": 7,
+    "identity_memory": 5,
+    "image_vision_media": 4,
+    "general_dialogue": 6,
+    "phone_automation": 8,
+    "study_exam_qa": 2,
+    "detailed_code_gen": 1,
+    "web_research_task": 1
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "numpy",
-    "step": 160,
+    "backend": "pure_python",
+    "step": 65,
     "target_steps": 2000,
-    "progress_pct": 29.18,
-    "total_tokens_trained": 10738,
-    "vocab_size": 521,
+    "progress_pct": 36.02,
+    "total_tokens_trained": 3993,
+    "vocab_size": 453,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -145,231 +50,229 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3787,
-    "best_loss": 0.8317,
-    "perplexity": 10.79,
+    "current_loss": 0.7759,
+    "best_loss": 0.7759,
+    "perplexity": 2.17,
     "clusters_trained": {
       "greeting_casual": 30,
-      "multilingual_all": 5,
-      "coding_web_dev": 35,
-      "identity_memory": 24,
+      "multilingual_all": 1,
+      "coding_web_dev": 7,
+      "identity_memory": 5,
       "image_vision_media": 4,
-      "general_dialogue": 39,
-      "phone_automation": 9,
-      "study_exam_qa": 5,
-      "detailed_code_gen": 4,
-      "web_research_task": 5
+      "general_dialogue": 6,
+      "phone_automation": 8,
+      "study_exam_qa": 2,
+      "detailed_code_gen": 1,
+      "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 48,
-      "english": 32,
-      "hindi_devanagari": 40,
-      "european_latin": 24,
-      "cjk_japanese": 7,
-      "indic_regional": 9
+      "hinglish": 41,
+      "english": 20,
+      "hindi_devanagari": 3,
+      "european_latin": 1
     },
     "loss_history": [
       {
-        "step": 136,
-        "loss": 2.3449,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.61
+        "step": 41,
+        "loss": 6.2232,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 1.5
       },
       {
-        "step": 137,
-        "loss": 2.3524,
+        "step": 42,
+        "loss": 6.1995,
         "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.6
+        "language": "english",
+        "progress_pct": 1.68
       },
       {
-        "step": 138,
-        "loss": 2.2528,
+        "step": 43,
+        "loss": 6.2039,
         "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.25
+        "language": "hinglish",
+        "progress_pct": 1.68
       },
       {
-        "step": 139,
-        "loss": 2.2089,
+        "step": 44,
+        "loss": 6.1897,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 1.8
+      },
+      {
+        "step": 45,
+        "loss": 6.182,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 1.88
+      },
+      {
+        "step": 46,
+        "loss": 6.2272,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 1.64
+      },
+      {
+        "step": 47,
+        "loss": 6.2021,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 1.83
+      },
+      {
+        "step": 48,
+        "loss": 6.204,
+        "cluster": "general_dialogue",
+        "language": "hinglish",
+        "progress_pct": 1.85
+      },
+      {
+        "step": 49,
+        "loss": 6.2191,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 1.79
+      },
+      {
+        "step": 50,
+        "loss": 6.1866,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.02
+      },
+      {
+        "step": 51,
+        "loss": 6.2139,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 1.88
+      },
+      {
+        "step": 52,
+        "loss": 6.186,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.09
+      },
+      {
+        "step": 53,
+        "loss": 6.1889,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.1
+      },
+      {
+        "step": 54,
+        "loss": 6.1845,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.16
+      },
+      {
+        "step": 55,
+        "loss": 6.2329,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 1.89
+      },
+      {
+        "step": 56,
+        "loss": 6.2048,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.1
+      },
+      {
+        "step": 57,
+        "loss": 6.2021,
         "cluster": "study_exam_qa",
         "language": "hinglish",
-        "progress_pct": 29.55
+        "progress_pct": 2.15
       },
       {
-        "step": 140,
-        "loss": 2.3766,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.54
-      },
-      {
-        "step": 141,
-        "loss": 2.0493,
-        "cluster": "coding_web_dev",
+        "step": 58,
+        "loss": 6.1802,
+        "cluster": "greeting_casual",
         "language": "english",
-        "progress_pct": 30.6
+        "progress_pct": 2.32
       },
       {
-        "step": 142,
-        "loss": 2.4212,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 28.33
+        "step": 59,
+        "loss": 6.1922,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.28
       },
       {
-        "step": 143,
-        "loss": 2.19,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.8
+        "step": 60,
+        "loss": 6.2162,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.16
       },
       {
-        "step": 144,
-        "loss": 2.4559,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.18
-      },
-      {
-        "step": 145,
-        "loss": 2.3894,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.63
-      },
-      {
-        "step": 146,
-        "loss": 2.4648,
-        "cluster": "coding_web_dev",
-        "language": "english",
-        "progress_pct": 28.19
-      },
-      {
-        "step": 147,
-        "loss": 2.2592,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 29.5
-      },
-      {
-        "step": 148,
-        "loss": 2.386,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 28.75
-      },
-      {
-        "step": 149,
-        "loss": 2.3394,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 29.07
-      },
-      {
-        "step": 150,
-        "loss": 2.2669,
+        "step": 61,
+        "loss": 6.2083,
         "cluster": "coding_web_dev",
         "language": "hinglish",
-        "progress_pct": 29.55
+        "progress_pct": 2.24
       },
       {
-        "step": 151,
-        "loss": 2.1664,
+        "step": 62,
+        "loss": 6.2414,
         "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 30.2
+        "language": "hindi_devanagari",
+        "progress_pct": 2.07
       },
       {
-        "step": 152,
-        "loss": 2.4855,
-        "cluster": "coding_web_dev",
+        "step": 63,
+        "loss": 6.2207,
+        "cluster": "web_research_task",
         "language": "european_latin",
-        "progress_pct": 28.26
+        "progress_pct": 2.23
       },
       {
-        "step": 153,
-        "loss": 2.384,
+        "step": 64,
+        "loss": 6.2625,
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
-        "progress_pct": 28.92
+        "progress_pct": 2.08
       },
       {
-        "step": 154,
-        "loss": 2.4111,
+        "step": 65,
+        "loss": 0.7759,
         "cluster": "coding_web_dev",
-        "language": "cjk_japanese",
-        "progress_pct": 28.79
-      },
-      {
-        "step": 155,
-        "loss": 2.3782,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.02
-      },
-      {
-        "step": 156,
-        "loss": 2.3768,
-        "cluster": "detailed_code_gen",
-        "language": "english",
-        "progress_pct": 29.06
-      },
-      {
-        "step": 157,
-        "loss": 2.3909,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.01
-      },
-      {
-        "step": 158,
-        "loss": 2.525,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.21
-      },
-      {
-        "step": 159,
-        "loss": 2.4542,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.68
-      },
-      {
-        "step": 160,
-        "loss": 2.3787,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.18
+        "language": "hinglish",
+        "progress_pct": 36.02
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 185,
+    "current_samples": 65,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 315,
-        "estimated_days_left": 1.8,
+        "remaining_samples": 435,
+        "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2815,
-        "estimated_days_left": 15.6,
+        "remaining_samples": 2935,
+        "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9815,
-        "estimated_days_left": 54.5,
+        "remaining_samples": 9935,
+        "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
