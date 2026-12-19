@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 72,
+  "step": 73,
   "target_steps": 2000,
-  "progress_pct": 30.44,
-  "total_tokens_trained": 4454,
-  "vocab_size": 478,
+  "progress_pct": 32.62,
+  "total_tokens_trained": 4525,
+  "vocab_size": 482,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,16 +14,16 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.7137,
+  "current_loss": 1.3678,
   "best_loss": 0.7759,
-  "perplexity": 5.55,
+  "perplexity": 3.93,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 11,
     "identity_memory": 6,
     "image_vision_media": 4,
-    "general_dialogue": 6,
+    "general_dialogue": 7,
     "phone_automation": 9,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -34,17 +34,10 @@
     "english": 21,
     "hindi_devanagari": 5,
     "european_latin": 1,
-    "cjk_japanese": 1,
+    "cjk_japanese": 2,
     "indic_regional": 2
   },
   "loss_history": [
-    {
-      "step": 48,
-      "loss": 6.204,
-      "cluster": "general_dialogue",
-      "language": "hinglish",
-      "progress_pct": 1.85
-    },
     {
       "step": 49,
       "loss": 6.2191,
@@ -212,6 +205,13 @@
       "cluster": "identity_memory",
       "language": "indic_regional",
       "progress_pct": 30.44
+    },
+    {
+      "step": 73,
+      "loss": 1.3678,
+      "cluster": "general_dialogue",
+      "language": "cjk_japanese",
+      "progress_pct": 32.62
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -228,7 +228,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 478,
+    "vocab_size": 482,
     "merges": [
       [
         110,
@@ -1294,6 +1294,26 @@
         476,
         461,
         477
+      ],
+      [
+        236,
+        137,
+        478
+      ],
+      [
+        457,
+        197,
+        479
+      ],
+      [
+        458,
+        141,
+        480
+      ],
+      [
+        458,
+        177,
+        481
       ]
     ]
   }
