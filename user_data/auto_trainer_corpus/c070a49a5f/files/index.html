@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Developer & Designer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Developer & UI Builder</p>
+          <h1>Fast, clean, and responsive web experiences.</h1>
+          <p class="hero-copy">
+            I build accessible web applications, interactive interfaces, and reliable frontend systems that scale smoothly across mobile and desktop screens.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Highlights">
+          <div class="stat-item">
+            <span class="stat-value">4+ yrs</span>
+            <span class="stat-label">Building web apps</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">25+</span>
+            <span class="stat-label">Shipped projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Responsive layouts</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2>Focused on clarity, speed, and usability</h2>
+        </div>
+        <p class="section-lead">
+          I enjoy turning complex workflows into simple, intuitive interfaces. From semantic markup and modern CSS layouts to clean client-side state and API integrations, I care about every detail from first paint to final interaction.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Projects</p>
+          <h2>Selected work</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="web">
+            <div class="project-top">
+              <span class="badge">Web App</span>
+              <a href="#contact" class="project-link">Live Demo</a>
+            </div>
+            <h3>TaskFlow Board</h3>
+            <p>Kanban task tracker with keyboard shortcuts, local persistence, and column filtering.</p>
+            <ul class="tag-list">
+              <li>HTML5</li>
+              <li>CSS Grid</li>
+              <li>JavaScript</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <div class="project-top">
+              <span class="badge">UI System</span>
+              <a href="#contact" class="project-link">Case Study</a>
+            </div>
+            <h3>Pulse Design Tokens</h3>
+            <p>Accessible component tokens, responsive spacing scales, and high-contrast themes.</p>
+            <ul class="tag-list">
+              <li>CSS Variables</li>
+              <li>Accessibility</li>
+              <li>Responsive UI</li>
+            </ul>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-top">
+              <span class="badge">Web App</span>
+              <a href="#contact" class="project-link">Preview</a>
+            </div>
+            <h3>WeatherPulse Dashboard</h3>
+            <p>Forecast dashboard with unit toggles, city search history, and clean data cards.</p>
+            <ul class="tag-list">
+              <li>REST API</li>
+              <li>Flexbox</li>
+              <li>ES Modules</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Skills</p>
+          <h2>Core toolkit</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Frontend</h3>
+            <ul>
+              <li>Semantic HTML5 & ARIA</li>
+              <li>Modern CSS, Grid & Flexbox</li>
+              <li>Vanilla JavaScript & TypeScript</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Performance & UX</h3>
+            <ul>
+              <li>Mobile-first responsive design</li>
+              <li>Core Web Vitals optimization</li>
+              <li>Interactive state & forms</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Workflow</h3>
+            <ul>
+              <li>Git & modular architecture</li>
+              <li>API integration & debugging</li>
+              <li>Cross-browser testing</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-wrapper">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's build something useful</h2>
+          <p class="section-lead">
+            Have a project idea, freelance inquiry, or role in mind? Send a message below.
+          </p>
+        </div>
+
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>Aarav.dev — Built with clean HTML, CSS, and JavaScript.</p>
+      <a href="#hero" class="back-to-top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
