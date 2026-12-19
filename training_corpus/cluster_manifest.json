@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 08:57:40",
-  "total_samples": 84,
+  "updated_at": "2026-12-19 09:04:59",
+  "total_samples": 85,
   "total_clusters": 10,
-  "vocab_size": 2596,
+  "vocab_size": 2631,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,11 +86,12 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 9,
+      "samples": 10,
       "languages": {
         "hinglish": 5,
         "hindi_devanagari": 3,
-        "indic_regional": 1
+        "indic_regional": 1,
+        "cjk_japanese": 1
       },
       "top_tokens": [
         "kiya",
@@ -100,14 +101,14 @@
         "acha",
         "ho",
         "hosted",
+        "jsonファイルで管理し",
         "mena",
+        "methyl",
         "platfform",
-        "policy",
-        "tum",
-        "tumhari"
+        "policy"
       ],
-      "avg_quality": 0.977,
-      "updated_at": "2026-12-19 07:53:34"
+      "avg_quality": 0.98,
+      "updated_at": "2026-12-19 09:04:59"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -337,6 +338,7 @@
     "f4ab836fe2e7056c6b71349b",
     "121ada1fcd87012a16bbe871",
     "f81b11345de7227bc0a0bbf8",
-    "cf3f88ad4927c256ccbe2412"
+    "cf3f88ad4927c256ccbe2412",
+    "1c7a334e829092f93fd23ea8"
   ]
 }
