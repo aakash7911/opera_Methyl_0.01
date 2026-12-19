@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 23,
-  "samples_added": 76,
-  "ai_generated_questions": 12,
+  "cycles_completed": 24,
+  "samples_added": 77,
+  "ai_generated_questions": 13,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -22,24 +22,25 @@
     "मुझे Python और SQLite का उपयोग करके एक संपूर्ण, चलने योग्य (runnable) मल्टी-फ़ाइल कमांड-लाइन टास्क मैनेजर ऐप बना कर दो जिसमें कार्य जोड़ना, सूची देखना, पूरा करना और हटाना शामिल हो। कृपया प्रत्येक फ़ाइल को `FILE: path` के साथ स्पष्ट रूप से दें।",
     "Can you give me complete, detailed, and runnable Node.js code using Express and SQLite (`better-sqlite3`) to build a REST API for tracking daily tasks and completion streaks, with proper validation, error handling, and a runnable seed/test script?",
     "¿Puedes darme un código completo, detallado y ejecutable con FastAPI y SQLite para gestionar tareas pendientes (CRUD con búsqueda y filtrado por estado), organizado en varios archivos usando `FILE: ruta`?",
-    "Comment organiser efficacement mes révisions avec la répétition espacée et le rappel actif pour réussir mes examens universitaires dans deux mois ?"
+    "Comment organiser efficacement mes révisions avec la répétition espacée et le rappel actif pour réussir mes examens universitaires dans deux mois ?",
+    "পরীক্ষার আগে কম সময়ে গুরুত্বপূর্ণ অধ্যায়গুলো কীভাবে দ্রুত রিভিশন দেব এবং দীর্ঘমেয়াদে মনে রাখব?"
   ],
-  "last_run_at": "2026-12-19 23:44:37",
+  "last_run_at": "2026-12-19 23:50:53",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Comment organiser efficacement mes révisions avec la répétition espacée et le rappel actif pour réussir mes examens universitaires dans deux mois ?",
+  "last_language": "Bengali",
+  "last_prompt": "পরীক্ষার আগে কম সময়ে গুরুত্বপূর্ণ অধ্যায়গুলো কীভাবে দ্রুত রিভিশন দেব এবং দীর্ঘমেয়াদে মনে রাখব?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 82,
+  "total_corpus_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 2271,
+  "vocab_size": 2396,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 13,
     "identity_memory": 9,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -48,11 +49,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 76,
+    "step": 77,
     "target_steps": 2000,
-    "progress_pct": 30.95,
-    "total_tokens_trained": 4774,
-    "vocab_size": 497,
+    "progress_pct": 32.82,
+    "total_tokens_trained": 4845,
+    "vocab_size": 501,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -61,16 +62,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6519,
+    "current_loss": 1.3559,
     "best_loss": 0.8695,
-    "perplexity": 5.22,
+    "perplexity": 3.88,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 13,
       "identity_memory": 5,
       "image_vision_media": 4,
-      "general_dialogue": 8,
+      "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -79,19 +80,12 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 22,
-      "hindi_devanagari": 7,
+      "hindi_devanagari": 8,
       "european_latin": 4,
       "indic_regional": 1,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 52,
-        "loss": 6.186,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.09
-      },
       {
         "step": 53,
         "loss": 6.1889,
@@ -259,32 +253,39 @@
         "cluster": "general_dialogue",
         "language": "european_latin",
         "progress_pct": 30.95
+      },
+      {
+        "step": 77,
+        "loss": 1.3559,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 32.82
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 82,
+    "current_samples": 83,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 418,
+        "remaining_samples": 417,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2918,
+        "remaining_samples": 2917,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9918,
+        "remaining_samples": 9917,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
