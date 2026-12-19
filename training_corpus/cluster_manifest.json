@@ -1,8 +1,8 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-19 19:33:10",
-  "total_samples": 71,
+  "updated_at": "2026-12-19 19:35:39",
+  "total_samples": 72,
   "total_clusters": 10,
   "vocab_size": 1445,
   "dataset_file": "sft_dataset.jsonl",
@@ -81,9 +81,9 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 10,
+      "samples": 11,
       "languages": {
-        "hinglish": 4,
+        "hinglish": 5,
         "hindi_devanagari": 5,
         "english": 1
       },
@@ -91,18 +91,18 @@
         "question",
         "methyl",
         "you",
+        "code",
         "ai",
         "akash",
         "by",
-        "code",
         "founded",
         "raj",
-        "answer",
         "thorough",
-        "user"
+        "user",
+        "answer"
       ],
       "avg_quality": 0.976,
-      "updated_at": "2026-12-19 19:31:37"
+      "updated_at": "2026-12-19 19:35:39"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -317,6 +317,7 @@
     "c60a6e5c65a7c97f07b52de5",
     "e8c71e03a9504e959b393646",
     "388840b862b649da4146b64b",
-    "5608fc7d1e8eff682581d5ea"
+    "5608fc7d1e8eff682581d5ea",
+    "c26218341858c8cf3c718a30"
   ]
 }
