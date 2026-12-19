@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 24,
-  "samples_added": 76,
-  "ai_generated_questions": 12,
+  "cycles_completed": 25,
+  "samples_added": 77,
+  "ai_generated_questions": 13,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -22,21 +22,22 @@
     "I'm traveling across North India and parts of Southeast Asia for two months while keeping up with client calls and Python automation scripts—how can I handle quick greetings, bargaining, and tech-support chats naturally in English, Hindi, and Hinglish without sounding stiff or robotic?",
     "Quiero abrir una cafetería pequeña en Valencia y necesito investigar los requisitos legales, el alquiler de locales y la competencia en la zona. ¿Cómo puedo organizar esta búsqueda en internet para obtener datos fiables sin perderme entre tanta información?",
     "Je souhaite comparer les meilleures offres de forfaits fibre optique en France en fonction de mon budget et de la qualité réelle du débit en soirée. Comment puis-je mener cette recherche web efficacement et quelles sources consulter pour éviter les pièges marketing ?",
-    "আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) Python প্রকল্প তৈরি করে দাও যা একটি লোকাল SQLite ডাটাবেস ব্যবহার করে দৈনন্দিন কাজ ও অভ্যাস ট্র্যাক করার জন্য REST API (FastAPI দিয়ে) এবং একটি CLI ইন্টারফেস দেবে। একাধিক ফাইল (`FILE: path` এবং কোড ব্লক) ব্যবহার করে পূর্ণাঙ্গ কোড লিখে দাও।"
+    "আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) Python প্রকল্প তৈরি করে দাও যা একটি লোকাল SQLite ডাটাবেস ব্যবহার করে দৈনন্দিন কাজ ও অভ্যাস ট্র্যাক করার জন্য REST API (FastAPI দিয়ে) এবং একটি CLI ইন্টারফেস দেবে। একাধিক ফাইল (`FILE: path` এবং কোড ব্লক) ব্যবহার করে পূর্ণাঙ্গ কোড লিখে দাও।",
+    "मला वैयक्तिक खर्चाचा हिशोब ठेवण्यासाठी (expense tracker) एक संपूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) Python CLI प्रकल्प हवा आहे, ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय, श्रेणीनिहाय (category-wise) अहवाल आणि युनिट टेस्ट्स (unit tests) असाव्यात. कृपया अनेक फाइल्समध्ये (`FILE: path`) पूर्ण कोड द्या."
   ],
-  "last_run_at": "2026-12-19 20:49:27",
+  "last_run_at": "2026-12-19 20:56:06",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) Python প্রকল্প তৈরি করে দাও যা একটি লোকাল SQLite ডাটাবেস ব্যবহার করে দৈনন্দিন কাজ ও অভ্যাস ট্র্যাক করার জন্য REST API (FastAPI দিয়ে) এবং একটি CLI ইন্টারফেস দেবে। একাধিক ফাইল (`FILE: path` এবং কোড ব্লক) ব্যবহার করে পূর্ণাঙ্গ কোড লিখে দাও।",
+  "last_language": "Marathi",
+  "last_prompt": "मला वैयक्तिक खर्चाचा हिशोब ठेवण्यासाठी (expense tracker) एक संपूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) Python CLI प्रकल्प हवा आहे, ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय, श्रेणीनिहाय (category-wise) अहवाल आणि युनिट टेस्ट्स (unit tests) असाव्यात. कृपया अनेक फाइल्समध्ये (`FILE: path`) पूर्ण कोड द्या.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 84,
+  "total_corpus_samples": 85,
   "total_clusters": 10,
-  "vocab_size": 2521,
+  "vocab_size": 2606,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 10,
+    "coding_web_dev": 11,
     "identity_memory": 11,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -48,11 +49,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 76,
+    "step": 77,
     "target_steps": 2000,
-    "progress_pct": 31.43,
-    "total_tokens_trained": 4774,
-    "vocab_size": 497,
+    "progress_pct": 29.98,
+    "total_tokens_trained": 4845,
+    "vocab_size": 501,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -61,13 +62,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.5756,
+    "current_loss": 1.8139,
     "best_loss": 0.7714,
-    "perplexity": 4.83,
+    "perplexity": 6.13,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -79,18 +80,11 @@
     "languages_trained": {
       "hinglish": 42,
       "english": 21,
-      "hindi_devanagari": 8,
+      "hindi_devanagari": 9,
       "european_latin": 4,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 52,
-        "loss": 6.186,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.09
-      },
       {
         "step": 53,
         "loss": 6.1889,
@@ -258,32 +252,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 31.43
+      },
+      {
+        "step": 77,
+        "loss": 1.8139,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.98
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 85,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
+        "remaining_samples": 415,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
+        "remaining_samples": 2915,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
+        "remaining_samples": 9915,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
