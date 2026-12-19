@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 79,
-  "samples_added": 104,
-  "ai_generated_questions": 45,
+  "cycles_completed": 80,
+  "samples_added": 105,
+  "ai_generated_questions": 46,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -50,21 +50,22 @@
     "Methyl, can you write a complete, detailed, and runnable multi-file Python CLI application using SQLite that tracks daily study sessions, calculates topic totals, and supports listing, filtering, and deleting logs?",
     "Methyl, ¿puedes escribir un código completo, detallado y ejecutable en múltiples archivos usando Python y SQLite para gestionar tareas diarias y hábitos con fechas límite y marcado de completado desde la terminal?",
     "Méthyl, peux-tu écrire un code complet, détaillé et exécutable en plusieurs fichiers en Python (avec SQLite et la bibliothèque standard) pour gérer des tâches quotidiennes avec priorités, dates d'échéance et filtrage en ligne de commande ?",
-    "मेथिल, मला Python आणि SQLite वापरून दैनंदिन सवयी आणि कामे (Habits & Tasks) व्यवस्थापित करणारा एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) मल्टी-फाइल CLI प्रकल्प लिहून दे. प्रत्येक फाइल `FILE: path` स्वरूपात आणि स्वतंत्र code blocks मध्ये दे, जेणेकरून मी ती थेट वापरू शकेन."
+    "मेथिल, मला Python आणि SQLite वापरून दैनंदिन सवयी आणि कामे (Habits & Tasks) व्यवस्थापित करणारा एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) मल्टी-फाइल CLI प्रकल्प लिहून दे. प्रत्येक फाइल `FILE: path` स्वरूपात आणि स्वतंत्र code blocks मध्ये दे, जेणेकरून मी ती थेट वापरू शकेन.",
+    "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி தினசரி செலவுகள் மற்றும் பட்ஜெட்டை நிர்வகிக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய CLI செயலியை உருவாக்க முடியுமா? பல கோப்புகளில் (`FILE: path`) அமைத்து முழு குறியீட்டையும் வழங்கு."
   ],
-  "last_run_at": "2026-12-19 12:27:55",
+  "last_run_at": "2026-12-19 12:35:20",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला Python आणि SQLite वापरून दैनंदिन सवयी आणि कामे (Habits & Tasks) व्यवस्थापित करणारा एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) मल्टी-फाइल CLI प्रकल्प लिहून दे. प्रत्येक फाइल `FILE: path` स्वरूपात आणि स्वतंत्र code blocks मध्ये दे, जेणेकरून मी ती थेट वापरू शकेन.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி தினசரி செலவுகள் மற்றும் பட்ஜெட்டை நிர்வகிக்க முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய CLI செயலியை உருவாக்க முடியுமா? பல கோப்புகளில் (`FILE: path`) அமைத்து முழு குறியீட்டையும் வழங்கு.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 115,
+  "total_corpus_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 3853,
+  "vocab_size": 3866,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 31,
+    "coding_web_dev": 32,
     "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -76,10 +77,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 104,
+    "step": 105,
     "target_steps": 2000,
-    "progress_pct": 28.98,
-    "total_tokens_trained": 6726,
+    "progress_pct": 29.09,
+    "total_tokens_trained": 6797,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -89,13 +90,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1181,
+    "current_loss": 2.105,
     "best_loss": 0.7759,
-    "perplexity": 8.32,
+    "perplexity": 8.21,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 29,
+      "coding_web_dev": 30,
       "identity_memory": 9,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -110,16 +111,9 @@
       "hindi_devanagari": 14,
       "european_latin": 9,
       "cjk_japanese": 4,
-      "indic_regional": 6
+      "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 80,
-        "loss": 1.5565,
-        "cluster": "identity_memory",
-        "language": "cjk_japanese",
-        "progress_pct": 31.67
-      },
       {
         "step": 81,
         "loss": 1.4988,
@@ -287,32 +281,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.98
+      },
+      {
+        "step": 105,
+        "loss": 2.105,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.09
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 115,
+    "current_samples": 116,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 385,
+        "remaining_samples": 384,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2885,
+        "remaining_samples": 2884,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9885,
+        "remaining_samples": 9884,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
