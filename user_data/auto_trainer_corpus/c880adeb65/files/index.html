@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Mehta | Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Full-Stack Web Developer</p>
+          <h1>Fast, accessible, and responsive web experiences.</h1>
+          <p class="lead">
+            I build clean front-end interfaces and reliable web applications with modern HTML, CSS, and JavaScript.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat-box">
+            <span class="stat-number">4+</span>
+            <span class="stat-label">Years Building Web Apps</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">25+</span>
+            <span class="stat-label">Client & Personal Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Mobile-First Layouts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About Me</h2>
+        <p>
+          Main ek web developer hoon jo performance, clean structure, aur intuitive user experience par focus karta hoon. Chahe landing page ho ya interactive dashboard, har layout ko desktop aur mobile dono ke hisaab se carefully design karta hoon.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2>Core Skills</h2>
+        <div class="skills-grid">
+          <article class="card">
+            <h3>HTML5 & Accessibility</h3>
+            <p>Semantic markup, clean document outline, keyboard-friendly navigation, aur SEO-ready structure.</p>
+          </article>
+          <article class="card">
+            <h3>Modern CSS3</h3>
+            <p>CSS Grid, Flexbox, custom properties, fluid spacing, aur smooth responsive breakpoints.</p>
+          </article>
+          <article class="card">
+            <h3>JavaScript (ES6+)</h3>
+            <p>DOM manipulation, interactive UI components, form validation, aur async API integration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Featured Projects</h2>
+          <div class="filter-group" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Apps</button>
+            <button class="filter-btn" data-filter="ui">UI Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="card project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>TaskFlow Board</h3>
+            <p>Kanban-style productivity board with local storage persistence, priority filters, aur keyboard shortcuts.</p>
+            <a href="#contact" class="text-link">Request Case Study</a>
+          </article>
+
+          <article class="card project-card" data-category="ui">
+            <span class="tag">UI System</span>
+            <h3>MetricPulse Design Kit</h3>
+            <p>Reusable CSS tokens, responsive data cards, aur accessible form controls for analytics dashboards.</p>
+            <a href="#contact" class="text-link">Request Case Study</a>
+          </article>
+
+          <article class="card project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>ShopEase Storefront</h3>
+            <p>Fast product catalog with category filtering, slide-over cart state, aur mobile-first checkout flow.</p>
+            <a href="#contact" class="text-link">Request Case Study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container narrow">
+        <h2>Contact Me</h2>
+        <p class="lead">Koi project, freelance work, ya collaboration discuss karna ho toh neeche form bharo.</p>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required />
+            <small class="error-msg" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <small class="error-msg" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Aarav Mehta. Built with HTML, CSS, and JavaScript.</p>
+      <a href="#hero" class="text-link">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
