@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 137,
-  "samples_added": 155,
-  "ai_generated_questions": 97,
+  "cycles_completed": 138,
+  "samples_added": 156,
+  "ai_generated_questions": 98,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -101,36 +101,37 @@
     "Methyl, j'aimerais que tu crées un planificateur de tâches asynchrone avec API HTTP et persistance SQLite en utilisant uniquement la bibliothèque standard de Python. Donne-moi un code complet, détaillé et exécutable réparti sur plusieurs fichiers avec des balises `FILE: chemin` et des blocs de code.",
     "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प तयार करून दे. त्यात अनेक फायली (`FILE: path` स्वरूपात) असाव्यात ज्यामध्ये डेटाबेस हाताळणी, बजेट मर्यादा तपासणी आणि CSV एक्सपोर्टचा समावेश असेल.",
     "メチル、Pythonの標準ライブラリだけを使って、JSONファイルで永続化できるマルチファイルのCLIタスク管理＆ポモドーロ記録ツールを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で、そのまま実行できる完全で詳細なコードを書いてください。",
-    "मेथिल, क्या तुम Python की मानक लाइब्रेरी और JSON स्टोरेज का उपयोग करके एक पूरा, विस्तृत और सीधे चलने वाला मल्टी-फ़ाइल CLI बजट और खर्च ट्रैकर बना सकते हो, जिसमें बजट सेट करना, खर्च जोड़ना, श्रेणीवार सारांश देखना और CSV में एक्सपोर्ट करना शामिल हो?"
+    "मेथिल, क्या तुम Python की मानक लाइब्रेरी और JSON स्टोरेज का उपयोग करके एक पूरा, विस्तृत और सीधे चलने वाला मल्टी-फ़ाइल CLI बजट और खर्च ट्रैकर बना सकते हो, जिसमें बजट सेट करना, खर्च जोड़ना, श्रेणीवार सारांश देखना और CSV में एक्सपोर्ट करना शामिल हो?",
+    "Methyl, can you write a complete, detailed, and runnable multi-file Python CLI expense tracker and monthly budget analyzer using only the Python standard library and CSV persistence, organized into clean modules?"
   ],
-  "last_run_at": "2026-12-19 00:24:21",
+  "last_run_at": "2026-12-19 00:30:16",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, क्या तुम Python की मानक लाइब्रेरी और JSON स्टोरेज का उपयोग करके एक पूरा, विस्तृत और सीधे चलने वाला मल्टी-फ़ाइल CLI बजट और खर्च ट्रैकर बना सकते हो, जिसमें बजट सेट करना, खर्च जोड़ना, श्रेणीवार सारांश देखना और CSV में एक्सपोर्ट करना शामिल हो?",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you write a complete, detailed, and runnable multi-file Python CLI expense tracker and monthly budget analyzer using only the Python standard library and CSV persistence, organized into clean modules?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 179,
+  "total_corpus_samples": 181,
   "total_clusters": 10,
-  "vocab_size": 7069,
+  "vocab_size": 7087,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 34,
-    "identity_memory": 43,
+    "identity_memory": 44,
     "image_vision_media": 5,
     "general_dialogue": 38,
     "phone_automation": 9,
     "study_exam_qa": 5,
-    "detailed_code_gen": 5,
+    "detailed_code_gen": 6,
     "web_research_task": 5
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 155,
+    "step": 156,
     "target_steps": 2000,
-    "progress_pct": 29.02,
-    "total_tokens_trained": 10383,
+    "progress_pct": 29.06,
+    "total_tokens_trained": 10454,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -140,9 +141,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3782,
+    "current_loss": 2.3768,
     "best_loss": 0.8317,
-    "perplexity": 10.79,
+    "perplexity": 10.77,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
@@ -152,25 +153,18 @@
       "general_dialogue": 38,
       "phone_automation": 9,
       "study_exam_qa": 5,
-      "detailed_code_gen": 3,
+      "detailed_code_gen": 4,
       "web_research_task": 5
     },
     "languages_trained": {
       "hinglish": 48,
-      "english": 31,
+      "english": 32,
       "hindi_devanagari": 38,
       "european_latin": 22,
       "cjk_japanese": 7,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 131,
-        "loss": 2.3195,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 28.61
-      },
       {
         "step": 132,
         "loss": 2.251,
@@ -338,33 +332,40 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.02
+      },
+      {
+        "step": 156,
+        "loss": 2.3768,
+        "cluster": "detailed_code_gen",
+        "language": "english",
+        "progress_pct": 29.06
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 179,
+    "current_samples": 181,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 321,
+        "remaining_samples": 319,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2821,
+        "remaining_samples": 2819,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9821,
-        "estimated_days_left": 54.6,
+        "remaining_samples": 9819,
+        "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
