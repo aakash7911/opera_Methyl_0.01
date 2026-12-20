@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 143,
-  "samples_added": 166,
-  "ai_generated_questions": 108,
+  "cycles_completed": 144,
+  "samples_added": 167,
+  "ai_generated_questions": 109,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -112,24 +112,25 @@
     "मेथिल, मला एका छोट्या मराठी बुक कॅफे आणि वाचनालयासाठी (Marathi Book Cafe & Reading Room) साधा पण पूर्ण चालणारा वेब अ‍ॅप्लिकेशन तयार करून दे. त्यामध्ये पुस्तकांची यादी, सदस्यत्वाची नोंदणी आणि टेबल/सीट बुकिंगची सोय असावी. संपूर्ण, तपशीलवार आणि चालणारा कोड अनेक फाइल्समध्ये (`FILE: path` आणि कोड ब्लॉक्ससह) दे.",
     "மெத்தில், நான் சென்னையில் ஒரு சிறிய உள்ளூர் பால் மற்றும் மளிகை டெலிவரி சேவையைத் தொடங்குகிறேன். தினசரி வாடிக்கையாளர் ஆர்டர்கள், டெலிவரி பாய் ஒதுக்கீடு மற்றும் மாதக் கணக்கு பில்லிங்கை நிர்வகிக்க Python மற்றும் FastAPI பயன்படுத்தி முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) வலை சேவை (backend) குறியீட்டை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் ஒவ்வொரு கோப்பையும் தெளிவாகக் காட்டுங்கள்.",
     "मेथिल, मला पुण्यात लहान मुलांसाठी एक सोपी मराठी आणि इंग्रजी कोडिंग कार्यशाळा (workshop) सुरू करायची आहे. त्यासाठी मी कोणता अभ्यासक्रम, साधने आणि वेळापत्रक तयार करू शकतो?",
-    "மெத்தில், நான் கோவையில் ஒரு சிறிய கைவினைப் பொருட்கள் மற்றும் ஹேண்ட்லூம் ஆன்லைன் கடை தொடங்க இருக்கிறேன். வாடிக்கையாளர் ஆர்டர்கள், ஸ்டாக் கணக்கு, வாட்ஸ்அப்/இமெயில் ஃபாலோ-அப் மற்றும் வெப் ஆட்டோமேஷனுக்காக ஒரு எளிய வொர்க்ஃப்ளோ மற்றும் பைதான் ஸ்கிரிப்ட் ஐடியா தர முடியுமா?"
+    "மெத்தில், நான் கோவையில் ஒரு சிறிய கைவினைப் பொருட்கள் மற்றும் ஹேண்ட்லூம் ஆன்லைன் கடை தொடங்க இருக்கிறேன். வாடிக்கையாளர் ஆர்டர்கள், ஸ்டாக் கணக்கு, வாட்ஸ்அப்/இமெயில் ஃபாலோ-அப் மற்றும் வெப் ஆட்டோமேஷனுக்காக ஒரு எளிய வொர்க்ஃப்ளோ மற்றும் பைதான் ஸ்கிரிப்ட் ஐடியா தர முடியுமா?",
+    "メチル、東京から京都への週末旅行の旅程を手伝ってもらえますか？新幹線、おすすめのスポット、日本語と英語のちょっとしたフレーズも知りたいです。"
   ],
-  "last_run_at": "2026-12-20 12:31:14",
+  "last_run_at": "2026-12-20 12:38:25",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் கோவையில் ஒரு சிறிய கைவினைப் பொருட்கள் மற்றும் ஹேண்ட்லூம் ஆன்லைன் கடை தொடங்க இருக்கிறேன். வாடிக்கையாளர் ஆர்டர்கள், ஸ்டாக் கணக்கு, வாட்ஸ்அப்/இமெயில் ஃபாலோ-அப் மற்றும் வெப் ஆட்டோமேஷனுக்காக ஒரு எளிய வொர்க்ஃப்ளோ மற்றும் பைதான் ஸ்கிரிப்ட் ஐடியா தர முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、東京から京都への週末旅行の旅程を手伝ってもらえますか？新幹線、おすすめのスポット、日本語と英語のちょっとしたフレーズも知りたいです。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 195,
+  "total_corpus_samples": 196,
   "total_clusters": 10,
-  "vocab_size": 8030,
+  "vocab_size": 8054,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 8,
     "coding_web_dev": 38,
     "identity_memory": 30,
     "image_vision_media": 9,
-    "general_dialogue": 41,
+    "general_dialogue": 42,
     "phone_automation": 9,
     "study_exam_qa": 8,
     "detailed_code_gen": 10,
@@ -138,10 +139,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 166,
+    "step": 167,
     "target_steps": 2000,
-    "progress_pct": 29.66,
-    "total_tokens_trained": 11164,
+    "progress_pct": 29.82,
+    "total_tokens_trained": 11235,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -151,16 +152,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3337,
+    "current_loss": 2.3119,
     "best_loss": 0.8695,
-    "perplexity": 10.32,
+    "perplexity": 10.09,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 37,
       "identity_memory": 14,
       "image_vision_media": 5,
-      "general_dialogue": 41,
+      "general_dialogue": 42,
       "phone_automation": 9,
       "study_exam_qa": 7,
       "detailed_code_gen": 7,
@@ -172,16 +173,9 @@
       "hindi_devanagari": 40,
       "european_latin": 22,
       "indic_regional": 12,
-      "cjk_japanese": 11
+      "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 142,
-        "loss": 2.4152,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 28.37
-      },
       {
         "step": 143,
         "loss": 2.4464,
@@ -349,32 +343,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 29.66
+      },
+      {
+        "step": 167,
+        "loss": 2.3119,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.82
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 195,
+    "current_samples": 196,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 305,
+        "remaining_samples": 304,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2805,
+        "remaining_samples": 2804,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9805,
+        "remaining_samples": 9804,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
