@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 217,
-  "samples_added": 227,
-  "ai_generated_questions": 169,
+  "cycles_completed": 218,
+  "samples_added": 228,
+  "ai_generated_questions": 170,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -173,24 +173,25 @@
     "Methyl, comment puis-je prendre des photos nettes d'un feu d'artifice avec mon smartphone sans qu'il y ait trop de flou ou de lumière brûlée ?",
     "মেথিল, বৃষ্টির দিনে রাস্তার প্রতিফলন আর ভেজা পরিবেশের ছবি স্মার্টফোনে তুললে অনেক সময় ছবি ঘোলা আসে বা আলো অতিরিক্ত চকচক করে। স্বাভাবিক ও স্পষ্ট ছবি তোলার উপায় কী?",
     "मेथिल, संध्याकाळच्या वेळी दिव्यांच्या उजेडात स्पष्ट आणि नैसर्गिक स्ट्रीट फोटोज कसे काढायचे?",
-    "メチル、夕暮れ時の街灯やネオンが映るガラス越しの夜景を、反射を抑えてきれいに撮るコツを教えてください。"
+    "メチル、夕暮れ時の街灯やネオンが映るガラス越しの夜景を、反射を抑えてきれいに撮るコツを教えてください。",
+    "मेथिल, तेज धूप में बाहर पोर्ट्रेट फोटो लेते समय चेहरे पर कड़ी परछाइयाँ और ओवरएक्सपोज़्ड बैकग्राउंड से कैसे बचें?"
   ],
-  "last_run_at": "2026-12-20 20:40:44",
+  "last_run_at": "2026-12-20 20:46:40",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, तेज धूप में बाहर पोर्ट्रेट फोटो लेते समय चेहरे पर कड़ी परछाइयाँ और ओवरएक्सपोज़्ड बैकग्राउंड से कैसे बचें?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 262,
+  "total_corpus_samples": 263,
   "total_clusters": 10,
-  "vocab_size": 1534,
+  "vocab_size": 10918,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 55,
     "image_vision_media": 9,
-    "general_dialogue": 75,
+    "general_dialogue": 76,
     "phone_automation": 11,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -199,10 +200,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 227,
+    "step": 228,
     "target_steps": 2000,
-    "progress_pct": 29.16,
-    "total_tokens_trained": 15495,
+    "progress_pct": 29.65,
+    "total_tokens_trained": 15566,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -212,16 +213,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.734,
+    "current_loss": 2.6604,
     "best_loss": 0.8695,
-    "perplexity": 15.39,
+    "perplexity": 14.3,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 33,
       "image_vision_media": 5,
-      "general_dialogue": 75,
+      "general_dialogue": 76,
       "phone_automation": 11,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -230,19 +231,12 @@
     "languages_trained": {
       "hinglish": 54,
       "english": 39,
-      "hindi_devanagari": 60,
+      "hindi_devanagari": 61,
       "european_latin": 36,
       "indic_regional": 18,
       "cjk_japanese": 20
     },
     "loss_history": [
-      {
-        "step": 203,
-        "loss": 2.773,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.14
-      },
       {
         "step": 204,
         "loss": 2.6026,
@@ -410,32 +404,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.16
+      },
+      {
+        "step": 228,
+        "loss": 2.6604,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 262,
+    "current_samples": 263,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 238,
+        "remaining_samples": 237,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2738,
+        "remaining_samples": 2737,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9738,
+        "remaining_samples": 9737,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
