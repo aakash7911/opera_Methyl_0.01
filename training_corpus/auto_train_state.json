@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 91,
-  "samples_added": 126,
-  "ai_generated_questions": 67,
+  "cycles_completed": 92,
+  "samples_added": 127,
+  "ai_generated_questions": 68,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -72,24 +72,25 @@
     "Methyl, mujhe apne Instagram reels aur YouTube shorts ke liye ek consistent color grading aur thumbnail style banana hai, aur mere paas purani kaafi clips aur photos padi hain. Kaise shuru karun ki workflow fast aur clean rahe?",
     "Methyl, j'ai enregistré plusieurs réunions d'équipe et cours en ligne cette semaine, et j'aimerais automatiser leur transcription, la création de résumés clairs avec les actions à mener, et le classement des fichiers dans mes dossiers. Comment puis-je mettre en place ce flux de travail efficacement ?",
     "মেথিল, আমার সামনে আর মাত্র চার মাস বাকি আছে বোর্ড পরীক্ষার জন্য, আর সিলেবাসের অর্ধেকেরও বেশি এখনো ঠিকমতো রিভিশন দেওয়া হয়নি। এই সময়টায় কী ভাবে পড়লে সবচেয়ে ভালো নম্বর তোলা যাবে?",
-    "メチル、来月ヨーロッパへ一人旅に行くのですが、鉄道パスや都市間の移動手段、現地のSIMカードや治安情報について、信頼できる公式ソースをもとに比較・整理してもらえますか？"
+    "メチル、来月ヨーロッパへ一人旅に行くのですが、鉄道パスや都市間の移動手段、現地のSIMカードや治安情報について、信頼できる公式ソースをもとに比較・整理してもらえますか？",
+    "मेथिल, मुझे अपने छोटे ई-कॉमर्स स्टोर के लिए पैकेजिंग सप्लायर्स (कस्टम बॉक्स, बबल मेलर और टेप) पर रिसर्च करनी है। भारत में विश्वसनीय बी2बी सप्लायर्स खोजने, मिनिमम ऑर्डर क्वांटिटी (MOQ) और सैंपल की गुणवत्ता जांचने, तथा अलग-अलग कोट्स की तुलना करने का एक व्यवस्थित तरीका बताओ।"
   ],
-  "last_run_at": "2026-12-20 06:34:34",
+  "last_run_at": "2026-12-20 06:43:13",
   "last_cluster": "web_research_task",
-  "last_language": "Hinglish",
-  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे अपने छोटे ई-कॉमर्स स्टोर के लिए पैकेजिंग सप्लायर्स (कस्टम बॉक्स, बबल मेलर और टेप) पर रिसर्च करनी है। भारत में विश्वसनीय बी2बी सप्लायर्स खोजने, मिनिमम ऑर्डर क्वांटिटी (MOQ) और सैंपल की गुणवत्ता जांचने, तथा अलग-अलग कोट्स की तुलना करने का एक व्यवस्थित तरीका बताओ।",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 147,
+  "total_corpus_samples": 148,
   "total_clusters": 10,
-  "vocab_size": 5555,
+  "vocab_size": 5638,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 6,
     "coding_web_dev": 30,
     "identity_memory": 20,
     "image_vision_media": 9,
-    "general_dialogue": 24,
+    "general_dialogue": 25,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 6,
@@ -98,10 +99,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 126,
+    "step": 127,
     "target_steps": 2000,
-    "progress_pct": 29.17,
-    "total_tokens_trained": 8324,
+    "progress_pct": 28.81,
+    "total_tokens_trained": 8395,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -111,16 +112,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2018,
+    "current_loss": 2.2663,
     "best_loss": 0.8695,
-    "perplexity": 9.04,
+    "perplexity": 9.64,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 2,
       "coding_web_dev": 30,
       "identity_memory": 10,
       "image_vision_media": 5,
-      "general_dialogue": 24,
+      "general_dialogue": 25,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 4,
@@ -129,19 +130,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 28,
-      "hindi_devanagari": 24,
+      "hindi_devanagari": 25,
       "european_latin": 14,
       "indic_regional": 7,
       "cjk_japanese": 7
     },
     "loss_history": [
-      {
-        "step": 102,
-        "loss": 2.287,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.86
-      },
       {
         "step": 103,
         "loss": 2.3536,
@@ -309,32 +303,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.17
+      },
+      {
+        "step": 127,
+        "loss": 2.2663,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.81
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 147,
+    "current_samples": 148,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 353,
+        "remaining_samples": 352,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2853,
+        "remaining_samples": 2852,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9853,
+        "remaining_samples": 9852,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
