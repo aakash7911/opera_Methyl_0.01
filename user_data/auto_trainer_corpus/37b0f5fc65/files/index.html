@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1st Sem Web Dev Practice</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background-color: #f4f6f8;
+      color: #222;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    button {
+      padding: 8px 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background-color: #2563eb;
+      color: #fff;
+    }
+    #msg {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Web Dev Quick Check</h1>
+    <p>Click the button to test DOM update with JavaScript.</p>
+    <button id="checkBtn" type="button">Check Status</button>
+    <p id="msg"></p>
+  </main>
+
+  <script>
+    const btn = document.getElementById("checkBtn");
+    const msg = document.getElementById("msg");
+    btn.addEventListener("click", () => {
+      msg.textContent = "DOM updated: HTML, CSS, and JS are connected.";
+    });
+  </script>
+</body>
+</html>
