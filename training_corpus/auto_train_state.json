@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 156,
-  "samples_added": 179,
-  "ai_generated_questions": 121,
+  "cycles_completed": 157,
+  "samples_added": 180,
+  "ai_generated_questions": 122,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -125,22 +125,23 @@
     "メチル、来月京都と大阪へ5日間の旅行に行くのですが、混雑を避けつつ地元の人に人気のカフェや小さな本屋、静かな散策スポットを調べるのを手伝ってもらえますか？観光地そのものよりも、落ち着いた雰囲気の場所を中心に比較リストを作ってほしいです。",
     "Methyl, mujhe apne remote job ke liye ek ergonomic mesh office chair research karni hai jo ₹15,000 se ₹22,000 ke beech aaye aur lumbar support acha ho—kya tum top options aur unke trade-offs compare karke de sakte ho?",
     "मेथिल, मुझे एक नया लैपटॉप खरीदना है जिसका इस्तेमाल कोडिंग, डॉकर कंटेनर चलाने और हल्की वीडियो एडिटिंग के लिए करना है। मुझे ₹70,000 से ₹85,000 के बजट में बेहतरीन विकल्प खोजने में मदद करो और बताओ कि किन स्पेसिफिकेशन्स को प्राथमिकता देनी चाहिए।",
-    "Methyl, I'm building a lightweight web scraper in Python to track weekly price changes across a few niche hardware stores—can you research the cleanest current approach in 2026 to avoid getting blocked while keeping the code simple and maintainable?"
+    "Methyl, I'm building a lightweight web scraper in Python to track weekly price changes across a few niche hardware stores—can you research the cleanest current approach in 2026 to avoid getting blocked while keeping the code simple and maintainable?",
+    "Methyl, estoy editando videos cortos en 4K para redes sociales y noto que al exportarlos los colores se ven un poco lavados o distintos a como los veo en mi monitor. ¿Qué ajustes de espacio de color, perfil gamma y tasa de bits debería revisar para que se mantengan fieles en móviles y escritorio?"
   ],
-  "last_run_at": "2026-12-20 14:06:18",
-  "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm building a lightweight web scraper in Python to track weekly price changes across a few niche hardware stores—can you research the cleanest current approach in 2026 to avoid getting blocked while keeping the code simple and maintainable?",
+  "last_run_at": "2026-12-20 14:13:27",
+  "last_cluster": "image_vision_media",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, estoy editando videos cortos en 4K para redes sociales y noto que al exportarlos los colores se ven un poco lavados o distintos a como los veo en mi monitor. ¿Qué ajustes de espacio de color, perfil gamma y tasa de bits debería revisar para que se mantengan fieles en móviles y escritorio?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 208,
+  "total_corpus_samples": 209,
   "total_clusters": 10,
-  "vocab_size": 8717,
+  "vocab_size": 8783,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 33,
+    "identity_memory": 34,
     "image_vision_media": 9,
     "general_dialogue": 48,
     "phone_automation": 9,
@@ -151,10 +152,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 179,
+    "step": 180,
     "target_steps": 2000,
-    "progress_pct": 28.29,
-    "total_tokens_trained": 12087,
+    "progress_pct": 28.04,
+    "total_tokens_trained": 12158,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -164,14 +165,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6227,
+    "current_loss": 2.6686,
     "best_loss": 0.8695,
-    "perplexity": 13.77,
+    "perplexity": 14.42,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 37,
-      "identity_memory": 17,
+      "identity_memory": 18,
       "image_vision_media": 5,
       "general_dialogue": 48,
       "phone_automation": 9,
@@ -183,18 +184,11 @@
       "hinglish": 50,
       "english": 35,
       "hindi_devanagari": 44,
-      "european_latin": 24,
+      "european_latin": 25,
       "indic_regional": 13,
       "cjk_japanese": 13
     },
     "loss_history": [
-      {
-        "step": 155,
-        "loss": 2.4899,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.33
-      },
       {
         "step": 156,
         "loss": 2.451,
@@ -362,32 +356,39 @@
         "cluster": "web_research_task",
         "language": "english",
         "progress_pct": 28.29
+      },
+      {
+        "step": 180,
+        "loss": 2.6686,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.04
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 208,
+    "current_samples": 209,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 292,
+        "remaining_samples": 291,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2792,
+        "remaining_samples": 2791,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9792,
+        "remaining_samples": 9791,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
