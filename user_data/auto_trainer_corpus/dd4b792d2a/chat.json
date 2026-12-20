@@ -1,0 +1,27 @@
+{
+  "chat_id": "dd4b792d2a",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-20 01:19:50",
+  "updated_at": "2026-12-20 01:21:25",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-20 01:21:25",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ke liye main sabse pehle us page ko fetch karta hoon, uske updated content aur timestamps ko check karta hoon, aur jo naya ya relevant data mila hai use clean aur structured tarike se nikal kar tumhare saamne rakhta hoon.\n\nAgar tum chahte ho ki main khud aisa ek chhota script ya workflow chalaun jo kisi page ka latest text nikal sake, to yahan ek simple Python example hai.\n\nFILE: fetch_latest.py\n\n```python\nfrom datetime import datetime, timezone\nfrom urllib.request import Request, urlopen\nfrom bs4 import BeautifulSoup\n\ndef get_latest_page_info(url: str) -> dict:\n    req = Request(\n        url,\n        headers={\n            \"User-Agent\": \"Mozilla/5.0 (compatible; MethylResearch/1.0)\",\n            \"Cache-Control\": \"no-cache\",\n        },\n    )\n    with urlopen(req, timeout=15) as response:\n        html = response.read().decode(\"utf-8\", errors=\"ignore\")\n        last_modified = response.headers.get(\"Last-Modified\")\n\n    soup = BeautifulSoup(html, \"html.parser\")\n    for tag in soup([\"script\", \"style\", \"noscript\"]):\n        tag.decompose()\n\n    title = soup.title.string.strip() if soup.title and soup.title.string else \"No title\"\n    lines = [line.strip() for line in soup.get_text(\"\\n\").splitlines() if line.strip()]\n    preview = \"\\n\".join(lines[:25])\n\n    return {\n        \"url\": url,\n        \"title\": title,\n        \"fetched_at\": datetime.now(timezone.utc).isoformat(),\n        \"last_modified_header\": last_modified,\n        \"preview\": preview,\n    }\n\nif __name__ == \"__main__\":\n    sample_url = \"https://example.com\"\n    info = get_latest_page_info(sample_url)\n    print(\"Title:\", info[\"title\"])\n    print(\"Fetched at:\", info[\"fetched_at\"])\n    print(\"Last-Modified:\", info[\"last_modified_header\"])\n    print(\"Preview:\\n\", info[\"preview\"])\n```\nJab mujhe kisi specific site ya topic ki latest update chahiye hoti hai, to main ye steps follow karta hoon:\n\n- Target URL aur topic identify karna taaki sirf kaam ka aur recent section hi nikala jaye.\n\n- Page ka fresh content lana aur purane cached ya out-of-date snippets ko filter karna.\n\n- Headlines, dates, prices, ya key updates ko alag nikalna aur unhe simple language mein summarize karna.\n\n- Agar site dynamic ho ya login/paywall ke peeche ho, to us limit ko clearly batana aur jo publicly accessible hai wahi share karna.\n\nAgar tumhare paas koi specific website ya topic hai jiski latest update chahiye, to link ya naam share karo, main wahin se kaam shuru kar dunga.",
+      "timestamp": "2026-12-20 01:21:25",
+      "files": [
+        "fetch_latest.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "fetch_latest.py": "fetch_latest.py: def get_latest_page_info(url)"
+  },
+  "attachments": []
+}
