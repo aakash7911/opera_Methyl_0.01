@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 152,
-  "samples_added": 175,
-  "ai_generated_questions": 117,
+  "cycles_completed": 153,
+  "samples_added": 176,
+  "ai_generated_questions": 118,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -121,24 +121,25 @@
     "Methyl, j'aimerais créer un petit tableau de bord personnel sur la qualité de l'air et la météo en France. Peux-tu m'aider à rechercher des sources de données fiables, des API publiques et les critères à vérifier avant de choisir celles à intégrer ?",
     "মেথিল, আমি একটি ছোট অনলাইন ডিজিটাল প্রোডাক্টের দোকান শুরু করতে চাই—বাংলাদেশ বা ভারত থেকে আন্তর্জাতিক পেমেন্ট নেওয়ার জন্য সবচেয়ে সুবিধাজনক প্ল্যাটফর্মগুলো নিয়ে একটু ওয়েব রিসার্চ করে তুলনা করে দেবে? ফি, সাপোর্ট এবং সেটআপের দিক থেকে কী কী দেখা উচিত?",
     "मेथिल, मला कोकणातील मालवण किंवा तारकर्ली येथे तीन दिवसांच्या वीकेंड ट्रिपसाठी बजेट आणि प्रवासाची माहिती शोधून देशील का? मी पुण्यावरून कारने प्रवास करणार आहे.",
-    "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்க நினைக்கிறேன். இந்தியாவில் புத்தகங்களை பாதுகாப்பாக பேக் செய்து அனுப்ப (packaging & shipping) சிறந்த வழிகள் மற்றும் கவனிக்க வேண்டிய விஷயங்கள் என்னென்ன என்று இணையத்தில் தேடிச் சொல்ல முடியுமா?"
+    "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்க நினைக்கிறேன். இந்தியாவில் புத்தகங்களை பாதுகாப்பாக பேக் செய்து அனுப்ப (packaging & shipping) சிறந்த வழிகள் மற்றும் கவனிக்க வேண்டிய விஷயங்கள் என்னென்ன என்று இணையத்தில் தேடிச் சொல்ல முடியுமா?",
+    "メチル、来月京都と大阪へ5日間の旅行に行くのですが、混雑を避けつつ地元の人に人気のカフェや小さな本屋、静かな散策スポットを調べるのを手伝ってもらえますか？観光地そのものよりも、落ち着いた雰囲気の場所を中心に比較リストを作ってほしいです。"
   ],
-  "last_run_at": "2026-12-20 13:36:36",
+  "last_run_at": "2026-12-20 13:43:56",
   "last_cluster": "web_research_task",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்க நினைக்கிறேன். இந்தியாவில் புத்தகங்களை பாதுகாப்பாக பேக் செய்து அனுப்ப (packaging & shipping) சிறந்த வழிகள் மற்றும் கவனிக்க வேண்டிய விஷயங்கள் என்னென்ன என்று இணையத்தில் தேடிச் சொல்ல முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月京都と大阪へ5日間の旅行に行くのですが、混雑を避けつつ地元の人に人気のカフェや小さな本屋、静かな散策スポットを調べるのを手伝ってもらえますか？観光地そのものよりも、落ち着いた雰囲気の場所を中心に比較リストを作ってほしいです。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 204,
+  "total_corpus_samples": 205,
   "total_clusters": 10,
-  "vocab_size": 8554,
+  "vocab_size": 8582,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 32,
     "image_vision_media": 9,
-    "general_dialogue": 46,
+    "general_dialogue": 47,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -147,10 +148,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 175,
+    "step": 176,
     "target_steps": 2000,
-    "progress_pct": 29.95,
-    "total_tokens_trained": 11803,
+    "progress_pct": 29.83,
+    "total_tokens_trained": 11874,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -160,16 +161,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3333,
+    "current_loss": 2.3584,
     "best_loss": 0.8695,
-    "perplexity": 10.31,
+    "perplexity": 10.57,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 16,
       "image_vision_media": 5,
-      "general_dialogue": 46,
+      "general_dialogue": 47,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -181,16 +182,9 @@
       "hindi_devanagari": 43,
       "european_latin": 24,
       "indic_regional": 13,
-      "cjk_japanese": 12
+      "cjk_japanese": 13
     },
     "loss_history": [
-      {
-        "step": 151,
-        "loss": 2.481,
-        "cluster": "multilingual_all",
-        "language": "hinglish",
-        "progress_pct": 28.26
-      },
       {
         "step": 152,
         "loss": 2.4227,
@@ -358,32 +352,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.95
+      },
+      {
+        "step": 176,
+        "loss": 2.3584,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.83
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 204,
+    "current_samples": 205,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 296,
+        "remaining_samples": 295,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2796,
+        "remaining_samples": 2795,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9796,
+        "remaining_samples": 9795,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
