@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 95,
-  "samples_added": 130,
-  "ai_generated_questions": 71,
+  "cycles_completed": 96,
+  "samples_added": 131,
+  "ai_generated_questions": 72,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -76,24 +76,25 @@
     "मेथिल, मुझे अपने छोटे ई-कॉमर्स स्टोर के लिए पैकेजिंग सप्लायर्स (कस्टम बॉक्स, बबल मेलर और टेप) पर रिसर्च करनी है। भारत में विश्वसनीय बी2बी सप्लायर्स खोजने, मिनिमम ऑर्डर क्वांटिटी (MOQ) और सैंपल की गुणवत्ता जांचने, तथा अलग-अलग कोट्स की तुलना करने का एक व्यवस्थित तरीका बताओ।",
     "Methyl, I'm comparing a few open-source vector databases like Qdrant, Milvus, and Weaviate for a production retrieval system that needs hybrid dense-plus-sparse search and easy self-hosting. Can you research their current architecture trade-offs, deployment options, and recent release highlights so I can pick the right fit?",
     "Methyl, estoy investigando proveedores confiables de hosting administrado para una tienda en línea de mediana escala que espera picos de tráfico en temporadas altas. ¿Qué criterios técnicos y operativos debo comparar y cómo puedo verificar su rendimiento real antes de contratar?",
-    "Methyl, je prépare un voyage de dix jours au Japon en train et je veux vérifier les règles actuelles sur le Japan Rail Pass, les billets réservés sur le Shinkansen et la connexion internet sur place. Peux-tu m'aider à organiser une recherche web fiable et me donner les points essentiels à vérifier ?"
+    "Methyl, je prépare un voyage de dix jours au Japon en train et je veux vérifier les règles actuelles sur le Japan Rail Pass, les billets réservés sur le Shinkansen et la connexion internet sur place. Peux-tu m'aider à organiser une recherche web fiable et me donner les points essentiels à vérifier ?",
+    "মেথিল, আমি ছোট একটি ফ্রি-ল্যান্স ডিজিটাল মার্কেটিং এজেন্সি শুরু করার কথা ভাবছি, যেখানে বাংলা, হিন্দি এবং ইংরেজি—এই তিনটি ভাষাতেই ক্লায়েন্টদের কনটেন্ট ও ক্যাম্পেইন পরিচালনা করব। শুরুতে ক্লায়েন্ট খোঁজা, প্রাইসিং ঠিক করা এবং কাজের workflow সাজানোর জন্য তুমি কী কী পরামর্শ দেবে?"
   ],
-  "last_run_at": "2026-12-20 07:05:07",
-  "last_cluster": "web_research_task",
-  "last_language": "French",
-  "last_prompt": "Methyl, je prépare un voyage de dix jours au Japon en train et je veux vérifier les règles actuelles sur le Japan Rail Pass, les billets réservés sur le Shinkansen et la connexion internet sur place. Peux-tu m'aider à organiser une recherche web fiable et me donner les points essentiels à vérifier ?",
+  "last_run_at": "2026-12-20 07:14:09",
+  "last_cluster": "multilingual_all",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি ছোট একটি ফ্রি-ল্যান্স ডিজিটাল মার্কেটিং এজেন্সি শুরু করার কথা ভাবছি, যেখানে বাংলা, হিন্দি এবং ইংরেজি—এই তিনটি ভাষাতেই ক্লায়েন্টদের কনটেন্ট ও ক্যাম্পেইন পরিচালনা করব। শুরুতে ক্লায়েন্ট খোঁজা, প্রাইসিং ঠিক করা এবং কাজের workflow সাজানোর জন্য তুমি কী কী পরামর্শ দেবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 151,
+  "total_corpus_samples": 152,
   "total_clusters": 10,
-  "vocab_size": 5868,
+  "vocab_size": 5965,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 6,
     "coding_web_dev": 30,
     "identity_memory": 21,
     "image_vision_media": 9,
-    "general_dialogue": 25,
+    "general_dialogue": 26,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -102,10 +103,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 130,
+    "step": 131,
     "target_steps": 2000,
-    "progress_pct": 28.71,
-    "total_tokens_trained": 8608,
+    "progress_pct": 28.29,
+    "total_tokens_trained": 8679,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -115,16 +116,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2968,
+    "current_loss": 2.371,
     "best_loss": 0.8695,
-    "perplexity": 9.94,
+    "perplexity": 10.71,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 2,
       "coding_web_dev": 30,
       "identity_memory": 11,
       "image_vision_media": 5,
-      "general_dialogue": 25,
+      "general_dialogue": 26,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 5,
@@ -133,19 +134,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 29,
-      "hindi_devanagari": 25,
+      "hindi_devanagari": 26,
       "european_latin": 16,
       "indic_regional": 7,
       "cjk_japanese": 7
     },
     "loss_history": [
-      {
-        "step": 106,
-        "loss": 2.2616,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.15
-      },
       {
         "step": 107,
         "loss": 1.967,
@@ -313,32 +307,39 @@
         "cluster": "web_research_task",
         "language": "european_latin",
         "progress_pct": 28.71
+      },
+      {
+        "step": 131,
+        "loss": 2.371,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.29
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 151,
+    "current_samples": 152,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 349,
+        "remaining_samples": 348,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2849,
+        "remaining_samples": 2848,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9849,
+        "remaining_samples": 9848,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
