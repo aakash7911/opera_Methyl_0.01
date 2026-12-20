@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 13:58:49",
-  "total_samples": 207,
+  "updated_at": "2026-12-20 14:06:18",
+  "total_samples": 208,
   "total_clusters": 10,
-  "vocab_size": 8675,
+  "vocab_size": 8717,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -246,10 +246,10 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 8,
+      "samples": 9,
       "languages": {
         "european_latin": 5,
-        "english": 2,
+        "english": 3,
         "hinglish": 1
       },
       "top_tokens": [
@@ -266,8 +266,8 @@
         "karun",
         "mujhe"
       ],
-      "avg_quality": 0.967,
-      "updated_at": "2026-12-20 11:30:31"
+      "avg_quality": 0.971,
+      "updated_at": "2026-12-20 14:06:18"
     }
   },
   "dedup_hashes": [
@@ -477,6 +477,7 @@
     "f5836b55747781508581acd4",
     "da8b383dcd2003f09a1c2f4b",
     "a81de5211081da3b2c18adc6",
-    "4d87281e82fdd5f76d9fef95"
+    "4d87281e82fdd5f76d9fef95",
+    "939c17df3f93ce159d0d1ac6"
   ]
 }
