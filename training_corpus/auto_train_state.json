@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 60,
-  "samples_added": 104,
-  "ai_generated_questions": 43,
+  "cycles_completed": 61,
+  "samples_added": 105,
+  "ai_generated_questions": 44,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -50,24 +50,25 @@
     "Methyl, I took photos of my handmade stained-glass suncatchers on a sunny windowsill, but the glass looks too dark on the front side and the bright sky outside blows out the background. How can I light and edit them so the colors glow cleanly for my shop listing?",
     "Metil, tomé varias fotos de mis piezas de cerámica esmaltada a mano para mi catálogo digital, pero en las imágenes el vidriado se ve apagado y los colores reales no coinciden con lo que tengo en el taller. ¿Cómo puedo ajustar la luz, el encuadre y la edición para que se vean fieles y atractivas?",
     "Methyl, j'ai pris des photos de mes sacs cabas en lin brodés à la main pour ma boutique en ligne, mais la lumière naturelle varie d'une photo à l'autre et la texture du lin paraît un peu terne. Comment puis-je harmoniser l'éclairage et faire ressortir le relief de la broderie sans dénaturer les couleurs ?",
-    "সামনের মাসে আমার ফাইনাল পরীক্ষার প্রস্তুতির জন্য কীভাবে একটি কার্যকর রিভিশন রুটিন তৈরি করব এবং গুরুত্বপূর্ণ টপিকগুলো সহজে মনে রাখব?"
+    "সামনের মাসে আমার ফাইনাল পরীক্ষার প্রস্তুতির জন্য কীভাবে একটি কার্যকর রিভিশন রুটিন তৈরি করব এবং গুরুত্বপূর্ণ টপিকগুলো সহজে মনে রাখব?",
+    "मेथिल, पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेसाठी आणि सेमिस्टर एक्झामसाठी कमी वेळेत प्रभावी रिव्हिजन कशी करायची आणि मोठे धडे कसे लक्षात ठेवायचे?"
   ],
-  "last_run_at": "2026-12-20 03:30:02",
+  "last_run_at": "2026-12-20 03:36:56",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "সামনের মাসে আমার ফাইনাল পরীক্ষার প্রস্তুতির জন্য কীভাবে একটি কার্যকর রিভিশন রুটিন তৈরি করব এবং গুরুত্বপূর্ণ টপিকগুলো সহজে মনে রাখব?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेसाठी आणि सेमिस्टर एक्झामसाठी कमी वेळेत प्रभावी रिव्हिजन कशी करायची आणि मोठे धडे कसे लक्षात ठेवायचे?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 118,
+  "total_corpus_samples": 119,
   "total_clusters": 10,
-  "vocab_size": 4268,
+  "vocab_size": 4368,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 5,
     "coding_web_dev": 21,
     "identity_memory": 17,
     "image_vision_media": 5,
-    "general_dialogue": 17,
+    "general_dialogue": 18,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -76,10 +77,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 104,
+    "step": 105,
     "target_steps": 2000,
-    "progress_pct": 28.85,
-    "total_tokens_trained": 6762,
+    "progress_pct": 28.46,
+    "total_tokens_trained": 6833,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -89,16 +90,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1387,
+    "current_loss": 2.2062,
     "best_loss": 0.8695,
-    "perplexity": 8.49,
+    "perplexity": 9.08,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 21,
       "identity_memory": 8,
       "image_vision_media": 5,
-      "general_dialogue": 17,
+      "general_dialogue": 18,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -107,19 +108,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 26,
-      "hindi_devanagari": 17,
+      "hindi_devanagari": 18,
       "european_latin": 10,
       "indic_regional": 4,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 80,
-        "loss": 1.3661,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 32.85
-      },
       {
         "step": 81,
         "loss": 1.6128,
@@ -287,32 +281,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.85
+      },
+      {
+        "step": 105,
+        "loss": 2.2062,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.46
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 118,
+    "current_samples": 119,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 382,
+        "remaining_samples": 381,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2882,
+        "remaining_samples": 2881,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9882,
+        "remaining_samples": 9881,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
