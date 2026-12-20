@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 79,
-  "samples_added": 120,
-  "ai_generated_questions": 61,
+  "cycles_completed": 80,
+  "samples_added": 121,
+  "ai_generated_questions": 62,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -66,21 +66,22 @@
     "Methyl, necesito preparar un lote de 500 imágenes de productos para una tienda online: redimensionarlas manteniendo la relación de aspecto, centrarlas en un lienzo cuadrado blanco de 1080x1080 px y comprimirlas sin perder demasiada nitidez. ¿Cómo puedo hacerlo de forma automática y confiable con Python?",
     "Methyl, j'ai un dossier de 300 photos prises lors d'un événement et certaines sont floues, mal orientées ou trop sombres. Comment puis-je automatiser un premier tri et une préparation propre en Python avant de les envoyer sur notre galerie ?",
     "মেথিল, আমার ফোনে বা কম্পিউটারে জমা হওয়া কয়েকশো ছবি—বিশেষ করে ভ্রমণ ও প্রোডাক্টের ছবি—দ্রুত রিসাইজ, কম্প্রেস এবং তারিখ অনুযায়ী রিনেম করার জন্য সবচেয়ে ভালো উপায় কী? তুমি কি একটি কার্যকর Python স্ক্রিপ্ট ও ব্যবহারিক টিপস দিতে পারো?",
-    "मेथिल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी मी काढलेले शेकडो RAW आणि JPEG फोटो वेगवेगळ्या आकारांचे आणि खूप मोठ्या साइजचे आहेत. वेबसाइटवर लवकर लोड होतील असे हलके फोटो तयार करण्यासाठी, वॉटरमार्क जोडण्यासाठी आणि तारीख किंवा विषयानुसार फोल्डरमध्ये व्यवस्थित लावण्यासाठी मी काय प्रक्रिया वापरू?"
+    "मेथिल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी मी काढलेले शेकडो RAW आणि JPEG फोटो वेगवेगळ्या आकारांचे आणि खूप मोठ्या साइजचे आहेत. वेबसाइटवर लवकर लोड होतील असे हलके फोटो तयार करण्यासाठी, वॉटरमार्क जोडण्यासाठी आणि तारीख किंवा विषयानुसार फोल्डरमध्ये व्यवस्थित लावण्यासाठी मी काय प्रक्रिया वापरू?",
+    "மெத்தில், ஒரு சிறு வணிகத்திற்காக எடுத்த தயாரிப்புப் புகைப்படங்களின் பின்னணியை ஒரே சீராக வெள்ளையாக்கவும், அளவை மாற்றவும், வாட்டர்மார்க் சேர்க்கவும் உதவும் ஒரு முழுமையான Python ஸ்கிரிப்ட் எழுத முடியுமா?"
   ],
-  "last_run_at": "2026-12-20 05:50:34",
+  "last_run_at": "2026-12-20 05:57:54",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी मी काढलेले शेकडो RAW आणि JPEG फोटो वेगवेगळ्या आकारांचे आणि खूप मोठ्या साइजचे आहेत. वेबसाइटवर लवकर लोड होतील असे हलके फोटो तयार करण्यासाठी, वॉटरमार्क जोडण्यासाठी आणि तारीख किंवा विषयानुसार फोल्डरमध्ये व्यवस्थित लावण्यासाठी मी काय प्रक्रिया वापरू?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், ஒரு சிறு வணிகத்திற்காக எடுத்த தயாரிப்புப் புகைப்படங்களின் பின்னணியை ஒரே சீராக வெள்ளையாக்கவும், அளவை மாற்றவும், வாட்டர்மார்க் சேர்க்கவும் உதவும் ஒரு முழுமையான Python ஸ்கிரிப்ட் எழுத முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 134,
+  "total_corpus_samples": 135,
   "total_clusters": 10,
-  "vocab_size": 5221,
+  "vocab_size": 5308,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
-    "coding_web_dev": 28,
+    "coding_web_dev": 29,
     "identity_memory": 18,
     "image_vision_media": 5,
     "general_dialogue": 22,
@@ -92,10 +93,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 120,
+    "step": 121,
     "target_steps": 2000,
-    "progress_pct": 28.74,
-    "total_tokens_trained": 7898,
+    "progress_pct": 28.45,
+    "total_tokens_trained": 7969,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -105,13 +106,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2405,
+    "current_loss": 2.2917,
     "best_loss": 0.8695,
-    "perplexity": 9.4,
+    "perplexity": 9.89,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 28,
+      "coding_web_dev": 29,
       "identity_memory": 9,
       "image_vision_media": 5,
       "general_dialogue": 22,
@@ -125,17 +126,10 @@
       "english": 28,
       "hindi_devanagari": 23,
       "european_latin": 13,
-      "indic_regional": 6,
+      "indic_regional": 7,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 96,
-        "loss": 2.0025,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.43
-      },
       {
         "step": 97,
         "loss": 2.1943,
@@ -303,32 +297,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.74
+      },
+      {
+        "step": 121,
+        "loss": 2.2917,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 28.45
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 134,
+    "current_samples": 135,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 366,
+        "remaining_samples": 365,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2866,
+        "remaining_samples": 2865,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9866,
+        "remaining_samples": 9865,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
