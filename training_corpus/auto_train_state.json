@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 172,
-  "samples_added": 194,
-  "ai_generated_questions": 136,
+  "cycles_completed": 173,
+  "samples_added": 195,
+  "ai_generated_questions": 137,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -140,24 +140,25 @@
     "मेथिल, मी संध्याकाळी दिवाळीच्या दिव्यांचे आणि फटाक्यांचे अनेक फोटो काढले आहेत, पण त्यांमध्ये खूप नॉइज आणि मोशन ब्लर आला आहे. हे फोटो स्वच्छ आणि स्पष्ट करण्यासाठी मी कोणती पायरी-दर-पायरी एडिटिंग आणि कॅमेरा सेटिंग्ज वापरू?",
     "மெத்தில், நான் மாலையில் மழை பெய்யும் சாலையில் தெருவிளக்குகளின் பிரதிபலிப்புகளை நிறைய புகைப்படங்கள் எடுத்திருக்கிறேன். அதில் சில மங்கலாகவும், வெளிச்சம் அதிகமாகவும் வந்திருக்கின்றன; அவற்றைச் சரிசெய்து சிறந்த படங்களாக மாற்ற எனக்கு உதவ முடியுமா?",
     "メチル、さっきレトロな喫茶店でクリームソーダとナポリタンの写真を撮ったんだけど、フィルムカメラっぽい温かみのある色合いに補正するには、どの調整項目をどういじるのがいい？",
-    "Methyl, maine subah golden hour mein beach par apne dog ke kaafi action shots liye hain, par jab jump kar raha tha toh motion blur ki wajah se thode soft aa gaye. Inhe sharp aur vibrant kaise edit karun bina natural look khoye?"
+    "Methyl, maine subah golden hour mein beach par apne dog ke kaafi action shots liye hain, par jab jump kar raha tha toh motion blur ki wajah se thode soft aa gaye. Inhe sharp aur vibrant kaise edit karun bina natural look khoye?",
+    "मेथिल, मैंने दोपहर में तेज़ धूप के नीचे छत पर अपने पौधों और बगीचे की कुछ फ़ोटो ली हैं, लेकिन धूप बहुत कड़ी होने की वजह से छाया बहुत गहरी आ रही है और रंग थोड़े फीके लग रहे हैं। इन्हें नेचुरल और संतुलित दिखाने के लिए मुझे क्या करना चाहिए?"
   ],
-  "last_run_at": "2026-12-20 16:05:15",
+  "last_run_at": "2026-12-20 16:14:10",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, maine subah golden hour mein beach par apne dog ke kaafi action shots liye hain, par jab jump kar raha tha toh motion blur ki wajah se thode soft aa gaye. Inhe sharp aur vibrant kaise edit karun bina natural look khoye?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मैंने दोपहर में तेज़ धूप के नीचे छत पर अपने पौधों और बगीचे की कुछ फ़ोटो ली हैं, लेकिन धूप बहुत कड़ी होने की वजह से छाया बहुत गहरी आ रही है और रंग थोड़े फीके लग रहे हैं। इन्हें नेचुरल और संतुलित दिखाने के लिए मुझे क्या करना चाहिए?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 223,
+  "total_corpus_samples": 224,
   "total_clusters": 10,
-  "vocab_size": 9533,
+  "vocab_size": 9584,
   "cluster_counts": {
     "greeting_casual": 36,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 38,
     "image_vision_media": 9,
-    "general_dialogue": 56,
+    "general_dialogue": 57,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -166,10 +167,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 194,
+    "step": 195,
     "target_steps": 2000,
-    "progress_pct": 28.63,
-    "total_tokens_trained": 13152,
+    "progress_pct": 29.52,
+    "total_tokens_trained": 13223,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -179,16 +180,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6467,
+    "current_loss": 2.5085,
     "best_loss": 0.8695,
-    "perplexity": 14.11,
+    "perplexity": 12.29,
     "clusters_trained": {
       "greeting_casual": 36,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 22,
       "image_vision_media": 5,
-      "general_dialogue": 56,
+      "general_dialogue": 57,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -197,19 +198,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 36,
-      "hindi_devanagari": 49,
+      "hindi_devanagari": 50,
       "european_latin": 28,
       "indic_regional": 15,
       "cjk_japanese": 15
     },
     "loss_history": [
-      {
-        "step": 170,
-        "loss": 2.6954,
-        "cluster": "study_exam_qa",
-        "language": "english",
-        "progress_pct": 27.55
-      },
       {
         "step": 171,
         "loss": 2.6002,
@@ -377,32 +371,39 @@
         "cluster": "greeting_casual",
         "language": "hinglish",
         "progress_pct": 28.63
+      },
+      {
+        "step": 195,
+        "loss": 2.5085,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.52
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 223,
+    "current_samples": 224,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 277,
+        "remaining_samples": 276,
         "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2777,
+        "remaining_samples": 2776,
         "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9777,
+        "remaining_samples": 9776,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
