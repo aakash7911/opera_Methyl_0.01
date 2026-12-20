@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 133,
-  "samples_added": 163,
-  "ai_generated_questions": 105,
+  "cycles_completed": 134,
+  "samples_added": 164,
+  "ai_generated_questions": 106,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -109,36 +109,37 @@
     "Hey Methyl, I'm launching a small specialty coffee roastery in Seattle and need web research on wholesale green bean importers, commercial sample roaster options, and how local cafes in the Pacific Northwest market seasonal single-origin drops. Where should I start?",
     "Salut Methyl, j'ai besoin d'une application complète, détaillée et exécutable en Python avec FastAPI et SQLite pour gérer des tâches asynchrones avec priorité et suivi d'état. Organise le projet en plusieurs fichiers en utilisant `FILE: chemin` suivi de blocs de code complets, avec un script de lancement rapide et des tests.",
     "মেথিল, আমি একটি ছোট বাংলা বই ও স্টেশনারি দোকানের জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python ইনভেন্টরি ও বিলিং সিস্টেম চাই, যেখানে SQLite ডাটাবেস থাকবে, স্টক আপডেট হবে, রসিদ তৈরি হবে এবং ইউনিট টেস্ট থাকবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) পুরো কোড লিখে দাও।",
-    "मेथिल, मला एका छोट्या मराठी बुक कॅफे आणि वाचनालयासाठी (Marathi Book Cafe & Reading Room) साधा पण पूर्ण चालणारा वेब अ‍ॅप्लिकेशन तयार करून दे. त्यामध्ये पुस्तकांची यादी, सदस्यत्वाची नोंदणी आणि टेबल/सीट बुकिंगची सोय असावी. संपूर्ण, तपशीलवार आणि चालणारा कोड अनेक फाइल्समध्ये (`FILE: path` आणि कोड ब्लॉक्ससह) दे."
+    "मेथिल, मला एका छोट्या मराठी बुक कॅफे आणि वाचनालयासाठी (Marathi Book Cafe & Reading Room) साधा पण पूर्ण चालणारा वेब अ‍ॅप्लिकेशन तयार करून दे. त्यामध्ये पुस्तकांची यादी, सदस्यत्वाची नोंदणी आणि टेबल/सीट बुकिंगची सोय असावी. संपूर्ण, तपशीलवार आणि चालणारा कोड अनेक फाइल्समध्ये (`FILE: path` आणि कोड ब्लॉक्ससह) दे.",
+    "மெத்தில், நான் சென்னையில் ஒரு சிறிய உள்ளூர் பால் மற்றும் மளிகை டெலிவரி சேவையைத் தொடங்குகிறேன். தினசரி வாடிக்கையாளர் ஆர்டர்கள், டெலிவரி பாய் ஒதுக்கீடு மற்றும் மாதக் கணக்கு பில்லிங்கை நிர்வகிக்க Python மற்றும் FastAPI பயன்படுத்தி முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) வலை சேவை (backend) குறியீட்டை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் ஒவ்வொரு கோப்பையும் தெளிவாகக் காட்டுங்கள்."
   ],
-  "last_run_at": "2026-12-20 11:59:28",
+  "last_run_at": "2026-12-20 12:05:26",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला एका छोट्या मराठी बुक कॅफे आणि वाचनालयासाठी (Marathi Book Cafe & Reading Room) साधा पण पूर्ण चालणारा वेब अ‍ॅप्लिकेशन तयार करून दे. त्यामध्ये पुस्तकांची यादी, सदस्यत्वाची नोंदणी आणि टेबल/सीट बुकिंगची सोय असावी. संपूर्ण, तपशीलवार आणि चालणारा कोड अनेक फाइल्समध्ये (`FILE: path` आणि कोड ब्लॉक्ससह) दे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் சென்னையில் ஒரு சிறிய உள்ளூர் பால் மற்றும் மளிகை டெலிவரி சேவையைத் தொடங்குகிறேன். தினசரி வாடிக்கையாளர் ஆர்டர்கள், டெலிவரி பாய் ஒதுக்கீடு மற்றும் மாதக் கணக்கு பில்லிங்கை நிர்வகிக்க Python மற்றும் FastAPI பயன்படுத்தி முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) வலை சேவை (backend) குறியீட்டை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் ஒவ்வொரு கோப்பையும் தெளிவாகக் காட்டுங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 184,
+  "total_corpus_samples": 186,
   "total_clusters": 10,
-  "vocab_size": 7879,
+  "vocab_size": 7901,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 8,
     "coding_web_dev": 36,
-    "identity_memory": 24,
+    "identity_memory": 25,
     "image_vision_media": 9,
     "general_dialogue": 40,
     "phone_automation": 9,
     "study_exam_qa": 8,
-    "detailed_code_gen": 8,
+    "detailed_code_gen": 9,
     "web_research_task": 8
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 163,
+    "step": 164,
     "target_steps": 2000,
-    "progress_pct": 29.37,
-    "total_tokens_trained": 10951,
+    "progress_pct": 29.46,
+    "total_tokens_trained": 11022,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -148,9 +149,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3648,
+    "current_loss": 2.3544,
     "best_loss": 0.8695,
-    "perplexity": 10.64,
+    "perplexity": 10.53,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
@@ -160,7 +161,7 @@
       "general_dialogue": 40,
       "phone_automation": 9,
       "study_exam_qa": 7,
-      "detailed_code_gen": 6,
+      "detailed_code_gen": 7,
       "web_research_task": 8
     },
     "languages_trained": {
@@ -168,17 +169,10 @@
       "english": 33,
       "hindi_devanagari": 39,
       "european_latin": 22,
-      "indic_regional": 10,
+      "indic_regional": 11,
       "cjk_japanese": 11
     },
     "loss_history": [
-      {
-        "step": 139,
-        "loss": 2.4916,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.8
-      },
       {
         "step": 140,
         "loss": 2.3324,
@@ -346,32 +340,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.37
+      },
+      {
+        "step": 164,
+        "loss": 2.3544,
+        "cluster": "detailed_code_gen",
+        "language": "indic_regional",
+        "progress_pct": 29.46
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 184,
+    "current_samples": 186,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 316,
-        "estimated_days_left": 1.8,
+        "remaining_samples": 314,
+        "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2816,
+        "remaining_samples": 2814,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9816,
+        "remaining_samples": 9814,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
