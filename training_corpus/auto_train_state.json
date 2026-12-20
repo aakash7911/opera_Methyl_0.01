@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 177,
-  "samples_added": 198,
-  "ai_generated_questions": 140,
+  "cycles_completed": 178,
+  "samples_added": 199,
+  "ai_generated_questions": 141,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -144,24 +144,25 @@
     "मेथिल, मैंने दोपहर में तेज़ धूप के नीचे छत पर अपने पौधों और बगीचे की कुछ फ़ोटो ली हैं, लेकिन धूप बहुत कड़ी होने की वजह से छाया बहुत गहरी आ रही है और रंग थोड़े फीके लग रहे हैं। इन्हें नेचुरल और संतुलित दिखाने के लिए मुझे क्या करना चाहिए?",
     "Methyl, I took a bunch of photos of vintage cars at an outdoor car show in overcast light and they look a bit flat and lifeless. How can I edit them to bring out the chrome and curves without making them look fake?",
     "Methyl, j'ai pris plein de photos d'un marché de Noël en fin d'après-midi avec des guirlandes lumineuses et de la fumée de vin chaud, mais beaucoup d'images sont floues ou trop bruitées. Comment je peux les rattraper et leur donner un rendu net et chaleureux ?",
-    "মেথিল, আমি রাতে কনসার্ট বা লাইভ মিউজিক শো-তে ফোনে ছবি তুললে আলো আর নড়াচড়ার কারণে ছবিগুলো খুব ঘোলা আর নয়েজি আসে—ক্যামেরা সেটিংস আর এডিটিংয়ে কী কী করলে ছবিগুলো আরও শার্প আর পরিষ্কার আসবে?"
+    "মেথিল, আমি রাতে কনসার্ট বা লাইভ মিউজিক শো-তে ফোনে ছবি তুললে আলো আর নড়াচড়ার কারণে ছবিগুলো খুব ঘোলা আর নয়েজি আসে—ক্যামেরা সেটিংস আর এডিটিংয়ে কী কী করলে ছবিগুলো আরও শার্প আর পরিষ্কার আসবে?",
+    "मेथिल, मी संध्याकाळी पाऊस पडत असताना खिडकीतून रस्त्याचे आणि दिव्यांचे काही फोटो काढले आहेत, पण त्यामध्ये खूप जास्त गोंगाट (noise) आणि अस्पष्टता आली आहे. कमी प्रकाशात आणि पावसाळी वातावरणात फोनच्या कॅमेऱ्याने अधिक स्वच्छ आणि सुंदर फोटो कसे काढता येतील, आणि हे फोटो एडिट करण्यासाठी कोणते पर्याय योग्य ठरतील?"
   ],
-  "last_run_at": "2026-12-20 16:44:21",
+  "last_run_at": "2026-12-20 16:51:40",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি রাতে কনসার্ট বা লাইভ মিউজিক শো-তে ফোনে ছবি তুললে আলো আর নড়াচড়ার কারণে ছবিগুলো খুব ঘোলা আর নয়েজি আসে—ক্যামেরা সেটিংস আর এডিটিংয়ে কী কী করলে ছবিগুলো আরও শার্প আর পরিষ্কার আসবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी संध्याकाळी पाऊस पडत असताना खिडकीतून रस्त्याचे आणि दिव्यांचे काही फोटो काढले आहेत, पण त्यामध्ये खूप जास्त गोंगाट (noise) आणि अस्पष्टता आली आहे. कमी प्रकाशात आणि पावसाळी वातावरणात फोनच्या कॅमेऱ्याने अधिक स्वच्छ आणि सुंदर फोटो कसे काढता येतील, आणि हे फोटो एडिट करण्यासाठी कोणते पर्याय योग्य ठरतील?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 227,
+  "total_corpus_samples": 228,
   "total_clusters": 10,
-  "vocab_size": 9754,
+  "vocab_size": 9806,
   "cluster_counts": {
     "greeting_casual": 36,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 40,
     "image_vision_media": 9,
-    "general_dialogue": 58,
+    "general_dialogue": 59,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -170,10 +171,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 198,
+    "step": 199,
     "target_steps": 2000,
-    "progress_pct": 29.22,
-    "total_tokens_trained": 13436,
+    "progress_pct": 29.71,
+    "total_tokens_trained": 13507,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -183,16 +184,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5723,
+    "current_loss": 2.4979,
     "best_loss": 0.8695,
-    "perplexity": 13.1,
+    "perplexity": 12.16,
     "clusters_trained": {
       "greeting_casual": 36,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 24,
       "image_vision_media": 5,
-      "general_dialogue": 58,
+      "general_dialogue": 59,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -201,19 +202,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 37,
-      "hindi_devanagari": 51,
+      "hindi_devanagari": 52,
       "european_latin": 29,
       "indic_regional": 15,
       "cjk_japanese": 15
     },
     "loss_history": [
-      {
-        "step": 174,
-        "loss": 2.3814,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.62
-      },
       {
         "step": 175,
         "loss": 2.3333,
@@ -381,32 +375,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.22
+      },
+      {
+        "step": 199,
+        "loss": 2.4979,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 227,
+    "current_samples": 228,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 273,
+        "remaining_samples": 272,
         "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2773,
+        "remaining_samples": 2772,
         "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9773,
+        "remaining_samples": 9772,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
