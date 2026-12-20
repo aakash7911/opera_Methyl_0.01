@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 01:24:14",
-  "total_samples": 98,
+  "updated_at": "2026-12-20 01:25:39",
+  "total_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3072,
+  "vocab_size": 799,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,10 +86,10 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 12,
+      "samples": 13,
       "languages": {
         "hinglish": 5,
-        "hindi_devanagari": 5,
+        "hindi_devanagari": 6,
         "bengali": 1,
         "english": 1
       },
@@ -102,13 +102,13 @@
         "methyl",
         "raj",
         "you",
-        "code",
         "helpful",
-        "hindi",
-        "1"
+        "1",
+        "avoid",
+        "code"
       ],
-      "avg_quality": 0.961,
-      "updated_at": "2026-12-20 01:21:25"
+      "avg_quality": 0.96,
+      "updated_at": "2026-12-20 01:25:39"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -359,6 +359,7 @@
     "f13a6f2455529326b7038234",
     "d417ecd6dc6a5bf1da1ee66d",
     "56665f59d010305419c68662",
-    "23990df16a30de0d98a6902c"
+    "23990df16a30de0d98a6902c",
+    "9665cb8004a91a93e873aa93"
   ]
 }
