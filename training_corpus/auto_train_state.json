@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 81,
-  "samples_added": 122,
-  "ai_generated_questions": 63,
+  "cycles_completed": 82,
+  "samples_added": 123,
+  "ai_generated_questions": 64,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -68,22 +68,23 @@
     "মেথিল, আমার ফোনে বা কম্পিউটারে জমা হওয়া কয়েকশো ছবি—বিশেষ করে ভ্রমণ ও প্রোডাক্টের ছবি—দ্রুত রিসাইজ, কম্প্রেস এবং তারিখ অনুযায়ী রিনেম করার জন্য সবচেয়ে ভালো উপায় কী? তুমি কি একটি কার্যকর Python স্ক্রিপ্ট ও ব্যবহারিক টিপস দিতে পারো?",
     "मेथिल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी मी काढलेले शेकडो RAW आणि JPEG फोटो वेगवेगळ्या आकारांचे आणि खूप मोठ्या साइजचे आहेत. वेबसाइटवर लवकर लोड होतील असे हलके फोटो तयार करण्यासाठी, वॉटरमार्क जोडण्यासाठी आणि तारीख किंवा विषयानुसार फोल्डरमध्ये व्यवस्थित लावण्यासाठी मी काय प्रक्रिया वापरू?",
     "மெத்தில், ஒரு சிறு வணிகத்திற்காக எடுத்த தயாரிப்புப் புகைப்படங்களின் பின்னணியை ஒரே சீராக வெள்ளையாக்கவும், அளவை மாற்றவும், வாட்டர்மார்க் சேர்க்கவும் உதவும் ஒரு முழுமையான Python ஸ்கிரிப்ட் எழுத முடியுமா?",
-    "メチル、旅行中にスマートフォンで撮影したRAW写真や高解像度JPEGの整理と現像ワークフローを効率化したいです。フォルダ分け、重複削除、カラーグレーディング、SNS向けの書き出しまでを自動化するPythonスクリプトと、撮影時に気をつけるべき構図や光のコツを教えてもらえますか？"
+    "メチル、旅行中にスマートフォンで撮影したRAW写真や高解像度JPEGの整理と現像ワークフローを効率化したいです。フォルダ分け、重複削除、カラーグレーディング、SNS向けの書き出しまでを自動化するPythonスクリプトと、撮影時に気をつけるべき構図や光のコツを教えてもらえますか？",
+    "Methyl, mujhe apne Instagram reels aur YouTube shorts ke liye ek consistent color grading aur thumbnail style banana hai, aur mere paas purani kaafi clips aur photos padi hain. Kaise shuru karun ki workflow fast aur clean rahe?"
   ],
-  "last_run_at": "2026-12-20 06:05:11",
+  "last_run_at": "2026-12-20 06:08:55",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、旅行中にスマートフォンで撮影したRAW写真や高解像度JPEGの整理と現像ワークフローを効率化したいです。フォルダ分け、重複削除、カラーグレーディング、SNS向けの書き出しまでを自動化するPythonスクリプトと、撮影時に気をつけるべき構図や光のコツを教えてもらえますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe apne Instagram reels aur YouTube shorts ke liye ek consistent color grading aur thumbnail style banana hai, aur mere paas purani kaafi clips aur photos padi hain. Kaise shuru karun ki workflow fast aur clean rahe?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 136,
+  "total_corpus_samples": 138,
   "total_clusters": 10,
-  "vocab_size": 5349,
+  "vocab_size": 5392,
   "cluster_counts": {
-    "greeting_casual": 32,
+    "greeting_casual": 33,
     "multilingual_all": 5,
     "coding_web_dev": 30,
-    "identity_memory": 18,
+    "identity_memory": 19,
     "image_vision_media": 5,
     "general_dialogue": 22,
     "phone_automation": 8,
@@ -94,10 +95,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 122,
+    "step": 123,
     "target_steps": 2000,
-    "progress_pct": 29.31,
-    "total_tokens_trained": 8040,
+    "progress_pct": 28.06,
+    "total_tokens_trained": 8111,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -107,11 +108,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1583,
+    "current_loss": 2.3657,
     "best_loss": 0.8695,
-    "perplexity": 8.66,
+    "perplexity": 10.65,
     "clusters_trained": {
-      "greeting_casual": 32,
+      "greeting_casual": 33,
       "multilingual_all": 2,
       "coding_web_dev": 30,
       "identity_memory": 9,
@@ -123,7 +124,7 @@
       "web_research_task": 5
     },
     "languages_trained": {
-      "hinglish": 45,
+      "hinglish": 46,
       "english": 28,
       "hindi_devanagari": 23,
       "european_latin": 13,
@@ -131,13 +132,6 @@
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 98,
-        "loss": 1.8391,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.51
-      },
       {
         "step": 99,
         "loss": 2.2185,
@@ -305,32 +299,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 29.31
+      },
+      {
+        "step": 123,
+        "loss": 2.3657,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 28.06
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 136,
+    "current_samples": 138,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 364,
+        "remaining_samples": 362,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2864,
+        "remaining_samples": 2862,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9864,
+        "remaining_samples": 9862,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
