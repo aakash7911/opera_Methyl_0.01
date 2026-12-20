@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 211,
-  "samples_added": 223,
-  "ai_generated_questions": 165,
+  "cycles_completed": 212,
+  "samples_added": 224,
+  "ai_generated_questions": 166,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -169,22 +169,23 @@
     "Methyl, ghar ke andar din ki halki roshni mein portraits khinchte waqt skin tones natural rakhne aur chehre par harsh shadows se bachne ke liye kya settings aur framing use karni chahiye?",
     "मेथिल, मैंने चलती हुई ट्रेन की खिड़की से बाहर के नज़ारों के वीडियो और फ़ोटो लिए हैं, लेकिन ज़्यादातर क्लिप्स में खिड़की के शीशे पर चमक और बाहर की चीज़ों में बहुत ज़्यादा मोशन ब्लर आ रहा है। इन्हें बेहतर बनाने और एडिट करने के क्या तरीके हैं?",
     "Methyl, how can I capture sharp, natural-looking food photos at a dim restaurant using just my smartphone camera without harsh flash?",
-    "Methyl, ¿cómo puedo tomar fotos nítidas de mascotas en movimiento en interiores con el móvil sin que salgan movidas?"
+    "Methyl, ¿cómo puedo tomar fotos nítidas de mascotas en movimiento en interiores con el móvil sin que salgan movidas?",
+    "Methyl, comment puis-je prendre des photos nettes d'un feu d'artifice avec mon smartphone sans qu'il y ait trop de flou ou de lumière brûlée ?"
   ],
-  "last_run_at": "2026-12-20 20:03:10",
+  "last_run_at": "2026-12-20 20:10:22",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, ¿cómo puedo tomar fotos nítidas de mascotas en movimiento en interiores con el móvil sin que salgan movidas?",
+  "last_language": "French",
+  "last_prompt": "Methyl, comment puis-je prendre des photos nettes d'un feu d'artifice avec mon smartphone sans qu'il y ait trop de flou ou de lumière brûlée ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 257,
+  "total_corpus_samples": 258,
   "total_clusters": 10,
-  "vocab_size": 10760,
+  "vocab_size": 10795,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 53,
+    "identity_memory": 54,
     "image_vision_media": 9,
     "general_dialogue": 72,
     "phone_automation": 11,
@@ -195,10 +196,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 223,
+    "step": 224,
     "target_steps": 2000,
-    "progress_pct": 29.24,
-    "total_tokens_trained": 15211,
+    "progress_pct": 29.58,
+    "total_tokens_trained": 15282,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -208,14 +209,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6991,
+    "current_loss": 2.6502,
     "best_loss": 0.8695,
-    "perplexity": 14.87,
+    "perplexity": 14.16,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
-      "identity_memory": 32,
+      "identity_memory": 33,
       "image_vision_media": 5,
       "general_dialogue": 72,
       "phone_automation": 11,
@@ -227,18 +228,11 @@
       "hinglish": 54,
       "english": 39,
       "hindi_devanagari": 58,
-      "european_latin": 35,
+      "european_latin": 36,
       "indic_regional": 18,
       "cjk_japanese": 19
     },
     "loss_history": [
-      {
-        "step": 199,
-        "loss": 2.4979,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.71
-      },
       {
         "step": 200,
         "loss": 2.2794,
@@ -406,32 +400,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.24
+      },
+      {
+        "step": 224,
+        "loss": 2.6502,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.58
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 257,
+    "current_samples": 258,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 243,
-        "estimated_days_left": 1.4,
+        "remaining_samples": 242,
+        "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2743,
+        "remaining_samples": 2742,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9743,
+        "remaining_samples": 9742,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
