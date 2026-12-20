@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 123,
-  "samples_added": 155,
-  "ai_generated_questions": 96,
+  "cycles_completed": 124,
+  "samples_added": 156,
+  "ai_generated_questions": 97,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -101,24 +101,25 @@
     "Hey Methyl, I'm prepping for my organic chemistry exam next week and keep getting tripped up on SN1 versus SN2 reactions. Can you break down the core differences clearly and give me a quick way to decide which pathway wins in a given problem?",
     "Methyl, necesito investigar tendencias de envases sostenibles y alternativas de plástico compostable para mi pequeña marca de cosméticos artesanales. ¿Cómo me recomiendas estructurar la búsqueda en la web para obtener fuentes confiables, comparativas reales y normativas aplicables?",
     "Salut Methyl, je dois préparer un dossier de recherche web sur les outils open-source d'automatisation de navigateur (comme Playwright ou Puppeteer) pour surveiller des prix sur des sites e-commerce. Peux-tu m'aider à comparer les options et à structurer ma veille ?",
-    "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগের ব্র্যান্ড শুরু করতে চাই। দেশের ভেতরে এবং বিদেশে ছড়ানোর জন্য কোন ই-কমার্স প্ল্যাটফর্ম, পেমেন্ট গেটওয়ে এবং কুরিয়ার পার্টনারগুলো সবচেয়ে ভালো হবে, সেটার ওপর একটা বিস্তারিত ওয়েব রিসার্চ করে দেবে?"
+    "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগের ব্র্যান্ড শুরু করতে চাই। দেশের ভেতরে এবং বিদেশে ছড়ানোর জন্য কোন ই-কমার্স প্ল্যাটফর্ম, পেমেন্ট গেটওয়ে এবং কুরিয়ার পার্টনারগুলো সবচেয়ে ভালো হবে, সেটার ওপর একটা বিস্তারিত ওয়েব রিসার্চ করে দেবে?",
+    "मेथिल, मला पुण्यातून परदेशात (विशेषतः युरोप आणि मध्य पूर्वेत) ताज्या द्राक्षांची निर्यात करण्यासाठी कोणते परवाने, प्रमाणपत्रे आणि गुणवत्ता निकष लागतात याबद्दल सविस्तर वेब रिसर्च करून माहिती देशील का?"
   ],
-  "last_run_at": "2026-12-20 10:44:35",
+  "last_run_at": "2026-12-20 10:53:08",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগের ব্র্যান্ড শুরু করতে চাই। দেশের ভেতরে এবং বিদেশে ছড়ানোর জন্য কোন ই-কমার্স প্ল্যাটফর্ম, পেমেন্ট গেটওয়ে এবং কুরিয়ার পার্টনারগুলো সবচেয়ে ভালো হবে, সেটার ওপর একটা বিস্তারিত ওয়েব রিসার্চ করে দেবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला पुण्यातून परदेशात (विशेषतः युरोप आणि मध्य पूर्वेत) ताज्या द्राक्षांची निर्यात करण्यासाठी कोणते परवाने, प्रमाणपत्रे आणि गुणवत्ता निकष लागतात याबद्दल सविस्तर वेब रिसर्च करून माहिती देशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 176,
+  "total_corpus_samples": 177,
   "total_clusters": 10,
-  "vocab_size": 7508,
+  "vocab_size": 7607,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 8,
     "coding_web_dev": 33,
     "identity_memory": 24,
     "image_vision_media": 9,
-    "general_dialogue": 37,
+    "general_dialogue": 38,
     "phone_automation": 9,
     "study_exam_qa": 8,
     "detailed_code_gen": 8,
@@ -127,10 +128,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 155,
+    "step": 156,
     "target_steps": 2000,
-    "progress_pct": 28.33,
-    "total_tokens_trained": 10383,
+    "progress_pct": 28.6,
+    "total_tokens_trained": 10454,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -140,16 +141,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4899,
+    "current_loss": 2.451,
     "best_loss": 0.8695,
-    "perplexity": 12.06,
+    "perplexity": 11.6,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 4,
       "coding_web_dev": 33,
       "identity_memory": 14,
       "image_vision_media": 5,
-      "general_dialogue": 37,
+      "general_dialogue": 38,
       "phone_automation": 9,
       "study_exam_qa": 7,
       "detailed_code_gen": 6,
@@ -158,19 +159,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 32,
-      "hindi_devanagari": 34,
+      "hindi_devanagari": 35,
       "european_latin": 21,
       "indic_regional": 10,
       "cjk_japanese": 10
     },
     "loss_history": [
-      {
-        "step": 131,
-        "loss": 2.371,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.29
-      },
       {
         "step": 132,
         "loss": 2.3119,
@@ -338,32 +332,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.33
+      },
+      {
+        "step": 156,
+        "loss": 2.451,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.6
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 176,
+    "current_samples": 177,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 324,
+        "remaining_samples": 323,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2824,
+        "remaining_samples": 2823,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9824,
+        "remaining_samples": 9823,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
