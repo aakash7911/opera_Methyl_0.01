@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 15:19:33",
-  "total_samples": 218,
+  "updated_at": "2026-12-20 15:26:34",
+  "total_samples": 219,
   "total_clusters": 10,
-  "vocab_size": 9279,
+  "vocab_size": 9330,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -88,13 +88,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 37,
+      "samples": 38,
       "languages": {
         "hinglish": 8,
         "hindi_devanagari": 12,
         "bengali": 1,
         "english": 3,
-        "european_latin": 13
+        "european_latin": 14
       },
       "top_tokens": [
         "de",
@@ -104,14 +104,14 @@
         "des",
         "el",
         "kiya",
+        "photos",
         "con",
         "mes",
         "name",
-        "photos",
         "000"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-20 15:19:33"
+      "avg_quality": 0.973,
+      "updated_at": "2026-12-20 15:26:34"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -488,6 +488,7 @@
     "d5613394aa9c2a582785465d",
     "e76e0e936e778719926e5072",
     "29c7244875726a617ffd36e9",
-    "71733d3aa0be6cc1c4aab0b4"
+    "71733d3aa0be6cc1c4aab0b4",
+    "2f74eeef64b058e65146c49e"
   ]
 }
