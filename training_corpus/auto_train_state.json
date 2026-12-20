@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 232,
-  "samples_added": 239,
-  "ai_generated_questions": 181,
+  "cycles_completed": 233,
+  "samples_added": 240,
+  "ai_generated_questions": 182,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -185,24 +185,25 @@
     "Methyl, necesito investigar el mercado de SaaS B2B en América Latina para un informe de expansión: ¿qué fuentes, métricas y pasos me recomiendas para recopilar datos confiables y estructurar la investigación en la web?",
     "Methyl, je veux comparer les principales plateformes d'hébergement cloud en Europe pour une application web qui doit respecter le RGPD. Comment structurer une recherche fiable sur le web et quels critères vérifier en priorité ?",
     "মেথিল, আমি একটি ছোট ই-কমার্স স্টোর শুরু করতে চাই যেখানে হস্তশিল্পের মাটির ও বাঁশের তৈরি ঘর সাজানোর জিনিস বিক্রি করব। ওয়েব রিসার্চ করে আমাকে বোঝাও যে কীভাবে আমি টার্গেট অডিয়েন্স, প্রতিযোগী এবং চাহিদা যাচাই করব?",
-    "मेथिल, मला घरबसल्या फ्रीलान्स वेब डेव्हलपमेंट आणि UI/UX डिझाइन शिकायचे आहे. यासाठी मोफत आणि दर्जेदार ऑनलाइन संसाधने, प्रोजेक्ट कल्पना आणि क्लायंट शोधण्यासाठी कोणती वेबसाइट्स किंवा प्लॅटफॉर्म्स उत्तम ठरतील, याचा सविस्तर वेब रिसर्च करून मला मार्गदर्शक आराखडा देशील का?"
+    "मेथिल, मला घरबसल्या फ्रीलान्स वेब डेव्हलपमेंट आणि UI/UX डिझाइन शिकायचे आहे. यासाठी मोफत आणि दर्जेदार ऑनलाइन संसाधने, प्रोजेक्ट कल्पना आणि क्लायंट शोधण्यासाठी कोणती वेबसाइट्स किंवा प्लॅटफॉर्म्स उत्तम ठरतील, याचा सविस्तर वेब रिसर्च करून मला मार्गदर्शक आराखडा देशील का?",
+    "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்க நினைக்கிறேன். பிரபலமான பிரின்ட்-ஆன்-டிமாண்ட் (Print-on-Demand) தளங்கள் மற்றும் ஈ-காமர்ஸ் தளங்களை ஒப்பிட்டு, தொடக்கத்தில் செலவைக் குறைவாக வைத்து எப்படி ஆரம்பிப்பது என்று விரிவாக ஆராய்ந்து சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-20 22:02:41",
+  "last_run_at": "2026-12-20 22:11:30",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला घरबसल्या फ्रीलान्स वेब डेव्हलपमेंट आणि UI/UX डिझाइन शिकायचे आहे. यासाठी मोफत आणि दर्जेदार ऑनलाइन संसाधने, प्रोजेक्ट कल्पना आणि क्लायंट शोधण्यासाठी कोणती वेबसाइट्स किंवा प्लॅटफॉर्म्स उत्तम ठरतील, याचा सविस्तर वेब रिसर्च करून मला मार्गदर्शक आराखडा देशील का?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்க நினைக்கிறேன். பிரபலமான பிரின்ட்-ஆன்-டிமாண்ட் (Print-on-Demand) தளங்கள் மற்றும் ஈ-காமர்ஸ் தளங்களை ஒப்பிட்டு, தொடக்கத்தில் செலவைக் குறைவாக வைத்து எப்படி ஆரம்பிப்பது என்று விரிவாக ஆராய்ந்து சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 279,
+  "total_corpus_samples": 280,
   "total_clusters": 10,
-  "vocab_size": 11447,
+  "vocab_size": 11542,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 10,
     "coding_web_dev": 38,
     "identity_memory": 60,
     "image_vision_media": 12,
-    "general_dialogue": 82,
+    "general_dialogue": 83,
     "phone_automation": 11,
     "study_exam_qa": 10,
     "detailed_code_gen": 10,
@@ -211,10 +212,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 239,
+    "step": 240,
     "target_steps": 2000,
-    "progress_pct": 30.74,
-    "total_tokens_trained": 16347,
+    "progress_pct": 32.43,
+    "total_tokens_trained": 16418,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -224,16 +225,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5421,
+    "current_loss": 2.274,
     "best_loss": 0.8695,
-    "perplexity": 12.71,
+    "perplexity": 9.72,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 37,
       "image_vision_media": 5,
-      "general_dialogue": 82,
+      "general_dialogue": 83,
       "phone_automation": 11,
       "study_exam_qa": 9,
       "detailed_code_gen": 7,
@@ -244,17 +245,10 @@
       "english": 40,
       "hindi_devanagari": 65,
       "european_latin": 39,
-      "indic_regional": 19,
+      "indic_regional": 20,
       "cjk_japanese": 21
     },
     "loss_history": [
-      {
-        "step": 215,
-        "loss": 2.8261,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.2
-      },
       {
         "step": 216,
         "loss": 2.5962,
@@ -422,32 +416,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.74
+      },
+      {
+        "step": 240,
+        "loss": 2.274,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 32.43
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 279,
+    "current_samples": 280,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 221,
+        "remaining_samples": 220,
         "estimated_days_left": 1.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2721,
+        "remaining_samples": 2720,
         "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9721,
+        "remaining_samples": 9720,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
