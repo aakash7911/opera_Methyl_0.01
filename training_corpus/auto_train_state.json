@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 132,
-  "samples_added": 162,
-  "ai_generated_questions": 104,
+  "cycles_completed": 133,
+  "samples_added": 163,
+  "ai_generated_questions": 105,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -108,21 +108,22 @@
     "मेथिल, मुझे जयपुर में एक नया क्लाउड किचन शुरू करने के लिए वेब रिसर्च करनी है—वहाँ किस तरह के खाने की माँग ज़्यादा है, आस-पास के प्रतियोगी कौन हैं, और ज़ोमैटो-स्विगी जैसे प्लेटफ़ॉर्म पर शुरुआत करने के लिए क्या ज़रूरी है, इसकी एक स्पष्ट योजना बनाओ।",
     "Hey Methyl, I'm launching a small specialty coffee roastery in Seattle and need web research on wholesale green bean importers, commercial sample roaster options, and how local cafes in the Pacific Northwest market seasonal single-origin drops. Where should I start?",
     "Salut Methyl, j'ai besoin d'une application complète, détaillée et exécutable en Python avec FastAPI et SQLite pour gérer des tâches asynchrones avec priorité et suivi d'état. Organise le projet en plusieurs fichiers en utilisant `FILE: chemin` suivi de blocs de code complets, avec un script de lancement rapide et des tests.",
-    "মেথিল, আমি একটি ছোট বাংলা বই ও স্টেশনারি দোকানের জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python ইনভেন্টরি ও বিলিং সিস্টেম চাই, যেখানে SQLite ডাটাবেস থাকবে, স্টক আপডেট হবে, রসিদ তৈরি হবে এবং ইউনিট টেস্ট থাকবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) পুরো কোড লিখে দাও।"
+    "মেথিল, আমি একটি ছোট বাংলা বই ও স্টেশনারি দোকানের জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python ইনভেন্টরি ও বিলিং সিস্টেম চাই, যেখানে SQLite ডাটাবেস থাকবে, স্টক আপডেট হবে, রসিদ তৈরি হবে এবং ইউনিট টেস্ট থাকবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) পুরো কোড লিখে দাও।",
+    "मेथिल, मला एका छोट्या मराठी बुक कॅफे आणि वाचनालयासाठी (Marathi Book Cafe & Reading Room) साधा पण पूर्ण चालणारा वेब अ‍ॅप्लिकेशन तयार करून दे. त्यामध्ये पुस्तकांची यादी, सदस्यत्वाची नोंदणी आणि टेबल/सीट बुकिंगची सोय असावी. संपूर्ण, तपशीलवार आणि चालणारा कोड अनेक फाइल्समध्ये (`FILE: path` आणि कोड ब्लॉक्ससह) दे."
   ],
-  "last_run_at": "2026-12-20 11:52:44",
+  "last_run_at": "2026-12-20 11:59:28",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি একটি ছোট বাংলা বই ও স্টেশনারি দোকানের জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python ইনভেন্টরি ও বিলিং সিস্টেম চাই, যেখানে SQLite ডাটাবেস থাকবে, স্টক আপডেট হবে, রসিদ তৈরি হবে এবং ইউনিট টেস্ট থাকবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) পুরো কোড লিখে দাও।",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला एका छोट्या मराठी बुक कॅफे आणि वाचनालयासाठी (Marathi Book Cafe & Reading Room) साधा पण पूर्ण चालणारा वेब अ‍ॅप्लिकेशन तयार करून दे. त्यामध्ये पुस्तकांची यादी, सदस्यत्वाची नोंदणी आणि टेबल/सीट बुकिंगची सोय असावी. संपूर्ण, तपशीलवार आणि चालणारा कोड अनेक फाइल्समध्ये (`FILE: path` आणि कोड ब्लॉक्ससह) दे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 183,
+  "total_corpus_samples": 184,
   "total_clusters": 10,
-  "vocab_size": 7852,
+  "vocab_size": 7879,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 8,
-    "coding_web_dev": 35,
+    "coding_web_dev": 36,
     "identity_memory": 24,
     "image_vision_media": 9,
     "general_dialogue": 40,
@@ -134,10 +135,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 162,
+    "step": 163,
     "target_steps": 2000,
-    "progress_pct": 29.18,
-    "total_tokens_trained": 10880,
+    "progress_pct": 29.37,
+    "total_tokens_trained": 10951,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -147,13 +148,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3896,
+    "current_loss": 2.3648,
     "best_loss": 0.8695,
-    "perplexity": 10.91,
+    "perplexity": 10.64,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
-      "coding_web_dev": 35,
+      "coding_web_dev": 36,
       "identity_memory": 14,
       "image_vision_media": 5,
       "general_dialogue": 40,
@@ -165,19 +166,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 33,
-      "hindi_devanagari": 38,
+      "hindi_devanagari": 39,
       "european_latin": 22,
       "indic_regional": 10,
       "cjk_japanese": 11
     },
     "loss_history": [
-      {
-        "step": 138,
-        "loss": 2.4013,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.33
-      },
       {
         "step": 139,
         "loss": 2.4916,
@@ -345,32 +339,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.18
+      },
+      {
+        "step": 163,
+        "loss": 2.3648,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 183,
+    "current_samples": 184,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 317,
+        "remaining_samples": 316,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2817,
-        "estimated_days_left": 15.7,
+        "remaining_samples": 2816,
+        "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9817,
+        "remaining_samples": 9816,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
