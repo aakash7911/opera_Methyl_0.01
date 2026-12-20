@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 35,
+  "cycles_completed": 37,
   "samples_added": 85,
   "ai_generated_questions": 23,
   "consolidated_turns": 60,
@@ -33,25 +33,25 @@
     "Methyl, peux-tu écrire un code complet, détaillé et exécutable en Python (avec `argparse` et `sqlite3` en plusieurs fichiers) pour gérer une liste de tâches en ligne de commande avec priorités, dates d'échéance et filtrage ?",
     "মেথিল, আমাকে Python এবং `sqlite3` ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য মাল্টি-ফাইল নোট ও টাস্ক ম্যানেজার CLI অ্যাপ্লিকেশন তৈরি করে দাও, যেখানে `FILE: path` ফরম্যাটে একাধিক ফাইল থাকবে এবং কাজ যোগ করা, তালিকা দেখা, সম্পন্ন হিসেবে চিহ্নিত করা ও মুছে ফেলার সুবিধা থাকবে।"
   ],
-  "last_run_at": "2026-12-20 01:06:07",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
+  "last_run_at": "2026-12-20 01:15:14",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Hinglish",
+  "last_prompt": "1st sem web development exam ke important questions batao",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 91,
+  "total_corpus_samples": 94,
   "total_clusters": 10,
-  "vocab_size": 2910,
+  "vocab_size": 564,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 3,
+    "multilingual_all": 4,
     "coding_web_dev": 17,
-    "identity_memory": 9,
+    "identity_memory": 10,
     "image_vision_media": 4,
     "general_dialogue": 11,
     "phone_automation": 8,
     "study_exam_qa": 3,
-    "detailed_code_gen": 3,
+    "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
@@ -273,27 +273,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 91,
+    "current_samples": 94,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 409,
+        "remaining_samples": 406,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2909,
-        "estimated_days_left": 16.2,
+        "remaining_samples": 2906,
+        "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9909,
+        "remaining_samples": 9906,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
