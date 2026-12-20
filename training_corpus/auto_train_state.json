@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 169,
-  "samples_added": 191,
-  "ai_generated_questions": 133,
+  "cycles_completed": 170,
+  "samples_added": 192,
+  "ai_generated_questions": 134,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -137,24 +137,25 @@
     "Methyl, I took a bunch of food photos at a dim restaurant last night and they look either too orange or washed out under the flash—how can I edit them on my phone so the food actually looks appetizing?",
     "Methyl, tomé varias fotos de retratos junto a una ventana grande al atardecer y en algunas la luz lateral me quedó demasiado dura en un lado del rostro. ¿Cómo puedo suavizar esas sombras y equilibrar la exposición sin que la foto pierda naturalidad?",
     "Methyl, j'ai pris plusieurs photos de paysages urbains de nuit à main levée avec mon smartphone et elles sont assez floues à cause du manque de lumière. Comment puis-je les améliorer efficacement en retouche ?",
-    "मेथिल, मी संध्याकाळी दिवाळीच्या दिव्यांचे आणि फटाक्यांचे अनेक फोटो काढले आहेत, पण त्यांमध्ये खूप नॉइज आणि मोशन ब्लर आला आहे. हे फोटो स्वच्छ आणि स्पष्ट करण्यासाठी मी कोणती पायरी-दर-पायरी एडिटिंग आणि कॅमेरा सेटिंग्ज वापरू?"
+    "मेथिल, मी संध्याकाळी दिवाळीच्या दिव्यांचे आणि फटाक्यांचे अनेक फोटो काढले आहेत, पण त्यांमध्ये खूप नॉइज आणि मोशन ब्लर आला आहे. हे फोटो स्वच्छ आणि स्पष्ट करण्यासाठी मी कोणती पायरी-दर-पायरी एडिटिंग आणि कॅमेरा सेटिंग्ज वापरू?",
+    "மெத்தில், நான் மாலையில் மழை பெய்யும் சாலையில் தெருவிளக்குகளின் பிரதிபலிப்புகளை நிறைய புகைப்படங்கள் எடுத்திருக்கிறேன். அதில் சில மங்கலாகவும், வெளிச்சம் அதிகமாகவும் வந்திருக்கின்றன; அவற்றைச் சரிசெய்து சிறந்த படங்களாக மாற்ற எனக்கு உதவ முடியுமா?"
   ],
-  "last_run_at": "2026-12-20 15:43:27",
+  "last_run_at": "2026-12-20 15:50:55",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी संध्याकाळी दिवाळीच्या दिव्यांचे आणि फटाक्यांचे अनेक फोटो काढले आहेत, पण त्यांमध्ये खूप नॉइज आणि मोशन ब्लर आला आहे. हे फोटो स्वच्छ आणि स्पष्ट करण्यासाठी मी कोणती पायरी-दर-पायरी एडिटिंग आणि कॅमेरा सेटिंग्ज वापरू?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் மாலையில் மழை பெய்யும் சாலையில் தெருவிளக்குகளின் பிரதிபலிப்புகளை நிறைய புகைப்படங்கள் எடுத்திருக்கிறேன். அதில் சில மங்கலாகவும், வெளிச்சம் அதிகமாகவும் வந்திருக்கின்றன; அவற்றைச் சரிசெய்து சிறந்த படங்களாக மாற்ற எனக்கு உதவ முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 220,
+  "total_corpus_samples": 221,
   "total_clusters": 10,
-  "vocab_size": 9397,
+  "vocab_size": 9488,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 38,
     "image_vision_media": 9,
-    "general_dialogue": 54,
+    "general_dialogue": 55,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -163,10 +164,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 191,
+    "step": 192,
     "target_steps": 2000,
-    "progress_pct": 28.53,
-    "total_tokens_trained": 12939,
+    "progress_pct": 30.25,
+    "total_tokens_trained": 13010,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -176,16 +177,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6468,
+    "current_loss": 2.3748,
     "best_loss": 0.8695,
-    "perplexity": 14.11,
+    "perplexity": 10.75,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 22,
       "image_vision_media": 5,
-      "general_dialogue": 54,
+      "general_dialogue": 55,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -196,17 +197,10 @@
       "english": 36,
       "hindi_devanagari": 49,
       "european_latin": 28,
-      "indic_regional": 14,
+      "indic_regional": 15,
       "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 167,
-        "loss": 2.3119,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.82
-      },
       {
         "step": 168,
         "loss": 2.5681,
@@ -374,32 +368,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.53
+      },
+      {
+        "step": 192,
+        "loss": 2.3748,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 30.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 220,
+    "current_samples": 221,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 280,
+        "remaining_samples": 279,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2780,
+        "remaining_samples": 2779,
         "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9780,
+        "remaining_samples": 9779,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
