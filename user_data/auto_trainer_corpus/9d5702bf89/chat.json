@@ -1,0 +1,23 @@
+{
+  "chat_id": "9d5702bf89",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-20 12:13:01",
+  "updated_at": "2026-12-20 12:16:36",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-20 12:16:36",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question mujhe ek complete detailed aur budget analyzer chahiye jisme csv storage category",
+      "timestamp": "2026-12-20 12:16:36",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
