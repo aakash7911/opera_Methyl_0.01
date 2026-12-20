@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 70,
-  "samples_added": 112,
-  "ai_generated_questions": 53,
+  "cycles_completed": 71,
+  "samples_added": 113,
+  "ai_generated_questions": 54,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -58,21 +58,22 @@
     "मेथिल, अगले महीने मेरे बोर्ड/कॉलेज के एग्जाम और एक टेक्निकल कोडिंग टेस्ट दोनों हैं। दोनों के बीच समय कैसे बाँटूं और जो पढ़ूँ वह एग्जाम के दिन तक याद कैसे रखूँ?",
     "Methyl, I have my anatomy and physiology midterm in three weeks and I keep getting mixed up between sympathetic and parasympathetic nervous system responses. Can you help me build a clear comparison and a study plan to lock them in before exam day?",
     "Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python pour un gestionnaire de dépenses en ligne de commande avec persistance SQLite et tests unitaires, structuré en plusieurs fichiers avec le format `FILE: chemin` ?",
-    "मेथिल, मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे, ज्यामध्ये SQLite डेटाबेस, श्रेणीनिहाय (category-wise) एकूण खर्च, आणि युनिट टेस्ट्स असावेत. `FILE: path` आणि कोड ब्लॉक्स वापरून सर्व फाइल्स दे."
+    "मेथिल, मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे, ज्यामध्ये SQLite डेटाबेस, श्रेणीनिहाय (category-wise) एकूण खर्च, आणि युनिट टेस्ट्स असावेत. `FILE: path` आणि कोड ब्लॉक्स वापरून सर्व फाइल्स दे.",
+    "மெத்தில், Python ஸ்டாண்டர்ட் லைப்ரரியைப் பயன்படுத்தி (வெளிப்புற பேக்கேஜ்கள் இல்லாமல்) SQLite டேட்டாபேஸுடன் கூடிய முழுமையான, விரிவான, உடனே இயக்கக்கூடிய CLI செலவு மேலாளர் (Expense Tracker) செயலியை உருவாக்க முடியுமா? பல கோப்புகளாக (`FILE: path` மற்றும் கோட் பிளாக்குகளுடன்) அமைப்பு, டேட்டாபேஸ் மேலாண்மை, பட்ஜெட் எச்சரிக்கை மற்றும் CSV ஏற்றுமதி வசதிகளுடன் முழு கோடையும் தாருங்கள்."
   ],
-  "last_run_at": "2026-12-20 04:45:21",
+  "last_run_at": "2026-12-20 04:52:50",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे, ज्यामध्ये SQLite डेटाबेस, श्रेणीनिहाय (category-wise) एकूण खर्च, आणि युनिट टेस्ट्स असावेत. `FILE: path` आणि कोड ब्लॉक्स वापरून सर्व फाइल्स दे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், Python ஸ்டாண்டர்ட் லைப்ரரியைப் பயன்படுத்தி (வெளிப்புற பேக்கேஜ்கள் இல்லாமல்) SQLite டேட்டாபேஸுடன் கூடிய முழுமையான, விரிவான, உடனே இயக்கக்கூடிய CLI செலவு மேலாளர் (Expense Tracker) செயலியை உருவாக்க முடியுமா? பல கோப்புகளாக (`FILE: path` மற்றும் கோட் பிளாக்குகளுடன்) அமைப்பு, டேட்டாபேஸ் மேலாண்மை, பட்ஜெட் எச்சரிக்கை மற்றும் CSV ஏற்றுமதி வசதிகளுடன் முழு கோடையும் தாருங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 126,
+  "total_corpus_samples": 127,
   "total_clusters": 10,
-  "vocab_size": 4770,
+  "vocab_size": 4811,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
-    "coding_web_dev": 23,
+    "coding_web_dev": 24,
     "identity_memory": 17,
     "image_vision_media": 5,
     "general_dialogue": 21,
@@ -84,10 +85,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 112,
+    "step": 113,
     "target_steps": 2000,
-    "progress_pct": 28.73,
-    "total_tokens_trained": 7330,
+    "progress_pct": 28.41,
+    "total_tokens_trained": 7401,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -97,13 +98,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1995,
+    "current_loss": 2.2567,
     "best_loss": 0.8695,
-    "perplexity": 9.02,
+    "perplexity": 9.55,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 23,
+      "coding_web_dev": 24,
       "identity_memory": 8,
       "image_vision_media": 5,
       "general_dialogue": 21,
@@ -117,17 +118,10 @@
       "english": 27,
       "hindi_devanagari": 20,
       "european_latin": 11,
-      "indic_regional": 5,
+      "indic_regional": 6,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 88,
-        "loss": 2.0305,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.0
-      },
       {
         "step": 89,
         "loss": 2.0135,
@@ -295,32 +289,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.73
+      },
+      {
+        "step": 113,
+        "loss": 2.2567,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 28.41
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 126,
+    "current_samples": 127,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 374,
+        "remaining_samples": 373,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2874,
+        "remaining_samples": 2873,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9874,
+        "remaining_samples": 9873,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
