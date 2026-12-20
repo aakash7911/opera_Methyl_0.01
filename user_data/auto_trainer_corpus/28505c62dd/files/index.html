@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Developer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Full-Stack Web Developer</p>
+        <h1>Fast, clean, aur responsive web experiences banata hoon.</h1>
+        <p class="hero-sub">
+          Modern web apps, clean UI systems, aur reliable backend APIs design aur build karta hoon.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Projects Dekho</a>
+          <a href="#contact" class="btn btn-secondary">Contact Karo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <p class="section-lead">
+          Mujhe fast loading websites, accessible interfaces, aur maintainable code pasand hai.
+          Har project me performance aur user clarity par dhyan deta hoon.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>TaskFlow Board</h3>
+            <p>Kanban task manager with drag-and-drop, filters, aur local state persistence.</p>
+            <span class="tag">HTML • CSS • JS</span>
+          </article>
+          <article class="card">
+            <h3>WeatherPulse</h3>
+            <p>Real-time weather dashboard with hourly forecast cards aur search history.</p>
+            <span class="tag">REST API • Responsive UI</span>
+          </article>
+          <article class="card">
+            <h3>DevNotes CLI & Web</h3>
+            <p>Fast markdown note-taking workspace with instant search aur export support.</p>
+            <span class="tag">Web App • Clean UX</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Skills</h2>
+        <ul class="skills-list">
+          <li>Semantic HTML5 & Accessibility</li>
+          <li>Modern CSS3, Flexbox & Grid</li>
+          <li>JavaScript (ES6+) & DOM APIs</li>
+          <li>Responsive Design & Performance</li>
+          <li>Git & GitHub Workflows</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2>Contact</h2>
+        <p class="section-lead">Koi project ya collaboration idea hai? Message bhejo:</p>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Naam</label>
+            <input type="text" id="name" name="name" placeholder="Apna naam likho" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Project ke baare me likho..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Aarav Sharma. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
