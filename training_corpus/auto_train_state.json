@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 218,
+  "cycles_completed": 220,
   "samples_added": 228,
   "ai_generated_questions": 170,
   "consolidated_turns": 60,
@@ -176,21 +176,21 @@
     "メチル、夕暮れ時の街灯やネオンが映るガラス越しの夜景を、反射を抑えてきれいに撮るコツを教えてください。",
     "मेथिल, तेज धूप में बाहर पोर्ट्रेट फोटो लेते समय चेहरे पर कड़ी परछाइयाँ और ओवरएक्सपोज़्ड बैकग्राउंड से कैसे बचें?"
   ],
-  "last_run_at": "2026-12-20 20:46:40",
-  "last_cluster": "image_vision_media",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, तेज धूप में बाहर पोर्ट्रेट फोटो लेते समय चेहरे पर कड़ी परछाइयाँ और ओवरएक्सपोज़्ड बैकग्राउंड से कैसे बचें?",
-  "last_teacher": "browser_teacher",
+  "last_run_at": "2026-12-20 20:48:47",
+  "last_cluster": "multilingual_all",
+  "last_language": "Spanish",
+  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 263,
+  "total_corpus_samples": 264,
   "total_clusters": 10,
-  "vocab_size": 10918,
+  "vocab_size": 1534,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 55,
-    "image_vision_media": 9,
+    "image_vision_media": 10,
     "general_dialogue": 76,
     "phone_automation": 11,
     "study_exam_qa": 9,
@@ -416,27 +416,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 263,
+    "current_samples": 264,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 237,
+        "remaining_samples": 236,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2737,
+        "remaining_samples": 2736,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9737,
+        "remaining_samples": 9736,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
