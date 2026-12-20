@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 199,
-  "samples_added": 213,
-  "ai_generated_questions": 155,
+  "cycles_completed": 200,
+  "samples_added": 214,
+  "ai_generated_questions": 156,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -159,24 +159,25 @@
     "मेथिल, मी माझ्या फोनच्या कॅमेऱ्याने जुन्या इमारतींचे आणि ऐतिहासिक वास्तूंचे फोटो काढतो, पण त्यातल्या सरळ भिंती आणि खांब वाकडे दिसतात किंवा वरून निमुळते झालेले वाटतात. असे फोटो सरळ आणि नीटस कसे काढायचे?",
     "மெத்தில், நான் என் போன் கேமராவில் தெருவில் விற்கப்படும் உணவுகள் மற்றும் பழங்களைப் படம் பிடிக்கும்போது, நிறங்கள் மிகவும் மங்கலாகவும், வெளிச்சம் அதிகமாகவும் வந்து விடுகின்றன. இயற்கையான நிறங்களுடன் தெளிவாகப் படம் எடுக்க என்ன செய்ய வேண்டும்?",
     "メチル、カフェの窓際で逆光のまま人物を撮ったら、顔が真っ暗になって背景ばかり明るくなってしまいました。自然光を生かして人物も背景もきれいに撮るコツを教えてください。",
-    "Methyl, jab main raat ke waqt street food ke stalls ya neon lights ke aas-paas phone se photos khinchta hoon, toh photos mein kaafi grain aata hai aur lights blur ya overexposed ho jaati hain. Isse kaise bachun?"
+    "Methyl, jab main raat ke waqt street food ke stalls ya neon lights ke aas-paas phone se photos khinchta hoon, toh photos mein kaafi grain aata hai aur lights blur ya overexposed ho jaati hain. Isse kaise bachun?",
+    "मेथिल, बारिश के मौसम में बाहर निकलते समय फोन के कैमरे और लेंस को पानी की बूंदों, नमी और अंदर जमा होने वाली धुंध से कैसे सुरक्षित रखूँ ताकि फोटो साफ आएं?"
   ],
-  "last_run_at": "2026-12-20 18:35:34",
+  "last_run_at": "2026-12-20 18:42:39",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, jab main raat ke waqt street food ke stalls ya neon lights ke aas-paas phone se photos khinchta hoon, toh photos mein kaafi grain aata hai aur lights blur ya overexposed ho jaati hain. Isse kaise bachun?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, बारिश के मौसम में बाहर निकलते समय फोन के कैमरे और लेंस को पानी की बूंदों, नमी और अंदर जमा होने वाली धुंध से कैसे सुरक्षित रखूँ ताकि फोटो साफ आएं?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 247,
+  "total_corpus_samples": 248,
   "total_clusters": 10,
-  "vocab_size": 10400,
+  "vocab_size": 10449,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 48,
     "image_vision_media": 9,
-    "general_dialogue": 67,
+    "general_dialogue": 68,
     "phone_automation": 11,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -185,10 +186,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 213,
+    "step": 214,
     "target_steps": 2000,
-    "progress_pct": 29.7,
-    "total_tokens_trained": 14501,
+    "progress_pct": 29.94,
+    "total_tokens_trained": 14572,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -198,16 +199,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5738,
+    "current_loss": 2.5397,
     "best_loss": 0.8695,
-    "perplexity": 13.12,
+    "perplexity": 12.68,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 27,
       "image_vision_media": 5,
-      "general_dialogue": 67,
+      "general_dialogue": 68,
       "phone_automation": 11,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -216,19 +217,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 38,
-      "hindi_devanagari": 55,
+      "hindi_devanagari": 56,
       "european_latin": 32,
       "indic_regional": 17,
       "cjk_japanese": 18
     },
     "loss_history": [
-      {
-        "step": 189,
-        "loss": 2.5029,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.36
-      },
       {
         "step": 190,
         "loss": 2.7035,
@@ -396,32 +390,39 @@
         "cluster": "phone_automation",
         "language": "hinglish",
         "progress_pct": 29.7
+      },
+      {
+        "step": 214,
+        "loss": 2.5397,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.94
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 247,
+    "current_samples": 248,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 253,
+        "remaining_samples": 252,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2753,
+        "remaining_samples": 2752,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9753,
+        "remaining_samples": 9752,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
