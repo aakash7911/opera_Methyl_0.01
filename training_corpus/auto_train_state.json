@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 216,
+  "cycles_completed": 217,
   "samples_added": 227,
   "ai_generated_questions": 169,
   "consolidated_turns": 60,
@@ -175,20 +175,20 @@
     "मेथिल, संध्याकाळच्या वेळी दिव्यांच्या उजेडात स्पष्ट आणि नैसर्गिक स्ट्रीट फोटोज कसे काढायचे?",
     "メチル、夕暮れ時の街灯やネオンが映るガラス越しの夜景を、反射を抑えてきれいに撮るコツを教えてください。"
   ],
-  "last_run_at": "2026-12-20 20:39:18",
+  "last_run_at": "2026-12-20 20:40:44",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、夕暮れ時の街灯やネオンが映るガラス越しの夜景を、反射を抑えてきれいに撮るコツを教えてください。",
-  "last_teacher": "browser_teacher",
+  "last_language": "Hinglish",
+  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 261,
+  "total_corpus_samples": 262,
   "total_clusters": 10,
-  "vocab_size": 10888,
+  "vocab_size": 1534,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 54,
+    "identity_memory": 55,
     "image_vision_media": 9,
     "general_dialogue": 75,
     "phone_automation": 11,
@@ -415,27 +415,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 261,
+    "current_samples": 262,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 239,
+        "remaining_samples": 238,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2739,
+        "remaining_samples": 2738,
         "estimated_days_left": 15.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9739,
+        "remaining_samples": 9738,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
