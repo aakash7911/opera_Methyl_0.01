@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 00:11:37",
-  "total_samples": 86,
+  "updated_at": "2026-12-20 00:20:27",
+  "total_samples": 87,
   "total_clusters": 10,
-  "vocab_size": 2734,
+  "vocab_size": 2790,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -235,27 +235,28 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
         "european_latin": 1,
-        "english": 1
+        "english": 1,
+        "hinglish": 1
       },
       "top_tokens": [
         "i",
-        "de",
-        "15",
-        "antes",
-        "artículo",
-        "cloud",
+        "aur",
         "compare",
-        "conduct",
-        "confiable",
-        "cómo",
-        "don't",
-        "es"
+        "de",
+        "features",
+        "kaise",
+        "karun",
+        "mujhe",
+        "pricing",
+        "15",
+        "accurate",
+        "antes"
       ],
-      "avg_quality": 0.979,
-      "updated_at": "2026-12-19 22:29:12"
+      "avg_quality": 0.976,
+      "updated_at": "2026-12-20 00:20:27"
     }
   },
   "dedup_hashes": [
@@ -344,6 +345,7 @@
     "79352e93775486d7146a7880",
     "c47badf9558ae83f2dd26e1b",
     "7c46bc31912536675c790c70",
-    "3d90323b3a4ee9e14ab34dce"
+    "3d90323b3a4ee9e14ab34dce",
+    "62a1eae2b9b5a579866cb592"
   ]
 }
