@@ -1,0 +1,27 @@
+{
+  "chat_id": "37b0f5fc65",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=stud",
+  "created_at": "2026-12-20 06:23:40",
+  "updated_at": "2026-12-20 06:26:43",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=study_exam_qa). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: 1st sem web development exam ke important questions batao",
+      "timestamp": "2026-12-20 06:26:43",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "1st semester web development exam ke liye ye important topics aur questions hain. Inhe ache se prepare kar lo, zyada tar theory aur basic practical questions yahin se aate hain.\n\nHTML aur Web Basics\n\n- HTML kya hai aur HTML5 ke naye semantic tags jaise header, nav, main, article, section, aur footer ka kya kaam hai?\n\n- Difference between block-level aur inline elements (with examples like div, p vs span, a, img).\n\n- HTML forms ke important elements aur attributes batao (form, input types, label, select, textarea, action, method GET vs POST).\n\n- Lists (ordered, unordered, description), tables (table, tr, th, td, colspan, rowspan), aur hyperlinks (anchor tag aur relative vs absolute paths) kaise kaam karte hain?\n\n- Meta tags, semantic vs non-semantic tags, aur accessibility basics (jaise alt attribute) kyon zaroori hain?\n\nCSS (Cascading Style Sheets)\n\n- CSS kya hai aur inline, internal, aur external CSS mein kya farq hai? Specificity aur cascade kaise kaam karte hain?\n\n- CSS Box Model samjhao (content, padding, border, margin aur box-sizing border-box).\n\n- Selectors ke types batao (universal, element, class, id, attribute, pseudo-classes jaise hover aur focus).\n\n- Position property ke values explain karo (static, relative, absolute, fixed, sticky).\n\n- Flexbox aur CSS Grid mein kya difference hai aur kab kiska use karna chahiye?\n\n- Responsive web design kya hai? Media queries aur relative units (em, rem, vh, vw, %) ka use batao.\n\nJavaScript Fundamentals\n\n- JavaScript kya hai aur client-side scripting mein iska kya role hai?\n\n- var, let, aur const mein kya difference hai (scope, hoisting, reassignment)?\n\n- Data types (primitive vs non-primitive), operators, conditional statements (if-else, switch), aur loops (for, while, for-of, for-in).\n\n- Functions ke types (normal function, function expression, arrow function) aur callbacks ka basic idea.\n\n- DOM (Document Object Model) kya hai aur getElementById, querySelector, addEventListener se page kaise update karte hain?\n\n- Basic form validation JavaScript se kaise karte hain?\n\nInternet, Protocols aur Short Notes\n\n- HTTP vs HTTPS, client-server architecture, DNS (Domain Name System), aur IP address ka role samjhao.\n\n- Short notes wale questions: web hosting vs domain name, localStorage vs sessionStorage, inline vs block formatting, aur basic accessibility.\n\nEk chhota sa runnable example dekho jisme basic HTML, CSS styling, aur simple JavaScript interaction saath mein hai:\n\nFILE: index.html\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>1st Sem Web Dev Practice</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      margin: 0;\n      padding: 24px;\n      background-color: #f4f6f8;\n      color: #222;\n    }\n    .card {\n      max-width: 480px;\n      margin: 0 auto;\n      background: #ffffff;\n      padding: 20px;\n      border-radius: 8px;\n      border: 1px solid #ddd;\n    }\n    button {\n      padding: 8px 14px;\n      cursor: pointer;\n      border: none;\n      border-radius: 4px;\n      background-color: #2563eb;\n      color: #fff;\n    }\n    #msg {\n      margin-top: 12px;\n      font-size: 14px;\n    }\n  </style>\n</head>\n<body>\n  <main class=\"card\">\n    <h1>Web Dev Quick Check</h1>\n    <p>Click the button to test DOM update with JavaScript.</p>\n    <button id=\"checkBtn\" type=\"button\">Check Status</button>\n    <p id=\"msg\"></p>\n  </main>\n\n  <script>\n    const btn = document.getElementById(\"checkBtn\");\n    const msg = document.getElementById(\"msg\");\n    btn.addEventListener(\"click\", () => {\n      msg.textContent = \"DOM updated: HTML, CSS, and JS are connected.\";\n    });\n  </script>\n</body>\n</html>\n```\nAgar tumhare syllabus mein koi specific unit ya topic hai (jaise PHP, XML, Bootstrap, ya past paper ke sawal), to batao, hum un par focus kar lenge.",
+      "timestamp": "2026-12-20 06:26:43",
+      "files": [
+        "index.html"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "index.html": "index.html: const btn = document.getElementById(\"checkBtn\"); | const msg = document.getElementById(\"msg\");"
+  },
+  "attachments": []
+}
