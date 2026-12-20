@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 06:08:55",
-  "total_samples": 138,
+  "updated_at": "2026-12-20 06:09:35",
+  "total_samples": 139,
   "total_clusters": 10,
-  "vocab_size": 5392,
+  "vocab_size": 932,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -113,28 +113,28 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 5,
+      "samples": 6,
       "languages": {
         "english": 1,
-        "hinglish": 3,
+        "hinglish": 4,
         "european_latin": 1
       },
       "top_tokens": [
-        "la",
-        "ek",
-        "en",
-        "et",
-        "ho",
-        "image",
-        "lin",
+        "ai",
+        "akash",
+        "answer",
+        "asked",
         "banao",
-        "betha",
-        "bola",
-        "boutique",
-        "boy"
+        "by",
+        "city",
+        "clear",
+        "cluster",
+        "clutter",
+        "cyberpunk",
+        "ek"
       ],
-      "avg_quality": 0.98,
-      "updated_at": "2026-12-20 03:22:51"
+      "avg_quality": 1.0,
+      "updated_at": "2026-12-20 06:09:35"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -403,6 +403,7 @@
     "c80a6c48a16e7ecb541d70f0",
     "4543b130cab4c02de34057ec",
     "9737bd12d84e2a3d037926a1",
-    "47a3f12c2518a7306dc4a2db"
+    "47a3f12c2518a7306dc4a2db",
+    "c8511a014f80d03c5d277685"
   ]
 }
