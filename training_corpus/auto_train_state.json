@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 98,
-  "samples_added": 133,
-  "ai_generated_questions": 74,
+  "cycles_completed": 99,
+  "samples_added": 134,
+  "ai_generated_questions": 75,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -79,24 +79,25 @@
     "Methyl, je prépare un voyage de dix jours au Japon en train et je veux vérifier les règles actuelles sur le Japan Rail Pass, les billets réservés sur le Shinkansen et la connexion internet sur place. Peux-tu m'aider à organiser une recherche web fiable et me donner les points essentiels à vérifier ?",
     "মেথিল, আমি ছোট একটি ফ্রি-ল্যান্স ডিজিটাল মার্কেটিং এজেন্সি শুরু করার কথা ভাবছি, যেখানে বাংলা, হিন্দি এবং ইংরেজি—এই তিনটি ভাষাতেই ক্লায়েন্টদের কনটেন্ট ও ক্যাম্পেইন পরিচালনা করব। শুরুতে ক্লায়েন্ট খোঁজা, প্রাইসিং ঠিক করা এবং কাজের workflow সাজানোর জন্য তুমি কী কী পরামর্শ দেবে?",
     "मेथिल, मी पुढच्या महिन्यापासून पूर्णवेळ रिमोट सॉफ्टवेअर डेव्हलपर म्हणून काम सुरू करणार आहे. घरून काम करताना उत्पादकता टिकवणे, झोपेचे चक्र आणि व्यायामाचे वेळापत्रक सांभाळणे, तसेच पेमेंट्स आणि टॅक्ससाठी योग्य प्रणाली कशी सेट करावी, याबद्दल मला सविस्तर मार्गदर्शन करशील का?",
-    "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் பேக்கரி மற்றும் கைவினைப் பலகாரக் கடை தொடங்கத் திட்டமிட்டுள்ளேன். ஆர்டர்களைக் கண்காணிக்கவும், டெலிவரி நேரங்களை நிர்வகிக்கவும், வாடிக்கையாளர்களுக்கு தானியங்கி நினைவூட்டல்களை அனுப்பவும் எளிய சிஸ்டம் மற்றும் வாராந்திர வேலைத் திட்டத்தை எப்படி அமைப்பது?"
+    "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் பேக்கரி மற்றும் கைவினைப் பலகாரக் கடை தொடங்கத் திட்டமிட்டுள்ளேன். ஆர்டர்களைக் கண்காணிக்கவும், டெலிவரி நேரங்களை நிர்வகிக்கவும், வாடிக்கையாளர்களுக்கு தானியங்கி நினைவூட்டல்களை அனுப்பவும் எளிய சிஸ்டம் மற்றும் வாராந்திர வேலைத் திட்டத்தை எப்படி அமைப்பது?",
+    "メチル、来年春の2週間で初めての北海道旅行を計画しています。車なしで札幌・小樽・函館を効率よく回るルートと、季節ごとの服装や持ち物のポイントを教えてもらえますか？"
   ],
-  "last_run_at": "2026-12-20 07:31:59",
+  "last_run_at": "2026-12-20 07:39:02",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் பேக்கரி மற்றும் கைவினைப் பலகாரக் கடை தொடங்கத் திட்டமிட்டுள்ளேன். ஆர்டர்களைக் கண்காணிக்கவும், டெலிவரி நேரங்களை நிர்வகிக்கவும், வாடிக்கையாளர்களுக்கு தானியங்கி நினைவூட்டல்களை அனுப்பவும் எளிய சிஸ்டம் மற்றும் வாராந்திர வேலைத் திட்டத்தை எப்படி அமைப்பது?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来年春の2週間で初めての北海道旅行を計画しています。車なしで札幌・小樽・函館を効率よく回るルートと、季節ごとの服装や持ち物のポイントを教えてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 154,
+  "total_corpus_samples": 155,
   "total_clusters": 10,
-  "vocab_size": 6160,
+  "vocab_size": 6200,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 6,
     "coding_web_dev": 30,
     "identity_memory": 21,
     "image_vision_media": 9,
-    "general_dialogue": 28,
+    "general_dialogue": 29,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -105,10 +106,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 133,
+    "step": 134,
     "target_steps": 2000,
-    "progress_pct": 28.04,
-    "total_tokens_trained": 8821,
+    "progress_pct": 29.96,
+    "total_tokens_trained": 8892,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -118,16 +119,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4208,
+    "current_loss": 2.1166,
     "best_loss": 0.8695,
-    "perplexity": 11.25,
+    "perplexity": 8.3,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 2,
       "coding_web_dev": 30,
       "identity_memory": 11,
       "image_vision_media": 5,
-      "general_dialogue": 28,
+      "general_dialogue": 29,
       "phone_automation": 8,
       "study_exam_qa": 5,
       "detailed_code_gen": 5,
@@ -139,16 +140,9 @@
       "hindi_devanagari": 27,
       "european_latin": 16,
       "indic_regional": 8,
-      "cjk_japanese": 7
+      "cjk_japanese": 8
     },
     "loss_history": [
-      {
-        "step": 109,
-        "loss": 2.1789,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.76
-      },
       {
         "step": 110,
         "loss": 2.2979,
@@ -316,32 +310,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.04
+      },
+      {
+        "step": 134,
+        "loss": 2.1166,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 154,
+    "current_samples": 155,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 346,
+        "remaining_samples": 345,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2846,
+        "remaining_samples": 2845,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9846,
+        "remaining_samples": 9845,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
