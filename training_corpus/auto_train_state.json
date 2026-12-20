@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 186,
-  "samples_added": 204,
-  "ai_generated_questions": 146,
+  "cycles_completed": 187,
+  "samples_added": 205,
+  "ai_generated_questions": 147,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -150,24 +150,25 @@
     "メチル、カフェの窓際で撮ったラテアートの写真が逆光で暗くなったり白飛びしたりしがちなんだけど、スマホで綺麗に撮るコツと編集のポイントを教えてくれる？",
     "Methyl, maine subah-subah balcony mein plants aur chai ki kaafi saari photos li hain, par kuch mein sunlight ki wajah se harsh shadows aa gaye hain aur kuch thodi dull lag rahi hain. In photos ko phone par hi clean aur natural kaise edit karoon bina over-processed dikhaye?",
     "Methyl, estuve tomando fotos de arquitectura urbana al atardecer con el celular y muchas salieron movidas o con luces quemadas en el cielo. ¿Cómo puedo mejorar las tomas desde el teléfono y qué ajustes conviene tocar al editarlas después?",
-    "Methyl, j'ai pris plein de photos de marchés nocturnes sous des guirlandes lumineuses avec mon smartphone, mais elles sont souvent floues à cause du mouvement et les zones éclairées sont brûlées. Comment améliorer mes prises de vue et mes retouches ?"
+    "Methyl, j'ai pris plein de photos de marchés nocturnes sous des guirlandes lumineuses avec mon smartphone, mais elles sont souvent floues à cause du mouvement et les zones éclairées sont brûlées. Comment améliorer mes prises de vue et mes retouches ?",
+    "मेथिल, मी रात्रीच्या दिव्यांच्या रोषणाईत आणि सणांच्या गर्दीत फोनवरून काढलेले फोटो खूप गोंगाटयुक्त (grainy) आणि अस्पष्ट येतात. असे फोटो स्पष्ट आणि संतुलित कसे काढायचे आणि नंतर कसे एडिट करायचे?"
   ],
-  "last_run_at": "2026-12-20 17:21:31",
+  "last_run_at": "2026-12-20 17:26:51",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी रात्रीच्या दिव्यांच्या रोषणाईत आणि सणांच्या गर्दीत फोनवरून काढलेले फोटो खूप गोंगाटयुक्त (grainy) आणि अस्पष्ट येतात. असे फोटो स्पष्ट आणि संतुलित कसे काढायचे आणि नंतर कसे एडिट करायचे?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 235,
+  "total_corpus_samples": 237,
   "total_clusters": 10,
-  "vocab_size": 10017,
+  "vocab_size": 10075,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 44,
+    "identity_memory": 45,
     "image_vision_media": 9,
-    "general_dialogue": 61,
+    "general_dialogue": 62,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -176,10 +177,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 204,
+    "step": 205,
     "target_steps": 2000,
-    "progress_pct": 29.22,
-    "total_tokens_trained": 13862,
+    "progress_pct": 30.39,
+    "total_tokens_trained": 13933,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -189,16 +190,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6026,
+    "current_loss": 2.4199,
     "best_loss": 0.8695,
-    "perplexity": 13.5,
+    "perplexity": 11.24,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 26,
       "image_vision_media": 5,
-      "general_dialogue": 61,
+      "general_dialogue": 62,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -207,19 +208,12 @@
     "languages_trained": {
       "hinglish": 52,
       "english": 37,
-      "hindi_devanagari": 52,
+      "hindi_devanagari": 53,
       "european_latin": 31,
       "indic_regional": 16,
       "cjk_japanese": 16
     },
     "loss_history": [
-      {
-        "step": 180,
-        "loss": 2.6686,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.04
-      },
       {
         "step": 181,
         "loss": 2.4947,
@@ -387,32 +381,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.22
+      },
+      {
+        "step": 205,
+        "loss": 2.4199,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.39
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 235,
+    "current_samples": 237,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 265,
+        "remaining_samples": 263,
         "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2765,
-        "estimated_days_left": 15.4,
+        "remaining_samples": 2763,
+        "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9765,
+        "remaining_samples": 9763,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
