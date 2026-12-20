@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 06:57:39",
-  "total_samples": 150,
+  "updated_at": "2026-12-20 07:05:07",
+  "total_samples": 151,
   "total_clusters": 10,
-  "vocab_size": 5795,
+  "vocab_size": 5868,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -242,17 +242,17 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 5,
+      "samples": 6,
       "languages": {
-        "european_latin": 3,
+        "european_latin": 4,
         "english": 1,
         "hinglish": 1
       },
       "top_tokens": [
         "de",
         "et",
-        "i",
         "methyl",
+        "i",
         "aur",
         "compare",
         "features",
@@ -263,7 +263,7 @@
         "15"
       ],
       "avg_quality": 0.969,
-      "updated_at": "2026-12-20 02:08:54"
+      "updated_at": "2026-12-20 07:05:07"
     }
   },
   "dedup_hashes": [
@@ -416,6 +416,7 @@
     "4bcee6a17cdec499ed7d055f",
     "8ef14eef3a8d01e8ff949f9b",
     "f56fcc97e1e88a7ae4c51027",
-    "26c5a99c58ac75d536bde284"
+    "26c5a99c58ac75d536bde284",
+    "71ad9c1efbe53e8ed020796e"
   ]
 }
