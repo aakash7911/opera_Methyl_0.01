@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 63,
-  "samples_added": 107,
-  "ai_generated_questions": 46,
+  "cycles_completed": 64,
+  "samples_added": 108,
+  "ai_generated_questions": 47,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -53,19 +53,20 @@
     "সামনের মাসে আমার ফাইনাল পরীক্ষার প্রস্তুতির জন্য কীভাবে একটি কার্যকর রিভিশন রুটিন তৈরি করব এবং গুরুত্বপূর্ণ টপিকগুলো সহজে মনে রাখব?",
     "मेथिल, पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेसाठी आणि सेमिस्टर एक्झामसाठी कमी वेळेत प्रभावी रिव्हिजन कशी करायची आणि मोठे धडे कसे लक्षात ठेवायचे?",
     "மெத்தில், அடுத்த மாதம் நடக்கும் போட்டித் தேர்வுக்கும் கல்லூரி செமஸ்டர் தேர்வுக்கும் ஒரே நேரத்தில் எப்படித் திறம்படத் தயாரிப்பது? எனக்கு ஒரு தெளிவான படிப்புத் திட்டம் கொடு.",
-    "メチル、来月の大学期末試験と資格試験の両立に向けた効果的な勉強スケジュールの立て方を教えてください。記憶に残りやすい復習法も知りたいです。"
+    "メチル、来月の大学期末試験と資格試験の両立に向けた効果的な勉強スケジュールの立て方を教えてください。記憶に残りやすい復習法も知りたいです。",
+    "Methyl, agle mahine mere semester exams aur coding interviews dono hain, toh main dono ke beech balance bana kar kaise padhai karun taaki kuch bhi miss na ho?"
   ],
-  "last_run_at": "2026-12-20 03:51:00",
+  "last_run_at": "2026-12-20 03:59:27",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月の大学期末試験と資格試験の両立に向けた効果的な勉強スケジュールの立て方を教えてください。記憶に残りやすい復習法も知りたいです。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, agle mahine mere semester exams aur coding interviews dono hain, toh main dono ke beech balance bana kar kaise padhai karun taaki kuch bhi miss na ho?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 121,
+  "total_corpus_samples": 122,
   "total_clusters": 10,
-  "vocab_size": 4526,
+  "vocab_size": 4576,
   "cluster_counts": {
-    "greeting_casual": 31,
+    "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 21,
     "identity_memory": 17,
@@ -79,10 +80,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 107,
+    "step": 108,
     "target_steps": 2000,
-    "progress_pct": 30.01,
-    "total_tokens_trained": 6975,
+    "progress_pct": 29.01,
+    "total_tokens_trained": 7046,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -92,11 +93,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.967,
+    "current_loss": 2.1342,
     "best_loss": 0.8695,
-    "perplexity": 7.15,
+    "perplexity": 8.45,
     "clusters_trained": {
-      "greeting_casual": 31,
+      "greeting_casual": 32,
       "multilingual_all": 2,
       "coding_web_dev": 21,
       "identity_memory": 8,
@@ -108,7 +109,7 @@
       "web_research_task": 5
     },
     "languages_trained": {
-      "hinglish": 44,
+      "hinglish": 45,
       "english": 26,
       "hindi_devanagari": 18,
       "european_latin": 10,
@@ -116,13 +117,6 @@
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 83,
-        "loss": 1.9081,
-        "cluster": "coding_web_dev",
-        "language": "english",
-        "progress_pct": 29.59
-      },
       {
         "step": 84,
         "loss": 2.0179,
@@ -290,32 +284,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 30.01
+      },
+      {
+        "step": 108,
+        "loss": 2.1342,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 29.01
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 121,
+    "current_samples": 122,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 379,
+        "remaining_samples": 378,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2879,
+        "remaining_samples": 2878,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9879,
+        "remaining_samples": 9878,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
