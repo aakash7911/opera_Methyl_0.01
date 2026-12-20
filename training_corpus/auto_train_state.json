@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 74,
-  "samples_added": 115,
-  "ai_generated_questions": 56,
+  "cycles_completed": 75,
+  "samples_added": 116,
+  "ai_generated_questions": 57,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -61,17 +61,18 @@
     "मेथिल, मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे, ज्यामध्ये SQLite डेटाबेस, श्रेणीनिहाय (category-wise) एकूण खर्च, आणि युनिट टेस्ट्स असावेत. `FILE: path` आणि कोड ब्लॉक्स वापरून सर्व फाइल्स दे.",
     "மெத்தில், Python ஸ்டாண்டர்ட் லைப்ரரியைப் பயன்படுத்தி (வெளிப்புற பேக்கேஜ்கள் இல்லாமல்) SQLite டேட்டாபேஸுடன் கூடிய முழுமையான, விரிவான, உடனே இயக்கக்கூடிய CLI செலவு மேலாளர் (Expense Tracker) செயலியை உருவாக்க முடியுமா? பல கோப்புகளாக (`FILE: path` மற்றும் கோட் பிளாக்குகளுடன்) அமைப்பு, டேட்டாபேஸ் மேலாண்மை, பட்ஜெட் எச்சரிக்கை மற்றும் CSV ஏற்றுமதி வசதிகளுடன் முழு கோடையும் தாருங்கள்.",
     "メチル、Pythonの標準ライブラリだけを使って（外部パッケージなしで）、SQLiteベースのシンプルなタスク管理CLIツールを実装してください。タスクの追加、一覧表示、完了切り替え、削除ができ、複数ファイル（`FILE: パス` 形式）で完全にそのまま実行できるコードを書いてください。",
-    "मेथिल, क्या तुम Python के स्टैंडर्ड लाइब्रेरी का उपयोग करके एक मल्टी-फ़ाइल नोट्स और रिमाइंडर CLI ऐप का पूरा, विस्तृत और सीधे चलने वाला कोड दे सकते हो, जिसमें JSON परसिस्टेंस, सर्च, और यूनिट टेस्ट शामिल हों?"
+    "मेथिल, क्या तुम Python के स्टैंडर्ड लाइब्रेरी का उपयोग करके एक मल्टी-फ़ाइल नोट्स और रिमाइंडर CLI ऐप का पूरा, विस्तृत और सीधे चलने वाला कोड दे सकते हो, जिसमें JSON परसिस्टेंस, सर्च, और यूनिट टेस्ट शामिल हों?",
+    "Methyl, can you write complete, detailed, and runnable Python code using only the standard library (`FILE: path` format with fenced code blocks) for a local Markdown note & backlink indexer that parses `[[wiki-links]]` and `#tags`, builds a SQLite search index, and supports search, backlink lookup, and orphan note detection from the command line?"
   ],
-  "last_run_at": "2026-12-20 05:14:22",
+  "last_run_at": "2026-12-20 05:21:49",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, क्या तुम Python के स्टैंडर्ड लाइब्रेरी का उपयोग करके एक मल्टी-फ़ाइल नोट्स और रिमाइंडर CLI ऐप का पूरा, विस्तृत और सीधे चलने वाला कोड दे सकते हो, जिसमें JSON परसिस्टेंस, सर्च, और यूनिट टेस्ट शामिल हों?",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you write complete, detailed, and runnable Python code using only the standard library (`FILE: path` format with fenced code blocks) for a local Markdown note & backlink indexer that parses `[[wiki-links]]` and `#tags`, builds a SQLite search index, and supports search, backlink lookup, and orphan note detection from the command line?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 129,
+  "total_corpus_samples": 130,
   "total_clusters": 10,
-  "vocab_size": 4855,
+  "vocab_size": 4903,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
@@ -81,16 +82,16 @@
     "general_dialogue": 21,
     "phone_automation": 8,
     "study_exam_qa": 5,
-    "detailed_code_gen": 5,
+    "detailed_code_gen": 6,
     "web_research_task": 5
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 115,
+    "step": 116,
     "target_steps": 2000,
-    "progress_pct": 28.86,
-    "total_tokens_trained": 7543,
+    "progress_pct": 28.07,
+    "total_tokens_trained": 7614,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -100,9 +101,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1953,
+    "current_loss": 2.3266,
     "best_loss": 0.8695,
-    "perplexity": 8.98,
+    "perplexity": 10.24,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
@@ -112,25 +113,18 @@
       "general_dialogue": 21,
       "phone_automation": 8,
       "study_exam_qa": 5,
-      "detailed_code_gen": 3,
+      "detailed_code_gen": 4,
       "web_research_task": 5
     },
     "languages_trained": {
       "hinglish": 45,
-      "english": 27,
+      "english": 28,
       "hindi_devanagari": 21,
       "european_latin": 11,
       "indic_regional": 6,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 91,
-        "loss": 1.9898,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.35
-      },
       {
         "step": 92,
         "loss": 2.086,
@@ -298,32 +292,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.86
+      },
+      {
+        "step": 116,
+        "loss": 2.3266,
+        "cluster": "detailed_code_gen",
+        "language": "english",
+        "progress_pct": 28.07
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 129,
+    "current_samples": 130,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 371,
+        "remaining_samples": 370,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2871,
+        "remaining_samples": 2870,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9871,
+        "remaining_samples": 9870,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
