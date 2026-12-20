@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 54,
-  "samples_added": 98,
-  "ai_generated_questions": 37,
+  "cycles_completed": 55,
+  "samples_added": 99,
+  "ai_generated_questions": 38,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -44,19 +44,20 @@
     "মেথিল, আমি আমার হাতে বানানো কাঁথা স্টিচ শাড়ির ছবি তুলেছি, কিন্তু অনলাইন ক্যাটালগে দেওয়ার আগে এগুলোর আলো, রঙ এবং ফ্রেমিং ঠিক করতে চাই। কীভাবে ছবিগুলো নিখুঁত করব আর কী কী বিষয়ে খেয়াল রাখব?",
     "मेथिल, मी माझ्या हाताने बनवलेल्या कोल्हापुरी चपलांचे आणि मातीच्या भांड्यांचे फोटो ऑनलाइन विक्रीसाठी काढले आहेत, पण ते खूप गडद आणि कमी आकर्षक दिसतात. घरच्या घरी चांगले फोटो काढण्यासाठी आणि एडिट करण्यासाठी मी काय करू?",
     "மெத்தில், நான் என் கைவினை மண் பாண்டங்கள் மற்றும் டெரகோட்டா நகைகளின் படங்களை ஆன்லைன் கடைக்காக எடுத்துள்ளேன். ஆனால் வெளிச்சம் சீராக இல்லை, பின்புலமும் கொஞ்சம் கவனத்தை சிதறடிக்கிறது. ஒரே மாதிரியான அளவில், சுத்தமான பின்புலத்துடன், வேகமாக விற்க உதவும் வகையில் இந்தப் படங்களை எப்படிச் சீரமைப்பது?",
-    "メチル、手描きの友禅染めのスカーフをオンラインストア用に撮影しました。シルクの光沢や繊細な筆致を損なわずに色味を正確に再現し、SNSやECサイト向けに複数サイズへ一括リサイズ・書き出しするワークフローを教えてください。"
+    "メチル、手描きの友禅染めのスカーフをオンラインストア用に撮影しました。シルクの光沢や繊細な筆致を損なわずに色味を正確に再現し、SNSやECサイト向けに複数サイズへ一括リサイズ・書き出しするワークフローを教えてください。",
+    "Methyl, maine apni custom streetwear hoodie designs ke mockups aur lookbook photos shoot kiye hain, par Instagram aur Shopify store ke liye unka color tone, lighting aur fabric texture consistent nahi lag raha—isse kaise fix karun?"
   ],
-  "last_run_at": "2026-12-20 02:44:38",
+  "last_run_at": "2026-12-20 02:53:13",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、手描きの友禅染めのスカーフをオンラインストア用に撮影しました。シルクの光沢や繊細な筆致を損なわずに色味を正確に再現し、SNSやECサイト向けに複数サイズへ一括リサイズ・書き出しするワークフローを教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, maine apni custom streetwear hoodie designs ke mockups aur lookbook photos shoot kiye hain, par Instagram aur Shopify store ke liye unka color tone, lighting aur fabric texture consistent nahi lag raha—isse kaise fix karun?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 112,
+  "total_corpus_samples": 113,
   "total_clusters": 10,
-  "vocab_size": 3845,
+  "vocab_size": 3899,
   "cluster_counts": {
-    "greeting_casual": 30,
+    "greeting_casual": 31,
     "multilingual_all": 5,
     "coding_web_dev": 21,
     "identity_memory": 15,
@@ -70,10 +71,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 98,
+    "step": 99,
     "target_steps": 2000,
-    "progress_pct": 30.51,
-    "total_tokens_trained": 6336,
+    "progress_pct": 28.19,
+    "total_tokens_trained": 6407,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -83,11 +84,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8391,
+    "current_loss": 2.2185,
     "best_loss": 0.8695,
-    "perplexity": 6.29,
+    "perplexity": 9.19,
     "clusters_trained": {
-      "greeting_casual": 30,
+      "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 21,
       "identity_memory": 6,
@@ -99,7 +100,7 @@
       "web_research_task": 5
     },
     "languages_trained": {
-      "hinglish": 43,
+      "hinglish": 44,
       "english": 25,
       "hindi_devanagari": 15,
       "european_latin": 8,
@@ -107,13 +108,6 @@
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 74,
-        "loss": 1.4894,
-        "cluster": "coding_web_dev",
-        "language": "english",
-        "progress_pct": 31.9
-      },
       {
         "step": 75,
         "loss": 1.5774,
@@ -281,32 +275,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 30.51
+      },
+      {
+        "step": 99,
+        "loss": 2.2185,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 28.19
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 112,
+    "current_samples": 113,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 388,
-        "estimated_days_left": 2.2,
+        "remaining_samples": 387,
+        "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2888,
+        "remaining_samples": 2887,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9888,
+        "remaining_samples": 9887,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
