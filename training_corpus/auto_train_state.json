@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 154,
-  "samples_added": 177,
-  "ai_generated_questions": 119,
+  "cycles_completed": 155,
+  "samples_added": 178,
+  "ai_generated_questions": 120,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -123,24 +123,25 @@
     "मेथिल, मला कोकणातील मालवण किंवा तारकर्ली येथे तीन दिवसांच्या वीकेंड ट्रिपसाठी बजेट आणि प्रवासाची माहिती शोधून देशील का? मी पुण्यावरून कारने प्रवास करणार आहे.",
     "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்க நினைக்கிறேன். இந்தியாவில் புத்தகங்களை பாதுகாப்பாக பேக் செய்து அனுப்ப (packaging & shipping) சிறந்த வழிகள் மற்றும் கவனிக்க வேண்டிய விஷயங்கள் என்னென்ன என்று இணையத்தில் தேடிச் சொல்ல முடியுமா?",
     "メチル、来月京都と大阪へ5日間の旅行に行くのですが、混雑を避けつつ地元の人に人気のカフェや小さな本屋、静かな散策スポットを調べるのを手伝ってもらえますか？観光地そのものよりも、落ち着いた雰囲気の場所を中心に比較リストを作ってほしいです。",
-    "Methyl, mujhe apne remote job ke liye ek ergonomic mesh office chair research karni hai jo ₹15,000 se ₹22,000 ke beech aaye aur lumbar support acha ho—kya tum top options aur unke trade-offs compare karke de sakte ho?"
+    "Methyl, mujhe apne remote job ke liye ek ergonomic mesh office chair research karni hai jo ₹15,000 se ₹22,000 ke beech aaye aur lumbar support acha ho—kya tum top options aur unke trade-offs compare karke de sakte ho?",
+    "मेथिल, मुझे एक नया लैपटॉप खरीदना है जिसका इस्तेमाल कोडिंग, डॉकर कंटेनर चलाने और हल्की वीडियो एडिटिंग के लिए करना है। मुझे ₹70,000 से ₹85,000 के बजट में बेहतरीन विकल्प खोजने में मदद करो और बताओ कि किन स्पेसिफिकेशन्स को प्राथमिकता देनी चाहिए।"
   ],
-  "last_run_at": "2026-12-20 13:51:30",
+  "last_run_at": "2026-12-20 13:58:49",
   "last_cluster": "web_research_task",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe apne remote job ke liye ek ergonomic mesh office chair research karni hai jo ₹15,000 se ₹22,000 ke beech aaye aur lumbar support acha ho—kya tum top options aur unke trade-offs compare karke de sakte ho?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे एक नया लैपटॉप खरीदना है जिसका इस्तेमाल कोडिंग, डॉकर कंटेनर चलाने और हल्की वीडियो एडिटिंग के लिए करना है। मुझे ₹70,000 से ₹85,000 के बजट में बेहतरीन विकल्प खोजने में मदद करो और बताओ कि किन स्पेसिफिकेशन्स को प्राथमिकता देनी चाहिए।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 206,
+  "total_corpus_samples": 207,
   "total_clusters": 10,
-  "vocab_size": 8627,
+  "vocab_size": 8675,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 33,
     "image_vision_media": 9,
-    "general_dialogue": 47,
+    "general_dialogue": 48,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -149,10 +150,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 177,
+    "step": 178,
     "target_steps": 2000,
-    "progress_pct": 30.32,
-    "total_tokens_trained": 11945,
+    "progress_pct": 28.77,
+    "total_tokens_trained": 12016,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -162,16 +163,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2841,
+    "current_loss": 2.5389,
     "best_loss": 0.8695,
-    "perplexity": 9.82,
+    "perplexity": 12.67,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 17,
       "image_vision_media": 5,
-      "general_dialogue": 47,
+      "general_dialogue": 48,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -180,19 +181,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 34,
-      "hindi_devanagari": 43,
+      "hindi_devanagari": 44,
       "european_latin": 24,
       "indic_regional": 13,
       "cjk_japanese": 13
     },
     "loss_history": [
-      {
-        "step": 153,
-        "loss": 2.6685,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.16
-      },
       {
         "step": 154,
         "loss": 2.4925,
@@ -360,32 +354,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 30.32
+      },
+      {
+        "step": 178,
+        "loss": 2.5389,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.77
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 206,
+    "current_samples": 207,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 294,
+        "remaining_samples": 293,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2794,
+        "remaining_samples": 2793,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9794,
+        "remaining_samples": 9793,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
