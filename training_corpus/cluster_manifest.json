@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 10:28:36",
-  "total_samples": 174,
+  "updated_at": "2026-12-20 10:35:48",
+  "total_samples": 175,
   "total_clusters": 10,
-  "vocab_size": 7371,
+  "vocab_size": 7422,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -168,26 +168,27 @@
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
-      "samples": 8,
+      "samples": 9,
       "languages": {
-        "hinglish": 8
+        "hinglish": 8,
+        "european_latin": 1
       },
       "top_tokens": [
         "ho",
         "meri",
+        "de",
+        "des",
+        "les",
+        "open",
         "seting",
         "9pn",
         "agar",
         "alarm",
         "chahiye",
-        "do",
-        "gyi",
-        "gyii",
-        "hang",
-        "hello"
+        "comme"
       ],
-      "avg_quality": 0.941,
-      "updated_at": "2026-12-16 15:28:44"
+      "avg_quality": 0.945,
+      "updated_at": "2026-12-20 10:35:48"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
@@ -441,6 +442,7 @@
     "2f536553262fbba1f2950f91",
     "b2193206eb5f6cdc07bac055",
     "46105fc0a76281c769cdb273",
-    "69932e6fb7cba21c11809a23"
+    "69932e6fb7cba21c11809a23",
+    "dd4a2f43ecfd616889d1c930"
   ]
 }
