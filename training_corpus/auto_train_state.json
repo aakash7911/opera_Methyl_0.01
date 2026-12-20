@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 112,
-  "samples_added": 145,
-  "ai_generated_questions": 86,
+  "cycles_completed": 113,
+  "samples_added": 146,
+  "ai_generated_questions": 87,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -91,17 +91,18 @@
     "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock handling ke liye deadlock prevention aur deadlock avoidance ke beech main confuse ho raha hoon. Dono ka core difference kya hai aur exam ke liye main inhe aasani se kaise yaad rakh sakta hoon?",
     "मेथिल, मुझे अगले हफ्ते एक नए लैपटॉप के लिए रिसर्च करनी है जो कोडिंग, डॉकर कंटेनर चलाने और हल्की-फुल्की वीडियो एडिटिंग के लिए अच्छा हो। वेब पर अलग-अलग मॉडल्स और स्पेसिफिकेशन्स की तुलना करने का सबसे सही तरीका क्या है?",
     "Methyl, I want to do some research this week on open-source vector databases for a small RAG project I am building. Can you help me compare the top options and give me a solid research plan so I don't get stuck in analysis paralysis?",
-    "Methyl, esta semana quiero investigar fuentes confiables y herramientas gratuitas para analizar el mercado de energías renovables en Latinoamérica. ¿Cómo puedo organizar la búsqueda y verificar que los datos estén actualizados?"
+    "Methyl, esta semana quiero investigar fuentes confiables y herramientas gratuitas para analizar el mercado de energías renovables en Latinoamérica. ¿Cómo puedo organizar la búsqueda y verificar que los datos estén actualizados?",
+    "Methyl, cette semaine je veux faire une recherche web approfondie sur les alternatives européennes aux services cloud américains pour un projet d'entreprise. Comment m'organiser pour trouver des sources fiables et comparer les offres sans me perdre ?"
   ],
-  "last_run_at": "2026-12-20 09:17:37",
+  "last_run_at": "2026-12-20 09:25:02",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, esta semana quiero investigar fuentes confiables y herramientas gratuitas para analizar el mercado de energías renovables en Latinoamérica. ¿Cómo puedo organizar la búsqueda y verificar que los datos estén actualizados?",
+  "last_language": "French",
+  "last_prompt": "Methyl, cette semaine je veux faire une recherche web approfondie sur les alternatives européennes aux services cloud américains pour un projet d'entreprise. Comment m'organiser pour trouver des sources fiables et comparer les offres sans me perdre ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 166,
+  "total_corpus_samples": 167,
   "total_clusters": 10,
-  "vocab_size": 6944,
+  "vocab_size": 7020,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 7,
@@ -112,15 +113,15 @@
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 7,
-    "web_research_task": 6
+    "web_research_task": 7
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 145,
+    "step": 146,
     "target_steps": 2000,
-    "progress_pct": 27.85,
-    "total_tokens_trained": 9673,
+    "progress_pct": 27.71,
+    "total_tokens_trained": 9744,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -130,9 +131,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5157,
+    "current_loss": 2.5427,
     "best_loss": 0.8695,
-    "perplexity": 12.38,
+    "perplexity": 12.71,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 3,
@@ -143,24 +144,17 @@
       "phone_automation": 8,
       "study_exam_qa": 6,
       "detailed_code_gen": 5,
-      "web_research_task": 6
+      "web_research_task": 7
     },
     "languages_trained": {
       "hinglish": 47,
       "english": 31,
       "hindi_devanagari": 31,
-      "european_latin": 18,
+      "european_latin": 19,
       "indic_regional": 9,
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 121,
-        "loss": 2.2917,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 28.45
-      },
       {
         "step": 122,
         "loss": 2.1583,
@@ -328,32 +322,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 27.85
+      },
+      {
+        "step": 146,
+        "loss": 2.5427,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 27.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 166,
+    "current_samples": 167,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 334,
+        "remaining_samples": 333,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2834,
+        "remaining_samples": 2833,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9834,
+        "remaining_samples": 9833,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
