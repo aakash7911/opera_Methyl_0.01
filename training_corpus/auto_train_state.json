@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 51,
-  "samples_added": 95,
-  "ai_generated_questions": 34,
+  "cycles_completed": 52,
+  "samples_added": 96,
+  "ai_generated_questions": 35,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -41,24 +41,25 @@
     "Methyl, I need a complete, runnable multi-file Python CLI application using only the Python standard library (`argparse`, `json`, `pathlib`, `dataclasses`, `datetime`) to track personal reading sessions, calculate reading speed (pages per hour), and filter or export reading logs. Please structure it with `FILE: path` markers and full code blocks.",
     "Methyl, necesito preparar las fotos de producto para mi tienda online de joyería artesanal y quiero que se vean limpias, nítidas y con colores fieles. ¿Qué configuración de cámara, iluminación y edición me recomiendas?",
     "Methyl, j'ai pris des photos de mes céramiques faites main en lumière naturelle, mais certaines sont un peu sombres et l'arrière-plan distrait du produit. Comment puis-je améliorer le rendu visuel et préparer des images propres pour ma boutique en ligne et mes réseaux sociaux ?",
-    "মেথিল, আমি আমার হাতে বানানো কাঁথা স্টিচ শাড়ির ছবি তুলেছি, কিন্তু অনলাইন ক্যাটালগে দেওয়ার আগে এগুলোর আলো, রঙ এবং ফ্রেমিং ঠিক করতে চাই। কীভাবে ছবিগুলো নিখুঁত করব আর কী কী বিষয়ে খেয়াল রাখব?"
+    "মেথিল, আমি আমার হাতে বানানো কাঁথা স্টিচ শাড়ির ছবি তুলেছি, কিন্তু অনলাইন ক্যাটালগে দেওয়ার আগে এগুলোর আলো, রঙ এবং ফ্রেমিং ঠিক করতে চাই। কীভাবে ছবিগুলো নিখুঁত করব আর কী কী বিষয়ে খেয়াল রাখব?",
+    "मेथिल, मी माझ्या हाताने बनवलेल्या कोल्हापुरी चपलांचे आणि मातीच्या भांड्यांचे फोटो ऑनलाइन विक्रीसाठी काढले आहेत, पण ते खूप गडद आणि कमी आकर्षक दिसतात. घरच्या घरी चांगले फोटो काढण्यासाठी आणि एडिट करण्यासाठी मी काय करू?"
   ],
-  "last_run_at": "2026-12-20 02:23:06",
+  "last_run_at": "2026-12-20 02:30:08",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি আমার হাতে বানানো কাঁথা স্টিচ শাড়ির ছবি তুলেছি, কিন্তু অনলাইন ক্যাটালগে দেওয়ার আগে এগুলোর আলো, রঙ এবং ফ্রেমিং ঠিক করতে চাই। কীভাবে ছবিগুলো নিখুঁত করব আর কী কী বিষয়ে খেয়াল রাখব?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी माझ्या हाताने बनवलेल्या कोल्हापुरी चपलांचे आणि मातीच्या भांड्यांचे फोटो ऑनलाइन विक्रीसाठी काढले आहेत, पण ते खूप गडद आणि कमी आकर्षक दिसतात. घरच्या घरी चांगले फोटो काढण्यासाठी आणि एडिट करण्यासाठी मी काय करू?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 109,
+  "total_corpus_samples": 110,
   "total_clusters": 10,
-  "vocab_size": 3525,
+  "vocab_size": 3655,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 21,
     "identity_memory": 15,
     "image_vision_media": 4,
-    "general_dialogue": 12,
+    "general_dialogue": 13,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -67,10 +68,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 95,
+    "step": 96,
     "target_steps": 2000,
-    "progress_pct": 28.52,
-    "total_tokens_trained": 6123,
+    "progress_pct": 29.43,
+    "total_tokens_trained": 6194,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -80,16 +81,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1445,
+    "current_loss": 2.0025,
     "best_loss": 0.8695,
-    "perplexity": 8.54,
+    "perplexity": 7.41,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 21,
       "identity_memory": 6,
       "image_vision_media": 4,
-      "general_dialogue": 12,
+      "general_dialogue": 13,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -98,19 +99,12 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 25,
-      "hindi_devanagari": 14,
+      "hindi_devanagari": 15,
       "european_latin": 8,
       "indic_regional": 3,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 71,
-        "loss": 1.2334,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 33.38
-      },
       {
         "step": 72,
         "loss": 1.2261,
@@ -278,33 +272,40 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.52
+      },
+      {
+        "step": 96,
+        "loss": 2.0025,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.43
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 109,
+    "current_samples": 110,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 391,
+        "remaining_samples": 390,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2891,
+        "remaining_samples": 2890,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9891,
-        "estimated_days_left": 55.0,
+        "remaining_samples": 9890,
+        "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
