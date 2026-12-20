@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav<span>.dev</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link btn-nav">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Web Developer</p>
+          <h1>Building fast, accessible, and modern web experiences.</h1>
+          <p class="hero-subtitle">
+            I craft responsive websites, clean user interfaces, and reliable backend APIs with attention to performance and detail.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-badge">Available for freelance & full-time</div>
+          <div class="stat-row">
+            <div>
+              <strong>4+</strong>
+              <span>Years Experience</span>
+            </div>
+            <div>
+              <strong>28+</strong>
+              <span>Shipped Projects</span>
+            </div>
+            <div>
+              <strong>99%</strong>
+              <span>Performance Score</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">About Me</p>
+          <h2>Turning complex ideas into simple products</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            I am a web developer focused on writing clean, maintainable code and designing intuitive interfaces that work smoothly across desktop, tablet, and mobile screens.
+          </p>
+          <p>
+            From landing pages and interactive dashboards to custom web applications, I care deeply about load speed, semantic markup, keyboard and screen-reader accessibility, and clear communication.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core Skills & Tools</h2>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Frontend</h3>
+            <ul>
+              <li>Semantic HTML5 & Modern CSS3</li>
+              <li>Responsive Grid & Flexbox</li>
+              <li>JavaScript (ES6+), TypeScript, React</li>
+              <li>Web Accessibility (WCAG)</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Backend & APIs</h3>
+            <ul>
+              <li>Node.js & Express / REST APIs</li>
+              <li>PostgreSQL & MongoDB</li>
+              <li>Authentication & Rate Limiting</li>
+              <li>Caching & Query Optimization</li>
+            </ul>
+          </article>
+          <article class="skill-card">
+            <h3>Workflow & UI</h3>
+            <ul>
+              <li>Git, GitHub & CI/CD Pipelines</li>
+              <li>Design Systems & Component Libraries</li>
+              <li>Performance Auditing & SEO</li>
+              <li>Cross-Browser Testing</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Recent Projects</h2>
+          <div class="filter-bar" role="group" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Apps</button>
+            <button class="filter-btn" data-filter="ui">UI & Design</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <div class="project-meta">Web App • JavaScript</div>
+            <h3>TaskFlow Workspace</h3>
+            <p>A lightweight kanban and sprint planning tool with keyboard shortcuts, local persistence, and instant search.</p>
+            <div class="project-tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JS</span>
+            </div>
+            <button class="project-link" data-project="taskflow">Inspect Details</button>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <div class="project-meta">UI System • CSS</div>
+            <h3>PulseDocs Design Kit</h3>
+            <p>A responsive documentation layout and token-driven component set built for high readability and dark/light themes.</p>
+            <div class="project-tags">
+              <span>Design Tokens</span>
+              <span>Grid</span>
+              <span>A11y</span>
+            </div>
+            <button class="project-link" data-project="pulsedocs">Inspect Details</button>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-meta">Web App • API</div>
+            <h3>MetricPulse Monitor</h3>
+            <p>Real-time uptime and latency status dashboard with alert thresholds, incident timeline, and filterable logs.</p>
+            <div class="project-tags">
+              <span>Dashboard</span>
+              <span>REST API</span>
+              <span>Charts</span>
+            </div>
+            <button class="project-link" data-project="metricpulse">Inspect Details</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-wrapper">
+        <div class="section-header">
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s build something together</h2>
+          <p class="section-lead">Have a project in mind or looking for a developer? Send a message below.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Aarav Sharma" required />
+              <small class="error-msg" id="nameError"></small>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="aarav@example.com" required />
+              <small class="error-msg" id="emailError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your goals, timeline, and scope..." required></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Aarav Sharma. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <p class="eyebrow" id="modalCategory">Project</p>
+      <h3 id="modalTitle">Project Title</h3>
+      <p id="modalDescription">Project description goes here.</p>
+      <ul class="modal-highlights" id="modalHighlights"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
