@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 191,
-  "samples_added": 206,
-  "ai_generated_questions": 148,
+  "cycles_completed": 192,
+  "samples_added": 207,
+  "ai_generated_questions": 149,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -152,25 +152,26 @@
     "Methyl, estuve tomando fotos de arquitectura urbana al atardecer con el celular y muchas salieron movidas o con luces quemadas en el cielo. ¿Cómo puedo mejorar las tomas desde el teléfono y qué ajustes conviene tocar al editarlas después?",
     "Methyl, j'ai pris plein de photos de marchés nocturnes sous des guirlandes lumineuses avec mon smartphone, mais elles sont souvent floues à cause du mouvement et les zones éclairées sont brûlées. Comment améliorer mes prises de vue et mes retouches ?",
     "मेथिल, मी रात्रीच्या दिव्यांच्या रोषणाईत आणि सणांच्या गर्दीत फोनवरून काढलेले फोटो खूप गोंगाटयुक्त (grainy) आणि अस्पष्ट येतात. असे फोटो स्पष्ट आणि संतुलित कसे काढायचे आणि नंतर कसे एडिट करायचे?",
-    "メチル、雨の日の夜のネオン街をスマホで撮ったら、光の輪がにじんだり全体がザラザラになったりしました。雨夜の街並みを綺麗に撮るコツと、撮った後の現像・編集のポイントを教えてください。"
+    "メチル、雨の日の夜のネオン街をスマホで撮ったら、光の輪がにじんだり全体がザラザラになったりしました。雨夜の街並みを綺麗に撮るコツと、撮った後の現像・編集のポイントを教えてください。",
+    "Methyl, whenever I try to take photos of my dog running around the park on my phone, half the shots come out blurry or the lighting is blown out under the midday sun. How can I get sharper shots and edit them cleanly without making them look overprocessed?"
   ],
-  "last_run_at": "2026-12-20 17:36:32",
+  "last_run_at": "2026-12-20 17:44:31",
   "last_cluster": "image_vision_media",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "English",
+  "last_prompt": "Methyl, whenever I try to take photos of my dog running around the park on my phone, half the shots come out blurry or the lighting is blown out under the midday sun. How can I get sharper shots and edit them cleanly without making them look overprocessed?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 239,
+  "total_corpus_samples": 241,
   "total_clusters": 10,
-  "vocab_size": 10083,
+  "vocab_size": 10118,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 46,
+    "identity_memory": 47,
     "image_vision_media": 9,
     "general_dialogue": 63,
-    "phone_automation": 9,
+    "phone_automation": 10,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
     "web_research_task": 9
@@ -178,10 +179,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 206,
+    "step": 207,
     "target_steps": 2000,
-    "progress_pct": 28.89,
-    "total_tokens_trained": 14004,
+    "progress_pct": 28.1,
+    "total_tokens_trained": 14075,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -191,9 +192,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6664,
+    "current_loss": 2.8007,
     "best_loss": 0.8695,
-    "perplexity": 14.39,
+    "perplexity": 16.46,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
@@ -201,27 +202,20 @@
       "identity_memory": 26,
       "image_vision_media": 5,
       "general_dialogue": 63,
-      "phone_automation": 9,
+      "phone_automation": 10,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
       "web_research_task": 9
     },
     "languages_trained": {
       "hinglish": 52,
-      "english": 37,
+      "english": 38,
       "hindi_devanagari": 53,
       "european_latin": 31,
       "indic_regional": 16,
       "cjk_japanese": 17
     },
     "loss_history": [
-      {
-        "step": 182,
-        "loss": 2.4432,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.5
-      },
       {
         "step": 183,
         "loss": 2.3877,
@@ -389,32 +383,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 28.89
+      },
+      {
+        "step": 207,
+        "loss": 2.8007,
+        "cluster": "phone_automation",
+        "language": "english",
+        "progress_pct": 28.1
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 239,
+    "current_samples": 241,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 261,
+        "remaining_samples": 259,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2761,
+        "remaining_samples": 2759,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9761,
+        "remaining_samples": 9759,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
