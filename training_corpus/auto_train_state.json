@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 226,
-  "samples_added": 233,
-  "ai_generated_questions": 175,
+  "cycles_completed": 227,
+  "samples_added": 234,
+  "ai_generated_questions": 176,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -179,24 +179,25 @@
     "मेथिल, स्पर्धा परीक्षेच्या अभ्यासासाठी पोमोडोरो तंत्र कसे वापरायचे आणि दीर्घकाळ एकाग्रता कशी टिकवायची?",
     "மெத்தில், போட்டித் தேர்வுகளுக்குப் படிக்கும்போது படித்த விஷயங்களை நீண்ட காலம் மறக்காமல் நினைவில் வைத்திருக்கவும், இறுதி நேர ரிவிஷனை எளிதாக்கவும் என்ன உத்திகளைப் பயன்படுத்தலாம்?",
     "メチル、試験勉強で長文の読解問題や論述問題に時間が足りなくなるのですが、時間配分と解き方のコツを教えてください。",
-    "Methyl, board exam ya competitive exam ke time syllabus bahut bada lagta hai aur revision kaise karun taaki sab yaad rahe?"
+    "Methyl, board exam ya competitive exam ke time syllabus bahut bada lagta hai aur revision kaise karun taaki sab yaad rahe?",
+    "मेथिल, मुझे भारत में सोलर रूफटॉप सब्सिडी (पीएम सूर्य घर योजना) के लिए ऑनलाइन आवेदन करने की पूरी प्रक्रिया, पात्रता और जरूरी दस्तावेजों के बारे में विस्तार से बताओ, ताकि मैं सही जानकारी के साथ आवेदन कर सकूँ।"
   ],
-  "last_run_at": "2026-12-20 21:19:24",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, board exam ya competitive exam ke time syllabus bahut bada lagta hai aur revision kaise karun taaki sab yaad rahe?",
+  "last_run_at": "2026-12-20 21:26:40",
+  "last_cluster": "web_research_task",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे भारत में सोलर रूफटॉप सब्सिडी (पीएम सूर्य घर योजना) के लिए ऑनलाइन आवेदन करने की पूरी प्रक्रिया, पात्रता और जरूरी दस्तावेजों के बारे में विस्तार से बताओ, ताकि मैं सही जानकारी के साथ आवेदन कर सकूँ।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 273,
+  "total_corpus_samples": 274,
   "total_clusters": 10,
-  "vocab_size": 11100,
+  "vocab_size": 11153,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 10,
     "coding_web_dev": 38,
     "identity_memory": 57,
     "image_vision_media": 12,
-    "general_dialogue": 79,
+    "general_dialogue": 80,
     "phone_automation": 11,
     "study_exam_qa": 10,
     "detailed_code_gen": 10,
@@ -205,10 +206,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 233,
+    "step": 234,
     "target_steps": 2000,
-    "progress_pct": 30.55,
-    "total_tokens_trained": 15921,
+    "progress_pct": 30.93,
+    "total_tokens_trained": 15992,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -218,16 +219,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5409,
+    "current_loss": 2.484,
     "best_loss": 0.8695,
-    "perplexity": 12.69,
+    "perplexity": 11.99,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 34,
       "image_vision_media": 5,
-      "general_dialogue": 79,
+      "general_dialogue": 80,
       "phone_automation": 11,
       "study_exam_qa": 9,
       "detailed_code_gen": 7,
@@ -236,19 +237,12 @@
     "languages_trained": {
       "hinglish": 55,
       "english": 39,
-      "hindi_devanagari": 62,
+      "hindi_devanagari": 63,
       "european_latin": 37,
       "indic_regional": 19,
       "cjk_japanese": 21
     },
     "loss_history": [
-      {
-        "step": 209,
-        "loss": 2.4754,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 30.18
-      },
       {
         "step": 210,
         "loss": 2.4341,
@@ -416,32 +410,39 @@
         "cluster": "study_exam_qa",
         "language": "hinglish",
         "progress_pct": 30.55
+      },
+      {
+        "step": 234,
+        "loss": 2.484,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 273,
+    "current_samples": 274,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 227,
+        "remaining_samples": 226,
         "estimated_days_left": 1.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2727,
-        "estimated_days_left": 15.2,
+        "remaining_samples": 2726,
+        "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9727,
+        "remaining_samples": 9726,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
