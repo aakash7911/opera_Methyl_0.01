@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 194,
-  "samples_added": 208,
-  "ai_generated_questions": 150,
+  "cycles_completed": 195,
+  "samples_added": 209,
+  "ai_generated_questions": 151,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -154,24 +154,25 @@
     "मेथिल, मी रात्रीच्या दिव्यांच्या रोषणाईत आणि सणांच्या गर्दीत फोनवरून काढलेले फोटो खूप गोंगाटयुक्त (grainy) आणि अस्पष्ट येतात. असे फोटो स्पष्ट आणि संतुलित कसे काढायचे आणि नंतर कसे एडिट करायचे?",
     "メチル、雨の日の夜のネオン街をスマホで撮ったら、光の輪がにじんだり全体がザラザラになったりしました。雨夜の街並みを綺麗に撮るコツと、撮った後の現像・編集のポイントを教えてください。",
     "Methyl, whenever I try to take photos of my dog running around the park on my phone, half the shots come out blurry or the lighting is blown out under the midday sun. How can I get sharper shots and edit them cleanly without making them look overprocessed?",
-    "Methyl, j'ai essayé de photographier de petits insectes posés sur des fleurs au soleil, mais ils sont presque toujours flous et la mise au point se fait sur l'arrière-plan. Comment réussir des photos macro nettes en extérieur ?"
+    "Methyl, j'ai essayé de photographier de petits insectes posés sur des fleurs au soleil, mais ils sont presque toujours flous et la mise au point se fait sur l'arrière-plan. Comment réussir des photos macro nettes en extérieur ?",
+    "মেথিল, আমি যখন ফোনের ক্যামেরা দিয়ে সূর্যাস্তের সময় সমুদ্রের ঢেউ আর আকাশের রঙিন আভা তুলি, তখন আকাশ ঠিক এলেও সমুদ্রের ঢেউগুলো বেশিরভাগ সময় ঝাপসা হয়ে যায় বা আলো বেশি পড়ে সাদা হয়ে থাকে। ফোন দিয়ে সূর্যাস্তের সময়ে সমুদ্রের দৃশ্য পরিষ্কার আর ভারসাম্যপূর্ণভাবে তোলার উপায় কী?"
   ],
-  "last_run_at": "2026-12-20 17:59:49",
+  "last_run_at": "2026-12-20 18:06:55",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai essayé de photographier de petits insectes posés sur des fleurs au soleil, mais ils sont presque toujours flous et la mise au point se fait sur l'arrière-plan. Comment réussir des photos macro nettes en extérieur ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি যখন ফোনের ক্যামেরা দিয়ে সূর্যাস্তের সময় সমুদ্রের ঢেউ আর আকাশের রঙিন আভা তুলি, তখন আকাশ ঠিক এলেও সমুদ্রের ঢেউগুলো বেশিরভাগ সময় ঝাপসা হয়ে যায় বা আলো বেশি পড়ে সাদা হয়ে থাকে। ফোন দিয়ে সূর্যাস্তের সময়ে সমুদ্রের দৃশ্য পরিষ্কার আর ভারসাম্যপূর্ণভাবে তোলার উপায় কী?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 242,
+  "total_corpus_samples": 243,
   "total_clusters": 10,
-  "vocab_size": 10171,
+  "vocab_size": 10233,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 48,
     "image_vision_media": 9,
-    "general_dialogue": 63,
+    "general_dialogue": 64,
     "phone_automation": 10,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -180,10 +181,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 208,
+    "step": 209,
     "target_steps": 2000,
-    "progress_pct": 28.95,
-    "total_tokens_trained": 14146,
+    "progress_pct": 30.18,
+    "total_tokens_trained": 14217,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -193,16 +194,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6672,
+    "current_loss": 2.4754,
     "best_loss": 0.8695,
-    "perplexity": 14.4,
+    "perplexity": 11.89,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 27,
       "image_vision_media": 5,
-      "general_dialogue": 63,
+      "general_dialogue": 64,
       "phone_automation": 10,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -211,19 +212,12 @@
     "languages_trained": {
       "hinglish": 52,
       "english": 38,
-      "hindi_devanagari": 53,
+      "hindi_devanagari": 54,
       "european_latin": 32,
       "indic_regional": 16,
       "cjk_japanese": 17
     },
     "loss_history": [
-      {
-        "step": 184,
-        "loss": 2.2879,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 30.52
-      },
       {
         "step": 185,
         "loss": 2.4519,
@@ -391,32 +385,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.95
+      },
+      {
+        "step": 209,
+        "loss": 2.4754,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.18
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 242,
+    "current_samples": 243,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 258,
+        "remaining_samples": 257,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2758,
+        "remaining_samples": 2757,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9758,
+        "remaining_samples": 9757,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
