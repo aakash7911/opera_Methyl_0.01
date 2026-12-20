@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 55,
-  "samples_added": 99,
-  "ai_generated_questions": 38,
+  "cycles_completed": 56,
+  "samples_added": 100,
+  "ai_generated_questions": 39,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -45,24 +45,25 @@
     "मेथिल, मी माझ्या हाताने बनवलेल्या कोल्हापुरी चपलांचे आणि मातीच्या भांड्यांचे फोटो ऑनलाइन विक्रीसाठी काढले आहेत, पण ते खूप गडद आणि कमी आकर्षक दिसतात. घरच्या घरी चांगले फोटो काढण्यासाठी आणि एडिट करण्यासाठी मी काय करू?",
     "மெத்தில், நான் என் கைவினை மண் பாண்டங்கள் மற்றும் டெரகோட்டா நகைகளின் படங்களை ஆன்லைன் கடைக்காக எடுத்துள்ளேன். ஆனால் வெளிச்சம் சீராக இல்லை, பின்புலமும் கொஞ்சம் கவனத்தை சிதறடிக்கிறது. ஒரே மாதிரியான அளவில், சுத்தமான பின்புலத்துடன், வேகமாக விற்க உதவும் வகையில் இந்தப் படங்களை எப்படிச் சீரமைப்பது?",
     "メチル、手描きの友禅染めのスカーフをオンラインストア用に撮影しました。シルクの光沢や繊細な筆致を損なわずに色味を正確に再現し、SNSやECサイト向けに複数サイズへ一括リサイズ・書き出しするワークフローを教えてください。",
-    "Methyl, maine apni custom streetwear hoodie designs ke mockups aur lookbook photos shoot kiye hain, par Instagram aur Shopify store ke liye unka color tone, lighting aur fabric texture consistent nahi lag raha—isse kaise fix karun?"
+    "Methyl, maine apni custom streetwear hoodie designs ke mockups aur lookbook photos shoot kiye hain, par Instagram aur Shopify store ke liye unka color tone, lighting aur fabric texture consistent nahi lag raha—isse kaise fix karun?",
+    "मेथिल, मैंने अपने हाथ से बने पीतल के दीयों और तांबे के बर्तनों की तस्वीरें खींची हैं ताकि मैं उन्हें ऑनलाइन कैटलॉग में डाल सकूँ। इन धातुओं की चमक, बारीक नक्काशी और असली रंग को बिना ज़्यादा चकाचौंध या रंग बदले कैसे दिखाऊँ?"
   ],
-  "last_run_at": "2026-12-20 02:53:13",
+  "last_run_at": "2026-12-20 03:00:30",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, maine apni custom streetwear hoodie designs ke mockups aur lookbook photos shoot kiye hain, par Instagram aur Shopify store ke liye unka color tone, lighting aur fabric texture consistent nahi lag raha—isse kaise fix karun?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मैंने अपने हाथ से बने पीतल के दीयों और तांबे के बर्तनों की तस्वीरें खींची हैं ताकि मैं उन्हें ऑनलाइन कैटलॉग में डाल सकूँ। इन धातुओं की चमक, बारीक नक्काशी और असली रंग को बिना ज़्यादा चकाचौंध या रंग बदले कैसे दिखाऊँ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 113,
+  "total_corpus_samples": 114,
   "total_clusters": 10,
-  "vocab_size": 3899,
+  "vocab_size": 3991,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 5,
     "coding_web_dev": 21,
     "identity_memory": 15,
     "image_vision_media": 4,
-    "general_dialogue": 15,
+    "general_dialogue": 16,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -71,10 +72,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 99,
+    "step": 100,
     "target_steps": 2000,
-    "progress_pct": 28.19,
-    "total_tokens_trained": 6407,
+    "progress_pct": 29.01,
+    "total_tokens_trained": 6478,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -84,16 +85,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2185,
+    "current_loss": 2.0915,
     "best_loss": 0.8695,
-    "perplexity": 9.19,
+    "perplexity": 8.1,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 21,
       "identity_memory": 6,
       "image_vision_media": 4,
-      "general_dialogue": 15,
+      "general_dialogue": 16,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -102,19 +103,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 25,
-      "hindi_devanagari": 15,
+      "hindi_devanagari": 16,
       "european_latin": 8,
       "indic_regional": 4,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 75,
-        "loss": 1.5774,
-        "cluster": "detailed_code_gen",
-        "language": "european_latin",
-        "progress_pct": 31.38
-      },
       {
         "step": 76,
         "loss": 1.6519,
@@ -282,32 +276,39 @@
         "cluster": "greeting_casual",
         "language": "hinglish",
         "progress_pct": 28.19
+      },
+      {
+        "step": 100,
+        "loss": 2.0915,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.01
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 113,
+    "current_samples": 114,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 387,
+        "remaining_samples": 386,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2887,
+        "remaining_samples": 2886,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9887,
+        "remaining_samples": 9886,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
