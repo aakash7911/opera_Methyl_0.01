@@ -1,0 +1,27 @@
+{
+  "chat_id": "2daec37783",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=stud",
+  "created_at": "2026-12-20 20:58:43",
+  "updated_at": "2026-12-20 21:00:27",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=study_exam_qa). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: 1st sem web development exam ke important questions batao",
+      "timestamp": "2026-12-20 21:00:27",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "1st semester web development exam ke liye ye topics aur questions sabse zyada aate hain. Exam preparation ke liye inhe achhe se practice karo.\n\nHTML aur Web Basics\n\n- What is HTML and explain its basic structure (DOCTYPE, html, head, body)?\n\n- Difference between block-level and inline elements with examples (div vs span, p vs a).\n\n- Explain HTML lists (ordered, unordered, description list) and HTML tables (table, tr, th, td, colspan, rowspan).\n\n- What are semantic HTML tags (header, nav, main, section, article, footer) and why use them?\n\n- Explain HTML forms and common input types (text, password, radio, checkbox, submit, label).\n\nCSS aur Styling\n\n- What is CSS and what are the three ways to apply it (inline, internal, external)?\n\n- Explain CSS selectors (element, class, id, group, descendant) and specificity order.\n\n- What is the CSS Box Model (content, padding, border, margin) and how does box-sizing: border-box work?\n\n- Difference between position values (static, relative, absolute, fixed, sticky).\n\n- Explain Flexbox or CSS Grid basics for page layout.\n\nJavaScript aur Client-Side Basics\n\n- What is JavaScript and how do variables work using var, let, and const?\n\n- Explain data types, operators, conditional statements (if-else, switch), and loops (for, while).\n\n- What are functions, arrays, and objects in JavaScript?\n\n- How does DOM manipulation work (getElementById, querySelector, event listeners like click/submit)?\n\n- Difference between client-side and server-side scripting, and how HTTP/URLs work at a basic level.\n\nShort Answer / Practical Questions\n\n- Difference between ID and Class in HTML/CSS.\n\n- Purpose of meta tags in HTML head section.\n\n- Create a simple registration or login form using HTML and CSS.\n\nYe raha ek chhota sa runnable example jo HTML form aur CSS styling ko ek saath dikhata hai.\n\nFILE: index.html\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Student Contact Form</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      background: #f4f6f8;\n      padding: 24px;\n    }\n    .card {\n      max-width: 380px;\n      margin: auto;\n      background: #ffffff;\n      padding: 20px;\n      border-radius: 8px;\n    }\n    label {\n      display: block;\n      margin-top: 12px;\n      font-size: 14px;\n    }\n    input {\n      width: 100%;\n      padding: 8px;\n      margin-top: 4px;\n      box-sizing: border-box;\n    }\n    button {\n      margin-top: 16px;\n      padding: 10px 14px;\n      width: 100%;\n      cursor: pointer;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <h2>Student Form</h2>\n    <form id=\"studentForm\">\n      <label for=\"name\">Name</label>\n      <input id=\"name\" type=\"text\" required />\n\n      <label for=\"email\">Email</label>\n      <input id=\"email\" type=\"email\" required />\n\n      <button type=\"submit\">Submit</button>\n    </form>\n  </div>\n</body>\n</html>\n```\nAgar tumhare syllabus mein koi specific unit ya university ka naam hai, to batao hum uske hisaab se aur focused questions nikaal sakte hain.",
+      "timestamp": "2026-12-20 21:00:27",
+      "files": [
+        "index.html"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "index.html": "index.html: (53 lines implemented)"
+  },
+  "attachments": []
+}
