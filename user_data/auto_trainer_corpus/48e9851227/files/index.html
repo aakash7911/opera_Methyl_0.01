@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeToggle" aria-label="Switch color theme">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Web Developer</p>
+          <h1>Fast, clean, aur responsive web experiences banata hoon.</h1>
+          <p class="hero-subtext">
+            Main modern interfaces, scalable frontends, aur practical tools design aur build karta hoon jo real users ke liye smoothly kaam karein.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Projects Dekho</a>
+            <a href="#contact" class="btn btn-secondary">Baat Karein</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span>Available for freelance & full-time roles</span>
+          </div>
+          <h2>Quick Snapshot</h2>
+          <ul class="snapshot-list">
+            <li>Experience: 4+ years building web apps</li>
+            <li>Focus: Semantic HTML, Modern CSS, Vanilla JS</li>
+            <li>Approach: Accessibility, speed, aur clean structure</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About Me</p>
+          <h2>Code aur design ke beech ka bridge</h2>
+        </div>
+        <p class="section-lead">
+          Mujhe aise web products banana pasand hai jo dekhne mein saaf hon, mobile se lekar desktop tak har screen par bina toote chalें, aur code base mein maintain karna aasaan ho.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI & Landing</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>TaskFlow Board</h3>
+            <p>Lightweight kanban board with local storage persistence, keyboard shortcuts, aur responsive columns.</p>
+            <div class="tech-stack">HTML · CSS · JavaScript</div>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <span class="tag">UI & Landing</span>
+            <h3>Studio Grid System</h3>
+            <p>Modular landing page layout with fluid typography, adaptive spacing, aur high-contrast themes.</p>
+            <div class="tech-stack">HTML · CSS Grid</div>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>DevNotes Quick</h3>
+            <p>Fast browser scratchpad with instant search filter, word count, aur clean distraction-free layout.</p>
+            <div class="tech-stack">HTML · CSS · JS</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Core Stack</p>
+          <h2>Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Frontend</h3>
+            <ul>
+              <li>Semantic HTML5 & ARIA basics</li>
+              <li>CSS3, Flexbox, CSS Grid, Custom Properties</li>
+              <li>ES6+ JavaScript & DOM state handling</li>
+            </ul>
+          </div>
+          <div class="skill-box">
+            <h3>Performance & UX</h3>
+            <ul>
+              <li>Mobile-first responsive layouts</li>
+              <li>Light/Dark theme persistence</li>
+              <li>Clean form validation & feedback</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <div class="section-heading">
+          <p class="eyebrow">Get In Touch</p>
+          <h2>Contact Me</h2>
+        </div>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Naam</label>
+            <input type="text" id="name" name="name" placeholder="Apna naam likhein" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Project ya inquiry ke baare mein likhein..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Message Bhejein</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>2026 Aarav Sharma. Built with HTML, CSS, and JavaScript.</p>
+      <a href="#hero">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
