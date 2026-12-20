@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 101,
-  "samples_added": 135,
-  "ai_generated_questions": 76,
+  "cycles_completed": 102,
+  "samples_added": 136,
+  "ai_generated_questions": 77,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -81,20 +81,21 @@
     "मेथिल, मी पुढच्या महिन्यापासून पूर्णवेळ रिमोट सॉफ्टवेअर डेव्हलपर म्हणून काम सुरू करणार आहे. घरून काम करताना उत्पादकता टिकवणे, झोपेचे चक्र आणि व्यायामाचे वेळापत्रक सांभाळणे, तसेच पेमेंट्स आणि टॅक्ससाठी योग्य प्रणाली कशी सेट करावी, याबद्दल मला सविस्तर मार्गदर्शन करशील का?",
     "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் பேக்கரி மற்றும் கைவினைப் பலகாரக் கடை தொடங்கத் திட்டமிட்டுள்ளேன். ஆர்டர்களைக் கண்காணிக்கவும், டெலிவரி நேரங்களை நிர்வகிக்கவும், வாடிக்கையாளர்களுக்கு தானியங்கி நினைவூட்டல்களை அனுப்பவும் எளிய சிஸ்டம் மற்றும் வாராந்திர வேலைத் திட்டத்தை எப்படி அமைப்பது?",
     "メチル、来年春の2週間で初めての北海道旅行を計画しています。車なしで札幌・小樽・函館を効率よく回るルートと、季節ごとの服装や持ち物のポイントを教えてもらえますか？",
-    "मेथिल, मैं अगले महीने से एक छोटा ऑनलाइन फ़िटनेस और न्यूट्रिशन कोचिंग बिज़नेस शुरू कर रहा हूँ। क्लाइंट्स के वर्कआउट और डाइट प्लान ट्रैक करने, पेमेंट लेने और सोशल मीडिया से लीड्स लाने के लिए मुझे कौन-कौन से टूल्स और कैसा सिस्टम बनाना चाहिए?"
+    "मेथिल, मैं अगले महीने से एक छोटा ऑनलाइन फ़िटनेस और न्यूट्रिशन कोचिंग बिज़नेस शुरू कर रहा हूँ। क्लाइंट्स के वर्कआउट और डाइट प्लान ट्रैक करने, पेमेंट लेने और सोशल मीडिया से लीड्स लाने के लिए मुझे कौन-कौन से टूल्स और कैसा सिस्टम बनाना चाहिए?",
+    "Methyl, I'm hosting a mixed-language dinner party with friends from India, the US, and Europe and want to make sure everyone feels comfortable switching between English, Hindi, and Hinglish while we play trivia and cook together. How can I structure the menu, playlists, and games so nobody gets left out, and how do I handle conversations when people slip into different languages mid-sentence?"
   ],
-  "last_run_at": "2026-12-20 07:54:36",
+  "last_run_at": "2026-12-20 08:01:57",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अगले महीने से एक छोटा ऑनलाइन फ़िटनेस और न्यूट्रिशन कोचिंग बिज़नेस शुरू कर रहा हूँ। क्लाइंट्स के वर्कआउट और डाइट प्लान ट्रैक करने, पेमेंट लेने और सोशल मीडिया से लीड्स लाने के लिए मुझे कौन-कौन से टूल्स और कैसा सिस्टम बनाना चाहिए?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm hosting a mixed-language dinner party with friends from India, the US, and Europe and want to make sure everyone feels comfortable switching between English, Hindi, and Hinglish while we play trivia and cook together. How can I structure the menu, playlists, and games so nobody gets left out, and how do I handle conversations when people slip into different languages mid-sentence?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 156,
+  "total_corpus_samples": 157,
   "total_clusters": 10,
-  "vocab_size": 6262,
+  "vocab_size": 6332,
   "cluster_counts": {
     "greeting_casual": 33,
-    "multilingual_all": 6,
+    "multilingual_all": 7,
     "coding_web_dev": 30,
     "identity_memory": 21,
     "image_vision_media": 9,
@@ -107,10 +108,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 135,
+    "step": 136,
     "target_steps": 2000,
-    "progress_pct": 28.52,
-    "total_tokens_trained": 8963,
+    "progress_pct": 27.02,
+    "total_tokens_trained": 9034,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -120,12 +121,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.354,
+    "current_loss": 2.6025,
     "best_loss": 0.8695,
-    "perplexity": 10.53,
+    "perplexity": 13.5,
     "clusters_trained": {
       "greeting_casual": 33,
-      "multilingual_all": 2,
+      "multilingual_all": 3,
       "coding_web_dev": 30,
       "identity_memory": 11,
       "image_vision_media": 5,
@@ -137,20 +138,13 @@
     },
     "languages_trained": {
       "hinglish": 46,
-      "english": 29,
+      "english": 30,
       "hindi_devanagari": 28,
       "european_latin": 16,
       "indic_regional": 8,
       "cjk_japanese": 8
     },
     "loss_history": [
-      {
-        "step": 111,
-        "loss": 2.3644,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 27.68
-      },
       {
         "step": 112,
         "loss": 2.1995,
@@ -318,32 +312,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.52
+      },
+      {
+        "step": 136,
+        "loss": 2.6025,
+        "cluster": "multilingual_all",
+        "language": "english",
+        "progress_pct": 27.02
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 156,
+    "current_samples": 157,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 344,
+        "remaining_samples": 343,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2844,
+        "remaining_samples": 2843,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9844,
+        "remaining_samples": 9843,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
