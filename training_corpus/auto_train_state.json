@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 229,
-  "samples_added": 236,
-  "ai_generated_questions": 178,
+  "cycles_completed": 230,
+  "samples_added": 237,
+  "ai_generated_questions": 179,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -182,22 +182,23 @@
     "Methyl, board exam ya competitive exam ke time syllabus bahut bada lagta hai aur revision kaise karun taaki sab yaad rahe?",
     "मेथिल, मुझे भारत में सोलर रूफटॉप सब्सिडी (पीएम सूर्य घर योजना) के लिए ऑनलाइन आवेदन करने की पूरी प्रक्रिया, पात्रता और जरूरी दस्तावेजों के बारे में विस्तार से बताओ, ताकि मैं सही जानकारी के साथ आवेदन कर सकूँ।",
     "Methyl, I'm planning a low-maintenance native pollinator garden in the Pacific Northwest—can you help me research what hardy perennial plants thrive here, what soil and sun conditions they need, and how to space them out so the garden looks good year-round?",
-    "Methyl, necesito investigar el mercado de SaaS B2B en América Latina para un informe de expansión: ¿qué fuentes, métricas y pasos me recomiendas para recopilar datos confiables y estructurar la investigación en la web?"
+    "Methyl, necesito investigar el mercado de SaaS B2B en América Latina para un informe de expansión: ¿qué fuentes, métricas y pasos me recomiendas para recopilar datos confiables y estructurar la investigación en la web?",
+    "Methyl, je veux comparer les principales plateformes d'hébergement cloud en Europe pour une application web qui doit respecter le RGPD. Comment structurer une recherche fiable sur le web et quels critères vérifier en priorité ?"
   ],
-  "last_run_at": "2026-12-20 21:40:56",
+  "last_run_at": "2026-12-20 21:47:58",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito investigar el mercado de SaaS B2B en América Latina para un informe de expansión: ¿qué fuentes, métricas y pasos me recomiendas para recopilar datos confiables y estructurar la investigación en la web?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je veux comparer les principales plateformes d'hébergement cloud en Europe pour une application web qui doit respecter le RGPD. Comment structurer une recherche fiable sur le web et quels critères vérifier en priorité ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 276,
+  "total_corpus_samples": 277,
   "total_clusters": 10,
-  "vocab_size": 11268,
+  "vocab_size": 11310,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 10,
     "coding_web_dev": 38,
-    "identity_memory": 59,
+    "identity_memory": 60,
     "image_vision_media": 12,
     "general_dialogue": 80,
     "phone_automation": 11,
@@ -208,10 +209,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 236,
+    "step": 237,
     "target_steps": 2000,
-    "progress_pct": 30.09,
-    "total_tokens_trained": 16134,
+    "progress_pct": 29.42,
+    "total_tokens_trained": 16205,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -221,14 +222,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6315,
+    "current_loss": 2.7438,
     "best_loss": 0.8695,
-    "perplexity": 13.89,
+    "perplexity": 15.55,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
-      "identity_memory": 36,
+      "identity_memory": 37,
       "image_vision_media": 5,
       "general_dialogue": 80,
       "phone_automation": 11,
@@ -240,18 +241,11 @@
       "hinglish": 55,
       "english": 40,
       "hindi_devanagari": 63,
-      "european_latin": 38,
+      "european_latin": 39,
       "indic_regional": 19,
       "cjk_japanese": 21
     },
     "loss_history": [
-      {
-        "step": 212,
-        "loss": 2.5436,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.85
-      },
       {
         "step": 213,
         "loss": 2.5738,
@@ -419,32 +413,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 30.09
+      },
+      {
+        "step": 237,
+        "loss": 2.7438,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.42
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 276,
+    "current_samples": 277,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 224,
+        "remaining_samples": 223,
         "estimated_days_left": 1.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2724,
+        "remaining_samples": 2723,
         "estimated_days_left": 15.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9724,
+        "remaining_samples": 9723,
         "estimated_days_left": 54.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
