@@ -1,0 +1,29 @@
+{
+  "chat_id": "29e1b61347",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=stud",
+  "created_at": "2026-12-20 06:33:18",
+  "updated_at": "2026-12-20 06:34:36",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=study_exam_qa). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: 1st sem web development exam ke important questions batao",
+      "timestamp": "2026-12-20 06:34:36",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "1st semester ke web development exam ke liye sabse important topics HTML, CSS, basic JavaScript, aur web architecture ke aas-paas ghoomte hain. Niche exam ke liye important questions aur short answers diye gaye hain.\n\nHTML aur Web Basics\n\n- Web kya hai aur HTTP / HTTPS mein kya fark hai? Client-server model kaise kaam karta hai?\n\n- HTML5 ke semantic tags (jaise header, nav, main, article, section, footer) kya hain aur inke kya fayde hain?\n\n- HTML forms aur input types (text, email, password, radio, checkbox, submit) samjhao. GET aur POST method mein kya antar hai?\n\n- HTML tables (table, tr, th, td, colspan, rowspan) aur lists (ul, ol, dl) ke examples likho.\n\n- Block-level elements aur inline elements mein kya fark hai? (Jaise div vs span).\n\nCSS (Cascading Style Sheets)\n\n- Inline CSS, Internal CSS, aur External CSS mein kya antar hai? Kaunsa method bade projects ke liye best hai?\n\n- CSS Box Model kya hai? Content, padding, border, aur margin ko diagram ya example ke saath samjhao.\n\n- CSS selectors (element, class ., id #, attribute, pseudo-classes) aur specificity kaise kaam karti hai?\n\n- Flexbox aur CSS Grid mein kya fark hai? Layout banane mein inka use kaise hota hai?\n\n- Position property (static, relative, absolute, fixed, sticky) aur responsive design mein media queries ka kya role hai?\n\nBasic JavaScript aur Web Concepts\n\n- JavaScript mein var, let, aur const mein kya fark hai? Data types aur operators samjhao.\n\n- DOM (Document Object Model) kya hai? JavaScript se kisi element ko select ya event handle (jaise click) kaise karte hain?\n\n- Form validation (client-side vs server-side) kyon zaroori hai?\n\n- Domain name, DNS (Domain Name System), web hosting, aur URL ke parts (protocol, domain, path) kya hote hain?\n\nExam Preparation Tips\n\n- Har theory question ke saath ek chhota code snippet aur ek simple diagram (jaise Box Model ya Client-Server) zaroor banao.\n\n- HTML tags aur CSS properties ki spelling aur syntax par dhyan do, kyunki practical aur short-answer dono mein marks kat sakte hain.\n\nYe ek simple sample code hai jo basic HTML structure aur form ko dikhata hai.\n\nFILE: index.html\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Student Registration</title>\n  <link rel=\"stylesheet\" href=\"style.css\" />\n</head>\n<body>\n  <header>\n    <h1>1st Sem Web Demo</h1>\n  </header>\n\n  <main>\n    <form action=\"/submit\" method=\"post\">\n      <label for=\"name\">Name:</label>\n      <input type=\"text\" id=\"name\" name=\"name\" required />\n\n      <label for=\"email\">Email:</label>\n      <input type=\"email\" id=\"email\" name=\"email\" required />\n\n      <button type=\"submit\">Submit</button>\n    </form>\n  </main>\n\n  <footer>\n    <p>Web Development Exam Practice</p>\n  </footer>\n</body>\n</html>\n```\nFILE: style.css\n\n```css\nbody {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  padding: 20px;\n  background-color: #f4f6f9;\n}\n\nform {\n  display: flex;\n  flex-direction: column;\n  gap: 10px;\n  max-width: 320px;\n  background: #ffffff;\n  padding: 16px;\n  border: 1px solid #d0d7de;\n}\n\nbutton {\n  padding: 8px 12px;\n  cursor: pointer;\n}\n```\nAgar tumhare syllabus mein koi specific unit ya topic (jaise PHP, Bootstrap, ya JavaScript arrays/loops) hai, to batao\u2014uske targeted questions aur answers bhi share kar sakta hoon.",
+      "timestamp": "2026-12-20 06:34:36",
+      "files": [
+        "index.html",
+        "style.css"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "index.html": "index.html: (30 lines implemented)",
+    "style.css": "style.css: (21 lines implemented)"
+  },
+  "attachments": []
+}
