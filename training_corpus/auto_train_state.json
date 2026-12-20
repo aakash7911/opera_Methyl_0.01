@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 166,
-  "samples_added": 189,
-  "ai_generated_questions": 131,
+  "cycles_completed": 167,
+  "samples_added": 190,
+  "ai_generated_questions": 132,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -135,22 +135,23 @@
     "Methyl, maine shaadi ki kuch outdoor photos click ki hain दोपहर ki kadak dhoop mein, aur faces pe harsh shadows aur overexposed highlights aa gaye hain. Unhe natural aur balanced look dene ke liye kya editing workflow use karna chahiye?",
     "मेथिल, मैंने चलती हुई ट्रेन की खिड़की से बाहर के नज़ारों के कुछ वीडियो और फ़ोटो रिकॉर्ड किए हैं, लेकिन खिड़की के शीशे पर पड़ने वाली धूप की चमक और हल्के मोशन ब्लर की वजह से दृश्य धुंधले लग रहे हैं। इन्हें बिना कृत्रिम लगे कैसे साफ और संतुलित किया जा सकता है?",
     "Methyl, I took a bunch of food photos at a dim restaurant last night and they look either too orange or washed out under the flash—how can I edit them on my phone so the food actually looks appetizing?",
-    "Methyl, tomé varias fotos de retratos junto a una ventana grande al atardecer y en algunas la luz lateral me quedó demasiado dura en un lado del rostro. ¿Cómo puedo suavizar esas sombras y equilibrar la exposición sin que la foto pierda naturalidad?"
+    "Methyl, tomé varias fotos de retratos junto a una ventana grande al atardecer y en algunas la luz lateral me quedó demasiado dura en un lado del rostro. ¿Cómo puedo suavizar esas sombras y equilibrar la exposición sin que la foto pierda naturalidad?",
+    "Methyl, j'ai pris plusieurs photos de paysages urbains de nuit à main levée avec mon smartphone et elles sont assez floues à cause du manque de lumière. Comment puis-je les améliorer efficacement en retouche ?"
   ],
-  "last_run_at": "2026-12-20 15:19:33",
+  "last_run_at": "2026-12-20 15:26:34",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, tomé varias fotos de retratos junto a una ventana grande al atardecer y en algunas la luz lateral me quedó demasiado dura en un lado del rostro. ¿Cómo puedo suavizar esas sombras y equilibrar la exposición sin que la foto pierda naturalidad?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai pris plusieurs photos de paysages urbains de nuit à main levée avec mon smartphone et elles sont assez floues à cause du manque de lumière. Comment puis-je les améliorer efficacement en retouche ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 218,
+  "total_corpus_samples": 219,
   "total_clusters": 10,
-  "vocab_size": 9279,
+  "vocab_size": 9330,
   "cluster_counts": {
     "greeting_casual": 35,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 37,
+    "identity_memory": 38,
     "image_vision_media": 9,
     "general_dialogue": 53,
     "phone_automation": 9,
@@ -161,10 +162,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 189,
+    "step": 190,
     "target_steps": 2000,
-    "progress_pct": 29.36,
-    "total_tokens_trained": 12797,
+    "progress_pct": 28.14,
+    "total_tokens_trained": 12868,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -174,14 +175,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5029,
+    "current_loss": 2.7035,
     "best_loss": 0.8695,
-    "perplexity": 12.22,
+    "perplexity": 14.93,
     "clusters_trained": {
       "greeting_casual": 35,
       "multilingual_all": 5,
       "coding_web_dev": 37,
-      "identity_memory": 21,
+      "identity_memory": 22,
       "image_vision_media": 5,
       "general_dialogue": 53,
       "phone_automation": 9,
@@ -193,18 +194,11 @@
       "hinglish": 50,
       "english": 36,
       "hindi_devanagari": 48,
-      "european_latin": 27,
+      "european_latin": 28,
       "indic_regional": 14,
       "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 165,
-        "loss": 2.3953,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.24
-      },
       {
         "step": 166,
         "loss": 2.3337,
@@ -372,32 +366,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.36
+      },
+      {
+        "step": 190,
+        "loss": 2.7035,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.14
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 218,
+    "current_samples": 219,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 282,
+        "remaining_samples": 281,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2782,
-        "estimated_days_left": 15.5,
+        "remaining_samples": 2781,
+        "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9782,
+        "remaining_samples": 9781,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
