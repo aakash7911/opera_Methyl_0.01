@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 108,
-  "samples_added": 141,
-  "ai_generated_questions": 82,
+  "cycles_completed": 109,
+  "samples_added": 142,
+  "ai_generated_questions": 83,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -87,17 +87,18 @@
     "মেথিল, আগামী মাসে আমার বিশ্ববিদ্যালয়ের ফিজিক্সের ইলেক্ট্রোম্যাগনেটিজম ও থার্মোডায়নামিক্স পরীক্ষা আছে। কম সময়ে কনসেপ্টগুলো গুছিয়ে নেওয়া, ফর্মুলা মনে রাখা এবং নিউমেরিক্যাল প্রবলেম সলভ করার জন্য একটি কার্যকর স্টাডি প্ল্যান ও কৌশল আমাকে বলে দাও।",
     "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षेची तयारी सुरू करायची आहे. भारतीय राज्यघटना आणि महाराष्ट्राचा भूगोल या दोन विषयांसाठी ६ आठवड्यांचा वास्तववादी अभ्यास आराखडा आणि उजळणीची पद्धत सांगशील का?",
     "மெத்தில், அடுத்த மாதம் என் பல்கலைக்கழகத் தேர்வு வருவதால் கணிதத்தில் மேட்ரிக்ஸ் (Matrices) மற்றும் ஐகென் மதிப்புகள் (Eigenvalues) பாடத்தை வேகமாகவும் தெளிவாகவும் எப்படிப் படிப்பது என்று ஒரு திட்டம் சொல்ல முடியுமா?",
-    "メチル、来月ある大学の世界史の試験に向けて、冷戦の主な対立ポイントと戦後秩序の変化を効率よく整理したいんだけど、どう勉強を進めればいいかな？"
+    "メチル、来月ある大学の世界史の試験に向けて、冷戦の主な対立ポイントと戦後秩序の変化を効率よく整理したいんだけど、どう勉強を進めればいいかな？",
+    "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock handling ke liye deadlock prevention aur deadlock avoidance ke beech main confuse ho raha hoon. Dono ka core difference kya hai aur exam ke liye main inhe aasani se kaise yaad rakh sakta hoon?"
   ],
-  "last_run_at": "2026-12-20 08:49:16",
+  "last_run_at": "2026-12-20 08:56:14",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月ある大学の世界史の試験に向けて、冷戦の主な対立ポイントと戦後秩序の変化を効率よく整理したいんだけど、どう勉強を進めればいいかな？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock handling ke liye deadlock prevention aur deadlock avoidance ke beech main confuse ho raha hoon. Dono ka core difference kya hai aur exam ke liye main inhe aasani se kaise yaad rakh sakta hoon?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 162,
+  "total_corpus_samples": 163,
   "total_clusters": 10,
-  "vocab_size": 6739,
+  "vocab_size": 6776,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 7,
@@ -106,17 +107,17 @@
     "image_vision_media": 9,
     "general_dialogue": 34,
     "phone_automation": 8,
-    "study_exam_qa": 6,
+    "study_exam_qa": 7,
     "detailed_code_gen": 7,
     "web_research_task": 6
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 141,
+    "step": 142,
     "target_steps": 2000,
-    "progress_pct": 29.1,
-    "total_tokens_trained": 9389,
+    "progress_pct": 28.37,
+    "total_tokens_trained": 9460,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -126,9 +127,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2916,
+    "current_loss": 2.4152,
     "best_loss": 0.8695,
-    "perplexity": 9.89,
+    "perplexity": 11.19,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 3,
@@ -137,12 +138,12 @@
       "image_vision_media": 5,
       "general_dialogue": 34,
       "phone_automation": 8,
-      "study_exam_qa": 5,
+      "study_exam_qa": 6,
       "detailed_code_gen": 5,
       "web_research_task": 6
     },
     "languages_trained": {
-      "hinglish": 46,
+      "hinglish": 47,
       "english": 30,
       "hindi_devanagari": 30,
       "european_latin": 17,
@@ -150,13 +151,6 @@
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 117,
-        "loss": 2.1795,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.02
-      },
       {
         "step": 118,
         "loss": 2.4202,
@@ -324,33 +318,40 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.1
+      },
+      {
+        "step": 142,
+        "loss": 2.4152,
+        "cluster": "study_exam_qa",
+        "language": "hinglish",
+        "progress_pct": 28.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 162,
+    "current_samples": 163,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 338,
+        "remaining_samples": 337,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2838,
+        "remaining_samples": 2837,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9838,
-        "estimated_days_left": 54.7,
+        "remaining_samples": 9837,
+        "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
