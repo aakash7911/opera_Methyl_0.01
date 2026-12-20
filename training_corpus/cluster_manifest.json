@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 13:43:56",
-  "total_samples": 205,
+  "updated_at": "2026-12-20 13:51:30",
+  "total_samples": 206,
   "total_clusters": 10,
-  "vocab_size": 8582,
+  "vocab_size": 8627,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -88,9 +88,9 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 32,
+      "samples": 33,
       "languages": {
-        "hinglish": 7,
+        "hinglish": 8,
         "hindi_devanagari": 11,
         "bengali": 1,
         "english": 3,
@@ -107,11 +107,11 @@
         "con",
         "mes",
         "name",
-        "celular",
-        "glass"
+        "000",
+        "acha"
       ],
       "avg_quality": 0.974,
-      "updated_at": "2026-12-20 13:14:33"
+      "updated_at": "2026-12-20 13:51:30"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -475,6 +475,7 @@
     "e65caf244e91078afd0983c1",
     "3df7de60758e539f66f7eb0a",
     "f5836b55747781508581acd4",
-    "da8b383dcd2003f09a1c2f4b"
+    "da8b383dcd2003f09a1c2f4b",
+    "a81de5211081da3b2c18adc6"
   ]
 }
