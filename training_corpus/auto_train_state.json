@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 114,
-  "samples_added": 147,
-  "ai_generated_questions": 88,
+  "cycles_completed": 115,
+  "samples_added": 148,
+  "ai_generated_questions": 89,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -93,17 +93,18 @@
     "Methyl, I want to do some research this week on open-source vector databases for a small RAG project I am building. Can you help me compare the top options and give me a solid research plan so I don't get stuck in analysis paralysis?",
     "Methyl, esta semana quiero investigar fuentes confiables y herramientas gratuitas para analizar el mercado de energías renovables en Latinoamérica. ¿Cómo puedo organizar la búsqueda y verificar que los datos estén actualizados?",
     "Methyl, cette semaine je veux faire une recherche web approfondie sur les alternatives européennes aux services cloud américains pour un projet d'entreprise. Comment m'organiser pour trouver des sources fiables et comparer les offres sans me perdre ?",
-    "মেথিল, আমি ছোট ব্যবসার দৈনন্দিন আয়-ব্যয় এবং মাসিক বাজেট ট্র্যাক করার জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) পাইথন অ্যাপ্লিকেশন তৈরি করতে চাই। SQLite ডেটাবেস ব্যবহার করে একাধিক ফাইলে সাজানো (multi-file) কোড দাও যেন আমি কমান্ড লাইন থেকে লেনদেন যোগ করতে পারি, ক্যাটাগরি অনুযায়ী খরচ দেখতে পারি এবং মাসিক বাজেটের তুলনায় খরচ কতটা হয়েছে তা সহজে যাচাই করতে পারি।"
+    "মেথিল, আমি ছোট ব্যবসার দৈনন্দিন আয়-ব্যয় এবং মাসিক বাজেট ট্র্যাক করার জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) পাইথন অ্যাপ্লিকেশন তৈরি করতে চাই। SQLite ডেটাবেস ব্যবহার করে একাধিক ফাইলে সাজানো (multi-file) কোড দাও যেন আমি কমান্ড লাইন থেকে লেনদেন যোগ করতে পারি, ক্যাটাগরি অনুযায়ী খরচ দেখতে পারি এবং মাসিক বাজেটের তুলনায় খরচ কতটা হয়েছে তা সহজে যাচাই করতে পারি।",
+    "मेथिल, मला Python आणि FastAPI वापरून एका लहान किराणा दुकानासाठी इन्व्हेंटरी आणि बिलिंग (GST सह) मॅनेजमेंट सिस्टमचा पूर्ण, चालणारा (runnable) कोड हवा आहे ज्यामध्ये SQLite डेटाबेस आणि JSON/CSV रिपोर्ट एक्सपोर्ट असेल. कृपया सर्व फाइल्स (`FILE: path` स्वरूपात) तपशीलवार लिही."
   ],
-  "last_run_at": "2026-12-20 09:32:51",
+  "last_run_at": "2026-12-20 09:40:32",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি ছোট ব্যবসার দৈনন্দিন আয়-ব্যয় এবং মাসিক বাজেট ট্র্যাক করার জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) পাইথন অ্যাপ্লিকেশন তৈরি করতে চাই। SQLite ডেটাবেস ব্যবহার করে একাধিক ফাইলে সাজানো (multi-file) কোড দাও যেন আমি কমান্ড লাইন থেকে লেনদেন যোগ করতে পারি, ক্যাটাগরি অনুযায়ী খরচ দেখতে পারি এবং মাসিক বাজেটের তুলনায় খরচ কতটা হয়েছে তা সহজে যাচাই করতে পারি।",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला Python आणि FastAPI वापरून एका लहान किराणा दुकानासाठी इन्व्हेंटरी आणि बिलिंग (GST सह) मॅनेजमेंट सिस्टमचा पूर्ण, चालणारा (runnable) कोड हवा आहे ज्यामध्ये SQLite डेटाबेस आणि JSON/CSV रिपोर्ट एक्सपोर्ट असेल. कृपया सर्व फाइल्स (`FILE: path` स्वरूपात) तपशीलवार लिही.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 168,
+  "total_corpus_samples": 169,
   "total_clusters": 10,
-  "vocab_size": 7059,
+  "vocab_size": 7085,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 7,
@@ -113,16 +114,16 @@
     "general_dialogue": 35,
     "phone_automation": 8,
     "study_exam_qa": 7,
-    "detailed_code_gen": 7,
+    "detailed_code_gen": 8,
     "web_research_task": 7
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 147,
+    "step": 148,
     "target_steps": 2000,
-    "progress_pct": 28.12,
-    "total_tokens_trained": 9815,
+    "progress_pct": 29.25,
+    "total_tokens_trained": 9886,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -132,9 +133,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4821,
+    "current_loss": 2.3042,
     "best_loss": 0.8695,
-    "perplexity": 11.97,
+    "perplexity": 10.02,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 3,
@@ -144,25 +145,18 @@
       "general_dialogue": 35,
       "phone_automation": 8,
       "study_exam_qa": 6,
-      "detailed_code_gen": 5,
+      "detailed_code_gen": 6,
       "web_research_task": 7
     },
     "languages_trained": {
       "hinglish": 47,
       "english": 31,
-      "hindi_devanagari": 32,
+      "hindi_devanagari": 33,
       "european_latin": 19,
       "indic_regional": 9,
       "cjk_japanese": 9
     },
     "loss_history": [
-      {
-        "step": 123,
-        "loss": 2.3657,
-        "cluster": "greeting_casual",
-        "language": "hinglish",
-        "progress_pct": 28.06
-      },
       {
         "step": 124,
         "loss": 2.3395,
@@ -330,32 +324,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.12
+      },
+      {
+        "step": 148,
+        "loss": 2.3042,
+        "cluster": "detailed_code_gen",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 168,
+    "current_samples": 169,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 332,
+        "remaining_samples": 331,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2832,
+        "remaining_samples": 2831,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9832,
+        "remaining_samples": 9831,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
