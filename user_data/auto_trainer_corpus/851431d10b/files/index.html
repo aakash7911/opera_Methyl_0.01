@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1st Sem Web Dev Practice</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Web Development Notes</h1>
+    <nav>
+      <a href="#html">HTML</a>
+      <a href="#css">CSS</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="html" class="card">
+      <h2>HTML Basics</h2>
+      <p>Semantic tags structure aur accessibility dono improve karte hain.</p>
+    </section>
+
+    <section id="css" class="card">
+      <h2>CSS Box Model</h2>
+      <p>Har element content, padding, border aur margin se bana hota hai.</p>
+    </section>
+
+    <section id="contact" class="card">
+      <h2>Quick Form</h2>
+      <form id="demoForm">
+        <label for="name">Naam:</label>
+        <input id="name" name="name" type="text" required />
+        <button type="submit">Submit</button>
+      </form>
+      <p id="statusMsg"></p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("demoForm");
+    const statusMsg = document.getElementById("statusMsg");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("name").value.trim();
+      statusMsg.textContent = "Shukriya " + nameVal + ", form submit ho gaya.";
+    });
+  </script>
+</body>
+</html>
