@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 66,
-  "samples_added": 110,
-  "ai_generated_questions": 49,
+  "cycles_completed": 68,
+  "samples_added": 111,
+  "ai_generated_questions": 51,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -56,21 +56,22 @@
     "メチル、来月の大学期末試験と資格試験の両立に向けた効果的な勉強スケジュールの立て方を教えてください。記憶に残りやすい復習法も知りたいです。",
     "Methyl, agle mahine mere semester exams aur coding interviews dono hain, toh main dono ke beech balance bana kar kaise padhai karun taaki kuch bhi miss na ho?",
     "मेथिल, अगले महीने मेरे बोर्ड/कॉलेज के एग्जाम और एक टेक्निकल कोडिंग टेस्ट दोनों हैं। दोनों के बीच समय कैसे बाँटूं और जो पढ़ूँ वह एग्जाम के दिन तक याद कैसे रखूँ?",
-    "Methyl, I have my anatomy and physiology midterm in three weeks and I keep getting mixed up between sympathetic and parasympathetic nervous system responses. Can you help me build a clear comparison and a study plan to lock them in before exam day?"
+    "Methyl, I have my anatomy and physiology midterm in three weeks and I keep getting mixed up between sympathetic and parasympathetic nervous system responses. Can you help me build a clear comparison and a study plan to lock them in before exam day?",
+    "Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python pour un gestionnaire de dépenses en ligne de commande avec persistance SQLite et tests unitaires, structuré en plusieurs fichiers avec le format `FILE: chemin` ?"
   ],
-  "last_run_at": "2026-12-20 04:15:23",
-  "last_cluster": "study_exam_qa",
-  "last_language": "English",
-  "last_prompt": "Methyl, I have my anatomy and physiology midterm in three weeks and I keep getting mixed up between sympathetic and parasympathetic nervous system responses. Can you help me build a clear comparison and a study plan to lock them in before exam day?",
+  "last_run_at": "2026-12-20 04:29:35",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "French",
+  "last_prompt": "Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python pour un gestionnaire de dépenses en ligne de commande avec persistance SQLite et tests unitaires, structuré en plusieurs fichiers avec le format `FILE: chemin` ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 124,
+  "total_corpus_samples": 125,
   "total_clusters": 10,
-  "vocab_size": 4734,
+  "vocab_size": 4748,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
-    "coding_web_dev": 21,
+    "coding_web_dev": 22,
     "identity_memory": 17,
     "image_vision_media": 5,
     "general_dialogue": 21,
@@ -82,10 +83,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 110,
+    "step": 111,
     "target_steps": 2000,
-    "progress_pct": 28.06,
-    "total_tokens_trained": 7188,
+    "progress_pct": 27.68,
+    "total_tokens_trained": 7259,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -95,13 +96,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2979,
+    "current_loss": 2.3644,
     "best_loss": 0.8695,
-    "perplexity": 9.95,
+    "perplexity": 10.64,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 21,
+      "coding_web_dev": 22,
       "identity_memory": 8,
       "image_vision_media": 5,
       "general_dialogue": 21,
@@ -114,18 +115,11 @@
       "hinglish": 45,
       "english": 27,
       "hindi_devanagari": 19,
-      "european_latin": 10,
+      "european_latin": 11,
       "indic_regional": 5,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 86,
-        "loss": 1.9513,
-        "cluster": "study_exam_qa",
-        "language": "english",
-        "progress_pct": 29.42
-      },
       {
         "step": 87,
         "loss": 1.9447,
@@ -293,32 +287,39 @@
         "cluster": "study_exam_qa",
         "language": "english",
         "progress_pct": 28.06
+      },
+      {
+        "step": 111,
+        "loss": 2.3644,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 27.68
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 124,
+    "current_samples": 125,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 376,
+        "remaining_samples": 375,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2876,
+        "remaining_samples": 2875,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9876,
+        "remaining_samples": 9875,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
