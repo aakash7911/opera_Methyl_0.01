@@ -1,0 +1,23 @@
+{
+  "chat_id": "0c4944a422",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-20 23:51:27",
+  "updated_at": "2026-12-20 23:53:35",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hinglish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, I'm planning a low-maintenance native pollinator gar; Methyl, necesito investigar el mercado de SaaS B2B en Am\u00e9ric; Methyl, je veux comparer les principales plateformes d'h\u00e9ber; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09ae\u09bf \u098f\u0995\u099f\u09bf \u099b\u09cb\u099f \u0987-\u0995\u09ae\u09be\u09b0\u09cd\u09b8 \u09b8\u09cd\u099f\u09cb\u09b0 \u09b6\u09c1\u09b0\u09c1 \u0995\u09b0\u09a4\u09c7 \u099a\u09be\u0987 \u09af\u09c7\u0996\u09be\u09a8\u09c7 \u09b9\u09b8\u09cd\u09a4; \u092e\u0947\u0925\u093f\u0932, \u092e\u0932\u093e \u0918\u0930\u092c\u0938\u0932\u094d\u092f\u093e \u092b\u094d\u0930\u0940\u0932\u093e\u0928\u094d\u0938 \u0935\u0947\u092c \u0921\u0947\u0935\u094d\u0939\u0932\u092a\u092e\u0947\u0902\u091f \u0906\u0923\u093f UI/UX \u0921\u093f\u091d\u093e; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0ba8\u0bbe\u0ba9\u0bcd \u0b92\u0bb0\u0bc1 \u0b9a\u0bbf\u0ba9\u0bcd\u0ba9 \u0b86\u0ba9\u0bcd\u0bb2\u0bc8\u0ba9\u0bcd \u0baa\u0bc1\u0ba4\u0bcd\u0ba4\u0b95\u0b95\u0bcd \u0b95\u0b9f\u0bc8 \u0ba4\u0bca\u0b9f\u0b99\u0bcd\u0b95 \u0ba8\u0bbf\u0ba9\u0bc8\u0b95\u0bcd\u0b95]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-20 23:53:35",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Methyl, mujhe Delhi mein best budget co-working spaces aur unke monthly passes ke baare mein research karke batao, jaise Connaught Place, Saket, aur Gurugram ke aas-paas kya options hain aur unmein kya facilities milti hain? || ANSWER: Delhi NCR mein budget co-working spaces ke liye Connaught Place, Saket, aur Gurugram (Cyber Hub ya Sohna Road ke aas-paas) kaafi achhe hubs hain jahan freelancers, startups, aur remote workers ko flexible plans milte hain. Aam taur par hot desk ya dedicated desk ke monthly passes jagah, building grade, aur seating type ke hisaab se alag hote hain, isliye shortlist karte waqt sirf base price ke bajaye hidden charges jaise meeting room credits, printing limits, aur weekend access zaroor check karna chahiye. Research karte waqt pehle har area mein 3-4 options compare karo aur dekho ki wahan high-speed redundant internet, power backup, ergonomic chairs, pantry/coffee, aur calm quiet zones hain ya nahi. Saath hi user reviews aur recent Google ya platform feedback se ye bhi verify karo ki peak hours mein seating availability kaisi rehti hai aur billing transparent hai ya nahi. Ek din ka trial pass ya day pass lena sabse smart step hota hai taaki noise level, commute time, aur work vibe khud test ki ja sake before committing to a monthly pass.",
+      "timestamp": "2026-12-20 23:53:35",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
