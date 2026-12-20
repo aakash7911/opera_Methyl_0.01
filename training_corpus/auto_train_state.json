@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 77,
-  "samples_added": 118,
-  "ai_generated_questions": 59,
+  "cycles_completed": 78,
+  "samples_added": 119,
+  "ai_generated_questions": 60,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -64,21 +64,22 @@
     "मेथिल, क्या तुम Python के स्टैंडर्ड लाइब्रेरी का उपयोग करके एक मल्टी-फ़ाइल नोट्स और रिमाइंडर CLI ऐप का पूरा, विस्तृत और सीधे चलने वाला कोड दे सकते हो, जिसमें JSON परसिस्टेंस, सर्च, और यूनिट टेस्ट शामिल हों?",
     "Methyl, can you write complete, detailed, and runnable Python code using only the standard library (`FILE: path` format with fenced code blocks) for a local Markdown note & backlink indexer that parses `[[wiki-links]]` and `#tags`, builds a SQLite search index, and supports search, backlink lookup, and orphan note detection from the command line?",
     "Methyl, necesito preparar un lote de 500 imágenes de productos para una tienda online: redimensionarlas manteniendo la relación de aspecto, centrarlas en un lienzo cuadrado blanco de 1080x1080 px y comprimirlas sin perder demasiada nitidez. ¿Cómo puedo hacerlo de forma automática y confiable con Python?",
-    "Methyl, j'ai un dossier de 300 photos prises lors d'un événement et certaines sont floues, mal orientées ou trop sombres. Comment puis-je automatiser un premier tri et une préparation propre en Python avant de les envoyer sur notre galerie ?"
+    "Methyl, j'ai un dossier de 300 photos prises lors d'un événement et certaines sont floues, mal orientées ou trop sombres. Comment puis-je automatiser un premier tri et une préparation propre en Python avant de les envoyer sur notre galerie ?",
+    "মেথিল, আমার ফোনে বা কম্পিউটারে জমা হওয়া কয়েকশো ছবি—বিশেষ করে ভ্রমণ ও প্রোডাক্টের ছবি—দ্রুত রিসাইজ, কম্প্রেস এবং তারিখ অনুযায়ী রিনেম করার জন্য সবচেয়ে ভালো উপায় কী? তুমি কি একটি কার্যকর Python স্ক্রিপ্ট ও ব্যবহারিক টিপস দিতে পারো?"
   ],
-  "last_run_at": "2026-12-20 05:36:09",
+  "last_run_at": "2026-12-20 05:43:23",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai un dossier de 300 photos prises lors d'un événement et certaines sont floues, mal orientées ou trop sombres. Comment puis-je automatiser un premier tri et une préparation propre en Python avant de les envoyer sur notre galerie ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমার ফোনে বা কম্পিউটারে জমা হওয়া কয়েকশো ছবি—বিশেষ করে ভ্রমণ ও প্রোডাক্টের ছবি—দ্রুত রিসাইজ, কম্প্রেস এবং তারিখ অনুযায়ী রিনেম করার জন্য সবচেয়ে ভালো উপায় কী? তুমি কি একটি কার্যকর Python স্ক্রিপ্ট ও ব্যবহারিক টিপস দিতে পারো?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 132,
+  "total_corpus_samples": 133,
   "total_clusters": 10,
-  "vocab_size": 5050,
+  "vocab_size": 5136,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
-    "coding_web_dev": 27,
+    "coding_web_dev": 28,
     "identity_memory": 18,
     "image_vision_media": 5,
     "general_dialogue": 21,
@@ -90,10 +91,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 118,
+    "step": 119,
     "target_steps": 2000,
-    "progress_pct": 27.56,
-    "total_tokens_trained": 7756,
+    "progress_pct": 28.38,
+    "total_tokens_trained": 7827,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -103,13 +104,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4202,
+    "current_loss": 2.2934,
     "best_loss": 0.8695,
-    "perplexity": 11.25,
+    "perplexity": 9.91,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 2,
-      "coding_web_dev": 27,
+      "coding_web_dev": 28,
       "identity_memory": 9,
       "image_vision_media": 5,
       "general_dialogue": 21,
@@ -121,19 +122,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 28,
-      "hindi_devanagari": 21,
+      "hindi_devanagari": 22,
       "european_latin": 13,
       "indic_regional": 6,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 94,
-        "loss": 2.2719,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.7
-      },
       {
         "step": 95,
         "loss": 2.1445,
@@ -301,32 +295,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 27.56
+      },
+      {
+        "step": 119,
+        "loss": 2.2934,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.38
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 132,
+    "current_samples": 133,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 368,
+        "remaining_samples": 367,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2868,
+        "remaining_samples": 2867,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9868,
+        "remaining_samples": 9867,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
