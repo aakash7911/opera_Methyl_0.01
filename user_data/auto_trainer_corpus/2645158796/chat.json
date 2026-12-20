@@ -1,0 +1,23 @@
+{
+  "chat_id": "2645158796",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-20 17:28:29",
+  "updated_at": "2026-12-20 17:30:27",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l; \u092d\u093e\u0930\u0924 \u092e\u0947\u0902 \u0905\u0917\u0932\u0947 \u092e\u0939\u0940\u0928\u0947 \u0939\u094b\u0928\u0947 \u0935\u093e\u0932\u0940 \u092c\u0921\u093c\u0940 \u091f\u0947\u0915 \u0914\u0930 \u0938\u094d\u091f\u093e\u0930\u094d\u091f\u0905\u092a \u0915\u0949\u0928\u094d\u092b\u094d\u0930\u0947]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-20 17:30:27",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "-> QUESTION: \u00bfC\u00f3mo puedo investigar de forma confiable los requisitos actuales de visado y los tiempos de espera para viajar a Jap\u00f3n desde Espa\u00f1a? || ANSWER: Para investigar los requisitos actuales de visado y los tiempos de espera para viajar a Jap\u00f3n desde Espa\u00f1a, empieza siempre por las fuentes oficiales, ya que las normas migratorias y los plazos de tramitaci\u00f3n pueden cambiar sin previo aviso. Primero, revisa la web oficial de la Embajada del Jap\u00f3n en Espa\u00f1a o del Ministerio de Asuntos Exteriores de Jap\u00f3n (MOFA) para confirmar si tu motivo de viaje (turismo, negocios, estudios o trabajo) exige visado previo o si aplica una exenci\u00f3n temporal o de corta estancia seg\u00fan tu pasaporte y nacionalidad. Segundo, comprueba los requisitos pr\u00e1cticos: vigencia m\u00ednima del pasaporte, billetes de entrada y salida o itinerario, prueba de alojamiento o solvencia econ\u00f3mica, y cualquier formulario o registro previo de entrada que est\u00e9 vigente. Tercero, para los tiempos de espera, consulta los avisos actualizados de la propia embajada o consulado correspondiente a tu demarcaci\u00f3n y ten en cuenta factores estacionales como temporadas altas de viaje o festivos tanto en Espa\u00f1a como en Jap\u00f3n, solicitando el tr\u00e1mite con suficiente antelaci\u00f3n. Por \u00faltimo, si encuentras informaci\u00f3n contradictoria en foros o blogs, contrasta siempre la fecha de publicaci\u00f3n y verifica el dato directamente en el comunicado oficial antes de comprar billetes no reembolsables.",
+      "timestamp": "2026-12-20 17:30:27",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
