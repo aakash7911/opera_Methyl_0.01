@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 57,
-  "samples_added": 101,
-  "ai_generated_questions": 40,
+  "cycles_completed": 58,
+  "samples_added": 102,
+  "ai_generated_questions": 41,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -47,22 +47,23 @@
     "メチル、手描きの友禅染めのスカーフをオンラインストア用に撮影しました。シルクの光沢や繊細な筆致を損なわずに色味を正確に再現し、SNSやECサイト向けに複数サイズへ一括リサイズ・書き出しするワークフローを教えてください。",
     "Methyl, maine apni custom streetwear hoodie designs ke mockups aur lookbook photos shoot kiye hain, par Instagram aur Shopify store ke liye unka color tone, lighting aur fabric texture consistent nahi lag raha—isse kaise fix karun?",
     "मेथिल, मैंने अपने हाथ से बने पीतल के दीयों और तांबे के बर्तनों की तस्वीरें खींची हैं ताकि मैं उन्हें ऑनलाइन कैटलॉग में डाल सकूँ। इन धातुओं की चमक, बारीक नक्काशी और असली रंग को बिना ज़्यादा चकाचौंध या रंग बदले कैसे दिखाऊँ?",
-    "Methyl, I took photos of my handmade stained-glass suncatchers on a sunny windowsill, but the glass looks too dark on the front side and the bright sky outside blows out the background. How can I light and edit them so the colors glow cleanly for my shop listing?"
+    "Methyl, I took photos of my handmade stained-glass suncatchers on a sunny windowsill, but the glass looks too dark on the front side and the bright sky outside blows out the background. How can I light and edit them so the colors glow cleanly for my shop listing?",
+    "Metil, tomé varias fotos de mis piezas de cerámica esmaltada a mano para mi catálogo digital, pero en las imágenes el vidriado se ve apagado y los colores reales no coinciden con lo que tengo en el taller. ¿Cómo puedo ajustar la luz, el encuadre y la edición para que se vean fieles y atractivas?"
   ],
-  "last_run_at": "2026-12-20 03:07:32",
+  "last_run_at": "2026-12-20 03:15:54",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, I took photos of my handmade stained-glass suncatchers on a sunny windowsill, but the glass looks too dark on the front side and the bright sky outside blows out the background. How can I light and edit them so the colors glow cleanly for my shop listing?",
+  "last_language": "Spanish",
+  "last_prompt": "Metil, tomé varias fotos de mis piezas de cerámica esmaltada a mano para mi catálogo digital, pero en las imágenes el vidriado se ve apagado y los colores reales no coinciden con lo que tengo en el taller. ¿Cómo puedo ajustar la luz, el encuadre y la edición para que se vean fieles y atractivas?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 115,
+  "total_corpus_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 4059,
+  "vocab_size": 4127,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 5,
     "coding_web_dev": 21,
-    "identity_memory": 16,
+    "identity_memory": 17,
     "image_vision_media": 4,
     "general_dialogue": 16,
     "phone_automation": 8,
@@ -73,10 +74,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 101,
+    "step": 102,
     "target_steps": 2000,
-    "progress_pct": 28.7,
-    "total_tokens_trained": 6549,
+    "progress_pct": 27.86,
+    "total_tokens_trained": 6620,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -86,14 +87,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1477,
+    "current_loss": 2.287,
     "best_loss": 0.8695,
-    "perplexity": 8.57,
+    "perplexity": 9.85,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 21,
-      "identity_memory": 7,
+      "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 16,
       "phone_automation": 8,
@@ -105,18 +106,11 @@
       "hinglish": 44,
       "english": 26,
       "hindi_devanagari": 16,
-      "european_latin": 8,
+      "european_latin": 9,
       "indic_regional": 4,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 77,
-        "loss": 1.3559,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 32.82
-      },
       {
         "step": 78,
         "loss": 1.6026,
@@ -284,32 +278,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 28.7
+      },
+      {
+        "step": 102,
+        "loss": 2.287,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 27.86
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 115,
+    "current_samples": 116,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 385,
+        "remaining_samples": 384,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2885,
+        "remaining_samples": 2884,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9885,
+        "remaining_samples": 9884,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
