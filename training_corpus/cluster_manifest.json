@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 18:28:25",
-  "total_samples": 246,
+  "updated_at": "2026-12-20 18:35:34",
+  "total_samples": 247,
   "total_clusters": 10,
-  "vocab_size": 10374,
+  "vocab_size": 10400,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -169,28 +169,28 @@
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
-      "samples": 10,
+      "samples": 11,
       "languages": {
-        "hinglish": 8,
+        "hinglish": 9,
         "european_latin": 1,
         "english": 1
       },
       "top_tokens": [
         "ho",
         "meri",
+        "methyl",
         "de",
         "des",
         "i",
         "les",
-        "methyl",
         "open",
         "seting",
         "9pn",
-        "agar",
-        "alarm"
+        "aas",
+        "aata"
       ],
-      "avg_quality": 0.947,
-      "updated_at": "2026-12-20 17:44:31"
+      "avg_quality": 0.948,
+      "updated_at": "2026-12-20 18:35:34"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
@@ -517,6 +517,7 @@
     "55edad65cdfad07bc64450c5",
     "9506b839bd667d8a3c7b07a5",
     "4d86ba9dde1e273bac2f0d11",
-    "9bcee2f867dd25e37ee68302"
+    "9bcee2f867dd25e37ee68302",
+    "7b31ed2930752b77170efbf3"
   ]
 }
