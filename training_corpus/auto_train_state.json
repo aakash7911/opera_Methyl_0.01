@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 148,
-  "samples_added": 171,
-  "ai_generated_questions": 113,
+  "cycles_completed": 149,
+  "samples_added": 172,
+  "ai_generated_questions": 114,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -117,22 +117,23 @@
     "Methyl, mujhe ek chhota sa online clothing store launch karna hai jisme Hindi, English aur Hinglish teeno mein customer support aur product descriptions hon—is ke liye ek practical roadmap, sample product copy, aur WhatsApp/website automation ke ideas de sakte ho?",
     "मेथिल, मैं अगले साल प्रतियोगी परीक्षाओं की तैयारी शुरू कर रहा हूँ और समय प्रबंधन को लेकर थोड़ा परेशान हूँ। कॉलेज और कोचिंग के साथ रोज़ाना 6 से 7 घंटे प्रभावी पढ़ाई कैसे करूँ ताकि बैकलॉग न बने?",
     "Methyl, I have six months left to prepare for my graduate school entrance exam and feel overwhelmed by the syllabus—can you help me build a realistic study plan and show me how to use active recall effectively?",
-    "Methyl, necesito investigar opciones de alojamiento económico y bien conectado en Valencia para pasar dos semanas trabajando en remoto en primavera. ¿Me ayudas a estructurar la búsqueda y qué aspectos debo comparar?"
+    "Methyl, necesito investigar opciones de alojamiento económico y bien conectado en Valencia para pasar dos semanas trabajando en remoto en primavera. ¿Me ayudas a estructurar la búsqueda y qué aspectos debo comparar?",
+    "Methyl, j'aimerais créer un petit tableau de bord personnel sur la qualité de l'air et la météo en France. Peux-tu m'aider à rechercher des sources de données fiables, des API publiques et les critères à vérifier avant de choisir celles à intégrer ?"
   ],
-  "last_run_at": "2026-12-20 13:07:27",
+  "last_run_at": "2026-12-20 13:14:33",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito investigar opciones de alojamiento económico y bien conectado en Valencia para pasar dos semanas trabajando en remoto en primavera. ¿Me ayudas a estructurar la búsqueda y qué aspectos debo comparar?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'aimerais créer un petit tableau de bord personnel sur la qualité de l'air et la météo en France. Peux-tu m'aider à rechercher des sources de données fiables, des API publiques et les critères à vérifier avant de choisir celles à intégrer ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 200,
+  "total_corpus_samples": 201,
   "total_clusters": 10,
-  "vocab_size": 8234,
+  "vocab_size": 8288,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 31,
+    "identity_memory": 32,
     "image_vision_media": 9,
     "general_dialogue": 43,
     "phone_automation": 9,
@@ -143,10 +144,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 171,
+    "step": 172,
     "target_steps": 2000,
-    "progress_pct": 28.17,
-    "total_tokens_trained": 11519,
+    "progress_pct": 29.13,
+    "total_tokens_trained": 11590,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -156,14 +157,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6002,
+    "current_loss": 2.4498,
     "best_loss": 0.8695,
-    "perplexity": 13.47,
+    "perplexity": 11.59,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 37,
-      "identity_memory": 15,
+      "identity_memory": 16,
       "image_vision_media": 5,
       "general_dialogue": 43,
       "phone_automation": 9,
@@ -175,18 +176,11 @@
       "hinglish": 49,
       "english": 34,
       "hindi_devanagari": 41,
-      "european_latin": 23,
+      "european_latin": 24,
       "indic_regional": 12,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 147,
-        "loss": 2.4821,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.12
-      },
       {
         "step": 148,
         "loss": 2.3042,
@@ -354,32 +348,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.17
+      },
+      {
+        "step": 172,
+        "loss": 2.4498,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.13
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 200,
+    "current_samples": 201,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 300,
+        "remaining_samples": 299,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2800,
+        "remaining_samples": 2799,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9800,
+        "remaining_samples": 9799,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
