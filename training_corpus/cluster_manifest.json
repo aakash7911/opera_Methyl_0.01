@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 06:05:10",
-  "total_samples": 136,
+  "updated_at": "2026-12-20 06:05:45",
+  "total_samples": 137,
   "total_clusters": 10,
-  "vocab_size": 5349,
+  "vocab_size": 927,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,30 +86,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 18,
+      "samples": 19,
       "languages": {
         "hinglish": 5,
-        "hindi_devanagari": 7,
+        "hindi_devanagari": 8,
         "bengali": 1,
         "english": 2,
         "european_latin": 3
       },
       "top_tokens": [
-        "de",
-        "en",
-        "kiya",
-        "el",
-        "et",
         "methyl",
-        "name",
-        "con",
-        "des",
-        "glass",
-        "i",
-        "mes"
+        "answer",
+        "you",
+        "ai",
+        "akash",
+        "by",
+        "founded",
+        "raj",
+        "helpful",
+        "1",
+        "avoid",
+        "create"
       ],
-      "avg_quality": 0.975,
-      "updated_at": "2026-12-20 05:29:03"
+      "avg_quality": 0.96,
+      "updated_at": "2026-12-20 06:05:45"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -401,6 +401,7 @@
     "2f298b7003065ebea264fe6f",
     "6fc9125a3eea5249c00ad680",
     "c80a6c48a16e7ecb541d70f0",
-    "4543b130cab4c02de34057ec"
+    "4543b130cab4c02de34057ec",
+    "9737bd12d84e2a3d037926a1"
   ]
 }
