@@ -1,0 +1,45 @@
+{
+  "chat_id": "5f44b62618",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-20 20:44:58",
+  "updated_at": "2026-12-20 20:47:17",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'multilingual_all'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [ek neon purple cyberpunk city ki photo banao]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-20 20:47:17",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Ye rahi aapki photo (methyl_photo.jpg)! Aap is par '\ud83c\udfa8 Studio' click karke filters/text edit bhi kar sakte hain.",
+      "timestamp": "2026-12-20 20:47:17",
+      "files": [],
+      "attachments": [
+        {
+          "name": "methyl_photo.jpg",
+          "kind": "image",
+          "mime": "image/jpeg",
+          "size": 47542,
+          "summary": "methyl_photo.jpg | 768x724 (landscape) | JPEG/RGB | 46KB | tone: dark | colors: #1e0e39, #14072f, #4e2386, #2f1450",
+          "source": "ai_generated",
+          "uploaded_at": "2026-12-20 20:47:17"
+        }
+      ]
+    }
+  ],
+  "file_summaries": {},
+  "attachments": [
+    {
+      "name": "methyl_photo.jpg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "size": 47542,
+      "summary": "methyl_photo.jpg | 768x724 (landscape) | JPEG/RGB | 46KB | tone: dark | colors: #1e0e39, #14072f, #4e2386, #2f1450",
+      "extracted_text": "",
+      "source": "ai_generated",
+      "uploaded_at": "2026-12-20 20:47:17"
+    }
+  ]
+}
