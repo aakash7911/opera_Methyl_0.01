@@ -1,18 +1,18 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 17:06:04",
-  "total_samples": 230,
+  "updated_at": "2026-12-20 17:08:47",
+  "total_samples": 231,
   "total_clusters": 10,
-  "vocab_size": 9899,
+  "vocab_size": 9919,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "greeting_casual": {
       "shard": "clusters/greeting_casual.jsonl",
-      "samples": 36,
+      "samples": 37,
       "languages": {
-        "hinglish": 19,
+        "hinglish": 20,
         "english": 16,
         "hindi_devanagari": 1
       },
@@ -20,18 +20,18 @@
         "aur",
         "hello",
         "nhi",
+        "aa",
         "hii",
         "ho",
-        "aa",
         "apne",
+        "hi",
         "btao",
         "color",
         "consistent",
-        "dono",
-        "h"
+        "dono"
       ],
-      "avg_quality": 0.942,
-      "updated_at": "2026-12-20 16:05:15"
+      "avg_quality": 0.943,
+      "updated_at": "2026-12-20 17:08:47"
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
@@ -500,6 +500,7 @@
     "5197c34a70bb5961553b19a5",
     "823357697dbe9b6fdf5e9ac0",
     "64087b6195aabcdf15ed2bef",
-    "4283f47cc9ecd4b0c2c29b98"
+    "4283f47cc9ecd4b0c2c29b98",
+    "c4a5ce57db396f1780328fd5"
   ]
 }
