@@ -1,0 +1,23 @@
+{
+  "chat_id": "a532348496",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-20 01:05:11",
+  "updated_at": "2026-12-20 01:06:50",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Marathi for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: [\u65b0\u3057\u3044\u6280\u8853\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\u3084\u7af6\u5408\u30b5\u30fc\u30d3\u30b9\u306e\u60c5\u5831\u3092\u52b9\u7387\u3088\u304fWeb\u30ea\u30b5\u30fc\u30c1\u3059\u308b\u969b\u3001\u60c5\u5831\u306e\u4fe1\u983c\u6027\u3092\u78ba\u8a8d\u3057\u306a\u304c\u3089\u691c\u7d22\u7d50\u679c\u3092\u6574\u7406\u3059\u308b\u305f; Methyl, mujhe ek naya project start karna hai jisme mujhe fa; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 Python \u0914\u0930 FastAPI \u0915\u093e \u0909\u092a\u092f\u094b\u0917 \u0915\u0930\u0915\u0947 \u090f\u0915 \u092a\u0942\u0930\u093e \u0914\u0930 \u091a\u0932\u0928\u0947 ; Methyl, can you write a complete, runnable Python asyncio ba; Methyl, peux-tu \u00e9crire un code complet, d\u00e9taill\u00e9 et ex\u00e9cutab; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09ae\u09be\u0995\u09c7 Python \u098f\u09ac\u0982 `sqlite3` \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c7 \u098f\u0995\u099f\u09bf \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3,]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-20 01:06:50",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question mujhe ek complete detailed aur budget analyzer chahiye jisme csv storage category",
+      "timestamp": "2026-12-20 01:06:50",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
