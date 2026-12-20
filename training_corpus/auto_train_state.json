@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 160,
-  "samples_added": 183,
-  "ai_generated_questions": 125,
+  "cycles_completed": 161,
+  "samples_added": 184,
+  "ai_generated_questions": 126,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -129,24 +129,25 @@
     "Methyl, estoy editando videos cortos en 4K para redes sociales y noto que al exportarlos los colores se ven un poco lavados o distintos a como los veo en mi monitor. ¿Qué ajustes de espacio de color, perfil gamma y tasa de bits debería revisar para que se mantengan fieles en móviles y escritorio?",
     "Methyl, j'ai pris une photo d'un tableau ancien dans un petit musée et j'aimerais savoir comment analyser son style pictural, la lumière et la composition sans outil professionnel. Peux-tu m'expliquer une méthode simple et complète pour bien l'observer ?",
     "মেথিল, আমি একটি পুরনো পারিবারিক ছবি স্ক্যান করেছি যেখানে আলো খুব কম ছিল আর ছবির ওপর হালকা দাগ পড়েছে। ছবিটির মূল চেহারা ঠিক রেখে কীভাবে এটিকে পরিষ্কার, স্পষ্ট এবং আধুনিক ডিসপ্লেতে দেখার উপযোগী করে তুলতে পারি?",
-    "मेथिल, मी माझ्या प्रवासादरम्यान काढलेल्या काही रात्रीच्या फोटोंमध्ये खूप ग्रेन (दाणेदारपणा) आणि अस्पष्टता आली आहे. कमी प्रकाशात जास्त स्पष्ट आणि स्वच्छ फोटो कसे काढायचे, तसेच संपादनाद्वारे ते कसे सुधारता येतील?"
+    "मेथिल, मी माझ्या प्रवासादरम्यान काढलेल्या काही रात्रीच्या फोटोंमध्ये खूप ग्रेन (दाणेदारपणा) आणि अस्पष्टता आली आहे. कमी प्रकाशात जास्त स्पष्ट आणि स्वच्छ फोटो कसे काढायचे, तसेच संपादनाद्वारे ते कसे सुधारता येतील?",
+    "மெத்தில், குறைந்த வெளிச்சத்தில் எடுத்த புகைப்படங்களில் உள்ள இரைச்சலைக் (grain/noise) குறைத்து, புகைப்படத்தின் தெளிவையும் நிறங்களையும் இயற்கையாக எப்படி மேம்படுத்துவது?"
   ],
-  "last_run_at": "2026-12-20 14:34:56",
+  "last_run_at": "2026-12-20 14:42:07",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी माझ्या प्रवासादरम्यान काढलेल्या काही रात्रीच्या फोटोंमध्ये खूप ग्रेन (दाणेदारपणा) आणि अस्पष्टता आली आहे. कमी प्रकाशात जास्त स्पष्ट आणि स्वच्छ फोटो कसे काढायचे, तसेच संपादनाद्वारे ते कसे सुधारता येतील?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், குறைந்த வெளிச்சத்தில் எடுத்த புகைப்படங்களில் உள்ள இரைச்சலைக் (grain/noise) குறைத்து, புகைப்படத்தின் தெளிவையும் நிறங்களையும் இயற்கையாக எப்படி மேம்படுத்துவது?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 212,
+  "total_corpus_samples": 213,
   "total_clusters": 10,
-  "vocab_size": 8990,
+  "vocab_size": 9064,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 35,
     "image_vision_media": 9,
-    "general_dialogue": 50,
+    "general_dialogue": 51,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -155,10 +156,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 183,
+    "step": 184,
     "target_steps": 2000,
-    "progress_pct": 29.87,
-    "total_tokens_trained": 12371,
+    "progress_pct": 30.52,
+    "total_tokens_trained": 12442,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -168,16 +169,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3877,
+    "current_loss": 2.2879,
     "best_loss": 0.8695,
-    "perplexity": 10.89,
+    "perplexity": 9.85,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 19,
       "image_vision_media": 5,
-      "general_dialogue": 50,
+      "general_dialogue": 51,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -188,17 +189,10 @@
       "english": 35,
       "hindi_devanagari": 46,
       "european_latin": 26,
-      "indic_regional": 13,
+      "indic_regional": 14,
       "cjk_japanese": 13
     },
     "loss_history": [
-      {
-        "step": 159,
-        "loss": 2.4639,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.62
-      },
       {
         "step": 160,
         "loss": 2.7386,
@@ -366,32 +360,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.87
+      },
+      {
+        "step": 184,
+        "loss": 2.2879,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 30.52
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 212,
+    "current_samples": 213,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 288,
+        "remaining_samples": 287,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2788,
+        "remaining_samples": 2787,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9788,
+        "remaining_samples": 9787,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
