@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 141,
-  "samples_added": 164,
-  "ai_generated_questions": 106,
+  "cycles_completed": 142,
+  "samples_added": 165,
+  "ai_generated_questions": 107,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -110,24 +110,25 @@
     "Salut Methyl, j'ai besoin d'une application complète, détaillée et exécutable en Python avec FastAPI et SQLite pour gérer des tâches asynchrones avec priorité et suivi d'état. Organise le projet en plusieurs fichiers en utilisant `FILE: chemin` suivi de blocs de code complets, avec un script de lancement rapide et des tests.",
     "মেথিল, আমি একটি ছোট বাংলা বই ও স্টেশনারি দোকানের জন্য একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python ইনভেন্টরি ও বিলিং সিস্টেম চাই, যেখানে SQLite ডাটাবেস থাকবে, স্টক আপডেট হবে, রসিদ তৈরি হবে এবং ইউনিট টেস্ট থাকবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) পুরো কোড লিখে দাও।",
     "मेथिल, मला एका छोट्या मराठी बुक कॅफे आणि वाचनालयासाठी (Marathi Book Cafe & Reading Room) साधा पण पूर्ण चालणारा वेब अ‍ॅप्लिकेशन तयार करून दे. त्यामध्ये पुस्तकांची यादी, सदस्यत्वाची नोंदणी आणि टेबल/सीट बुकिंगची सोय असावी. संपूर्ण, तपशीलवार आणि चालणारा कोड अनेक फाइल्समध्ये (`FILE: path` आणि कोड ब्लॉक्ससह) दे.",
-    "மெத்தில், நான் சென்னையில் ஒரு சிறிய உள்ளூர் பால் மற்றும் மளிகை டெலிவரி சேவையைத் தொடங்குகிறேன். தினசரி வாடிக்கையாளர் ஆர்டர்கள், டெலிவரி பாய் ஒதுக்கீடு மற்றும் மாதக் கணக்கு பில்லிங்கை நிர்வகிக்க Python மற்றும் FastAPI பயன்படுத்தி முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) வலை சேவை (backend) குறியீட்டை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் ஒவ்வொரு கோப்பையும் தெளிவாகக் காட்டுங்கள்."
+    "மெத்தில், நான் சென்னையில் ஒரு சிறிய உள்ளூர் பால் மற்றும் மளிகை டெலிவரி சேவையைத் தொடங்குகிறேன். தினசரி வாடிக்கையாளர் ஆர்டர்கள், டெலிவரி பாய் ஒதுக்கீடு மற்றும் மாதக் கணக்கு பில்லிங்கை நிர்வகிக்க Python மற்றும் FastAPI பயன்படுத்தி முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) வலை சேவை (backend) குறியீட்டை எழுதித் தர முடியுமா? `FILE: path` வடிவத்தில் ஒவ்வொரு கோப்பையும் தெளிவாகக் காட்டுங்கள்.",
+    "मेथिल, मला पुण्यात लहान मुलांसाठी एक सोपी मराठी आणि इंग्रजी कोडिंग कार्यशाळा (workshop) सुरू करायची आहे. त्यासाठी मी कोणता अभ्यासक्रम, साधने आणि वेळापत्रक तयार करू शकतो?"
   ],
-  "last_run_at": "2026-12-20 12:19:09",
+  "last_run_at": "2026-12-20 12:24:11",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला पुण्यात लहान मुलांसाठी एक सोपी मराठी आणि इंग्रजी कोडिंग कार्यशाळा (workshop) सुरू करायची आहे. त्यासाठी मी कोणता अभ्यासक्रम, साधने आणि वेळापत्रक तयार करू शकतो?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 191,
+  "total_corpus_samples": 193,
   "total_clusters": 10,
-  "vocab_size": 1177,
+  "vocab_size": 7963,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 8,
     "coding_web_dev": 37,
-    "identity_memory": 28,
+    "identity_memory": 29,
     "image_vision_media": 9,
-    "general_dialogue": 40,
+    "general_dialogue": 41,
     "phone_automation": 9,
     "study_exam_qa": 8,
     "detailed_code_gen": 10,
@@ -136,10 +137,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 164,
+    "step": 165,
     "target_steps": 2000,
-    "progress_pct": 29.46,
-    "total_tokens_trained": 11022,
+    "progress_pct": 29.24,
+    "total_tokens_trained": 11093,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -149,16 +150,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3544,
+    "current_loss": 2.3953,
     "best_loss": 0.8695,
-    "perplexity": 10.53,
+    "perplexity": 10.97,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 36,
       "identity_memory": 14,
       "image_vision_media": 5,
-      "general_dialogue": 40,
+      "general_dialogue": 41,
       "phone_automation": 9,
       "study_exam_qa": 7,
       "detailed_code_gen": 7,
@@ -167,19 +168,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 33,
-      "hindi_devanagari": 39,
+      "hindi_devanagari": 40,
       "european_latin": 22,
       "indic_regional": 11,
       "cjk_japanese": 11
     },
     "loss_history": [
-      {
-        "step": 140,
-        "loss": 2.3324,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.82
-      },
       {
         "step": 141,
         "loss": 2.2916,
@@ -347,32 +341,39 @@
         "cluster": "detailed_code_gen",
         "language": "indic_regional",
         "progress_pct": 29.46
+      },
+      {
+        "step": 165,
+        "loss": 2.3953,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.24
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 191,
+    "current_samples": 193,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 309,
+        "remaining_samples": 307,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2809,
+        "remaining_samples": 2807,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9809,
+        "remaining_samples": 9807,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
