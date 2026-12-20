@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 84,
-  "samples_added": 123,
-  "ai_generated_questions": 64,
+  "cycles_completed": 86,
+  "samples_added": 124,
+  "ai_generated_questions": 65,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -69,23 +69,24 @@
     "मेथिल, माझ्या फोटोग्राफी पोर्टफोलिओसाठी मी काढलेले शेकडो RAW आणि JPEG फोटो वेगवेगळ्या आकारांचे आणि खूप मोठ्या साइजचे आहेत. वेबसाइटवर लवकर लोड होतील असे हलके फोटो तयार करण्यासाठी, वॉटरमार्क जोडण्यासाठी आणि तारीख किंवा विषयानुसार फोल्डरमध्ये व्यवस्थित लावण्यासाठी मी काय प्रक्रिया वापरू?",
     "மெத்தில், ஒரு சிறு வணிகத்திற்காக எடுத்த தயாரிப்புப் புகைப்படங்களின் பின்னணியை ஒரே சீராக வெள்ளையாக்கவும், அளவை மாற்றவும், வாட்டர்மார்க் சேர்க்கவும் உதவும் ஒரு முழுமையான Python ஸ்கிரிப்ட் எழுத முடியுமா?",
     "メチル、旅行中にスマートフォンで撮影したRAW写真や高解像度JPEGの整理と現像ワークフローを効率化したいです。フォルダ分け、重複削除、カラーグレーディング、SNS向けの書き出しまでを自動化するPythonスクリプトと、撮影時に気をつけるべき構図や光のコツを教えてもらえますか？",
-    "Methyl, mujhe apne Instagram reels aur YouTube shorts ke liye ek consistent color grading aur thumbnail style banana hai, aur mere paas purani kaafi clips aur photos padi hain. Kaise shuru karun ki workflow fast aur clean rahe?"
+    "Methyl, mujhe apne Instagram reels aur YouTube shorts ke liye ek consistent color grading aur thumbnail style banana hai, aur mere paas purani kaafi clips aur photos padi hain. Kaise shuru karun ki workflow fast aur clean rahe?",
+    "Methyl, j'ai enregistré plusieurs réunions d'équipe et cours en ligne cette semaine, et j'aimerais automatiser leur transcription, la création de résumés clairs avec les actions à mener, et le classement des fichiers dans mes dossiers. Comment puis-je mettre en place ce flux de travail efficacement ?"
   ],
-  "last_run_at": "2026-12-20 06:14:14",
+  "last_run_at": "2026-12-20 06:17:50",
   "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-  "last_teacher": "consolidation_only",
-  "last_error": "Methyl response timeout (45s). Kripya dubara try karein.",
-  "total_corpus_samples": 139,
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai enregistré plusieurs réunions d'équipe et cours en ligne cette semaine, et j'aimerais automatiser leur transcription, la création de résumés clairs avec les actions à mener, et le classement des fichiers dans mes dossiers. Comment puis-je mettre en place ce flux de travail efficacement ?",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 141,
   "total_clusters": 10,
-  "vocab_size": 932,
+  "vocab_size": 5456,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 5,
     "coding_web_dev": 30,
-    "identity_memory": 19,
-    "image_vision_media": 6,
+    "identity_memory": 20,
+    "image_vision_media": 7,
     "general_dialogue": 22,
     "phone_automation": 8,
     "study_exam_qa": 5,
@@ -95,10 +96,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 123,
+    "step": 124,
     "target_steps": 2000,
-    "progress_pct": 28.06,
-    "total_tokens_trained": 8111,
+    "progress_pct": 28.25,
+    "total_tokens_trained": 8182,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -108,14 +109,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3657,
+    "current_loss": 2.3395,
     "best_loss": 0.8695,
-    "perplexity": 10.65,
+    "perplexity": 10.38,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 2,
       "coding_web_dev": 30,
-      "identity_memory": 9,
+      "identity_memory": 10,
       "image_vision_media": 5,
       "general_dialogue": 22,
       "phone_automation": 8,
@@ -127,18 +128,11 @@
       "hinglish": 46,
       "english": 28,
       "hindi_devanagari": 23,
-      "european_latin": 13,
+      "european_latin": 14,
       "indic_regional": 7,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 99,
-        "loss": 2.2185,
-        "cluster": "greeting_casual",
-        "language": "hinglish",
-        "progress_pct": 28.19
-      },
       {
         "step": 100,
         "loss": 2.0915,
@@ -306,32 +300,39 @@
         "cluster": "greeting_casual",
         "language": "hinglish",
         "progress_pct": 28.06
+      },
+      {
+        "step": 124,
+        "loss": 2.3395,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 139,
+    "current_samples": 141,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 361,
+        "remaining_samples": 359,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2861,
+        "remaining_samples": 2859,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9861,
+        "remaining_samples": 9859,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
