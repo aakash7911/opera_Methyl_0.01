@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 203,
-  "samples_added": 216,
-  "ai_generated_questions": 158,
+  "cycles_completed": 205,
+  "samples_added": 217,
+  "ai_generated_questions": 159,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -162,24 +162,25 @@
     "Methyl, jab main raat ke waqt street food ke stalls ya neon lights ke aas-paas phone se photos khinchta hoon, toh photos mein kaafi grain aata hai aur lights blur ya overexposed ho jaati hain. Isse kaise bachun?",
     "मेथिल, बारिश के मौसम में बाहर निकलते समय फोन के कैमरे और लेंस को पानी की बूंदों, नमी और अंदर जमा होने वाली धुंध से कैसे सुरक्षित रखूँ ताकि फोटो साफ आएं?",
     "Methyl, ayer tomé fotos de un concierto en un bar pequeño con luces de neón rojas y azules, y todas las caras salieron con mucho ruido digital y borrosas por el movimiento. ¿Cómo puedo mejorar mis ajustes y técnica con el teléfono en escenarios con iluminación de color intensa y poca luz?",
-    "Methyl, j'ai pris des photos d'un coucher de soleil sur la plage avec mon téléphone, mais le ciel est magnifique et le premier plan est complètement noir et bouché. Comment puis-je régler cela à la prise de vue et au montage pour garder de beaux détails ?"
+    "Methyl, j'ai pris des photos d'un coucher de soleil sur la plage avec mon téléphone, mais le ciel est magnifique et le premier plan est complètement noir et bouché. Comment puis-je régler cela à la prise de vue et au montage pour garder de beaux détails ?",
+    "मेथिल, मी माझ्या फोनच्या कॅमेऱ्याने सकाळच्या कोवळ्या उन्हात किंवा दुपारच्या कडक उन्हात घराबाहेर फोटो काढतो, तेव्हा खूपच कडक सावली पडते किंवा हायलाइट्स उडून जातात. नैसर्गिक प्रकाशात संतुलित फोटो काढण्यासाठी कोणते सोपे उपाय आहेत?"
   ],
-  "last_run_at": "2026-12-20 19:03:17",
+  "last_run_at": "2026-12-20 19:18:35",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai pris des photos d'un coucher de soleil sur la plage avec mon téléphone, mais le ciel est magnifique et le premier plan est complètement noir et bouché. Comment puis-je régler cela à la prise de vue et au montage pour garder de beaux détails ?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी माझ्या फोनच्या कॅमेऱ्याने सकाळच्या कोवळ्या उन्हात किंवा दुपारच्या कडक उन्हात घराबाहेर फोटो काढतो, तेव्हा खूपच कडक सावली पडते किंवा हायलाइट्स उडून जातात. नैसर्गिक प्रकाशात संतुलित फोटो काढण्यासाठी कोणते सोपे उपाय आहेत?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 250,
+  "total_corpus_samples": 251,
   "total_clusters": 10,
-  "vocab_size": 10534,
+  "vocab_size": 10576,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 50,
     "image_vision_media": 9,
-    "general_dialogue": 68,
+    "general_dialogue": 69,
     "phone_automation": 11,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -188,10 +189,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 216,
+    "step": 217,
     "target_steps": 2000,
-    "progress_pct": 29.65,
-    "total_tokens_trained": 14714,
+    "progress_pct": 30.74,
+    "total_tokens_trained": 14785,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -201,16 +202,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5962,
+    "current_loss": 2.4261,
     "best_loss": 0.8695,
-    "perplexity": 13.41,
+    "perplexity": 11.31,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 29,
       "image_vision_media": 5,
-      "general_dialogue": 68,
+      "general_dialogue": 69,
       "phone_automation": 11,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -219,19 +220,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 38,
-      "hindi_devanagari": 56,
+      "hindi_devanagari": 57,
       "european_latin": 34,
       "indic_regional": 17,
       "cjk_japanese": 18
     },
     "loss_history": [
-      {
-        "step": 192,
-        "loss": 2.3748,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 30.25
-      },
       {
         "step": 193,
         "loss": 2.7023,
@@ -399,32 +393,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.65
+      },
+      {
+        "step": 217,
+        "loss": 2.4261,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.74
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 250,
+    "current_samples": 251,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 250,
+        "remaining_samples": 249,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2750,
+        "remaining_samples": 2749,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9750,
+        "remaining_samples": 9749,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
