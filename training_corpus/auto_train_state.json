@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 127,
-  "samples_added": 158,
-  "ai_generated_questions": 99,
+  "cycles_completed": 128,
+  "samples_added": 159,
+  "ai_generated_questions": 100,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -104,24 +104,25 @@
     "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগের ব্র্যান্ড শুরু করতে চাই। দেশের ভেতরে এবং বিদেশে ছড়ানোর জন্য কোন ই-কমার্স প্ল্যাটফর্ম, পেমেন্ট গেটওয়ে এবং কুরিয়ার পার্টনারগুলো সবচেয়ে ভালো হবে, সেটার ওপর একটা বিস্তারিত ওয়েব রিসার্চ করে দেবে?",
     "मेथिल, मला पुण्यातून परदेशात (विशेषतः युरोप आणि मध्य पूर्वेत) ताज्या द्राक्षांची निर्यात करण्यासाठी कोणते परवाने, प्रमाणपत्रे आणि गुणवत्ता निकष लागतात याबद्दल सविस्तर वेब रिसर्च करून माहिती देशील का?",
     "メチル、来月スタートする小さな古本屋とカフェの複合スペース向けに、地元の仕入れ先やSNSでの集客方法についてWebリサーチを手伝ってもらえますか？",
-    "Hey Methyl, mujhe apne indie game studio ke liye steam next fest ke best practices aur marketing strategies par thoda web research chahiye, taaki hum wishlist count badha sakein. Kya tum isme help kar sakte ho?"
+    "Hey Methyl, mujhe apne indie game studio ke liye steam next fest ke best practices aur marketing strategies par thoda web research chahiye, taaki hum wishlist count badha sakein. Kya tum isme help kar sakte ho?",
+    "मेथिल, मुझे जयपुर में एक नया क्लाउड किचन शुरू करने के लिए वेब रिसर्च करनी है—वहाँ किस तरह के खाने की माँग ज़्यादा है, आस-पास के प्रतियोगी कौन हैं, और ज़ोमैटो-स्विगी जैसे प्लेटफ़ॉर्म पर शुरुआत करने के लिए क्या ज़रूरी है, इसकी एक स्पष्ट योजना बनाओ।"
   ],
-  "last_run_at": "2026-12-20 11:16:06",
+  "last_run_at": "2026-12-20 11:23:14",
   "last_cluster": "web_research_task",
-  "last_language": "Hinglish",
-  "last_prompt": "Hey Methyl, mujhe apne indie game studio ke liye steam next fest ke best practices aur marketing strategies par thoda web research chahiye, taaki hum wishlist count badha sakein. Kya tum isme help kar sakte ho?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे जयपुर में एक नया क्लाउड किचन शुरू करने के लिए वेब रिसर्च करनी है—वहाँ किस तरह के खाने की माँग ज़्यादा है, आस-पास के प्रतियोगी कौन हैं, और ज़ोमैटो-स्विगी जैसे प्लेटफ़ॉर्म पर शुरुआत करने के लिए क्या ज़रूरी है, इसकी एक स्पष्ट योजना बनाओ।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 179,
+  "total_corpus_samples": 180,
   "total_clusters": 10,
-  "vocab_size": 7673,
+  "vocab_size": 7754,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 8,
     "coding_web_dev": 33,
     "identity_memory": 24,
     "image_vision_media": 9,
-    "general_dialogue": 39,
+    "general_dialogue": 40,
     "phone_automation": 9,
     "study_exam_qa": 8,
     "detailed_code_gen": 8,
@@ -130,10 +131,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 158,
+    "step": 159,
     "target_steps": 2000,
-    "progress_pct": 28.31,
-    "total_tokens_trained": 10596,
+    "progress_pct": 28.62,
+    "total_tokens_trained": 10667,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -143,16 +144,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5092,
+    "current_loss": 2.4639,
     "best_loss": 0.8695,
-    "perplexity": 12.3,
+    "perplexity": 11.75,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 33,
       "identity_memory": 14,
       "image_vision_media": 5,
-      "general_dialogue": 39,
+      "general_dialogue": 40,
       "phone_automation": 9,
       "study_exam_qa": 7,
       "detailed_code_gen": 6,
@@ -161,19 +162,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 32,
-      "hindi_devanagari": 36,
+      "hindi_devanagari": 37,
       "european_latin": 21,
       "indic_regional": 10,
       "cjk_japanese": 11
     },
     "loss_history": [
-      {
-        "step": 134,
-        "loss": 2.1166,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.96
-      },
       {
         "step": 135,
         "loss": 2.354,
@@ -341,32 +335,39 @@
         "cluster": "greeting_casual",
         "language": "hindi_devanagari",
         "progress_pct": 28.31
+      },
+      {
+        "step": 159,
+        "loss": 2.4639,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.62
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 179,
+    "current_samples": 180,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 321,
+        "remaining_samples": 320,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2821,
+        "remaining_samples": 2820,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9821,
+        "remaining_samples": 9820,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
