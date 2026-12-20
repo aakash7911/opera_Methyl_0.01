@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 10:21:33",
-  "total_samples": 173,
+  "updated_at": "2026-12-20 10:28:36",
+  "total_samples": 174,
   "total_clusters": 10,
-  "vocab_size": 7283,
+  "vocab_size": 7371,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,13 +87,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 23,
+      "samples": 24,
       "languages": {
         "hinglish": 5,
         "hindi_devanagari": 8,
         "bengali": 1,
         "english": 2,
-        "european_latin": 7
+        "european_latin": 8
       },
       "top_tokens": [
         "de",
@@ -110,7 +110,7 @@
         "glass"
       ],
       "avg_quality": 0.976,
-      "updated_at": "2026-12-20 09:17:37"
+      "updated_at": "2026-12-20 10:28:36"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -440,6 +440,7 @@
     "ee78da2acd614990a7e24b32",
     "2f536553262fbba1f2950f91",
     "b2193206eb5f6cdc07bac055",
-    "46105fc0a76281c769cdb273"
+    "46105fc0a76281c769cdb273",
+    "69932e6fb7cba21c11809a23"
   ]
 }
