@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-20 09:17:37",
-  "total_samples": 166,
+  "updated_at": "2026-12-20 09:25:02",
+  "total_samples": 167,
   "total_clusters": 10,
-  "vocab_size": 6944,
+  "vocab_size": 7020,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -243,9 +243,9 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 6,
+      "samples": 7,
       "languages": {
-        "european_latin": 4,
+        "european_latin": 5,
         "english": 1,
         "hinglish": 1
       },
@@ -255,16 +255,16 @@
         "methyl",
         "i",
         "aur",
+        "cette",
+        "cloud",
         "compare",
         "features",
         "kaise",
         "karun",
-        "mujhe",
-        "pricing",
-        "15"
+        "mujhe"
       ],
-      "avg_quality": 0.969,
-      "updated_at": "2026-12-20 07:05:07"
+      "avg_quality": 0.968,
+      "updated_at": "2026-12-20 09:25:02"
     }
   },
   "dedup_hashes": [
@@ -433,6 +433,7 @@
     "5a4c5f14ffae1b48a07a4ba0",
     "8f15ed83ae8b22ba44dc12a7",
     "0f529c0f0f4b656fc0c2cd9d",
-    "4e38ec547b5b9de845874745"
+    "4e38ec547b5b9de845874745",
+    "e069c3f1b8402bae37f7274e"
   ]
 }
