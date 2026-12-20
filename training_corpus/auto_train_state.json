@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 47,
-  "samples_added": 91,
-  "ai_generated_questions": 30,
+  "cycles_completed": 48,
+  "samples_added": 92,
+  "ai_generated_questions": 31,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -37,17 +37,18 @@
     "मेथिल, मला Python (स्टँडर्ड लायब्ररी `json` आणि `dataclasses`) वापरून एक पूर्ण, तपशीलवार आणि चालणारा (runnable) खर्च आणि कार्य नोंदणी (Expense & Task Tracker) CLI प्रकल्प हवा आहे. कृपया मल्टी-फाइल (`FILE: path` आणि कोड ब्लॉक्ससह) संपूर्ण कोड लिही.",
     "மெத்தில், Python மற்றும் `fastapi` பயன்படுத்தி சிறிய கடைகளுக்கான Inventory மற்றும் Billing REST API-ஐ பல கோப்புகளில் (`FILE: path` வடிவத்தில்) முழுமையான, விரிவான, உடனே இயக்கக்கூடிய (runnable) குறியீடாக எழுதித் தர முடியுமா?",
     "Methyl, mujhe Python aur FastAPI ka use karke ek chhota sa expense tracker API banana hai jisme categories, monthly summary, aur SQLite database persistence ho. Kya tum mujhe iska complete, detailed, aur runnable multi-file code de sakte ho?",
-    "मेथिल, मुझे Python और `sqlite3` का उपयोग करके एक पूरा, चलने योग्य (runnable) कमांड-लाइन हैबिट और टास्क ट्रैकर बनाना है। कृपया इसे मल्टी-फ़ाइल स्ट्रक्चर (`FILE: path` और कोड ब्लॉक्स) के साथ लिखें ताकि टास्क जोड़ना, पूरा करना, लिस्ट देखना और रिपोर्ट दिखाना सब काम करे।"
+    "मेथिल, मुझे Python और `sqlite3` का उपयोग करके एक पूरा, चलने योग्य (runnable) कमांड-लाइन हैबिट और टास्क ट्रैकर बनाना है। कृपया इसे मल्टी-फ़ाइल स्ट्रक्चर (`FILE: path` और कोड ब्लॉक्स) के साथ लिखें ताकि टास्क जोड़ना, पूरा करना, लिस्ट देखना और रिपोर्ट दिखाना सब काम करे।",
+    "Methyl, I need a complete, runnable multi-file Python CLI application using only the Python standard library (`argparse`, `json`, `pathlib`, `dataclasses`, `datetime`) to track personal reading sessions, calculate reading speed (pages per hour), and filter or export reading logs. Please structure it with `FILE: path` markers and full code blocks."
   ],
-  "last_run_at": "2026-12-20 01:54:23",
+  "last_run_at": "2026-12-20 02:01:47",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे Python और `sqlite3` का उपयोग करके एक पूरा, चलने योग्य (runnable) कमांड-लाइन हैबिट और टास्क ट्रैकर बनाना है। कृपया इसे मल्टी-फ़ाइल स्ट्रक्चर (`FILE: path` और कोड ब्लॉक्स) के साथ लिखें ताकि टास्क जोड़ना, पूरा करना, लिस्ट देखना और रिपोर्ट दिखाना सब काम करे।",
+  "last_language": "English",
+  "last_prompt": "Methyl, I need a complete, runnable multi-file Python CLI application using only the Python standard library (`argparse`, `json`, `pathlib`, `dataclasses`, `datetime`) to track personal reading sessions, calculate reading speed (pages per hour), and filter or export reading logs. Please structure it with `FILE: path` markers and full code blocks.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 105,
+  "total_corpus_samples": 106,
   "total_clusters": 10,
-  "vocab_size": 3191,
+  "vocab_size": 3221,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
@@ -57,16 +58,16 @@
     "general_dialogue": 11,
     "phone_automation": 8,
     "study_exam_qa": 4,
-    "detailed_code_gen": 4,
+    "detailed_code_gen": 5,
     "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 91,
+    "step": 92,
     "target_steps": 2000,
-    "progress_pct": 29.35,
-    "total_tokens_trained": 5839,
+    "progress_pct": 28.79,
+    "total_tokens_trained": 5910,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -76,9 +77,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9898,
+    "current_loss": 2.086,
     "best_loss": 0.8695,
-    "perplexity": 7.31,
+    "perplexity": 8.05,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
@@ -88,25 +89,18 @@
       "general_dialogue": 11,
       "phone_automation": 8,
       "study_exam_qa": 4,
-      "detailed_code_gen": 2,
+      "detailed_code_gen": 3,
       "web_research_task": 4
     },
     "languages_trained": {
       "hinglish": 43,
-      "english": 24,
+      "english": 25,
       "hindi_devanagari": 13,
       "european_latin": 6,
       "indic_regional": 3,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 67,
-        "loss": 0.9966,
-        "cluster": "web_research_task",
-        "language": "english",
-        "progress_pct": 34.72
-      },
       {
         "step": 68,
         "loss": 1.0786,
@@ -274,32 +268,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.35
+      },
+      {
+        "step": 92,
+        "loss": 2.086,
+        "cluster": "detailed_code_gen",
+        "language": "english",
+        "progress_pct": 28.79
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 105,
+    "current_samples": 106,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 395,
+        "remaining_samples": 394,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2895,
+        "remaining_samples": 2894,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9895,
+        "remaining_samples": 9894,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
