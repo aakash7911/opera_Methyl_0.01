@@ -1,0 +1,23 @@
+{
+  "chat_id": "d834f9b007",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-20 01:24:22",
+  "updated_at": "2026-12-20 01:25:38",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u092d\u093e\u0930\u0924 \u092e\u0947\u0902 \u0938\u094c\u0930 \u090a\u0930\u094d\u091c\u093e \u0915\u0940 \u0932\u093e\u0917\u0924 \u092a\u093f\u091b\u0932\u0947 \u0915\u0941\u091b \u0935\u0930\u094d\u0937\u094b\u0902 \u092e\u0947\u0902 \u0915\u0948\u0938\u0947 \u0915\u092e \u0939\u0941\u0908 ; kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-20 01:25:38",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo verificar si los precios de vuelos y hoteles que veo en un comparador est\u00e1n actualizados o si conviene buscar directamente en la aerol\u00ednea o el hotel? || ANSWER: Para comprobar si las tarifas de un comparador son actuales y conviene reservar directo, sigue estos pasos pr\u00e1cticos:\n\n- Revisa la marca de tiempo o la fecha de \u00faltima actualizaci\u00f3n en el resultado del comparador, ya que las tarifas de vuelos y habitaciones cambian con rapidez por disponibilidad y demanda.\n\n- Abre la p\u00e1gina oficial de la aerol\u00ednea o del hotel y busca exactamente las mismas fechas, horarios, n\u00famero de pasajeros y tipo de habitaci\u00f3n o tarifa.\n\n- Compara el precio final con impuestos, tasas y cargos adicionales incluidos, porque algunos agregadores muestran tarifas base o a\u00f1aden cargos al final del proceso.\n\n- Revisa las condiciones de equipaje, cambios, cancelaci\u00f3n y pol\u00edticas de reembolso en ambos sitios, ya que una tarifa directa ligeramente distinta puede incluir mejores beneficios o atenci\u00f3n directa ante imprevistos.\n\n- Si notas diferencias grandes o tarifas que desaparecen al seleccionarlas, conf\u00eda m\u00e1s en la cotizaci\u00f3n en tiempo real del proveedor oficial y haz la b\u00fasqueda en una ventana privada para evitar variaciones por sesi\u00f3n o cach\u00e9.",
+      "timestamp": "2026-12-20 01:25:38",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
