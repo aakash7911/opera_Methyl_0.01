@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 150,
-  "samples_added": 173,
-  "ai_generated_questions": 115,
+  "cycles_completed": 151,
+  "samples_added": 174,
+  "ai_generated_questions": 116,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -119,24 +119,25 @@
     "Methyl, I have six months left to prepare for my graduate school entrance exam and feel overwhelmed by the syllabus—can you help me build a realistic study plan and show me how to use active recall effectively?",
     "Methyl, necesito investigar opciones de alojamiento económico y bien conectado en Valencia para pasar dos semanas trabajando en remoto en primavera. ¿Me ayudas a estructurar la búsqueda y qué aspectos debo comparar?",
     "Methyl, j'aimerais créer un petit tableau de bord personnel sur la qualité de l'air et la météo en France. Peux-tu m'aider à rechercher des sources de données fiables, des API publiques et les critères à vérifier avant de choisir celles à intégrer ?",
-    "মেথিল, আমি একটি ছোট অনলাইন ডিজিটাল প্রোডাক্টের দোকান শুরু করতে চাই—বাংলাদেশ বা ভারত থেকে আন্তর্জাতিক পেমেন্ট নেওয়ার জন্য সবচেয়ে সুবিধাজনক প্ল্যাটফর্মগুলো নিয়ে একটু ওয়েব রিসার্চ করে তুলনা করে দেবে? ফি, সাপোর্ট এবং সেটআপের দিক থেকে কী কী দেখা উচিত?"
+    "মেথিল, আমি একটি ছোট অনলাইন ডিজিটাল প্রোডাক্টের দোকান শুরু করতে চাই—বাংলাদেশ বা ভারত থেকে আন্তর্জাতিক পেমেন্ট নেওয়ার জন্য সবচেয়ে সুবিধাজনক প্ল্যাটফর্মগুলো নিয়ে একটু ওয়েব রিসার্চ করে তুলনা করে দেবে? ফি, সাপোর্ট এবং সেটআপের দিক থেকে কী কী দেখা উচিত?",
+    "मेथिल, मला कोकणातील मालवण किंवा तारकर्ली येथे तीन दिवसांच्या वीकेंड ट्रिपसाठी बजेट आणि प्रवासाची माहिती शोधून देशील का? मी पुण्यावरून कारने प्रवास करणार आहे."
   ],
-  "last_run_at": "2026-12-20 13:22:11",
+  "last_run_at": "2026-12-20 13:29:18",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি একটি ছোট অনলাইন ডিজিটাল প্রোডাক্টের দোকান শুরু করতে চাই—বাংলাদেশ বা ভারত থেকে আন্তর্জাতিক পেমেন্ট নেওয়ার জন্য সবচেয়ে সুবিধাজনক প্ল্যাটফর্মগুলো নিয়ে একটু ওয়েব রিসার্চ করে তুলনা করে দেবে? ফি, সাপোর্ট এবং সেটআপের দিক থেকে কী কী দেখা উচিত?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला कोकणातील मालवण किंवा तारकर्ली येथे तीन दिवसांच्या वीकेंड ट्रिपसाठी बजेट आणि प्रवासाची माहिती शोधून देशील का? मी पुण्यावरून कारने प्रवास करणार आहे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 202,
+  "total_corpus_samples": 203,
   "total_clusters": 10,
-  "vocab_size": 8374,
+  "vocab_size": 8459,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 32,
     "image_vision_media": 9,
-    "general_dialogue": 44,
+    "general_dialogue": 45,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -145,10 +146,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 173,
+    "step": 174,
     "target_steps": 2000,
-    "progress_pct": 28.37,
-    "total_tokens_trained": 11661,
+    "progress_pct": 29.62,
+    "total_tokens_trained": 11732,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -158,16 +159,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5786,
+    "current_loss": 2.3814,
     "best_loss": 0.8695,
-    "perplexity": 13.18,
+    "perplexity": 10.82,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 16,
       "image_vision_media": 5,
-      "general_dialogue": 44,
+      "general_dialogue": 45,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -176,19 +177,12 @@
     "languages_trained": {
       "hinglish": 49,
       "english": 34,
-      "hindi_devanagari": 42,
+      "hindi_devanagari": 43,
       "european_latin": 24,
       "indic_regional": 12,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 149,
-        "loss": 2.3921,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.74
-      },
       {
         "step": 150,
         "loss": 2.2271,
@@ -356,32 +350,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.37
+      },
+      {
+        "step": 174,
+        "loss": 2.3814,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.62
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 202,
+    "current_samples": 203,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 298,
-        "estimated_days_left": 1.7,
+        "remaining_samples": 297,
+        "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2798,
+        "remaining_samples": 2797,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9798,
+        "remaining_samples": 9797,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
