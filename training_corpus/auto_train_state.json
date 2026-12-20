@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 146,
-  "samples_added": 169,
-  "ai_generated_questions": 111,
+  "cycles_completed": 147,
+  "samples_added": 170,
+  "ai_generated_questions": 112,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -115,17 +115,18 @@
     "மெத்தில், நான் கோவையில் ஒரு சிறிய கைவினைப் பொருட்கள் மற்றும் ஹேண்ட்லூம் ஆன்லைன் கடை தொடங்க இருக்கிறேன். வாடிக்கையாளர் ஆர்டர்கள், ஸ்டாக் கணக்கு, வாட்ஸ்அப்/இமெயில் ஃபாலோ-அப் மற்றும் வெப் ஆட்டோமேஷனுக்காக ஒரு எளிய வொர்க்ஃப்ளோ மற்றும் பைதான் ஸ்கிரிப்ட் ஐடியா தர முடியுமா?",
     "メチル、東京から京都への週末旅行の旅程を手伝ってもらえますか？新幹線、おすすめのスポット、日本語と英語のちょっとしたフレーズも知りたいです。",
     "Methyl, mujhe ek chhota sa online clothing store launch karna hai jisme Hindi, English aur Hinglish teeno mein customer support aur product descriptions hon—is ke liye ek practical roadmap, sample product copy, aur WhatsApp/website automation ke ideas de sakte ho?",
-    "मेथिल, मैं अगले साल प्रतियोगी परीक्षाओं की तैयारी शुरू कर रहा हूँ और समय प्रबंधन को लेकर थोड़ा परेशान हूँ। कॉलेज और कोचिंग के साथ रोज़ाना 6 से 7 घंटे प्रभावी पढ़ाई कैसे करूँ ताकि बैकलॉग न बने?"
+    "मेथिल, मैं अगले साल प्रतियोगी परीक्षाओं की तैयारी शुरू कर रहा हूँ और समय प्रबंधन को लेकर थोड़ा परेशान हूँ। कॉलेज और कोचिंग के साथ रोज़ाना 6 से 7 घंटे प्रभावी पढ़ाई कैसे करूँ ताकि बैकलॉग न बने?",
+    "Methyl, I have six months left to prepare for my graduate school entrance exam and feel overwhelmed by the syllabus—can you help me build a realistic study plan and show me how to use active recall effectively?"
   ],
-  "last_run_at": "2026-12-20 12:53:10",
+  "last_run_at": "2026-12-20 13:00:20",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अगले साल प्रतियोगी परीक्षाओं की तैयारी शुरू कर रहा हूँ और समय प्रबंधन को लेकर थोड़ा परेशान हूँ। कॉलेज और कोचिंग के साथ रोज़ाना 6 से 7 घंटे प्रभावी पढ़ाई कैसे करूँ ताकि बैकलॉग न बने?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I have six months left to prepare for my graduate school entrance exam and feel overwhelmed by the syllabus—can you help me build a realistic study plan and show me how to use active recall effectively?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 198,
+  "total_corpus_samples": 199,
   "total_clusters": 10,
-  "vocab_size": 8125,
+  "vocab_size": 8168,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
@@ -134,17 +135,17 @@
     "image_vision_media": 9,
     "general_dialogue": 43,
     "phone_automation": 9,
-    "study_exam_qa": 8,
+    "study_exam_qa": 9,
     "detailed_code_gen": 10,
     "web_research_task": 8
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 169,
+    "step": 170,
     "target_steps": 2000,
-    "progress_pct": 29.3,
-    "total_tokens_trained": 11377,
+    "progress_pct": 27.55,
+    "total_tokens_trained": 11448,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -154,9 +155,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.407,
+    "current_loss": 2.6954,
     "best_loss": 0.8695,
-    "perplexity": 11.1,
+    "perplexity": 14.81,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
@@ -165,26 +166,19 @@
       "image_vision_media": 5,
       "general_dialogue": 43,
       "phone_automation": 9,
-      "study_exam_qa": 7,
+      "study_exam_qa": 8,
       "detailed_code_gen": 7,
       "web_research_task": 8
     },
     "languages_trained": {
       "hinglish": 49,
-      "english": 33,
+      "english": 34,
       "hindi_devanagari": 41,
       "european_latin": 22,
       "indic_regional": 12,
       "cjk_japanese": 12
     },
     "loss_history": [
-      {
-        "step": 145,
-        "loss": 2.5157,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.85
-      },
       {
         "step": 146,
         "loss": 2.5427,
@@ -352,32 +346,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.3
+      },
+      {
+        "step": 170,
+        "loss": 2.6954,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 27.55
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 198,
+    "current_samples": 199,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 302,
+        "remaining_samples": 301,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2802,
+        "remaining_samples": 2801,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9802,
+        "remaining_samples": 9801,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
