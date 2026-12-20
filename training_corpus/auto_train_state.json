@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 118,
-  "samples_added": 151,
-  "ai_generated_questions": 92,
+  "cycles_completed": 120,
+  "samples_added": 152,
+  "ai_generated_questions": 93,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -97,17 +97,18 @@
     "मेथिल, मला Python आणि FastAPI वापरून एका लहान किराणा दुकानासाठी इन्व्हेंटरी आणि बिलिंग (GST सह) मॅनेजमेंट सिस्टमचा पूर्ण, चालणारा (runnable) कोड हवा आहे ज्यामध्ये SQLite डेटाबेस आणि JSON/CSV रिपोर्ट एक्सपोर्ट असेल. कृपया सर्व फाइल्स (`FILE: path` स्वरूपात) तपशीलवार लिही.",
     "மெத்தில், நான் இந்த வாரம் ஒரு சிறிய ஆன்லைன் புத்தகக் கடைக்கு இன்வென்டரி மற்றும் வாடிக்கையாளர் ஆர்டர்களை நிர்வகிக்க ஒரு எளிய வெப் டாஷ்போர்டை உருவாக்க விரும்புகிறேன். எனக்கு எந்த தொழில்நுட்பங்களைத் தேர்ந்தெடுப்பது மற்றும் எப்படித் தொடங்குவது என்று வழிகாட்ட முடியுமா?",
     "メチル、来週から個人開発のアプリ向けに簡単なタスク管理APIとテストスクリプトを作りたいんだけど、PythonのFastAPIとpytestで始めるための構成案とサンプルコードを教えてくれる？",
-    "Methyl, mujhe agle mahine ek chhote cafe ke liye inventory aur order tracking system banana hai, jisme Hindi, English aur Hinglish dono mein staff updates bhej sakein. Iske liye architecture, database design aur WhatsApp/web automation ka ek practical plan batao."
+    "Methyl, mujhe agle mahine ek chhote cafe ke liye inventory aur order tracking system banana hai, jisme Hindi, English aur Hinglish dono mein staff updates bhej sakein. Iske liye architecture, database design aur WhatsApp/web automation ka ek practical plan batao.",
+    "Hey Methyl, I'm prepping for my organic chemistry exam next week and keep getting tripped up on SN1 versus SN2 reactions. Can you break down the core differences clearly and give me a quick way to decide which pathway wins in a given problem?"
   ],
-  "last_run_at": "2026-12-20 10:05:44",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe agle mahine ek chhote cafe ke liye inventory aur order tracking system banana hai, jisme Hindi, English aur Hinglish dono mein staff updates bhej sakein. Iske liye architecture, database design aur WhatsApp/web automation ka ek practical plan batao.",
+  "last_run_at": "2026-12-20 10:21:34",
+  "last_cluster": "study_exam_qa",
+  "last_language": "English",
+  "last_prompt": "Hey Methyl, I'm prepping for my organic chemistry exam next week and keep getting tripped up on SN1 versus SN2 reactions. Can you break down the core differences clearly and give me a quick way to decide which pathway wins in a given problem?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 172,
+  "total_corpus_samples": 173,
   "total_clusters": 10,
-  "vocab_size": 7236,
+  "vocab_size": 7283,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 8,
@@ -116,17 +117,17 @@
     "image_vision_media": 9,
     "general_dialogue": 36,
     "phone_automation": 8,
-    "study_exam_qa": 7,
+    "study_exam_qa": 8,
     "detailed_code_gen": 8,
     "web_research_task": 7
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 151,
+    "step": 152,
     "target_steps": 2000,
-    "progress_pct": 28.26,
-    "total_tokens_trained": 10099,
+    "progress_pct": 28.65,
+    "total_tokens_trained": 10170,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -136,9 +137,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.481,
+    "current_loss": 2.4227,
     "best_loss": 0.8695,
-    "perplexity": 11.95,
+    "perplexity": 11.28,
     "clusters_trained": {
       "greeting_casual": 33,
       "multilingual_all": 4,
@@ -147,26 +148,19 @@
       "image_vision_media": 5,
       "general_dialogue": 36,
       "phone_automation": 8,
-      "study_exam_qa": 6,
+      "study_exam_qa": 7,
       "detailed_code_gen": 6,
       "web_research_task": 7
     },
     "languages_trained": {
       "hinglish": 48,
-      "english": 31,
+      "english": 32,
       "hindi_devanagari": 33,
       "european_latin": 19,
       "indic_regional": 10,
       "cjk_japanese": 10
     },
     "loss_history": [
-      {
-        "step": 127,
-        "loss": 2.2663,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.81
-      },
       {
         "step": 128,
         "loss": 2.5099,
@@ -334,32 +328,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 28.26
+      },
+      {
+        "step": 152,
+        "loss": 2.4227,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 28.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 172,
+    "current_samples": 173,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 328,
+        "remaining_samples": 327,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2828,
+        "remaining_samples": 2827,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9828,
+        "remaining_samples": 9827,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
