@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 192,
-  "samples_added": 207,
-  "ai_generated_questions": 149,
+  "cycles_completed": 194,
+  "samples_added": 208,
+  "ai_generated_questions": 150,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -153,22 +153,23 @@
     "Methyl, j'ai pris plein de photos de marchés nocturnes sous des guirlandes lumineuses avec mon smartphone, mais elles sont souvent floues à cause du mouvement et les zones éclairées sont brûlées. Comment améliorer mes prises de vue et mes retouches ?",
     "मेथिल, मी रात्रीच्या दिव्यांच्या रोषणाईत आणि सणांच्या गर्दीत फोनवरून काढलेले फोटो खूप गोंगाटयुक्त (grainy) आणि अस्पष्ट येतात. असे फोटो स्पष्ट आणि संतुलित कसे काढायचे आणि नंतर कसे एडिट करायचे?",
     "メチル、雨の日の夜のネオン街をスマホで撮ったら、光の輪がにじんだり全体がザラザラになったりしました。雨夜の街並みを綺麗に撮るコツと、撮った後の現像・編集のポイントを教えてください。",
-    "Methyl, whenever I try to take photos of my dog running around the park on my phone, half the shots come out blurry or the lighting is blown out under the midday sun. How can I get sharper shots and edit them cleanly without making them look overprocessed?"
+    "Methyl, whenever I try to take photos of my dog running around the park on my phone, half the shots come out blurry or the lighting is blown out under the midday sun. How can I get sharper shots and edit them cleanly without making them look overprocessed?",
+    "Methyl, j'ai essayé de photographier de petits insectes posés sur des fleurs au soleil, mais ils sont presque toujours flous et la mise au point se fait sur l'arrière-plan. Comment réussir des photos macro nettes en extérieur ?"
   ],
-  "last_run_at": "2026-12-20 17:44:31",
+  "last_run_at": "2026-12-20 17:59:49",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, whenever I try to take photos of my dog running around the park on my phone, half the shots come out blurry or the lighting is blown out under the midday sun. How can I get sharper shots and edit them cleanly without making them look overprocessed?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai essayé de photographier de petits insectes posés sur des fleurs au soleil, mais ils sont presque toujours flous et la mise au point se fait sur l'arrière-plan. Comment réussir des photos macro nettes en extérieur ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 241,
+  "total_corpus_samples": 242,
   "total_clusters": 10,
-  "vocab_size": 10118,
+  "vocab_size": 10171,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 47,
+    "identity_memory": 48,
     "image_vision_media": 9,
     "general_dialogue": 63,
     "phone_automation": 10,
@@ -179,10 +180,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 207,
+    "step": 208,
     "target_steps": 2000,
-    "progress_pct": 28.1,
-    "total_tokens_trained": 14075,
+    "progress_pct": 28.95,
+    "total_tokens_trained": 14146,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -192,14 +193,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.8007,
+    "current_loss": 2.6672,
     "best_loss": 0.8695,
-    "perplexity": 16.46,
+    "perplexity": 14.4,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
-      "identity_memory": 26,
+      "identity_memory": 27,
       "image_vision_media": 5,
       "general_dialogue": 63,
       "phone_automation": 10,
@@ -211,18 +212,11 @@
       "hinglish": 52,
       "english": 38,
       "hindi_devanagari": 53,
-      "european_latin": 31,
+      "european_latin": 32,
       "indic_regional": 16,
       "cjk_japanese": 17
     },
     "loss_history": [
-      {
-        "step": 183,
-        "loss": 2.3877,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.87
-      },
       {
         "step": 184,
         "loss": 2.2879,
@@ -390,32 +384,39 @@
         "cluster": "phone_automation",
         "language": "english",
         "progress_pct": 28.1
+      },
+      {
+        "step": 208,
+        "loss": 2.6672,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.95
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 241,
+    "current_samples": 242,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 259,
+        "remaining_samples": 258,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2759,
+        "remaining_samples": 2758,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9759,
+        "remaining_samples": 9758,
         "estimated_days_left": 54.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
