@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 163,
-  "samples_added": 186,
-  "ai_generated_questions": 128,
+  "cycles_completed": 164,
+  "samples_added": 187,
+  "ai_generated_questions": 129,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -132,24 +132,25 @@
     "मेथिल, मी माझ्या प्रवासादरम्यान काढलेल्या काही रात्रीच्या फोटोंमध्ये खूप ग्रेन (दाणेदारपणा) आणि अस्पष्टता आली आहे. कमी प्रकाशात जास्त स्पष्ट आणि स्वच्छ फोटो कसे काढायचे, तसेच संपादनाद्वारे ते कसे सुधारता येतील?",
     "மெத்தில், குறைந்த வெளிச்சத்தில் எடுத்த புகைப்படங்களில் உள்ள இரைச்சலைக் (grain/noise) குறைத்து, புகைப்படத்தின் தெளிவையும் நிறங்களையும் இயற்கையாக எப்படி மேம்படுத்துவது?",
     "メチル、雨の日の窓ガラス越しに撮った写真の反射や水滴を自然に処理して、中の風景や被写体をくっきり見せるための具体的な補正手順を教えてもらえますか？",
-    "Methyl, maine shaadi ki kuch outdoor photos click ki hain दोपहर ki kadak dhoop mein, aur faces pe harsh shadows aur overexposed highlights aa gaye hain. Unhe natural aur balanced look dene ke liye kya editing workflow use karna chahiye?"
+    "Methyl, maine shaadi ki kuch outdoor photos click ki hain दोपहर ki kadak dhoop mein, aur faces pe harsh shadows aur overexposed highlights aa gaye hain. Unhe natural aur balanced look dene ke liye kya editing workflow use karna chahiye?",
+    "मेथिल, मैंने चलती हुई ट्रेन की खिड़की से बाहर के नज़ारों के कुछ वीडियो और फ़ोटो रिकॉर्ड किए हैं, लेकिन खिड़की के शीशे पर पड़ने वाली धूप की चमक और हल्के मोशन ब्लर की वजह से दृश्य धुंधले लग रहे हैं। इन्हें बिना कृत्रिम लगे कैसे साफ और संतुलित किया जा सकता है?"
   ],
-  "last_run_at": "2026-12-20 14:58:14",
+  "last_run_at": "2026-12-20 15:05:19",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, maine shaadi ki kuch outdoor photos click ki hain दोपहर ki kadak dhoop mein, aur faces pe harsh shadows aur overexposed highlights aa gaye hain. Unhe natural aur balanced look dene ke liye kya editing workflow use karna chahiye?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मैंने चलती हुई ट्रेन की खिड़की से बाहर के नज़ारों के कुछ वीडियो और फ़ोटो रिकॉर्ड किए हैं, लेकिन खिड़की के शीशे पर पड़ने वाली धूप की चमक और हल्के मोशन ब्लर की वजह से दृश्य धुंधले लग रहे हैं। इन्हें बिना कृत्रिम लगे कैसे साफ और संतुलित किया जा सकता है?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 215,
+  "total_corpus_samples": 216,
   "total_clusters": 10,
-  "vocab_size": 9119,
+  "vocab_size": 9176,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 9,
     "coding_web_dev": 38,
     "identity_memory": 36,
     "image_vision_media": 9,
-    "general_dialogue": 52,
+    "general_dialogue": 53,
     "phone_automation": 9,
     "study_exam_qa": 9,
     "detailed_code_gen": 10,
@@ -158,10 +159,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 186,
+    "step": 187,
     "target_steps": 2000,
-    "progress_pct": 29.56,
-    "total_tokens_trained": 12584,
+    "progress_pct": 29.89,
+    "total_tokens_trained": 12655,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -171,16 +172,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4538,
+    "current_loss": 2.4056,
     "best_loss": 0.8695,
-    "perplexity": 11.63,
+    "perplexity": 11.09,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 5,
       "coding_web_dev": 37,
       "identity_memory": 20,
       "image_vision_media": 5,
-      "general_dialogue": 52,
+      "general_dialogue": 53,
       "phone_automation": 9,
       "study_exam_qa": 8,
       "detailed_code_gen": 7,
@@ -189,19 +190,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 35,
-      "hindi_devanagari": 47,
+      "hindi_devanagari": 48,
       "european_latin": 26,
       "indic_regional": 14,
       "cjk_japanese": 14
     },
     "loss_history": [
-      {
-        "step": 162,
-        "loss": 2.3896,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.18
-      },
       {
         "step": 163,
         "loss": 2.3648,
@@ -369,32 +363,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 29.56
+      },
+      {
+        "step": 187,
+        "loss": 2.4056,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.89
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 215,
+    "current_samples": 216,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 285,
+        "remaining_samples": 284,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2785,
+        "remaining_samples": 2784,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9785,
+        "remaining_samples": 9784,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
