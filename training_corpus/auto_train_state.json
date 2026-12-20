@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 88,
+  "cycles_completed": 89,
   "samples_added": 125,
   "ai_generated_questions": 66,
   "consolidated_turns": 60,
@@ -73,24 +73,24 @@
     "Methyl, j'ai enregistré plusieurs réunions d'équipe et cours en ligne cette semaine, et j'aimerais automatiser leur transcription, la création de résumés clairs avec les actions à mener, et le classement des fichiers dans mes dossiers. Comment puis-je mettre en place ce flux de travail efficacement ?",
     "মেথিল, আমার সামনে আর মাত্র চার মাস বাকি আছে বোর্ড পরীক্ষার জন্য, আর সিলেবাসের অর্ধেকেরও বেশি এখনো ঠিকমতো রিভিশন দেওয়া হয়নি। এই সময়টায় কী ভাবে পড়লে সবচেয়ে ভালো নম্বর তোলা যাবে?"
   ],
-  "last_run_at": "2026-12-20 06:26:41",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
-  "last_prompt": "1st sem web development exam ke important questions batao",
+  "last_run_at": "2026-12-20 06:29:32",
+  "last_cluster": "web_research_task",
+  "last_language": "Tamil",
+  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 144,
+  "total_corpus_samples": 146,
   "total_clusters": 10,
-  "vocab_size": 934,
+  "vocab_size": 1027,
   "cluster_counts": {
     "greeting_casual": 33,
     "multilingual_all": 6,
     "coding_web_dev": 30,
     "identity_memory": 20,
-    "image_vision_media": 8,
+    "image_vision_media": 9,
     "general_dialogue": 23,
     "phone_automation": 8,
-    "study_exam_qa": 5,
+    "study_exam_qa": 6,
     "detailed_code_gen": 6,
     "web_research_task": 5
   },
@@ -313,28 +313,28 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 144,
+    "current_samples": 146,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 356,
+        "remaining_samples": 354,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2856,
+        "remaining_samples": 2854,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9856,
-        "estimated_days_left": 54.8,
+        "remaining_samples": 9854,
+        "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
