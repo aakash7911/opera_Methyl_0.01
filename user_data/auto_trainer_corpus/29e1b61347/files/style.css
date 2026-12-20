@@ -1,0 +1,21 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f4f6f9;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 320px;
+  background: #ffffff;
+  padding: 16px;
+  border: 1px solid #d0d7de;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
