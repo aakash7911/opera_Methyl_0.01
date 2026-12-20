@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 207,
-  "samples_added": 219,
-  "ai_generated_questions": 161,
+  "cycles_completed": 208,
+  "samples_added": 220,
+  "ai_generated_questions": 162,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -165,22 +165,23 @@
     "Methyl, j'ai pris des photos d'un coucher de soleil sur la plage avec mon téléphone, mais le ciel est magnifique et le premier plan est complètement noir et bouché. Comment puis-je régler cela à la prise de vue et au montage pour garder de beaux détails ?",
     "मेथिल, मी माझ्या फोनच्या कॅमेऱ्याने सकाळच्या कोवळ्या उन्हात किंवा दुपारच्या कडक उन्हात घराबाहेर फोटो काढतो, तेव्हा खूपच कडक सावली पडते किंवा हायलाइट्स उडून जातात. नैसर्गिक प्रकाशात संतुलित फोटो काढण्यासाठी कोणते सोपे उपाय आहेत?",
     "மெத்தில், நான் எடுத்த பழைய குடும்பப் புகைப்படங்கள் மங்கலாகவும், நிறம் மங்கியும் காணப்படுகின்றன. அவற்றை தெளிவாகவும் இயற்கையான நிறங்களுடனும் மீட்டெடுக்க என்ன வழிகள் உள்ளன?",
-    "メチル、夜景やイルミネーションをスマートフォンで撮るとき、光の白飛びや手ブレを抑えてきれいに残すコツを教えてください。"
+    "メチル、夜景やイルミネーションをスマートフォンで撮るとき、光の白飛びや手ブレを抑えてきれいに残すコツを教えてください。",
+    "Methyl, ghar ke andar din ki halki roshni mein portraits khinchte waqt skin tones natural rakhne aur chehre par harsh shadows se bachne ke liye kya settings aur framing use karni chahiye?"
   ],
-  "last_run_at": "2026-12-20 19:34:23",
+  "last_run_at": "2026-12-20 19:41:37",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、夜景やイルミネーションをスマートフォンで撮るとき、光の白飛びや手ブレを抑えてきれいに残すコツを教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, ghar ke andar din ki halki roshni mein portraits khinchte waqt skin tones natural rakhne aur chehre par harsh shadows se bachne ke liye kya settings aur framing use karni chahiye?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 253,
+  "total_corpus_samples": 254,
   "total_clusters": 10,
-  "vocab_size": 10650,
+  "vocab_size": 10672,
   "cluster_counts": {
     "greeting_casual": 37,
     "multilingual_all": 9,
     "coding_web_dev": 38,
-    "identity_memory": 50,
+    "identity_memory": 51,
     "image_vision_media": 9,
     "general_dialogue": 71,
     "phone_automation": 11,
@@ -191,10 +192,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 219,
+    "step": 220,
     "target_steps": 2000,
-    "progress_pct": 28.87,
-    "total_tokens_trained": 14927,
+    "progress_pct": 29.26,
+    "total_tokens_trained": 14998,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -204,14 +205,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.7382,
+    "current_loss": 2.6809,
     "best_loss": 0.8695,
-    "perplexity": 15.46,
+    "perplexity": 14.6,
     "clusters_trained": {
       "greeting_casual": 37,
       "multilingual_all": 5,
       "coding_web_dev": 37,
-      "identity_memory": 29,
+      "identity_memory": 30,
       "image_vision_media": 5,
       "general_dialogue": 71,
       "phone_automation": 11,
@@ -220,7 +221,7 @@
       "web_research_task": 9
     },
     "languages_trained": {
-      "hinglish": 53,
+      "hinglish": 54,
       "english": 38,
       "hindi_devanagari": 57,
       "european_latin": 34,
@@ -228,13 +229,6 @@
       "cjk_japanese": 19
     },
     "loss_history": [
-      {
-        "step": 195,
-        "loss": 2.5085,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.52
-      },
       {
         "step": 196,
         "loss": 2.7642,
@@ -402,32 +396,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 28.87
+      },
+      {
+        "step": 220,
+        "loss": 2.6809,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 29.26
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 253,
+    "current_samples": 254,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 247,
+        "remaining_samples": 246,
         "estimated_days_left": 1.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2747,
+        "remaining_samples": 2746,
         "estimated_days_left": 15.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9747,
+        "remaining_samples": 9746,
         "estimated_days_left": 54.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
