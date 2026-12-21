@@ -2,128 +2,46 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 123,
-  "samples_added": 147,
-  "ai_generated_questions": 91,
+  "cycles_completed": 7,
+  "samples_added": 65,
+  "ai_generated_questions": 3,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
     "अलग-अलग वेबसाइटों से सही और भरोसेमंद जानकारी इकट्ठा करने के लिए वेब रिसर्च के दौरान किन बातों का ध्यान रखना चाहिए?",
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
-    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-    "मुझे एक पूरा और चलने वाला मल्टी-फ़ाइल Python CLI हैबिट और डेली स्टडी ट्रैकर बना कर दो, जिसमें SQLite डेटाबेस सेव हो, नई आदत जोड़ने, आज का लॉग दर्ज करने और साप्ताहिक रिपोर्ट देखने की सुविधा हो। हर फ़ाइल का कोड `FILE: path` और कोड ब्लॉक के साथ दो।",
-    "একটি সম্পূর্ণ এবং চালানোর উপযোগী মাল্টি-ফাইল Python টাস্ক ম্যানেজার এবং ফোকাস টাইমার CLI অ্যাপ্লিকেশন তৈরি করে দাও, যেখানে JSON ফাইলে কাজ সংরক্ষণ হবে, অগ্রাধিকার সেট করা যাবে, এবং সেশন ট্র্যাক করা যাবে।",
-    "எனக்கு ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) மல்டி-ஃபைல் Python செலவு மற்றும் பட்ஜெட் டிராக்கர் CLI செயலிக்கான குறியீட்டைத் தாருங்கள். அதில் `FILE: path` வடிவத்தில் தனித்தனி கோப்புகள் இருக்க வேண்டும்.",
-    "Ek complete aur runnable multi-file Python CLI expense aur split-bill tracker banao jisme group members ke beech kharch track ho sake aur JSON file mein save ho.",
-    "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
-    "I am comparing DuckDB and SQLite for an analytics side project that ingests around 5 GB of local Parquet and CSV files. Can you research and break down how they differ in query execution, storage format, and ecosystem support so I can pick the right one?",
-    "Necesito investigar cómo funcionan los sistemas de caché de borde (edge caching) y qué diferencias prácticas hay entre Cloudflare Workers KV, Fastly Compute y AWS CloudFront Functions para un sitio web con tráfico global. ¿Qué aspectos clave debo comparar y cómo debería estructurar mi investigación?",
-    "একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল Python CLI হ্যাবিট ট্র্যাকার এবং ফোকাস সেশন লগার তৈরি করে দাও, যেখানে প্রতিটি ফাইল `FILE: path` এবং কোড ব্লক দিয়ে আলাদা করা থাকবে এবং ডেটা JSON ফাইলে সংরক্ষিত হবে।",
-    "Ek complete aur runnable multi-file Python CLI bookmark aur tag manager bana kar do jisme SQLite storage, add, list, search, tag filter, aur delete commands hon, saath mein unit tests bhi hon.",
-    "मुझे Python और asyncio का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) मल्टी-फ़ाइल asynchronous task queue और worker pool सिस्टम बना कर दें, जिसमें retry logic, exponential backoff और JSON file persistence शामिल हो। कृपया प्रत्येक फ़ाइल को `FILE: path` और code block के साथ स्पष्ट रूप से दिखाएँ।",
-    "¿Cómo puedo diseñar una arquitectura de colas de mensajes confiable con RabbitMQ y Python para procesar tareas en segundo plano sin perder mensajes ante fallos?",
-    "আমি একটি ছোট ই-কমার্স ওয়েবসাইটের জন্য লগ এবং অ্যানালিটিক্স ডেটা জমাতে চাই। PostgreSQL ব্যবহার করব নাকি ClickHouse বা TimescaleDB-এর মতো কোনো বিশেষ ডেটাবেস নেওয়া ভালো হবে?",
-    "मला लहान व्यवसायासाठी सोपे इन्व्हेंटरी आणि बिलिंग टूल तयार करायचे आहे. ते कसे डिझाइन करावे आणि कोणता टेक स्टॅक वापरावा याबद्दल सविस्तर मार्गदर्शन करशील का?",
-    "Python-இல் SQLite மற்றும் FastAPI பயன்படுத்தி ஒரு சிறிய Expense Tracker API எப்படி உருவாக்குவது? Error handling மற்றும் clean structure உடன் விளக்க முடியுமா?",
-    "Pythonを使って、ローカルのJSONファイルにタスクを保存し、優先度や期限でフィルタリングできるシンプルなCLI（コマンドライン）ツールを作る方法を教えてください。拡張しやすい構成にしたいです。",
-    "मैं एक छोटा सा हिंदी और इंग्लिश वॉइस नोट्स ऐप बनाना चाहता हूँ जो ऑडियो को टेक्स्ट में बदल सके और ज़रूरी कामों को मेरे कैलेंडर या टू-डू लिस्ट में जोड़ दे। इसका आर्किटेक्चर और बैकएंड कैसे डिज़ाइन करना चाहिए?",
-    "How can I build a bilingual Arabic and English flashcard study app with spaced repetition and audio pronunciation?",
-    "Tengo un examen de cálculo integral en dos semanas y siempre me confundo al elegir entre integración por partes, sustitución trigonométrica y fracciones parciales. ¿Cómo puedo distinguir cuál método usar rápido y armar un plan de estudio efectivo?",
-    "J'ai un examen de droit constitutionnel dans dix jours et j'ai du mal à retenir les arrêts clés et les notions de contrôle de constitutionnalité. Comment puis-je organiser mes révisions efficacement ?",
-    "मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवता येईल, ज्यामध्ये मी मोठा अभ्यासक्रम विसरणार नाही?",
-    "எனக்கு இரண்டு வாரங்களில் போட்டித் தேர்வு வருகிறது. படித்ததை மறக்காமல் நினைவில் வைத்துக்கொள்ளவும், கடைசி நேர பதற்றத்தைத் தவிர்க்கவும் ஒரு பயனுள்ள ரிவிஷன் திட்டத்தை (revision plan) எப்படி உருவாக்குவது?",
-    "来月大事な資格試験があるのですが、過去問を解いたあとに間違えた問題をどう復習すれば定着しますか？効果的なやり方を教えてください。",
-    "Mere semester exams mein sirf 10 din bache hain aur syllabus bohot zyada lag raha hai—main kam time mein high-weightage topics aur active recall ke saath smart revision plan kaise banaun?",
-    "मुझे भारत में सौर ऊर्जा (Solar Energy) से जुड़ी सरकारी योजनाओं और रूफटॉप सोलर सब्सिडी के ताज़ा नियमों की पूरी जानकारी चाहिए। कृपया बताएं कि घर की छत पर सोलर पैनल लगवाने के लिए कौन-सी योजना चल रही है, कितनी सब्सिडी मिलती है, और ऑनलाइन आवेदन कैसे किया जाता है?",
-    "I am comparing mid-size electric SUVs with at least 300 miles of EPA-estimated range and fast-charging capability. How should I structure my web research to compare real-world charging curves, trim pricing, and owner reliability without getting lost in marketing claims?",
-    "Estoy preparando el marco teórico de mi tesis y tengo decenas de artículos científicos y PDFs dispersos en la web. ¿Qué herramientas web gratuitas o con buen plan gratuito me recomiendas para localizar literatura relevante, resumir papers sin perder el contexto metodológico y organizar mis hallazgos?",
-    "Je dois comparer des alternatives open source à Notion et Airtable pour organiser un petit projet éditorial avec 5 contributeurs : sur quels critères précis dois-je les évaluer et quelles pistes rechercher en priorité ?",
-    "मला महाराष्ट्रात नवीन स्टार्टअप सुरू करण्यासाठी शासकीय योजना, अनुदान आणि पात्रतेच्या अटींबद्दल सविस्तर माहिती हवी आहे. कोणत्या योजना उपलब्ध आहेत आणि अर्ज करण्याची प्रक्रिया कशी असते?",
-    "நான் ஒரு சிறிய ஆன்லைன் கடை தொடங்க விரும்புகிறேன்; தமிழ்நாட்டில் MSME பதிவு செய்வதற்கான நடைமுறைகள், தேவையான ஆவணங்கள் மற்றும் கிடைக்கும் மானியங்கள் பற்றி விரிவாக ஆராய்ந்து சொல்ல முடியுமா?",
-    "Mujhe remote software engineering jobs ke liye best platforms aur resume optimization tips chahiye, aur saath hi yeh bhi samajhna hai ki international companies mein interview crack karne ke liye kya prepare karna chahiye.",
-    "मुझे भारत में सोलर रूफटॉप सब्सिडी योजना के लिए आवेदन करने की प्रक्रिया, पात्रता और ज़रूरी दस्तावेज़ों के बारे में विस्तार से जानकारी चाहिए।",
-    "Can you compare the main differences between Playwright and Puppeteer for browser automation and web scraping in 2026, and tell me which one handles modern single-page applications more reliably?",
-    "Hola Methyl, necesito un código completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar una cola de tareas con reintentos exponenciales y registro de estados. Divídelo en múltiples archivos usando `FILE: ruta` y bloques de código.",
-    "Salut Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python (avec FastAPI et SQLite) pour une API de gestion de tâches asynchrones avec priorité, suivi d'état et script de test ? Organise le projet en plusieurs fichiers avec le format `FILE: chemin`.",
-    "हाय मेथिल, मला Python वापरून एक पूर्ण, सविस्तर आणि चालणारा (runnable) पर्सनल एक्सपेंस आणि बजेट ट्रॅकर CLI प्रोजेक्ट हवा आहे ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह होईल, श्रेणीनिहाय (category-wise) खर्च मोजता येईल आणि युनिट टेस्ट्स (unit tests) देखील असतील. कृपया मल्टी-फाइल (`FILE: path` आणि कोड ब्लॉक्ससह) संपूर्ण कोड दे.",
-    "வணக்கம் மெத்தில், Python பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) செலவு கண்காணிப்பு (Expense Tracker) CLI செயலியை பல கோப்புகளில் (`FILE: path` வடிவத்தில்) உருவாக்கித் தர முடியுமா? JSON கோப்பில் தரவுகளைச் சேமிக்கவும், செலவுகளைச் சேர்க்கவும், பட்டியலிடவும், வகை வாரியாக மொத்தத் தொகையைக் கணக்கிடவும் வசதிகள் இருக்க வேண்டும்.",
-    "メチル、Pythonを使って非同期タスクキューとワーカープール（再試行・タイムアウト・グレースフルシャットダウン対応）を実装する、完全で詳細かつ実行可能なマルチファイルコードを作成してください。",
-    "Hey Methyl, mujhe Python `asyncio` aur `aiohttp` ka use karke ek complete, detailed aur runnable rate-limited async API fetcher aur retry worker chahiye jisme concurrency limit, exponential backoff retry, aur clean JSON logging ho. Multi-file `FILE: path` format mein poora code de do.",
-    "मेथिल, मुझे Python का उपयोग करके एक पूर्ण, विस्तृत और चलने योग्य CLI कार्य प्रबंधक (Task Manager) ऐप बना दो जिसमें SQLite परसिस्टेंस, प्राथमिकता स्तर, टैग्स और JSON एक्सपोर्ट की सुविधा हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना में पूरा कोड दें।",
-    "¡Hola Methyl! Necesito un código completo, detallado y ejecutable en Python para un programador de tareas asíncronas con cola de prioridad, reintentos con retroceso exponencial y manejo de tareas fallidas (dead-letter queue). Por favor, organízalo en múltiples archivos usando `FILE: ruta` y bloques de código.",
-    "Salut Methyl ! Peux-tu me donner un code Python complet, détaillé et exécutable pour un gestionnaire de tâches planifiées avec persistance SQLite, gestion des priorités, nouvelle tentative automatique en cas d'échec et interface en ligne de commande ? Structure la réponse en plusieurs fichiers en utilisant le format `FILE: chemin` suivi de blocs de code.",
-    "মেথিল, আমাকে Python ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর মতো মাল্টি-ফাইল টাস্ক কিউ ও ওয়ার্কার পুল সিস্টেম তৈরি করে দাও, যেখানে SQLite পারসিস্টেন্স, অটোমেটিক রিট্রাই, টাইমআউট হ্যান্ডলিং এবং গ্রেসফুল শাটডাউন থাকবে।",
-    "मेथिल, मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगी (runnable) Rate Limiter आणि Token Bucket API Middleware प्रणाली तयार करून दे. यात वेगवेगळ्या क्लायंटसाठी प्रति मिनिट विनंती मर्यादा, Redis किंवा इन-मेमरी स्टोरेज पर्याय, युनिट चाचण्या आणि मुख्य सर्व्हर उदाहरणाचा समावेश असावा. कृपया सर्व फाइल्स `FILE: path` स्वरूपात आणि कोड ब्लॉक्समध्ये दे.",
-    "மெத்தில், Python பயன்படுத்தி JSON கோப்பில் பணச் செலவுகளைச் சேமித்து, வகை வாரியாக மொத்தத் தொகையைக் காட்டும் முழுமையான, விரிவான மற்றும் நேரடியாக இயக்கக்கூடிய (runnable) பல-கோப்பு (multi-file) குறியீட்டைத் தாருங்கள்.",
-    "メチル、Pythonを使って習慣トラッカー（日次チェックインと連続記録の計算、JSON保存、単体テスト付き）の完全で詳細かつそのまま実行できるコードを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で教えてください。",
-    "Methyl, mujhe Python use karke ek complete, detailed aur directly runnable Pomodoro Focus Timer CLI app chahiye jisme work/break sessions, task logging, JSON persistence, aur `unittest` tests hon — multi-file `FILE: path` format mein.",
-    "मेथिल, क्या तुम मुझे एक ऐसा Python स्क्रिप्ट बनाकर दे सकते हो जो मेरे मासिक खर्चों की CSV फ़ाइल पढ़े, श्रेणी के हिसाब से कुल खर्च निकाले और एक साफ-सुथरी सारांश रिपोर्ट तैयार करे?",
-    "Methyl, can you write a complete, runnable Python script for a personal CLI study timer and session logger that tracks focus blocks, breaks, and daily totals in a JSON file, along with unit tests?",
-    "Methyl, necesito preparar un itinerario de 3 días en la Ciudad de México combinando comida callejera, museos y un par de caminatas tranquilas, además de algunas frases útiles y consejos prácticos para moverme sin enredos. ¿Me ayudas a armarlo?",
-    "Methyl, j'aimerais organiser mes révisions pour un examen de réseaux informatiques en deux semaines avec un planning quotidien, des exercices pratiques et une méthode de mémorisation efficace. Peux-tu me préparer un plan clair et détaillé ?",
-    "মিথাইল, আমি প্রথমবার কলকাতায় ৩ দিনের ভ্রমণের পরিকল্পনা করছি। স্থানীয় খাবার, যাতায়াত আর দেখার জায়গা মিলিয়ে একটি গোছানো ভ্রমণসূচি তৈরি করে দিতে পারবে?",
-    "मेथिल, मी पहिल्यांदाच पुण्यात ३ दिवसांच्या सहलीचे नियोजन करत आहे. मला ऐतिहासिक स्थळे, स्थानिक खाद्यपदार्थ आणि प्रवासाचा क्रम सांगून एक सविस्तर वेळापत्रक तयार करून देशील का?",
-    "மெத்தில், நான் முதல் முறையாக சென்னையில் 3 நாள் சுற்றுலா திட்டமிடுகிறேன். பார்க்க வேண்டிய முக்கிய இடங்கள், உணவு பரிந்துரைகள் மற்றும் போக்குவரத்து உதவி பற்றி சொல்ல முடியுமா?",
-    "メチル、来週から大阪と京都を3日間で巡る旅行のスケジュールを立ててもらえますか？電車での移動や食べ歩きも楽しみたいです。",
-    "मेथिल, मुझे एक छोटे से ऑनलाइन बिज़नेस के लिए कस्टमर सपोर्ट और ऑर्डर ट्रैकिंग का एक सिंपल सिस्टम बनाना है—क्या आप मुझे Python में इसका एक सादा कोड, आर्किटेक्चर के मुख्य हिस्से और WhatsApp या ईमेल अलर्ट ऑटोमेट करने का तरीका बता सकते हैं?",
-    "Methyl, I'm hosting a bilingual dinner party next weekend where half the guests speak English and the other half speak Hindi or Hinglish, and I want to write a warm welcome message, a simple menu card, and a few fun icebreaker prompts that feel natural in both languages without sounding awkward or stiff. Can you help me draft those?",
-    "Methyl, estoy preparando mi examen final de cálculo integral y biología celular la próxima semana y me cuesta mucho organizar los temas sin olvidar fórmulas clave ni procesos biológicos. ¿Cómo puedo armar un plan de repaso efectivo y practicar con preguntas tipo examen?",
-    "Methyl, je prépare mon examen de dissertation sur l'existentialisme et j'ai du mal à distinguer clairement Jean-Paul Sartre et Albert Camus sur la question de l'absurde et de la liberté. Peux-tu m'aider à structurer mes idées pour l'examen ?",
-    "মিথাইল, আমি সামনে উচ্চ মাধ্যমিক জীববিজ্ঞান পরীক্ষার প্রস্তুতি নিচ্ছি। মাইটোসিস এবং মিয়োসিস কোষ বিভাজনের মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে বলবে? পরীক্ষার জন্য কোন দিকগুলো বেশি গুরুত্বপূর্ণ সেটাও জানিও।",
-    "मेथिल, मी पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेची तयारी करत आहे. कमी वेळेत इतिहास आणि सामान्य ज्ञान (GK) चांगल्या प्रकारे कसे लक्षात ठेवायचे, याचा एखादा प्रभावी अभ्यास प्लॅन सांगशील का?",
-    "மெத்தில், அடுத்த மாதம் நடக்கும் போட்டித் தேர்வுக்கு இயற்பியலில் ஒளியியல் (Optics) பாடத்தை எப்படி வேகமாகவும் தெளிவாகவும் திருப்புதல் செய்வது என்று சொல்வாயா? முக்கியமான தலைப்புகள் மற்றும் எளிய வழிகாட்டியைத் தருவாயா?",
-    "メチル、来月の統計学の試験に向けて条件付き確率と事象の独立性の違いを整理したいです。試験でよくある引っ掛けパターンと、具体的な例題を使った解き方のコツを詳しく教えてください。",
-    "Methyl, agle mahine mere UPSC prelims aur state PCS exam ke liye Indian Polity mein Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke practical differences aur exam traps samjha do, taaki main revision mein confuse na ho.",
-    "मेथिल, मुझे एक छोटे ई-कॉमर्स स्टोर के लिए विश्वसनीय कूरियर पार्टनर्स और उनकी शिपिंग दरों के बारे में ऑनलाइन रिसर्च करनी है। मैं कैसे जांचूं कि कौन-सी सेवा मेरे बजट और डिलीवरी स्पीड के हिसाब से सबसे बेहतर रहेगी?",
-    "Methyl, I'm comparing headless browser libraries for a web scraping pipeline that extracts product pricing, availability, and specs from dynamic React and Vue sites. Can you compare Playwright, Puppeteer, and Selenium for this use case and share practical tips to avoid getting blocked?",
-    "Methyl, j'ai besoin de structurer une recherche web approfondie sur plusieurs sources pour comparer les grilles tarifaires et les nouveautés produit de trois concurrents SaaS sans me faire piéger par d'anciennes pages ou des articles sponsorisés. Quelle méthodologie me conseilles-tu ?",
-    "মেথিল, আমি একটি নতুন অনলাইন লার্নিং প্ল্যাটফর্মের জন্য ওপেন-সোর্স লার্নিং ম্যানেজমেন্ট সিস্টেম (LMS) খুঁজে বের করতে ওয়েব রিসার্চ করতে চাই। কোন কোন প্ল্যাটফর্ম সবচেয়ে ভালো, সেগুলোর ফিচার, হোস্টিংয়ের প্রয়োজনীয়তা এবং লাইসেন্সিং কীভাবে তুলনা করব, তা একটু গুছিয়ে বুঝিয়ে বলবে?",
-    "मेथिल, मला माझ्या शेतीच्या लहान व्यवसायासाठी महाराष्ट्रातील सेंद्रिय खतांच्या पुरवठादारांची आणि त्यांच्या किमतींची माहिती वेबवरून शोधायची आहे. ही माहिती व्यवस्थित कशी गोळा करता येईल आणि तपासता येईल?",
-    "Methyl, mujhe apne home office ke liye ek ergonomic mesh chair aur standing desk ka best combo research karna hai jo budget-friendly ho aur long hours ki coding ke liye comfortable rahe—kya tum ek structured research plan aur comparison criteria bana sakte ho?",
-    "मेथिल, मुझे अपने लोकल ट्रैवल ब्लॉग के लिए भारत में ऑफ-बीट हिल स्टेशनों पर एक गहरी वेब रिसर्च करनी है, लेकिन हर जगह वही घिसे-पिटे नाम मिलते हैं। मैं असली और कम भीड़ वाले हिल स्टेशनों की जानकारी कैसे ढूँढूँ और अपनी रिसर्च को व्यवस्थित कैसे रखूँ?",
-    "Methyl, I'm doing market research on small-batch specialty coffee roasters in the Pacific Northwest to see how they position their subscriptions and wholesale programs. How should I organize my search queries and data collection so I don't miss important details or end up with messy notes?",
-    "Methyl, estoy investigando proveedores de empaques compostables para una marca pequeña de jabones artesanales en México y quiero asegurarme de que cumplan con certificaciones reales y no sean solo \"greenwashing\". ¿Cómo puedo estructurar esta búsqueda en la web para filtrar opciones confiables, comparar costos por volumen y verificar sus credenciales?",
-    "Methyl, je fais des recherches sur les boîtes d'abonnement de café de spécialité en France : quels sont les critères essentiels pour comparer les offres et comment structurer une analyse des acteurs locaux ?",
-    "মেথিল, আমি আমার ছোট বেকারি ব্যবসার জন্য পরিবেশবান্ধব প্যাকেজিং সাপ্লায়ার খুঁজছি। পশ্চিমবঙ্গ বা ভারতের মধ্যে কোন ধরনের বিকল্পগুলো পাওয়া যায় এবং সেগুলো যাচাই করার জন্য কী কী বিষয় দেখা উচিত?",
-    "मेथिल, मी माझ्या लहान हँडमेड सोप व्यवसायासाठी नैसर्गिक तेल आणि बटर (जसे की कोल्ड-प्रेस्ड शिया बटर, कोको बटर आणि आवश्यक तेले) पुरवठादारांची माहिती शोधत आहे. भारतात विश्वासार्ह होलसेल पुरवठादार शोधण्यासाठी आणि त्यांच्या किमती, किमान ऑर्डर प्रमाण (MOQ) आणि सर्टिफिकेशन तपासण्यासाठी मी वेबवर कसे संशोधन करू शकतो?",
-    "மெத்தில், நான் ஒரு சின்ன ஆர்கானிக் தேன் மற்றும் மூலிகைத் தேநீர் பிராண்ட் தொடங்க இருக்கிறேன். தமிழ்நாட்டிலும் தென்னிந்தியாவிலும் நம்பகமான தேன் வளர்ப்பாளர்கள், தரச் சான்றிதழ்கள் மற்றும் பேக்கேஜிங் சப்ளையர்களை எப்படி இணையத்தில் ஆராய்ந்து பட்டியலிடுவது?",
-    "メチル、小さなクラフトビール醸造所向けに地元産の農産物を使ったシーズナルビール（季節限定ビール）のトレンドと競合商品について市場調査をしてもらえますか？",
-    "Methyl, main apne chhote specialty coffee roastery business ke liye direct-trade green coffee beans ke suppliers aur current pricing trends ke baare mein research kar raha hoon, kya tum mujhe ek achha starting point aur checklist de sakte ho?",
-    "मेथिल, मैं अपने छोटे होम-बेकरी और डेजर्ट बिजनेस के लिए फूड-ग्रेड कस्टम स्टिकर और केक बॉक्स प्रिंटिंग वेंडर्स के बारे में रिसर्च कर रहा हूँ। कम मिनिमम ऑर्डर क्वांटिटी (MOQ) वाले अच्छे विकल्प कैसे खोजूँ और ऑर्डर करने से पहले किन बातों का ध्यान रखना चाहिए?",
-    "Methyl, I am launching a small indoor hydroponic herb and microgreen farm and want to research current commercial grow-light trends, energy-efficient LED options, and wholesale packaging suppliers for culinary greens. How should we structure the research and what should I look out for?",
-    "Methyl, estoy lanzando una pequeña tienda en línea de cerámica artesanal hecha a mano y necesito investigar tendencias de mercado, opciones de embalaje ecológico y estrategias de precios para destacar frente a la competencia. ¿Me ayudas a organizar un plan de investigación web y darme los primeros hallazgos clave?",
-    "Methyl, je lance une petite marque de savons artisanaux à froid et je veux faire une recherche web sur les tendances d'ingrédients, la réglementation cosmétique en France et les concurrents de niche. Par où commencer ?"
+    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me"
   ],
-  "last_run_at": "2026-12-21 19:32:34",
-  "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
-  "last_teacher": "consolidation_only",
-  "last_error": "The read operation timed out",
-  "total_corpus_samples": 169,
+  "last_run_at": "2026-12-21 19:32:48",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Marathi",
+  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 65,
   "total_clusters": 10,
-  "vocab_size": 7086,
+  "vocab_size": 1529,
   "cluster_counts": {
-    "greeting_casual": 31,
-    "multilingual_all": 4,
-    "coding_web_dev": 32,
-    "identity_memory": 46,
+    "greeting_casual": 30,
+    "multilingual_all": 1,
+    "coding_web_dev": 7,
+    "identity_memory": 5,
     "image_vision_media": 4,
-    "general_dialogue": 32,
-    "phone_automation": 9,
-    "study_exam_qa": 4,
-    "detailed_code_gen": 4,
-    "web_research_task": 3
+    "general_dialogue": 6,
+    "phone_automation": 8,
+    "study_exam_qa": 2,
+    "detailed_code_gen": 1,
+    "web_research_task": 1
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "numpy",
-    "step": 147,
+    "backend": "pure_python",
+    "step": 65,
     "target_steps": 2000,
-    "progress_pct": 29.01,
-    "total_tokens_trained": 9779,
-    "vocab_size": 521,
+    "progress_pct": 36.09,
+    "total_tokens_trained": 3993,
+    "vocab_size": 453,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -132,231 +50,229 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3386,
-    "best_loss": 0.7851,
-    "perplexity": 10.37,
+    "current_loss": 0.7643,
+    "best_loss": 0.7643,
+    "perplexity": 2.15,
     "clusters_trained": {
-      "greeting_casual": 31,
-      "multilingual_all": 3,
-      "coding_web_dev": 32,
-      "identity_memory": 26,
+      "greeting_casual": 30,
+      "multilingual_all": 1,
+      "coding_web_dev": 7,
+      "identity_memory": 5,
       "image_vision_media": 4,
-      "general_dialogue": 32,
-      "phone_automation": 9,
-      "study_exam_qa": 4,
-      "detailed_code_gen": 3,
-      "web_research_task": 3
+      "general_dialogue": 6,
+      "phone_automation": 8,
+      "study_exam_qa": 2,
+      "detailed_code_gen": 1,
+      "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 51,
-      "english": 29,
-      "hindi_devanagari": 31,
-      "european_latin": 20,
-      "indic_regional": 9,
-      "cjk_japanese": 7
+      "hinglish": 41,
+      "english": 20,
+      "hindi_devanagari": 3,
+      "european_latin": 1
     },
     "loss_history": [
       {
-        "step": 123,
-        "loss": 2.3467,
+        "step": 41,
+        "loss": 6.2232,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 1.5
+      },
+      {
+        "step": 42,
+        "loss": 6.1995,
+        "cluster": "general_dialogue",
+        "language": "english",
+        "progress_pct": 1.68
+      },
+      {
+        "step": 43,
+        "loss": 6.2039,
+        "cluster": "general_dialogue",
+        "language": "hinglish",
+        "progress_pct": 1.68
+      },
+      {
+        "step": 44,
+        "loss": 6.1897,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 1.8
+      },
+      {
+        "step": 45,
+        "loss": 6.182,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 1.88
+      },
+      {
+        "step": 46,
+        "loss": 6.2272,
         "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.18
+        "language": "hinglish",
+        "progress_pct": 1.64
       },
       {
-        "step": 124,
-        "loss": 2.437,
+        "step": 47,
+        "loss": 6.2021,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 1.83
+      },
+      {
+        "step": 48,
+        "loss": 6.204,
         "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.65
+        "language": "hinglish",
+        "progress_pct": 1.85
       },
       {
-        "step": 125,
-        "loss": 2.3309,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.34
+        "step": 49,
+        "loss": 6.2191,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 1.79
       },
       {
-        "step": 126,
-        "loss": 2.3961,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 27.97
+        "step": 50,
+        "loss": 6.1866,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.02
       },
       {
-        "step": 127,
-        "loss": 2.121,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.71
+        "step": 51,
+        "loss": 6.2139,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 1.88
       },
       {
-        "step": 128,
-        "loss": 2.4073,
+        "step": 52,
+        "loss": 6.186,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.09
+      },
+      {
+        "step": 53,
+        "loss": 6.1889,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.1
+      },
+      {
+        "step": 54,
+        "loss": 6.1845,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.16
+      },
+      {
+        "step": 55,
+        "loss": 6.2329,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 1.89
+      },
+      {
+        "step": 56,
+        "loss": 6.2048,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.1
+      },
+      {
+        "step": 57,
+        "loss": 6.2021,
         "cluster": "study_exam_qa",
         "language": "hinglish",
-        "progress_pct": 27.96
+        "progress_pct": 2.15
       },
       {
-        "step": 129,
-        "loss": 2.2907,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.72
-      },
-      {
-        "step": 130,
-        "loss": 2.3096,
-        "cluster": "coding_web_dev",
+        "step": 58,
+        "loss": 6.1802,
+        "cluster": "greeting_casual",
         "language": "english",
-        "progress_pct": 28.63
+        "progress_pct": 2.32
       },
       {
-        "step": 131,
-        "loss": 2.4289,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.93
+        "step": 59,
+        "loss": 6.1922,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.28
       },
       {
-        "step": 132,
-        "loss": 2.4644,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.74
+        "step": 60,
+        "loss": 6.2162,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.16
       },
       {
-        "step": 133,
-        "loss": 2.3768,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.32
-      },
-      {
-        "step": 134,
-        "loss": 2.4032,
+        "step": 61,
+        "loss": 6.2083,
         "cluster": "coding_web_dev",
         "language": "hinglish",
-        "progress_pct": 28.19
+        "progress_pct": 2.24
       },
       {
-        "step": 135,
-        "loss": 2.4377,
-        "cluster": "general_dialogue",
+        "step": 62,
+        "loss": 6.2414,
+        "cluster": "identity_memory",
         "language": "hindi_devanagari",
-        "progress_pct": 28.0
+        "progress_pct": 2.07
       },
       {
-        "step": 136,
-        "loss": 2.395,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 28.3
-      },
-      {
-        "step": 137,
-        "loss": 2.5067,
-        "cluster": "identity_memory",
+        "step": 63,
+        "loss": 6.2207,
+        "cluster": "web_research_task",
         "language": "european_latin",
-        "progress_pct": 27.64
+        "progress_pct": 2.23
       },
       {
-        "step": 138,
-        "loss": 2.4296,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.15
-      },
-      {
-        "step": 139,
-        "loss": 2.3548,
-        "cluster": "general_dialogue",
+        "step": 64,
+        "loss": 6.2625,
+        "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
-        "progress_pct": 28.65
+        "progress_pct": 2.08
       },
       {
-        "step": 140,
-        "loss": 2.497,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.8
-      },
-      {
-        "step": 141,
-        "loss": 2.3956,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.46
-      },
-      {
-        "step": 142,
-        "loss": 2.3908,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 28.52
-      },
-      {
-        "step": 143,
-        "loss": 2.3259,
-        "cluster": "identity_memory",
+        "step": 65,
+        "loss": 0.7643,
+        "cluster": "coding_web_dev",
         "language": "hinglish",
-        "progress_pct": 28.96
-      },
-      {
-        "step": 144,
-        "loss": 2.2804,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.27
-      },
-      {
-        "step": 145,
-        "loss": 2.4559,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 28.22
-      },
-      {
-        "step": 146,
-        "loss": 2.192,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.88
-      },
-      {
-        "step": 147,
-        "loss": 2.3386,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.01
+        "progress_pct": 36.09
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 169,
+    "current_samples": 65,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 331,
-        "estimated_days_left": 1.8,
+        "remaining_samples": 435,
+        "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2831,
-        "estimated_days_left": 15.7,
+        "remaining_samples": 2935,
+        "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9831,
-        "estimated_days_left": 54.6,
+        "remaining_samples": 9935,
+        "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
