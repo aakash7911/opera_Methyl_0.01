@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 26,
-  "samples_added": 68,
-  "ai_generated_questions": 7,
+  "cycles_completed": 28,
+  "samples_added": 69,
+  "ai_generated_questions": 8,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -14,21 +14,22 @@
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
     "मुझे एक पूरा और चलने वाला मल्टी-फ़ाइल Python CLI हैबिट और डेली स्टडी ट्रैकर बना कर दो, जिसमें SQLite डेटाबेस सेव हो, नई आदत जोड़ने, आज का लॉग दर्ज करने और साप्ताहिक रिपोर्ट देखने की सुविधा हो। हर फ़ाइल का कोड `FILE: path` और कोड ब्लॉक के साथ दो।",
     "একটি সম্পূর্ণ এবং চালানোর উপযোগী মাল্টি-ফাইল Python টাস্ক ম্যানেজার এবং ফোকাস টাইমার CLI অ্যাপ্লিকেশন তৈরি করে দাও, যেখানে JSON ফাইলে কাজ সংরক্ষণ হবে, অগ্রাধিকার সেট করা যাবে, এবং সেশন ট্র্যাক করা যাবে।",
-    "எனக்கு ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) மல்டி-ஃபைல் Python செலவு மற்றும் பட்ஜெட் டிராக்கர் CLI செயலிக்கான குறியீட்டைத் தாருங்கள். அதில் `FILE: path` வடிவத்தில் தனித்தனி கோப்புகள் இருக்க வேண்டும்."
+    "எனக்கு ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) மல்டி-ஃபைல் Python செலவு மற்றும் பட்ஜெட் டிராக்கர் CLI செயலிக்கான குறியீட்டைத் தாருங்கள். அதில் `FILE: path` வடிவத்தில் தனித்தனி கோப்புகள் இருக்க வேண்டும்.",
+    "Ek complete aur runnable multi-file Python CLI expense aur split-bill tracker banao jisme group members ke beech kharch track ho sake aur JSON file mein save ho."
   ],
-  "last_run_at": "2026-12-21 01:13:16",
+  "last_run_at": "2026-12-21 01:30:02",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "எனக்கு ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) மல்டி-ஃபைல் Python செலவு மற்றும் பட்ஜெட் டிராக்கர் CLI செயலிக்கான குறியீட்டைத் தாருங்கள். அதில் `FILE: path` வடிவத்தில் தனித்தனி கோப்புகள் இருக்க வேண்டும்.",
+  "last_language": "Hinglish",
+  "last_prompt": "Ek complete aur runnable multi-file Python CLI expense aur split-bill tracker banao jisme group members ke beech kharch track ho sake aur JSON file mein save ho.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 77,
+  "total_corpus_samples": 78,
   "total_clusters": 10,
-  "vocab_size": 1661,
+  "vocab_size": 1686,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 10,
+    "coding_web_dev": 11,
     "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 6,
@@ -40,11 +41,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 68,
+    "step": 69,
     "target_steps": 2000,
-    "progress_pct": 31.92,
-    "total_tokens_trained": 4206,
-    "vocab_size": 465,
+    "progress_pct": 34.81,
+    "total_tokens_trained": 4277,
+    "vocab_size": 469,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -53,13 +54,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4537,
+    "current_loss": 0.9923,
     "best_loss": 0.7851,
-    "perplexity": 4.28,
+    "perplexity": 2.7,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 6,
@@ -69,20 +70,13 @@
       "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 41,
+      "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 5,
       "european_latin": 1,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 44,
-        "loss": 6.1897,
-        "cluster": "detailed_code_gen",
-        "language": "hinglish",
-        "progress_pct": 1.8
-      },
       {
         "step": 45,
         "loss": 6.182,
@@ -250,32 +244,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 31.92
+      },
+      {
+        "step": 69,
+        "loss": 0.9923,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 34.81
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 77,
+    "current_samples": 78,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 423,
-        "estimated_days_left": 2.4,
+        "remaining_samples": 422,
+        "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2923,
+        "remaining_samples": 2922,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9923,
+        "remaining_samples": 9922,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
