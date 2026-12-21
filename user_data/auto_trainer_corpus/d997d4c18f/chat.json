@@ -1,0 +1,23 @@
+{
+  "chat_id": "d997d4c18f",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-21 03:00:56",
+  "updated_at": "2026-12-21 03:02:19",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-21 03:02:19",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo comparar los precios actuales y las caracter\u00edsticas principales de dos vuelos o hoteles en distintas p\u00e1ginas web de forma r\u00e1pida y confiable para planificar un viaje? || ANSWER: Para comparar opciones de viaje en distintas p\u00e1ginas web de manera r\u00e1pida y confiable, conviene seguir un m\u00e9todo ordenado:\n\n- Abre las p\u00e1ginas oficiales de las aerol\u00edneas, cadenas hoteleras o metabuscadores en pesta\u00f1as separadas o en una ventana privada para evitar que el historial afecte los precios mostrados.\n\n- Revisa siempre las mismas fechas, horarios, n\u00famero de pasajeros o hu\u00e9spedes y condiciones de tarifa, como equipaje incluido, cancelaci\u00f3n gratuita o impuestos finales.\n\n- Anota en una tabla o nota sencilla el precio total ya con cargos extra, la duraci\u00f3n del trayecto o ubicaci\u00f3n del alojamiento, y las pol\u00edticas de cambio antes de decidir.\n\n- Contrasta al menos dos fuentes distintas, por ejemplo el sitio directo del proveedor y un comparador, para confirmar disponibilidad real y evitar ofertas enga\u00f1osas o desactualizadas.",
+      "timestamp": "2026-12-21 03:02:19",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
