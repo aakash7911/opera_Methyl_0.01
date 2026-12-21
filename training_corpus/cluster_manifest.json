@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-21 04:32:32",
-  "total_samples": 106,
+  "updated_at": "2026-12-21 04:39:32",
+  "total_samples": 107,
   "total_clusters": 10,
-  "vocab_size": 3352,
+  "vocab_size": 3444,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,29 +84,29 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 23,
+      "samples": 24,
       "languages": {
         "hinglish": 9,
         "hindi_devanagari": 7,
-        "european_latin": 4,
+        "european_latin": 5,
         "english": 3
       },
       "top_tokens": [
+        "de",
         "kiya",
         "এবং",
         "name",
         "charging",
-        "de",
+        "con",
+        "el",
+        "en",
         "i",
         "mensajes",
         "python",
-        "अलग",
-        "के",
-        "300",
-        "acha"
+        "अलग"
       ],
-      "avg_quality": 0.982,
-      "updated_at": "2026-12-21 04:32:32"
+      "avg_quality": 0.981,
+      "updated_at": "2026-12-21 04:39:32"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -362,6 +362,7 @@
     "b169c239896eab013b8ce640",
     "103a08420ef724cc790574ab",
     "1f6f39ba7c1ecf9d31c02cbe",
-    "4793bfac8efde604d64f8f2c"
+    "4793bfac8efde604d64f8f2c",
+    "5623de827836a7f45e579fdb"
   ]
 }
