@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-21 20:04:11",
-  "total_samples": 75,
+  "updated_at": "2026-12-21 20:37:15",
+  "total_samples": 76,
   "total_clusters": 10,
-  "vocab_size": 1643,
+  "vocab_size": 1734,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -227,26 +227,26 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 1,
+      "samples": 2,
       "languages": {
-        "european_latin": 1
+        "european_latin": 2
       },
       "top_tokens": [
         "de",
-        "antes",
-        "artículo",
-        "confiable",
         "cómo",
-        "es",
-        "información",
         "investigación",
-        "la",
-        "o",
-        "para",
-        "puedo"
+        "puedo",
+        "un",
+        "abierto",
+        "anteriores",
+        "antes",
+        "artificial",
+        "artículo",
+        "comparar",
+        "comunidades"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-16 15:38:04"
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-21 20:37:15"
     }
   },
   "dedup_hashes": [
@@ -324,6 +324,7 @@
     "9929c49cf950eb06ac2883db",
     "9b73a61e2dc41966e12820c5",
     "f8b37cff4c23122e94c49e95",
-    "ae38507783ef51f9e4506524"
+    "ae38507783ef51f9e4506524",
+    "1bc88135bb293de5d8b13f3e"
   ]
 }
