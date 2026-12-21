@@ -1,0 +1,27 @@
+{
+  "chat_id": "7c87739c25",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-21 02:56:31",
+  "updated_at": "2026-12-21 02:57:49",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-21 02:57:49",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ke liye main sabse pehle us page ka fresh content fetch karta hoon, zaroori text ya data parse karta hoon, aur phir uska clear summary nikalta hoon.\n\nKisi bhi site se naya update ya data laane ka aam flow kuch aisa hota hai:\n\n- Sahi URL ya RSS/API endpoint check karna jahan sabse naye updates aate hain.\n\n- Page ka live response lana aur headers ya status code (jaise 200 OK) verify karna.\n\n- HTML ya JSON structure se kaam ka text, headlines, ya dates nikalna aur ads ya clutter hatana.\n\n- Nikali gayi baaton ko cross-check karke seedhi, saaf bhasha mein pesh karna.\n\nAgar aap kisi Google Account mein sign in karte hain, to aage chal kar apni chats save rakhna aur baad mein yahin se dobara judna bhi kaafi aasaan rehta hai.\n\nYeh ek chhota sa runnable Python script hai jo kisi web page ka text fetch karke clean lines dikhata hai:\n\nFILE: fetch_latest.py\n\n```python\nimport html\nimport re\nimport urllib.request\n\ndef fetch_page_text(url: str, timeout: int = 10) -> str:\n    req = urllib.request.Request(\n        url,\n        headers={\"User-Agent\": \"Mozilla/5.0 (compatible; InfoFetcher/1.0)\"},\n    )\n    with urllib.request.urlopen(req, timeout=timeout) as resp:\n        raw_html = resp.read().decode(\"utf-8\", errors=\"replace\")\n\n    cleaned = re.sub(r\"<(script|style).*?>.*?</\\1>\", \" \", raw_html, flags=re.S | re.I)\n    cleaned = re.sub(r\"<[^>]+>\", \"\\n\", cleaned)\n    cleaned = html.unescape(cleaned)\n    lines = [line.strip() for line in cleaned.splitlines() if line.strip()]\n    return \"\\n\".join(lines[:30])\n\nif __name__ == \"__main__\":\n    sample_url = \"https://example.com\"\n    print(fetch_page_text(sample_url))\n```",
+      "timestamp": "2026-12-21 02:57:49",
+      "files": [
+        "fetch_latest.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "fetch_latest.py": "fetch_latest.py: def fetch_page_text(url, timeout)"
+  },
+  "attachments": []
+}
