@@ -1,0 +1,23 @@
+{
+  "chat_id": "d4f7ce43ef",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-21 19:39:46",
+  "updated_at": "2026-12-21 19:44:12",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Bengali for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u30e1\u30c1\u30eb\u3001\u5c0f\u3055\u306a\u30af\u30e9\u30d5\u30c8\u30d3\u30fc\u30eb\u91b8\u9020\u6240\u5411\u3051\u306b\u5730\u5143\u7523\u306e\u8fb2\u7523\u7269\u3092\u4f7f\u3063\u305f\u30b7\u30fc\u30ba\u30ca\u30eb\u30d3\u30fc\u30eb\uff08\u5b63\u7bc0\u9650\u5b9a\u30d3\u30fc\u30eb\uff09\u306e\u30c8\u30ec\u30f3\u30c9\u3068\u7af6\u5408\u5546\u54c1\u306b\u3064; Methyl, main apne chhote specialty coffee roastery business ; \u092e\u0947\u0925\u093f\u0932, \u092e\u0948\u0902 \u0905\u092a\u0928\u0947 \u091b\u094b\u091f\u0947 \u0939\u094b\u092e-\u092c\u0947\u0915\u0930\u0940 \u0914\u0930 \u0921\u0947\u091c\u0930\u094d\u091f \u092c\u093f\u091c\u0928\u0947\u0938 \u0915\u0947 \u0932\u093f\u090f \u092b\u0942\u0921-\u0917; Methyl, I am launching a small indoor hydroponic herb and mi; Methyl, estoy lanzando una peque\u00f1a tienda en l\u00ednea de cer\u00e1mi; Methyl, je lance une petite marque de savons artisanaux \u00e0 fr]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-21 19:44:12",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question \u098f\u0995\u099f\u09bf \u099b\u09cb\u099f \u0995\u09ae\u09be\u09a8\u09cd\u09a1 \u09b2\u09be\u0987\u09a8 \u09ac\u09be\u099c\u09c7\u099f \u098f\u09ac\u0982 \u0996\u09b0\u099a \u099f\u09cd\u09b0\u09cd\u09af\u09be\u0995\u09be\u09b0 \u0985\u09cd\u09af\u09be\u09aa\u09c7\u09b0 \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u099a\u09be\u09b2\u09be\u09a8\u09cb\u09b0 \u0989\u09aa\u09af\u09cb\u0997\u09c0 \u09ae\u09be\u09b2\u09cd\u099f\u09bf \u09ab\u09be\u0987\u09b2 \u09aa\u09be\u0987\u09a5\u09a8",
+      "timestamp": "2026-12-21 19:44:12",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
