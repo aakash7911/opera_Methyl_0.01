@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 94,
-  "samples_added": 122,
-  "ai_generated_questions": 66,
+  "cycles_completed": 95,
+  "samples_added": 123,
+  "ai_generated_questions": 67,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -68,22 +68,23 @@
     "メチル、来週から大阪と京都を3日間で巡る旅行のスケジュールを立ててもらえますか？電車での移動や食べ歩きも楽しみたいです。",
     "मेथिल, मुझे एक छोटे से ऑनलाइन बिज़नेस के लिए कस्टमर सपोर्ट और ऑर्डर ट्रैकिंग का एक सिंपल सिस्टम बनाना है—क्या आप मुझे Python में इसका एक सादा कोड, आर्किटेक्चर के मुख्य हिस्से और WhatsApp या ईमेल अलर्ट ऑटोमेट करने का तरीका बता सकते हैं?",
     "Methyl, I'm hosting a bilingual dinner party next weekend where half the guests speak English and the other half speak Hindi or Hinglish, and I want to write a warm welcome message, a simple menu card, and a few fun icebreaker prompts that feel natural in both languages without sounding awkward or stiff. Can you help me draft those?",
-    "Methyl, estoy preparando mi examen final de cálculo integral y biología celular la próxima semana y me cuesta mucho organizar los temas sin olvidar fórmulas clave ni procesos biológicos. ¿Cómo puedo armar un plan de repaso efectivo y practicar con preguntas tipo examen?"
+    "Methyl, estoy preparando mi examen final de cálculo integral y biología celular la próxima semana y me cuesta mucho organizar los temas sin olvidar fórmulas clave ni procesos biológicos. ¿Cómo puedo armar un plan de repaso efectivo y practicar con preguntas tipo examen?",
+    "Methyl, je prépare mon examen de dissertation sur l'existentialisme et j'ai du mal à distinguer clairement Jean-Paul Sartre et Albert Camus sur la question de l'absurde et de la liberté. Peux-tu m'aider à structurer mes idées pour l'examen ?"
   ],
-  "last_run_at": "2026-12-21 09:08:33",
+  "last_run_at": "2026-12-21 09:15:35",
   "last_cluster": "study_exam_qa",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, estoy preparando mi examen final de cálculo integral y biología celular la próxima semana y me cuesta mucho organizar los temas sin olvidar fórmulas clave ni procesos biológicos. ¿Cómo puedo armar un plan de repaso efectivo y practicar con preguntas tipo examen?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je prépare mon examen de dissertation sur l'existentialisme et j'ai du mal à distinguer clairement Jean-Paul Sartre et Albert Camus sur la question de l'absurde et de la liberté. Peux-tu m'aider à structurer mes idées pour l'examen ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 138,
+  "total_corpus_samples": 139,
   "total_clusters": 10,
-  "vocab_size": 5229,
+  "vocab_size": 5313,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 30,
-    "identity_memory": 31,
+    "identity_memory": 32,
     "image_vision_media": 4,
     "general_dialogue": 19,
     "phone_automation": 9,
@@ -94,10 +95,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 122,
+    "step": 123,
     "target_steps": 2000,
-    "progress_pct": 29.91,
-    "total_tokens_trained": 8004,
+    "progress_pct": 28.18,
+    "total_tokens_trained": 8075,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -107,14 +108,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.061,
+    "current_loss": 2.3467,
     "best_loss": 0.7851,
-    "perplexity": 7.85,
+    "perplexity": 10.45,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 30,
-      "identity_memory": 17,
+      "identity_memory": 18,
       "image_vision_media": 4,
       "general_dialogue": 19,
       "phone_automation": 9,
@@ -126,18 +127,11 @@
       "hinglish": 48,
       "english": 26,
       "hindi_devanagari": 22,
-      "european_latin": 14,
+      "european_latin": 15,
       "indic_regional": 7,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 98,
-        "loss": 1.9547,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.79
-      },
       {
         "step": 99,
         "loss": 2.1173,
@@ -305,32 +299,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.91
+      },
+      {
+        "step": 123,
+        "loss": 2.3467,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.18
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 138,
+    "current_samples": 139,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 362,
+        "remaining_samples": 361,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2862,
+        "remaining_samples": 2861,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9862,
+        "remaining_samples": 9861,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
