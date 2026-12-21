@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 104,
-  "samples_added": 131,
-  "ai_generated_questions": 75,
+  "cycles_completed": 105,
+  "samples_added": 132,
+  "ai_generated_questions": 76,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -77,24 +77,25 @@
     "Methyl, agle mahine mere UPSC prelims aur state PCS exam ke liye Indian Polity mein Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke practical differences aur exam traps samjha do, taaki main revision mein confuse na ho.",
     "मेथिल, मुझे एक छोटे ई-कॉमर्स स्टोर के लिए विश्वसनीय कूरियर पार्टनर्स और उनकी शिपिंग दरों के बारे में ऑनलाइन रिसर्च करनी है। मैं कैसे जांचूं कि कौन-सी सेवा मेरे बजट और डिलीवरी स्पीड के हिसाब से सबसे बेहतर रहेगी?",
     "Methyl, I'm comparing headless browser libraries for a web scraping pipeline that extracts product pricing, availability, and specs from dynamic React and Vue sites. Can you compare Playwright, Puppeteer, and Selenium for this use case and share practical tips to avoid getting blocked?",
-    "Methyl, j'ai besoin de structurer une recherche web approfondie sur plusieurs sources pour comparer les grilles tarifaires et les nouveautés produit de trois concurrents SaaS sans me faire piéger par d'anciennes pages ou des articles sponsorisés. Quelle méthodologie me conseilles-tu ?"
+    "Methyl, j'ai besoin de structurer une recherche web approfondie sur plusieurs sources pour comparer les grilles tarifaires et les nouveautés produit de trois concurrents SaaS sans me faire piéger par d'anciennes pages ou des articles sponsorisés. Quelle méthodologie me conseilles-tu ?",
+    "মেথিল, আমি একটি নতুন অনলাইন লার্নিং প্ল্যাটফর্মের জন্য ওপেন-সোর্স লার্নিং ম্যানেজমেন্ট সিস্টেম (LMS) খুঁজে বের করতে ওয়েব রিসার্চ করতে চাই। কোন কোন প্ল্যাটফর্ম সবচেয়ে ভালো, সেগুলোর ফিচার, হোস্টিংয়ের প্রয়োজনীয়তা এবং লাইসেন্সিং কীভাবে তুলনা করব, তা একটু গুছিয়ে বুঝিয়ে বলবে?"
   ],
-  "last_run_at": "2026-12-21 09:57:14",
+  "last_run_at": "2026-12-21 10:01:20",
   "last_cluster": "web_research_task",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai besoin de structurer une recherche web approfondie sur plusieurs sources pour comparer les grilles tarifaires et les nouveautés produit de trois concurrents SaaS sans me faire piéger par d'anciennes pages ou des articles sponsorisés. Quelle méthodologie me conseilles-tu ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি একটি নতুন অনলাইন লার্নিং প্ল্যাটফর্মের জন্য ওপেন-সোর্স লার্নিং ম্যানেজমেন্ট সিস্টেম (LMS) খুঁজে বের করতে ওয়েব রিসার্চ করতে চাই। কোন কোন প্ল্যাটফর্ম সবচেয়ে ভালো, সেগুলোর ফিচার, হোস্টিংয়ের প্রয়োজনীয়তা এবং লাইসেন্সিং কীভাবে তুলনা করব, তা একটু গুছিয়ে বুঝিয়ে বলবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 149,
+  "total_corpus_samples": 151,
   "total_clusters": 10,
-  "vocab_size": 5934,
+  "vocab_size": 6035,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 31,
-    "identity_memory": 35,
+    "identity_memory": 36,
     "image_vision_media": 4,
-    "general_dialogue": 24,
+    "general_dialogue": 25,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -103,10 +104,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 131,
+    "step": 132,
     "target_steps": 2000,
-    "progress_pct": 27.93,
-    "total_tokens_trained": 8643,
+    "progress_pct": 27.74,
+    "total_tokens_trained": 8714,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -116,16 +117,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4289,
+    "current_loss": 2.4644,
     "best_loss": 0.7851,
-    "perplexity": 11.35,
+    "perplexity": 11.76,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 31,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 24,
+      "general_dialogue": 25,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -134,19 +135,12 @@
     "languages_trained": {
       "hinglish": 49,
       "english": 27,
-      "hindi_devanagari": 25,
+      "hindi_devanagari": 26,
       "european_latin": 16,
       "indic_regional": 8,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 107,
-        "loss": 2.1302,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.0
-      },
       {
         "step": 108,
         "loss": 2.2439,
@@ -314,32 +308,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 27.93
+      },
+      {
+        "step": 132,
+        "loss": 2.4644,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.74
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 149,
+    "current_samples": 151,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 351,
+        "remaining_samples": 349,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2851,
+        "remaining_samples": 2849,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9851,
+        "remaining_samples": 9849,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
