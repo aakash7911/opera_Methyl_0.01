@@ -1,108 +1,38 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-21 10:13:09",
-  "total_samples": 22,
-  "total_clusters": 3,
-  "vocab_size": 1125,
+  "updated_at": "2026-12-21 19:34:00",
+  "total_samples": 1,
+  "total_clusters": 1,
+  "vocab_size": 77,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 20,
-      "languages": {
-        "hindi_devanagari": 7,
-        "hinglish": 8,
-        "european_latin": 3,
-        "english": 2
-      },
-      "top_tokens": [
-        "question",
-        "methyl",
-        "code",
-        "ai",
-        "akash",
-        "answer",
-        "by",
-        "founded",
-        "raj",
-        "you",
-        "file",
-        "complete"
-      ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-21 10:13:09"
-    },
-    "multilingual_all": {
-      "shard": "clusters/multilingual_all.jsonl",
       "samples": 1,
       "languages": {
-        "hinglish": 1
-      },
-      "top_tokens": [
-        "code",
-        "complete",
-        "file",
-        "ai",
-        "akash",
-        "asked",
-        "blocks",
-        "by",
-        "clear",
-        "cluster",
-        "clutter",
-        "detailed_code_gen"
-      ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-21 00:07:56"
-    },
-    "detailed_code_gen": {
-      "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 1,
-      "languages": {
-        "bengali": 1
+        "hindi_devanagari": 1
       },
       "top_tokens": [
         "code",
         "detailed",
-        "complete",
         "file",
-        "write",
         "1",
         "ai",
         "akash",
         "answer",
         "ask",
         "avoid",
-        "backend"
+        "blocks",
+        "by",
+        "complete"
       ],
       "avg_quality": 1.0,
-      "updated_at": "2026-12-21 02:47:31"
+      "updated_at": "2026-12-21 19:34:00"
     }
   },
   "dedup_hashes": [
-    "b452027d3c30fa56ade968fe",
-    "acacff0741b9222e560c2b55",
-    "93e6eeb4fd2c3cc1096ddf9a",
-    "5ae858764c8fa7646879023b",
-    "0506fd7312a7ecb4194d219d",
-    "b2cbc2ad451ae9de612e0886",
-    "f0f844518fa0c5eb2ac0fc31",
-    "f8b37cff4c23122e94c49e95",
-    "b29934be2a30341d6edfaa2a",
-    "59d8af579929a268bff39f5c",
-    "c3b5058024f18f2f3a87de2c",
-    "7b1355ce54a1fa67b3e86a7d",
-    "a849bed09a7581c7620a80bb",
-    "1c1d115398bd634e17b6da1a",
-    "0e0d33d6bbb972ba4ae445a6",
-    "58b1db494d6be5cf2bd56923",
-    "9b46d4493aadc3f1dba3a18d",
-    "238044463367d055b50b724d",
-    "87c5135de3059e91b9f66186",
-    "5e0ca4aaecdbc7e3970331eb",
-    "e21f427b2ceec68bdcb56572",
-    "62cc887be9a332f55bdcdeee"
+    "e16be49693cde657c8ff1096"
   ]
 }
