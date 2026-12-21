@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 57,
-  "samples_added": 90,
-  "ai_generated_questions": 31,
+  "cycles_completed": 58,
+  "samples_added": 91,
+  "ai_generated_questions": 32,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -36,22 +36,23 @@
     "来月大事な資格試験があるのですが、過去問を解いたあとに間違えた問題をどう復習すれば定着しますか？効果的なやり方を教えてください。",
     "Mere semester exams mein sirf 10 din bache hain aur syllabus bohot zyada lag raha hai—main kam time mein high-weightage topics aur active recall ke saath smart revision plan kaise banaun?",
     "मुझे भारत में सौर ऊर्जा (Solar Energy) से जुड़ी सरकारी योजनाओं और रूफटॉप सोलर सब्सिडी के ताज़ा नियमों की पूरी जानकारी चाहिए। कृपया बताएं कि घर की छत पर सोलर पैनल लगवाने के लिए कौन-सी योजना चल रही है, कितनी सब्सिडी मिलती है, और ऑनलाइन आवेदन कैसे किया जाता है?",
-    "I am comparing mid-size electric SUVs with at least 300 miles of EPA-estimated range and fast-charging capability. How should I structure my web research to compare real-world charging curves, trim pricing, and owner reliability without getting lost in marketing claims?"
+    "I am comparing mid-size electric SUVs with at least 300 miles of EPA-estimated range and fast-charging capability. How should I structure my web research to compare real-world charging curves, trim pricing, and owner reliability without getting lost in marketing claims?",
+    "Estoy preparando el marco teórico de mi tesis y tengo decenas de artículos científicos y PDFs dispersos en la web. ¿Qué herramientas web gratuitas o con buen plan gratuito me recomiendas para localizar literatura relevante, resumir papers sin perder el contexto metodológico y organizar mis hallazgos?"
   ],
-  "last_run_at": "2026-12-21 04:32:32",
+  "last_run_at": "2026-12-21 04:39:32",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "I am comparing mid-size electric SUVs with at least 300 miles of EPA-estimated range and fast-charging capability. How should I structure my web research to compare real-world charging curves, trim pricing, and owner reliability without getting lost in marketing claims?",
+  "last_language": "Spanish",
+  "last_prompt": "Estoy preparando el marco teórico de mi tesis y tengo decenas de artículos científicos y PDFs dispersos en la web. ¿Qué herramientas web gratuitas o con buen plan gratuito me recomiendas para localizar literatura relevante, resumir papers sin perder el contexto metodológico y organizar mis hallazgos?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 106,
+  "total_corpus_samples": 107,
   "total_clusters": 10,
-  "vocab_size": 3352,
+  "vocab_size": 3444,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 23,
+    "identity_memory": 24,
     "image_vision_media": 4,
     "general_dialogue": 14,
     "phone_automation": 8,
@@ -62,10 +63,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 90,
+    "step": 91,
     "target_steps": 2000,
-    "progress_pct": 28.84,
-    "total_tokens_trained": 5732,
+    "progress_pct": 29.85,
+    "total_tokens_trained": 5803,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -75,14 +76,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0665,
+    "current_loss": 1.9092,
     "best_loss": 0.7851,
-    "perplexity": 7.9,
+    "perplexity": 6.75,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 16,
-      "identity_memory": 9,
+      "identity_memory": 10,
       "image_vision_media": 4,
       "general_dialogue": 14,
       "phone_automation": 8,
@@ -94,18 +95,11 @@
       "hinglish": 45,
       "english": 23,
       "hindi_devanagari": 12,
-      "european_latin": 5,
+      "european_latin": 6,
       "indic_regional": 3,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 66,
-        "loss": 1.0713,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 34.23
-      },
       {
         "step": 67,
         "loss": 1.1985,
@@ -273,32 +267,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 28.84
+      },
+      {
+        "step": 91,
+        "loss": 1.9092,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.85
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 106,
+    "current_samples": 107,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 394,
+        "remaining_samples": 393,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2894,
+        "remaining_samples": 2893,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9894,
+        "remaining_samples": 9893,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
