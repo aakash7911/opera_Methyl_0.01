@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 101,
-  "samples_added": 129,
-  "ai_generated_questions": 73,
+  "cycles_completed": 102,
+  "samples_added": 130,
+  "ai_generated_questions": 74,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -75,21 +75,22 @@
     "மெத்தில், அடுத்த மாதம் நடக்கும் போட்டித் தேர்வுக்கு இயற்பியலில் ஒளியியல் (Optics) பாடத்தை எப்படி வேகமாகவும் தெளிவாகவும் திருப்புதல் செய்வது என்று சொல்வாயா? முக்கியமான தலைப்புகள் மற்றும் எளிய வழிகாட்டியைத் தருவாயா?",
     "メチル、来月の統計学の試験に向けて条件付き確率と事象の独立性の違いを整理したいです。試験でよくある引っ掛けパターンと、具体的な例題を使った解き方のコツを詳しく教えてください。",
     "Methyl, agle mahine mere UPSC prelims aur state PCS exam ke liye Indian Polity mein Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke practical differences aur exam traps samjha do, taaki main revision mein confuse na ho.",
-    "मेथिल, मुझे एक छोटे ई-कॉमर्स स्टोर के लिए विश्वसनीय कूरियर पार्टनर्स और उनकी शिपिंग दरों के बारे में ऑनलाइन रिसर्च करनी है। मैं कैसे जांचूं कि कौन-सी सेवा मेरे बजट और डिलीवरी स्पीड के हिसाब से सबसे बेहतर रहेगी?"
+    "मेथिल, मुझे एक छोटे ई-कॉमर्स स्टोर के लिए विश्वसनीय कूरियर पार्टनर्स और उनकी शिपिंग दरों के बारे में ऑनलाइन रिसर्च करनी है। मैं कैसे जांचूं कि कौन-सी सेवा मेरे बजट और डिलीवरी स्पीड के हिसाब से सबसे बेहतर रहेगी?",
+    "Methyl, I'm comparing headless browser libraries for a web scraping pipeline that extracts product pricing, availability, and specs from dynamic React and Vue sites. Can you compare Playwright, Puppeteer, and Selenium for this use case and share practical tips to avoid getting blocked?"
   ],
-  "last_run_at": "2026-12-21 09:50:18",
+  "last_run_at": "2026-12-21 09:53:03",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे एक छोटे ई-कॉमर्स स्टोर के लिए विश्वसनीय कूरियर पार्टनर्स और उनकी शिपिंग दरों के बारे में ऑनलाइन रिसर्च करनी है। मैं कैसे जांचूं कि कौन-सी सेवा मेरे बजट और डिलीवरी स्पीड के हिसाब से सबसे बेहतर रहेगी?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm comparing headless browser libraries for a web scraping pipeline that extracts product pricing, availability, and specs from dynamic React and Vue sites. Can you compare Playwright, Puppeteer, and Selenium for this use case and share practical tips to avoid getting blocked?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 146,
+  "total_corpus_samples": 147,
   "total_clusters": 10,
-  "vocab_size": 5793,
+  "vocab_size": 5853,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
-    "coding_web_dev": 30,
+    "coding_web_dev": 31,
     "identity_memory": 33,
     "image_vision_media": 4,
     "general_dialogue": 24,
@@ -101,10 +102,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 129,
+    "step": 130,
     "target_steps": 2000,
-    "progress_pct": 28.72,
-    "total_tokens_trained": 8501,
+    "progress_pct": 28.63,
+    "total_tokens_trained": 8572,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -114,13 +115,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2907,
+    "current_loss": 2.3096,
     "best_loss": 0.7851,
-    "perplexity": 9.88,
+    "perplexity": 10.07,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
-      "coding_web_dev": 30,
+      "coding_web_dev": 31,
       "identity_memory": 18,
       "image_vision_media": 4,
       "general_dialogue": 24,
@@ -131,20 +132,13 @@
     },
     "languages_trained": {
       "hinglish": 49,
-      "english": 26,
+      "english": 27,
       "hindi_devanagari": 25,
       "european_latin": 15,
       "indic_regional": 8,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 105,
-        "loss": 2.0086,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.69
-      },
       {
         "step": 106,
         "loss": 2.2227,
@@ -312,32 +306,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.72
+      },
+      {
+        "step": 130,
+        "loss": 2.3096,
+        "cluster": "coding_web_dev",
+        "language": "english",
+        "progress_pct": 28.63
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 146,
+    "current_samples": 147,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 354,
+        "remaining_samples": 353,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2854,
-        "estimated_days_left": 15.9,
+        "remaining_samples": 2853,
+        "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9854,
+        "remaining_samples": 9853,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
