@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 82,
-  "samples_added": 111,
-  "ai_generated_questions": 54,
+  "cycles_completed": 83,
+  "samples_added": 112,
+  "ai_generated_questions": 55,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -57,21 +57,22 @@
     "मेथिल, मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगी (runnable) Rate Limiter आणि Token Bucket API Middleware प्रणाली तयार करून दे. यात वेगवेगळ्या क्लायंटसाठी प्रति मिनिट विनंती मर्यादा, Redis किंवा इन-मेमरी स्टोरेज पर्याय, युनिट चाचण्या आणि मुख्य सर्व्हर उदाहरणाचा समावेश असावा. कृपया सर्व फाइल्स `FILE: path` स्वरूपात आणि कोड ब्लॉक्समध्ये दे.",
     "மெத்தில், Python பயன்படுத்தி JSON கோப்பில் பணச் செலவுகளைச் சேமித்து, வகை வாரியாக மொத்தத் தொகையைக் காட்டும் முழுமையான, விரிவான மற்றும் நேரடியாக இயக்கக்கூடிய (runnable) பல-கோப்பு (multi-file) குறியீட்டைத் தாருங்கள்.",
     "メチル、Pythonを使って習慣トラッカー（日次チェックインと連続記録の計算、JSON保存、単体テスト付き）の完全で詳細かつそのまま実行できるコードを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で教えてください。",
-    "Methyl, mujhe Python use karke ek complete, detailed aur directly runnable Pomodoro Focus Timer CLI app chahiye jisme work/break sessions, task logging, JSON persistence, aur `unittest` tests hon — multi-file `FILE: path` format mein."
+    "Methyl, mujhe Python use karke ek complete, detailed aur directly runnable Pomodoro Focus Timer CLI app chahiye jisme work/break sessions, task logging, JSON persistence, aur `unittest` tests hon — multi-file `FILE: path` format mein.",
+    "मेथिल, क्या तुम मुझे एक ऐसा Python स्क्रिप्ट बनाकर दे सकते हो जो मेरे मासिक खर्चों की CSV फ़ाइल पढ़े, श्रेणी के हिसाब से कुल खर्च निकाले और एक साफ-सुथरी सारांश रिपोर्ट तैयार करे?"
   ],
-  "last_run_at": "2026-12-21 07:40:40",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe Python use karke ek complete, detailed aur directly runnable Pomodoro Focus Timer CLI app chahiye jisme work/break sessions, task logging, JSON persistence, aur `unittest` tests hon — multi-file `FILE: path` format mein.",
+  "last_run_at": "2026-12-21 07:48:19",
+  "last_cluster": "multilingual_all",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, क्या तुम मुझे एक ऐसा Python स्क्रिप्ट बनाकर दे सकते हो जो मेरे मासिक खर्चों की CSV फ़ाइल पढ़े, श्रेणी के हिसाब से कुल खर्च निकाले और एक साफ-सुथरी सारांश रिपोर्ट तैयार करे?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 127,
+  "total_corpus_samples": 128,
   "total_clusters": 10,
-  "vocab_size": 4400,
+  "vocab_size": 4445,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
-    "coding_web_dev": 27,
+    "coding_web_dev": 28,
     "identity_memory": 28,
     "image_vision_media": 4,
     "general_dialogue": 15,
@@ -83,10 +84,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 111,
+    "step": 112,
     "target_steps": 2000,
-    "progress_pct": 28.85,
-    "total_tokens_trained": 7223,
+    "progress_pct": 27.51,
+    "total_tokens_trained": 7294,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -96,13 +97,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1747,
+    "current_loss": 2.3963,
     "best_loss": 0.7851,
-    "perplexity": 8.8,
+    "perplexity": 10.98,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 27,
+      "coding_web_dev": 28,
       "identity_memory": 14,
       "image_vision_media": 4,
       "general_dialogue": 15,
@@ -114,19 +115,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 24,
-      "hindi_devanagari": 18,
+      "hindi_devanagari": 19,
       "european_latin": 11,
       "indic_regional": 6,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 87,
-        "loss": 1.5858,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 31.72
-      },
       {
         "step": 88,
         "loss": 1.7759,
@@ -294,33 +288,40 @@
         "cluster": "detailed_code_gen",
         "language": "hinglish",
         "progress_pct": 28.85
+      },
+      {
+        "step": 112,
+        "loss": 2.3963,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.51
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 127,
+    "current_samples": 128,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 373,
+        "remaining_samples": 372,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2873,
+        "remaining_samples": 2872,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9873,
-        "estimated_days_left": 54.9,
+        "remaining_samples": 9872,
+        "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
