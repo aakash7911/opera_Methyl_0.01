@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 39,
-  "samples_added": 75,
-  "ai_generated_questions": 16,
+  "cycles_completed": 40,
+  "samples_added": 76,
+  "ai_generated_questions": 17,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -21,37 +21,38 @@
     "Necesito investigar cómo funcionan los sistemas de caché de borde (edge caching) y qué diferencias prácticas hay entre Cloudflare Workers KV, Fastly Compute y AWS CloudFront Functions para un sitio web con tráfico global. ¿Qué aspectos clave debo comparar y cómo debería estructurar mi investigación?",
     "একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল Python CLI হ্যাবিট ট্র্যাকার এবং ফোকাস সেশন লগার তৈরি করে দাও, যেখানে প্রতিটি ফাইল `FILE: path` এবং কোড ব্লক দিয়ে আলাদা করা থাকবে এবং ডেটা JSON ফাইলে সংরক্ষিত হবে।",
     "Ek complete aur runnable multi-file Python CLI bookmark aur tag manager bana kar do jisme SQLite storage, add, list, search, tag filter, aur delete commands hon, saath mein unit tests bhi hon.",
-    "मुझे Python और asyncio का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) मल्टी-फ़ाइल asynchronous task queue और worker pool सिस्टम बना कर दें, जिसमें retry logic, exponential backoff और JSON file persistence शामिल हो। कृपया प्रत्येक फ़ाइल को `FILE: path` और code block के साथ स्पष्ट रूप से दिखाएँ।"
+    "मुझे Python और asyncio का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) मल्टी-फ़ाइल asynchronous task queue और worker pool सिस्टम बना कर दें, जिसमें retry logic, exponential backoff और JSON file persistence शामिल हो। कृपया प्रत्येक फ़ाइल को `FILE: path` और code block के साथ स्पष्ट रूप से दिखाएँ।",
+    "¿Cómo puedo diseñar una arquitectura de colas de mensajes confiable con RabbitMQ y Python para procesar tareas en segundo plano sin perder mensajes ante fallos?"
   ],
-  "last_run_at": "2026-12-21 02:46:01",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "English",
-  "last_prompt": "Build a complete, detailed, and runnable multi-file TypeScript Express task queue worker with Redis retry backoff and dead-letter queue support.",
+  "last_run_at": "2026-12-21 02:50:00",
+  "last_cluster": "multilingual_all",
+  "last_language": "Spanish",
+  "last_prompt": "¿Cómo puedo diseñar una arquitectura de colas de mensajes confiable con RabbitMQ y Python para procesar tareas en segundo plano sin perder mensajes ante fallos?",
   "last_teacher": "browser_teacher",
-  "last_error": "teacher_output_filtered_low_quality",
-  "total_corpus_samples": 84,
+  "last_error": "",
+  "total_corpus_samples": 86,
   "total_clusters": 10,
-  "vocab_size": 1990,
+  "vocab_size": 2069,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 14,
-    "identity_memory": 14,
+    "identity_memory": 15,
     "image_vision_media": 4,
     "general_dialogue": 6,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 2,
+    "detailed_code_gen": 3,
     "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 75,
+    "step": 76,
     "target_steps": 2000,
-    "progress_pct": 30.67,
-    "total_tokens_trained": 4667,
-    "vocab_size": 490,
+    "progress_pct": 31.82,
+    "total_tokens_trained": 4738,
+    "vocab_size": 494,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -60,14 +61,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6923,
+    "current_loss": 1.5116,
     "best_loss": 0.7851,
-    "perplexity": 5.43,
+    "perplexity": 4.53,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 14,
-      "identity_memory": 6,
+      "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 6,
       "phone_automation": 8,
@@ -79,17 +80,10 @@
       "hinglish": 43,
       "english": 22,
       "hindi_devanagari": 7,
-      "european_latin": 2,
+      "european_latin": 3,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 51,
-        "loss": 6.2139,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 1.88
-      },
       {
         "step": 52,
         "loss": 6.186,
@@ -257,32 +251,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 30.67
+      },
+      {
+        "step": 76,
+        "loss": 1.5116,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 31.82
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 86,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
+        "remaining_samples": 414,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
+        "remaining_samples": 2914,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
+        "remaining_samples": 9914,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
