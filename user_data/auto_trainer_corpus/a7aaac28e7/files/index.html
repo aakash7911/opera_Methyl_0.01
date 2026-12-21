@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Mehta — Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#top" class="logo">Aarav.dev</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn-small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Developer & UI Engineer</p>
+          <h1>Building fast, clean, and human-friendly web products.</h1>
+          <p class="hero-copy">
+            I craft responsive websites, accessible interfaces, and reliable backend tools with a focus on clarity and performance.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-primary">View Projects</a>
+            <a href="#contact" class="btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span>Available for select projects</span>
+          </div>
+          <h2>Quick Snapshot</h2>
+          <ul class="snapshot-list">
+            <li><span>Experience</span><strong>4+ Years</strong></li>
+            <li><span>Focus</span><strong>Web Apps & UI</strong></li>
+            <li><span>Location</span><strong>Remote / Hybrid</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">About</p>
+          <h2>Turning complex ideas into simple digital experiences</h2>
+        </div>
+        <p class="about-text">
+          I enjoy working at the intersection of design and engineering—taking rough concepts from wireframe to production code. Whether polishing micro-interactions or structuring clean APIs, I care about speed, maintainability, and thoughtful details.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-meta">Web App • 2026</div>
+            <h3>TaskFlow Studio</h3>
+            <p>
+              A lightweight sprint and task planner with keyboard shortcuts, offline draft saving, and real-time filtering.
+            </p>
+            <div class="tags">
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+            </div>
+            <button class="link-btn project-detail-btn" data-project="TaskFlow Studio — Built with modular vanilla JS, local storage persistence, and responsive card layouts.">
+              Project Notes
+            </button>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">Design System • 2025</div>
+            <h3>Pulse UI Kit</h3>
+            <p>
+              A set of accessible components, tokens, and responsive grids designed to speed up product teams without bloat.
+            </p>
+            <div class="tags">
+              <span>CSS Grid</span>
+              <span>Accessibility</span>
+              <span>Tokens</span>
+            </div>
+            <button class="link-btn project-detail-btn" data-project="Pulse UI Kit — Focused on high contrast ratios, keyboard focus states, and fluid spacing scales.">
+              Project Notes
+            </button>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">Analytics Tool • 2025</div>
+            <h3>MetricPulse</h3>
+            <p>
+              Clean dashboard interface for tracking daily traffic, conversion funnels, and performance metrics at a glance.
+            </p>
+            <div class="tags">
+              <span>Dashboard</span>
+              <span>Charts</span>
+              <span>Responsive</span>
+            </div>
+            <button class="link-btn project-detail-btn" data-project="MetricPulse — Designed for quick scanning on mobile and desktop with clear visual hierarchy.">
+              Project Notes
+            </button>
+          </article>
+        </div>
+
+        <div id="projectNoteBox" class="note-box hidden" role="status"></div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <ul>
+              <li>Semantic HTML5 & Accessibility</li>
+              <li>Modern CSS, Flexbox & Grid</li>
+              <li>Vanilla JavaScript & TypeScript</li>
+              <li>Responsive & Mobile-First UI</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Backend & Tooling</h3>
+            <ul>
+              <li>REST APIs & Node.js</li>
+              <li>Database Modeling</li>
+              <li>Git Workflows & CI Basics</li>
+              <li>Performance Optimization</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3>Product & Craft</h3>
+            <ul>
+              <li>Wireframing & Prototyping</li>
+              <li>Design Systems</li>
+              <li>Code Reviews & Documentation</li>
+              <li>Clear Client Communication</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let’s build something useful</h2>
+          <p class="contact-copy">
+            Have a project in mind, an open role, or a question? Send a message below and it will open a ready-to-send email or show confirmation details.
+          </p>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Riya Sharma" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="riya@example.com" required />
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me a bit about your project..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">Send Message</button>
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Aarav Mehta. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
