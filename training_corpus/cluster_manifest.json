@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-21 02:47:31",
-  "total_samples": 85,
+  "updated_at": "2026-12-21 02:50:00",
+  "total_samples": 86,
   "total_clusters": 10,
-  "vocab_size": 531,
+  "vocab_size": 2069,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -83,29 +83,29 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 14,
+      "samples": 15,
       "languages": {
         "hinglish": 6,
         "hindi_devanagari": 5,
-        "european_latin": 1,
+        "european_latin": 2,
         "english": 2
       },
       "top_tokens": [
         "kiya",
         "এবং",
         "name",
+        "de",
+        "mensajes",
+        "python",
         "अलग",
         "के",
         "acha",
-        "cli",
-        "file",
-        "ho",
-        "hosted",
-        "json",
-        "mena"
+        "ante",
+        "arquitectura",
+        "cli"
       ],
-      "avg_quality": 0.978,
-      "updated_at": "2026-12-21 02:06:20"
+      "avg_quality": 0.981,
+      "updated_at": "2026-12-21 02:50:00"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -335,6 +335,7 @@
     "021847a0c4f6c68d0bba0abe",
     "45f9a716446844ca4690c06a",
     "71fe5f789acc220c1be5640c",
-    "59d8af579929a268bff39f5c"
+    "59d8af579929a268bff39f5c",
+    "551e1f6b1a9843831d479c2e"
   ]
 }
