@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 48,
-  "samples_added": 82,
-  "ai_generated_questions": 23,
+  "cycles_completed": 49,
+  "samples_added": 83,
+  "ai_generated_questions": 24,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -28,24 +28,25 @@
     "Python-இல் SQLite மற்றும் FastAPI பயன்படுத்தி ஒரு சிறிய Expense Tracker API எப்படி உருவாக்குவது? Error handling மற்றும் clean structure உடன் விளக்க முடியுமா?",
     "Pythonを使って、ローカルのJSONファイルにタスクを保存し、優先度や期限でフィルタリングできるシンプルなCLI（コマンドライン）ツールを作る方法を教えてください。拡張しやすい構成にしたいです。",
     "मैं एक छोटा सा हिंदी और इंग्लिश वॉइस नोट्स ऐप बनाना चाहता हूँ जो ऑडियो को टेक्स्ट में बदल सके और ज़रूरी कामों को मेरे कैलेंडर या टू-डू लिस्ट में जोड़ दे। इसका आर्किटेक्चर और बैकएंड कैसे डिज़ाइन करना चाहिए?",
-    "How can I build a bilingual Arabic and English flashcard study app with spaced repetition and audio pronunciation?"
+    "How can I build a bilingual Arabic and English flashcard study app with spaced repetition and audio pronunciation?",
+    "Tengo un examen de cálculo integral en dos semanas y siempre me confundo al elegir entre integración por partes, sustitución trigonométrica y fracciones parciales. ¿Cómo puedo distinguir cuál método usar rápido y armar un plan de estudio efectivo?"
   ],
-  "last_run_at": "2026-12-21 03:24:21",
-  "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "How can I build a bilingual Arabic and English flashcard study app with spaced repetition and audio pronunciation?",
+  "last_run_at": "2026-12-21 03:33:16",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Spanish",
+  "last_prompt": "Tengo un examen de cálculo integral en dos semanas y siempre me confundo al elegir entre integración por partes, sustitución trigonométrica y fracciones parciales. ¿Cómo puedo distinguir cuál método usar rápido y armar un plan de estudio efectivo?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 98,
+  "total_corpus_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 2668,
+  "vocab_size": 2741,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 22,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -54,11 +55,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 82,
+    "step": 83,
     "target_steps": 2000,
-    "progress_pct": 31.02,
-    "total_tokens_trained": 5164,
-    "vocab_size": 518,
+    "progress_pct": 30.51,
+    "total_tokens_trained": 5235,
+    "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -67,16 +68,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6725,
+    "current_loss": 1.7611,
     "best_loss": 0.7851,
-    "perplexity": 5.33,
+    "perplexity": 5.82,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 16,
       "identity_memory": 8,
       "image_vision_media": 4,
-      "general_dialogue": 8,
+      "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -86,18 +87,11 @@
       "hinglish": 44,
       "english": 22,
       "hindi_devanagari": 10,
-      "european_latin": 3,
+      "european_latin": 4,
       "indic_regional": 2,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 58,
-        "loss": 6.1802,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.32
-      },
       {
         "step": 59,
         "loss": 6.1922,
@@ -265,32 +259,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 31.02
+      },
+      {
+        "step": 83,
+        "loss": 1.7611,
+        "cluster": "general_dialogue",
+        "language": "european_latin",
+        "progress_pct": 30.51
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 98,
+    "current_samples": 99,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 402,
+        "remaining_samples": 401,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2902,
+        "remaining_samples": 2901,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9902,
+        "remaining_samples": 9901,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
