@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 53,
-  "samples_added": 86,
-  "ai_generated_questions": 27,
+  "cycles_completed": 54,
+  "samples_added": 87,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -32,24 +32,25 @@
     "Tengo un examen de cálculo integral en dos semanas y siempre me confundo al elegir entre integración por partes, sustitución trigonométrica y fracciones parciales. ¿Cómo puedo distinguir cuál método usar rápido y armar un plan de estudio efectivo?",
     "J'ai un examen de droit constitutionnel dans dix jours et j'ai du mal à retenir les arrêts clés et les notions de contrôle de constitutionnalité. Comment puis-je organiser mes révisions efficacement ?",
     "मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवता येईल, ज्यामध्ये मी मोठा अभ्यासक्रम विसरणार नाही?",
-    "எனக்கு இரண்டு வாரங்களில் போட்டித் தேர்வு வருகிறது. படித்ததை மறக்காமல் நினைவில் வைத்துக்கொள்ளவும், கடைசி நேர பதற்றத்தைத் தவிர்க்கவும் ஒரு பயனுள்ள ரிவிஷன் திட்டத்தை (revision plan) எப்படி உருவாக்குவது?"
+    "எனக்கு இரண்டு வாரங்களில் போட்டித் தேர்வு வருகிறது. படித்ததை மறக்காமல் நினைவில் வைத்துக்கொள்ளவும், கடைசி நேர பதற்றத்தைத் தவிர்க்கவும் ஒரு பயனுள்ள ரிவிஷன் திட்டத்தை (revision plan) எப்படி உருவாக்குவது?",
+    "来月大事な資格試験があるのですが、過去問を解いたあとに間違えた問題をどう復習すれば定着しますか？効果的なやり方を教えてください。"
   ],
-  "last_run_at": "2026-12-21 04:02:25",
+  "last_run_at": "2026-12-21 04:09:41",
   "last_cluster": "study_exam_qa",
-  "last_language": "Tamil",
-  "last_prompt": "எனக்கு இரண்டு வாரங்களில் போட்டித் தேர்வு வருகிறது. படித்ததை மறக்காமல் நினைவில் வைத்துக்கொள்ளவும், கடைசி நேர பதற்றத்தைத் தவிர்க்கவும் ஒரு பயனுள்ள ரிவிஷன் திட்டத்தை (revision plan) எப்படி உருவாக்குவது?",
+  "last_language": "Japanese",
+  "last_prompt": "来月大事な資格試験があるのですが、過去問を解いたあとに間違えた問題をどう復習すれば定着しますか？効果的なやり方を教えてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 102,
+  "total_corpus_samples": 103,
   "total_clusters": 10,
-  "vocab_size": 3080,
+  "vocab_size": 3142,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 22,
     "image_vision_media": 4,
-    "general_dialogue": 12,
+    "general_dialogue": 13,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -58,10 +59,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 86,
+    "step": 87,
     "target_steps": 2000,
-    "progress_pct": 29.36,
-    "total_tokens_trained": 5448,
+    "progress_pct": 31.72,
+    "total_tokens_trained": 5519,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -71,16 +72,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.962,
+    "current_loss": 1.5858,
     "best_loss": 0.7851,
-    "perplexity": 7.11,
+    "perplexity": 4.88,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 16,
       "identity_memory": 8,
       "image_vision_media": 4,
-      "general_dialogue": 12,
+      "general_dialogue": 13,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -92,16 +93,9 @@
       "hindi_devanagari": 11,
       "european_latin": 5,
       "indic_regional": 3,
-      "cjk_japanese": 1
+      "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 62,
-        "loss": 6.2414,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.07
-      },
       {
         "step": 63,
         "loss": 6.2207,
@@ -269,32 +263,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.36
+      },
+      {
+        "step": 87,
+        "loss": 1.5858,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 31.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 102,
+    "current_samples": 103,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 398,
+        "remaining_samples": 397,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2898,
+        "remaining_samples": 2897,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9898,
+        "remaining_samples": 9897,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
