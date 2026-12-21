@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Developer Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">Aarav<span>.dev</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn btn-sm">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Web Developer</p>
+          <h1>Fast, accessible web apps built with care.</h1>
+          <p class="lead">
+            I design and build responsive websites, clean interfaces, and reliable
+            backend services for startups and creators.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn">View Projects</a>
+            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat">
+            <span class="stat-value">4+ yrs</span>
+            <span class="stat-label">Building web products</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">25+</span>
+            <span class="stat-label">Shipped projects</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Responsive focus</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2>About</h2>
+        <p>
+          I am a software developer focused on turning complex workflows into
+          calm, intuitive digital experiences. I care deeply about performance,
+          clean architecture, and clear communication.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Selected Projects</h2>
+          <p class="muted">Recent work across web apps, tooling, and design systems.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="card">
+            <div class="card-tag">Web App</div>
+            <h3>TaskPulse</h3>
+            <p>
+              Lightweight sprint tracker with keyboard shortcuts, offline sync,
+              and real-time team updates.
+            </p>
+            <div class="card-meta">HTML · CSS · TypeScript</div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Developer Tool</div>
+            <h3>QueryLens</h3>
+            <p>
+              Visual SQL query inspector that highlights slow joins and suggests
+              practical index improvements.
+            </p>
+            <div class="card-meta">Node.js · React · PostgreSQL</div>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Design System</div>
+            <h3>SlateUI</h3>
+            <p>
+              Accessible component primitives and tokens designed for consistent
+              multi-product interfaces.
+            </p>
+            <div class="card-meta">CSS Variables · ARIA · Docs</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <ul>
+              <li>Semantic HTML5 &amp; Modern CSS</li>
+              <li>JavaScript (ES2024+) &amp; TypeScript</li>
+              <li>Responsive Layouts &amp; Accessibility</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Backend &amp; Tools</h3>
+            <ul>
+              <li>Node.js &amp; REST APIs</li>
+              <li>PostgreSQL &amp; Redis</li>
+              <li>Git, CI/CD &amp; Performance Audits</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container narrow">
+        <h2>Contact</h2>
+        <p class="muted">Have a project or role in mind? Send a message below.</p>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Aarav Sharma</span>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
