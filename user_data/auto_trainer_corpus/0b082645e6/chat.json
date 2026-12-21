@@ -1,0 +1,23 @@
+{
+  "chat_id": "0b082645e6",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-21 10:07:20",
+  "updated_at": "2026-12-21 10:08:46",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l; \u0915\u093f\u0938\u0940 \u0928\u090f \u0935\u093f\u0937\u092f \u092a\u0930 \u0917\u0939\u0930\u093e\u0908 \u0938\u0947 \u0936\u094b\u0927 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0935\u0947\u092c \u092a\u0930 \u0935\u093f\u0936\u094d\u0935\u0938\u0928\u0940\u092f \u0938\u094d; agar kisi website par login aur session verification chahiye]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-21 10:08:46",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo verificar si los datos financieros que encontr\u00e9 en un informe p\u00fablico en l\u00ednea son recientes y provienen de una fuente oficial confiable? || ANSWER: Para comprobar que los datos financieros encontrados en internet son vigentes y confiables, empieza revisando la fecha de publicaci\u00f3n del documento, el periodo contable al que corresponden las cifras y si existe una versi\u00f3n posterior o una correcci\u00f3n. Despu\u00e9s, confirma el origen en el sitio oficial del organismo regulador, instituci\u00f3n p\u00fablica o empresa emisora correspondiente, evitando intermediarios sin citas claras. Tambi\u00e9n conviene cruzar los n\u00fameros clave con otro reporte oficial o comunicado institucional para detectar discrepancias o estimaciones provisionales. Por \u00faltimo, anota la URL exacta y la fecha de consulta para poder respaldar y revisar el hallazgo m\u00e1s adelante.",
+      "timestamp": "2026-12-21 10:08:46",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
