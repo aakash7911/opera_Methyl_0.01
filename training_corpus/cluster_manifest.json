@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-21 09:57:14",
-  "total_samples": 149,
+  "updated_at": "2026-12-21 09:58:36",
+  "total_samples": 150,
   "total_clusters": 10,
-  "vocab_size": 5934,
+  "vocab_size": 1006,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,30 +86,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 35,
+      "samples": 36,
       "languages": {
         "hinglish": 10,
-        "hindi_devanagari": 9,
+        "hindi_devanagari": 10,
         "european_latin": 12,
         "english": 3,
         "indic_regional": 1
       },
       "top_tokens": [
-        "de",
-        "en",
-        "con",
-        "código",
-        "kiya",
-        "python",
-        "এবং",
-        "name",
-        "archivos",
-        "bloques",
-        "charging",
-        "cola"
+        "question",
+        "methyl",
+        "code",
+        "ai",
+        "akash",
+        "answer",
+        "by",
+        "file",
+        "founded",
+        "raj",
+        "you",
+        "complete"
       ],
-      "avg_quality": 0.977,
-      "updated_at": "2026-12-21 09:57:14"
+      "avg_quality": 0.975,
+      "updated_at": "2026-12-21 09:58:36"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -410,6 +410,7 @@
     "f89ad9937f063231fd71a378",
     "0efcad3bd7c6f8534320c646",
     "238044463367d055b50b724d",
-    "e7e0c0326c33e39ea1e9db4d"
+    "e7e0c0326c33e39ea1e9db4d",
+    "87c5135de3059e91b9f66186"
   ]
 }
