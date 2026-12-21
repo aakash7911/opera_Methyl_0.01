@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 97,
-  "samples_added": 125,
-  "ai_generated_questions": 69,
+  "cycles_completed": 98,
+  "samples_added": 126,
+  "ai_generated_questions": 70,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -71,24 +71,25 @@
     "Methyl, estoy preparando mi examen final de cálculo integral y biología celular la próxima semana y me cuesta mucho organizar los temas sin olvidar fórmulas clave ni procesos biológicos. ¿Cómo puedo armar un plan de repaso efectivo y practicar con preguntas tipo examen?",
     "Methyl, je prépare mon examen de dissertation sur l'existentialisme et j'ai du mal à distinguer clairement Jean-Paul Sartre et Albert Camus sur la question de l'absurde et de la liberté. Peux-tu m'aider à structurer mes idées pour l'examen ?",
     "মিথাইল, আমি সামনে উচ্চ মাধ্যমিক জীববিজ্ঞান পরীক্ষার প্রস্তুতি নিচ্ছি। মাইটোসিস এবং মিয়োসিস কোষ বিভাজনের মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে বলবে? পরীক্ষার জন্য কোন দিকগুলো বেশি গুরুত্বপূর্ণ সেটাও জানিও।",
-    "मेथिल, मी पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेची तयारी करत आहे. कमी वेळेत इतिहास आणि सामान्य ज्ञान (GK) चांगल्या प्रकारे कसे लक्षात ठेवायचे, याचा एखादा प्रभावी अभ्यास प्लॅन सांगशील का?"
+    "मेथिल, मी पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेची तयारी करत आहे. कमी वेळेत इतिहास आणि सामान्य ज्ञान (GK) चांगल्या प्रकारे कसे लक्षात ठेवायचे, याचा एखादा प्रभावी अभ्यास प्लॅन सांगशील का?",
+    "மெத்தில், அடுத்த மாதம் நடக்கும் போட்டித் தேர்வுக்கு இயற்பியலில் ஒளியியல் (Optics) பாடத்தை எப்படி வேகமாகவும் தெளிவாகவும் திருப்புதல் செய்வது என்று சொல்வாயா? முக்கியமான தலைப்புகள் மற்றும் எளிய வழிகாட்டியைத் தருவாயா?"
   ],
-  "last_run_at": "2026-12-21 09:30:02",
+  "last_run_at": "2026-12-21 09:37:07",
   "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेची तयारी करत आहे. कमी वेळेत इतिहास आणि सामान्य ज्ञान (GK) चांगल्या प्रकारे कसे लक्षात ठेवायचे, याचा एखादा प्रभावी अभ्यास प्लॅन सांगशील का?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், அடுத்த மாதம் நடக்கும் போட்டித் தேர்வுக்கு இயற்பியலில் ஒளியியல் (Optics) பாடத்தை எப்படி வேகமாகவும் தெளிவாகவும் திருப்புதல் செய்வது என்று சொல்வாயா? முக்கியமான தலைப்புகள் மற்றும் எளிய வழிகாட்டியைத் தருவாயா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 141,
+  "total_corpus_samples": 142,
   "total_clusters": 10,
-  "vocab_size": 5510,
+  "vocab_size": 5625,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 30,
     "identity_memory": 32,
     "image_vision_media": 4,
-    "general_dialogue": 21,
+    "general_dialogue": 22,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -97,10 +98,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 125,
+    "step": 126,
     "target_steps": 2000,
-    "progress_pct": 28.34,
-    "total_tokens_trained": 8217,
+    "progress_pct": 27.97,
+    "total_tokens_trained": 8288,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -110,16 +111,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3309,
+    "current_loss": 2.3961,
     "best_loss": 0.7851,
-    "perplexity": 10.29,
+    "perplexity": 10.98,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 30,
       "identity_memory": 18,
       "image_vision_media": 4,
-      "general_dialogue": 21,
+      "general_dialogue": 22,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 3,
@@ -130,17 +131,10 @@
       "english": 26,
       "hindi_devanagari": 24,
       "european_latin": 15,
-      "indic_regional": 7,
+      "indic_regional": 8,
       "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 101,
-        "loss": 2.2752,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 27.91
-      },
       {
         "step": 102,
         "loss": 1.8946,
@@ -308,32 +302,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.34
+      },
+      {
+        "step": 126,
+        "loss": 2.3961,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 27.97
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 141,
+    "current_samples": 142,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 359,
+        "remaining_samples": 358,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2859,
+        "remaining_samples": 2858,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9859,
+        "remaining_samples": 9858,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
