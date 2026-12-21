@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 73,
-  "samples_added": 103,
-  "ai_generated_questions": 45,
+  "cycles_completed": 74,
+  "samples_added": 104,
+  "ai_generated_questions": 46,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -49,21 +49,22 @@
     "हाय मेथिल, मला Python वापरून एक पूर्ण, सविस्तर आणि चालणारा (runnable) पर्सनल एक्सपेंस आणि बजेट ट्रॅकर CLI प्रोजेक्ट हवा आहे ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह होईल, श्रेणीनिहाय (category-wise) खर्च मोजता येईल आणि युनिट टेस्ट्स (unit tests) देखील असतील. कृपया मल्टी-फाइल (`FILE: path` आणि कोड ब्लॉक्ससह) संपूर्ण कोड दे.",
     "வணக்கம் மெத்தில், Python பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) செலவு கண்காணிப்பு (Expense Tracker) CLI செயலியை பல கோப்புகளில் (`FILE: path` வடிவத்தில்) உருவாக்கித் தர முடியுமா? JSON கோப்பில் தரவுகளைச் சேமிக்கவும், செலவுகளைச் சேர்க்கவும், பட்டியலிடவும், வகை வாரியாக மொத்தத் தொகையைக் கணக்கிடவும் வசதிகள் இருக்க வேண்டும்.",
     "メチル、Pythonを使って非同期タスクキューとワーカープール（再試行・タイムアウト・グレースフルシャットダウン対応）を実装する、完全で詳細かつ実行可能なマルチファイルコードを作成してください。",
-    "Hey Methyl, mujhe Python `asyncio` aur `aiohttp` ka use karke ek complete, detailed aur runnable rate-limited async API fetcher aur retry worker chahiye jisme concurrency limit, exponential backoff retry, aur clean JSON logging ho. Multi-file `FILE: path` format mein poora code de do."
+    "Hey Methyl, mujhe Python `asyncio` aur `aiohttp` ka use karke ek complete, detailed aur runnable rate-limited async API fetcher aur retry worker chahiye jisme concurrency limit, exponential backoff retry, aur clean JSON logging ho. Multi-file `FILE: path` format mein poora code de do.",
+    "मेथिल, मुझे Python का उपयोग करके एक पूर्ण, विस्तृत और चलने योग्य CLI कार्य प्रबंधक (Task Manager) ऐप बना दो जिसमें SQLite परसिस्टेंस, प्राथमिकता स्तर, टैग्स और JSON एक्सपोर्ट की सुविधा हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना में पूरा कोड दें।"
   ],
-  "last_run_at": "2026-12-21 06:30:54",
+  "last_run_at": "2026-12-21 06:38:18",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Hey Methyl, mujhe Python `asyncio` aur `aiohttp` ka use karke ek complete, detailed aur runnable rate-limited async API fetcher aur retry worker chahiye jisme concurrency limit, exponential backoff retry, aur clean JSON logging ho. Multi-file `FILE: path` format mein poora code de do.",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे Python का उपयोग करके एक पूर्ण, विस्तृत और चलने योग्य CLI कार्य प्रबंधक (Task Manager) ऐप बना दो जिसमें SQLite परसिस्टेंस, प्राथमिकता स्तर, टैग्स और JSON एक्सपोर्ट की सुविधा हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना में पूरा कोड दें।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 119,
+  "total_corpus_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 4181,
+  "vocab_size": 4207,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
-    "coding_web_dev": 21,
+    "coding_web_dev": 22,
     "identity_memory": 27,
     "image_vision_media": 4,
     "general_dialogue": 15,
@@ -75,10 +76,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 103,
+    "step": 104,
     "target_steps": 2000,
-    "progress_pct": 29.63,
-    "total_tokens_trained": 6655,
+    "progress_pct": 28.22,
+    "total_tokens_trained": 6726,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -88,13 +89,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0069,
+    "current_loss": 2.2406,
     "best_loss": 0.7851,
-    "perplexity": 7.44,
+    "perplexity": 9.4,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 21,
+      "coding_web_dev": 22,
       "identity_memory": 13,
       "image_vision_media": 4,
       "general_dialogue": 15,
@@ -106,19 +107,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 24,
-      "hindi_devanagari": 15,
+      "hindi_devanagari": 16,
       "european_latin": 9,
       "indic_regional": 5,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 79,
-        "loss": 1.661,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 31.0
-      },
       {
         "step": 80,
         "loss": 1.4018,
@@ -286,32 +280,39 @@
         "cluster": "coding_web_dev",
         "language": "hinglish",
         "progress_pct": 29.63
+      },
+      {
+        "step": 104,
+        "loss": 2.2406,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.22
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 119,
+    "current_samples": 120,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 381,
+        "remaining_samples": 380,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2881,
+        "remaining_samples": 2880,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9881,
+        "remaining_samples": 9880,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
