@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 42,
-  "samples_added": 77,
-  "ai_generated_questions": 18,
+  "cycles_completed": 43,
+  "samples_added": 78,
+  "ai_generated_questions": 19,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -23,24 +23,25 @@
     "Ek complete aur runnable multi-file Python CLI bookmark aur tag manager bana kar do jisme SQLite storage, add, list, search, tag filter, aur delete commands hon, saath mein unit tests bhi hon.",
     "मुझे Python और asyncio का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) मल्टी-फ़ाइल asynchronous task queue और worker pool सिस्टम बना कर दें, जिसमें retry logic, exponential backoff और JSON file persistence शामिल हो। कृपया प्रत्येक फ़ाइल को `FILE: path` और code block के साथ स्पष्ट रूप से दिखाएँ।",
     "¿Cómo puedo diseñar una arquitectura de colas de mensajes confiable con RabbitMQ y Python para procesar tareas en segundo plano sin perder mensajes ante fallos?",
-    "আমি একটি ছোট ই-কমার্স ওয়েবসাইটের জন্য লগ এবং অ্যানালিটিক্স ডেটা জমাতে চাই। PostgreSQL ব্যবহার করব নাকি ClickHouse বা TimescaleDB-এর মতো কোনো বিশেষ ডেটাবেস নেওয়া ভালো হবে?"
+    "আমি একটি ছোট ই-কমার্স ওয়েবসাইটের জন্য লগ এবং অ্যানালিটিক্স ডেটা জমাতে চাই। PostgreSQL ব্যবহার করব নাকি ClickHouse বা TimescaleDB-এর মতো কোনো বিশেষ ডেটাবেস নেওয়া ভালো হবে?",
+    "मला लहान व्यवसायासाठी सोपे इन्व्हेंटरी आणि बिलिंग टूल तयार करायचे आहे. ते कसे डिझाइन करावे आणि कोणता टेक स्टॅक वापरावा याबद्दल सविस्तर मार्गदर्शन करशील का?"
   ],
-  "last_run_at": "2026-12-21 02:56:29",
+  "last_run_at": "2026-12-21 03:00:58",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "আমি একটি ছোট ই-কমার্স ওয়েবসাইটের জন্য লগ এবং অ্যানালিটিক্স ডেটা জমাতে চাই। PostgreSQL ব্যবহার করব নাকি ClickHouse বা TimescaleDB-এর মতো কোনো বিশেষ ডেটাবেস নেওয়া ভালো হবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मला लहान व्यवसायासाठी सोपे इन्व्हेंटरी आणि बिलिंग टूल तयार करायचे आहे. ते कसे डिझाइन करावे आणि कोणता टेक स्टॅक वापरावा याबद्दल सविस्तर मार्गदर्शन करशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 89,
+  "total_corpus_samples": 91,
   "total_clusters": 10,
-  "vocab_size": 2179,
+  "vocab_size": 2314,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 14,
-    "identity_memory": 17,
+    "identity_memory": 18,
     "image_vision_media": 4,
-    "general_dialogue": 7,
+    "general_dialogue": 8,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -49,11 +50,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 77,
+    "step": 78,
     "target_steps": 2000,
-    "progress_pct": 31.15,
-    "total_tokens_trained": 4809,
-    "vocab_size": 498,
+    "progress_pct": 30.87,
+    "total_tokens_trained": 4880,
+    "vocab_size": 502,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -62,16 +63,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.626,
+    "current_loss": 1.6766,
     "best_loss": 0.7851,
-    "perplexity": 5.08,
+    "perplexity": 5.35,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 14,
       "identity_memory": 7,
       "image_vision_media": 4,
-      "general_dialogue": 7,
+      "general_dialogue": 8,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -80,18 +81,11 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 22,
-      "hindi_devanagari": 8,
+      "hindi_devanagari": 9,
       "european_latin": 3,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -259,33 +253,40 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 31.15
+      },
+      {
+        "step": 78,
+        "loss": 1.6766,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.87
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 89,
+    "current_samples": 91,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 411,
+        "remaining_samples": 409,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2911,
+        "remaining_samples": 2909,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9911,
-        "estimated_days_left": 55.1,
+        "remaining_samples": 9909,
+        "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
