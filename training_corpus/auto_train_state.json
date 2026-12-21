@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 68,
-  "samples_added": 99,
-  "ai_generated_questions": 41,
+  "cycles_completed": 70,
+  "samples_added": 100,
+  "ai_generated_questions": 42,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -45,21 +45,22 @@
     "मुझे भारत में सोलर रूफटॉप सब्सिडी योजना के लिए आवेदन करने की प्रक्रिया, पात्रता और ज़रूरी दस्तावेज़ों के बारे में विस्तार से जानकारी चाहिए।",
     "Can you compare the main differences between Playwright and Puppeteer for browser automation and web scraping in 2026, and tell me which one handles modern single-page applications more reliably?",
     "Hola Methyl, necesito un código completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar una cola de tareas con reintentos exponenciales y registro de estados. Divídelo en múltiples archivos usando `FILE: ruta` y bloques de código.",
-    "Salut Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python (avec FastAPI et SQLite) pour une API de gestion de tâches asynchrones avec priorité, suivi d'état et script de test ? Organise le projet en plusieurs fichiers avec le format `FILE: chemin`."
+    "Salut Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python (avec FastAPI et SQLite) pour une API de gestion de tâches asynchrones avec priorité, suivi d'état et script de test ? Organise le projet en plusieurs fichiers avec le format `FILE: chemin`.",
+    "हाय मेथिल, मला Python वापरून एक पूर्ण, सविस्तर आणि चालणारा (runnable) पर्सनल एक्सपेंस आणि बजेट ट्रॅकर CLI प्रोजेक्ट हवा आहे ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह होईल, श्रेणीनिहाय (category-wise) खर्च मोजता येईल आणि युनिट टेस्ट्स (unit tests) देखील असतील. कृपया मल्टी-फाइल (`FILE: path` आणि कोड ब्लॉक्ससह) संपूर्ण कोड दे."
   ],
-  "last_run_at": "2026-12-21 05:52:48",
+  "last_run_at": "2026-12-21 06:07:43",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Salut Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python (avec FastAPI et SQLite) pour une API de gestion de tâches asynchrones avec priorité, suivi d'état et script de test ? Organise le projet en plusieurs fichiers avec le format `FILE: chemin`.",
+  "last_language": "Marathi",
+  "last_prompt": "हाय मेथिल, मला Python वापरून एक पूर्ण, सविस्तर आणि चालणारा (runnable) पर्सनल एक्सपेंस आणि बजेट ट्रॅकर CLI प्रोजेक्ट हवा आहे ज्यामध्ये JSON फाइलमध्ये डेटा सेव्ह होईल, श्रेणीनिहाय (category-wise) खर्च मोजता येईल आणि युनिट टेस्ट्स (unit tests) देखील असतील. कृपया मल्टी-फाइल (`FILE: path` आणि कोड ब्लॉक्ससह) संपूर्ण कोड दे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 115,
+  "total_corpus_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 4037,
+  "vocab_size": 4088,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
-    "coding_web_dev": 17,
+    "coding_web_dev": 18,
     "identity_memory": 27,
     "image_vision_media": 4,
     "general_dialogue": 15,
@@ -71,10 +72,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 99,
+    "step": 100,
     "target_steps": 2000,
-    "progress_pct": 28.82,
-    "total_tokens_trained": 6371,
+    "progress_pct": 27.98,
+    "total_tokens_trained": 6442,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -84,13 +85,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1173,
+    "current_loss": 2.2578,
     "best_loss": 0.7851,
-    "perplexity": 8.31,
+    "perplexity": 9.56,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 17,
+      "coding_web_dev": 18,
       "identity_memory": 13,
       "image_vision_media": 4,
       "general_dialogue": 15,
@@ -102,19 +103,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 24,
-      "hindi_devanagari": 14,
+      "hindi_devanagari": 15,
       "european_latin": 9,
       "indic_regional": 4,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 75,
-        "loss": 1.6923,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 30.67
-      },
       {
         "step": 76,
         "loss": 1.5116,
@@ -282,32 +276,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 28.82
+      },
+      {
+        "step": 100,
+        "loss": 2.2578,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.98
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 115,
+    "current_samples": 116,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 385,
+        "remaining_samples": 384,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2885,
+        "remaining_samples": 2884,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9885,
+        "remaining_samples": 9884,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
