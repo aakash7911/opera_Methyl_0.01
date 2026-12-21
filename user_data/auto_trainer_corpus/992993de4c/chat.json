@@ -1,0 +1,31 @@
+{
+  "chat_id": "992993de4c",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-21 19:41:58",
+  "updated_at": "2026-12-21 19:45:45",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-21 19:45:45",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u092e\u0941\u091d\u0947 Python \u092e\u0947\u0902 \u090f\u0915 \u092a\u0942\u0930\u093e, \u0935\u093f\u0938\u094d\u0924\u0943\u0924 \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f \u092e\u0932\u094d\u091f\u0940-\u092b\u093c\u093e\u0907\u0932 \u0915\u092e\u093e\u0902\u0921-\u0932\u093e\u0907\u0928 \u0928\u094b\u091f\u094d\u0938 \u092e\u0948\u0928\u0947\u091c\u0930 \u092c\u0928\u093e \u0915\u0930 \u0926\u0947\u0902 \u091c\u093f\u0938\u092e\u0947\u0902 \u0928\u094b\u091f\u094d\u0938 \u091c\u094b\u0921\u093c\u0928\u0947, \u0938\u0942\u091a\u0940 \u0926\u0947\u0916\u0928\u0947 \u0914\u0930 \u0916\u094b\u091c\u0928\u0947 \u0915\u0940 \u0938\u0941\u0935\u093f\u0927\u093e \u0939\u094b\u0964 || ANSWER: \u092f\u0939\u093e\u0901 \u090f\u0915 \u0938\u0930\u0932 \u0914\u0930 \u0924\u0948\u092f\u093e\u0930 \u0928\u094b\u091f\u094d\u0938 \u092e\u0948\u0928\u0947\u091c\u0930 \u0939\u0948 \u091c\u093f\u0938\u0947 \u0906\u092a \u0938\u0940\u0927\u0947 \u091a\u0932\u093e \u0938\u0915\u0924\u0947 \u0939\u0948\u0902\u0964\n\nFILE: storage.py\n\n```python\nimport json\nfrom pathlib import Path\nfrom typing import List, Dict, Any\n\nDATA_FILE = Path(\"notes_data.json\")\n\ndef load_notes() -> List[Dict[str, Any]]:\n    if not DATA_FILE.exists():\n        return []\n    with DATA_FILE.open(\"r\", encoding=\"utf-8\") as f:\n        return json.load(f)\n\ndef save_notes(notes: List[Dict[str, Any]]) -> None:\n    with DATA_FILE.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump(notes, f, ensure_ascii=False, indent=2)\n```\nFILE: manager.py\n\n```python\nfrom datetime import datetime\nfrom typing import List, Dict, Any\nfrom storage import load_notes, save_notes\n\ndef add_note(title: str, body: str) -> Dict[str, Any]:\n    notes = load_notes()\n    note = {\n        \"id\": len(notes) + 1,\n        \"title\": title.strip(),\n        \"body\": body.strip(),\n        \"created_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n    notes.append(note)\n    save_notes(notes)\n    return note\n\ndef list_notes() -> List[Dict[str, Any]]:\n    return load_notes()\n\ndef search_notes(query: str) -> List[Dict[str, Any]]:\n    q = query.strip().lower()\n    if not q:\n        return []\n    notes = load_notes()\n    return [\n        n for n in notes\n        if q in n[\"title\"].lower() or q in n[\"body\"].lower()\n    ]\n```\nFILE: main.py\n\n```python\nimport argparse\nfrom manager import add_note, list_notes, search_notes\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(description=\"\u0915\u092e\u093e\u0902\u0921-\u0932\u093e\u0907\u0928 \u0928\u094b\u091f\u094d\u0938 \u092e\u0948\u0928\u0947\u091c\u0930\")\n    subparsers = parser.add_subparsers(dest=\"command\", required=True)\n\n    add_p = subparsers.add_parser(\"add\", help=\"\u0928\u092f\u093e \u0928\u094b\u091f \u091c\u094b\u0921\u093c\u0947\u0902\")\n    add_p.add_argument(\"title\", help=\"\u0928\u094b\u091f \u0915\u093e \u0936\u0940\u0930\u094d\u0937\u0915\")\n    add_p.add_argument(\"body\", help=\"\u0928\u094b\u091f \u0915\u093e \u0935\u093f\u0935\u0930\u0923\")\n\n    subparsers.add_parser(\"list\", help=\"\u0938\u092d\u0940 \u0928\u094b\u091f\u094d\u0938 \u0926\u0947\u0916\u0947\u0902\")\n\n    search_p = subparsers.add_parser(\"search\", help=\"\u0928\u094b\u091f\u094d\u0938 \u0916\u094b\u091c\u0947\u0902\")\n    search_p.add_argument(\"query\", help=\"\u0916\u094b\u091c \u0936\u092c\u094d\u0926\")\n\n    return parser\n\ndef main() -> None:\n    parser = build_parser()\n    args = parser.parse_args()\n\n    if args.command == \"add\":\n        note = add_note(args.title, args.body)\n        print(f\"\u0928\u094b\u091f \u0938\u0939\u0947\u091c\u093e \u0917\u092f\u093e (#{note['id']}): {note['title']}\")\n    elif args.command == \"list\":\n        notes = list_notes()\n        if not notes:\n            print(\"\u0915\u094b\u0908 \u0928\u094b\u091f \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964\")\n            return\n        for n in notes:\n            print(f\"[{n['id']}] {n['title']} ({n['created_at']}) - {n['body']}\")\n    elif args.command == \"search\":\n        matches = search_notes(args.query)\n        if not matches:\n            print(\"\u092e\u093f\u0932\u0924\u093e-\u091c\u0941\u0932\u0924\u093e \u0915\u094b\u0908 \u0928\u094b\u091f \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964\")\n            return\n        for n in matches:\n            print(f\"[{n['id']}] {n['title']} - {n['body']}\")\n\nif __name__ == \"__main__\":\n    main()\n```",
+      "timestamp": "2026-12-21 19:45:45",
+      "files": [
+        "storage.py",
+        "manager.py",
+        "main.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "storage.py": "storage.py: def load_notes(); def save_notes(notes)",
+    "manager.py": "manager.py: def add_note(title, body); def list_notes(); def search_notes(query)",
+    "main.py": "main.py: def build_parser(); def main()"
+  },
+  "attachments": []
+}
