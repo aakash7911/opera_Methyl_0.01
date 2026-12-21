@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 61,
-  "samples_added": 93,
-  "ai_generated_questions": 35,
+  "cycles_completed": 62,
+  "samples_added": 94,
+  "ai_generated_questions": 36,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -39,22 +39,23 @@
     "I am comparing mid-size electric SUVs with at least 300 miles of EPA-estimated range and fast-charging capability. How should I structure my web research to compare real-world charging curves, trim pricing, and owner reliability without getting lost in marketing claims?",
     "Estoy preparando el marco teórico de mi tesis y tengo decenas de artículos científicos y PDFs dispersos en la web. ¿Qué herramientas web gratuitas o con buen plan gratuito me recomiendas para localizar literatura relevante, resumir papers sin perder el contexto metodológico y organizar mis hallazgos?",
     "Je dois comparer des alternatives open source à Notion et Airtable pour organiser un petit projet éditorial avec 5 contributeurs : sur quels critères précis dois-je les évaluer et quelles pistes rechercher en priorité ?",
-    "मला महाराष्ट्रात नवीन स्टार्टअप सुरू करण्यासाठी शासकीय योजना, अनुदान आणि पात्रतेच्या अटींबद्दल सविस्तर माहिती हवी आहे. कोणत्या योजना उपलब्ध आहेत आणि अर्ज करण्याची प्रक्रिया कशी असते?"
+    "मला महाराष्ट्रात नवीन स्टार्टअप सुरू करण्यासाठी शासकीय योजना, अनुदान आणि पात्रतेच्या अटींबद्दल सविस्तर माहिती हवी आहे. कोणत्या योजना उपलब्ध आहेत आणि अर्ज करण्याची प्रक्रिया कशी असते?",
+    "நான் ஒரு சிறிய ஆன்லைன் கடை தொடங்க விரும்புகிறேன்; தமிழ்நாட்டில் MSME பதிவு செய்வதற்கான நடைமுறைகள், தேவையான ஆவணங்கள் மற்றும் கிடைக்கும் மானியங்கள் பற்றி விரிவாக ஆராய்ந்து சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-21 05:00:35",
+  "last_run_at": "2026-12-21 05:07:35",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मला महाराष्ट्रात नवीन स्टार्टअप सुरू करण्यासाठी शासकीय योजना, अनुदान आणि पात्रतेच्या अटींबद्दल सविस्तर माहिती हवी आहे. कोणत्या योजना उपलब्ध आहेत आणि अर्ज करण्याची प्रक्रिया कशी असते?",
+  "last_language": "Tamil",
+  "last_prompt": "நான் ஒரு சிறிய ஆன்லைன் கடை தொடங்க விரும்புகிறேன்; தமிழ்நாட்டில் MSME பதிவு செய்வதற்கான நடைமுறைகள், தேவையான ஆவணங்கள் மற்றும் கிடைக்கும் மானியங்கள் பற்றி விரிவாக ஆராய்ந்து சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 109,
+  "total_corpus_samples": 110,
   "total_clusters": 10,
-  "vocab_size": 3645,
+  "vocab_size": 3753,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 25,
+    "identity_memory": 26,
     "image_vision_media": 4,
     "general_dialogue": 14,
     "phone_automation": 9,
@@ -65,10 +66,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 93,
+    "step": 94,
     "target_steps": 2000,
-    "progress_pct": 28.54,
-    "total_tokens_trained": 5945,
+    "progress_pct": 28.47,
+    "total_tokens_trained": 6016,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -78,14 +79,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1308,
+    "current_loss": 2.1467,
     "best_loss": 0.7851,
-    "perplexity": 8.42,
+    "perplexity": 8.56,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 16,
-      "identity_memory": 11,
+      "identity_memory": 12,
       "image_vision_media": 4,
       "general_dialogue": 14,
       "phone_automation": 9,
@@ -98,17 +99,10 @@
       "english": 23,
       "hindi_devanagari": 13,
       "european_latin": 7,
-      "indic_regional": 3,
+      "indic_regional": 4,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 69,
-        "loss": 0.9923,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 34.81
-      },
       {
         "step": 70,
         "loss": 1.1134,
@@ -276,33 +270,40 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 28.54
+      },
+      {
+        "step": 94,
+        "loss": 2.1467,
+        "cluster": "identity_memory",
+        "language": "indic_regional",
+        "progress_pct": 28.47
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 109,
+    "current_samples": 110,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 391,
+        "remaining_samples": 390,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2891,
+        "remaining_samples": 2890,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9891,
-        "estimated_days_left": 55.0,
+        "remaining_samples": 9890,
+        "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
