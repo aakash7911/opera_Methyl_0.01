@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 116,
-  "samples_added": 141,
-  "ai_generated_questions": 85,
+  "cycles_completed": 117,
+  "samples_added": 142,
+  "ai_generated_questions": 86,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -87,24 +87,25 @@
     "Methyl, je fais des recherches sur les boîtes d'abonnement de café de spécialité en France : quels sont les critères essentiels pour comparer les offres et comment structurer une analyse des acteurs locaux ?",
     "মেথিল, আমি আমার ছোট বেকারি ব্যবসার জন্য পরিবেশবান্ধব প্যাকেজিং সাপ্লায়ার খুঁজছি। পশ্চিমবঙ্গ বা ভারতের মধ্যে কোন ধরনের বিকল্পগুলো পাওয়া যায় এবং সেগুলো যাচাই করার জন্য কী কী বিষয় দেখা উচিত?",
     "मेथिल, मी माझ्या लहान हँडमेड सोप व्यवसायासाठी नैसर्गिक तेल आणि बटर (जसे की कोल्ड-प्रेस्ड शिया बटर, कोको बटर आणि आवश्यक तेले) पुरवठादारांची माहिती शोधत आहे. भारतात विश्वासार्ह होलसेल पुरवठादार शोधण्यासाठी आणि त्यांच्या किमती, किमान ऑर्डर प्रमाण (MOQ) आणि सर्टिफिकेशन तपासण्यासाठी मी वेबवर कसे संशोधन करू शकतो?",
-    "மெத்தில், நான் ஒரு சின்ன ஆர்கானிக் தேன் மற்றும் மூலிகைத் தேநீர் பிராண்ட் தொடங்க இருக்கிறேன். தமிழ்நாட்டிலும் தென்னிந்தியாவிலும் நம்பகமான தேன் வளர்ப்பாளர்கள், தரச் சான்றிதழ்கள் மற்றும் பேக்கேஜிங் சப்ளையர்களை எப்படி இணையத்தில் ஆராய்ந்து பட்டியலிடுவது?"
+    "மெத்தில், நான் ஒரு சின்ன ஆர்கானிக் தேன் மற்றும் மூலிகைத் தேநீர் பிராண்ட் தொடங்க இருக்கிறேன். தமிழ்நாட்டிலும் தென்னிந்தியாவிலும் நம்பகமான தேன் வளர்ப்பாளர்கள், தரச் சான்றிதழ்கள் மற்றும் பேக்கேஜிங் சப்ளையர்களை எப்படி இணையத்தில் ஆராய்ந்து பட்டியலிடுவது?",
+    "メチル、小さなクラフトビール醸造所向けに地元産の農産物を使ったシーズナルビール（季節限定ビール）のトレンドと競合商品について市場調査をしてもらえますか？"
   ],
-  "last_run_at": "2026-12-21 10:59:24",
+  "last_run_at": "2026-12-21 11:06:25",
   "last_cluster": "web_research_task",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் ஒரு சின்ன ஆர்கானிக் தேன் மற்றும் மூலிகைத் தேநீர் பிராண்ட் தொடங்க இருக்கிறேன். தமிழ்நாட்டிலும் தென்னிந்தியாவிலும் நம்பகமான தேன் வளர்ப்பாளர்கள், தரச் சான்றிதழ்கள் மற்றும் பேக்கேஜிங் சப்ளையர்களை எப்படி இணையத்தில் ஆராய்ந்து பட்டியலிடுவது?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、小さなクラフトビール醸造所向けに地元産の農産物を使ったシーズナルビール（季節限定ビール）のトレンドと競合商品について市場調査をしてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 163,
+  "total_corpus_samples": 164,
   "total_clusters": 10,
-  "vocab_size": 6745,
+  "vocab_size": 6778,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 32,
     "identity_memory": 42,
     "image_vision_media": 4,
-    "general_dialogue": 30,
+    "general_dialogue": 31,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -113,10 +114,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 141,
+    "step": 142,
     "target_steps": 2000,
-    "progress_pct": 28.46,
-    "total_tokens_trained": 9353,
+    "progress_pct": 28.52,
+    "total_tokens_trained": 9424,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -126,16 +127,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3956,
+    "current_loss": 2.3908,
     "best_loss": 0.7851,
-    "perplexity": 10.97,
+    "perplexity": 10.92,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 32,
       "identity_memory": 22,
       "image_vision_media": 4,
-      "general_dialogue": 30,
+      "general_dialogue": 31,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -147,16 +148,9 @@
       "hindi_devanagari": 30,
       "european_latin": 18,
       "indic_regional": 9,
-      "cjk_japanese": 6
+      "cjk_japanese": 7
     },
     "loss_history": [
-      {
-        "step": 117,
-        "loss": 2.3109,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.2
-      },
       {
         "step": 118,
         "loss": 2.3284,
@@ -324,32 +318,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.46
+      },
+      {
+        "step": 142,
+        "loss": 2.3908,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 28.52
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 163,
+    "current_samples": 164,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 337,
+        "remaining_samples": 336,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2837,
+        "remaining_samples": 2836,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9837,
+        "remaining_samples": 9836,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
