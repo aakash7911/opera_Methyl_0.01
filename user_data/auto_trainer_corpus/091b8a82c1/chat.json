@@ -1,0 +1,41 @@
+{
+  "chat_id": "091b8a82c1",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-21 19:48:01",
+  "updated_at": "2026-12-21 19:50:25",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-21 19:50:25",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Crea una API REST completa y ejecutable en Python con FastAPI y SQLite para gestionar tareas, dividida en varios archivos con configuraci\u00f3n, modelos, rutas y base de datos, incluyendo validaciones y manejo de errores. || ANSWER: Aqu\u00ed tienes una API REST completa y lista para ejecutar con FastAPI y SQLite:\n\nFILE: requirements.txt\n\n```plaintext\nfastapi==0.115.6\nuvicorn==0.34.0\nsqlalchemy==2.0.36\npydantic==2.10.3\n```\nFILE: app/config.py\n\n```python\nfrom pydantic_settings import BaseSettings\n\nclass Settings(BaseSettings):\n    app_name: str = \"Gestor de Tareas API\"\n    database_url: str = \"sqlite:///./tasks.db\"\n\n    class Config:\n        env_file = \".env\"\n\nsettings = Settings()\n```\nFILE: app/database.py\n\n```python\nfrom sqlalchemy import create_engine\nfrom sqlalchemy.orm import declarative_base, sessionmaker\nfrom app.config import settings\n\nengine = create_engine(\n    settings.database_url,\n    connect_args={\"check_same_thread\": False}\n    if settings.database_url.startswith(\"sqlite\")\n    else {},\n)\n\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nBase = declarative_base()\n\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()\n```\nFILE: app/models.py\n\n```python\nfrom datetime import datetime, timezone\nfrom sqlalchemy import Boolean, Column, DateTime, Integer, String\nfrom app.database import Base\n\nclass TaskModel(Base):\n    __tablename__ = \"tasks\"\n\n    id = Column(Integer, primary_key=True, index=True)\n    title = Column(String(120), nullable=False)\n    description = Column(String(500), nullable=True, default=\"\")\n    completed = Column(Boolean, default=False, nullable=False)\n    created_at = Column(\n        DateTime, default=lambda: datetime.now(timezone.utc), nullable=False\n    )\n```\nFILE: app/schemas.py\n\n```python\nfrom datetime import datetime\nfrom typing import Optional\nfrom pydantic import BaseModel, ConfigDict, Field\n\nclass TaskBase(BaseModel):\n    title: str = Field(..., min_length=1, max_length=120)\n    description: Optional[str] = Field(default=\"\", max_length=500)\n    completed: bool = False\n\nclass TaskCreate(TaskBase):\n    pass\n\nclass TaskUpdate(BaseModel):\n    title: Optional[str] = Field(default=None, min_length=1, max_length=120)\n    description: Optional[str] = Field(default=None, max_length=500)\n    completed: Optional[bool] = None\n\nclass TaskResponse(TaskBase):\n    id: int\n    created_at: datetime\n\n    model_config = ConfigDict(from_attributes=True)\n```\nFILE: app/routes/tasks.py\n\n```python\nfrom typing import List\nfrom fastapi import APIRouter, Depends, HTTPException, status\nfrom sqlalchemy.orm import Session\nfrom app.database import get_db\nfrom app.models import TaskModel\nfrom app.schemas import TaskCreate, TaskResponse, TaskUpdate\n\nrouter = APIRouter(prefix=\"/tasks\", tags=[\"Tasks\"])\n\n@router.post(\"/\", response_model=TaskResponse, status_code=status.HTTP_201_CREATED)\ndef create_task(task: TaskCreate, db: Session = Depends(get_db)):\n    db_task = TaskModel(\n        title=task.title.strip(),\n        description=(task.description or \"\").strip(),\n        completed=task.completed,\n    )\n    db.add(db_task)\n    db.commit()\n    db.refresh(db_task)\n    return db_task\n\n@router.get(\"/\", response_model=List[TaskResponse])\ndef list_tasks(skip: int = 0, limit: int = 50, db: Session = Depends(get_db)):\n    if skip < 0 or limit < 1 or limit > 200:\n        raise HTTPException(\n            status_code=status.HTTP_400_BAD_REQUEST,\n            detail=\"Par\u00e1metros de paginaci\u00f3n inv\u00e1lidos\",\n        )\n    return db.query(TaskModel).offset(skip).limit(limit).all()\n\n@router.get(\"/{task_id}\", response_model=TaskResponse)\ndef get_task(task_id: int, db: Session = Depends(get_db)):\n    task = db.query(TaskModel).filter(TaskModel.id == task_id).first()\n    if not task:\n        raise HTTPException(\n            status_code=status.HTTP_404_NOT_FOUND, detail=\"Tarea no encontrada\"\n        )\n    return task\n\n@router.patch(\"/{task_id}\", response_model=TaskResponse)\ndef update_task(task_id: int, updates: TaskUpdate, db: Session = Depends(get_db)):\n    task = db.query(TaskModel).filter(TaskModel.id == task_id).first()\n    if not task:\n        raise HTTPException(\n            status_code=status.HTTP_404_NOT_FOUND, detail=\"Tarea no encontrada\"\n        )\n    data = updates.model_dump(exclude_unset=True)\n    if \"title\" in data and data[\"title\"] is not None:\n        data[\"title\"] = data[\"title\"].strip()\n        if not data[\"title\"]:\n            raise HTTPException(\n                status_code=status.HTTP_400_BAD_REQUEST,\n                detail=\"El t\u00edtulo no puede estar vac\u00edo\",\n            )\n    if \"description\" in data and data[\"description\"] is not None:\n        data[\"description\"] = data[\"description\"].strip()\n    for key, value in data.items():\n        setattr(task, key, value)\n    db.commit()\n    db.refresh(task)\n    return task\n\n@router.delete(\"/{task_id}\", status_code=status.HTTP_204_NO_CONTENT)\ndef delete_task(task_id: int, db: Session = Depends(get_db)):\n    task = db.query(TaskModel).filter(TaskModel.id == task_id).first()\n    if not task:\n        raise HTTPException(\n            status_code=status.HTTP_404_NOT_FOUND, detail=\"Tarea no encontrada\"\n        )\n    db.delete(task)\n    db.commit()\n    return None\n```\nFILE: app/main.py\n\n```python\nfrom fastapi import FastAPI\nfrom fastapi.responses import JSONResponse\nfrom sqlalchemy.exc import SQLAlchemyError\nfrom app.config import settings\nfrom app.database import Base, engine\nfrom app.routes.tasks import router as tasks_router\n\nBase.metadata.create_all(bind=engine)\n\napp = FastAPI(title=settings.app_name)\n\n@app.exception_handler(SQLAlchemyError)\nasync def sqlalchemy_exception_handler(_, exc: SQLAlchemyError):\n    return JSONResponse(\n        status_code=500,\n        content={\"detail\": f\"Error de base de datos: {str(exc)}\"},\n    )\n\n@app.get(\"/health\")\ndef health_check():\n    return {\"status\": \"ok\", \"app\": settings.app_name}\n\napp.include_router(tasks_router)\n```\nFILE: run.sh\n\n```bash\n#!/usr/bin/env bash\nset -e\npython3 -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt pydantic-settings\nuvicorn app.main:app --reload --host 0.0.0.0 --port 8000\n```",
+      "timestamp": "2026-12-21 19:50:25",
+      "files": [
+        "requirements.txt",
+        "app/config.py",
+        "app/database.py",
+        "app/models.py",
+        "app/schemas.py",
+        "app/routes/tasks.py",
+        "app/main.py",
+        "run.sh"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "requirements.txt": "requirements.txt: (4 lines implemented)",
+    "app/config.py": "app/config.py: class Settings []",
+    "app/database.py": "app/database.py: def get_db()",
+    "app/models.py": "app/models.py: class TaskModel []",
+    "app/schemas.py": "app/schemas.py: class TaskBase []; class TaskCreate []; class TaskUpdate []; class TaskResponse []",
+    "app/routes/tasks.py": "app/routes/tasks.py: def create_task(task, db); def list_tasks(skip, limit, db); def get_task(task_id, db); def update_task(task_id, updates, db); def delete_task(task_id, db)",
+    "app/main.py": "app/main.py: def sqlalchemy_exception_handler(_, exc); def health_check()",
+    "run.sh": "run.sh: (6 lines implemented)"
+  },
+  "attachments": []
+}
