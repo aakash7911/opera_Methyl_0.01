@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 55,
-  "samples_added": 88,
-  "ai_generated_questions": 29,
+  "cycles_completed": 56,
+  "samples_added": 89,
+  "ai_generated_questions": 30,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -34,24 +34,25 @@
     "मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवता येईल, ज्यामध्ये मी मोठा अभ्यासक्रम विसरणार नाही?",
     "எனக்கு இரண்டு வாரங்களில் போட்டித் தேர்வு வருகிறது. படித்ததை மறக்காமல் நினைவில் வைத்துக்கொள்ளவும், கடைசி நேர பதற்றத்தைத் தவிர்க்கவும் ஒரு பயனுள்ள ரிவிஷன் திட்டத்தை (revision plan) எப்படி உருவாக்குவது?",
     "来月大事な資格試験があるのですが、過去問を解いたあとに間違えた問題をどう復習すれば定着しますか？効果的なやり方を教えてください。",
-    "Mere semester exams mein sirf 10 din bache hain aur syllabus bohot zyada lag raha hai—main kam time mein high-weightage topics aur active recall ke saath smart revision plan kaise banaun?"
+    "Mere semester exams mein sirf 10 din bache hain aur syllabus bohot zyada lag raha hai—main kam time mein high-weightage topics aur active recall ke saath smart revision plan kaise banaun?",
+    "मुझे भारत में सौर ऊर्जा (Solar Energy) से जुड़ी सरकारी योजनाओं और रूफटॉप सोलर सब्सिडी के ताज़ा नियमों की पूरी जानकारी चाहिए। कृपया बताएं कि घर की छत पर सोलर पैनल लगवाने के लिए कौन-सी योजना चल रही है, कितनी सब्सिडी मिलती है, और ऑनलाइन आवेदन कैसे किया जाता है?"
   ],
-  "last_run_at": "2026-12-21 04:18:34",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Mere semester exams mein sirf 10 din bache hain aur syllabus bohot zyada lag raha hai—main kam time mein high-weightage topics aur active recall ke saath smart revision plan kaise banaun?",
+  "last_run_at": "2026-12-21 04:25:37",
+  "last_cluster": "web_research_task",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मुझे भारत में सौर ऊर्जा (Solar Energy) से जुड़ी सरकारी योजनाओं और रूफटॉप सोलर सब्सिडी के ताज़ा नियमों की पूरी जानकारी चाहिए। कृपया बताएं कि घर की छत पर सोलर पैनल लगवाने के लिए कौन-सी योजना चल रही है, कितनी सब्सिडी मिलती है, और ऑनलाइन आवेदन कैसे किया जाता है?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 104,
+  "total_corpus_samples": 105,
   "total_clusters": 10,
-  "vocab_size": 3190,
+  "vocab_size": 3275,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 22,
     "image_vision_media": 4,
-    "general_dialogue": 13,
+    "general_dialogue": 14,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -60,10 +61,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 88,
+    "step": 89,
     "target_steps": 2000,
-    "progress_pct": 30.58,
-    "total_tokens_trained": 5590,
+    "progress_pct": 28.47,
+    "total_tokens_trained": 5661,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -73,16 +74,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7759,
+    "current_loss": 2.1217,
     "best_loss": 0.7851,
-    "perplexity": 5.91,
+    "perplexity": 8.35,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 16,
       "identity_memory": 8,
       "image_vision_media": 4,
-      "general_dialogue": 13,
+      "general_dialogue": 14,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -91,19 +92,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 22,
-      "hindi_devanagari": 11,
+      "hindi_devanagari": 12,
       "european_latin": 5,
       "indic_regional": 3,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 64,
-        "loss": 6.2625,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.08
-      },
       {
         "step": 65,
         "loss": 0.7851,
@@ -271,32 +265,39 @@
         "cluster": "study_exam_qa",
         "language": "hinglish",
         "progress_pct": 30.58
+      },
+      {
+        "step": 89,
+        "loss": 2.1217,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.47
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 104,
+    "current_samples": 105,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 396,
+        "remaining_samples": 395,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2896,
+        "remaining_samples": 2895,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9896,
+        "remaining_samples": 9895,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
