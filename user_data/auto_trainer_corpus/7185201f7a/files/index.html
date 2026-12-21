@@ -1,0 +1,156 @@
+FILE: index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Creative Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="btn-small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack and UI Developer</p>
+          <h1>Fast, clean, aur modern web experiences banata hoon.</h1>
+          <p class="lead">
+            Main scalable web apps, interactive interfaces, aur thoughtful digital products design aur build karta hoon.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat-item">
+            <span class="stat-number">4+</span>
+            <span class="stat-label">Years Experience</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">25+</span>
+            <span class="stat-label">Completed Projects</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Responsive Layouts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About Me</p>
+          <h2>Code aur design ke beech strong bridge</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            Mujhe clean architecture, fast loading speeds, aur user-friendly interactions pasand hain. Har project me clarity aur maintainability par dhyan deta hoon.
+          </p>
+          <div class="skills-list">
+            <span class="skill-tag">HTML5 & Semantic Web</span>
+            <span class="skill-tag">Modern CSS & Grid</span>
+            <span class="skill-tag">JavaScript (ES6+)</span>
+            <span class="skill-tag">Accessibility</span>
+            <span class="skill-tag">Performance Tuning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="projects section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" data-category="web">
+            <span class="project-tag">Web App</span>
+            <h3>TaskFlow Board</h3>
+            <p>Real-time kanban task tracker with keyboard shortcuts, local persistence, aur clean filtering.</p>
+            <a href="#contact" class="project-link">Request Case Study</a>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <span class="project-tag">UI System</span>
+            <h3>Pulse Design Kit</h3>
+            <p>Accessible component tokens, responsive spacing rules, aur high-contrast themes for SaaS teams.</p>
+            <a href="#contact" class="project-link">Request Case Study</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <span class="project-tag">Web App</span>
+            <h3>MetricLens Analytics</h3>
+            <p>Lightweight dashboard for tracking traffic trends, conversion funnels, aur weekly reports.</p>
+            <a href="#contact" class="project-link">Request Case Study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact section">
+      <div class="container contact-box">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Koi naya project shuru karna hai?</h2>
+          <p class="lead">Apna message bhejo aur hum timelines, goals, aur next steps par baat kar sakte hain.</p>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>2026 Aarav Sharma. Built with HTML, CSS, and JavaScript.</p>
+      <a href="#hero">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
