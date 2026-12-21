@@ -1,0 +1,23 @@
+{
+  "chat_id": "7e1f28db8d",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-21 09:46:46",
+  "updated_at": "2026-12-21 09:48:03",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hinglish for domain 'study_exam_qa'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, estoy preparando mi examen final de c\u00e1lculo integral; Methyl, je pr\u00e9pare mon examen de dissertation sur l'existent; \u09ae\u09bf\u09a5\u09be\u0987\u09b2, \u0986\u09ae\u09bf \u09b8\u09be\u09ae\u09a8\u09c7 \u0989\u099a\u09cd\u099a \u09ae\u09be\u09a7\u09cd\u09af\u09ae\u09bf\u0995 \u099c\u09c0\u09ac\u09ac\u09bf\u099c\u09cd\u099e\u09be\u09a8 \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4; \u092e\u0947\u0925\u093f\u0932, \u092e\u0940 \u092a\u0941\u0922\u091a\u094d\u092f\u093e \u092e\u0939\u093f\u0928\u094d\u092f\u093e\u0924 \u0939\u094b\u0923\u093e\u0931\u094d\u092f\u093e \u0938\u094d\u092a\u0930\u094d\u0927\u093e \u092a\u0930\u0940\u0915\u094d\u0937\u0947\u091a\u0940 \u0924\u092f\u093e\u0930\u0940 ; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bae\u0bbe\u0ba4\u0bae\u0bcd \u0ba8\u0b9f\u0b95\u0bcd\u0b95\u0bc1\u0bae\u0bcd \u0baa\u0bcb\u0b9f\u0bcd\u0b9f\u0bbf\u0ba4\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b87\u0baf\u0bb1\u0bcd\u0baa\u0bbf\u0baf\u0bb2; \u30e1\u30c1\u30eb\u3001\u6765\u6708\u306e\u7d71\u8a08\u5b66\u306e\u8a66\u9a13\u306b\u5411\u3051\u3066\u6761\u4ef6\u4ed8\u304d\u78ba\u7387\u3068\u4e8b\u8c61\u306e\u72ec\u7acb\u6027\u306e\u9055\u3044\u3092\u6574\u7406\u3057\u305f\u3044\u3067\u3059\u3002\u8a66\u9a13\u3067\u3088\u304f\u3042\u308b\u5f15\u3063\u639b\u3051\u30d1\u30bf\u30fc\u30f3\u3068\u3001\u5177]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-21 09:48:03",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Bhai agle mahine mera organic chemistry ka board exam hai aur SN1 aur SN2 reactions ke beech difference yaad karne mein bahut confusion ho raha hai, kya tum easy trick aur exam ke liye important points samjha sakte ho? || ANSWER: Bilkul bhai, tension mat le, SN1 aur SN2 dono hi exam ke liye super important hain aur thoda dhyan se samjhe toh bilkul confuse nahi honge. Sabse pehle naam ka matlab samajh: SN1 ka matlab hai substitution nucleophilic unimolecular aur SN2 ka matlab hai substitution nucleophilic bimolecular. SN1 do steps mein hota hai jisme pehle carbocation banta hai aur phir nucleophile attack karta hai, isliye iski rate sirf substrate ki concentration par depend karti hai aur isme racemization hota hai kyunki attack dono side se ho sakta hai. SN2 ek hi step mein hota hai jisme bond banna aur tootna saath-saath chalta hai aur ek transition state banti hai, isliye iski rate substrate aur nucleophile dono par depend karti hai aur isme inversion of configuration yaani Walden inversion aata hai. Reactivity order ulta hota hai: SN1 ke liye tertiary alkyl halide sabse fast aur methyl sabse slow hota hai kyunki tertiary carbocation zyada stable hota hai, jabki SN2 mein steric hindrance ki wajah se methyl sabse fast aur tertiary sabse slow hota hai. Solvent bhi alag chahiye hote hain: SN1 ko polar protic solvent jaise water ya alcohol chahiye jo ions ko stabilize kare, aur SN2 ko polar aprotic solvent jaise acetone ya DMSO chahiye jo nucleophile ko nanga ya free rakhe taaki woh fast attack kar sake. Exam mein aksar substrate, solvent aur stereochemistry ke through trick questions aate hain, isliye pehle substrate ka type dekhna aur phir solvent check karna, isse 90% sawal aaram se ban jaayenge.",
+      "timestamp": "2026-12-21 09:48:03",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
