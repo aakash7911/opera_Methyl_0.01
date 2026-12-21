@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 81,
-  "samples_added": 110,
-  "ai_generated_questions": 53,
+  "cycles_completed": 82,
+  "samples_added": 111,
+  "ai_generated_questions": 54,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -56,17 +56,18 @@
     "মেথিল, আমাকে Python ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর মতো মাল্টি-ফাইল টাস্ক কিউ ও ওয়ার্কার পুল সিস্টেম তৈরি করে দাও, যেখানে SQLite পারসিস্টেন্স, অটোমেটিক রিট্রাই, টাইমআউট হ্যান্ডলিং এবং গ্রেসফুল শাটডাউন থাকবে।",
     "मेथिल, मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगी (runnable) Rate Limiter आणि Token Bucket API Middleware प्रणाली तयार करून दे. यात वेगवेगळ्या क्लायंटसाठी प्रति मिनिट विनंती मर्यादा, Redis किंवा इन-मेमरी स्टोरेज पर्याय, युनिट चाचण्या आणि मुख्य सर्व्हर उदाहरणाचा समावेश असावा. कृपया सर्व फाइल्स `FILE: path` स्वरूपात आणि कोड ब्लॉक्समध्ये दे.",
     "மெத்தில், Python பயன்படுத்தி JSON கோப்பில் பணச் செலவுகளைச் சேமித்து, வகை வாரியாக மொத்தத் தொகையைக் காட்டும் முழுமையான, விரிவான மற்றும் நேரடியாக இயக்கக்கூடிய (runnable) பல-கோப்பு (multi-file) குறியீட்டைத் தாருங்கள்.",
-    "メチル、Pythonを使って習慣トラッカー（日次チェックインと連続記録の計算、JSON保存、単体テスト付き）の完全で詳細かつそのまま実行できるコードを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で教えてください。"
+    "メチル、Pythonを使って習慣トラッカー（日次チェックインと連続記録の計算、JSON保存、単体テスト付き）の完全で詳細かつそのまま実行できるコードを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で教えてください。",
+    "Methyl, mujhe Python use karke ek complete, detailed aur directly runnable Pomodoro Focus Timer CLI app chahiye jisme work/break sessions, task logging, JSON persistence, aur `unittest` tests hon — multi-file `FILE: path` format mein."
   ],
-  "last_run_at": "2026-12-21 07:32:57",
+  "last_run_at": "2026-12-21 07:40:40",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、Pythonを使って習慣トラッカー（日次チェックインと連続記録の計算、JSON保存、単体テスト付き）の完全で詳細かつそのまま実行できるコードを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Python use karke ek complete, detailed aur directly runnable Pomodoro Focus Timer CLI app chahiye jisme work/break sessions, task logging, JSON persistence, aur `unittest` tests hon — multi-file `FILE: path` format mein.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 126,
+  "total_corpus_samples": 127,
   "total_clusters": 10,
-  "vocab_size": 4376,
+  "vocab_size": 4400,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
@@ -76,16 +77,16 @@
     "general_dialogue": 15,
     "phone_automation": 9,
     "study_exam_qa": 3,
-    "detailed_code_gen": 3,
+    "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 110,
+    "step": 111,
     "target_steps": 2000,
-    "progress_pct": 29.69,
-    "total_tokens_trained": 7152,
+    "progress_pct": 28.85,
+    "total_tokens_trained": 7223,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -95,9 +96,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0346,
+    "current_loss": 2.1747,
     "best_loss": 0.7851,
-    "perplexity": 7.65,
+    "perplexity": 8.8,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
@@ -107,11 +108,11 @@
       "general_dialogue": 15,
       "phone_automation": 9,
       "study_exam_qa": 3,
-      "detailed_code_gen": 2,
+      "detailed_code_gen": 3,
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 47,
+      "hinglish": 48,
       "english": 24,
       "hindi_devanagari": 18,
       "european_latin": 11,
@@ -119,13 +120,6 @@
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 86,
-        "loss": 1.962,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 29.36
-      },
       {
         "step": 87,
         "loss": 1.5858,
@@ -293,32 +287,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 29.69
+      },
+      {
+        "step": 111,
+        "loss": 2.1747,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 28.85
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 126,
+    "current_samples": 127,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 374,
+        "remaining_samples": 373,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2874,
+        "remaining_samples": 2873,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9874,
+        "remaining_samples": 9873,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
