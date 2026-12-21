@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Developer Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Full-Stack Web Developer</p>
+        <h1>Clean interfaces and fast web apps built for real users.</h1>
+        <p class="hero-sub">
+          Main responsive websites, interactive frontends, aur scalable web tools banata hoon jo simple, fast aur reliable hon.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-text">
+          Mujhe modern web technologies, accessible design systems, aur clean architecture ke saath kaam karna pasand hai. Chahe landing page ho ya full interactive web app, har detail par dhyan diya jata hai.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Core Skills</h2>
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Frontend</h3>
+            <p>Semantic HTML5, modern CSS Grid & Flexbox, responsive layouts, aur vanilla JavaScript.</p>
+          </div>
+          <div class="card">
+            <h3>UI & Accessibility</h3>
+            <p>Keyboard navigation, high-contrast typography, clean spacing, aur mobile-first workflows.</p>
+          </div>
+          <div class="card">
+            <h3>Performance</h3>
+            <p>Lightweight assets, smooth transitions, aur fast load times across devices.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="card project-card" data-category="web">
+            <h3>TaskFlow Board</h3>
+            <p>Lightweight task tracker with local storage persistence aur instant search.</p>
+            <span class="tag">HTML • CSS • JS</span>
+          </article>
+          <article class="card project-card" data-category="ui">
+            <h3>Studio Grid Kit</h3>
+            <p>Modular layout components aur responsive cards for creative agencies.</p>
+            <span class="tag">CSS Grid • Tokens</span>
+          </article>
+          <article class="card project-card" data-category="web">
+            <h3>WeatherPulse</h3>
+            <p>Clean forecast dashboard with unit toggle aur city quick-switch.</p>
+            <span class="tag">REST API • JS</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-text">Kisi project ya collaboration ke liye message bhejein.</p>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="year"></span> Aarav Sharma. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
