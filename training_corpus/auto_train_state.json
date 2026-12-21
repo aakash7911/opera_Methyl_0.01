@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 113,
-  "samples_added": 138,
-  "ai_generated_questions": 82,
+  "cycles_completed": 114,
+  "samples_added": 139,
+  "ai_generated_questions": 83,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -84,24 +84,25 @@
     "मेथिल, मुझे अपने लोकल ट्रैवल ब्लॉग के लिए भारत में ऑफ-बीट हिल स्टेशनों पर एक गहरी वेब रिसर्च करनी है, लेकिन हर जगह वही घिसे-पिटे नाम मिलते हैं। मैं असली और कम भीड़ वाले हिल स्टेशनों की जानकारी कैसे ढूँढूँ और अपनी रिसर्च को व्यवस्थित कैसे रखूँ?",
     "Methyl, I'm doing market research on small-batch specialty coffee roasters in the Pacific Northwest to see how they position their subscriptions and wholesale programs. How should I organize my search queries and data collection so I don't miss important details or end up with messy notes?",
     "Methyl, estoy investigando proveedores de empaques compostables para una marca pequeña de jabones artesanales en México y quiero asegurarme de que cumplan con certificaciones reales y no sean solo \"greenwashing\". ¿Cómo puedo estructurar esta búsqueda en la web para filtrar opciones confiables, comparar costos por volumen y verificar sus credenciales?",
-    "Methyl, je fais des recherches sur les boîtes d'abonnement de café de spécialité en France : quels sont les critères essentiels pour comparer les offres et comment structurer une analyse des acteurs locaux ?"
+    "Methyl, je fais des recherches sur les boîtes d'abonnement de café de spécialité en France : quels sont les critères essentiels pour comparer les offres et comment structurer une analyse des acteurs locaux ?",
+    "মেথিল, আমি আমার ছোট বেকারি ব্যবসার জন্য পরিবেশবান্ধব প্যাকেজিং সাপ্লায়ার খুঁজছি। পশ্চিমবঙ্গ বা ভারতের মধ্যে কোন ধরনের বিকল্পগুলো পাওয়া যায় এবং সেগুলো যাচাই করার জন্য কী কী বিষয় দেখা উচিত?"
   ],
-  "last_run_at": "2026-12-21 10:38:12",
+  "last_run_at": "2026-12-21 10:45:19",
   "last_cluster": "web_research_task",
-  "last_language": "French",
-  "last_prompt": "Methyl, je fais des recherches sur les boîtes d'abonnement de café de spécialité en France : quels sont les critères essentiels pour comparer les offres et comment structurer une analyse des acteurs locaux ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি আমার ছোট বেকারি ব্যবসার জন্য পরিবেশবান্ধব প্যাকেজিং সাপ্লায়ার খুঁজছি। পশ্চিমবঙ্গ বা ভারতের মধ্যে কোন ধরনের বিকল্পগুলো পাওয়া যায় এবং সেগুলো যাচাই করার জন্য কী কী বিষয় দেখা উচিত?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 160,
+  "total_corpus_samples": 161,
   "total_clusters": 10,
-  "vocab_size": 6452,
+  "vocab_size": 6550,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 32,
     "identity_memory": 42,
     "image_vision_media": 4,
-    "general_dialogue": 27,
+    "general_dialogue": 28,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -110,10 +111,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 138,
+    "step": 139,
     "target_steps": 2000,
-    "progress_pct": 28.15,
-    "total_tokens_trained": 9140,
+    "progress_pct": 28.65,
+    "total_tokens_trained": 9211,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -123,16 +124,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4296,
+    "current_loss": 2.3548,
     "best_loss": 0.7851,
-    "perplexity": 11.35,
+    "perplexity": 10.54,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 32,
       "identity_memory": 22,
       "image_vision_media": 4,
-      "general_dialogue": 27,
+      "general_dialogue": 28,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -141,19 +142,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 28,
-      "hindi_devanagari": 28,
+      "hindi_devanagari": 29,
       "european_latin": 18,
       "indic_regional": 8,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 114,
-        "loss": 2.3881,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.63
-      },
       {
         "step": 115,
         "loss": 2.1818,
@@ -321,32 +315,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.15
+      },
+      {
+        "step": 139,
+        "loss": 2.3548,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 160,
+    "current_samples": 161,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 340,
+        "remaining_samples": 339,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2840,
+        "remaining_samples": 2839,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9840,
+        "remaining_samples": 9839,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
