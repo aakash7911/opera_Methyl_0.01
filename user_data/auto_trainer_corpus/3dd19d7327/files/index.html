@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Creative Developer & Designer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="btn-small">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Frontend Developer & UI Designer</p>
+          <h1>Fast, clean, aur responsive web experiences banata hoon.</h1>
+          <p class="hero-sub">
+            Main modern websites aur interactive interfaces design aur build karta hoon jo mobile se lekar desktop tak har screen par smoothly chalte hain.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn primary">View Projects</a>
+            <a href="#contact" class="btn secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-dot">Available for freelance & full-time</div>
+          <h2>Quick Snapshot</h2>
+          <ul class="snapshot-list">
+            <li>Experience: 4+ Years in Web UI</li>
+            <li>Focus: Semantic HTML, Modern CSS, Vanilla JS</li>
+            <li>Approach: Accessibility, Speed & Clean Architecture</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">About Me</p>
+          <h2>Code aur design ke beech ka bridge</h2>
+        </div>
+        <p class="section-lead">
+          Mujhe aise interfaces banana pasand hai jo dekhne me calm aur use karne me effortless hon. Har project me main clear typography, layout balance, aur fast load performance par dhyan deta hoon.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Featured Projects</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-tag">Web App UI</div>
+            <h3>TaskFlow Workspace</h3>
+            <p>Team tasks aur sprints track karne ke liye clean dashboard interface with keyboard shortcuts.</p>
+            <div class="tech-tags">
+              <span>HTML5</span>
+              <span>CSS Grid</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">E-Commerce</div>
+            <h3>Kala Studio Storefront</h3>
+            <p>Handcrafted goods ke liye fast product catalog, filter drawer, aur mobile-first checkout flow.</p>
+            <div class="tech-tags">
+              <span>Responsive CSS</span>
+              <span>DOM State</span>
+              <span>Performance</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">Developer Tool</div>
+            <h3>PaletteForge</h3>
+            <p>Accessible color contrast checker aur live CSS variable generator for design systems.</p>
+            <div class="tech-tags">
+              <span>CSS Variables</span>
+              <span>Color Math</span>
+              <span>ES6+</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Markup & Layout</h3>
+            <p>Semantic HTML5, Flexbox, CSS Grid, fluid clamp() sizing, aur responsive breakpoints.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Interactive Logic</h3>
+            <p>Clean JavaScript modules, form validation, smooth navigation, aur accessible state handling.</p>
+          </div>
+          <div class="skill-box">
+            <h3>UX & Polish</h3>
+            <p>Consistent spacing scale, high contrast readability, micro-interactions, aur cross-browser testing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt-bg">
+      <div class="container contact-box">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Koi naya idea ya project hai?</h2>
+          <p class="section-lead">
+            Neeche form bhar kar message bhejein. Main jaldi hi reply karunga.
+          </p>
+        </div>
+
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Rohan Verma" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="rohan@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Apne project ke baare me thoda batayein..." required></textarea>
+          </div>
+          <button type="submit" class="btn primary">Send Message</button>
+          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Aarav Sharma. Built with HTML, CSS, and JavaScript.</p>
+      <a href="#hero">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
