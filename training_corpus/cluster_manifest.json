@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-21 05:29:48",
-  "total_samples": 112,
+  "updated_at": "2026-12-21 05:36:51",
+  "total_samples": 113,
   "total_clusters": 10,
-  "vocab_size": 3866,
+  "vocab_size": 3937,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -236,9 +236,10 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
-        "european_latin": 2
+        "european_latin": 2,
+        "english": 1
       },
       "top_tokens": [
         "de",
@@ -248,14 +249,14 @@
         "para",
         "qué",
         "un",
+        "2026",
         "antes",
+        "applications",
         "artículo",
-        "aspectos",
-        "aws",
-        "borde"
+        "aspectos"
       ],
-      "avg_quality": 0.961,
-      "updated_at": "2026-12-21 01:49:59"
+      "avg_quality": 0.965,
+      "updated_at": "2026-12-21 05:36:51"
     }
   },
   "dedup_hashes": [
@@ -370,6 +371,7 @@
     "7fbf2930d50a2cf2f1f289eb",
     "1d82d9fa15ba80b4a0c15e74",
     "8fde550dacdddc4998bd4892",
-    "7eb9f63907e6bb90c4ac1485"
+    "7eb9f63907e6bb90c4ac1485",
+    "bdc8b9ee1500b28c9809489f"
   ]
 }
