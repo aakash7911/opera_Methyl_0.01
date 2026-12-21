@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 87,
-  "samples_added": 116,
-  "ai_generated_questions": 59,
+  "cycles_completed": 88,
+  "samples_added": 117,
+  "ai_generated_questions": 60,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -62,24 +62,25 @@
     "Methyl, can you write a complete, runnable Python script for a personal CLI study timer and session logger that tracks focus blocks, breaks, and daily totals in a JSON file, along with unit tests?",
     "Methyl, necesito preparar un itinerario de 3 días en la Ciudad de México combinando comida callejera, museos y un par de caminatas tranquilas, además de algunas frases útiles y consejos prácticos para moverme sin enredos. ¿Me ayudas a armarlo?",
     "Methyl, j'aimerais organiser mes révisions pour un examen de réseaux informatiques en deux semaines avec un planning quotidien, des exercices pratiques et une méthode de mémorisation efficace. Peux-tu me préparer un plan clair et détaillé ?",
-    "মিথাইল, আমি প্রথমবার কলকাতায় ৩ দিনের ভ্রমণের পরিকল্পনা করছি। স্থানীয় খাবার, যাতায়াত আর দেখার জায়গা মিলিয়ে একটি গোছানো ভ্রমণসূচি তৈরি করে দিতে পারবে?"
+    "মিথাইল, আমি প্রথমবার কলকাতায় ৩ দিনের ভ্রমণের পরিকল্পনা করছি। স্থানীয় খাবার, যাতায়াত আর দেখার জায়গা মিলিয়ে একটি গোছানো ভ্রমণসূচি তৈরি করে দিতে পারবে?",
+    "मेथिल, मी पहिल्यांदाच पुण्यात ३ दिवसांच्या सहलीचे नियोजन करत आहे. मला ऐतिहासिक स्थळे, स्थानिक खाद्यपदार्थ आणि प्रवासाचा क्रम सांगून एक सविस्तर वेळापत्रक तयार करून देशील का?"
   ],
-  "last_run_at": "2026-12-21 08:17:10",
+  "last_run_at": "2026-12-21 08:24:29",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি প্রথমবার কলকাতায় ৩ দিনের ভ্রমণের পরিকল্পনা করছি। স্থানীয় খাবার, যাতায়াত আর দেখার জায়গা মিলিয়ে একটি গোছানো ভ্রমণসূচি তৈরি করে দিতে পারবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी पहिल्यांदाच पुण्यात ३ दिवसांच्या सहलीचे नियोजन करत आहे. मला ऐतिहासिक स्थळे, स्थानिक खाद्यपदार्थ आणि प्रवासाचा क्रम सांगून एक सविस्तर वेळापत्रक तयार करून देशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 132,
+  "total_corpus_samples": 133,
   "total_clusters": 10,
-  "vocab_size": 4774,
+  "vocab_size": 4883,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 29,
     "identity_memory": 30,
     "image_vision_media": 4,
-    "general_dialogue": 16,
+    "general_dialogue": 17,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -88,10 +89,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 116,
+    "step": 117,
     "target_steps": 2000,
-    "progress_pct": 28.69,
-    "total_tokens_trained": 7578,
+    "progress_pct": 28.2,
+    "total_tokens_trained": 7649,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -101,16 +102,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2278,
+    "current_loss": 2.3109,
     "best_loss": 0.7851,
-    "perplexity": 9.28,
+    "perplexity": 10.08,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 29,
       "identity_memory": 16,
       "image_vision_media": 4,
-      "general_dialogue": 16,
+      "general_dialogue": 17,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 3,
@@ -119,19 +120,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 25,
-      "hindi_devanagari": 20,
+      "hindi_devanagari": 21,
       "european_latin": 13,
       "indic_regional": 6,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 92,
-        "loss": 2.0791,
-        "cluster": "phone_automation",
-        "language": "european_latin",
-        "progress_pct": 28.83
-      },
       {
         "step": 93,
         "loss": 2.1308,
@@ -299,32 +293,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.69
+      },
+      {
+        "step": 117,
+        "loss": 2.3109,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.2
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 132,
+    "current_samples": 133,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 368,
+        "remaining_samples": 367,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2868,
+        "remaining_samples": 2867,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9868,
+        "remaining_samples": 9867,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
