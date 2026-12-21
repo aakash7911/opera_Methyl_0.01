@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 89,
-  "samples_added": 118,
-  "ai_generated_questions": 61,
+  "cycles_completed": 90,
+  "samples_added": 119,
+  "ai_generated_questions": 62,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -64,24 +64,25 @@
     "Methyl, j'aimerais organiser mes révisions pour un examen de réseaux informatiques en deux semaines avec un planning quotidien, des exercices pratiques et une méthode de mémorisation efficace. Peux-tu me préparer un plan clair et détaillé ?",
     "মিথাইল, আমি প্রথমবার কলকাতায় ৩ দিনের ভ্রমণের পরিকল্পনা করছি। স্থানীয় খাবার, যাতায়াত আর দেখার জায়গা মিলিয়ে একটি গোছানো ভ্রমণসূচি তৈরি করে দিতে পারবে?",
     "मेथिल, मी पहिल्यांदाच पुण्यात ३ दिवसांच्या सहलीचे नियोजन करत आहे. मला ऐतिहासिक स्थळे, स्थानिक खाद्यपदार्थ आणि प्रवासाचा क्रम सांगून एक सविस्तर वेळापत्रक तयार करून देशील का?",
-    "மெத்தில், நான் முதல் முறையாக சென்னையில் 3 நாள் சுற்றுலா திட்டமிடுகிறேன். பார்க்க வேண்டிய முக்கிய இடங்கள், உணவு பரிந்துரைகள் மற்றும் போக்குவரத்து உதவி பற்றி சொல்ல முடியுமா?"
+    "மெத்தில், நான் முதல் முறையாக சென்னையில் 3 நாள் சுற்றுலா திட்டமிடுகிறேன். பார்க்க வேண்டிய முக்கிய இடங்கள், உணவு பரிந்துரைகள் மற்றும் போக்குவரத்து உதவி பற்றி சொல்ல முடியுமா?",
+    "メチル、来週から大阪と京都を3日間で巡る旅行のスケジュールを立ててもらえますか？電車での移動や食べ歩きも楽しみたいです。"
   ],
-  "last_run_at": "2026-12-21 08:31:37",
+  "last_run_at": "2026-12-21 08:38:39",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் முதல் முறையாக சென்னையில் 3 நாள் சுற்றுலா திட்டமிடுகிறேன். பார்க்க வேண்டிய முக்கிய இடங்கள், உணவு பரிந்துரைகள் மற்றும் போக்குவரத்து உதவி பற்றி சொல்ல முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来週から大阪と京都を3日間で巡る旅行のスケジュールを立ててもらえますか？電車での移動や食べ歩きも楽しみたいです。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 134,
+  "total_corpus_samples": 135,
   "total_clusters": 10,
-  "vocab_size": 4996,
+  "vocab_size": 5047,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 29,
     "identity_memory": 30,
     "image_vision_media": 4,
-    "general_dialogue": 18,
+    "general_dialogue": 19,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -90,10 +91,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 118,
+    "step": 119,
     "target_steps": 2000,
-    "progress_pct": 28.13,
-    "total_tokens_trained": 7720,
+    "progress_pct": 30.23,
+    "total_tokens_trained": 7791,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -103,16 +104,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3284,
+    "current_loss": 1.995,
     "best_loss": 0.7851,
-    "perplexity": 10.26,
+    "perplexity": 7.35,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 29,
       "identity_memory": 16,
       "image_vision_media": 4,
-      "general_dialogue": 18,
+      "general_dialogue": 19,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 3,
@@ -124,16 +125,9 @@
       "hindi_devanagari": 21,
       "european_latin": 13,
       "indic_regional": 7,
-      "cjk_japanese": 4
+      "cjk_japanese": 5
     },
     "loss_history": [
-      {
-        "step": 94,
-        "loss": 2.1467,
-        "cluster": "identity_memory",
-        "language": "indic_regional",
-        "progress_pct": 28.47
-      },
       {
         "step": 95,
         "loss": 2.1045,
@@ -301,32 +295,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.13
+      },
+      {
+        "step": 119,
+        "loss": 1.995,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.23
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 134,
+    "current_samples": 135,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 366,
+        "remaining_samples": 365,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2866,
+        "remaining_samples": 2865,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9866,
+        "remaining_samples": 9865,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
