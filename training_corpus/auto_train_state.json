@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 84,
-  "samples_added": 113,
-  "ai_generated_questions": 56,
+  "cycles_completed": 85,
+  "samples_added": 114,
+  "ai_generated_questions": 57,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -59,22 +59,23 @@
     "メチル、Pythonを使って習慣トラッカー（日次チェックインと連続記録の計算、JSON保存、単体テスト付き）の完全で詳細かつそのまま実行できるコードを作成してください。複数ファイル構成（`FILE: パス` とコードブロック）で教えてください。",
     "Methyl, mujhe Python use karke ek complete, detailed aur directly runnable Pomodoro Focus Timer CLI app chahiye jisme work/break sessions, task logging, JSON persistence, aur `unittest` tests hon — multi-file `FILE: path` format mein.",
     "मेथिल, क्या तुम मुझे एक ऐसा Python स्क्रिप्ट बनाकर दे सकते हो जो मेरे मासिक खर्चों की CSV फ़ाइल पढ़े, श्रेणी के हिसाब से कुल खर्च निकाले और एक साफ-सुथरी सारांश रिपोर्ट तैयार करे?",
-    "Methyl, can you write a complete, runnable Python script for a personal CLI study timer and session logger that tracks focus blocks, breaks, and daily totals in a JSON file, along with unit tests?"
+    "Methyl, can you write a complete, runnable Python script for a personal CLI study timer and session logger that tracks focus blocks, breaks, and daily totals in a JSON file, along with unit tests?",
+    "Methyl, necesito preparar un itinerario de 3 días en la Ciudad de México combinando comida callejera, museos y un par de caminatas tranquilas, además de algunas frases útiles y consejos prácticos para moverme sin enredos. ¿Me ayudas a armarlo?"
   ],
-  "last_run_at": "2026-12-21 07:55:46",
+  "last_run_at": "2026-12-21 08:02:50",
   "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Methyl, can you write a complete, runnable Python script for a personal CLI study timer and session logger that tracks focus blocks, breaks, and daily totals in a JSON file, along with unit tests?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito preparar un itinerario de 3 días en la Ciudad de México combinando comida callejera, museos y un par de caminatas tranquilas, además de algunas frases útiles y consejos prácticos para moverme sin enredos. ¿Me ayudas a armarlo?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 129,
+  "total_corpus_samples": 130,
   "total_clusters": 10,
-  "vocab_size": 4496,
+  "vocab_size": 4598,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 29,
-    "identity_memory": 28,
+    "identity_memory": 29,
     "image_vision_media": 4,
     "general_dialogue": 15,
     "phone_automation": 9,
@@ -85,10 +86,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 113,
+    "step": 114,
     "target_steps": 2000,
-    "progress_pct": 29.19,
-    "total_tokens_trained": 7365,
+    "progress_pct": 27.63,
+    "total_tokens_trained": 7436,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -98,14 +99,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1308,
+    "current_loss": 2.3881,
     "best_loss": 0.7851,
-    "perplexity": 8.42,
+    "perplexity": 10.89,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
       "coding_web_dev": 29,
-      "identity_memory": 14,
+      "identity_memory": 15,
       "image_vision_media": 4,
       "general_dialogue": 15,
       "phone_automation": 9,
@@ -117,18 +118,11 @@
       "hinglish": 48,
       "english": 25,
       "hindi_devanagari": 19,
-      "european_latin": 11,
+      "european_latin": 12,
       "indic_regional": 6,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 89,
-        "loss": 2.1217,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.47
-      },
       {
         "step": 90,
         "loss": 2.0665,
@@ -296,32 +290,39 @@
         "cluster": "coding_web_dev",
         "language": "english",
         "progress_pct": 29.19
+      },
+      {
+        "step": 114,
+        "loss": 2.3881,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 27.63
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 129,
+    "current_samples": 130,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 371,
+        "remaining_samples": 370,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2871,
+        "remaining_samples": 2870,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9871,
+        "remaining_samples": 9870,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
