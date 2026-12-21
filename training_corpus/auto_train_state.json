@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 119,
-  "samples_added": 144,
-  "ai_generated_questions": 88,
+  "cycles_completed": 120,
+  "samples_added": 145,
+  "ai_generated_questions": 89,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -90,22 +90,23 @@
     "மெத்தில், நான் ஒரு சின்ன ஆர்கானிக் தேன் மற்றும் மூலிகைத் தேநீர் பிராண்ட் தொடங்க இருக்கிறேன். தமிழ்நாட்டிலும் தென்னிந்தியாவிலும் நம்பகமான தேன் வளர்ப்பாளர்கள், தரச் சான்றிதழ்கள் மற்றும் பேக்கேஜிங் சப்ளையர்களை எப்படி இணையத்தில் ஆராய்ந்து பட்டியலிடுவது?",
     "メチル、小さなクラフトビール醸造所向けに地元産の農産物を使ったシーズナルビール（季節限定ビール）のトレンドと競合商品について市場調査をしてもらえますか？",
     "Methyl, main apne chhote specialty coffee roastery business ke liye direct-trade green coffee beans ke suppliers aur current pricing trends ke baare mein research kar raha hoon, kya tum mujhe ek achha starting point aur checklist de sakte ho?",
-    "मेथिल, मैं अपने छोटे होम-बेकरी और डेजर्ट बिजनेस के लिए फूड-ग्रेड कस्टम स्टिकर और केक बॉक्स प्रिंटिंग वेंडर्स के बारे में रिसर्च कर रहा हूँ। कम मिनिमम ऑर्डर क्वांटिटी (MOQ) वाले अच्छे विकल्प कैसे खोजूँ और ऑर्डर करने से पहले किन बातों का ध्यान रखना चाहिए?"
+    "मेथिल, मैं अपने छोटे होम-बेकरी और डेजर्ट बिजनेस के लिए फूड-ग्रेड कस्टम स्टिकर और केक बॉक्स प्रिंटिंग वेंडर्स के बारे में रिसर्च कर रहा हूँ। कम मिनिमम ऑर्डर क्वांटिटी (MOQ) वाले अच्छे विकल्प कैसे खोजूँ और ऑर्डर करने से पहले किन बातों का ध्यान रखना चाहिए?",
+    "Methyl, I am launching a small indoor hydroponic herb and microgreen farm and want to research current commercial grow-light trends, energy-efficient LED options, and wholesale packaging suppliers for culinary greens. How should we structure the research and what should I look out for?"
   ],
-  "last_run_at": "2026-12-21 11:22:14",
+  "last_run_at": "2026-12-21 11:29:12",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अपने छोटे होम-बेकरी और डेजर्ट बिजनेस के लिए फूड-ग्रेड कस्टम स्टिकर और केक बॉक्स प्रिंटिंग वेंडर्स के बारे में रिसर्च कर रहा हूँ। कम मिनिमम ऑर्डर क्वांटिटी (MOQ) वाले अच्छे विकल्प कैसे खोजूँ और ऑर्डर करने से पहले किन बातों का ध्यान रखना चाहिए?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I am launching a small indoor hydroponic herb and microgreen farm and want to research current commercial grow-light trends, energy-efficient LED options, and wholesale packaging suppliers for culinary greens. How should we structure the research and what should I look out for?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 166,
+  "total_corpus_samples": 167,
   "total_clusters": 10,
-  "vocab_size": 6868,
+  "vocab_size": 6937,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 32,
-    "identity_memory": 43,
+    "identity_memory": 44,
     "image_vision_media": 4,
     "general_dialogue": 32,
     "phone_automation": 9,
@@ -116,10 +117,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 144,
+    "step": 145,
     "target_steps": 2000,
-    "progress_pct": 29.27,
-    "total_tokens_trained": 9566,
+    "progress_pct": 28.22,
+    "total_tokens_trained": 9637,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -129,14 +130,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2804,
+    "current_loss": 2.4559,
     "best_loss": 0.7851,
-    "perplexity": 9.78,
+    "perplexity": 11.66,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 32,
-      "identity_memory": 23,
+      "identity_memory": 24,
       "image_vision_media": 4,
       "general_dialogue": 32,
       "phone_automation": 9,
@@ -146,20 +147,13 @@
     },
     "languages_trained": {
       "hinglish": 51,
-      "english": 28,
+      "english": 29,
       "hindi_devanagari": 31,
       "european_latin": 18,
       "indic_regional": 9,
       "cjk_japanese": 7
     },
     "loss_history": [
-      {
-        "step": 120,
-        "loss": 2.3964,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.77
-      },
       {
         "step": 121,
         "loss": 2.1924,
@@ -327,32 +321,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.27
+      },
+      {
+        "step": 145,
+        "loss": 2.4559,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 28.22
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 166,
+    "current_samples": 167,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 334,
+        "remaining_samples": 333,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2834,
+        "remaining_samples": 2833,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9834,
+        "remaining_samples": 9833,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
