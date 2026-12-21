@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 99,
-  "samples_added": 127,
-  "ai_generated_questions": 71,
+  "cycles_completed": 100,
+  "samples_added": 128,
+  "ai_generated_questions": 72,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -73,17 +73,18 @@
     "মিথাইল, আমি সামনে উচ্চ মাধ্যমিক জীববিজ্ঞান পরীক্ষার প্রস্তুতি নিচ্ছি। মাইটোসিস এবং মিয়োসিস কোষ বিভাজনের মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে বলবে? পরীক্ষার জন্য কোন দিকগুলো বেশি গুরুত্বপূর্ণ সেটাও জানিও।",
     "मेथिल, मी पुढच्या महिन्यात होणाऱ्या स्पर्धा परीक्षेची तयारी करत आहे. कमी वेळेत इतिहास आणि सामान्य ज्ञान (GK) चांगल्या प्रकारे कसे लक्षात ठेवायचे, याचा एखादा प्रभावी अभ्यास प्लॅन सांगशील का?",
     "மெத்தில், அடுத்த மாதம் நடக்கும் போட்டித் தேர்வுக்கு இயற்பியலில் ஒளியியல் (Optics) பாடத்தை எப்படி வேகமாகவும் தெளிவாகவும் திருப்புதல் செய்வது என்று சொல்வாயா? முக்கியமான தலைப்புகள் மற்றும் எளிய வழிகாட்டியைத் தருவாயா?",
-    "メチル、来月の統計学の試験に向けて条件付き確率と事象の独立性の違いを整理したいです。試験でよくある引っ掛けパターンと、具体的な例題を使った解き方のコツを詳しく教えてください。"
+    "メチル、来月の統計学の試験に向けて条件付き確率と事象の独立性の違いを整理したいです。試験でよくある引っ掛けパターンと、具体的な例題を使った解き方のコツを詳しく教えてください。",
+    "Methyl, agle mahine mere UPSC prelims aur state PCS exam ke liye Indian Polity mein Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke practical differences aur exam traps samjha do, taaki main revision mein confuse na ho."
   ],
-  "last_run_at": "2026-12-21 09:44:28",
+  "last_run_at": "2026-12-21 09:46:45",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月の統計学の試験に向けて条件付き確率と事象の独立性の違いを整理したいです。試験でよくある引っ掛けパターンと、具体的な例題を使った解き方のコツを詳しく教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, agle mahine mere UPSC prelims aur state PCS exam ke liye Indian Polity mein Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke practical differences aur exam traps samjha do, taaki main revision mein confuse na ho.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 143,
+  "total_corpus_samples": 144,
   "total_clusters": 10,
-  "vocab_size": 5661,
+  "vocab_size": 5721,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
@@ -92,17 +93,17 @@
     "image_vision_media": 4,
     "general_dialogue": 23,
     "phone_automation": 9,
-    "study_exam_qa": 3,
+    "study_exam_qa": 4,
     "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 127,
+    "step": 128,
     "target_steps": 2000,
-    "progress_pct": 29.71,
-    "total_tokens_trained": 8359,
+    "progress_pct": 27.96,
+    "total_tokens_trained": 8430,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -112,9 +113,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.121,
+    "current_loss": 2.4073,
     "best_loss": 0.7851,
-    "perplexity": 8.34,
+    "perplexity": 11.1,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
@@ -123,12 +124,12 @@
       "image_vision_media": 4,
       "general_dialogue": 23,
       "phone_automation": 9,
-      "study_exam_qa": 3,
+      "study_exam_qa": 4,
       "detailed_code_gen": 3,
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 48,
+      "hinglish": 49,
       "english": 26,
       "hindi_devanagari": 24,
       "european_latin": 15,
@@ -136,13 +137,6 @@
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 103,
-        "loss": 2.0069,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 29.63
-      },
       {
         "step": 104,
         "loss": 2.2406,
@@ -310,32 +304,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.71
+      },
+      {
+        "step": 128,
+        "loss": 2.4073,
+        "cluster": "study_exam_qa",
+        "language": "hinglish",
+        "progress_pct": 27.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 143,
+    "current_samples": 144,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 357,
+        "remaining_samples": 356,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2857,
+        "remaining_samples": 2856,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9857,
+        "remaining_samples": 9856,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
