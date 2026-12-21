@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 105,
-  "samples_added": 132,
-  "ai_generated_questions": 76,
+  "cycles_completed": 106,
+  "samples_added": 133,
+  "ai_generated_questions": 77,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -78,24 +78,25 @@
     "मेथिल, मुझे एक छोटे ई-कॉमर्स स्टोर के लिए विश्वसनीय कूरियर पार्टनर्स और उनकी शिपिंग दरों के बारे में ऑनलाइन रिसर्च करनी है। मैं कैसे जांचूं कि कौन-सी सेवा मेरे बजट और डिलीवरी स्पीड के हिसाब से सबसे बेहतर रहेगी?",
     "Methyl, I'm comparing headless browser libraries for a web scraping pipeline that extracts product pricing, availability, and specs from dynamic React and Vue sites. Can you compare Playwright, Puppeteer, and Selenium for this use case and share practical tips to avoid getting blocked?",
     "Methyl, j'ai besoin de structurer une recherche web approfondie sur plusieurs sources pour comparer les grilles tarifaires et les nouveautés produit de trois concurrents SaaS sans me faire piéger par d'anciennes pages ou des articles sponsorisés. Quelle méthodologie me conseilles-tu ?",
-    "মেথিল, আমি একটি নতুন অনলাইন লার্নিং প্ল্যাটফর্মের জন্য ওপেন-সোর্স লার্নিং ম্যানেজমেন্ট সিস্টেম (LMS) খুঁজে বের করতে ওয়েব রিসার্চ করতে চাই। কোন কোন প্ল্যাটফর্ম সবচেয়ে ভালো, সেগুলোর ফিচার, হোস্টিংয়ের প্রয়োজনীয়তা এবং লাইসেন্সিং কীভাবে তুলনা করব, তা একটু গুছিয়ে বুঝিয়ে বলবে?"
+    "মেথিল, আমি একটি নতুন অনলাইন লার্নিং প্ল্যাটফর্মের জন্য ওপেন-সোর্স লার্নিং ম্যানেজমেন্ট সিস্টেম (LMS) খুঁজে বের করতে ওয়েব রিসার্চ করতে চাই। কোন কোন প্ল্যাটফর্ম সবচেয়ে ভালো, সেগুলোর ফিচার, হোস্টিংয়ের প্রয়োজনীয়তা এবং লাইসেন্সিং কীভাবে তুলনা করব, তা একটু গুছিয়ে বুঝিয়ে বলবে?",
+    "मेथिल, मला माझ्या शेतीच्या लहान व्यवसायासाठी महाराष्ट्रातील सेंद्रिय खतांच्या पुरवठादारांची आणि त्यांच्या किमतींची माहिती वेबवरून शोधायची आहे. ही माहिती व्यवस्थित कशी गोळा करता येईल आणि तपासता येईल?"
   ],
-  "last_run_at": "2026-12-21 10:01:20",
+  "last_run_at": "2026-12-21 10:03:51",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি একটি নতুন অনলাইন লার্নিং প্ল্যাটফর্মের জন্য ওপেন-সোর্স লার্নিং ম্যানেজমেন্ট সিস্টেম (LMS) খুঁজে বের করতে ওয়েব রিসার্চ করতে চাই। কোন কোন প্ল্যাটফর্ম সবচেয়ে ভালো, সেগুলোর ফিচার, হোস্টিংয়ের প্রয়োজনীয়তা এবং লাইসেন্সিং কীভাবে তুলনা করব, তা একটু গুছিয়ে বুঝিয়ে বলবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला माझ्या शेतीच्या लहान व्यवसायासाठी महाराष्ट्रातील सेंद्रिय खतांच्या पुरवठादारांची आणि त्यांच्या किमतींची माहिती वेबवरून शोधायची आहे. ही माहिती व्यवस्थित कशी गोळा करता येईल आणि तपासता येईल?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 151,
+  "total_corpus_samples": 152,
   "total_clusters": 10,
-  "vocab_size": 6035,
+  "vocab_size": 6113,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 31,
     "identity_memory": 36,
     "image_vision_media": 4,
-    "general_dialogue": 25,
+    "general_dialogue": 26,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -104,10 +105,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 132,
+    "step": 133,
     "target_steps": 2000,
-    "progress_pct": 27.74,
-    "total_tokens_trained": 8714,
+    "progress_pct": 28.32,
+    "total_tokens_trained": 8785,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -117,16 +118,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4644,
+    "current_loss": 2.3768,
     "best_loss": 0.7851,
-    "perplexity": 11.76,
+    "perplexity": 10.77,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 31,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 25,
+      "general_dialogue": 26,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -135,19 +136,12 @@
     "languages_trained": {
       "hinglish": 49,
       "english": 27,
-      "hindi_devanagari": 26,
+      "hindi_devanagari": 27,
       "european_latin": 16,
       "indic_regional": 8,
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 108,
-        "loss": 2.2439,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.33
-      },
       {
         "step": 109,
         "loss": 2.3263,
@@ -315,32 +309,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 27.74
+      },
+      {
+        "step": 133,
+        "loss": 2.3768,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.32
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 151,
+    "current_samples": 152,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 349,
+        "remaining_samples": 348,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2849,
+        "remaining_samples": 2848,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9849,
+        "remaining_samples": 9848,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
