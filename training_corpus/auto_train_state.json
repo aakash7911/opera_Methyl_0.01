@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 108,
-  "samples_added": 133,
-  "ai_generated_questions": 77,
+  "cycles_completed": 109,
+  "samples_added": 134,
+  "ai_generated_questions": 78,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -79,22 +79,23 @@
     "Methyl, I'm comparing headless browser libraries for a web scraping pipeline that extracts product pricing, availability, and specs from dynamic React and Vue sites. Can you compare Playwright, Puppeteer, and Selenium for this use case and share practical tips to avoid getting blocked?",
     "Methyl, j'ai besoin de structurer une recherche web approfondie sur plusieurs sources pour comparer les grilles tarifaires et les nouveautés produit de trois concurrents SaaS sans me faire piéger par d'anciennes pages ou des articles sponsorisés. Quelle méthodologie me conseilles-tu ?",
     "মেথিল, আমি একটি নতুন অনলাইন লার্নিং প্ল্যাটফর্মের জন্য ওপেন-সোর্স লার্নিং ম্যানেজমেন্ট সিস্টেম (LMS) খুঁজে বের করতে ওয়েব রিসার্চ করতে চাই। কোন কোন প্ল্যাটফর্ম সবচেয়ে ভালো, সেগুলোর ফিচার, হোস্টিংয়ের প্রয়োজনীয়তা এবং লাইসেন্সিং কীভাবে তুলনা করব, তা একটু গুছিয়ে বুঝিয়ে বলবে?",
-    "मेथिल, मला माझ्या शेतीच्या लहान व्यवसायासाठी महाराष्ट्रातील सेंद्रिय खतांच्या पुरवठादारांची आणि त्यांच्या किमतींची माहिती वेबवरून शोधायची आहे. ही माहिती व्यवस्थित कशी गोळा करता येईल आणि तपासता येईल?"
+    "मेथिल, मला माझ्या शेतीच्या लहान व्यवसायासाठी महाराष्ट्रातील सेंद्रिय खतांच्या पुरवठादारांची आणि त्यांच्या किमतींची माहिती वेबवरून शोधायची आहे. ही माहिती व्यवस्थित कशी गोळा करता येईल आणि तपासता येईल?",
+    "Methyl, mujhe apne home office ke liye ek ergonomic mesh chair aur standing desk ka best combo research karna hai jo budget-friendly ho aur long hours ki coding ke liye comfortable rahe—kya tum ek structured research plan aur comparison criteria bana sakte ho?"
   ],
-  "last_run_at": "2026-12-21 10:07:20",
+  "last_run_at": "2026-12-21 10:11:29",
   "last_cluster": "web_research_task",
-  "last_language": "Japanese",
-  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
-  "last_teacher": "consolidation_only",
-  "last_error": "Methyl response timeout (45s). Kripya dubara try karein.",
-  "total_corpus_samples": 153,
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe apne home office ke liye ek ergonomic mesh chair aur standing desk ka best combo research karna hai jo budget-friendly ho aur long hours ki coding ke liye comfortable rahe—kya tum ek structured research plan aur comparison criteria bana sakte ho?",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 155,
   "total_clusters": 10,
-  "vocab_size": 1010,
+  "vocab_size": 6156,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
-    "coding_web_dev": 31,
-    "identity_memory": 37,
+    "coding_web_dev": 32,
+    "identity_memory": 38,
     "image_vision_media": 4,
     "general_dialogue": 26,
     "phone_automation": 9,
@@ -105,10 +106,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 133,
+    "step": 134,
     "target_steps": 2000,
-    "progress_pct": 28.32,
-    "total_tokens_trained": 8785,
+    "progress_pct": 28.19,
+    "total_tokens_trained": 8856,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -118,13 +119,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3768,
+    "current_loss": 2.4032,
     "best_loss": 0.7851,
-    "perplexity": 10.77,
+    "perplexity": 11.06,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
-      "coding_web_dev": 31,
+      "coding_web_dev": 32,
       "identity_memory": 19,
       "image_vision_media": 4,
       "general_dialogue": 26,
@@ -134,7 +135,7 @@
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 49,
+      "hinglish": 50,
       "english": 27,
       "hindi_devanagari": 27,
       "european_latin": 16,
@@ -142,13 +143,6 @@
       "cjk_japanese": 6
     },
     "loss_history": [
-      {
-        "step": 109,
-        "loss": 2.3263,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 27.85
-      },
       {
         "step": 110,
         "loss": 2.0346,
@@ -316,32 +310,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.32
+      },
+      {
+        "step": 134,
+        "loss": 2.4032,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 28.19
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 153,
+    "current_samples": 155,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 347,
+        "remaining_samples": 345,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2847,
+        "remaining_samples": 2845,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9847,
+        "remaining_samples": 9845,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
