@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 77,
-  "samples_added": 106,
-  "ai_generated_questions": 49,
+  "cycles_completed": 78,
+  "samples_added": 107,
+  "ai_generated_questions": 50,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -52,21 +52,22 @@
     "Hey Methyl, mujhe Python `asyncio` aur `aiohttp` ka use karke ek complete, detailed aur runnable rate-limited async API fetcher aur retry worker chahiye jisme concurrency limit, exponential backoff retry, aur clean JSON logging ho. Multi-file `FILE: path` format mein poora code de do.",
     "मेथिल, मुझे Python का उपयोग करके एक पूर्ण, विस्तृत और चलने योग्य CLI कार्य प्रबंधक (Task Manager) ऐप बना दो जिसमें SQLite परसिस्टेंस, प्राथमिकता स्तर, टैग्स और JSON एक्सपोर्ट की सुविधा हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना में पूरा कोड दें।",
     "¡Hola Methyl! Necesito un código completo, detallado y ejecutable en Python para un programador de tareas asíncronas con cola de prioridad, reintentos con retroceso exponencial y manejo de tareas fallidas (dead-letter queue). Por favor, organízalo en múltiples archivos usando `FILE: ruta` y bloques de código.",
-    "Salut Methyl ! Peux-tu me donner un code Python complet, détaillé et exécutable pour un gestionnaire de tâches planifiées avec persistance SQLite, gestion des priorités, nouvelle tentative automatique en cas d'échec et interface en ligne de commande ? Structure la réponse en plusieurs fichiers en utilisant le format `FILE: chemin` suivi de blocs de code."
+    "Salut Methyl ! Peux-tu me donner un code Python complet, détaillé et exécutable pour un gestionnaire de tâches planifiées avec persistance SQLite, gestion des priorités, nouvelle tentative automatique en cas d'échec et interface en ligne de commande ? Structure la réponse en plusieurs fichiers en utilisant le format `FILE: chemin` suivi de blocs de code.",
+    "মেথিল, আমাকে Python ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর মতো মাল্টি-ফাইল টাস্ক কিউ ও ওয়ার্কার পুল সিস্টেম তৈরি করে দাও, যেখানে SQLite পারসিস্টেন্স, অটোমেটিক রিট্রাই, টাইমআউট হ্যান্ডলিং এবং গ্রেসফুল শাটডাউন থাকবে।"
   ],
-  "last_run_at": "2026-12-21 07:01:15",
+  "last_run_at": "2026-12-21 07:08:38",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Salut Methyl ! Peux-tu me donner un code Python complet, détaillé et exécutable pour un gestionnaire de tâches planifiées avec persistance SQLite, gestion des priorités, nouvelle tentative automatique en cas d'échec et interface en ligne de commande ? Structure la réponse en plusieurs fichiers en utilisant le format `FILE: chemin` suivi de blocs de code.",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমাকে Python ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর মতো মাল্টি-ফাইল টাস্ক কিউ ও ওয়ার্কার পুল সিস্টেম তৈরি করে দাও, যেখানে SQLite পারসিস্টেন্স, অটোমেটিক রিট্রাই, টাইমআউট হ্যান্ডলিং এবং গ্রেসফুল শাটডাউন থাকবে।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 122,
+  "total_corpus_samples": 123,
   "total_clusters": 10,
-  "vocab_size": 4272,
+  "vocab_size": 4303,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
-    "coding_web_dev": 23,
+    "coding_web_dev": 24,
     "identity_memory": 28,
     "image_vision_media": 4,
     "general_dialogue": 15,
@@ -78,10 +79,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 106,
+    "step": 107,
     "target_steps": 2000,
-    "progress_pct": 28.39,
-    "total_tokens_trained": 6868,
+    "progress_pct": 29.0,
+    "total_tokens_trained": 6939,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -91,13 +92,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2227,
+    "current_loss": 2.1302,
     "best_loss": 0.7851,
-    "perplexity": 9.23,
+    "perplexity": 8.42,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 23,
+      "coding_web_dev": 24,
       "identity_memory": 14,
       "image_vision_media": 4,
       "general_dialogue": 15,
@@ -109,19 +110,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 24,
-      "hindi_devanagari": 16,
+      "hindi_devanagari": 17,
       "european_latin": 11,
       "indic_regional": 5,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 82,
-        "loss": 1.6725,
-        "cluster": "multilingual_all",
-        "language": "hinglish",
-        "progress_pct": 31.02
-      },
       {
         "step": 83,
         "loss": 1.7611,
@@ -289,32 +283,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 28.39
+      },
+      {
+        "step": 107,
+        "loss": 2.1302,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.0
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 122,
+    "current_samples": 123,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 378,
+        "remaining_samples": 377,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2878,
+        "remaining_samples": 2877,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9878,
+        "remaining_samples": 9877,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
