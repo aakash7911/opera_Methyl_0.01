@@ -1,0 +1,31 @@
+{
+  "chat_id": "a9c332debe",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-20 23:59:26",
+  "updated_at": "2026-12-21 00:02:36",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-21 00:02:36",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u092e\u0941\u091d\u0947 \u090f\u0915 \u092a\u0942\u0930\u093e \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f \u092a\u093e\u092f\u0925\u0928 \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u091a\u093e\u0939\u093f\u090f \u091c\u094b \u0915\u0908 \u092b\u093e\u0907\u0932\u094b\u0902 \u092e\u0947\u0902 \u0935\u093f\u092d\u093e\u091c\u093f\u0924 \u0939\u094b \u0914\u0930 \u0915\u092e\u093e\u0902\u0921 \u0932\u093e\u0907\u0928 \u0938\u0947 \u0915\u093e\u0930\u094d\u092f\u094b\u0902 \u0915\u0940 \u0938\u0942\u091a\u0940 \u091c\u094b\u0921\u093c\u0928\u0947, \u0926\u0947\u0916\u0928\u0947 \u0914\u0930 \u092a\u0942\u0930\u093e \u0915\u0930\u0928\u0947 \u0915\u0940 \u0938\u0941\u0935\u093f\u0927\u093e \u0926\u0947\u0964 || ANSWER: \u092f\u0939\u093e\u0901 \u0915\u0908 \u092b\u093e\u0907\u0932\u094b\u0902 \u092e\u0947\u0902 \u092c\u0901\u091f\u093e \u0939\u0941\u0906 \u090f\u0915 \u092a\u0942\u0930\u093e \u0914\u0930 \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f \u0915\u093e\u0930\u094d\u092f \u092a\u094d\u0930\u092c\u0902\u0927\u0928 \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0964\n\nFILE: storage.py\n\n```python\nimport json\nfrom pathlib import Path\nfrom typing import Any, Dict, List\n\nDATA_FILE = Path(\"tasks_data.json\")\n\ndef load_tasks() -> List[Dict[str, Any]]:\n    if not DATA_FILE.exists():\n        return []\n    with DATA_FILE.open(\"r\", encoding=\"utf-8\") as file:\n        return json.load(file)\n\ndef save_tasks(tasks: List[Dict[str, Any]]) -> None:\n    with DATA_FILE.open(\"w\", encoding=\"utf-8\") as file:\n        json.dump(tasks, file, ensure_ascii=False, indent=2)\n```\nFILE: task_manager.py\n\n```python\nfrom datetime import datetime\nfrom typing import Any, Dict, List, Optional\nfrom storage import load_tasks, save_tasks\n\ndef add_task(title: str) -> Dict[str, Any]:\n    tasks = load_tasks()\n    next_id = max((item[\"id\"] for item in tasks), default=0) + 1\n    new_task = {\n        \"id\": next_id,\n        \"title\": title.strip(),\n        \"done\": False,\n        \"created_at\": datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\"),\n    }\n    tasks.append(new_task)\n    save_tasks(tasks)\n    return new_task\n\ndef list_tasks() -> List[Dict[str, Any]]:\n    return load_tasks()\n\ndef complete_task(task_id: int) -> Optional[Dict[str, Any]]:\n    tasks = load_tasks()\n    for item in tasks:\n        if item[\"id\"] == task_id:\n            item[\"done\"] = True\n            save_tasks(tasks)\n            return item\n    return None\n```\nFILE: main.py\n\n```python\nimport sys\nfrom task_manager import add_task, complete_task, list_tasks\n\ndef print_usage() -> None:\n    print(\"\u0909\u092a\u092f\u094b\u0917:\")\n    print(\"  python main.py add \\\"\u0915\u093e\u0930\u094d\u092f \u0915\u093e \u0936\u0940\u0930\u094d\u0937\u0915\\\"\")\n    print(\"  python main.py list\")\n    print(\"  python main.py done <id>\")\n\ndef main() -> None:\n    if len(sys.argv) < 2:\n        print_usage()\n        return\n\n    command = sys.argv[1].lower()\n\n    if command == \"add\":\n        if len(sys.argv) < 3:\n            print(\"\u0915\u0943\u092a\u092f\u093e \u0915\u093e\u0930\u094d\u092f \u0915\u093e \u0936\u0940\u0930\u094d\u0937\u0915 \u0926\u0947\u0902\u0964\")\n            return\n        title = \" \".join(sys.argv[2:])\n        task = add_task(title)\n        print(f\"\u0915\u093e\u0930\u094d\u092f \u091c\u094b\u0921\u093c\u093e \u0917\u092f\u093e: #{task['id']} - {task['title']}\")\n\n    elif command == \"list\":\n        tasks = list_tasks()\n        if not tasks:\n            print(\"\u0915\u094b\u0908 \u0915\u093e\u0930\u094d\u092f \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964\")\n            return\n        for task in tasks:\n            status = \"\u092a\u0942\u0930\u093e\" if task[\"done\"] else \"\u092c\u093e\u0915\u0940\"\n            print(f\"#{task['id']} ({status}) - {task['title']} [{task['created_at']}]\")\n\n    elif command == \"done\":\n        if len(sys.argv) < 3 or not sys.argv[2].isdigit():\n            print(\"\u0915\u0943\u092a\u092f\u093e \u0938\u0939\u0940 \u0915\u093e\u0930\u094d\u092f ID \u0926\u0947\u0902\u0964\")\n            return\n        task_id = int(sys.argv[2])\n        updated = complete_task(task_id)\n        if updated:\n            print(f\"\u0915\u093e\u0930\u094d\u092f \u092a\u0942\u0930\u093e \u0939\u0941\u0906: #{updated['id']} - {updated['title']}\")\n        else:\n            print(f\"ID #{task_id} \u0935\u093e\u0932\u093e \u0915\u094b\u0908 \u0915\u093e\u0930\u094d\u092f \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e\u0964\")\n\n    else:\n        print_usage()\n\nif __name__ == \"__main__\":\n    main()\n```",
+      "timestamp": "2026-12-21 00:02:36",
+      "files": [
+        "storage.py",
+        "task_manager.py",
+        "main.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "storage.py": "storage.py: def load_tasks(); def save_tasks(tasks)",
+    "task_manager.py": "task_manager.py: def add_task(title); def list_tasks(); def complete_task(task_id)",
+    "main.py": "main.py: def print_usage(); def main()"
+  },
+  "attachments": []
+}
