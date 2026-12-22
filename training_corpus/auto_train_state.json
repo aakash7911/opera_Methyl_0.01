@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 130,
-  "samples_added": 155,
-  "ai_generated_questions": 95,
+  "cycles_completed": 131,
+  "samples_added": 156,
+  "ai_generated_questions": 96,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -101,36 +101,37 @@
     "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा (runnable) सवय ट्रॅकर (Habit Tracker) REST API आणि त्यासाठीचा टेस्ट स्क्रिप्ट हवा आहे. कृपया `FILE: path` फॉरमॅटमध्ये सर्व फाइल्स आणि संपूर्ण तपशीलवार कोड दे.",
     "メチル、Pythonの標準ライブラリとJSONファイル保存を使って、優先度付きタスクキューとリトライ機能を備えた完全で実行可能なCLIタスクランナーを作成してください。複数ファイル（`FILE: パス` とコードブロック）で構成してください。",
     "Methyl, mujhe Python aur JSON state persistence ka use karke ek complete, runnable multi-file background job scheduler aur retry worker bana kar do jisme exponential backoff, task status tracking, aur CLI commands (`add`, `run`, `list`) hon.",
-    "Methyl, build a complete, runnable Python CLI tool using only the standard library and a local JSON file store that manages a habit tracker with streak calculation, daily check-ins, and JSON export/import."
+    "Methyl, build a complete, runnable Python CLI tool using only the standard library and a local JSON file store that manages a habit tracker with streak calculation, daily check-ins, and JSON export/import.",
+    "Methyl, peux-tu m'écrire un script Python complet et exécutable qui surveille un dossier local, détecte les nouveaux fichiers CSV ou JSON, les valide et les archive dans un sous-dossier horodaté tout en conservant un journal d'activité persistant ?"
   ],
-  "last_run_at": "2026-12-22 15:46:55",
-  "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "skipped:user_busy",
+  "last_run_at": "2026-12-22 15:51:52",
+  "last_cluster": "multilingual_all",
+  "last_language": "French",
+  "last_prompt": "Methyl, peux-tu m'écrire un script Python complet et exécutable qui surveille un dossier local, détecte les nouveaux fichiers CSV ou JSON, les valide et les archive dans un sous-dossier horodaté tout en conservant un journal d'activité persistant ?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 168,
+  "total_corpus_samples": 171,
   "total_clusters": 10,
-  "vocab_size": 7898,
+  "vocab_size": 7946,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 24,
+    "coding_web_dev": 25,
     "identity_memory": 37,
-    "image_vision_media": 4,
+    "image_vision_media": 5,
     "general_dialogue": 45,
     "phone_automation": 9,
     "study_exam_qa": 4,
-    "detailed_code_gen": 5,
+    "detailed_code_gen": 6,
     "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 155,
+    "step": 156,
     "target_steps": 2000,
-    "progress_pct": 28.82,
-    "total_tokens_trained": 10383,
+    "progress_pct": 29.27,
+    "total_tokens_trained": 10454,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -140,13 +141,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4113,
+    "current_loss": 2.3431,
     "best_loss": 0.7944,
-    "perplexity": 11.15,
+    "perplexity": 10.41,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
-      "coding_web_dev": 23,
+      "coding_web_dev": 24,
       "identity_memory": 27,
       "image_vision_media": 4,
       "general_dialogue": 45,
@@ -159,18 +160,11 @@
       "hinglish": 52,
       "english": 27,
       "hindi_devanagari": 37,
-      "european_latin": 19,
+      "european_latin": 20,
       "cjk_japanese": 10,
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 131,
-        "loss": 2.1664,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.55
-      },
       {
         "step": 132,
         "loss": 2.3083,
@@ -338,32 +332,39 @@
         "cluster": "detailed_code_gen",
         "language": "english",
         "progress_pct": 28.82
+      },
+      {
+        "step": 156,
+        "loss": 2.3431,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 29.27
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 168,
+    "current_samples": 171,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 332,
+        "remaining_samples": 329,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2832,
+        "remaining_samples": 2829,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9832,
+        "remaining_samples": 9829,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
