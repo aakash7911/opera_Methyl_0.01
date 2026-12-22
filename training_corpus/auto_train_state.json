@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 145,
-  "samples_added": 167,
-  "ai_generated_questions": 107,
+  "cycles_completed": 146,
+  "samples_added": 168,
+  "ai_generated_questions": 108,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -113,24 +113,25 @@
     "मेथिल, मला माझ्या छोट्या ऑनलाइन बेकरी व्यवसायासाठी मराठी, हिंदी आणि इंग्रजीमध्ये ग्राहकांचे प्रतिसाद तयार करायचे आहेत, तसेच ऑर्डर ट्रॅकिंगसाठी एक सोपा Python स्क्रिप्ट आणि WhatsApp/वेब नोटिफिकेशनचा फ्लो तयार करायचा आहे. मी सुरुवात कशी करू?",
     "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை நடத்தி வருகிறேன். வாடிக்கையாளர்களிடம் தமிழ், ஆங்கிலம் மற்றும் தங்லிஷ் (Tanglish) ஆகிய மூன்று மொழிகளிலும் சாட்-பாட் (chatbot) மூலம் பேச வேண்டும்; மேலும் தினசரி ஆர்டர்களை ஒரு ஸ்ப்ரெட்ஷீட்டில் (spreadsheet) சேமித்து, வாடிக்கையாளர்களுக்கு வாட்ஸ்அப் (WhatsApp) அல்லது மின்னஞ்சல் மூலம் தானாகவே பில் (invoice) அனுப்பும் ஒரு ஆட்டோமேஷன் (automation) சிஸ்டம் அமைக்",
     "メチル、来月から東京のIT企業で働くことになったのですが、日本語と英語、それに時々ヒンディー語やヒングリッシュを交えて社内チャットやドキュメントを書くときの自然な使い分けと、業務効率化のための自動化アイデアを教えてもらえますか？",
-    "Methyl, mujhe apne startup ke liye pitch deck banani hai jisme English slides hon, Hindi mein investor talking points hon, aur team ke saath Hinglish mein brainstorming notes bhi chahiye. Kya tum meri madad kar sakte ho?"
+    "Methyl, mujhe apne startup ke liye pitch deck banani hai jisme English slides hon, Hindi mein investor talking points hon, aur team ke saath Hinglish mein brainstorming notes bhi chahiye. Kya tum meri madad kar sakte ho?",
+    "मेथिल, मेरी तीन महीने बाद प्रतियोगी परीक्षा है और मुझे समझ नहीं आ रहा कि सिलेबस कैसे पूरा करूँ और रिवीजन के लिए समय कैसे निकालूँ, कोई प्रैक्टिकल टाइमटेबल और रणनीति बताओ।"
   ],
-  "last_run_at": "2026-12-22 17:11:47",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe apne startup ke liye pitch deck banani hai jisme English slides hon, Hindi mein investor talking points hon, aur team ke saath Hinglish mein brainstorming notes bhi chahiye. Kya tum meri madad kar sakte ho?",
+  "last_run_at": "2026-12-22 17:19:25",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मेरी तीन महीने बाद प्रतियोगी परीक्षा है और मुझे समझ नहीं आ रहा कि सिलेबस कैसे पूरा करूँ और रिवीजन के लिए समय कैसे निकालूँ, कोई प्रैक्टिकल टाइमटेबल और रणनीति बताओ।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 189,
+  "total_corpus_samples": 190,
   "total_clusters": 10,
-  "vocab_size": 8561,
+  "vocab_size": 8616,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 6,
     "coding_web_dev": 27,
     "identity_memory": 42,
     "image_vision_media": 8,
-    "general_dialogue": 48,
+    "general_dialogue": 49,
     "phone_automation": 10,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
@@ -139,10 +140,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 167,
+    "step": 168,
     "target_steps": 2000,
-    "progress_pct": 29.32,
-    "total_tokens_trained": 11235,
+    "progress_pct": 28.96,
+    "total_tokens_trained": 11306,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -152,16 +153,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3928,
+    "current_loss": 2.4568,
     "best_loss": 0.7944,
-    "perplexity": 10.94,
+    "perplexity": 11.67,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 26,
       "identity_memory": 30,
       "image_vision_media": 4,
-      "general_dialogue": 48,
+      "general_dialogue": 49,
       "phone_automation": 10,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -170,19 +171,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 28,
-      "hindi_devanagari": 41,
+      "hindi_devanagari": 42,
       "european_latin": 22,
       "cjk_japanese": 12,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 143,
-        "loss": 2.0999,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.36
-      },
       {
         "step": 144,
         "loss": 2.4428,
@@ -350,32 +344,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 29.32
+      },
+      {
+        "step": 168,
+        "loss": 2.4568,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 189,
+    "current_samples": 190,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 311,
+        "remaining_samples": 310,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2811,
+        "remaining_samples": 2810,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9811,
+        "remaining_samples": 9810,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
