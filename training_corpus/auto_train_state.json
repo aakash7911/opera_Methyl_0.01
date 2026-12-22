@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 77,
-  "samples_added": 117,
-  "ai_generated_questions": 55,
+  "cycles_completed": 78,
+  "samples_added": 118,
+  "ai_generated_questions": 56,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -63,24 +63,25 @@
     "Methyl, main ek freelance UI/UX designer hoon aur mere clients India, US, aur Germany se hain. Mujhe apni portfolio website, client emails, aur design handoff notes ko teeno markets ke hisab se adapt karna hai without losing my personal tone. Tum kaise help kar sakte ho?",
     "Hi Methyl, I run a community library and homework club for school kids in a neighborhood where families speak English, Hindi, and Marathi at home. How can I organize bilingual reading sessions, parent workshops, and volunteer schedules without losing track of what works each month?",
     "Methyl, estoy preparando mi examen de estadística descriptiva y siempre me confundo entre la media, la mediana y la moda cuando hay datos atípicos o distribuciones asimétricas. ¿Me ayudas a entender cuándo conviene usar cada una y cómo interpretarlas con un ejemplo práctico?",
-    "Methyl, j'ai un examen de biologie cellulaire dans deux semaines et j'ai du mal à bien distinguer la mitose de la méiose, surtout les étapes de recombinaison et de séparation des chromosomes. Peux-tu m'expliquer clairement les différences clés et me proposer une méthode de révision efficace ?"
+    "Methyl, j'ai un examen de biologie cellulaire dans deux semaines et j'ai du mal à bien distinguer la mitose de la méiose, surtout les étapes de recombinaison et de séparation des chromosomes. Peux-tu m'expliquer clairement les différences clés et me proposer une méthode de révision efficace ?",
+    "মেথিল, আমি সামনে একটি প্রতিযোগিতামূলক পরীক্ষার জন্য প্রস্তুতি নিচ্ছি এবং ইংরেজি, হিন্দি ও বাংলা—এই তিনটি ভাষার সঙ্গেই আমার নিয়মিত পরিচয় আছে। পড়ার সময় দ্রুত নোট বানানো, গুরুত্বপূর্ণ সূত্র বা সংজ্ঞা মনে রাখা এবং পরীক্ষার আগের দিনগুলোয় চাপ কমিয়ে কীভাবে কার্যকরভাবে রিভিশন দেওয়া যায়, সে বিষয়ে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?"
   ],
-  "last_run_at": "2026-12-22 08:52:51",
+  "last_run_at": "2026-12-22 09:01:26",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai un examen de biologie cellulaire dans deux semaines et j'ai du mal à bien distinguer la mitose de la méiose, surtout les étapes de recombinaison et de séparation des chromosomes. Peux-tu m'expliquer clairement les différences clés et me proposer une méthode de révision efficace ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি সামনে একটি প্রতিযোগিতামূলক পরীক্ষার জন্য প্রস্তুতি নিচ্ছি এবং ইংরেজি, হিন্দি ও বাংলা—এই তিনটি ভাষার সঙ্গেই আমার নিয়মিত পরিচয় আছে। পড়ার সময় দ্রুত নোট বানানো, গুরুত্বপূর্ণ সূত্র বা সংজ্ঞা মনে রাখা এবং পরীক্ষার আগের দিনগুলোয় চাপ কমিয়ে কীভাবে কার্যকরভাবে রিভিশন দেওয়া যায়, সে বিষয়ে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 130,
+  "total_corpus_samples": 131,
   "total_clusters": 10,
-  "vocab_size": 5610,
+  "vocab_size": 5709,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 29,
     "image_vision_media": 4,
-    "general_dialogue": 27,
+    "general_dialogue": 28,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -89,10 +90,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 117,
+    "step": 118,
     "target_steps": 2000,
-    "progress_pct": 29.3,
-    "total_tokens_trained": 7685,
+    "progress_pct": 27.96,
+    "total_tokens_trained": 7756,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -102,16 +103,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1345,
+    "current_loss": 2.3549,
     "best_loss": 0.7944,
-    "perplexity": 8.45,
+    "perplexity": 10.54,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 15,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 27,
+      "general_dialogue": 28,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -120,19 +121,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 24,
-      "hindi_devanagari": 20,
+      "hindi_devanagari": 21,
       "european_latin": 14,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 93,
-        "loss": 2.0475,
-        "cluster": "web_research_task",
-        "language": "hinglish",
-        "progress_pct": 29.06
-      },
       {
         "step": 94,
         "loss": 2.2358,
@@ -300,32 +294,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.3
+      },
+      {
+        "step": 118,
+        "loss": 2.3549,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 130,
+    "current_samples": 131,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 370,
-        "estimated_days_left": 2.1,
+        "remaining_samples": 369,
+        "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2870,
+        "remaining_samples": 2869,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9870,
+        "remaining_samples": 9869,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
