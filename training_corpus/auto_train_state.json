@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 139,
-  "samples_added": 161,
-  "ai_generated_questions": 101,
+  "cycles_completed": 140,
+  "samples_added": 162,
+  "ai_generated_questions": 102,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -107,22 +107,23 @@
     "मेथिल, मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवायचा आणि अभ्यासादरम्यान लक्ष कसे केंद्रित ठेवायचे याबद्दल सविस्तर मार्गदर्शन करशील का?",
     "メチル、中小企業の経理担当者向けに、複数のクラウド会計ソフトや電子帳簿保存法対応システムの料金・機能・連携性を比較調査するためのリサーチ手順と確認チェックリストをまとめてくれませんか？",
     "Methyl, I am planning a 10-day solo backpacking trip through Himachal Pradesh and Uttarakhand in late spring and need help researching current permit rules, reliable bus or shared cab routes between hill towns, and realistic daily budget ranges. Can you organize what I should look up first and give me a solid baseline so I can plan my itinerary?",
-    "Methyl, necesito hacer una investigación web exhaustiva para comparar tres herramientas de automatización de flujo de trabajo de código abierto (n8n, Activepieces y Windmill) enfocadas en pipelines de datos, integraciones con APIs REST y despliegue autohospedado en Docker. ¿Qué criterios debería evaluar, cómo estructuro la búsqueda y qué diferencias clave debo verificar en sus documentaciones ofic"
+    "Methyl, necesito hacer una investigación web exhaustiva para comparar tres herramientas de automatización de flujo de trabajo de código abierto (n8n, Activepieces y Windmill) enfocadas en pipelines de datos, integraciones con APIs REST y despliegue autohospedado en Docker. ¿Qué criterios debería evaluar, cómo estructuro la búsqueda y qué diferencias clave debo verificar en sus documentaciones ofic",
+    "Methyl, j'ai un entretien d'embauche demain matin pour un poste de chef de projet bilingue français-anglais dans une entreprise tech, et j'aimerais m'entraîner sur la façon de présenter un projet complexe qui a pris du retard tout en gardant un ton confiant et orienté solutions. Peux-tu me donner une structure claire, des exemples de phrases en français et en anglais, et quelques conseils pratique"
   ],
-  "last_run_at": "2026-12-22 16:27:35",
-  "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito hacer una investigación web exhaustiva para comparar tres herramientas de automatización de flujo de trabajo de código abierto (n8n, Activepieces y Windmill) enfocadas en pipelines de datos, integraciones con APIs REST y despliegue autohospedado en Docker. ¿Qué criterios debería evaluar, cómo estructuro la búsqueda y qué diferencias clave debo verificar en sus documentaciones ofic",
+  "last_run_at": "2026-12-22 16:34:57",
+  "last_cluster": "multilingual_all",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai un entretien d'embauche demain matin pour un poste de chef de projet bilingue français-anglais dans une entreprise tech, et j'aimerais m'entraîner sur la façon de présenter un projet complexe qui a pris du retard tout en gardant un ton confiant et orienté solutions. Peux-tu me donner une structure claire, des exemples de phrases en français et en anglais, et quelques conseils pratique",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 183,
+  "total_corpus_samples": 184,
   "total_clusters": 10,
-  "vocab_size": 8255,
+  "vocab_size": 8329,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 26,
-    "identity_memory": 41,
+    "identity_memory": 42,
     "image_vision_media": 8,
     "general_dialogue": 46,
     "phone_automation": 9,
@@ -133,10 +134,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 161,
+    "step": 162,
     "target_steps": 2000,
-    "progress_pct": 28.59,
-    "total_tokens_trained": 10809,
+    "progress_pct": 28.41,
+    "total_tokens_trained": 10880,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -146,14 +147,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4802,
+    "current_loss": 2.514,
     "best_loss": 0.7944,
-    "perplexity": 11.94,
+    "perplexity": 12.35,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 25,
-      "identity_memory": 29,
+      "identity_memory": 30,
       "image_vision_media": 4,
       "general_dialogue": 46,
       "phone_automation": 9,
@@ -165,18 +166,11 @@
       "hinglish": 52,
       "english": 28,
       "hindi_devanagari": 39,
-      "european_latin": 21,
+      "european_latin": 22,
       "cjk_japanese": 11,
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 137,
-        "loss": 2.4485,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.0
-      },
       {
         "step": 138,
         "loss": 2.3282,
@@ -344,32 +338,39 @@
         "cluster": "web_research_task",
         "language": "european_latin",
         "progress_pct": 28.59
+      },
+      {
+        "step": 162,
+        "loss": 2.514,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.41
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 183,
+    "current_samples": 184,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 317,
+        "remaining_samples": 316,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2817,
-        "estimated_days_left": 15.7,
+        "remaining_samples": 2816,
+        "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9817,
+        "remaining_samples": 9816,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
