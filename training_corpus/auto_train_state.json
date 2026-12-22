@@ -2,49 +2,46 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 26,
-  "samples_added": 68,
-  "ai_generated_questions": 6,
+  "cycles_completed": 7,
+  "samples_added": 65,
+  "ai_generated_questions": 3,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
     "अलग-अलग वेबसाइटों से सही और भरोसेमंद जानकारी इकट्ठा करने के लिए वेब रिसर्च के दौरान किन बातों का ध्यान रखना चाहिए?",
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
-    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-    "複数の公式サイトや技術ドキュメントから最新情報を効率よく調査して比較したいとき、どのように情報収集と検証を進めればよいですか？",
-    "Necesito investigar el lanzamiento reciente de un marco de trabajo de inteligencia artificial de código abierto, comparar sus diferencias frente a versiones anteriores y revisar qué dicen las comunidades de desarrolladores sobre su rendimiento real. ¿Cómo puedo hacer esta investigación web de manera rápida y precisa?",
-    "আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) Python FastAPI নোট-ম্যানেজার অ্যাপ্লিকেশনের কোড দাও যেখানে নোট তৈরি, তালিকা দেখা, খোঁজা এবং মুছে ফেলার সুবিধা থাকবে। একাধিক ফাইল ব্যবহার করে (`FILE: path` এবং কোড ব্লকসহ) পুরো কোডটি সাজিয়ে দাও।"
+    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me"
   ],
-  "last_run_at": "2026-12-22 01:51:05",
+  "last_run_at": "2026-12-22 01:53:19",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
-  "last_teacher": "consolidation_only",
-  "last_error": "Render workflow job poll timeout",
-  "total_corpus_samples": 77,
+  "last_language": "Marathi",
+  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 65,
   "total_clusters": 10,
-  "vocab_size": 1823,
+  "vocab_size": 1536,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 2,
-    "coding_web_dev": 8,
-    "identity_memory": 12,
+    "multilingual_all": 1,
+    "coding_web_dev": 7,
+    "identity_memory": 5,
     "image_vision_media": 4,
-    "general_dialogue": 7,
+    "general_dialogue": 6,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 2,
-    "web_research_task": 2
+    "detailed_code_gen": 1,
+    "web_research_task": 1
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "numpy",
-    "step": 68,
+    "backend": "pure_python",
+    "step": 65,
     "target_steps": 2000,
-    "progress_pct": 34.07,
-    "total_tokens_trained": 4206,
-    "vocab_size": 465,
+    "progress_pct": 35.91,
+    "total_tokens_trained": 3993,
+    "vocab_size": 453,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -53,29 +50,49 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.1075,
-    "best_loss": 0.7643,
-    "perplexity": 3.03,
+    "current_loss": 0.7944,
+    "best_loss": 0.7944,
+    "perplexity": 2.21,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 7,
-      "identity_memory": 6,
+      "identity_memory": 5,
       "image_vision_media": 4,
-      "general_dialogue": 7,
+      "general_dialogue": 6,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
-      "web_research_task": 2
+      "web_research_task": 1
     },
     "languages_trained": {
       "hinglish": 41,
       "english": 20,
-      "hindi_devanagari": 4,
-      "european_latin": 2,
-      "cjk_japanese": 1
+      "hindi_devanagari": 3,
+      "european_latin": 1
     },
     "loss_history": [
+      {
+        "step": 41,
+        "loss": 6.2232,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 1.5
+      },
+      {
+        "step": 42,
+        "loss": 6.1995,
+        "cluster": "general_dialogue",
+        "language": "english",
+        "progress_pct": 1.68
+      },
+      {
+        "step": 43,
+        "loss": 6.2039,
+        "cluster": "general_dialogue",
+        "language": "hinglish",
+        "progress_pct": 1.68
+      },
       {
         "step": 44,
         "loss": 6.1897,
@@ -225,58 +242,37 @@
       },
       {
         "step": 65,
-        "loss": 0.7643,
+        "loss": 0.7944,
         "cluster": "coding_web_dev",
         "language": "hinglish",
-        "progress_pct": 36.09
-      },
-      {
-        "step": 66,
-        "loss": 0.919,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 35.17
-      },
-      {
-        "step": 67,
-        "loss": 0.9654,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 34.91
-      },
-      {
-        "step": 68,
-        "loss": 1.1075,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 34.07
+        "progress_pct": 35.91
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 77,
+    "current_samples": 65,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 423,
+        "remaining_samples": 435,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2923,
-        "estimated_days_left": 16.2,
+        "remaining_samples": 2935,
+        "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9923,
-        "estimated_days_left": 55.1,
+        "remaining_samples": 9935,
+        "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
