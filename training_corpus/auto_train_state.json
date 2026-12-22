@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 50,
-  "samples_added": 97,
-  "ai_generated_questions": 35,
+  "cycles_completed": 51,
+  "samples_added": 98,
+  "ai_generated_questions": 36,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -43,24 +43,25 @@
     "मेथिल, मुझे Python और SQLite का उपयोग करके एक पूरा और चलने योग्य (runnable) व्यक्तिगत कार्य और रिमाइंडर ट्रैकर (Personal Task & Reminder Tracker) CLI एप्लिकेशन बनाना है, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और समय-सीमा के अनुसार फ़िल्टर करने की सुविधा हो। कृपया इसे कई फ़ाइलों (`FILE: path`) में विभाजित करके पूरा कोड दें, ताकि मैं इसे सीधे चला सकूँ।",
     "Methyl, I need a complete, runnable multi-file Python project using FastAPI and SQLite that implements a lightweight background job queue with retries, exponential backoff, worker polling, and status tracking. Include clear `FILE: path` markers and full code for each file.",
     "Methyl, necesito organizar una ruta de 5 días para conocer la Ciudad de México combinando comida callejera, museos y caminatas tranquilas sin saturarme cada día. ¿Cómo me recomiendas estructurarla y qué detalles prácticos debería tener en cuenta?",
-    "Methyl, j'aimerais automatiser la sauvegarde quotidienne de mes fichiers importants vers un serveur distant ou un stockage cloud avec un script Python propre et fiable. Comment structurer ce projet et gérer les erreurs proprement ?"
+    "Methyl, j'aimerais automatiser la sauvegarde quotidienne de mes fichiers importants vers un serveur distant ou un stockage cloud avec un script Python propre et fiable. Comment structurer ce projet et gérer les erreurs proprement ?",
+    "মেথিল, আমি একটি ছোট ই-কমার্স স্টোর চালাচ্ছি এবং গ্রাহকদের অর্ডার ট্র্যাকিং, রিটার্ন রিকোয়েস্ট এবং সাধারণ প্রশ্নের উত্তর দেওয়ার কাজটি অটোমেট করতে চাই। ওয়েব ও মেসেজিং চ্যানেলের জন্য কীভাবে একটি কার্যকর ওয়েব অটোমেশন ও চ্যাট ফ্লো সাজানো যায়, তার একটি বিস্তারিত গাইড দাও।"
   ],
-  "last_run_at": "2026-12-22 06:27:13",
+  "last_run_at": "2026-12-22 06:34:21",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'aimerais automatiser la sauvegarde quotidienne de mes fichiers importants vers un serveur distant ou un stockage cloud avec un script Python propre et fiable. Comment structurer ce projet et gérer les erreurs proprement ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি একটি ছোট ই-কমার্স স্টোর চালাচ্ছি এবং গ্রাহকদের অর্ডার ট্র্যাকিং, রিটার্ন রিকোয়েস্ট এবং সাধারণ প্রশ্নের উত্তর দেওয়ার কাজটি অটোমেট করতে চাই। ওয়েব ও মেসেজিং চ্যানেলের জন্য কীভাবে একটি কার্যকর ওয়েব অটোমেশন ও চ্যাট ফ্লো সাজানো যায়, তার একটি বিস্তারিত গাইড দাও।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 103,
+  "total_corpus_samples": 104,
   "total_clusters": 10,
-  "vocab_size": 4228,
+  "vocab_size": 4332,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 14,
     "identity_memory": 16,
     "image_vision_media": 4,
-    "general_dialogue": 18,
+    "general_dialogue": 19,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -69,10 +70,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 97,
+    "step": 98,
     "target_steps": 2000,
-    "progress_pct": 29.2,
-    "total_tokens_trained": 6265,
+    "progress_pct": 28.75,
+    "total_tokens_trained": 6336,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -82,16 +83,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0447,
+    "current_loss": 2.1235,
     "best_loss": 0.7944,
-    "perplexity": 7.73,
+    "perplexity": 8.36,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 13,
       "identity_memory": 13,
       "image_vision_media": 4,
-      "general_dialogue": 18,
+      "general_dialogue": 19,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -100,19 +101,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 22,
-      "hindi_devanagari": 14,
+      "hindi_devanagari": 15,
       "european_latin": 9,
       "cjk_japanese": 4,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 73,
-        "loss": 1.4233,
-        "cluster": "general_dialogue",
-        "language": "european_latin",
-        "progress_pct": 32.27
-      },
       {
         "step": 74,
         "loss": 1.5022,
@@ -280,32 +274,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 29.2
+      },
+      {
+        "step": 98,
+        "loss": 2.1235,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.75
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 103,
+    "current_samples": 104,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 397,
+        "remaining_samples": 396,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2897,
+        "remaining_samples": 2896,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9897,
+        "remaining_samples": 9896,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
