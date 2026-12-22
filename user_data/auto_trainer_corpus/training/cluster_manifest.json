@@ -1,180 +1,38 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 16:14:06",
-  "total_samples": 22,
-  "total_clusters": 6,
-  "vocab_size": 1111,
+  "updated_at": "2026-12-22 21:14:44",
+  "total_samples": 1,
+  "total_clusters": 1,
+  "vocab_size": 180,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
-    "detailed_code_gen": {
-      "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 3,
+    "identity_memory": {
+      "shard": "clusters/identity_memory.jsonl",
+      "samples": 1,
       "languages": {
-        "bengali": 1,
-        "indic_regional": 1,
         "hindi_devanagari": 1
       },
       "top_tokens": [
-        "code",
-        "detailed",
-        "file",
         "question",
-        "answer",
         "1",
         "ai",
         "akash",
-        "ask",
+        "answer",
         "avoid",
-        "blocks",
-        "by"
-      ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-22 15:47:35"
-    },
-    "identity_memory": {
-      "shard": "clusters/identity_memory.jsonl",
-      "samples": 12,
-      "languages": {
-        "indic_regional": 3,
-        "english": 1,
-        "hindi_devanagari": 3,
-        "bengali": 5
-      },
-      "top_tokens": [
-        "methyl",
-        "ai",
-        "akash",
         "by",
-        "founded",
-        "raj",
-        "thorough",
-        "user",
-        "answer",
-        "code",
-        "file",
-        "complete"
-      ],
-      "avg_quality": 0.965,
-      "updated_at": "2026-12-22 16:12:36"
-    },
-    "coding_web_dev": {
-      "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 1,
-      "languages": {
-        "hinglish": 1
-      },
-      "top_tokens": [
-        "code",
-        "complete",
-        "file",
-        "ai",
-        "akash",
-        "asked",
-        "blocks",
-        "by",
-        "clear",
-        "cluster",
-        "clutter",
-        "detailed_code_gen"
-      ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-22 02:03:11"
-    },
-    "image_vision_media": {
-      "shard": "clusters/image_vision_media.jsonl",
-      "samples": 4,
-      "languages": {
-        "hinglish": 2,
-        "hindi_devanagari": 2
-      },
-      "top_tokens": [
-        "question",
-        "answer",
-        "ai",
-        "akash",
-        "banao",
-        "by",
-        "city",
-        "cyberpunk",
-        "ek",
+        "create",
+        "domain",
         "founded",
         "helpful",
-        "methyl"
+        "make"
       ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-22 16:14:06"
-    },
-    "multilingual_all": {
-      "shard": "clusters/multilingual_all.jsonl",
-      "samples": 1,
-      "languages": {
-        "hindi_devanagari": 1
-      },
-      "top_tokens": [
-        "hindi",
-        "hinglish",
-        "you",
-        "ai",
-        "akash",
-        "answer",
-        "asked",
-        "bengali",
-        "by",
-        "clear",
-        "cluster",
-        "clutter"
-      ],
-      "avg_quality": 0.964,
-      "updated_at": "2026-12-22 15:59:40"
-    },
-    "study_exam_qa": {
-      "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 1,
-      "languages": {
-        "hinglish": 1
-      },
-      "top_tokens": [
-        "1st",
-        "ai",
-        "akash",
-        "answer",
-        "asked",
-        "batao",
-        "by",
-        "clear",
-        "cluster",
-        "clutter",
-        "development",
-        "english"
-      ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-22 16:05:58"
+      "avg_quality": 0.953,
+      "updated_at": "2026-12-22 21:14:44"
     }
   },
   "dedup_hashes": [
-    "bd6e1a1d15224ba184550fe9",
-    "0c33d577c89dbf7be5ccc0c1",
-    "a64e09b3cd2070981de385e6",
-    "31ba3fdb8fbbd9efa0c0dc0e",
-    "c921c68af3f0cc5ebe0eed26",
-    "40534af8defb3948f5a9c94a",
-    "2883bbdc2168312df5656ce1",
-    "c937e5b065dc7c5570570ce8",
-    "e50d2cc990d761f5a67599af",
-    "17af52a82747367b96fc119a",
-    "0e09812635a73b292db0db67",
-    "b928a42a4f287379da633839",
-    "5dd6de6768d91922604aac6a",
-    "6b3d57763b502ab374c6f32d",
-    "83d12262b82eb9c9fa7c8d7a",
-    "8e85d3ccb093738d7d370189",
-    "25aa0b0b9cdea6181be89883",
-    "28f8aba5c4c2d9ad48404af0",
-    "da26ee040cf1124576aac14c",
-    "0be9ba32653c1f2ef5972503",
-    "3eda09ec33957dc56c399400",
-    "17ba2fd785d1f6e0d62fc4b6"
+    "fca9697199a9addff1b725b7"
   ]
 }
