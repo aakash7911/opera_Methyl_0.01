@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 78,
-  "samples_added": 118,
-  "ai_generated_questions": 56,
+  "cycles_completed": 79,
+  "samples_added": 119,
+  "ai_generated_questions": 57,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -64,24 +64,25 @@
     "Hi Methyl, I run a community library and homework club for school kids in a neighborhood where families speak English, Hindi, and Marathi at home. How can I organize bilingual reading sessions, parent workshops, and volunteer schedules without losing track of what works each month?",
     "Methyl, estoy preparando mi examen de estadística descriptiva y siempre me confundo entre la media, la mediana y la moda cuando hay datos atípicos o distribuciones asimétricas. ¿Me ayudas a entender cuándo conviene usar cada una y cómo interpretarlas con un ejemplo práctico?",
     "Methyl, j'ai un examen de biologie cellulaire dans deux semaines et j'ai du mal à bien distinguer la mitose de la méiose, surtout les étapes de recombinaison et de séparation des chromosomes. Peux-tu m'expliquer clairement les différences clés et me proposer une méthode de révision efficace ?",
-    "মেথিল, আমি সামনে একটি প্রতিযোগিতামূলক পরীক্ষার জন্য প্রস্তুতি নিচ্ছি এবং ইংরেজি, হিন্দি ও বাংলা—এই তিনটি ভাষার সঙ্গেই আমার নিয়মিত পরিচয় আছে। পড়ার সময় দ্রুত নোট বানানো, গুরুত্বপূর্ণ সূত্র বা সংজ্ঞা মনে রাখা এবং পরীক্ষার আগের দিনগুলোয় চাপ কমিয়ে কীভাবে কার্যকরভাবে রিভিশন দেওয়া যায়, সে বিষয়ে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?"
+    "মেথিল, আমি সামনে একটি প্রতিযোগিতামূলক পরীক্ষার জন্য প্রস্তুতি নিচ্ছি এবং ইংরেজি, হিন্দি ও বাংলা—এই তিনটি ভাষার সঙ্গেই আমার নিয়মিত পরিচয় আছে। পড়ার সময় দ্রুত নোট বানানো, গুরুত্বপূর্ণ সূত্র বা সংজ্ঞা মনে রাখা এবং পরীক্ষার আগের দিনগুলোয় চাপ কমিয়ে কীভাবে কার্যকরভাবে রিভিশন দেওয়া যায়, সে বিষয়ে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?",
+    "मेथिल, मी पुढच्या महिन्यात MPSC राज्यसेवा पूर्व परीक्षेची तयारी करत आहे आणि भारतीय संविधानातील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील मुख्य फरक आणि परीक्षेच्या दृष्टीने महत्त्वाचे मुद्दे मला सहज समजतील अशा भाषेत सांगशील का?"
   ],
-  "last_run_at": "2026-12-22 09:01:26",
+  "last_run_at": "2026-12-22 09:08:48",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি সামনে একটি প্রতিযোগিতামূলক পরীক্ষার জন্য প্রস্তুতি নিচ্ছি এবং ইংরেজি, হিন্দি ও বাংলা—এই তিনটি ভাষার সঙ্গেই আমার নিয়মিত পরিচয় আছে। পড়ার সময় দ্রুত নোট বানানো, গুরুত্বপূর্ণ সূত্র বা সংজ্ঞা মনে রাখা এবং পরীক্ষার আগের দিনগুলোয় চাপ কমিয়ে কীভাবে কার্যকরভাবে রিভিশন দেওয়া যায়, সে বিষয়ে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी पुढच्या महिन्यात MPSC राज्यसेवा पूर्व परीक्षेची तयारी करत आहे आणि भारतीय संविधानातील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील मुख्य फरक आणि परीक्षेच्या दृष्टीने महत्त्वाचे मुद्दे मला सहज समजतील अशा भाषेत सांगशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 131,
+  "total_corpus_samples": 132,
   "total_clusters": 10,
-  "vocab_size": 5709,
+  "vocab_size": 5802,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 29,
     "image_vision_media": 4,
-    "general_dialogue": 28,
+    "general_dialogue": 29,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -90,10 +91,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 118,
+    "step": 119,
     "target_steps": 2000,
-    "progress_pct": 27.96,
-    "total_tokens_trained": 7756,
+    "progress_pct": 28.71,
+    "total_tokens_trained": 7827,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -103,16 +104,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3549,
+    "current_loss": 2.2395,
     "best_loss": 0.7944,
-    "perplexity": 10.54,
+    "perplexity": 9.39,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 15,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 28,
+      "general_dialogue": 29,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -121,19 +122,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 24,
-      "hindi_devanagari": 21,
+      "hindi_devanagari": 22,
       "european_latin": 14,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 94,
-        "loss": 2.2358,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.92
-      },
       {
         "step": 95,
         "loss": 2.0781,
@@ -301,32 +295,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 27.96
+      },
+      {
+        "step": 119,
+        "loss": 2.2395,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 131,
+    "current_samples": 132,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 369,
+        "remaining_samples": 368,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2869,
+        "remaining_samples": 2868,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9869,
+        "remaining_samples": 9868,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
