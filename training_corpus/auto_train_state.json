@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 72,
-  "samples_added": 113,
-  "ai_generated_questions": 51,
+  "cycles_completed": 73,
+  "samples_added": 114,
+  "ai_generated_questions": 52,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -59,19 +59,20 @@
     "मेथिल, मैं एक कॉलेज स्टूडेंट हूँ जो अपना खुद का यूट्यूब चैनल शुरू करना चाहता है जहाँ मैं हिंदी, हिंग्लिश और अंग्रेज़ी में टेक रिव्यू और कोडिंग ट्यूटोरियल बना सकूँ। मुझे स्क्रिप्ट लिखने, वीडियो एडिटिंग के वर्कफ़्लो को तेज़ करने और अलग-अलग भाषाओं के दर्शकों तक पहुँचने के लिए एक व्यावहारिक योजना बताओ।",
     "Methyl, tengo una pequeña cafetería de especialidad en Madrid y quiero lanzar pedidos anticipados por WhatsApp y automatizar el recordatorio de reposición de granos de café y leche. ¿Cómo puedo organizar todo sin que se me escape nada durante las horas punta?",
     "মেথিল, আমি একটি ছোট অনলাইন বেকারি চালাই এবং ইংরেজি, হিন্দি ও বাংলা—তিন ভাষাতেই গ্রাহকদের মেসেজের দ্রুত উত্তর দিতে, অর্ডার ট্র্যাক করতে এবং একটি সাধারণ কাস্টমার সাপোর্ট স্ক্রিপ্ট তৈরি করতে চাই। তুমি কীভাবে আমাকে সাহায্য করতে পারো?",
-    "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையை நடத்துகிறேன். தமிழ், ஆங்கிலம் மற்றும் ஹிந்தி மொழி பேசும் வாடிக்கையாளர்களிடம் என் ஆர்டர்கள், வாடிக்கையாளர் சேவை மற்றும் இன்ஸ்டாகிராம் விளம்பரங்களை எளிதாகக் கையாள எப்படித் திட்டமிடுவது? எனக்கு ஒரு நடைமுறை வழிமுறை சொல்ல முடியுமா?"
+    "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையை நடத்துகிறேன். தமிழ், ஆங்கிலம் மற்றும் ஹிந்தி மொழி பேசும் வாடிக்கையாளர்களிடம் என் ஆர்டர்கள், வாடிக்கையாளர் சேவை மற்றும் இன்ஸ்டாகிராம் விளம்பரங்களை எளிதாகக் கையாள எப்படித் திட்டமிடுவது? எனக்கு ஒரு நடைமுறை வழிமுறை சொல்ல முடியுமா?",
+    "Methyl, main ek freelance UI/UX designer hoon aur mere clients India, US, aur Germany se hain. Mujhe apni portfolio website, client emails, aur design handoff notes ko teeno markets ke hisab se adapt karna hai without losing my personal tone. Tum kaise help kar sakte ho?"
   ],
-  "last_run_at": "2026-12-22 08:24:58",
+  "last_run_at": "2026-12-22 08:27:48",
   "last_cluster": "multilingual_all",
-  "last_language": "Japanese",
-  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, main ek freelance UI/UX designer hoon aur mere clients India, US, aur Germany se hain. Mujhe apni portfolio website, client emails, aur design handoff notes ko teeno markets ke hisab se adapt karna hai without losing my personal tone. Tum kaise help kar sakte ho?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 125,
+  "total_corpus_samples": 126,
   "total_clusters": 10,
-  "vocab_size": 729,
+  "vocab_size": 5409,
   "cluster_counts": {
-    "greeting_casual": 30,
+    "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 26,
@@ -85,10 +86,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 113,
+    "step": 114,
     "target_steps": 2000,
-    "progress_pct": 28.06,
-    "total_tokens_trained": 7401,
+    "progress_pct": 28.89,
+    "total_tokens_trained": 7472,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -98,11 +99,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3135,
+    "current_loss": 2.1837,
     "best_loss": 0.7944,
-    "perplexity": 10.11,
+    "perplexity": 8.88,
     "clusters_trained": {
-      "greeting_casual": 30,
+      "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 15,
       "identity_memory": 17,
@@ -114,7 +115,7 @@
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 46,
+      "hinglish": 47,
       "english": 23,
       "hindi_devanagari": 20,
       "european_latin": 12,
@@ -122,13 +123,6 @@
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 89,
-        "loss": 2.0584,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.86
-      },
       {
         "step": 90,
         "loss": 2.1384,
@@ -296,32 +290,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.06
+      },
+      {
+        "step": 114,
+        "loss": 2.1837,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 28.89
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 125,
+    "current_samples": 126,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 375,
+        "remaining_samples": 374,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2875,
+        "remaining_samples": 2874,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9875,
+        "remaining_samples": 9874,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
