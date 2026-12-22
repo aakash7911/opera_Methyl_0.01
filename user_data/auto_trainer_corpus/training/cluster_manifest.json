@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 15:59:40",
-  "total_samples": 18,
+  "updated_at": "2026-12-22 16:03:35",
+  "total_samples": 19,
   "total_clusters": 5,
-  "vocab_size": 1012,
+  "vocab_size": 1014,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,9 +84,10 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
-        "hinglish": 2
+        "hinglish": 2,
+        "hindi_devanagari": 1
       },
       "top_tokens": [
         "question",
@@ -100,10 +101,10 @@
         "ek",
         "founded",
         "helpful",
-        "hindi"
+        "methyl"
       ],
       "avg_quality": 1.0,
-      "updated_at": "2026-12-22 15:52:32"
+      "updated_at": "2026-12-22 16:03:35"
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
@@ -147,6 +148,7 @@
     "83d12262b82eb9c9fa7c8d7a",
     "8e85d3ccb093738d7d370189",
     "25aa0b0b9cdea6181be89883",
-    "28f8aba5c4c2d9ad48404af0"
+    "28f8aba5c4c2d9ad48404af0",
+    "da26ee040cf1124576aac14c"
   ]
 }
