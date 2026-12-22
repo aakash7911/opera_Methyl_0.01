@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 7,
+  "cycles_completed": 8,
   "samples_added": 65,
   "ai_generated_questions": 3,
   "consolidated_turns": 60,
@@ -13,12 +13,12 @@
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me"
   ],
-  "last_run_at": "2026-12-22 21:14:00",
+  "last_run_at": "2026-12-22 21:16:44",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-  "last_teacher": "browser_teacher",
-  "last_error": "",
+  "last_language": "Tamil",
+  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
+  "last_teacher": "consolidation_only",
+  "last_error": "Render workflow job poll timeout",
   "total_corpus_samples": 65,
   "total_clusters": 10,
   "vocab_size": 1496,
@@ -36,12 +36,12 @@
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "pure_python",
-    "step": 65,
+    "backend": "numpy",
+    "step": 192,
     "target_steps": 2000,
-    "progress_pct": 35.99,
-    "total_tokens_trained": 3993,
-    "vocab_size": 453,
+    "progress_pct": 29.84,
+    "total_tokens_trained": 13010,
+    "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -50,202 +50,204 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 0.7819,
-    "best_loss": 0.7819,
-    "perplexity": 2.19,
+    "current_loss": 2.4397,
+    "best_loss": 0.7944,
+    "perplexity": 11.47,
     "clusters_trained": {
-      "greeting_casual": 30,
-      "multilingual_all": 1,
-      "coding_web_dev": 7,
-      "identity_memory": 5,
+      "greeting_casual": 32,
+      "multilingual_all": 6,
+      "coding_web_dev": 36,
+      "identity_memory": 35,
       "image_vision_media": 4,
-      "general_dialogue": 6,
-      "phone_automation": 8,
-      "study_exam_qa": 2,
-      "detailed_code_gen": 1,
-      "web_research_task": 1
+      "general_dialogue": 54,
+      "phone_automation": 10,
+      "study_exam_qa": 5,
+      "detailed_code_gen": 4,
+      "web_research_task": 6
     },
     "languages_trained": {
-      "hinglish": 41,
-      "english": 20,
-      "hindi_devanagari": 3,
-      "european_latin": 1
+      "hinglish": 56,
+      "english": 30,
+      "hindi_devanagari": 50,
+      "european_latin": 27,
+      "cjk_japanese": 15,
+      "indic_regional": 14
     },
     "loss_history": [
       {
-        "step": 41,
-        "loss": 6.2232,
-        "cluster": "study_exam_qa",
-        "language": "english",
-        "progress_pct": 1.5
-      },
-      {
-        "step": 42,
-        "loss": 6.1995,
+        "step": 168,
+        "loss": 2.4568,
         "cluster": "general_dialogue",
-        "language": "english",
-        "progress_pct": 1.68
-      },
-      {
-        "step": 43,
-        "loss": 6.2039,
-        "cluster": "general_dialogue",
-        "language": "hinglish",
-        "progress_pct": 1.68
-      },
-      {
-        "step": 44,
-        "loss": 6.1897,
-        "cluster": "detailed_code_gen",
-        "language": "hinglish",
-        "progress_pct": 1.8
-      },
-      {
-        "step": 45,
-        "loss": 6.182,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 1.88
-      },
-      {
-        "step": 46,
-        "loss": 6.2272,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 1.64
-      },
-      {
-        "step": 47,
-        "loss": 6.2021,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 1.83
-      },
-      {
-        "step": 48,
-        "loss": 6.204,
-        "cluster": "general_dialogue",
-        "language": "hinglish",
-        "progress_pct": 1.85
-      },
-      {
-        "step": 49,
-        "loss": 6.2191,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 1.79
-      },
-      {
-        "step": 50,
-        "loss": 6.1866,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.02
-      },
-      {
-        "step": 51,
-        "loss": 6.2139,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 1.88
-      },
-      {
-        "step": 52,
-        "loss": 6.186,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.09
-      },
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
-      {
-        "step": 54,
-        "loss": 6.1845,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.16
-      },
-      {
-        "step": 55,
-        "loss": 6.2329,
-        "cluster": "greeting_casual",
-        "language": "hinglish",
-        "progress_pct": 1.89
-      },
-      {
-        "step": 56,
-        "loss": 6.2048,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.1
-      },
-      {
-        "step": 57,
-        "loss": 6.2021,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 2.15
-      },
-      {
-        "step": 58,
-        "loss": 6.1802,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.32
-      },
-      {
-        "step": 59,
-        "loss": 6.1922,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.28
-      },
-      {
-        "step": 60,
-        "loss": 6.2162,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.16
-      },
-      {
-        "step": 61,
-        "loss": 6.2083,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 2.24
-      },
-      {
-        "step": 62,
-        "loss": 6.2414,
-        "cluster": "identity_memory",
         "language": "hindi_devanagari",
-        "progress_pct": 2.07
+        "progress_pct": 28.96
       },
       {
-        "step": 63,
-        "loss": 6.2207,
+        "step": 169,
+        "loss": 2.6604,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 27.73
+      },
+      {
+        "step": 170,
+        "loss": 2.3197,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.87
+      },
+      {
+        "step": 171,
+        "loss": 2.5249,
         "cluster": "web_research_task",
         "language": "european_latin",
-        "progress_pct": 2.23
+        "progress_pct": 28.63
       },
       {
-        "step": 64,
-        "loss": 6.2625,
+        "step": 172,
+        "loss": 2.3111,
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
-        "progress_pct": 2.08
+        "progress_pct": 29.99
       },
       {
-        "step": 65,
-        "loss": 0.7819,
+        "step": 173,
+        "loss": 2.4083,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.42
+      },
+      {
+        "step": 174,
+        "loss": 2.4222,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.37
+      },
+      {
+        "step": 175,
+        "loss": 2.2612,
+        "cluster": "coding_web_dev",
+        "language": "cjk_japanese",
+        "progress_pct": 30.4
+      },
+      {
+        "step": 176,
+        "loss": 2.2976,
         "cluster": "coding_web_dev",
         "language": "hinglish",
-        "progress_pct": 35.99
+        "progress_pct": 30.2
+      },
+      {
+        "step": 177,
+        "loss": 2.5145,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.89
+      },
+      {
+        "step": 178,
+        "loss": 2.4043,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 29.61
+      },
+      {
+        "step": 179,
+        "loss": 2.4978,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.06
+      },
+      {
+        "step": 180,
+        "loss": 2.3992,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.7
+      },
+      {
+        "step": 181,
+        "loss": 2.3248,
+        "cluster": "identity_memory",
+        "language": "cjk_japanese",
+        "progress_pct": 30.2
+      },
+      {
+        "step": 182,
+        "loss": 2.3702,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 29.95
+      },
+      {
+        "step": 183,
+        "loss": 2.4045,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.77
+      },
+      {
+        "step": 184,
+        "loss": 2.604,
+        "cluster": "multilingual_all",
+        "language": "english",
+        "progress_pct": 28.57
+      },
+      {
+        "step": 185,
+        "loss": 2.4617,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.48
+      },
+      {
+        "step": 186,
+        "loss": 2.4914,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.33
+      },
+      {
+        "step": 187,
+        "loss": 2.3614,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.17
+      },
+      {
+        "step": 188,
+        "loss": 2.4462,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.67
+      },
+      {
+        "step": 189,
+        "loss": 2.379,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 30.12
+      },
+      {
+        "step": 190,
+        "loss": 2.32,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.52
+      },
+      {
+        "step": 191,
+        "loss": 2.4889,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 29.51
+      },
+      {
+        "step": 192,
+        "loss": 2.4397,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.84
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
