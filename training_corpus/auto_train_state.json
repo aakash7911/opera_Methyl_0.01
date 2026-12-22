@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 102,
-  "samples_added": 138,
-  "ai_generated_questions": 76,
+  "cycles_completed": 103,
+  "samples_added": 139,
+  "ai_generated_questions": 77,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -84,22 +84,23 @@
     "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் ஸ்டோர் நடத்தி வர்றேன். கஸ்டமர்களுக்கு இன்டர்நேஷனல் ஷிப்பிங் அனுப்ப எந்த கொரியர் அல்லது ஷிப்பிங் அக்ரிகேட்டர் சர்வீஸ் நல்லா இருக்கும்னு வெப்ல தேடிச் சொல்ல முடியுமா? முக்கியமா காஸ்ட், டிராக்கிங், கஸ்டம்ஸ் கிளியரன்ஸ் சப்போர்ட் எப்படி இருக்குன்னு பாரு.",
     "メチル、来月の北海道旅行に向けて、雪道でも安心して走れるレンタカーの選び方と、札幌周辺の冬におすすめの観光ルートを調べてくれない？",
     "मेथिल, मुझे घर पर एक छोटा सा होम-ऑफिस सेटअप बनाना है, खासकर लैपटॉप स्टैंड, एर्गोनॉमिक चेयर और डेस्क लाइट के लिए। क्या तुम ऑनलाइन रिसर्च करके बता सकते हो कि किन बातों का ध्यान रखना चाहिए, बजट के हिसाब से किस तरह के विकल्प बेहतर रहते हैं, और सामान खरीदने से पहले क्या चेक करना चाहिए?",
-    "Methyl, I'm comparing standing desks for a dual-monitor setup and want to know what specs actually matter for wobble stability, motor noise, and cable management so I don't overpay for flashy extras."
+    "Methyl, I'm comparing standing desks for a dual-monitor setup and want to know what specs actually matter for wobble stability, motor noise, and cable management so I don't overpay for flashy extras.",
+    "Methyl, estoy planeando un viaje de tres días a Oaxaca en primavera y quiero investigar dónde comer tlayudas auténticas, qué mezcalerías locales vale la pena visitar y cómo moverme entre el centro y las zonas cercanas sin gastar de más. ¿Me ayudas a armar una guía clara con esto?"
   ],
-  "last_run_at": "2026-12-22 12:08:46",
+  "last_run_at": "2026-12-22 12:16:00",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm comparing standing desks for a dual-monitor setup and want to know what specs actually matter for wobble stability, motor noise, and cable management so I don't overpay for flashy extras.",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, estoy planeando un viaje de tres días a Oaxaca en primavera y quiero investigar dónde comer tlayudas auténticas, qué mezcalerías locales vale la pena visitar y cómo moverme entre el centro y las zonas cercanas sin gastar de más. ¿Me ayudas a armar una guía clara con esto?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 151,
+  "total_corpus_samples": 152,
   "total_clusters": 10,
-  "vocab_size": 7104,
+  "vocab_size": 7176,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 16,
-    "identity_memory": 35,
+    "identity_memory": 36,
     "image_vision_media": 4,
     "general_dialogue": 40,
     "phone_automation": 9,
@@ -110,10 +111,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 138,
+    "step": 139,
     "target_steps": 2000,
-    "progress_pct": 28.78,
-    "total_tokens_trained": 9176,
+    "progress_pct": 28.39,
+    "total_tokens_trained": 9247,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -123,14 +124,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3282,
+    "current_loss": 2.3961,
     "best_loss": 0.7944,
-    "perplexity": 10.26,
+    "perplexity": 10.98,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 15,
-      "identity_memory": 25,
+      "identity_memory": 26,
       "image_vision_media": 4,
       "general_dialogue": 40,
       "phone_automation": 9,
@@ -142,18 +143,11 @@
       "hinglish": 50,
       "english": 25,
       "hindi_devanagari": 29,
-      "european_latin": 18,
+      "european_latin": 19,
       "cjk_japanese": 8,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 114,
-        "loss": 2.1837,
-        "cluster": "greeting_casual",
-        "language": "hinglish",
-        "progress_pct": 28.89
-      },
       {
         "step": 115,
         "loss": 2.3174,
@@ -321,32 +315,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 28.78
+      },
+      {
+        "step": 139,
+        "loss": 2.3961,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.39
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 151,
+    "current_samples": 152,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 349,
+        "remaining_samples": 348,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2849,
+        "remaining_samples": 2848,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9849,
+        "remaining_samples": 9848,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
