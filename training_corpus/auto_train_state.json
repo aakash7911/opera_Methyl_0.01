@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 138,
-  "samples_added": 160,
-  "ai_generated_questions": 100,
+  "cycles_completed": 139,
+  "samples_added": 161,
+  "ai_generated_questions": 101,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -106,17 +106,18 @@
     "মেথিল, আমি একটি ছোট বাংলা-ইংরেজি দ্বিভাষিক নোটস এবং টাস্ক হেল্পার স্ক্রিপ্ট বানাতে চাই, যেখানে আমার কমান্ড অনুযায়ী ডেটা `notes_tasks.json` ফাইলে সেভ হবে, ডেডলাইন বা অগ্রাধিকার ফিল্টার করা যাবে এবং পুরোনো নোট আর্কাইভ বা মুছে ফেলা যাবে। একদম শুরু থেকে শেষ পর্যন্ত চলার মতো একটি সম্পূর্ণ Python স্ক্রিপ্ট লিখে দাও, এবং সাথে কীভাবে এটি ব্যবহার করব তা সহজভাবে বুঝিয়ে বলো।",
     "मेथिल, मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवायचा आणि अभ्यासादरम्यान लक्ष कसे केंद्रित ठेवायचे याबद्दल सविस्तर मार्गदर्शन करशील का?",
     "メチル、中小企業の経理担当者向けに、複数のクラウド会計ソフトや電子帳簿保存法対応システムの料金・機能・連携性を比較調査するためのリサーチ手順と確認チェックリストをまとめてくれませんか？",
-    "Methyl, I am planning a 10-day solo backpacking trip through Himachal Pradesh and Uttarakhand in late spring and need help researching current permit rules, reliable bus or shared cab routes between hill towns, and realistic daily budget ranges. Can you organize what I should look up first and give me a solid baseline so I can plan my itinerary?"
+    "Methyl, I am planning a 10-day solo backpacking trip through Himachal Pradesh and Uttarakhand in late spring and need help researching current permit rules, reliable bus or shared cab routes between hill towns, and realistic daily budget ranges. Can you organize what I should look up first and give me a solid baseline so I can plan my itinerary?",
+    "Methyl, necesito hacer una investigación web exhaustiva para comparar tres herramientas de automatización de flujo de trabajo de código abierto (n8n, Activepieces y Windmill) enfocadas en pipelines de datos, integraciones con APIs REST y despliegue autohospedado en Docker. ¿Qué criterios debería evaluar, cómo estructuro la búsqueda y qué diferencias clave debo verificar en sus documentaciones ofic"
   ],
-  "last_run_at": "2026-12-22 16:20:06",
+  "last_run_at": "2026-12-22 16:27:35",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, I am planning a 10-day solo backpacking trip through Himachal Pradesh and Uttarakhand in late spring and need help researching current permit rules, reliable bus or shared cab routes between hill towns, and realistic daily budget ranges. Can you organize what I should look up first and give me a solid baseline so I can plan my itinerary?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito hacer una investigación web exhaustiva para comparar tres herramientas de automatización de flujo de trabajo de código abierto (n8n, Activepieces y Windmill) enfocadas en pipelines de datos, integraciones con APIs REST y despliegue autohospedado en Docker. ¿Qué criterios debería evaluar, cómo estructuro la búsqueda y qué diferencias clave debo verificar en sus documentaciones ofic",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 182,
+  "total_corpus_samples": 183,
   "total_clusters": 10,
-  "vocab_size": 8188,
+  "vocab_size": 8255,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
@@ -127,15 +128,15 @@
     "phone_automation": 9,
     "study_exam_qa": 5,
     "detailed_code_gen": 6,
-    "web_research_task": 4
+    "web_research_task": 5
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 160,
+    "step": 161,
     "target_steps": 2000,
-    "progress_pct": 29.1,
-    "total_tokens_trained": 10738,
+    "progress_pct": 28.59,
+    "total_tokens_trained": 10809,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -145,9 +146,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3916,
+    "current_loss": 2.4802,
     "best_loss": 0.7944,
-    "perplexity": 10.93,
+    "perplexity": 11.94,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
@@ -158,24 +159,17 @@
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
-      "web_research_task": 4
+      "web_research_task": 5
     },
     "languages_trained": {
       "hinglish": 52,
       "english": 28,
       "hindi_devanagari": 39,
-      "european_latin": 20,
+      "european_latin": 21,
       "cjk_japanese": 11,
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 136,
-        "loss": 2.1659,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 29.72
-      },
       {
         "step": 137,
         "loss": 2.4485,
@@ -343,32 +337,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 29.1
+      },
+      {
+        "step": 161,
+        "loss": 2.4802,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 28.59
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 182,
+    "current_samples": 183,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 318,
+        "remaining_samples": 317,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2818,
+        "remaining_samples": 2817,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9818,
+        "remaining_samples": 9817,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
