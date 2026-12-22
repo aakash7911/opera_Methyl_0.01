@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 155,
-  "samples_added": 177,
-  "ai_generated_questions": 117,
+  "cycles_completed": 157,
+  "samples_added": 178,
+  "ai_generated_questions": 118,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -123,21 +123,22 @@
     "மெத்தில், எனக்கு தமிழ் மற்றும் ஆங்கிலத்தில் புத்தக வாசிப்பு மற்றும் குறிப்புகளை நிர்வகிக்க ஒரு முழுமையான Python CLI மற்றும் SQLite செயலியை உருவாக்கித் தர முடியுமா? பல கோப்புகளாக (`FILE: path`) இயங்கக்கூடிய குறியீடாகக் கொடுங்கள்.",
     "メチル、PythonとSQLiteを使って、ポモドーロタイマーと学習セッションの記録・集計ができるCLIアプリを作りたいです。マルチファイル構成で、`FILE: パス` とコードブロックを使って、そのまま実行できる完全で詳細なコードを書いてください。",
     "Methyl, mujhe Python aur SQLite ke saath ek complete, runnable multi-file CLI Habit & Streak Tracker banana hai jisme habits add karna, daily check-in mark karna, current/best streak calculate karna, aur weekly summary dekhna ho. Poora detailed code `FILE: path` format mein do.",
-    "मेथिल, मुझे Python और SQLite के साथ एक पूरा, चलने योग्य CLI हैबिट और डेली गोल ट्रैकर ऐप बनाना है जिसमें आदतें जोड़ना, आज की आदत पूरी करना, स्ट्रीक गिनना और साप्ताहिक रिपोर्ट देखना शामिल हो। कृपया मल्टी-फ़ाइल कोड (`FILE: path` और कोड ब्लॉक के साथ) दें।"
+    "मेथिल, मुझे Python और SQLite के साथ एक पूरा, चलने योग्य CLI हैबिट और डेली गोल ट्रैकर ऐप बनाना है जिसमें आदतें जोड़ना, आज की आदत पूरी करना, स्ट्रीक गिनना और साप्ताहिक रिपोर्ट देखना शामिल हो। कृपया मल्टी-फ़ाइल कोड (`FILE: path` और कोड ब्लॉक के साथ) दें।",
+    "Methyl, necesito un código completo, detallado y ejecutable en Python usando SQLite para construir una aplicación CLI de seguimiento de tareas y hábitos diarios con fechas límite, prioridades, marcas de completado y resúmenes en consola."
   ],
-  "last_run_at": "2026-12-22 18:32:52",
+  "last_run_at": "2026-12-22 18:50:10",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे Python और SQLite के साथ एक पूरा, चलने योग्य CLI हैबिट और डेली गोल ट्रैकर ऐप बनाना है जिसमें आदतें जोड़ना, आज की आदत पूरी करना, स्ट्रीक गिनना और साप्ताहिक रिपोर्ट देखना शामिल हो। कृपया मल्टी-फ़ाइल कोड (`FILE: path` और कोड ब्लॉक के साथ) दें।",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito un código completo, detallado y ejecutable en Python usando SQLite para construir una aplicación CLI de seguimiento de tareas y hábitos diarios con fechas límite, prioridades, marcas de completado y resúmenes en consola.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 199,
+  "total_corpus_samples": 200,
   "total_clusters": 10,
-  "vocab_size": 8938,
+  "vocab_size": 8971,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 6,
-    "coding_web_dev": 33,
+    "coding_web_dev": 34,
     "identity_memory": 43,
     "image_vision_media": 8,
     "general_dialogue": 49,
@@ -149,10 +150,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 177,
+    "step": 178,
     "target_steps": 2000,
-    "progress_pct": 28.89,
-    "total_tokens_trained": 11945,
+    "progress_pct": 29.61,
+    "total_tokens_trained": 12016,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -162,13 +163,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5145,
+    "current_loss": 2.4043,
     "best_loss": 0.7944,
-    "perplexity": 12.36,
+    "perplexity": 11.07,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
-      "coding_web_dev": 32,
+      "coding_web_dev": 33,
       "identity_memory": 31,
       "image_vision_media": 4,
       "general_dialogue": 49,
@@ -181,18 +182,11 @@
       "hinglish": 54,
       "english": 29,
       "hindi_devanagari": 45,
-      "european_latin": 24,
+      "european_latin": 25,
       "cjk_japanese": 13,
       "indic_regional": 12
     },
     "loss_history": [
-      {
-        "step": 153,
-        "loss": 2.2587,
-        "cluster": "coding_web_dev",
-        "language": "cjk_japanese",
-        "progress_pct": 29.7
-      },
       {
         "step": 154,
         "loss": 2.3896,
@@ -360,33 +354,40 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.89
+      },
+      {
+        "step": 178,
+        "loss": 2.4043,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 29.61
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 199,
+    "current_samples": 200,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 301,
+        "remaining_samples": 300,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2801,
+        "remaining_samples": 2800,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9801,
-        "estimated_days_left": 54.5,
+        "remaining_samples": 9800,
+        "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
