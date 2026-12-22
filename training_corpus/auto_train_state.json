@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 107,
-  "samples_added": 142,
-  "ai_generated_questions": 80,
+  "cycles_completed": 108,
+  "samples_added": 143,
+  "ai_generated_questions": 81,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -88,24 +88,25 @@
     "Methyl, estoy planeando un viaje de tres días a Oaxaca en primavera y quiero investigar dónde comer tlayudas auténticas, qué mezcalerías locales vale la pena visitar y cómo moverme entre el centro y las zonas cercanas sin gastar de más. ¿Me ayudas a armar una guía clara con esto?",
     "মিথাইল, আমি কলকাতায় একটি ছোট কফি রোস্টারি এবং ক্যাফে খোলার পরিকল্পনা করছি। বাণিজ্যিক এসপ্রেসো মেশিন এবং রোস্টার কেনার আগে কোন বিষয়গুলো যাচাই করা উচিত, আর স্থানীয় অনুমোদন বা লাইসেন্সের জন্য কী কী নথি লাগতে পারে তা একটু খুঁজে বলতে পারবে?",
     "मेथिल, मला पुण्यात एक लहानसे 'होम बेकरी' सुरू करायचे आहे. त्यासाठी आवश्यक असलेली सरकारी नोंदणी, परवाने आणि सुरुवातीच्या खर्चाची प्राथमिक माहिती शोधून देशील का?",
-    "மெத்தில், அடுத்த வாரம் சென்னையிலிருந்து பாண்டிச்சேரிக்கு (புதுச்சேரி) ஒரு இரண்டு நாள் ரோட் ட்ரிப் போகலாம்னு இருக்கேன். ஈஸ்ட் கோஸ்ட் ரோடு (ECR) வழியாகப் போகும்போது எந்தெந்த முக்கிய இடங்களில் நிற்கலாம், பிரெஞ்சு காலனிப் பகுதி மற்றும் கஃபேக்களை சுற்றிப் பார்க்க எப்படித் திட்டமிடுவது என்று விரிவாகச் சொல்ல முடியுமா?"
+    "மெத்தில், அடுத்த வாரம் சென்னையிலிருந்து பாண்டிச்சேரிக்கு (புதுச்சேரி) ஒரு இரண்டு நாள் ரோட் ட்ரிப் போகலாம்னு இருக்கேன். ஈஸ்ட் கோஸ்ட் ரோடு (ECR) வழியாகப் போகும்போது எந்தெந்த முக்கிய இடங்களில் நிற்கலாம், பிரெஞ்சு காலனிப் பகுதி மற்றும் கஃபேக்களை சுற்றிப் பார்க்க எப்படித் திட்டமிடுவது என்று விரிவாகச் சொல்ல முடியுமா?",
+    "メチル、来月京都と大阪へ5日間の旅行を計画しています。公共交通機関のICカード（SuicaやICOCAなど）と、関西エリアのフリーパスを比較して、どちらがコストパフォーマンスに優れているか調べてまとめてもらえますか？"
   ],
-  "last_run_at": "2026-12-22 12:48:10",
+  "last_run_at": "2026-12-22 12:55:53",
   "last_cluster": "web_research_task",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், அடுத்த வாரம் சென்னையிலிருந்து பாண்டிச்சேரிக்கு (புதுச்சேரி) ஒரு இரண்டு நாள் ரோட் ட்ரிப் போகலாம்னு இருக்கேன். ஈஸ்ட் கோஸ்ட் ரோடு (ECR) வழியாகப் போகும்போது எந்தெந்த முக்கிய இடங்களில் நிற்கலாம், பிரெஞ்சு காலனிப் பகுதி மற்றும் கஃபேக்களை சுற்றிப் பார்க்க எப்படித் திட்டமிடுவது என்று விரிவாகச் சொல்ல முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月京都と大阪へ5日間の旅行を計画しています。公共交通機関のICカード（SuicaやICOCAなど）と、関西エリアのフリーパスを比較して、どちらがコストパフォーマンスに優れているか調べてまとめてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 155,
+  "total_corpus_samples": 156,
   "total_clusters": 10,
-  "vocab_size": 7470,
+  "vocab_size": 7511,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 36,
     "image_vision_media": 4,
-    "general_dialogue": 43,
+    "general_dialogue": 44,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -114,10 +115,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 142,
+    "step": 143,
     "target_steps": 2000,
-    "progress_pct": 28.48,
-    "total_tokens_trained": 9460,
+    "progress_pct": 30.36,
+    "total_tokens_trained": 9531,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -127,16 +128,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.398,
+    "current_loss": 2.0999,
     "best_loss": 0.7944,
-    "perplexity": 11.0,
+    "perplexity": 8.17,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 15,
       "identity_memory": 26,
       "image_vision_media": 4,
-      "general_dialogue": 43,
+      "general_dialogue": 44,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -147,17 +148,10 @@
       "english": 25,
       "hindi_devanagari": 31,
       "european_latin": 19,
-      "cjk_japanese": 8,
+      "cjk_japanese": 9,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 118,
-        "loss": 2.3549,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.96
-      },
       {
         "step": 119,
         "loss": 2.2395,
@@ -325,32 +319,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.48
+      },
+      {
+        "step": 143,
+        "loss": 2.0999,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.36
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 155,
+    "current_samples": 156,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 345,
+        "remaining_samples": 344,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2845,
+        "remaining_samples": 2844,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9845,
+        "remaining_samples": 9844,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
