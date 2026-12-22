@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 57,
-  "samples_added": 104,
-  "ai_generated_questions": 42,
+  "cycles_completed": 58,
+  "samples_added": 105,
+  "ai_generated_questions": 43,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -50,22 +50,23 @@
     "メチル、来週から京都と大阪を5日間で巡る旅行のスケジュールを立てたいです。移動手段や効率的な回り方、おすすめの食事までまとめて提案してもらえますか？",
     "Methyl, mujhe apne small home-bakery business ke liye ek simple Python script chahiye jo WhatsApp aur email orders ka daily summary bana sake, aur saath hi mujhe next week ke liye ek manageable baking aur delivery schedule bhi plan karna hai. Kya tum isme madad kar sakte ho?",
     "मेथिल, मैं एक छोटी होम-ट्यूशन क्लास चलाती हूँ और मुझे अपने स्टूडेंट्स की फीस, टेस्ट स्कोर और पेरेंट्स को भेजने वाले वीकली अपडेट्स को मैनेज करने के लिए एक आसान सिस्टम चाहिए। क्या तुम इसमें मदद कर सकते हो?",
-    "Methyl, I run a small handmade candle and home-fragrance shop that sells across India in English, Hindi, and Hinglish, and customers often message on WhatsApp asking about wax types, burn times, custom gift boxes, and shipping delays. How can I organize my customer replies, order tracking workflow, and simple automation without losing a personal touch?"
+    "Methyl, I run a small handmade candle and home-fragrance shop that sells across India in English, Hindi, and Hinglish, and customers often message on WhatsApp asking about wax types, burn times, custom gift boxes, and shipping delays. How can I organize my customer replies, order tracking workflow, and simple automation without losing a personal touch?",
+    "Methyl, gestiono una pequeña tienda de reparación de bicicletas y accesorios en la ciudad y quiero organizar mejor mis citas de taller, el inventario de repuestos y los recordatorios para clientes. ¿Cómo me recomiendas estructurar este sistema paso a paso?"
   ],
-  "last_run_at": "2026-12-22 07:19:19",
+  "last_run_at": "2026-12-22 07:26:32",
   "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Methyl, I run a small handmade candle and home-fragrance shop that sells across India in English, Hindi, and Hinglish, and customers often message on WhatsApp asking about wax types, burn times, custom gift boxes, and shipping delays. How can I organize my customer replies, order tracking workflow, and simple automation without losing a personal touch?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, gestiono una pequeña tienda de reparación de bicicletas y accesorios en la ciudad y quiero organizar mejor mis citas de taller, el inventario de repuestos y los recordatorios para clientes. ¿Cómo me recomiendas estructurar este sistema paso a paso?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 110,
+  "total_corpus_samples": 111,
   "total_clusters": 10,
-  "vocab_size": 4750,
+  "vocab_size": 4827,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 17,
+    "identity_memory": 18,
     "image_vision_media": 4,
     "general_dialogue": 21,
     "phone_automation": 9,
@@ -76,10 +77,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 104,
+    "step": 105,
     "target_steps": 2000,
-    "progress_pct": 28.72,
-    "total_tokens_trained": 6762,
+    "progress_pct": 29.43,
+    "total_tokens_trained": 6833,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -89,14 +90,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1601,
+    "current_loss": 2.0506,
     "best_loss": 0.7944,
-    "perplexity": 8.67,
+    "perplexity": 7.77,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 15,
-      "identity_memory": 14,
+      "identity_memory": 15,
       "image_vision_media": 4,
       "general_dialogue": 21,
       "phone_automation": 9,
@@ -108,18 +109,11 @@
       "hinglish": 46,
       "english": 23,
       "hindi_devanagari": 17,
-      "european_latin": 9,
+      "european_latin": 10,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 80,
-        "loss": 1.6731,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 30.95
-      },
       {
         "step": 81,
         "loss": 1.7074,
@@ -287,32 +281,39 @@
         "cluster": "phone_automation",
         "language": "english",
         "progress_pct": 28.72
+      },
+      {
+        "step": 105,
+        "loss": 2.0506,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.43
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 110,
+    "current_samples": 111,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 390,
+        "remaining_samples": 389,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2890,
+        "remaining_samples": 2889,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9890,
+        "remaining_samples": 9889,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
