@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 147,
-  "samples_added": 169,
-  "ai_generated_questions": 109,
+  "cycles_completed": 148,
+  "samples_added": 170,
+  "ai_generated_questions": 110,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -115,22 +115,23 @@
     "メチル、来月から東京のIT企業で働くことになったのですが、日本語と英語、それに時々ヒンディー語やヒングリッシュを交えて社内チャットやドキュメントを書くときの自然な使い分けと、業務効率化のための自動化アイデアを教えてもらえますか？",
     "Methyl, mujhe apne startup ke liye pitch deck banani hai jisme English slides hon, Hindi mein investor talking points hon, aur team ke saath Hinglish mein brainstorming notes bhi chahiye. Kya tum meri madad kar sakte ho?",
     "मेथिल, मेरी तीन महीने बाद प्रतियोगी परीक्षा है और मुझे समझ नहीं आ रहा कि सिलेबस कैसे पूरा करूँ और रिवीजन के लिए समय कैसे निकालूँ, कोई प्रैक्टिकल टाइमटेबल और रणनीति बताओ।",
-    "Methyl, I have six weeks left before my university anatomy and physiology finals, and I am struggling to retain all the pathways and structures without burning out. Can you give me a practical study plan and active recall routine that actually sticks?"
+    "Methyl, I have six weeks left before my university anatomy and physiology finals, and I am struggling to retain all the pathways and structures without burning out. Can you give me a practical study plan and active recall routine that actually sticks?",
+    "Methyl, necesito investigar el mercado de cafés de especialidad en Madrid y ver qué están haciendo mis competidores directos para abrir una cafetería el próximo año. ¿Cómo podemos estructurar la búsqueda y qué fuentes o señales concretas deberíamos revisar?"
   ],
-  "last_run_at": "2026-12-22 17:26:41",
-  "last_cluster": "study_exam_qa",
-  "last_language": "English",
-  "last_prompt": "Methyl, I have six weeks left before my university anatomy and physiology finals, and I am struggling to retain all the pathways and structures without burning out. Can you give me a practical study plan and active recall routine that actually sticks?",
+  "last_run_at": "2026-12-22 17:34:07",
+  "last_cluster": "web_research_task",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito investigar el mercado de cafés de especialidad en Madrid y ver qué están haciendo mis competidores directos para abrir una cafetería el próximo año. ¿Cómo podemos estructurar la búsqueda y qué fuentes o señales concretas deberíamos revisar?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 191,
+  "total_corpus_samples": 192,
   "total_clusters": 10,
-  "vocab_size": 8669,
+  "vocab_size": 8734,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 6,
     "coding_web_dev": 27,
-    "identity_memory": 42,
+    "identity_memory": 43,
     "image_vision_media": 8,
     "general_dialogue": 49,
     "phone_automation": 10,
@@ -141,10 +142,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 169,
+    "step": 170,
     "target_steps": 2000,
-    "progress_pct": 27.73,
-    "total_tokens_trained": 11377,
+    "progress_pct": 29.87,
+    "total_tokens_trained": 11448,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -154,14 +155,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6604,
+    "current_loss": 2.3197,
     "best_loss": 0.7944,
-    "perplexity": 14.3,
+    "perplexity": 10.17,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 26,
-      "identity_memory": 30,
+      "identity_memory": 31,
       "image_vision_media": 4,
       "general_dialogue": 49,
       "phone_automation": 10,
@@ -173,18 +174,11 @@
       "hinglish": 53,
       "english": 29,
       "hindi_devanagari": 42,
-      "european_latin": 22,
+      "european_latin": 23,
       "cjk_japanese": 12,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 145,
-        "loss": 2.475,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.1
-      },
       {
         "step": 146,
         "loss": 2.5213,
@@ -352,32 +346,39 @@
         "cluster": "study_exam_qa",
         "language": "english",
         "progress_pct": 27.73
+      },
+      {
+        "step": 170,
+        "loss": 2.3197,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.87
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 191,
+    "current_samples": 192,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 309,
+        "remaining_samples": 308,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2809,
+        "remaining_samples": 2808,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9809,
+        "remaining_samples": 9808,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
