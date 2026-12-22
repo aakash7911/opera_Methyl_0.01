@@ -1,0 +1,23 @@
+{
+  "chat_id": "daba97a6e4",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-22 15:43:51",
+  "updated_at": "2026-12-22 15:47:35",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: [\u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, Python \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd FastAPI, SQLite \u0b86\u0b95\u0bbf\u0baf\u0bb5\u0bb1\u0bcd\u0bb1\u0bc8\u0baa\u0bcd \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 Python \u0914\u0930 JSON \u092b\u093c\u093e\u0907\u0932 \u0938\u094d\u091f\u094b\u0930\u0947\u091c \u0915\u093e \u0909\u092a\u092f\u094b\u0917 \u0915\u0930\u0915\u0947 \u090f\u0915 \u092a\u0942; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09ae\u09bf \u098f\u0995\u099f\u09bf \u099b\u09cb\u099f \u0993\u09df\u09c7\u09ac\u09b9\u09c1\u0995 \u09b0\u09bf\u09b8\u09bf\u09ad\u09be\u09b0 \u098f\u09ac\u0982 \u09ac\u09cd\u09af\u09be\u0995\u0997\u09cd\u09b0\u09be\u0989\u09a8\u09cd\u09a1 \u09b0\u09bf\u099f\u09cd\u09b0\u09be; \u092e\u0947\u0925\u093f\u0932, \u092e\u0932\u093e Python \u0906\u0923\u093f SQLite \u0935\u093e\u092a\u0930\u0942\u0928 \u090f\u0915 \u092a\u0942\u0930\u094d\u0923, \u091a\u093e\u0932\u0923\u093e\u0930\u093e (runna; \u30e1\u30c1\u30eb\u3001Python\u306e\u6a19\u6e96\u30e9\u30a4\u30d6\u30e9\u30ea\u3068JSON\u30d5\u30a1\u30a4\u30eb\u4fdd\u5b58\u3092\u4f7f\u3063\u3066\u3001\u512a\u5148\u5ea6\u4ed8\u304d\u30bf\u30b9\u30af\u30ad\u30e5\u30fc\u3068\u30ea\u30c8\u30e9\u30a4\u6a5f\u80fd\u3092\u5099\u3048\u305f\u5b8c\u5168\u3067\u5b9f; Methyl, mujhe Python aur JSON state persistence ka use karke]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-22 15:47:35",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question python \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd fastapi \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf \u0b92\u0bb0\u0bc1 \u0b9a\u0bbf\u0bb1\u0bbf\u0baf \u0bae\u0bc1\u0bb4\u0bc1\u0bae\u0bc8\u0baf\u0bbe\u0b95 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0b95\u0bcd\u0b95\u0bc2\u0b9f\u0bbf\u0baf runnable \u0baa\u0ba3\u0bbf \u0bae\u0bc7\u0bb2\u0bbe\u0ba3\u0bcd\u0bae\u0bc8 task manager rest api",
+      "timestamp": "2026-12-22 15:47:35",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
