@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 59,
-  "samples_added": 106,
-  "ai_generated_questions": 44,
+  "cycles_completed": 60,
+  "samples_added": 107,
+  "ai_generated_questions": 45,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -52,24 +52,25 @@
     "मेथिल, मैं एक छोटी होम-ट्यूशन क्लास चलाती हूँ और मुझे अपने स्टूडेंट्स की फीस, टेस्ट स्कोर और पेरेंट्स को भेजने वाले वीकली अपडेट्स को मैनेज करने के लिए एक आसान सिस्टम चाहिए। क्या तुम इसमें मदद कर सकते हो?",
     "Methyl, I run a small handmade candle and home-fragrance shop that sells across India in English, Hindi, and Hinglish, and customers often message on WhatsApp asking about wax types, burn times, custom gift boxes, and shipping delays. How can I organize my customer replies, order tracking workflow, and simple automation without losing a personal touch?",
     "Methyl, gestiono una pequeña tienda de reparación de bicicletas y accesorios en la ciudad y quiero organizar mejor mis citas de taller, el inventario de repuestos y los recordatorios para clientes. ¿Cómo me recomiendas estructurar este sistema paso a paso?",
-    "Methyl, je gère un petit atelier de céramique artisanale et je veux automatiser le suivi de mes commandes personnalisées, envoyer des rappels d'acompte et générer des factures simples sans perdre l'ambiance chaleureuse de ma boutique. Par où commencer ?"
+    "Methyl, je gère un petit atelier de céramique artisanale et je veux automatiser le suivi de mes commandes personnalisées, envoyer des rappels d'acompte et générer des factures simples sans perdre l'ambiance chaleureuse de ma boutique. Par où commencer ?",
+    "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগ ও অ্যাক্সেসরিজের ব্যবসা শুরু করেছি। অনলাইন অর্ডার, কাস্টমার মেসেজ আর ডেলিভারি আপডেট সামলাতে আমার কী কী টুলস বা ওয়ার্কফ্লো ব্যবহার করা উচিত?"
   ],
-  "last_run_at": "2026-12-22 07:35:14",
+  "last_run_at": "2026-12-22 07:42:25",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Methyl, je gère un petit atelier de céramique artisanale et je veux automatiser le suivi de mes commandes personnalisées, envoyer des rappels d'acompte et générer des factures simples sans perdre l'ambiance chaleureuse de ma boutique. Par où commencer ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগ ও অ্যাক্সেসরিজের ব্যবসা শুরু করেছি। অনলাইন অর্ডার, কাস্টমার মেসেজ আর ডেলিভারি আপডেট সামলাতে আমার কী কী টুলস বা ওয়ার্কফ্লো ব্যবহার করা উচিত?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 112,
+  "total_corpus_samples": 113,
   "total_clusters": 10,
-  "vocab_size": 4898,
+  "vocab_size": 4978,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 19,
     "image_vision_media": 4,
-    "general_dialogue": 21,
+    "general_dialogue": 22,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -78,10 +79,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 106,
+    "step": 107,
     "target_steps": 2000,
-    "progress_pct": 28.83,
-    "total_tokens_trained": 6904,
+    "progress_pct": 28.62,
+    "total_tokens_trained": 6975,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -91,16 +92,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1521,
+    "current_loss": 2.1908,
     "best_loss": 0.7944,
-    "perplexity": 8.6,
+    "perplexity": 8.94,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 15,
       "identity_memory": 16,
       "image_vision_media": 4,
-      "general_dialogue": 21,
+      "general_dialogue": 22,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -109,19 +110,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 23,
-      "hindi_devanagari": 17,
+      "hindi_devanagari": 18,
       "european_latin": 11,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 82,
-        "loss": 1.6167,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.37
-      },
       {
         "step": 83,
         "loss": 2.1168,
@@ -289,32 +283,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.83
+      },
+      {
+        "step": 107,
+        "loss": 2.1908,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.62
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 112,
+    "current_samples": 113,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 388,
-        "estimated_days_left": 2.2,
+        "remaining_samples": 387,
+        "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2888,
+        "remaining_samples": 2887,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9888,
+        "remaining_samples": 9887,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
