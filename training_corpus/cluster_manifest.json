@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 18:01:16",
-  "total_samples": 195,
+  "updated_at": "2026-12-22 18:10:25",
+  "total_samples": 196,
   "total_clusters": 10,
-  "vocab_size": 8880,
+  "vocab_size": 8902,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -60,14 +60,14 @@
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 29,
+      "samples": 30,
       "languages": {
         "hinglish": 9,
         "english": 1,
         "hindi_devanagari": 12,
         "european_latin": 3,
         "cjk_japanese": 2,
-        "indic_regional": 2
+        "indic_regional": 3
       },
       "top_tokens": [
         "এবং",
@@ -84,7 +84,7 @@
         "apne"
       ],
       "avg_quality": 0.991,
-      "updated_at": "2026-12-22 18:01:16"
+      "updated_at": "2026-12-22 18:10:25"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
@@ -466,6 +466,7 @@
     "af2bf42ea3eb58748653897d",
     "88dcb508aad72f433235e2ba",
     "af3bae3ea37f94f390a22acc",
-    "186f7871b28db4122f5e7fde"
+    "186f7871b28db4122f5e7fde",
+    "c438f37dd68cbb2283841300"
   ]
 }
