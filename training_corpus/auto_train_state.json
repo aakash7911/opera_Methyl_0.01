@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 54,
-  "samples_added": 101,
-  "ai_generated_questions": 39,
+  "cycles_completed": 55,
+  "samples_added": 102,
+  "ai_generated_questions": 40,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -47,21 +47,22 @@
     "মেথিল, আমি একটি ছোট ই-কমার্স স্টোর চালাচ্ছি এবং গ্রাহকদের অর্ডার ট্র্যাকিং, রিটার্ন রিকোয়েস্ট এবং সাধারণ প্রশ্নের উত্তর দেওয়ার কাজটি অটোমেট করতে চাই। ওয়েব ও মেসেজিং চ্যানেলের জন্য কীভাবে একটি কার্যকর ওয়েব অটোমেশন ও চ্যাট ফ্লো সাজানো যায়, তার একটি বিস্তারিত গাইড দাও।",
     "मेथिल, मी पुण्यात एक लहान बेकरी चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि ग्राहकांचे फॉलो-अप सोप्या पद्धतीने सांभाळायचे आहेत. मी व्हॉट्सॲप, गुगल शीट्स आणि छोट्या वेब/ऑटोमेशन स्क्रिप्टचा वापर कसा करू शकतो, तसेच मराठी, हिंदी आणि इंग्रजी बोलणाऱ्या ग्राहकांना एकाच वेळी योग्य प्रतिसाद कसा देऊ शकतो?",
     "மெத்தில், நான் ஒரு சின்ன ரீடெய்ல் கடை நடத்துறேன்; பில்லிங், ஸ்டாக் கணக்கு, WhatsApp-ல ஆர்டர் அப்டேட் அனுப்புறது இது மூணையுமே ஆட்டோமேட் பண்ண Python வெச்சு ஒரு சின்ன டூல் செய்யணும். எந்த லைப்ரரிகள் யூஸ் பண்ணலாம், எப்படி கட்டமைக்கலாம்?",
-    "メチル、来週から京都と大阪を5日間で巡る旅行のスケジュールを立てたいです。移動手段や効率的な回り方、おすすめの食事までまとめて提案してもらえますか？"
+    "メチル、来週から京都と大阪を5日間で巡る旅行のスケジュールを立てたいです。移動手段や効率的な回り方、おすすめの食事までまとめて提案してもらえますか？",
+    "Methyl, mujhe apne small home-bakery business ke liye ek simple Python script chahiye jo WhatsApp aur email orders ka daily summary bana sake, aur saath hi mujhe next week ke liye ek manageable baking aur delivery schedule bhi plan karna hai. Kya tum isme madad kar sakte ho?"
   ],
-  "last_run_at": "2026-12-22 06:56:01",
+  "last_run_at": "2026-12-22 07:03:21",
   "last_cluster": "multilingual_all",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来週から京都と大阪を5日間で巡る旅行のスケジュールを立てたいです。移動手段や効率的な回り方、おすすめの食事までまとめて提案してもらえますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe apne small home-bakery business ke liye ek simple Python script chahiye jo WhatsApp aur email orders ka daily summary bana sake, aur saath hi mujhe next week ke liye ek manageable baking aur delivery schedule bhi plan karna hai. Kya tum isme madad kar sakte ho?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 107,
+  "total_corpus_samples": 108,
   "total_clusters": 10,
-  "vocab_size": 4589,
+  "vocab_size": 4617,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 15,
+    "coding_web_dev": 16,
     "identity_memory": 17,
     "image_vision_media": 4,
     "general_dialogue": 20,
@@ -73,10 +74,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 101,
+    "step": 102,
     "target_steps": 2000,
-    "progress_pct": 29.84,
-    "total_tokens_trained": 6549,
+    "progress_pct": 29.66,
+    "total_tokens_trained": 6620,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -86,13 +87,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9631,
+    "current_loss": 1.9977,
     "best_loss": 0.7944,
-    "perplexity": 7.12,
+    "perplexity": 7.37,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 14,
+      "coding_web_dev": 15,
       "identity_memory": 14,
       "image_vision_media": 4,
       "general_dialogue": 20,
@@ -102,7 +103,7 @@
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 45,
+      "hinglish": 46,
       "english": 22,
       "hindi_devanagari": 16,
       "european_latin": 9,
@@ -110,13 +111,6 @@
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 77,
-        "loss": 1.5341,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 31.72
-      },
       {
         "step": 78,
         "loss": 1.5044,
@@ -284,32 +278,39 @@
         "cluster": "identity_memory",
         "language": "cjk_japanese",
         "progress_pct": 29.84
+      },
+      {
+        "step": 102,
+        "loss": 1.9977,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 29.66
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 107,
+    "current_samples": 108,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 393,
+        "remaining_samples": 392,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2893,
+        "remaining_samples": 2892,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9893,
+        "remaining_samples": 9892,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
