@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 15:47:35",
-  "total_samples": 14,
-  "total_clusters": 3,
-  "vocab_size": 843,
+  "updated_at": "2026-12-22 15:48:29",
+  "total_samples": 15,
+  "total_clusters": 4,
+  "vocab_size": 862,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -81,6 +81,29 @@
       ],
       "avg_quality": 1.0,
       "updated_at": "2026-12-22 02:03:11"
+    },
+    "image_vision_media": {
+      "shard": "clusters/image_vision_media.jsonl",
+      "samples": 1,
+      "languages": {
+        "hinglish": 1
+      },
+      "top_tokens": [
+        "ai",
+        "akash",
+        "answer",
+        "asked",
+        "banao",
+        "by",
+        "city",
+        "clear",
+        "cluster",
+        "clutter",
+        "cyberpunk",
+        "ek"
+      ],
+      "avg_quality": 1.0,
+      "updated_at": "2026-12-22 15:48:29"
     }
   },
   "dedup_hashes": [
@@ -97,6 +120,7 @@
     "0e09812635a73b292db0db67",
     "b928a42a4f287379da633839",
     "5dd6de6768d91922604aac6a",
-    "6b3d57763b502ab374c6f32d"
+    "6b3d57763b502ab374c6f32d",
+    "83d12262b82eb9c9fa7c8d7a"
   ]
 }
