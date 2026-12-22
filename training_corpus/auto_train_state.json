@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 25,
-  "samples_added": 77,
-  "ai_generated_questions": 13,
+  "cycles_completed": 27,
+  "samples_added": 78,
+  "ai_generated_questions": 14,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -23,24 +23,25 @@
     "Methyl, ¿puedes investigar las tendencias clave del almacenamiento de energía en baterías a gran escala en 2026 y resumir los puntos principales?",
     "Methyl, peux-tu faire une recherche sur les principales tendances du stockage d'énergie par batteries sur les réseaux électriques en 2026 et m'en résumer les points clés ?",
     "মেথিল, ২০২৬ সালে গ্রিড-স্কেল ব্যাটারি স্টোরেজ ও রিনিউয়েবল এনার্জি স্টোরেজের প্রধান প্রবণতাগুলো নিয়ে একটু গবেষণা করে মূল বিষয়গুলো গুছিয়ে বলো তো?",
-    "मेथिल, २०२६ मध्ये सोलर पॅनेल कार्यक्षमता आणि टँडम पेरोव्हाइट तंत्रज्ञानामध्ये काय प्रगती झाली आहे, याबद्दल तुम्ही थोडक्यात संशोधन करून सांगू शकाल का?"
+    "मेथिल, २०२६ मध्ये सोलर पॅनेल कार्यक्षमता आणि टँडम पेरोव्हाइट तंत्रज्ञानामध्ये काय प्रगती झाली आहे, याबद्दल तुम्ही थोडक्यात संशोधन करून सांगू शकाल का?",
+    "メチル、2026年における企業の耐量子暗号（PQC）への移行動向と、クラウド・セキュリティ基盤で進んでいる具体的な変化について調査してまとめてもらえますか？"
   ],
-  "last_run_at": "2026-12-22 22:49:03",
+  "last_run_at": "2026-12-22 23:02:30",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, २०२६ मध्ये सोलर पॅनेल कार्यक्षमता आणि टँडम पेरोव्हाइट तंत्रज्ञानामध्ये काय प्रगती झाली आहे, याबद्दल तुम्ही थोडक्यात संशोधन करून सांगू शकाल का?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、2026年における企業の耐量子暗号（PQC）への移行動向と、クラウド・セキュリティ基盤で進んでいる具体的な変化について調査してまとめてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 84,
+  "total_corpus_samples": 85,
   "total_clusters": 10,
-  "vocab_size": 2602,
+  "vocab_size": 2695,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 8,
     "identity_memory": 16,
     "image_vision_media": 4,
-    "general_dialogue": 11,
+    "general_dialogue": 12,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -49,11 +50,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 77,
+    "step": 78,
     "target_steps": 2000,
-    "progress_pct": 30.39,
-    "total_tokens_trained": 4845,
-    "vocab_size": 501,
+    "progress_pct": 32.51,
+    "total_tokens_trained": 4916,
+    "vocab_size": 505,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -62,16 +63,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7477,
+    "current_loss": 1.4117,
     "best_loss": 0.7819,
-    "perplexity": 5.74,
+    "perplexity": 4.1,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 10,
       "image_vision_media": 4,
-      "general_dialogue": 11,
+      "general_dialogue": 12,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
@@ -82,16 +83,9 @@
       "english": 21,
       "hindi_devanagari": 10,
       "european_latin": 4,
-      "cjk_japanese": 1
+      "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -259,32 +253,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.39
+      },
+      {
+        "step": 78,
+        "loss": 1.4117,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 32.51
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 85,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
+        "remaining_samples": 415,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
+        "remaining_samples": 2915,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
+        "remaining_samples": 9915,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
