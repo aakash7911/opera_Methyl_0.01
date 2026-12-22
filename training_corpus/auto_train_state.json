@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 42,
-  "samples_added": 89,
-  "ai_generated_questions": 27,
+  "cycles_completed": 43,
+  "samples_added": 90,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -35,24 +35,25 @@
     "मेथिल, मुझे अपने नए AI बैकएंड और REST API प्रोजेक्ट के लिए Python में FastAPI और Flask के बीच चुनना है। दोनों के बीच मुख्य अंतर और सही चुनाव के बारे में विस्तार से बताओ।",
     "Methyl, necesito organizar mis recordatorios diarios de tareas, revisar correos importantes y automatizar un respaldo semanal de mis notas de código en Python. ¿Cómo me recomiendas estructurar este flujo?",
     "Methyl, j'ai besoin d'organiser mes réunions hebdomadaires, de résumer mes notes de projet et d'automatiser certains suivis par e-mail. Comment pouvons-nous structurer cela efficacement ?",
-    "মেথিল, আমি আমার প্রতিদিনের কাজের রুটিন, মিটিং এবং জরুরি ইমেইলের রিমাইন্ডারগুলো সহজে ম্যানেজ করতে চাই—একই সাথে কিছু পাইথন স্ক্রিপ্ট দিয়ে ওয়েব থেকে ডেটা কালেক্ট করার কাজও শুরু করব। কোন টুল বা ওয়ার্কফ্লো দিয়ে শুরু করলে সবচেয়ে ভালো হবে?"
+    "মেথিল, আমি আমার প্রতিদিনের কাজের রুটিন, মিটিং এবং জরুরি ইমেইলের রিমাইন্ডারগুলো সহজে ম্যানেজ করতে চাই—একই সাথে কিছু পাইথন স্ক্রিপ্ট দিয়ে ওয়েব থেকে ডেটা কালেক্ট করার কাজও শুরু করব। কোন টুল বা ওয়ার্কফ্লো দিয়ে শুরু করলে সবচেয়ে ভালো হবে?",
+    "मेथिल, मला माझ्या दैनंदिन कामाचे वेळापत्रक, महत्त्वाचे ईमेल आणि फोनवरील रिमाइंडर्स एकत्र व्यवस्थित ठेवण्यासाठी एक सोपी आणि परिणामकारक पद्धत सांगशील का?"
   ],
-  "last_run_at": "2026-12-22 05:27:15",
+  "last_run_at": "2026-12-22 05:34:22",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি আমার প্রতিদিনের কাজের রুটিন, মিটিং এবং জরুরি ইমেইলের রিমাইন্ডারগুলো সহজে ম্যানেজ করতে চাই—একই সাথে কিছু পাইথন স্ক্রিপ্ট দিয়ে ওয়েব থেকে ডেটা কালেক্ট করার কাজও শুরু করব। কোন টুল বা ওয়ার্কফ্লো দিয়ে শুরু করলে সবচেয়ে ভালো হবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला माझ्या दैनंदिन कामाचे वेळापत्रक, महत्त्वाचे ईमेल आणि फोनवरील रिमाइंडर्स एकत्र व्यवस्थित ठेवण्यासाठी एक सोपी आणि परिणामकारक पद्धत सांगशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 95,
+  "total_corpus_samples": 96,
   "total_clusters": 10,
-  "vocab_size": 3695,
+  "vocab_size": 3797,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 12,
     "identity_memory": 15,
     "image_vision_media": 4,
-    "general_dialogue": 16,
+    "general_dialogue": 17,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -61,10 +62,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 89,
+    "step": 90,
     "target_steps": 2000,
-    "progress_pct": 28.86,
-    "total_tokens_trained": 5697,
+    "progress_pct": 28.4,
+    "total_tokens_trained": 5768,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -74,16 +75,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0584,
+    "current_loss": 2.1384,
     "best_loss": 0.7944,
-    "perplexity": 7.83,
+    "perplexity": 8.49,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 11,
       "identity_memory": 12,
       "image_vision_media": 4,
-      "general_dialogue": 16,
+      "general_dialogue": 17,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -92,19 +93,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 21,
-      "hindi_devanagari": 12,
+      "hindi_devanagari": 13,
       "european_latin": 7,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 65,
-        "loss": 0.7944,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 35.91
-      },
       {
         "step": 66,
         "loss": 1.0003,
@@ -272,32 +266,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.86
+      },
+      {
+        "step": 90,
+        "loss": 2.1384,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.4
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 95,
+    "current_samples": 96,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 405,
+        "remaining_samples": 404,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2905,
+        "remaining_samples": 2904,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9905,
+        "remaining_samples": 9904,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
