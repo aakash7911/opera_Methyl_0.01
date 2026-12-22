@@ -1,0 +1,45 @@
+{
+  "chat_id": "61891619ec",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-22 16:02:47",
+  "updated_at": "2026-12-22 16:03:35",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'study_exam_qa'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [ek neon purple cyberpunk city ki photo banao; \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u0924\u093e\u0913 \u0915\u093f \u0906\u0930\u094d\u091f\u093f\u092b\u093f\u0936\u093f\u092f\u0932 \u0907\u0902\u091f\u0947\u0932\u093f\u091c\u0947\u0902\u0938 \u0915\u0948\u0938\u0947 \u0938\u0940\u0916\u0924\u093e \u0939\u0948 \u0914\u0930 \u0928\u094d; Translate 'Knowledge grows when you practice every day' into]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-22 16:03:35",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Ye rahi aapki photo (methyl_photo.jpg)! Aap is par '\ud83c\udfa8 Studio' click karke filters/text edit bhi kar sakte hain.",
+      "timestamp": "2026-12-22 16:03:35",
+      "files": [],
+      "attachments": [
+        {
+          "name": "methyl_photo.jpg",
+          "kind": "image",
+          "mime": "image/jpeg",
+          "size": 57207,
+          "summary": "methyl_photo.jpg | 768x724 (landscape) | JPEG/RGB | 56KB | tone: dark | colors: #170d45, #3d4599, #0a081f, #282075",
+          "source": "ai_generated",
+          "uploaded_at": "2026-12-22 16:03:35"
+        }
+      ]
+    }
+  ],
+  "file_summaries": {},
+  "attachments": [
+    {
+      "name": "methyl_photo.jpg",
+      "kind": "image",
+      "mime": "image/jpeg",
+      "size": 57207,
+      "summary": "methyl_photo.jpg | 768x724 (landscape) | JPEG/RGB | 56KB | tone: dark | colors: #170d45, #3d4599, #0a081f, #282075",
+      "extracted_text": "",
+      "source": "ai_generated",
+      "uploaded_at": "2026-12-22 16:03:35"
+    }
+  ]
+}
