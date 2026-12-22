@@ -1,0 +1,23 @@
+{
+  "chat_id": "21fb241367",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=deta",
+  "created_at": "2026-12-22 01:54:31",
+  "updated_at": "2026-12-22 01:57:26",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=detailed_code_gen). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide complete, thorough, well-structured runnable code (use FILE: path + code blocks for multi-file projects) with clear explanation. No ** markdown clutter. User asked: Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
+      "timestamp": "2026-12-22 01:57:26",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question python \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd fastapi \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf \u0b92\u0bb0\u0bc1 \u0b9a\u0bbf\u0bb1\u0bbf\u0baf \u0bae\u0bc1\u0bb4\u0bc1\u0bae\u0bc8\u0baf\u0bbe\u0b95 \u0b87\u0baf\u0b99\u0bcd\u0b95\u0b95\u0bcd\u0b95\u0bc2\u0b9f\u0bbf\u0baf runnable \u0baa\u0ba3\u0bbf \u0bae\u0bc7\u0bb2\u0bbe\u0ba3\u0bcd\u0bae\u0bc8 task manager rest api",
+      "timestamp": "2026-12-22 01:57:26",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
