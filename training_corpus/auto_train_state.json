@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 151,
-  "samples_added": 173,
-  "ai_generated_questions": 113,
+  "cycles_completed": 152,
+  "samples_added": 174,
+  "ai_generated_questions": 114,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -119,21 +119,22 @@
     "Methyl, necesito investigar el mercado de cafés de especialidad en Madrid y ver qué están haciendo mis competidores directos para abrir una cafetería el próximo año. ¿Cómo podemos estructurar la búsqueda y qué fuentes o señales concretas deberíamos revisar?",
     "Methyl, je veux comparer les réglementations européennes sur la réutilisation des eaux usées traitées pour l'irrigation agricole, notamment en France et en Espagne. Comment structurer une recherche web fiable et quelles sources cibler en priorité ?",
     "মেথিল, আমি একটি ছোট পার্সোনাল এক্সপেন্স ও বাজেট ট্র্যাকার CLI অ্যাপ্লিকেশন তৈরি করতে চাই যা SQLite ডাটাবেসে আয় ও ব্যয় সংরক্ষণ করবে, ক্যাটাগরি অনুযায়ী হিসাব দেখাবে এবং মাসিক বাজেট সীমা অতিক্রম করলে সতর্কবার্তা দেবে। অনুগ্রহ করে আমাকে সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল কোড দাও যেখানে প্রতিটি ফাইলের জন্য `FILE: path` এবং কোড ব্লক থাকবে, সাথে কীভাবে সেটআপ ও রান করতে হবে ত",
-    "मेथिल, मला एका छोट्या मराठी किराणा दुकानासाठी Python आणि SQLite वापरून पूर्ण, चालवता येण्याजोगा इन्व्हेंटरी आणि बिलिंग CLI ॲप हवा आहे. त्यामध्ये स्टॉक जोडणे, कमी स्टॉकची चेतावणी, बिल तयार करणे आणि JSON मध्ये बॅकअप घेण्याची सोय असावी. कृपया अनेक फायलींमध्ये (`FILE: path`) तपशीलवार आणि पूर्ण कोड दे."
+    "मेथिल, मला एका छोट्या मराठी किराणा दुकानासाठी Python आणि SQLite वापरून पूर्ण, चालवता येण्याजोगा इन्व्हेंटरी आणि बिलिंग CLI ॲप हवा आहे. त्यामध्ये स्टॉक जोडणे, कमी स्टॉकची चेतावणी, बिल तयार करणे आणि JSON मध्ये बॅकअप घेण्याची सोय असावी. कृपया अनेक फायलींमध्ये (`FILE: path`) तपशीलवार आणि पूर्ण कोड दे.",
+    "மெத்தில், எனக்கு தமிழ் மற்றும் ஆங்கிலத்தில் புத்தக வாசிப்பு மற்றும் குறிப்புகளை நிர்வகிக்க ஒரு முழுமையான Python CLI மற்றும் SQLite செயலியை உருவாக்கித் தர முடியுமா? பல கோப்புகளாக (`FILE: path`) இயங்கக்கூடிய குறியீடாகக் கொடுங்கள்."
   ],
-  "last_run_at": "2026-12-22 18:01:16",
+  "last_run_at": "2026-12-22 18:10:25",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला एका छोट्या मराठी किराणा दुकानासाठी Python आणि SQLite वापरून पूर्ण, चालवता येण्याजोगा इन्व्हेंटरी आणि बिलिंग CLI ॲप हवा आहे. त्यामध्ये स्टॉक जोडणे, कमी स्टॉकची चेतावणी, बिल तयार करणे आणि JSON मध्ये बॅकअप घेण्याची सोय असावी. कृपया अनेक फायलींमध्ये (`FILE: path`) तपशीलवार आणि पूर्ण कोड दे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், எனக்கு தமிழ் மற்றும் ஆங்கிலத்தில் புத்தக வாசிப்பு மற்றும் குறிப்புகளை நிர்வகிக்க ஒரு முழுமையான Python CLI மற்றும் SQLite செயலியை உருவாக்கித் தர முடியுமா? பல கோப்புகளாக (`FILE: path`) இயங்கக்கூடிய குறியீடாகக் கொடுங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 195,
+  "total_corpus_samples": 196,
   "total_clusters": 10,
-  "vocab_size": 8880,
+  "vocab_size": 8902,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 6,
-    "coding_web_dev": 29,
+    "coding_web_dev": 30,
     "identity_memory": 43,
     "image_vision_media": 8,
     "general_dialogue": 49,
@@ -145,10 +146,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 173,
+    "step": 174,
     "target_steps": 2000,
-    "progress_pct": 29.42,
-    "total_tokens_trained": 11661,
+    "progress_pct": 29.37,
+    "total_tokens_trained": 11732,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -158,13 +159,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4083,
+    "current_loss": 2.4222,
     "best_loss": 0.7944,
-    "perplexity": 11.12,
+    "perplexity": 11.27,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
-      "coding_web_dev": 28,
+      "coding_web_dev": 29,
       "identity_memory": 31,
       "image_vision_media": 4,
       "general_dialogue": 49,
@@ -179,16 +180,9 @@
       "hindi_devanagari": 44,
       "european_latin": 24,
       "cjk_japanese": 12,
-      "indic_regional": 11
+      "indic_regional": 12
     },
     "loss_history": [
-      {
-        "step": 149,
-        "loss": 2.4617,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 28.31
-      },
       {
         "step": 150,
         "loss": 2.525,
@@ -356,32 +350,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.42
+      },
+      {
+        "step": 174,
+        "loss": 2.4222,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 195,
+    "current_samples": 196,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 305,
+        "remaining_samples": 304,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2805,
+        "remaining_samples": 2804,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9805,
+        "remaining_samples": 9804,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
