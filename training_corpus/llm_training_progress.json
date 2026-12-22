@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 74,
+  "step": 75,
   "target_steps": 2000,
-  "progress_pct": 31.82,
-  "total_tokens_trained": 4632,
-  "vocab_size": 489,
+  "progress_pct": 29.93,
+  "total_tokens_trained": 4703,
+  "vocab_size": 493,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,14 +14,14 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.5022,
+  "current_loss": 1.8116,
   "best_loss": 0.7944,
-  "perplexity": 4.49,
+  "perplexity": 6.12,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 7,
-    "identity_memory": 6,
+    "identity_memory": 7,
     "image_vision_media": 4,
     "general_dialogue": 12,
     "phone_automation": 8,
@@ -32,18 +32,11 @@
   "languages_trained": {
     "hinglish": 41,
     "english": 21,
-    "hindi_devanagari": 7,
+    "hindi_devanagari": 8,
     "european_latin": 4,
     "cjk_japanese": 1
   },
   "loss_history": [
-    {
-      "step": 50,
-      "loss": 6.1866,
-      "cluster": "greeting_casual",
-      "language": "english",
-      "progress_pct": 2.02
-    },
     {
       "step": 51,
       "loss": 6.2139,
@@ -211,6 +204,13 @@
       "cluster": "identity_memory",
       "language": "european_latin",
       "progress_pct": 31.82
+    },
+    {
+      "step": 75,
+      "loss": 1.8116,
+      "cluster": "identity_memory",
+      "language": "hindi_devanagari",
+      "progress_pct": 29.93
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -227,7 +227,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 489,
+    "vocab_size": 493,
     "merges": [
       [
         110,
@@ -1348,6 +1348,26 @@
         486,
         121,
         488
+      ],
+      [
+        457,
+        438,
+        489
+      ],
+      [
+        184,
+        460,
+        490
+      ],
+      [
+        437,
+        172,
+        491
+      ],
+      [
+        437,
+        193,
+        492
       ]
     ]
   }
