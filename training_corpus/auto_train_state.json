@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 164,
-  "samples_added": 183,
-  "ai_generated_questions": 123,
+  "cycles_completed": 165,
+  "samples_added": 184,
+  "ai_generated_questions": 124,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -129,20 +129,21 @@
     "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி தினசரி செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்கக்கூடிய முழுமையான, இயக்கக்கூடிய CLI செயலி (multi-file) உருவாக்க முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பட்டியலிடல், பட்ஜெட் வரம்பு அமைத்தல் மற்றும் CSV ஏற்றுமதி ஆகிய வசதிகள் இருக்க வேண்டும்.",
     "メチル、PythonとSQLiteを使って、毎日の習慣トラッカーと達成率レポートを出力できる完全で実行可能なCLIアプリを作りたいです。複数ファイル構成（`FILE: パス` とコードブロック）で、データベース初期化、習慣の追加、毎日の完了記録、ストリーク計算、集計レポート表示まで実装してください。",
     "Methyl, mujhe FastAPI aur Pydantic ke saath ek complete, runnable bookmark aur reading-list REST API bana kar do jisme tags, read/unread status filter, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks use karna.",
-    "मेथिल, मुझे एक ऐसा Python स्क्रिप्ट लिखकर दो जो किसी फ़ोल्डर में मौजूद PDF और इमेज फ़ाइलों को पढ़कर उनकी तारीख के हिसाब से अलग-अलग फ़ोल्डरों में व्यवस्थित कर दे, और साथ ही एक लॉग फ़ाइल भी बनाए।"
+    "मेथिल, मुझे एक ऐसा Python स्क्रिप्ट लिखकर दो जो किसी फ़ोल्डर में मौजूद PDF और इमेज फ़ाइलों को पढ़कर उनकी तारीख के हिसाब से अलग-अलग फ़ोल्डरों में व्यवस्थित कर दे, और साथ ही एक लॉग फ़ाइल भी बनाए।",
+    "Methyl, I want to build a bilingual English-Hindi customer support bot for a small online store that answers order status, return policy, and shipping questions, and falls back smoothly to a human agent when needed. How should I structure the conversation flow, prompts, and fallback logic?"
   ],
-  "last_run_at": "2026-12-22 19:44:23",
+  "last_run_at": "2026-12-22 19:53:30",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे एक ऐसा Python स्क्रिप्ट लिखकर दो जो किसी फ़ोल्डर में मौजूद PDF और इमेज फ़ाइलों को पढ़कर उनकी तारीख के हिसाब से अलग-अलग फ़ोल्डरों में व्यवस्थित कर दे, और साथ ही एक लॉग फ़ाइल भी बनाए।",
+  "last_language": "English",
+  "last_prompt": "Methyl, I want to build a bilingual English-Hindi customer support bot for a small online store that answers order status, return policy, and shipping questions, and falls back smoothly to a human agent when needed. How should I structure the conversation flow, prompts, and fallback logic?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 205,
+  "total_corpus_samples": 206,
   "total_clusters": 10,
-  "vocab_size": 9081,
+  "vocab_size": 9127,
   "cluster_counts": {
     "greeting_casual": 32,
-    "multilingual_all": 6,
+    "multilingual_all": 7,
     "coding_web_dev": 37,
     "identity_memory": 44,
     "image_vision_media": 8,
@@ -155,10 +156,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 183,
+    "step": 184,
     "target_steps": 2000,
-    "progress_pct": 29.77,
-    "total_tokens_trained": 12371,
+    "progress_pct": 28.57,
+    "total_tokens_trained": 12442,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -168,12 +169,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4045,
+    "current_loss": 2.604,
     "best_loss": 0.7944,
-    "perplexity": 11.07,
+    "perplexity": 13.52,
     "clusters_trained": {
       "greeting_casual": 32,
-      "multilingual_all": 5,
+      "multilingual_all": 6,
       "coding_web_dev": 36,
       "identity_memory": 32,
       "image_vision_media": 4,
@@ -185,20 +186,13 @@
     },
     "languages_trained": {
       "hinglish": 55,
-      "english": 29,
+      "english": 30,
       "hindi_devanagari": 47,
       "european_latin": 25,
       "cjk_japanese": 14,
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 159,
-        "loss": 2.2696,
-        "cluster": "identity_memory",
-        "language": "cjk_japanese",
-        "progress_pct": 29.83
-      },
       {
         "step": 160,
         "loss": 2.3916,
@@ -366,32 +360,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.77
+      },
+      {
+        "step": 184,
+        "loss": 2.604,
+        "cluster": "multilingual_all",
+        "language": "english",
+        "progress_pct": 28.57
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 205,
+    "current_samples": 206,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 295,
+        "remaining_samples": 294,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2795,
+        "remaining_samples": 2794,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9795,
+        "remaining_samples": 9794,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
