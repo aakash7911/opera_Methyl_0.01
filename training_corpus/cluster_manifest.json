@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 16:20:06",
-  "total_samples": 182,
+  "updated_at": "2026-12-22 16:27:34",
+  "total_samples": 183,
   "total_clusters": 10,
-  "vocab_size": 8188,
+  "vocab_size": 8255,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -245,29 +245,29 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 4,
+      "samples": 5,
       "languages": {
-        "european_latin": 1,
+        "european_latin": 2,
         "indic_regional": 1,
         "hinglish": 1,
         "english": 1
       },
       "top_tokens": [
-        "aur",
-        "research",
-        "web",
         "de",
-        "ek",
-        "js",
+        "web",
+        "aur",
         "methyl",
+        "research",
+        "cómo",
+        "ek",
+        "en",
+        "investigación",
+        "js",
         "mujhe",
-        "000",
-        "3",
-        "accurate",
-        "antes"
+        "000"
       ],
-      "avg_quality": 0.973,
-      "updated_at": "2026-12-22 13:22:55"
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-22 16:27:34"
     }
   },
   "dedup_hashes": [
@@ -452,6 +452,7 @@
     "6bf2039dff3eff5742bcf63a",
     "3eda09ec33957dc56c399400",
     "17ba2fd785d1f6e0d62fc4b6",
-    "40ce69b5a833388c64d3ff89"
+    "40ce69b5a833388c64d3ff89",
+    "34b440f3145fc23f9687b15b"
   ]
 }
