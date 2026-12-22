@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 110,
-  "samples_added": 145,
-  "ai_generated_questions": 83,
+  "cycles_completed": 111,
+  "samples_added": 146,
+  "ai_generated_questions": 84,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -91,17 +91,18 @@
     "மெத்தில், அடுத்த வாரம் சென்னையிலிருந்து பாண்டிச்சேரிக்கு (புதுச்சேரி) ஒரு இரண்டு நாள் ரோட் ட்ரிப் போகலாம்னு இருக்கேன். ஈஸ்ட் கோஸ்ட் ரோடு (ECR) வழியாகப் போகும்போது எந்தெந்த முக்கிய இடங்களில் நிற்கலாம், பிரெஞ்சு காலனிப் பகுதி மற்றும் கஃபேக்களை சுற்றிப் பார்க்க எப்படித் திட்டமிடுவது என்று விரிவாகச் சொல்ல முடியுமா?",
     "メチル、来月京都と大阪へ5日間の旅行を計画しています。公共交通機関のICカード（SuicaやICOCAなど）と、関西エリアのフリーパスを比較して、どちらがコストパフォーマンスに優れているか調べてまとめてもらえますか？",
     "Methyl, mujhe apne home studio ke liye ek achha budget condenser microphone aur audio interface combo research karke suggest kar do. Main vocal recording aur podcasting dono karunga, aur mera room acoustically treated nahi hai.",
-    "मेथिल, मुझे भारत में अपने छोटे ई-कॉमर्स स्टोर के लिए एक भरोसेमंद शिपिंग एग्रीगेटर चुनने में मदद करो। मुझे 'हाइपरलोकल डिलीवरी' और 'पैन-इंडिया कूरियर' दोनों के लिए विकल्पों पर शोध करके बताओ कि किन बातों का ध्यान रखना चाहिए, और एक तुलनात्मक योजना बनाओ।"
+    "मेथिल, मुझे भारत में अपने छोटे ई-कॉमर्स स्टोर के लिए एक भरोसेमंद शिपिंग एग्रीगेटर चुनने में मदद करो। मुझे 'हाइपरलोकल डिलीवरी' और 'पैन-इंडिया कूरियर' दोनों के लिए विकल्पों पर शोध करके बताओ कि किन बातों का ध्यान रखना चाहिए, और एक तुलनात्मक योजना बनाओ।",
+    "Methyl, I am building a small static documentation site and need a reliable client-side search library that works without a backend server and handles around 3,000 pages smoothly. Can you research and compare top options like Lunr.js, FlexSearch, and Fuse.js, including index size, query speed, and fuzzy search trade-offs?"
   ],
-  "last_run_at": "2026-12-22 13:13:53",
+  "last_run_at": "2026-12-22 13:22:56",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे भारत में अपने छोटे ई-कॉमर्स स्टोर के लिए एक भरोसेमंद शिपिंग एग्रीगेटर चुनने में मदद करो। मुझे 'हाइपरलोकल डिलीवरी' और 'पैन-इंडिया कूरियर' दोनों के लिए विकल्पों पर शोध करके बताओ कि किन बातों का ध्यान रखना चाहिए, और एक तुलनात्मक योजना बनाओ।",
+  "last_language": "English",
+  "last_prompt": "Methyl, I am building a small static documentation site and need a reliable client-side search library that works without a backend server and handles around 3,000 pages smoothly. Can you research and compare top options like Lunr.js, FlexSearch, and Fuse.js, including index size, query speed, and fuzzy search trade-offs?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 158,
+  "total_corpus_samples": 159,
   "total_clusters": 10,
-  "vocab_size": 7605,
+  "vocab_size": 7669,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
@@ -112,15 +113,15 @@
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
-    "web_research_task": 3
+    "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 145,
+    "step": 146,
     "target_steps": 2000,
-    "progress_pct": 28.1,
-    "total_tokens_trained": 9673,
+    "progress_pct": 27.84,
+    "total_tokens_trained": 9744,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -130,9 +131,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.475,
+    "current_loss": 2.5213,
     "best_loss": 0.7944,
-    "perplexity": 11.88,
+    "perplexity": 12.44,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
@@ -143,24 +144,17 @@
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
-      "web_research_task": 3
+      "web_research_task": 4
     },
     "languages_trained": {
       "hinglish": 51,
-      "english": 25,
+      "english": 26,
       "hindi_devanagari": 32,
       "european_latin": 19,
       "cjk_japanese": 9,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 121,
-        "loss": 2.3165,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.3
-      },
       {
         "step": 122,
         "loss": 2.2276,
@@ -328,32 +322,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.1
+      },
+      {
+        "step": 146,
+        "loss": 2.5213,
+        "cluster": "web_research_task",
+        "language": "english",
+        "progress_pct": 27.84
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 158,
+    "current_samples": 159,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 342,
+        "remaining_samples": 341,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2842,
+        "remaining_samples": 2841,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9842,
+        "remaining_samples": 9841,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
