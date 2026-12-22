@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 94,
-  "samples_added": 131,
-  "ai_generated_questions": 69,
+  "cycles_completed": 95,
+  "samples_added": 132,
+  "ai_generated_questions": 70,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -77,22 +77,23 @@
     "Methyl, agle mahine mera computer networks ka exam hai, TCP aur UDP ke beech ke main differences aur exam mein aane wale common sawal aasaan bhasha mein samjha sakte ho?",
     "मेथिल, मैंने हाल ही में एक ऑनलाइन शॉपिंग ऐप से इलेक्ट्रॉनिक गैजेट मंगाया था, लेकिन डिलीवरी के बाद बॉक्स खुला मिला और अंदर सामान खराब निकला। क्या आप भारत के ताज़ा ई-कॉमर्स नियमों और रिटर्न/रिफंड प्रक्रिया पर रिसर्च करके मुझे बता सकते हैं कि मुझे अपना पैसा वापस पाने के लिए क्या कदम उठाने चाहिए?",
     "Methyl, I'm comparing electric standing desks for a home office setup and want to know what specs and features actually matter so I don't overspend on gimmicks. Can you break down how to evaluate them and what to watch out for?",
-    "Methyl, estoy investigando opciones de alojamiento en la nube para un proyecto web de tamaño mediano con tráfico variable y base de datos relacional. ¿Qué aspectos clave debo comparar entre proveedores y cómo puedo estructurar mi investigación en la web para no pasar por alto costos ocultos?"
+    "Methyl, estoy investigando opciones de alojamiento en la nube para un proyecto web de tamaño mediano con tráfico variable y base de datos relacional. ¿Qué aspectos clave debo comparar entre proveedores y cómo puedo estructurar mi investigación en la web para no pasar por alto costos ocultos?",
+    "Methyl, je prépare un voyage de deux semaines au Japon le mois prochain et j'aimerais savoir comment organiser mes déplacements entre Tokyo, Kyoto et Osaka, ainsi que les points à vérifier pour le JR Pass. Peux-tu me faire un résumé clair et pratique ?"
   ],
-  "last_run_at": "2026-12-22 11:06:22",
+  "last_run_at": "2026-12-22 11:13:33",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, estoy investigando opciones de alojamiento en la nube para un proyecto web de tamaño mediano con tráfico variable y base de datos relacional. ¿Qué aspectos clave debo comparar entre proveedores y cómo puedo estructurar mi investigación en la web para no pasar por alto costos ocultos?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je prépare un voyage de deux semaines au Japon le mois prochain et j'aimerais savoir comment organiser mes déplacements entre Tokyo, Kyoto et Osaka, ainsi que les points à vérifier pour le JR Pass. Peux-tu me faire un résumé clair et pratique ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 144,
+  "total_corpus_samples": 145,
   "total_clusters": 10,
-  "vocab_size": 6635,
+  "vocab_size": 6690,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 16,
-    "identity_memory": 33,
+    "identity_memory": 34,
     "image_vision_media": 4,
     "general_dialogue": 35,
     "phone_automation": 9,
@@ -103,10 +104,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 131,
+    "step": 132,
     "target_steps": 2000,
-    "progress_pct": 29.55,
-    "total_tokens_trained": 8679,
+    "progress_pct": 28.71,
+    "total_tokens_trained": 8750,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -116,14 +117,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1664,
+    "current_loss": 2.3083,
     "best_loss": 0.7944,
-    "perplexity": 8.73,
+    "perplexity": 10.06,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 15,
-      "identity_memory": 23,
+      "identity_memory": 24,
       "image_vision_media": 4,
       "general_dialogue": 35,
       "phone_automation": 9,
@@ -135,18 +136,11 @@
       "hinglish": 50,
       "english": 24,
       "hindi_devanagari": 26,
-      "european_latin": 17,
+      "european_latin": 18,
       "cjk_japanese": 7,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 107,
-        "loss": 2.1908,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.62
-      },
       {
         "step": 108,
         "loss": 2.3314,
@@ -314,32 +308,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.55
+      },
+      {
+        "step": 132,
+        "loss": 2.3083,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 144,
+    "current_samples": 145,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 356,
+        "remaining_samples": 355,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2856,
+        "remaining_samples": 2855,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9856,
+        "remaining_samples": 9855,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
