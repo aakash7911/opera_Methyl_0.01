@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 172,
-  "samples_added": 191,
-  "ai_generated_questions": 131,
+  "cycles_completed": 173,
+  "samples_added": 192,
+  "ai_generated_questions": 132,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -137,24 +137,25 @@
     "मेथिल, माझी पुढच्या महिन्यात स्पर्धा परीक्षा आहे आणि मला भारतीय राज्यघटनेतील मूलभूत हक्क आणि मूलभूत कर्तव्ये यांमधील मुख्य फरक व महत्त्वाची कलमे सहज लक्षात राहतील अशा पद्धतीने समजून घ्यायची आहेत. तू मला सोप्या मराठीत सविस्तर मार्गदर्शन करशील का?",
     "மெத்தில், அடுத்த மாதம் எனக்கு போட்டித் தேர்வு இருக்கிறது. இந்திய அரசியலமைப்புச் சட்டத்தின் முக்கிய அடிப்படை உரிமைகள் மற்றும் விதிகளை எளிதாக நினைவில் வைத்துக்கொள்ள ஒரு சிறந்த படிப்புத் திட்டம் மற்றும் சுருக்கமான குறிப்புகளைத் தர முடியுமா?",
     "メチル、来月の大学入試の日本史で近代史（明治・大正・昭和戦前）が苦手です。限られた時間で効率よく点数を伸ばす勉強法と、出題されやすいテーマを教えてください。",
-    "Methyl, agle mahine mera Indian Polity ka exam hai aur Fundamental Rights aur Directive Principles of State Policy ke beech ka difference yaad karne mein confusion hota hai. Kam time mein isko acche se taiyar karne ka strategy aur important points batao."
+    "Methyl, agle mahine mera Indian Polity ka exam hai aur Fundamental Rights aur Directive Principles of State Policy ke beech ka difference yaad karne mein confusion hota hai. Kam time mein isko acche se taiyar karne ka strategy aur important points batao.",
+    "मेथिल, अगले महीने मेरा विज्ञान और सामान्य ज्ञान का बोर्ड/प्रतियोगी परीक्षा का पेपर है, और मुझे लंबे उत्तर याद रखने तथा रिवीजन करने में बहुत दिक्कत आ रही है। कम समय में पक्की तैयारी कैसे करूँ?"
   ],
-  "last_run_at": "2026-12-22 20:47:16",
+  "last_run_at": "2026-12-22 20:54:32",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, agle mahine mera Indian Polity ka exam hai aur Fundamental Rights aur Directive Principles of State Policy ke beech ka difference yaad karne mein confusion hota hai. Kam time mein isko acche se taiyar karne ka strategy aur important points batao.",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, अगले महीने मेरा विज्ञान और सामान्य ज्ञान का बोर्ड/प्रतियोगी परीक्षा का पेपर है, और मुझे लंबे उत्तर याद रखने तथा रिवीजन करने में बहुत दिक्कत आ रही है। कम समय में पक्की तैयारी कैसे करूँ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 213,
+  "total_corpus_samples": 214,
   "total_clusters": 10,
-  "vocab_size": 9428,
+  "vocab_size": 9466,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 7,
     "coding_web_dev": 37,
     "identity_memory": 47,
     "image_vision_media": 8,
-    "general_dialogue": 53,
+    "general_dialogue": 54,
     "phone_automation": 10,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -163,10 +164,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 191,
+    "step": 192,
     "target_steps": 2000,
-    "progress_pct": 29.51,
-    "total_tokens_trained": 12939,
+    "progress_pct": 29.84,
+    "total_tokens_trained": 13010,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -176,16 +177,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4889,
+    "current_loss": 2.4397,
     "best_loss": 0.7944,
-    "perplexity": 12.05,
+    "perplexity": 11.47,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 6,
       "coding_web_dev": 36,
       "identity_memory": 35,
       "image_vision_media": 4,
-      "general_dialogue": 53,
+      "general_dialogue": 54,
       "phone_automation": 10,
       "study_exam_qa": 5,
       "detailed_code_gen": 4,
@@ -194,19 +195,12 @@
     "languages_trained": {
       "hinglish": 56,
       "english": 30,
-      "hindi_devanagari": 49,
+      "hindi_devanagari": 50,
       "european_latin": 27,
       "cjk_japanese": 15,
       "indic_regional": 14
     },
     "loss_history": [
-      {
-        "step": 167,
-        "loss": 2.3928,
-        "cluster": "multilingual_all",
-        "language": "hinglish",
-        "progress_pct": 29.32
-      },
       {
         "step": 168,
         "loss": 2.4568,
@@ -374,32 +368,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 29.51
+      },
+      {
+        "step": 192,
+        "loss": 2.4397,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.84
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 213,
+    "current_samples": 214,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 287,
+        "remaining_samples": 286,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2787,
+        "remaining_samples": 2786,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9787,
+        "remaining_samples": 9786,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
