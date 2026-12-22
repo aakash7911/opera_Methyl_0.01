@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 33,
-  "samples_added": 84,
-  "ai_generated_questions": 20,
+  "cycles_completed": 34,
+  "samples_added": 85,
+  "ai_generated_questions": 21,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -30,24 +30,25 @@
     "Methyl, how can I structure a multilingual customer support bot in Python that smoothly handles English, Hindi, and Hinglish without losing context or repeating greetings across turns?",
     "Methyl, tengo un examen final en tres semanas con cuatro temas densos y siempre termino releyendo apuntes sin retener casi nada. ¿Cómo puedo organizar mi estudio combinando recuperación activa, repetición espaciada y práctica intercalada sin quemarme?",
     "Methyl, j'ai un examen de biologie cellulaire dans deux semaines et j'ai du mal à retenir la différence entre la respiration cellulaire aérobie et la fermentation, ainsi que le bilan énergétique de chacune. Peux-tu m'aider à clarifier tout ça et me proposer une méthode de révision efficace ?",
-    "মিথাইল, আমার সামনে তিন সপ্তাহ পরে স্নাতক স্তরের ডেটা স্ট্রাকচারস অ্যান্ড অ্যালগরিদমস (DSA) পরীক্ষা আছে এবং সিলেবাসে গ্রাফ, ডাইনামিক প্রোগ্রামিং ও হ্যাশিং রয়েছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার জন্য একটি বাস্তবসম্মত স্টাডি প্ল্যান আর দ্রুত রিভিশনের কৌশল দেবে?"
+    "মিথাইল, আমার সামনে তিন সপ্তাহ পরে স্নাতক স্তরের ডেটা স্ট্রাকচারস অ্যান্ড অ্যালগরিদমস (DSA) পরীক্ষা আছে এবং সিলেবাসে গ্রাফ, ডাইনামিক প্রোগ্রামিং ও হ্যাশিং রয়েছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার জন্য একটি বাস্তবসম্মত স্টাডি প্ল্যান আর দ্রুত রিভিশনের কৌশল দেবে?",
+    "मेथिल, माझी MPSC राज्यसेवा मुख्य परीक्षेची तयारी सुरू आहे आणि भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे या दोन भागांमधील फरक आणि परीक्षेच्या दृष्टीने महत्त्वाचे मुद्दे मला स्पष्ट समजून घ्यायचे आहेत. तू यावर सविस्तर मार्गदर्शक उत्तर देशील का?"
   ],
-  "last_run_at": "2026-12-22 23:48:24",
+  "last_run_at": "2026-12-22 23:54:44",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমার সামনে তিন সপ্তাহ পরে স্নাতক স্তরের ডেটা স্ট্রাকচারস অ্যান্ড অ্যালগরিদমস (DSA) পরীক্ষা আছে এবং সিলেবাসে গ্রাফ, ডাইনামিক প্রোগ্রামিং ও হ্যাশিং রয়েছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার জন্য একটি বাস্তবসম্মত স্টাডি প্ল্যান আর দ্রুত রিভিশনের কৌশল দেবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, माझी MPSC राज्यसेवा मुख्य परीक्षेची तयारी सुरू आहे आणि भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे या दोन भागांमधील फरक आणि परीक्षेच्या दृष्टीने महत्त्वाचे मुद्दे मला स्पष्ट समजून घ्यायचे आहेत. तू यावर सविस्तर मार्गदर्शक उत्तर देशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 91,
+  "total_corpus_samples": 92,
   "total_clusters": 10,
-  "vocab_size": 3214,
+  "vocab_size": 3314,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 18,
     "image_vision_media": 4,
-    "general_dialogue": 13,
+    "general_dialogue": 14,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -56,10 +57,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 84,
+    "step": 85,
     "target_steps": 2000,
-    "progress_pct": 29.05,
-    "total_tokens_trained": 5342,
+    "progress_pct": 29.81,
+    "total_tokens_trained": 5413,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -69,16 +70,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0016,
+    "current_loss": 1.8837,
     "best_loss": 0.7819,
-    "perplexity": 7.4,
+    "perplexity": 6.58,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 12,
       "image_vision_media": 4,
-      "general_dialogue": 13,
+      "general_dialogue": 14,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -87,18 +88,11 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 21,
-      "hindi_devanagari": 12,
+      "hindi_devanagari": 13,
       "european_latin": 6,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 60,
-        "loss": 6.2162,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.16
-      },
       {
         "step": 61,
         "loss": 6.2083,
@@ -266,32 +260,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.05
+      },
+      {
+        "step": 85,
+        "loss": 1.8837,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.81
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 91,
+    "current_samples": 92,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 409,
+        "remaining_samples": 408,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2909,
+        "remaining_samples": 2908,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9909,
+        "remaining_samples": 9908,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
