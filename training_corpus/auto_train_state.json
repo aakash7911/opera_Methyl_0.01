@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 111,
-  "samples_added": 146,
-  "ai_generated_questions": 84,
+  "cycles_completed": 114,
+  "samples_added": 147,
+  "ai_generated_questions": 85,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -92,21 +92,22 @@
     "メチル、来月京都と大阪へ5日間の旅行を計画しています。公共交通機関のICカード（SuicaやICOCAなど）と、関西エリアのフリーパスを比較して、どちらがコストパフォーマンスに優れているか調べてまとめてもらえますか？",
     "Methyl, mujhe apne home studio ke liye ek achha budget condenser microphone aur audio interface combo research karke suggest kar do. Main vocal recording aur podcasting dono karunga, aur mera room acoustically treated nahi hai.",
     "मेथिल, मुझे भारत में अपने छोटे ई-कॉमर्स स्टोर के लिए एक भरोसेमंद शिपिंग एग्रीगेटर चुनने में मदद करो। मुझे 'हाइपरलोकल डिलीवरी' और 'पैन-इंडिया कूरियर' दोनों के लिए विकल्पों पर शोध करके बताओ कि किन बातों का ध्यान रखना चाहिए, और एक तुलनात्मक योजना बनाओ।",
-    "Methyl, I am building a small static documentation site and need a reliable client-side search library that works without a backend server and handles around 3,000 pages smoothly. Can you research and compare top options like Lunr.js, FlexSearch, and Fuse.js, including index size, query speed, and fuzzy search trade-offs?"
+    "Methyl, I am building a small static documentation site and need a reliable client-side search library that works without a backend server and handles around 3,000 pages smoothly. Can you research and compare top options like Lunr.js, FlexSearch, and Fuse.js, including index size, query speed, and fuzzy search trade-offs?",
+    "মেথিল, আমি Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী (runnable) দৈনন্দিন খরচের হিসাব রাখার CLI অ্যাপ্লিকেশন তৈরি করতে চাই, যেখানে খরচ যোগ করা, তালিকা দেখা, ক্যাটাগরি অনুযায়ী মোট হিসাব দেখা এবং `unittest` দিয়ে যাচাই করার সুবিধা থাকবে। দয়া করে একাধিক ফাইলে (`FILE: path` এবং কোড ব্লকসহ) পুরো কোডটি লিখে দাও।"
   ],
-  "last_run_at": "2026-12-22 13:22:56",
-  "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, I am building a small static documentation site and need a reliable client-side search library that works without a backend server and handles around 3,000 pages smoothly. Can you research and compare top options like Lunr.js, FlexSearch, and Fuse.js, including index size, query speed, and fuzzy search trade-offs?",
+  "last_run_at": "2026-12-22 13:47:14",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী (runnable) দৈনন্দিন খরচের হিসাব রাখার CLI অ্যাপ্লিকেশন তৈরি করতে চাই, যেখানে খরচ যোগ করা, তালিকা দেখা, ক্যাটাগরি অনুযায়ী মোট হিসাব দেখা এবং `unittest` দিয়ে যাচাই করার সুবিধা থাকবে। দয়া করে একাধিক ফাইলে (`FILE: path` এবং কোড ব্লকসহ) পুরো কোডটি লিখে দাও।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 159,
+  "total_corpus_samples": 160,
   "total_clusters": 10,
-  "vocab_size": 7669,
+  "vocab_size": 7707,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 16,
+    "coding_web_dev": 17,
     "identity_memory": 37,
     "image_vision_media": 4,
     "general_dialogue": 45,
@@ -118,10 +119,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 146,
+    "step": 147,
     "target_steps": 2000,
-    "progress_pct": 27.84,
-    "total_tokens_trained": 9744,
+    "progress_pct": 28.93,
+    "total_tokens_trained": 9815,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -131,13 +132,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5213,
+    "current_loss": 2.3519,
     "best_loss": 0.7944,
-    "perplexity": 12.44,
+    "perplexity": 10.51,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
-      "coding_web_dev": 15,
+      "coding_web_dev": 16,
       "identity_memory": 27,
       "image_vision_media": 4,
       "general_dialogue": 45,
@@ -149,19 +150,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 26,
-      "hindi_devanagari": 32,
+      "hindi_devanagari": 33,
       "european_latin": 19,
       "cjk_japanese": 9,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 122,
-        "loss": 2.2276,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.88
-      },
       {
         "step": 123,
         "loss": 2.3757,
@@ -329,32 +323,39 @@
         "cluster": "web_research_task",
         "language": "english",
         "progress_pct": 27.84
+      },
+      {
+        "step": 147,
+        "loss": 2.3519,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 159,
+    "current_samples": 160,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 341,
+        "remaining_samples": 340,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2841,
+        "remaining_samples": 2840,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9841,
+        "remaining_samples": 9840,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
