@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 22:14:35",
-  "total_samples": 79,
+  "updated_at": "2026-12-22 22:20:58",
+  "total_samples": 80,
   "total_clusters": 10,
-  "vocab_size": 2120,
+  "vocab_size": 2185,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,28 +84,29 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 13,
+      "samples": 14,
       "languages": {
         "hinglish": 4,
         "hindi_devanagari": 8,
-        "bengali": 1
+        "bengali": 1,
+        "english": 1
       },
       "top_tokens": [
         "kiya",
         "mein",
         "name",
+        "2026",
         "aur",
         "kya",
+        "methyl",
         "अलग",
         "कसे",
         "के",
         "वेब",
-        "2026",
-        "aaya",
-        "acha"
+        "aaya"
       ],
       "avg_quality": 0.973,
-      "updated_at": "2026-12-22 22:07:39"
+      "updated_at": "2026-12-22 22:20:58"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -329,6 +330,7 @@
     "9331f4defe9864b13e32a920",
     "0dd2325f57b29f7f8fa07b3b",
     "b540888db7654c4a0b033706",
-    "71ae1312c3620f71e42e3d50"
+    "71ae1312c3620f71e42e3d50",
+    "2cb3e8e362dd77de9ad8d13c"
   ]
 }
