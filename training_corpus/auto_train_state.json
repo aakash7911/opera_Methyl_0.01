@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 153,
-  "samples_added": 175,
-  "ai_generated_questions": 115,
+  "cycles_completed": 154,
+  "samples_added": 176,
+  "ai_generated_questions": 116,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -121,21 +121,22 @@
     "মেথিল, আমি একটি ছোট পার্সোনাল এক্সপেন্স ও বাজেট ট্র্যাকার CLI অ্যাপ্লিকেশন তৈরি করতে চাই যা SQLite ডাটাবেসে আয় ও ব্যয় সংরক্ষণ করবে, ক্যাটাগরি অনুযায়ী হিসাব দেখাবে এবং মাসিক বাজেট সীমা অতিক্রম করলে সতর্কবার্তা দেবে। অনুগ্রহ করে আমাকে সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) মাল্টি-ফাইল কোড দাও যেখানে প্রতিটি ফাইলের জন্য `FILE: path` এবং কোড ব্লক থাকবে, সাথে কীভাবে সেটআপ ও রান করতে হবে ত",
     "मेथिल, मला एका छोट्या मराठी किराणा दुकानासाठी Python आणि SQLite वापरून पूर्ण, चालवता येण्याजोगा इन्व्हेंटरी आणि बिलिंग CLI ॲप हवा आहे. त्यामध्ये स्टॉक जोडणे, कमी स्टॉकची चेतावणी, बिल तयार करणे आणि JSON मध्ये बॅकअप घेण्याची सोय असावी. कृपया अनेक फायलींमध्ये (`FILE: path`) तपशीलवार आणि पूर्ण कोड दे.",
     "மெத்தில், எனக்கு தமிழ் மற்றும் ஆங்கிலத்தில் புத்தக வாசிப்பு மற்றும் குறிப்புகளை நிர்வகிக்க ஒரு முழுமையான Python CLI மற்றும் SQLite செயலியை உருவாக்கித் தர முடியுமா? பல கோப்புகளாக (`FILE: path`) இயங்கக்கூடிய குறியீடாகக் கொடுங்கள்.",
-    "メチル、PythonとSQLiteを使って、ポモドーロタイマーと学習セッションの記録・集計ができるCLIアプリを作りたいです。マルチファイル構成で、`FILE: パス` とコードブロックを使って、そのまま実行できる完全で詳細なコードを書いてください。"
+    "メチル、PythonとSQLiteを使って、ポモドーロタイマーと学習セッションの記録・集計ができるCLIアプリを作りたいです。マルチファイル構成で、`FILE: パス` とコードブロックを使って、そのまま実行できる完全で詳細なコードを書いてください。",
+    "Methyl, mujhe Python aur SQLite ke saath ek complete, runnable multi-file CLI Habit & Streak Tracker banana hai jisme habits add karna, daily check-in mark karna, current/best streak calculate karna, aur weekly summary dekhna ho. Poora detailed code `FILE: path` format mein do."
   ],
-  "last_run_at": "2026-12-22 18:18:02",
+  "last_run_at": "2026-12-22 18:25:22",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、PythonとSQLiteを使って、ポモドーロタイマーと学習セッションの記録・集計ができるCLIアプリを作りたいです。マルチファイル構成で、`FILE: パス` とコードブロックを使って、そのまま実行できる完全で詳細なコードを書いてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Python aur SQLite ke saath ek complete, runnable multi-file CLI Habit & Streak Tracker banana hai jisme habits add karna, daily check-in mark karna, current/best streak calculate karna, aur weekly summary dekhna ho. Poora detailed code `FILE: path` format mein do.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 197,
+  "total_corpus_samples": 198,
   "total_clusters": 10,
-  "vocab_size": 8919,
+  "vocab_size": 8926,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 6,
-    "coding_web_dev": 31,
+    "coding_web_dev": 32,
     "identity_memory": 43,
     "image_vision_media": 8,
     "general_dialogue": 49,
@@ -147,10 +148,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 175,
+    "step": 176,
     "target_steps": 2000,
-    "progress_pct": 30.4,
-    "total_tokens_trained": 11803,
+    "progress_pct": 30.2,
+    "total_tokens_trained": 11874,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -160,13 +161,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2612,
+    "current_loss": 2.2976,
     "best_loss": 0.7944,
-    "perplexity": 9.59,
+    "perplexity": 9.95,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
-      "coding_web_dev": 30,
+      "coding_web_dev": 31,
       "identity_memory": 31,
       "image_vision_media": 4,
       "general_dialogue": 49,
@@ -176,7 +177,7 @@
       "web_research_task": 6
     },
     "languages_trained": {
-      "hinglish": 53,
+      "hinglish": 54,
       "english": 29,
       "hindi_devanagari": 44,
       "european_latin": 24,
@@ -184,13 +185,6 @@
       "indic_regional": 12
     },
     "loss_history": [
-      {
-        "step": 151,
-        "loss": 2.4563,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.41
-      },
       {
         "step": 152,
         "loss": 2.3954,
@@ -358,32 +352,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 30.4
+      },
+      {
+        "step": 176,
+        "loss": 2.2976,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 30.2
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 197,
+    "current_samples": 198,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 303,
+        "remaining_samples": 302,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2803,
+        "remaining_samples": 2802,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9803,
+        "remaining_samples": 9802,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
