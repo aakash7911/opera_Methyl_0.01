@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 165,
-  "samples_added": 184,
-  "ai_generated_questions": 124,
+  "cycles_completed": 166,
+  "samples_added": 185,
+  "ai_generated_questions": 125,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -130,22 +130,23 @@
     "メチル、PythonとSQLiteを使って、毎日の習慣トラッカーと達成率レポートを出力できる完全で実行可能なCLIアプリを作りたいです。複数ファイル構成（`FILE: パス` とコードブロック）で、データベース初期化、習慣の追加、毎日の完了記録、ストリーク計算、集計レポート表示まで実装してください。",
     "Methyl, mujhe FastAPI aur Pydantic ke saath ek complete, runnable bookmark aur reading-list REST API bana kar do jisme tags, read/unread status filter, aur JSON persistence ho. Multi-file `FILE: path` format aur full code blocks use karna.",
     "मेथिल, मुझे एक ऐसा Python स्क्रिप्ट लिखकर दो जो किसी फ़ोल्डर में मौजूद PDF और इमेज फ़ाइलों को पढ़कर उनकी तारीख के हिसाब से अलग-अलग फ़ोल्डरों में व्यवस्थित कर दे, और साथ ही एक लॉग फ़ाइल भी बनाए।",
-    "Methyl, I want to build a bilingual English-Hindi customer support bot for a small online store that answers order status, return policy, and shipping questions, and falls back smoothly to a human agent when needed. How should I structure the conversation flow, prompts, and fallback logic?"
+    "Methyl, I want to build a bilingual English-Hindi customer support bot for a small online store that answers order status, return policy, and shipping questions, and falls back smoothly to a human agent when needed. How should I structure the conversation flow, prompts, and fallback logic?",
+    "Methyl, estoy preparando un examen de cálculo diferencial y siempre confundo la regla de la cadena con la derivación implícita. ¿Puedes explicarme la diferencia con ejemplos claros y un plan rápido de repaso?"
   ],
-  "last_run_at": "2026-12-22 19:53:30",
-  "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Methyl, I want to build a bilingual English-Hindi customer support bot for a small online store that answers order status, return policy, and shipping questions, and falls back smoothly to a human agent when needed. How should I structure the conversation flow, prompts, and fallback logic?",
+  "last_run_at": "2026-12-22 20:02:49",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, estoy preparando un examen de cálculo diferencial y siempre confundo la regla de la cadena con la derivación implícita. ¿Puedes explicarme la diferencia con ejemplos claros y un plan rápido de repaso?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 206,
+  "total_corpus_samples": 207,
   "total_clusters": 10,
-  "vocab_size": 9127,
+  "vocab_size": 9171,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 7,
     "coding_web_dev": 37,
-    "identity_memory": 44,
+    "identity_memory": 45,
     "image_vision_media": 8,
     "general_dialogue": 49,
     "phone_automation": 10,
@@ -156,10 +157,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 184,
+    "step": 185,
     "target_steps": 2000,
-    "progress_pct": 28.57,
-    "total_tokens_trained": 12442,
+    "progress_pct": 29.48,
+    "total_tokens_trained": 12513,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -169,14 +170,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.604,
+    "current_loss": 2.4617,
     "best_loss": 0.7944,
-    "perplexity": 13.52,
+    "perplexity": 11.72,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 6,
       "coding_web_dev": 36,
-      "identity_memory": 32,
+      "identity_memory": 33,
       "image_vision_media": 4,
       "general_dialogue": 49,
       "phone_automation": 10,
@@ -188,18 +189,11 @@
       "hinglish": 55,
       "english": 30,
       "hindi_devanagari": 47,
-      "european_latin": 25,
+      "european_latin": 26,
       "cjk_japanese": 14,
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 160,
-        "loss": 2.3916,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 29.1
-      },
       {
         "step": 161,
         "loss": 2.4802,
@@ -367,32 +361,39 @@
         "cluster": "multilingual_all",
         "language": "english",
         "progress_pct": 28.57
+      },
+      {
+        "step": 185,
+        "loss": 2.4617,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.48
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 206,
+    "current_samples": 207,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 294,
+        "remaining_samples": 293,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2794,
+        "remaining_samples": 2793,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9794,
+        "remaining_samples": 9793,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
