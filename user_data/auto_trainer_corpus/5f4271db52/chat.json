@@ -1,0 +1,23 @@
+{
+  "chat_id": "5f4271db52",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-22 08:14:30",
+  "updated_at": "2026-12-22 08:15:56",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in English for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, gestiono una peque\u00f1a tienda de reparaci\u00f3n de bicicle; Methyl, je g\u00e8re un petit atelier de c\u00e9ramique artisanale et ; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09ae\u09bf \u0995\u09b2\u0995\u09be\u09a4\u09be\u09af\u09bc \u098f\u0995\u099f\u09bf \u099b\u09cb\u099f \u09b9\u09be\u09a4\u09c7 \u09a4\u09c8\u09b0\u09bf \u099a\u09be\u09ae\u09a1\u09bc\u09be\u09b0 \u09ac\u09cd\u09af\u09be\u0997 \u0993 \u0985\u09cd\u09af\u09be\u0995; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0ba8\u0bbe\u0ba9\u0bcd \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0b9a\u0bbf\u0bb1\u0bbf\u0baf \u0b95\u0bc8\u0bb5\u0bbf\u0ba9\u0bc8\u0ba4\u0bcd \u0ba4\u0bc7\u0ba8\u0bc0\u0bb0\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd ; \u30e1\u30c1\u30eb\u3001\u79c1\u306f\u5c0f\u3055\u306a\u690d\u7269\u5c4b\u3092\u7d4c\u55b6\u3057\u3066\u3044\u308b\u306e\u3067\u3059\u304c\u3001\u51ac\u306e\u9593\u306b\u89b3\u8449\u690d\u7269\u3092\u5143\u6c17\u306b\u4fdd\u3064\u305f\u3081\u306e\u5177\u4f53\u7684\u306a\u30b1\u30a2\u65b9\u6cd5\u3092\u6559\u3048\u3066\u3082\u3089\u3048\u307e\u3059\u304b\uff1f; Methyl, mujhe apne home-based pottery studio ke liye raw cla]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-22 08:15:56",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Methyl, I am organizing a neighborhood cleanup and recycling drive next month and want to research how to prevent common recycling mistakes. What practical steps should I share with residents so our collected materials actually get recycled instead of landfilled? || ANSWER: Sharing clear, practical habits before collection day helps keep recyclable loads clean and usable. According to guidance from the U.S. Environmental Protection Agency and municipal recycling programs, here are key steps to emphasize:\n\n- Check local acceptance rules first: Accepted materials vary by municipality and hauler, so confirm what local sorting facilities can process rather than guessing.\n\n- Keep items clean, dry, and free of food or liquids: Rinse food and drink containers so residue does not contaminate paper and cardboard, and keep liquids out of bins so weight and moisture do not ruin other materials or misdirect sorting equipment.\n\n- Flatten cardboard and keep containers uncrushed where appropriate: Break down cardboard boxes so they sort properly with paper, while avoiding crushing three-dimensional containers like cans or bottles if your local facility sorts them by shape rather than flattening.\n\n- Keep plastic bags, film, and wrap out of curbside bins: Soft plastic bags and wraps can jam sorting machinery and create hazards for workers; direct residents to store drop-off programs instead.\n\n- Route hazardous items like batteries and electronics away from regular bins: Lithium-ion batteries and electronics can spark fires or leak chemicals when crushed in collection trucks or sorting lines, so use designated drop-off or take-back options.\n\n- Follow the rule of when in doubt, throw it out: Wishcycling non-recyclable items increases contamination and can cause entire batches or loads to be rejected and sent to a landfill.\n\nFor your neighborhood drive, you can print a one-page visual guide with photos of accepted items, set up separate bins for batteries or film plastic if your local hauler supports drop-off separation, and remind volunteers to spot-check bags before loading them.",
+      "timestamp": "2026-12-22 08:15:56",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
