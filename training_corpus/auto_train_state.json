@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 96,
-  "samples_added": 133,
-  "ai_generated_questions": 71,
+  "cycles_completed": 97,
+  "samples_added": 134,
+  "ai_generated_questions": 72,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -79,24 +79,25 @@
     "Methyl, I'm comparing electric standing desks for a home office setup and want to know what specs and features actually matter so I don't overspend on gimmicks. Can you break down how to evaluate them and what to watch out for?",
     "Methyl, estoy investigando opciones de alojamiento en la nube para un proyecto web de tamaño mediano con tráfico variable y base de datos relacional. ¿Qué aspectos clave debo comparar entre proveedores y cómo puedo estructurar mi investigación en la web para no pasar por alto costos ocultos?",
     "Methyl, je prépare un voyage de deux semaines au Japon le mois prochain et j'aimerais savoir comment organiser mes déplacements entre Tokyo, Kyoto et Osaka, ainsi que les points à vérifier pour le JR Pass. Peux-tu me faire un résumé clair et pratique ?",
-    "মিথাইল, আমি একটা পোর্টেবল সোলার প্যানেল কিনতে চাচ্ছি ক্যাম্পিং আর ব্যাকআপ পাওয়ারের জন্য। ১০০ ওয়াট আর ২০০ ওয়াটের প্যানেলের মধ্যে পার্থক্য কী, আর কেনার আগে আমার কোন বিষয়গুলো দেখা উচিত?"
+    "মিথাইল, আমি একটা পোর্টেবল সোলার প্যানেল কিনতে চাচ্ছি ক্যাম্পিং আর ব্যাকআপ পাওয়ারের জন্য। ১০০ ওয়াট আর ২০০ ওয়াটের প্যানেলের মধ্যে পার্থক্য কী, আর কেনার আগে আমার কোন বিষয়গুলো দেখা উচিত?",
+    "मेथिल, मी पुण्यात राहातो आणि मला माझ्या घराच्या छतावर सोलर पॅनेल बसवायचे आहे. त्यासाठी सरकारी अनुदान (सबसिडी), आवश्यक कागदपत्रे आणि चांगल्या कंपनीची निवड कशी करावी याची सविस्तर माहिती देशील का?"
   ],
-  "last_run_at": "2026-12-22 11:20:48",
+  "last_run_at": "2026-12-22 11:28:15",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি একটা পোর্টেবল সোলার প্যানেল কিনতে চাচ্ছি ক্যাম্পিং আর ব্যাকআপ পাওয়ারের জন্য। ১০০ ওয়াট আর ২০০ ওয়াটের প্যানেলের মধ্যে পার্থক্য কী, আর কেনার আগে আমার কোন বিষয়গুলো দেখা উচিত?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी पुण्यात राहातो आणि मला माझ्या घराच्या छतावर सोलर पॅनेल बसवायचे आहे. त्यासाठी सरकारी अनुदान (सबसिडी), आवश्यक कागदपत्रे आणि चांगल्या कंपनीची निवड कशी करावी याची सविस्तर माहिती देशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 146,
+  "total_corpus_samples": 147,
   "total_clusters": 10,
-  "vocab_size": 6765,
+  "vocab_size": 6854,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 34,
     "image_vision_media": 4,
-    "general_dialogue": 36,
+    "general_dialogue": 37,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -105,10 +106,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 133,
+    "step": 134,
     "target_steps": 2000,
-    "progress_pct": 28.43,
-    "total_tokens_trained": 8821,
+    "progress_pct": 28.31,
+    "total_tokens_trained": 8892,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -118,16 +119,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3582,
+    "current_loss": 2.3823,
     "best_loss": 0.7944,
-    "perplexity": 10.57,
+    "perplexity": 10.83,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 15,
       "identity_memory": 24,
       "image_vision_media": 4,
-      "general_dialogue": 36,
+      "general_dialogue": 37,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -136,19 +137,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 24,
-      "hindi_devanagari": 27,
+      "hindi_devanagari": 28,
       "european_latin": 18,
       "cjk_japanese": 7,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 109,
-        "loss": 2.2319,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 28.43
-      },
       {
         "step": 110,
         "loss": 2.2634,
@@ -316,32 +310,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.43
+      },
+      {
+        "step": 134,
+        "loss": 2.3823,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.31
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 146,
+    "current_samples": 147,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 354,
+        "remaining_samples": 353,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2854,
-        "estimated_days_left": 15.9,
+        "remaining_samples": 2853,
+        "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9854,
+        "remaining_samples": 9853,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
