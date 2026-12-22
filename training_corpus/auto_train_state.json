@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 44,
-  "samples_added": 91,
-  "ai_generated_questions": 29,
+  "cycles_completed": 45,
+  "samples_added": 92,
+  "ai_generated_questions": 30,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -37,24 +37,25 @@
     "Methyl, j'ai besoin d'organiser mes réunions hebdomadaires, de résumer mes notes de projet et d'automatiser certains suivis par e-mail. Comment pouvons-nous structurer cela efficacement ?",
     "মেথিল, আমি আমার প্রতিদিনের কাজের রুটিন, মিটিং এবং জরুরি ইমেইলের রিমাইন্ডারগুলো সহজে ম্যানেজ করতে চাই—একই সাথে কিছু পাইথন স্ক্রিপ্ট দিয়ে ওয়েব থেকে ডেটা কালেক্ট করার কাজও শুরু করব। কোন টুল বা ওয়ার্কফ্লো দিয়ে শুরু করলে সবচেয়ে ভালো হবে?",
     "मेथिल, मला माझ्या दैनंदिन कामाचे वेळापत्रक, महत्त्वाचे ईमेल आणि फोनवरील रिमाइंडर्स एकत्र व्यवस्थित ठेवण्यासाठी एक सोपी आणि परिणामकारक पद्धत सांगशील का?",
-    "மெத்தில், நான் ஒரு புது Python Web Scraping ஸ்கிரிப்ட் எழுதிக் கொண்டிருக்கிறேன், அதே நேரத்தில் என் வாராந்திர Project Deadlines-ஐயும் மறக்காமல் நினைவூட்ட வேண்டும். English, Hindi, Hinglish மற்றும் Tamil கலந்து என் நோட்ஸ் மற்றும் வெப் டாஸ்க்குகளை எப்படி சுலபமாக மேனேஜ் செய்வது என்று உதவ முடியுமா?"
+    "மெத்தில், நான் ஒரு புது Python Web Scraping ஸ்கிரிப்ட் எழுதிக் கொண்டிருக்கிறேன், அதே நேரத்தில் என் வாராந்திர Project Deadlines-ஐயும் மறக்காமல் நினைவூட்ட வேண்டும். English, Hindi, Hinglish மற்றும் Tamil கலந்து என் நோட்ஸ் மற்றும் வெப் டாஸ்க்குகளை எப்படி சுலபமாக மேனேஜ் செய்வது என்று உதவ முடியுமா?",
+    "メチル、技術トレンドや競合製品の情報をWebリサーチするとき、信頼性の高い一次情報を効率よく見つけて整理する手順を教えてくれますか？"
   ],
-  "last_run_at": "2026-12-22 05:41:30",
-  "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் ஒரு புது Python Web Scraping ஸ்கிரிப்ட் எழுதிக் கொண்டிருக்கிறேன், அதே நேரத்தில் என் வாராந்திர Project Deadlines-ஐயும் மறக்காமல் நினைவூட்ட வேண்டும். English, Hindi, Hinglish மற்றும் Tamil கலந்து என் நோட்ஸ் மற்றும் வெப் டாஸ்க்குகளை எப்படி சுலபமாக மேனேஜ் செய்வது என்று உதவ முடியுமா?",
+  "last_run_at": "2026-12-22 05:50:14",
+  "last_cluster": "web_research_task",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、技術トレンドや競合製品の情報をWebリサーチするとき、信頼性の高い一次情報を効率よく見つけて整理する手順を教えてくれますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 97,
+  "total_corpus_samples": 98,
   "total_clusters": 10,
-  "vocab_size": 3893,
+  "vocab_size": 3935,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 12,
     "identity_memory": 15,
     "image_vision_media": 4,
-    "general_dialogue": 17,
+    "general_dialogue": 18,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -63,10 +64,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 91,
+    "step": 92,
     "target_steps": 2000,
-    "progress_pct": 26.97,
-    "total_tokens_trained": 5839,
+    "progress_pct": 29.08,
+    "total_tokens_trained": 5910,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -76,16 +77,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3738,
+    "current_loss": 2.0384,
     "best_loss": 0.7944,
-    "perplexity": 10.74,
+    "perplexity": 7.68,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 11,
       "identity_memory": 12,
       "image_vision_media": 4,
-      "general_dialogue": 17,
+      "general_dialogue": 18,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -96,17 +97,10 @@
       "english": 21,
       "hindi_devanagari": 13,
       "european_latin": 7,
-      "cjk_japanese": 3,
+      "cjk_japanese": 4,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 67,
-        "loss": 1.1275,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 33.91
-      },
       {
         "step": 68,
         "loss": 1.3771,
@@ -274,32 +268,39 @@
         "cluster": "multilingual_all",
         "language": "indic_regional",
         "progress_pct": 26.97
+      },
+      {
+        "step": 92,
+        "loss": 2.0384,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.08
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 97,
+    "current_samples": 98,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 403,
+        "remaining_samples": 402,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2903,
+        "remaining_samples": 2902,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9903,
+        "remaining_samples": 9902,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
