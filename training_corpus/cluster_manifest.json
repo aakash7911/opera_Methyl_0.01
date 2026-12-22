@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 03:55:35",
-  "total_samples": 85,
+  "updated_at": "2026-12-22 04:02:37",
+  "total_samples": 86,
   "total_clusters": 10,
-  "vocab_size": 2816,
+  "vocab_size": 2881,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -83,9 +83,9 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 12,
+      "samples": 13,
       "languages": {
-        "hinglish": 5,
+        "hinglish": 6,
         "hindi_devanagari": 2,
         "indic_regional": 3,
         "english": 1,
@@ -95,18 +95,18 @@
         "kiya",
         "les",
         "et",
+        "main",
         "name",
         "aur",
         "chahiye",
+        "differences",
         "en",
         "leurs",
-        "main",
         "अलग",
-        "के",
-        "0"
+        "के"
       ],
       "avg_quality": 0.967,
-      "updated_at": "2026-12-22 03:49:03"
+      "updated_at": "2026-12-22 04:02:37"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -340,6 +340,7 @@
     "4c978971dba4d7caed779057",
     "42ae38467ac0dd4924bbdb85",
     "2b2ddef2d3b6803e1adebd2d",
-    "bcdff2dec6db0c3ba68e3a01"
+    "bcdff2dec6db0c3ba68e3a01",
+    "07426e4ea1932db26c78d337"
   ]
 }
