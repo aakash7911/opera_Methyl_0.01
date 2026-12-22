@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 62,
-  "samples_added": 108,
-  "ai_generated_questions": 46,
+  "cycles_completed": 63,
+  "samples_added": 109,
+  "ai_generated_questions": 47,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -54,24 +54,25 @@
     "Methyl, gestiono una pequeña tienda de reparación de bicicletas y accesorios en la ciudad y quiero organizar mejor mis citas de taller, el inventario de repuestos y los recordatorios para clientes. ¿Cómo me recomiendas estructurar este sistema paso a paso?",
     "Methyl, je gère un petit atelier de céramique artisanale et je veux automatiser le suivi de mes commandes personnalisées, envoyer des rappels d'acompte et générer des factures simples sans perdre l'ambiance chaleureuse de ma boutique. Par où commencer ?",
     "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগ ও অ্যাক্সেসরিজের ব্যবসা শুরু করেছি। অনলাইন অর্ডার, কাস্টমার মেসেজ আর ডেলিভারি আপডেট সামলাতে আমার কী কী টুলস বা ওয়ার্কফ্লো ব্যবহার করা উচিত?",
-    "மெத்தில், நான் சென்னையில் ஒரு சிறிய கைவினைத் தேநீர் மற்றும் மசாலாப் பொடி கடை நடத்துகிறேன். என் வாடிக்கையாளர்களுக்கு வாட்ஸ்அப்பில் ஆர்டர் எடுக்கவும், மாதாந்திர வாடிக்கையாளர்களை நினைவுபடுத்தவும், வாராந்திர விற்பனை விவரங்களை எளிய முறையில் கணக்குப் பார்க்கவும் எனக்கு ஒரு சுலபமான வழி வேண்டும். இதை எப்படி அமைக்கலாம்?"
+    "மெத்தில், நான் சென்னையில் ஒரு சிறிய கைவினைத் தேநீர் மற்றும் மசாலாப் பொடி கடை நடத்துகிறேன். என் வாடிக்கையாளர்களுக்கு வாட்ஸ்அப்பில் ஆர்டர் எடுக்கவும், மாதாந்திர வாடிக்கையாளர்களை நினைவுபடுத்தவும், வாராந்திர விற்பனை விவரங்களை எளிய முறையில் கணக்குப் பார்க்கவும் எனக்கு ஒரு சுலபமான வழி வேண்டும். இதை எப்படி அமைக்கலாம்?",
+    "メチル、私は小さな自家製ジャムと焼き菓子のオンラインストアを運営しています。リピーターを増やし、季節ごとの新作を効率よく案内するためのLINE公式アカウントやメール配信の運用方法を教えてください。さらに、注文管理や在庫確認のちょっとした作業も自動化できるか知りたいです。"
   ],
-  "last_run_at": "2026-12-22 07:59:29",
+  "last_run_at": "2026-12-22 08:04:09",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் சென்னையில் ஒரு சிறிய கைவினைத் தேநீர் மற்றும் மசாலாப் பொடி கடை நடத்துகிறேன். என் வாடிக்கையாளர்களுக்கு வாட்ஸ்அப்பில் ஆர்டர் எடுக்கவும், மாதாந்திர வாடிக்கையாளர்களை நினைவுபடுத்தவும், வாராந்திர விற்பனை விவரங்களை எளிய முறையில் கணக்குப் பார்க்கவும் எனக்கு ஒரு சுலபமான வழி வேண்டும். இதை எப்படி அமைக்கலாம்?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、私は小さな自家製ジャムと焼き菓子のオンラインストアを運営しています。リピーターを増やし、季節ごとの新作を効率よく案内するためのLINE公式アカウントやメール配信の運用方法を教えてください。さらに、注文管理や在庫確認のちょっとした作業も自動化できるか知りたいです。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 114,
+  "total_corpus_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 5068,
+  "vocab_size": 5097,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 19,
+    "identity_memory": 20,
     "image_vision_media": 4,
-    "general_dialogue": 23,
+    "general_dialogue": 24,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -80,10 +81,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 108,
+    "step": 109,
     "target_steps": 2000,
-    "progress_pct": 27.78,
-    "total_tokens_trained": 7046,
+    "progress_pct": 28.43,
+    "total_tokens_trained": 7117,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -93,16 +94,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3314,
+    "current_loss": 2.2319,
     "best_loss": 0.7944,
-    "perplexity": 10.29,
+    "perplexity": 9.32,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 15,
       "identity_memory": 16,
       "image_vision_media": 4,
-      "general_dialogue": 23,
+      "general_dialogue": 24,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -113,17 +114,10 @@
       "english": 23,
       "hindi_devanagari": 18,
       "european_latin": 11,
-      "cjk_japanese": 5,
+      "cjk_japanese": 6,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 84,
-        "loss": 1.8318,
-        "cluster": "coding_web_dev",
-        "language": "cjk_japanese",
-        "progress_pct": 30.1
-      },
       {
         "step": 85,
         "loss": 1.9337,
@@ -291,32 +285,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 27.78
+      },
+      {
+        "step": 109,
+        "loss": 2.2319,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 28.43
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 114,
+    "current_samples": 116,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 386,
+        "remaining_samples": 384,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2886,
+        "remaining_samples": 2884,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9886,
+        "remaining_samples": 9884,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
