@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 168,
-  "samples_added": 187,
-  "ai_generated_questions": 127,
+  "cycles_completed": 169,
+  "samples_added": 188,
+  "ai_generated_questions": 128,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -133,24 +133,25 @@
     "Methyl, I want to build a bilingual English-Hindi customer support bot for a small online store that answers order status, return policy, and shipping questions, and falls back smoothly to a human agent when needed. How should I structure the conversation flow, prompts, and fallback logic?",
     "Methyl, estoy preparando un examen de cálculo diferencial y siempre confundo la regla de la cadena con la derivación implícita. ¿Puedes explicarme la diferencia con ejemplos claros y un plan rápido de repaso?",
     "Methyl, j'ai un examen de droit constitutionnel dans deux semaines et je confonds souvent le contrôle de constitutionnalité a priori et a posteriori en France. Peux-tu m'expliquer clairement la différence et me donner une méthode pour bien les mémoriser ?",
-    "মিথাইল, আমার সামনের মাসে গুরুত্বপূর্ণ পরীক্ষা আছে। কম সময়ে বেশি সিলেবাস মনে রাখার জন্য অ্যাক্টিভ রিকল এবং স্পেসড রিপিটিশন কীভাবে কার্যকরভাবে ব্যবহার করব?"
+    "মিথাইল, আমার সামনের মাসে গুরুত্বপূর্ণ পরীক্ষা আছে। কম সময়ে বেশি সিলেবাস মনে রাখার জন্য অ্যাক্টিভ রিকল এবং স্পেসড রিপিটিশন কীভাবে কার্যকরভাবে ব্যবহার করব?",
+    "मेथिल, माझी पुढच्या महिन्यात स्पर्धा परीक्षा आहे आणि मला भारतीय राज्यघटनेतील मूलभूत हक्क आणि मूलभूत कर्तव्ये यांमधील मुख्य फरक व महत्त्वाची कलमे सहज लक्षात राहतील अशा पद्धतीने समजून घ्यायची आहेत. तू मला सोप्या मराठीत सविस्तर मार्गदर्शन करशील का?"
   ],
-  "last_run_at": "2026-12-22 20:17:31",
+  "last_run_at": "2026-12-22 20:24:42",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমার সামনের মাসে গুরুত্বপূর্ণ পরীক্ষা আছে। কম সময়ে বেশি সিলেবাস মনে রাখার জন্য অ্যাক্টিভ রিকল এবং স্পেসড রিপিটিশন কীভাবে কার্যকরভাবে ব্যবহার করব?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, माझी पुढच्या महिन्यात स्पर्धा परीक्षा आहे आणि मला भारतीय राज्यघटनेतील मूलभूत हक्क आणि मूलभूत कर्तव्ये यांमधील मुख्य फरक व महत्त्वाची कलमे सहज लक्षात राहतील अशा पद्धतीने समजून घ्यायची आहेत. तू मला सोप्या मराठीत सविस्तर मार्गदर्शन करशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 209,
+  "total_corpus_samples": 210,
   "total_clusters": 10,
-  "vocab_size": 9248,
+  "vocab_size": 9307,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 7,
     "coding_web_dev": 37,
     "identity_memory": 46,
     "image_vision_media": 8,
-    "general_dialogue": 50,
+    "general_dialogue": 51,
     "phone_automation": 10,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -159,10 +160,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 187,
+    "step": 188,
     "target_steps": 2000,
-    "progress_pct": 30.17,
-    "total_tokens_trained": 12655,
+    "progress_pct": 29.67,
+    "total_tokens_trained": 12726,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -172,16 +173,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3614,
+    "current_loss": 2.4462,
     "best_loss": 0.7944,
-    "perplexity": 10.61,
+    "perplexity": 11.54,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 6,
       "coding_web_dev": 36,
       "identity_memory": 34,
       "image_vision_media": 4,
-      "general_dialogue": 50,
+      "general_dialogue": 51,
       "phone_automation": 10,
       "study_exam_qa": 5,
       "detailed_code_gen": 4,
@@ -190,19 +191,12 @@
     "languages_trained": {
       "hinglish": 55,
       "english": 30,
-      "hindi_devanagari": 48,
+      "hindi_devanagari": 49,
       "european_latin": 27,
       "cjk_japanese": 14,
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 163,
-        "loss": 2.4133,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.07
-      },
       {
         "step": 164,
         "loss": 2.4614,
@@ -370,32 +364,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.17
+      },
+      {
+        "step": 188,
+        "loss": 2.4462,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.67
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 209,
+    "current_samples": 210,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 291,
+        "remaining_samples": 290,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2791,
+        "remaining_samples": 2790,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9791,
+        "remaining_samples": 9790,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
