@@ -1,0 +1,23 @@
+{
+  "chat_id": "b454d49612",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-22 21:08:11",
+  "updated_at": "2026-12-22 21:14:43",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'study_exam_qa'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u09ae\u09bf\u09a5\u09be\u0987\u09b2, \u0986\u09ae\u09be\u09b0 \u09b8\u09be\u09ae\u09a8\u09c7\u09b0 \u09ae\u09be\u09b8\u09c7 \u0997\u09c1\u09b0\u09c1\u09a4\u09cd\u09ac\u09aa\u09c2\u09b0\u09cd\u09a3 \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0986\u099b\u09c7\u0964 \u0995\u09ae \u09b8\u09ae\u09df\u09c7 \u09ac; \u092e\u0947\u0925\u093f\u0932, \u092e\u093e\u091d\u0940 \u092a\u0941\u0922\u091a\u094d\u092f\u093e \u092e\u0939\u093f\u0928\u094d\u092f\u093e\u0924 \u0938\u094d\u092a\u0930\u094d\u0927\u093e \u092a\u0930\u0940\u0915\u094d\u0937\u093e \u0906\u0939\u0947 \u0906\u0923\u093f \u092e\u0932\u093e \u092d\u093e\u0930; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bae\u0bbe\u0ba4\u0bae\u0bcd \u0b8e\u0ba9\u0b95\u0bcd\u0b95\u0bc1 \u0baa\u0bcb\u0b9f\u0bcd\u0b9f\u0bbf\u0ba4\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1 \u0b87\u0bb0\u0bc1\u0b95\u0bcd\u0b95\u0bbf\u0bb1\u0ba4\u0bc1. \u0b87\u0ba8; \u30e1\u30c1\u30eb\u3001\u6765\u6708\u306e\u5927\u5b66\u5165\u8a66\u306e\u65e5\u672c\u53f2\u3067\u8fd1\u4ee3\u53f2\uff08\u660e\u6cbb\u30fb\u5927\u6b63\u30fb\u662d\u548c\u6226\u524d\uff09\u304c\u82e6\u624b\u3067\u3059\u3002\u9650\u3089\u308c\u305f\u6642\u9593\u3067\u52b9\u7387\u3088\u304f\u70b9\u6570\u3092\u4f38\u3070\u3059\u52c9\u5f37\u6cd5\u3068\u3001\u51fa; Methyl, agle mahine mera Indian Polity ka exam hai aur Funda; \u092e\u0947\u0925\u093f\u0932, \u0905\u0917\u0932\u0947 \u092e\u0939\u0940\u0928\u0947 \u092e\u0947\u0930\u093e \u0935\u093f\u091c\u094d\u091e\u093e\u0928 \u0914\u0930 \u0938\u093e\u092e\u093e\u0928\u094d\u092f \u091c\u094d\u091e\u093e\u0928 \u0915\u093e \u092c\u094b\u0930\u094d\u0921/\u092a\u094d\u0930]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-22 21:14:43",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Tengo un examen de biolog\u00eda celular el pr\u00f3ximo mes y me cuesta memorizar las rutas metab\u00f3licas sin confundirlas. \u00bfC\u00f3mo puedo organizar mi repaso para retenerlas mejor en poco tiempo? || ANSWER: Para dominar las rutas metab\u00f3licas como la gluc\u00f3lisis, el ciclo de Krebs y la fosforilaci\u00f3n oxidativa sin saturarte, conviene cambiar el estudio pasivo por bloques activos y comparativos.\n\n- Empieza por el mapa general: anota d\u00f3nde ocurre cada etapa dentro de la c\u00e9lula, qu\u00e9 mol\u00e9culas entran, qu\u00e9 productos clave salen y cu\u00e1l es el balance neto de energ\u00eda o poder reductor, antes de bajar a cada enzima intermedia.\n\n- Agrupa por l\u00f3gica de proceso: en lugar de memorizar listas aisladas, relaciona los pasos que comparten regulaci\u00f3n, puntos de control o transferencia de electrones, y dibuja los esquemas de memoria en una hoja en blanco.\n\n- Usa recuperaci\u00f3n activa y repetici\u00f3n espaciada: haz sesiones cortas de 25 a 40 minutos, cierra los apuntes y explica en voz alta por qu\u00e9 se activa o frena una ruta; luego corrige solo los huecos que olvidaste.\n\n- Resuelve preguntas tipo examen cada pocos d\u00edas: practicar con casos donde se bloquea una enzima o cambia la disponibilidad de ox\u00edgeno te ayuda a fijar las conexiones reales mucho m\u00e1s r\u00e1pido que releer res\u00famenes.",
+      "timestamp": "2026-12-22 21:14:43",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
