@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 133,
-  "samples_added": 158,
-  "ai_generated_questions": 98,
+  "cycles_completed": 135,
+  "samples_added": 159,
+  "ai_generated_questions": 99,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -104,36 +104,37 @@
     "Methyl, build a complete, runnable Python CLI tool using only the standard library and a local JSON file store that manages a habit tracker with streak calculation, daily check-ins, and JSON export/import.",
     "Methyl, peux-tu m'écrire un script Python complet et exécutable qui surveille un dossier local, détecte les nouveaux fichiers CSV ou JSON, les valide et les archive dans un sous-dossier horodaté tout en conservant un journal d'activité persistant ?",
     "মেথিল, আমি একটি ছোট বাংলা-ইংরেজি দ্বিভাষিক নোটস এবং টাস্ক হেল্পার স্ক্রিপ্ট বানাতে চাই, যেখানে আমার কমান্ড অনুযায়ী ডেটা `notes_tasks.json` ফাইলে সেভ হবে, ডেডলাইন বা অগ্রাধিকার ফিল্টার করা যাবে এবং পুরোনো নোট আর্কাইভ বা মুছে ফেলা যাবে। একদম শুরু থেকে শেষ পর্যন্ত চলার মতো একটি সম্পূর্ণ Python স্ক্রিপ্ট লিখে দাও, এবং সাথে কীভাবে এটি ব্যবহার করব তা সহজভাবে বুঝিয়ে বলো।",
-    "मेथिल, मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवायचा आणि अभ्यासादरम्यान लक्ष कसे केंद्रित ठेवायचे याबद्दल सविस्तर मार्गदर्शन करशील का?"
+    "मेथिल, मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवायचा आणि अभ्यासादरम्यान लक्ष कसे केंद्रित ठेवायचे याबद्दल सविस्तर मार्गदर्शन करशील का?",
+    "メチル、中小企業の経理担当者向けに、複数のクラウド会計ソフトや電子帳簿保存法対応システムの料金・機能・連携性を比較調査するためのリサーチ手順と確認チェックリストをまとめてくれませんか？"
   ],
-  "last_run_at": "2026-12-22 16:02:52",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला स्पर्धा परीक्षेच्या तयारीसाठी प्रभावी रिव्हिजन प्लॅन कसा बनवायचा आणि अभ्यासादरम्यान लक्ष कसे केंद्रित ठेवायचे याबद्दल सविस्तर मार्गदर्शन करशील का?",
+  "last_run_at": "2026-12-22 16:10:53",
+  "last_cluster": "web_research_task",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、中小企業の経理担当者向けに、複数のクラウド会計ソフトや電子帳簿保存法対応システムの料金・機能・連携性を比較調査するためのリサーチ手順と確認チェックリストをまとめてくれませんか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 176,
+  "total_corpus_samples": 179,
   "total_clusters": 10,
-  "vocab_size": 8078,
+  "vocab_size": 8105,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 26,
-    "identity_memory": 38,
-    "image_vision_media": 6,
+    "identity_memory": 39,
+    "image_vision_media": 7,
     "general_dialogue": 46,
     "phone_automation": 9,
-    "study_exam_qa": 4,
+    "study_exam_qa": 5,
     "detailed_code_gen": 6,
     "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 158,
+    "step": 159,
     "target_steps": 2000,
-    "progress_pct": 28.65,
-    "total_tokens_trained": 10596,
+    "progress_pct": 29.83,
+    "total_tokens_trained": 10667,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -143,14 +144,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4537,
+    "current_loss": 2.2696,
     "best_loss": 0.7944,
-    "perplexity": 11.63,
+    "perplexity": 9.68,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 25,
-      "identity_memory": 27,
+      "identity_memory": 28,
       "image_vision_media": 4,
       "general_dialogue": 46,
       "phone_automation": 9,
@@ -163,17 +164,10 @@
       "english": 27,
       "hindi_devanagari": 39,
       "european_latin": 20,
-      "cjk_japanese": 10,
+      "cjk_japanese": 11,
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 134,
-        "loss": 2.3823,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.31
-      },
       {
         "step": 135,
         "loss": 2.3775,
@@ -341,32 +335,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.65
+      },
+      {
+        "step": 159,
+        "loss": 2.2696,
+        "cluster": "identity_memory",
+        "language": "cjk_japanese",
+        "progress_pct": 29.83
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 176,
+    "current_samples": 179,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 324,
+        "remaining_samples": 321,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2824,
+        "remaining_samples": 2821,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9824,
+        "remaining_samples": 9821,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
