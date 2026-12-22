@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 105,
-  "samples_added": 140,
-  "ai_generated_questions": 78,
+  "cycles_completed": 106,
+  "samples_added": 141,
+  "ai_generated_questions": 79,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -86,24 +86,25 @@
     "मेथिल, मुझे घर पर एक छोटा सा होम-ऑफिस सेटअप बनाना है, खासकर लैपटॉप स्टैंड, एर्गोनॉमिक चेयर और डेस्क लाइट के लिए। क्या तुम ऑनलाइन रिसर्च करके बता सकते हो कि किन बातों का ध्यान रखना चाहिए, बजट के हिसाब से किस तरह के विकल्प बेहतर रहते हैं, और सामान खरीदने से पहले क्या चेक करना चाहिए?",
     "Methyl, I'm comparing standing desks for a dual-monitor setup and want to know what specs actually matter for wobble stability, motor noise, and cable management so I don't overpay for flashy extras.",
     "Methyl, estoy planeando un viaje de tres días a Oaxaca en primavera y quiero investigar dónde comer tlayudas auténticas, qué mezcalerías locales vale la pena visitar y cómo moverme entre el centro y las zonas cercanas sin gastar de más. ¿Me ayudas a armar una guía clara con esto?",
-    "মিথাইল, আমি কলকাতায় একটি ছোট কফি রোস্টারি এবং ক্যাফে খোলার পরিকল্পনা করছি। বাণিজ্যিক এসপ্রেসো মেশিন এবং রোস্টার কেনার আগে কোন বিষয়গুলো যাচাই করা উচিত, আর স্থানীয় অনুমোদন বা লাইসেন্সের জন্য কী কী নথি লাগতে পারে তা একটু খুঁজে বলতে পারবে?"
+    "মিথাইল, আমি কলকাতায় একটি ছোট কফি রোস্টারি এবং ক্যাফে খোলার পরিকল্পনা করছি। বাণিজ্যিক এসপ্রেসো মেশিন এবং রোস্টার কেনার আগে কোন বিষয়গুলো যাচাই করা উচিত, আর স্থানীয় অনুমোদন বা লাইসেন্সের জন্য কী কী নথি লাগতে পারে তা একটু খুঁজে বলতে পারবে?",
+    "मेथिल, मला पुण्यात एक लहानसे 'होम बेकरी' सुरू करायचे आहे. त्यासाठी आवश्यक असलेली सरकारी नोंदणी, परवाने आणि सुरुवातीच्या खर्चाची प्राथमिक माहिती शोधून देशील का?"
   ],
-  "last_run_at": "2026-12-22 12:33:36",
+  "last_run_at": "2026-12-22 12:40:52",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি কলকাতায় একটি ছোট কফি রোস্টারি এবং ক্যাফে খোলার পরিকল্পনা করছি। বাণিজ্যিক এসপ্রেসো মেশিন এবং রোস্টার কেনার আগে কোন বিষয়গুলো যাচাই করা উচিত, আর স্থানীয় অনুমোদন বা লাইসেন্সের জন্য কী কী নথি লাগতে পারে তা একটু খুঁজে বলতে পারবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला पुण्यात एक लहानसे 'होम बेकरी' सुरू करायचे आहे. त्यासाठी आवश्यक असलेली सरकारी नोंदणी, परवाने आणि सुरुवातीच्या खर्चाची प्राथमिक माहिती शोधून देशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 153,
+  "total_corpus_samples": 154,
   "total_clusters": 10,
-  "vocab_size": 7258,
+  "vocab_size": 7342,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 36,
     "image_vision_media": 4,
-    "general_dialogue": 41,
+    "general_dialogue": 42,
     "phone_automation": 9,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
@@ -112,10 +113,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 140,
+    "step": 141,
     "target_steps": 2000,
-    "progress_pct": 28.15,
-    "total_tokens_trained": 9318,
+    "progress_pct": 28.37,
+    "total_tokens_trained": 9389,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -125,16 +126,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4411,
+    "current_loss": 2.4094,
     "best_loss": 0.7944,
-    "perplexity": 11.49,
+    "perplexity": 11.13,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 15,
       "identity_memory": 26,
       "image_vision_media": 4,
-      "general_dialogue": 41,
+      "general_dialogue": 42,
       "phone_automation": 9,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -143,19 +144,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 25,
-      "hindi_devanagari": 30,
+      "hindi_devanagari": 31,
       "european_latin": 19,
       "cjk_japanese": 8,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 116,
-        "loss": 2.2432,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.59
-      },
       {
         "step": 117,
         "loss": 2.1345,
@@ -323,32 +317,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.15
+      },
+      {
+        "step": 141,
+        "loss": 2.4094,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 153,
+    "current_samples": 154,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 347,
+        "remaining_samples": 346,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2847,
+        "remaining_samples": 2846,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9847,
+        "remaining_samples": 9846,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
