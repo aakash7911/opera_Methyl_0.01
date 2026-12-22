@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 83,
-  "samples_added": 121,
-  "ai_generated_questions": 59,
+  "cycles_completed": 85,
+  "samples_added": 122,
+  "ai_generated_questions": 60,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -67,22 +67,23 @@
     "মেথিল, আমি সামনে একটি প্রতিযোগিতামূলক পরীক্ষার জন্য প্রস্তুতি নিচ্ছি এবং ইংরেজি, হিন্দি ও বাংলা—এই তিনটি ভাষার সঙ্গেই আমার নিয়মিত পরিচয় আছে। পড়ার সময় দ্রুত নোট বানানো, গুরুত্বপূর্ণ সূত্র বা সংজ্ঞা মনে রাখা এবং পরীক্ষার আগের দিনগুলোয় চাপ কমিয়ে কীভাবে কার্যকরভাবে রিভিশন দেওয়া যায়, সে বিষয়ে আমাকে একটি স্পষ্ট পরিকল্পনা দিতে পারবে?",
     "मेथिल, मी पुढच्या महिन्यात MPSC राज्यसेवा पूर्व परीक्षेची तयारी करत आहे आणि भारतीय संविधानातील मूलभूत हक्क व मार्गदर्शक तत्त्वे यांमधील मुख्य फरक आणि परीक्षेच्या दृष्टीने महत्त्वाचे मुद्दे मला सहज समजतील अशा भाषेत सांगशील का?",
     "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems ke deadlocks aur page replacement algorithms mein bahut confusion ho raha hai, kaise revise karoon?",
-    "मेथिल, मैं अगले महीने UPSC CSE प्रारंभिक परीक्षा के लिए तैयारी कर रहा हूँ और मुझे भारतीय राजव्यवस्था (Indian Polity) में मौलिक अधिकार (Fundamental Rights) और नीति निदेशक तत्व (DPSP) के बीच के मुख्य अंतर तथा परीक्षा में आने वाले ट्रिकी सवालों से बचने के तरीके समझने हैं। क्या तुम इसे सरल और व्यवस्थित तरीके से समझा सकते हो?"
+    "मेथिल, मैं अगले महीने UPSC CSE प्रारंभिक परीक्षा के लिए तैयारी कर रहा हूँ और मुझे भारतीय राजव्यवस्था (Indian Polity) में मौलिक अधिकार (Fundamental Rights) और नीति निदेशक तत्व (DPSP) के बीच के मुख्य अंतर तथा परीक्षा में आने वाले ट्रिकी सवालों से बचने के तरीके समझने हैं। क्या तुम इसे सरल और व्यवस्थित तरीके से समझा सकते हो?",
+    "Methyl, la próxima semana tengo mi examen de química orgánica y siempre me confundo con las reacciones de sustitución nucleofílica SN1 y SN2. ¿Me explicas la diferencia clave y cómo decidir cuál ocurre en cada caso?"
   ],
-  "last_run_at": "2026-12-22 09:40:12",
+  "last_run_at": "2026-12-22 09:55:54",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अगले महीने UPSC CSE प्रारंभिक परीक्षा के लिए तैयारी कर रहा हूँ और मुझे भारतीय राजव्यवस्था (Indian Polity) में मौलिक अधिकार (Fundamental Rights) और नीति निदेशक तत्व (DPSP) के बीच के मुख्य अंतर तथा परीक्षा में आने वाले ट्रिकी सवालों से बचने के तरीके समझने हैं। क्या तुम इसे सरल और व्यवस्थित तरीके से समझा सकते हो?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, la próxima semana tengo mi examen de química orgánica y siempre me confundo con las reacciones de sustitución nucleofílica SN1 y SN2. ¿Me explicas la diferencia clave y cómo decidir cuál ocurre en cada caso?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 134,
+  "total_corpus_samples": 135,
   "total_clusters": 10,
-  "vocab_size": 5928,
+  "vocab_size": 6008,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 16,
-    "identity_memory": 29,
+    "identity_memory": 30,
     "image_vision_media": 4,
     "general_dialogue": 30,
     "phone_automation": 9,
@@ -93,10 +94,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 121,
+    "step": 122,
     "target_steps": 2000,
-    "progress_pct": 28.3,
-    "total_tokens_trained": 7969,
+    "progress_pct": 28.88,
+    "total_tokens_trained": 8040,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -106,14 +107,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3165,
+    "current_loss": 2.2276,
     "best_loss": 0.7944,
-    "perplexity": 10.14,
+    "perplexity": 9.28,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 15,
-      "identity_memory": 19,
+      "identity_memory": 20,
       "image_vision_media": 4,
       "general_dialogue": 30,
       "phone_automation": 9,
@@ -125,18 +126,11 @@
       "hinglish": 48,
       "english": 24,
       "hindi_devanagari": 23,
-      "european_latin": 14,
+      "european_latin": 15,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 97,
-        "loss": 2.0447,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 29.2
-      },
       {
         "step": 98,
         "loss": 2.1235,
@@ -304,32 +298,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.3
+      },
+      {
+        "step": 122,
+        "loss": 2.2276,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.88
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 134,
+    "current_samples": 135,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 366,
+        "remaining_samples": 365,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2866,
+        "remaining_samples": 2865,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9866,
+        "remaining_samples": 9865,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
