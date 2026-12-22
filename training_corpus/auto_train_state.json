@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 161,
-  "samples_added": 180,
-  "ai_generated_questions": 120,
+  "cycles_completed": 162,
+  "samples_added": 181,
+  "ai_generated_questions": 121,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -126,22 +126,23 @@
     "मेथिल, मुझे Python और SQLite के साथ एक पूरा, चलने योग्य CLI हैबिट और डेली गोल ट्रैकर ऐप बनाना है जिसमें आदतें जोड़ना, आज की आदत पूरी करना, स्ट्रीक गिनना और साप्ताहिक रिपोर्ट देखना शामिल हो। कृपया मल्टी-फ़ाइल कोड (`FILE: path` और कोड ब्लॉक के साथ) दें।",
     "Methyl, necesito un código completo, detallado y ejecutable en Python usando SQLite para construir una aplicación CLI de seguimiento de tareas y hábitos diarios con fechas límite, prioridades, marcas de completado y resúmenes en consola.",
     "मेथिल, मला वैयक्तिक मासिक खर्च आणि बजेट व्यवस्थापित करण्यासाठी Python आणि SQLite वापरून एक पूर्ण, चालवता येण्याजोगा (runnable) CLI अ‍ॅप तयार करून दे. त्यामध्ये श्रेणीनिहाय खर्च नोंदवणे, मासिक बजेट सेट करणे आणि खर्चाचा अहवाल पाहणे अशी वैशिष्ट्ये हवीत. कृपया `FILE: path` स्वरूपात अनेक फाइल्स आणि सविस्तर कोड दे.",
-    "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி தினசரி செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்கக்கூடிய முழுமையான, இயக்கக்கூடிய CLI செயலி (multi-file) உருவாக்க முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பட்டியலிடல், பட்ஜெட் வரம்பு அமைத்தல் மற்றும் CSV ஏற்றுமதி ஆகிய வசதிகள் இருக்க வேண்டும்."
+    "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி தினசரி செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்கக்கூடிய முழுமையான, இயக்கக்கூடிய CLI செயலி (multi-file) உருவாக்க முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பட்டியலிடல், பட்ஜெட் வரம்பு அமைத்தல் மற்றும் CSV ஏற்றுமதி ஆகிய வசதிகள் இருக்க வேண்டும்.",
+    "メチル、PythonとSQLiteを使って、毎日の習慣トラッカーと達成率レポートを出力できる完全で実行可能なCLIアプリを作りたいです。複数ファイル構成（`FILE: パス` とコードブロック）で、データベース初期化、習慣の追加、毎日の完了記録、ストリーク計算、集計レポート表示まで実装してください。"
   ],
-  "last_run_at": "2026-12-22 19:21:59",
+  "last_run_at": "2026-12-22 19:29:30",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி தினசரி செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்கக்கூடிய முழுமையான, இயக்கக்கூடிய CLI செயலி (multi-file) உருவாக்க முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பட்டியலிடல், பட்ஜெட் வரம்பு அமைத்தல் மற்றும் CSV ஏற்றுமதி ஆகிய வசதிகள் இருக்க வேண்டும்.",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、PythonとSQLiteを使って、毎日の習慣トラッカーと達成率レポートを出力できる完全で実行可能なCLIアプリを作りたいです。複数ファイル構成（`FILE: パス` とコードブロック）で、データベース初期化、習慣の追加、毎日の完了記録、ストリーク計算、集計レポート表示まで実装してください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 202,
+  "total_corpus_samples": 203,
   "total_clusters": 10,
-  "vocab_size": 9024,
+  "vocab_size": 9031,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 6,
     "coding_web_dev": 36,
-    "identity_memory": 43,
+    "identity_memory": 44,
     "image_vision_media": 8,
     "general_dialogue": 49,
     "phone_automation": 10,
@@ -152,10 +153,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 180,
+    "step": 181,
     "target_steps": 2000,
-    "progress_pct": 29.7,
-    "total_tokens_trained": 12158,
+    "progress_pct": 30.2,
+    "total_tokens_trained": 12229,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -165,14 +166,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3992,
+    "current_loss": 2.3248,
     "best_loss": 0.7944,
-    "perplexity": 11.01,
+    "perplexity": 10.22,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 35,
-      "identity_memory": 31,
+      "identity_memory": 32,
       "image_vision_media": 4,
       "general_dialogue": 49,
       "phone_automation": 10,
@@ -185,17 +186,10 @@
       "english": 29,
       "hindi_devanagari": 46,
       "european_latin": 25,
-      "cjk_japanese": 13,
+      "cjk_japanese": 14,
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 156,
-        "loss": 2.3431,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 29.27
-      },
       {
         "step": 157,
         "loss": 2.4131,
@@ -363,32 +357,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 29.7
+      },
+      {
+        "step": 181,
+        "loss": 2.3248,
+        "cluster": "identity_memory",
+        "language": "cjk_japanese",
+        "progress_pct": 30.2
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 202,
+    "current_samples": 203,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 298,
-        "estimated_days_left": 1.7,
+        "remaining_samples": 297,
+        "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2798,
+        "remaining_samples": 2797,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9798,
+        "remaining_samples": 9797,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
