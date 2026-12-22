@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 25,
-  "samples_added": 75,
-  "ai_generated_questions": 12,
+  "cycles_completed": 26,
+  "samples_added": 76,
+  "ai_generated_questions": 13,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -21,22 +21,23 @@
     "Can you research and summarize the EU AI Act rollout schedule, including any timeline adjustments up to late 2026, and explain what companies building or deploying AI tools need to focus on right now?",
     "¿Puedes investigar y comparar las mejores plataformas de gestión de proyectos y colaboración para equipos remotos en 2026, destacando sus puntos fuertes, limitaciones y para qué tipo de equipo conviene cada una?",
     "Peux-tu rechercher et comparer les principaux outils open source pour évaluer les modèles de langage (LLM) et les pipelines RAG en 2026, en précisant leurs points forts, leurs limites et les cas d'usage adaptés ?",
-    "भारतातील तरुण व्यावसायिक आणि विद्यार्थ्यांसाठी परदेशात उच्च शिक्षण किंवा नोकरीसाठी जाताना व्हिसा प्रक्रिया, शिष्यवृत्ती आणि राहण्याचा खर्च याबाबत सविस्तर माहिती कशी शोधता येईल आणि त्यांची तुलना कशी करता येईल?"
+    "भारतातील तरुण व्यावसायिक आणि विद्यार्थ्यांसाठी परदेशात उच्च शिक्षण किंवा नोकरीसाठी जाताना व्हिसा प्रक्रिया, शिष्यवृत्ती आणि राहण्याचा खर्च याबाबत सविस्तर माहिती कशी शोधता येईल आणि त्यांची तुलना कशी करता येईल?",
+    "WebAssembly Component Model மற்றும் WASI 0.3 வெளியீடுகளில் என்ன முக்கிய மாற்றங்கள் வந்துள்ளன, மேலும் இது சர்வர்லெஸ் மற்றும் எட்ஜ் (edge) செயலிகளுக்கு எவ்வாறு உதவுகிறது என்பதை ஆராய்ந்து விளக்க முடியுமா?"
   ],
-  "last_run_at": "2026-12-22 03:25:39",
+  "last_run_at": "2026-12-22 03:32:48",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "भारतातील तरुण व्यावसायिक आणि विद्यार्थ्यांसाठी परदेशात उच्च शिक्षण किंवा नोकरीसाठी जाताना व्हिसा प्रक्रिया, शिष्यवृत्ती आणि राहण्याचा खर्च याबाबत सविस्तर माहिती कशी शोधता येईल आणि त्यांची तुलना कशी करता येईल?",
+  "last_language": "Tamil",
+  "last_prompt": "WebAssembly Component Model மற்றும் WASI 0.3 வெளியீடுகளில் என்ன முக்கிய மாற்றங்கள் வந்துள்ளன, மேலும் இது சர்வர்லெஸ் மற்றும் எட்ஜ் (edge) செயலிகளுக்கு எவ்வாறு உதவுகிறது என்பதை ஆராய்ந்து விளக்க முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 81,
+  "total_corpus_samples": 82,
   "total_clusters": 10,
-  "vocab_size": 2509,
+  "vocab_size": 2616,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 8,
-    "identity_memory": 10,
+    "identity_memory": 11,
     "image_vision_media": 4,
     "general_dialogue": 12,
     "phone_automation": 8,
@@ -47,11 +48,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 75,
+    "step": 76,
     "target_steps": 2000,
-    "progress_pct": 29.93,
-    "total_tokens_trained": 4703,
-    "vocab_size": 493,
+    "progress_pct": 31.25,
+    "total_tokens_trained": 4774,
+    "vocab_size": 497,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -60,14 +61,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8116,
+    "current_loss": 1.6037,
     "best_loss": 0.7944,
-    "perplexity": 6.12,
+    "perplexity": 4.97,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 7,
-      "identity_memory": 7,
+      "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 12,
       "phone_automation": 8,
@@ -80,16 +81,10 @@
       "english": 21,
       "hindi_devanagari": 8,
       "european_latin": 4,
-      "cjk_japanese": 1
+      "cjk_japanese": 1,
+      "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 51,
-        "loss": 6.2139,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 1.88
-      },
       {
         "step": 52,
         "loss": 6.186,
@@ -257,32 +252,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 29.93
+      },
+      {
+        "step": 76,
+        "loss": 1.6037,
+        "cluster": "identity_memory",
+        "language": "indic_regional",
+        "progress_pct": 31.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 81,
+    "current_samples": 82,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 419,
+        "remaining_samples": 418,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2919,
+        "remaining_samples": 2918,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9919,
+        "remaining_samples": 9918,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
