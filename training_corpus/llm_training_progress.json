@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 68,
+  "step": 69,
   "target_steps": 2000,
-  "progress_pct": 32.4,
-  "total_tokens_trained": 4206,
-  "vocab_size": 465,
+  "progress_pct": 34.41,
+  "total_tokens_trained": 4277,
+  "vocab_size": 469,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,16 +14,16 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.3771,
+  "current_loss": 1.0574,
   "best_loss": 0.7944,
-  "perplexity": 3.96,
+  "perplexity": 2.88,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 7,
     "identity_memory": 5,
     "image_vision_media": 4,
-    "general_dialogue": 9,
+    "general_dialogue": 10,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 1,
@@ -33,16 +33,10 @@
     "hinglish": 41,
     "english": 20,
     "hindi_devanagari": 5,
-    "european_latin": 2
+    "european_latin": 2,
+    "cjk_japanese": 1
   },
   "loss_history": [
-    {
-      "step": 44,
-      "loss": 6.1897,
-      "cluster": "detailed_code_gen",
-      "language": "hinglish",
-      "progress_pct": 1.8
-    },
     {
       "step": 45,
       "loss": 6.182,
@@ -210,6 +204,13 @@
       "cluster": "general_dialogue",
       "language": "hindi_devanagari",
       "progress_pct": 32.4
+    },
+    {
+      "step": 69,
+      "loss": 1.0574,
+      "cluster": "general_dialogue",
+      "language": "cjk_japanese",
+      "progress_pct": 34.41
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -226,7 +227,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 465,
+    "vocab_size": 469,
     "merges": [
       [
         110,
@@ -1227,6 +1228,26 @@
         440,
         437,
         464
+      ],
+      [
+        236,
+        138,
+        465
+      ],
+      [
+        236,
+        139,
+        466
+      ],
+      [
+        236,
+        140,
+        467
+      ],
+      [
+        465,
+        152,
+        468
       ]
     ]
   }
