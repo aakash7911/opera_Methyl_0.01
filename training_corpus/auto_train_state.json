@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 45,
-  "samples_added": 92,
-  "ai_generated_questions": 30,
+  "cycles_completed": 46,
+  "samples_added": 93,
+  "ai_generated_questions": 31,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -38,17 +38,18 @@
     "মেথিল, আমি আমার প্রতিদিনের কাজের রুটিন, মিটিং এবং জরুরি ইমেইলের রিমাইন্ডারগুলো সহজে ম্যানেজ করতে চাই—একই সাথে কিছু পাইথন স্ক্রিপ্ট দিয়ে ওয়েব থেকে ডেটা কালেক্ট করার কাজও শুরু করব। কোন টুল বা ওয়ার্কফ্লো দিয়ে শুরু করলে সবচেয়ে ভালো হবে?",
     "मेथिल, मला माझ्या दैनंदिन कामाचे वेळापत्रक, महत्त्वाचे ईमेल आणि फोनवरील रिमाइंडर्स एकत्र व्यवस्थित ठेवण्यासाठी एक सोपी आणि परिणामकारक पद्धत सांगशील का?",
     "மெத்தில், நான் ஒரு புது Python Web Scraping ஸ்கிரிப்ட் எழுதிக் கொண்டிருக்கிறேன், அதே நேரத்தில் என் வாராந்திர Project Deadlines-ஐயும் மறக்காமல் நினைவூட்ட வேண்டும். English, Hindi, Hinglish மற்றும் Tamil கலந்து என் நோட்ஸ் மற்றும் வெப் டாஸ்க்குகளை எப்படி சுலபமாக மேனேஜ் செய்வது என்று உதவ முடியுமா?",
-    "メチル、技術トレンドや競合製品の情報をWebリサーチするとき、信頼性の高い一次情報を効率よく見つけて整理する手順を教えてくれますか？"
+    "メチル、技術トレンドや競合製品の情報をWebリサーチするとき、信頼性の高い一次情報を効率よく見つけて整理する手順を教えてくれますか？",
+    "Methyl, mujhe ek naye SaaS product ke liye competitors aur pricing models ka deep web research karna hai—kya tum mujhe ek structured workflow aur search strategy bata sakte ho taaki main jaldi aur accurate data nikal sakun?"
   ],
-  "last_run_at": "2026-12-22 05:50:14",
+  "last_run_at": "2026-12-22 05:57:28",
   "last_cluster": "web_research_task",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、技術トレンドや競合製品の情報をWebリサーチするとき、信頼性の高い一次情報を効率よく見つけて整理する手順を教えてくれますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe ek naye SaaS product ke liye competitors aur pricing models ka deep web research karna hai—kya tum mujhe ek structured workflow aur search strategy bata sakte ho taaki main jaldi aur accurate data nikal sakun?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 98,
+  "total_corpus_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3935,
+  "vocab_size": 3983,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
@@ -59,15 +60,15 @@
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
-    "web_research_task": 2
+    "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 92,
+    "step": 93,
     "target_steps": 2000,
-    "progress_pct": 29.08,
-    "total_tokens_trained": 5910,
+    "progress_pct": 29.06,
+    "total_tokens_trained": 5981,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -77,9 +78,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0384,
+    "current_loss": 2.0475,
     "best_loss": 0.7944,
-    "perplexity": 7.68,
+    "perplexity": 7.75,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
@@ -90,10 +91,10 @@
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
-      "web_research_task": 2
+      "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 44,
+      "hinglish": 45,
       "english": 21,
       "hindi_devanagari": 13,
       "european_latin": 7,
@@ -101,13 +102,6 @@
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 68,
-        "loss": 1.3771,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 32.4
-      },
       {
         "step": 69,
         "loss": 1.0574,
@@ -275,32 +269,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.08
+      },
+      {
+        "step": 93,
+        "loss": 2.0475,
+        "cluster": "web_research_task",
+        "language": "hinglish",
+        "progress_pct": 29.06
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 98,
+    "current_samples": 99,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 402,
+        "remaining_samples": 401,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2902,
+        "remaining_samples": 2901,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9902,
+        "remaining_samples": 9901,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
