@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 38,
-  "samples_added": 86,
-  "ai_generated_questions": 23,
+  "cycles_completed": 40,
+  "samples_added": 87,
+  "ai_generated_questions": 25,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -32,22 +32,23 @@
     "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்கப் போகிறேன். சுய-வெளியீட்டு எழுத்தாளர்களின் புத்தகங்களைச் சேர்க்க, இணையத்தில் ஆய்வு செய்து (web research) சிறந்த முறைகள் மற்றும் பரிந்துரைகளைத் தர முடியுமா?",
     "メチル、個人のポートフォリオサイトを素早く公開したいのですが、Next.jsとAstroのどちらを選ぶべきでしょうか？デプロイの手順やディレクトリ構成の例も教えてください。",
     "Methyl, mujhe apne daily WhatsApp aur email notifications manage karne mein bahut time lagta hai aur main ek simple Python script ya automation workflow banana chahta hoon jo urgent alerts ko highlight kare. Kya tum mujhe iska ek practical architecture aur starter code de sakte ho?",
-    "मेथिल, मुझे अपने नए AI बैकएंड और REST API प्रोजेक्ट के लिए Python में FastAPI और Flask के बीच चुनना है। दोनों के बीच मुख्य अंतर और सही चुनाव के बारे में विस्तार से बताओ।"
+    "मेथिल, मुझे अपने नए AI बैकएंड और REST API प्रोजेक्ट के लिए Python में FastAPI और Flask के बीच चुनना है। दोनों के बीच मुख्य अंतर और सही चुनाव के बारे में विस्तार से बताओ।",
+    "Methyl, necesito organizar mis recordatorios diarios de tareas, revisar correos importantes y automatizar un respaldo semanal de mis notas de código en Python. ¿Cómo me recomiendas estructurar este flujo?"
   ],
-  "last_run_at": "2026-12-22 04:58:22",
+  "last_run_at": "2026-12-22 05:12:45",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे अपने नए AI बैकएंड और REST API प्रोजेक्ट के लिए Python में FastAPI और Flask के बीच चुनना है। दोनों के बीच मुख्य अंतर और सही चुनाव के बारे में विस्तार से बताओ।",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito organizar mis recordatorios diarios de tareas, revisar correos importantes y automatizar un respaldo semanal de mis notas de código en Python. ¿Cómo me recomiendas estructurar este flujo?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 92,
+  "total_corpus_samples": 93,
   "total_clusters": 10,
-  "vocab_size": 3420,
+  "vocab_size": 3506,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 12,
-    "identity_memory": 13,
+    "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 15,
     "phone_automation": 8,
@@ -58,10 +59,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 86,
+    "step": 87,
     "target_steps": 2000,
-    "progress_pct": 28.53,
-    "total_tokens_trained": 5484,
+    "progress_pct": 29.12,
+    "total_tokens_trained": 5555,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -71,14 +72,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.096,
+    "current_loss": 2.0057,
     "best_loss": 0.7944,
-    "perplexity": 8.13,
+    "perplexity": 7.43,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 11,
-      "identity_memory": 10,
+      "identity_memory": 11,
       "image_vision_media": 4,
       "general_dialogue": 15,
       "phone_automation": 8,
@@ -90,18 +91,11 @@
       "hinglish": 44,
       "english": 21,
       "hindi_devanagari": 11,
-      "european_latin": 5,
+      "european_latin": 6,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 62,
-        "loss": 6.2414,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.07
-      },
       {
         "step": 63,
         "loss": 6.2207,
@@ -269,32 +263,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.53
+      },
+      {
+        "step": 87,
+        "loss": 2.0057,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.12
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 92,
+    "current_samples": 93,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 408,
+        "remaining_samples": 407,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2908,
-        "estimated_days_left": 16.2,
+        "remaining_samples": 2907,
+        "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9908,
+        "remaining_samples": 9907,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
