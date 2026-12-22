@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-22 08:36:52",
-  "total_samples": 128,
+  "updated_at": "2026-12-22 08:45:27",
+  "total_samples": 129,
   "total_clusters": 10,
-  "vocab_size": 5466,
+  "vocab_size": 5537,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -88,32 +88,32 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 27,
+      "samples": 28,
       "languages": {
         "hinglish": 6,
         "hindi_devanagari": 4,
         "indic_regional": 3,
         "english": 1,
-        "european_latin": 7,
+        "european_latin": 8,
         "cjk_japanese": 1,
         "bengali": 5
       },
       "top_tokens": [
-        "methyl",
-        "ai",
-        "akash",
-        "by",
-        "founded",
-        "raj",
-        "code",
-        "thorough",
-        "user",
-        "file",
-        "answer",
-        "complete"
+        "de",
+        "en",
+        "et",
+        "kiya",
+        "les",
+        "main",
+        "name",
+        "aur",
+        "automatizar",
+        "cada",
+        "chahiye",
+        "ciudad"
       ],
-      "avg_quality": 0.959,
-      "updated_at": "2026-12-22 08:29:07"
+      "avg_quality": 0.968,
+      "updated_at": "2026-12-22 08:45:27"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -395,6 +395,7 @@
     "b928a42a4f287379da633839",
     "bf37e2174d5570a40df60b99",
     "5dd6de6768d91922604aac6a",
-    "7609d8d17d90850bf7fd679e"
+    "7609d8d17d90850bf7fd679e",
+    "c5896bd79643d95c246deabb"
   ]
 }
