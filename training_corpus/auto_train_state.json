@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 33,
-  "samples_added": 82,
-  "ai_generated_questions": 19,
+  "cycles_completed": 35,
+  "samples_added": 83,
+  "ai_generated_questions": 20,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -28,17 +28,18 @@
     "मेथिल, क्या आप वेब रिसर्च करके बता सकते हैं कि छोटे ई-कॉमर्स बिज़नेस के लिए भारत में सबसे अच्छे पेमेंट गेटवे कौन-से हैं, और उनकी फीस व खासियत की तुलना कैसे की जाए?",
     "Methyl, can you do some web research and compare the main differences between SQLite, DuckDB, and PostgreSQL for analytical workloads and embedded app data?",
     "Methyl, peux-tu faire une recherche web pour comparer les principaux protocoles de communication en temps réel pour les applications web (comme WebSockets, Server-Sent Events et WebTransport) et m'expliquer quand choisir chacun ?",
-    "মেথিল, একটি নতুন SaaS প্রোডাক্টের জন্য ল্যান্ডিং পেজ ডিজাইন ও কনভার্সন অপ্টিমাইজেশন নিয়ে কিছু ওয়েব রিসার্চ করে গুছিয়ে বলবে? আমি চাই পেজটি পরিষ্কার হোক এবং সাইনআপ বা ডেমো বুকিংয়ের হার বাড়ে।"
+    "মেথিল, একটি নতুন SaaS প্রোডাক্টের জন্য ল্যান্ডিং পেজ ডিজাইন ও কনভার্সন অপ্টিমাইজেশন নিয়ে কিছু ওয়েব রিসার্চ করে গুছিয়ে বলবে? আমি চাই পেজটি পরিষ্কার হোক এবং সাইনআপ বা ডেমো বুকিংয়ের হার বাড়ে।",
+    "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்கப் போகிறேன். சுய-வெளியீட்டு எழுத்தாளர்களின் புத்தகங்களைச் சேர்க்க, இணையத்தில் ஆய்வு செய்து (web research) சிறந்த முறைகள் மற்றும் பரிந்துரைகளைத் தர முடியுமா?"
   ],
-  "last_run_at": "2026-12-22 04:23:02",
+  "last_run_at": "2026-12-22 04:37:46",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, একটি নতুন SaaS প্রোডাক্টের জন্য ল্যান্ডিং পেজ ডিজাইন ও কনভার্সন অপ্টিমাইজেশন নিয়ে কিছু ওয়েব রিসার্চ করে গুছিয়ে বলবে? আমি চাই পেজটি পরিষ্কার হোক এবং সাইনআপ বা ডেমো বুকিংয়ের হার বাড়ে।",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்கப் போகிறேன். சுய-வெளியீட்டு எழுத்தாளர்களின் புத்தகங்களைச் சேர்க்க, இணையத்தில் ஆய்வு செய்து (web research) சிறந்த முறைகள் மற்றும் பரிந்துரைகளைத் தர முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 88,
+  "total_corpus_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 3088,
+  "vocab_size": 3231,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
@@ -49,15 +50,15 @@
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
-    "web_research_task": 1
+    "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 82,
+    "step": 83,
     "target_steps": 2000,
-    "progress_pct": 31.37,
-    "total_tokens_trained": 5200,
+    "progress_pct": 28.3,
+    "total_tokens_trained": 5271,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -67,9 +68,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6167,
+    "current_loss": 2.1168,
     "best_loss": 0.7944,
-    "perplexity": 5.04,
+    "perplexity": 8.3,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
@@ -80,7 +81,7 @@
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
-      "web_research_task": 1
+      "web_research_task": 2
     },
     "languages_trained": {
       "hinglish": 43,
@@ -88,16 +89,9 @@
       "hindi_devanagari": 10,
       "european_latin": 5,
       "cjk_japanese": 2,
-      "indic_regional": 1
+      "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 58,
-        "loss": 6.1802,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.32
-      },
       {
         "step": 59,
         "loss": 6.1922,
@@ -265,32 +259,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 31.37
+      },
+      {
+        "step": 83,
+        "loss": 2.1168,
+        "cluster": "web_research_task",
+        "language": "indic_regional",
+        "progress_pct": 28.3
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 88,
+    "current_samples": 89,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 412,
+        "remaining_samples": 411,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2912,
+        "remaining_samples": 2911,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9912,
+        "remaining_samples": 9911,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
