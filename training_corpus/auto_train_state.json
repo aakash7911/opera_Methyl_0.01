@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 119,
-  "samples_added": 150,
-  "ai_generated_questions": 89,
+  "cycles_completed": 123,
+  "samples_added": 151,
+  "ai_generated_questions": 91,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -96,21 +96,22 @@
     "মেথিল, আমি Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী (runnable) দৈনন্দিন খরচের হিসাব রাখার CLI অ্যাপ্লিকেশন তৈরি করতে চাই, যেখানে খরচ যোগ করা, তালিকা দেখা, ক্যাটাগরি অনুযায়ী মোট হিসাব দেখা এবং `unittest` দিয়ে যাচাই করার সুবিধা থাকবে। দয়া করে একাধিক ফাইলে (`FILE: path` এবং কোড ব্লকসহ) পুরো কোডটি লিখে দাও।",
     "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प हवा आहे, ज्यामध्ये खर्चाची नोंद करणे, श्रेणी (category) नुसार एकूण खर्च पाहणे आणि CSV मध्ये निर्यात (export) करण्याची सुविधा असावी. कृपया multi-file स्वरूपात (`FILE: path` आणि code blocks सह) संपूर्ण कोड द्या.",
     "மெத்தில், Python மற்றும் FastAPI, SQLite ஆகியவற்றைப் பயன்படுத்தி ஒரு சிறிய பணிகள் மேலாண்மை (Task Manager) REST API உருவாக்க முழுமையான, இயக்கக்கூடிய (runnable) பல-கோப்பு (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகள் இருக்க வேண்டும்.",
-    "मेथिल, मुझे Python और JSON फ़ाइल स्टोरेज का उपयोग करके एक पूरा, चलाने योग्य (runnable) कमांड-लाइन खर्च ट्रैकर (CLI Expense Tracker) बनाना है। कृपया इसे कई फ़ाइलों (`FILE: path` फ़ॉर्मेट में) के साथ विस्तार से लिखें ताकि मैं खर्च जोड़ सकूँ, सूची देख सकूँ और कुल खर्च निकाल सकूँ।"
+    "मेथिल, मुझे Python और JSON फ़ाइल स्टोरेज का उपयोग करके एक पूरा, चलाने योग्य (runnable) कमांड-लाइन खर्च ट्रैकर (CLI Expense Tracker) बनाना है। कृपया इसे कई फ़ाइलों (`FILE: path` फ़ॉर्मेट में) के साथ विस्तार से लिखें ताकि मैं खर्च जोड़ सकूँ, सूची देख सकूँ और कुल खर्च निकाल सकूँ।",
+    "মেথিল, আমি একটি ছোট ওয়েবহুক রিসিভার এবং ব্যাকগ্রাউন্ড রিট্রাই কিউ তৈরি করতে চাই যা ইনকামিং ইভেন্ট SQLite-এ সেভ করবে এবং ব্যর্থ হলে আবার চেষ্টা করবে। অনুগ্রহ করে `FILE: path` বিন্যাসে একাধিক ফাইলের সম্পূর্ণ, চালানোর উপযোগী Python কোড দাও।"
   ],
-  "last_run_at": "2026-12-22 14:26:22",
+  "last_run_at": "2026-12-22 14:57:22",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे Python और JSON फ़ाइल स्टोरेज का उपयोग करके एक पूरा, चलाने योग्य (runnable) कमांड-लाइन खर्च ट्रैकर (CLI Expense Tracker) बनाना है। कृपया इसे कई फ़ाइलों (`FILE: path` फ़ॉर्मेट में) के साथ विस्तार से लिखें ताकि मैं खर्च जोड़ सकूँ, सूची देख सकूँ और कुल खर्च निकाल सकूँ।",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি একটি ছোট ওয়েবহুক রিসিভার এবং ব্যাকগ্রাউন্ড রিট্রাই কিউ তৈরি করতে চাই যা ইনকামিং ইভেন্ট SQLite-এ সেভ করবে এবং ব্যর্থ হলে আবার চেষ্টা করবে। অনুগ্রহ করে `FILE: path` বিন্যাসে একাধিক ফাইলের সম্পূর্ণ, চালানোর উপযোগী Python কোড দাও।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 163,
+  "total_corpus_samples": 164,
   "total_clusters": 10,
-  "vocab_size": 7809,
+  "vocab_size": 7837,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 20,
+    "coding_web_dev": 21,
     "identity_memory": 37,
     "image_vision_media": 4,
     "general_dialogue": 45,
@@ -122,10 +123,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 150,
+    "step": 151,
     "target_steps": 2000,
-    "progress_pct": 27.95,
-    "total_tokens_trained": 10028,
+    "progress_pct": 28.41,
+    "total_tokens_trained": 10099,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -135,13 +136,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.525,
+    "current_loss": 2.4563,
     "best_loss": 0.7944,
-    "perplexity": 12.49,
+    "perplexity": 11.66,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
-      "coding_web_dev": 19,
+      "coding_web_dev": 20,
       "identity_memory": 27,
       "image_vision_media": 4,
       "general_dialogue": 45,
@@ -153,19 +154,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 26,
-      "hindi_devanagari": 35,
+      "hindi_devanagari": 36,
       "european_latin": 19,
       "cjk_japanese": 9,
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 126,
-        "loss": 2.4809,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 27.44
-      },
       {
         "step": 127,
         "loss": 2.1519,
@@ -333,32 +327,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 27.95
+      },
+      {
+        "step": 151,
+        "loss": 2.4563,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.41
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 163,
+    "current_samples": 164,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 337,
+        "remaining_samples": 336,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2837,
+        "remaining_samples": 2836,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9837,
+        "remaining_samples": 9836,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
