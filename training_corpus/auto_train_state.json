@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 141,
-  "samples_added": 163,
-  "ai_generated_questions": 103,
+  "cycles_completed": 142,
+  "samples_added": 164,
+  "ai_generated_questions": 104,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -109,21 +109,22 @@
     "Methyl, I am planning a 10-day solo backpacking trip through Himachal Pradesh and Uttarakhand in late spring and need help researching current permit rules, reliable bus or shared cab routes between hill towns, and realistic daily budget ranges. Can you organize what I should look up first and give me a solid baseline so I can plan my itinerary?",
     "Methyl, necesito hacer una investigación web exhaustiva para comparar tres herramientas de automatización de flujo de trabajo de código abierto (n8n, Activepieces y Windmill) enfocadas en pipelines de datos, integraciones con APIs REST y despliegue autohospedado en Docker. ¿Qué criterios debería evaluar, cómo estructuro la búsqueda y qué diferencias clave debo verificar en sus documentaciones ofic",
     "Methyl, j'ai un entretien d'embauche demain matin pour un poste de chef de projet bilingue français-anglais dans une entreprise tech, et j'aimerais m'entraîner sur la façon de présenter un projet complexe qui a pris du retard tout en gardant un ton confiant et orienté solutions. Peux-tu me donner une structure claire, des exemples de phrases en français et en anglais, et quelques conseils pratique",
-    "মেথিল, আমি বাংলা ও ইংরেজি মিশিয়ে প্রজেক্ট ডকুমেন্টেশন এবং দৈনন্দিন কাজের রিমাইন্ডার গুছিয়ে রাখতে চাই—একই সাথে কোডের স্নিপেটও সেভ করে রাখা যাবে এমন কোনো সহজ সিস্টেম বা ওয়ার্কফ্লো কীভাবে তৈরি করতে পারি?"
+    "মেথিল, আমি বাংলা ও ইংরেজি মিশিয়ে প্রজেক্ট ডকুমেন্টেশন এবং দৈনন্দিন কাজের রিমাইন্ডার গুছিয়ে রাখতে চাই—একই সাথে কোডের স্নিপেটও সেভ করে রাখা যাবে এমন কোনো সহজ সিস্টেম বা ওয়ার্কফ্লো কীভাবে তৈরি করতে পারি?",
+    "मेथिल, मला माझ्या छोट्या ऑनलाइन बेकरी व्यवसायासाठी मराठी, हिंदी आणि इंग्रजीमध्ये ग्राहकांचे प्रतिसाद तयार करायचे आहेत, तसेच ऑर्डर ट्रॅकिंगसाठी एक सोपा Python स्क्रिप्ट आणि WhatsApp/वेब नोटिफिकेशनचा फ्लो तयार करायचा आहे. मी सुरुवात कशी करू?"
   ],
-  "last_run_at": "2026-12-22 16:42:07",
+  "last_run_at": "2026-12-22 16:49:24",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি বাংলা ও ইংরেজি মিশিয়ে প্রজেক্ট ডকুমেন্টেশন এবং দৈনন্দিন কাজের রিমাইন্ডার গুছিয়ে রাখতে চাই—একই সাথে কোডের স্নিপেটও সেভ করে রাখা যাবে এমন কোনো সহজ সিস্টেম বা ওয়ার্কফ্লো কীভাবে তৈরি করতে পারি?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला माझ्या छोट्या ऑनलाइन बेकरी व्यवसायासाठी मराठी, हिंदी आणि इंग्रजीमध्ये ग्राहकांचे प्रतिसाद तयार करायचे आहेत, तसेच ऑर्डर ट्रॅकिंगसाठी एक सोपा Python स्क्रिप्ट आणि WhatsApp/वेब नोटिफिकेशनचा फ्लो तयार करायचा आहे. मी सुरुवात कशी करू?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 185,
+  "total_corpus_samples": 186,
   "total_clusters": 10,
-  "vocab_size": 8384,
+  "vocab_size": 8438,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
-    "coding_web_dev": 26,
+    "coding_web_dev": 27,
     "identity_memory": 42,
     "image_vision_media": 8,
     "general_dialogue": 47,
@@ -135,10 +136,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 163,
+    "step": 164,
     "target_steps": 2000,
-    "progress_pct": 29.07,
-    "total_tokens_trained": 10951,
+    "progress_pct": 28.8,
+    "total_tokens_trained": 11022,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -148,13 +149,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4133,
+    "current_loss": 2.4614,
     "best_loss": 0.7944,
-    "perplexity": 11.17,
+    "perplexity": 11.72,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
-      "coding_web_dev": 25,
+      "coding_web_dev": 26,
       "identity_memory": 30,
       "image_vision_media": 4,
       "general_dialogue": 47,
@@ -166,19 +167,12 @@
     "languages_trained": {
       "hinglish": 52,
       "english": 28,
-      "hindi_devanagari": 40,
+      "hindi_devanagari": 41,
       "european_latin": 22,
       "cjk_japanese": 11,
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 139,
-        "loss": 2.3961,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.39
-      },
       {
         "step": 140,
         "loss": 2.4411,
@@ -346,32 +340,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.07
+      },
+      {
+        "step": 164,
+        "loss": 2.4614,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.8
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 185,
+    "current_samples": 186,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 315,
-        "estimated_days_left": 1.8,
+        "remaining_samples": 314,
+        "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2815,
+        "remaining_samples": 2814,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9815,
+        "remaining_samples": 9814,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
