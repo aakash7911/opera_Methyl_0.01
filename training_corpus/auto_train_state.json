@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 66,
-  "samples_added": 110,
-  "ai_generated_questions": 48,
+  "cycles_completed": 67,
+  "samples_added": 111,
+  "ai_generated_questions": 49,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -56,22 +56,23 @@
     "মেথিল, আমি কলকাতায় একটি ছোট হাতে তৈরি চামড়ার ব্যাগ ও অ্যাক্সেসরিজের ব্যবসা শুরু করেছি। অনলাইন অর্ডার, কাস্টমার মেসেজ আর ডেলিভারি আপডেট সামলাতে আমার কী কী টুলস বা ওয়ার্কফ্লো ব্যবহার করা উচিত?",
     "மெத்தில், நான் சென்னையில் ஒரு சிறிய கைவினைத் தேநீர் மற்றும் மசாலாப் பொடி கடை நடத்துகிறேன். என் வாடிக்கையாளர்களுக்கு வாட்ஸ்அப்பில் ஆர்டர் எடுக்கவும், மாதாந்திர வாடிக்கையாளர்களை நினைவுபடுத்தவும், வாராந்திர விற்பனை விவரங்களை எளிய முறையில் கணக்குப் பார்க்கவும் எனக்கு ஒரு சுலபமான வழி வேண்டும். இதை எப்படி அமைக்கலாம்?",
     "メチル、私は小さな自家製ジャムと焼き菓子のオンラインストアを運営しています。リピーターを増やし、季節ごとの新作を効率よく案内するためのLINE公式アカウントやメール配信の運用方法を教えてください。さらに、注文管理や在庫確認のちょっとした作業も自動化できるか知りたいです。",
-    "मेथिल, मैं एक कॉलेज स्टूडेंट हूँ जो अपना खुद का यूट्यूब चैनल शुरू करना चाहता है जहाँ मैं हिंदी, हिंग्लिश और अंग्रेज़ी में टेक रिव्यू और कोडिंग ट्यूटोरियल बना सकूँ। मुझे स्क्रिप्ट लिखने, वीडियो एडिटिंग के वर्कफ़्लो को तेज़ करने और अलग-अलग भाषाओं के दर्शकों तक पहुँचने के लिए एक व्यावहारिक योजना बताओ।"
+    "मेथिल, मैं एक कॉलेज स्टूडेंट हूँ जो अपना खुद का यूट्यूब चैनल शुरू करना चाहता है जहाँ मैं हिंदी, हिंग्लिश और अंग्रेज़ी में टेक रिव्यू और कोडिंग ट्यूटोरियल बना सकूँ। मुझे स्क्रिप्ट लिखने, वीडियो एडिटिंग के वर्कफ़्लो को तेज़ करने और अलग-अलग भाषाओं के दर्शकों तक पहुँचने के लिए एक व्यावहारिक योजना बताओ।",
+    "Methyl, tengo una pequeña cafetería de especialidad en Madrid y quiero lanzar pedidos anticipados por WhatsApp y automatizar el recordatorio de reposición de granos de café y leche. ¿Cómo puedo organizar todo sin que se me escape nada durante las horas punta?"
   ],
-  "last_run_at": "2026-12-22 08:09:53",
+  "last_run_at": "2026-12-22 08:14:16",
   "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, tengo una pequeña cafetería de especialidad en Madrid y quiero lanzar pedidos anticipados por WhatsApp y automatizar el recordatorio de reposición de granos de café y leche. ¿Cómo puedo organizar todo sin que se me escape nada durante las horas punta?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 118,
+  "total_corpus_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 5159,
+  "vocab_size": 5224,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 21,
+    "identity_memory": 23,
     "image_vision_media": 4,
     "general_dialogue": 25,
     "phone_automation": 9,
@@ -82,10 +83,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 110,
+    "step": 111,
     "target_steps": 2000,
-    "progress_pct": 28.27,
-    "total_tokens_trained": 7188,
+    "progress_pct": 28.51,
+    "total_tokens_trained": 7259,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -95,14 +96,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2634,
+    "current_loss": 2.2306,
     "best_loss": 0.7944,
-    "perplexity": 9.62,
+    "perplexity": 9.31,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 15,
-      "identity_memory": 16,
+      "identity_memory": 17,
       "image_vision_media": 4,
       "general_dialogue": 25,
       "phone_automation": 9,
@@ -114,18 +115,11 @@
       "hinglish": 46,
       "english": 23,
       "hindi_devanagari": 19,
-      "european_latin": 11,
+      "european_latin": 12,
       "cjk_japanese": 6,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 86,
-        "loss": 2.096,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.53
-      },
       {
         "step": 87,
         "loss": 2.0057,
@@ -293,32 +287,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.27
+      },
+      {
+        "step": 111,
+        "loss": 2.2306,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.51
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 118,
+    "current_samples": 120,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 382,
+        "remaining_samples": 380,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2882,
+        "remaining_samples": 2880,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9882,
+        "remaining_samples": 9880,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
