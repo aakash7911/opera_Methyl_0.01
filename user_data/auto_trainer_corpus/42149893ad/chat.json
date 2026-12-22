@@ -1,0 +1,23 @@
+{
+  "chat_id": "42149893ad",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-22 08:04:18",
+  "updated_at": "2026-12-22 08:05:44",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hinglish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, I run a small handmade candle and home-fragrance sho; Methyl, gestiono una peque\u00f1a tienda de reparaci\u00f3n de bicicle; Methyl, je g\u00e8re un petit atelier de c\u00e9ramique artisanale et ; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09ae\u09bf \u0995\u09b2\u0995\u09be\u09a4\u09be\u09af\u09bc \u098f\u0995\u099f\u09bf \u099b\u09cb\u099f \u09b9\u09be\u09a4\u09c7 \u09a4\u09c8\u09b0\u09bf \u099a\u09be\u09ae\u09a1\u09bc\u09be\u09b0 \u09ac\u09cd\u09af\u09be\u0997 \u0993 \u0985\u09cd\u09af\u09be\u0995; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0ba8\u0bbe\u0ba9\u0bcd \u0b9a\u0bc6\u0ba9\u0bcd\u0ba9\u0bc8\u0baf\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0b9a\u0bbf\u0bb1\u0bbf\u0baf \u0b95\u0bc8\u0bb5\u0bbf\u0ba9\u0bc8\u0ba4\u0bcd \u0ba4\u0bc7\u0ba8\u0bc0\u0bb0\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd ; \u30e1\u30c1\u30eb\u3001\u79c1\u306f\u5c0f\u3055\u306a\u690d\u7269\u5c4b\u3092\u7d4c\u55b6\u3057\u3066\u3044\u308b\u306e\u3067\u3059\u304c\u3001\u51ac\u306e\u9593\u306b\u89b3\u8449\u690d\u7269\u3092\u5143\u6c17\u306b\u4fdd\u3064\u305f\u3081\u306e\u5177\u4f53\u7684\u306a\u30b1\u30a2\u65b9\u6cd5\u3092\u6559\u3048\u3066\u3082\u3089\u3048\u307e\u3059\u304b\uff1f]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-22 08:05:44",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Methyl, mujhe apne home-based pottery studio ke liye raw clay aur glazing tools ke reliable suppliers online dhoondhne hain, main best options aur unki pricing/shipping details kaise compare karoon? || ANSWER: Apne home-based pottery studio ke liye raw clay aur glazing tools ke achhe suppliers dhoondhne ke liye pehle apni firing limit aur location ke hisaab se options shortlist karein. Sabse pehle check karein ki aapke paas electric kiln hai ya gas kiln, aur aap kis cone range (jaise cone 06, 5/6, ya 10) mein kaam karte hain, kyunki usi hisaab se stoneware, earthenware, ya porcelain clay aur matching glazes chunne padte hain. Online research karte waqt specialized ceramic supply stores, local pottery guilds, aur community forums se reviews dekhein taaki batch consistency, shelf life, aur packaging quality ka andaza lag sake. Jab suppliers compare karein, toh sirf item ki keemat mat dekhein; heavy clay boxes aur liquid glazes par shipping cost kaafi zyada ho sakti hai, isliye flat-rate shipping, local pickup ya regional warehouse availability, minimum order thresholds, aur breakages ke liye replacement policy zaroor compare karein. Ek simple comparison sheet banayein jisme clay type, weight per box, glaze finish/food-safety info, delivery time, aur total landed cost likhein, aur bade order se pehle ek sample box ya test pint order karke apni clay body aur kiln schedule ke saath test kar lein.",
+      "timestamp": "2026-12-22 08:05:44",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
