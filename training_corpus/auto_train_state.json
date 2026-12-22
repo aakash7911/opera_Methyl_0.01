@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 71,
+  "cycles_completed": 72,
   "samples_added": 113,
   "ai_generated_questions": 51,
   "consolidated_turns": 60,
@@ -61,20 +61,20 @@
     "মেথিল, আমি একটি ছোট অনলাইন বেকারি চালাই এবং ইংরেজি, হিন্দি ও বাংলা—তিন ভাষাতেই গ্রাহকদের মেসেজের দ্রুত উত্তর দিতে, অর্ডার ট্র্যাক করতে এবং একটি সাধারণ কাস্টমার সাপোর্ট স্ক্রিপ্ট তৈরি করতে চাই। তুমি কীভাবে আমাকে সাহায্য করতে পারো?",
     "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையை நடத்துகிறேன். தமிழ், ஆங்கிலம் மற்றும் ஹிந்தி மொழி பேசும் வாடிக்கையாளர்களிடம் என் ஆர்டர்கள், வாடிக்கையாளர் சேவை மற்றும் இன்ஸ்டாகிராம் விளம்பரங்களை எளிதாகக் கையாள எப்படித் திட்டமிடுவது? எனக்கு ஒரு நடைமுறை வழிமுறை சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-22 08:23:22",
+  "last_run_at": "2026-12-22 08:24:58",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையை நடத்துகிறேன். தமிழ், ஆங்கிலம் மற்றும் ஹிந்தி மொழி பேசும் வாடிக்கையாளர்களிடம் என் ஆர்டர்கள், வாடிக்கையாளர் சேவை மற்றும் இன்ஸ்டாகிராம் விளம்பரங்களை எளிதாகக் கையாள எப்படித் திட்டமிடுவது? எனக்கு ஒரு நடைமுறை வழிமுறை சொல்ல முடியுமா?",
-  "last_teacher": "browser_teacher",
+  "last_language": "Japanese",
+  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 124,
+  "total_corpus_samples": 125,
   "total_clusters": 10,
-  "vocab_size": 5370,
+  "vocab_size": 729,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 25,
+    "identity_memory": 26,
     "image_vision_media": 4,
     "general_dialogue": 27,
     "phone_automation": 9,
@@ -301,27 +301,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 124,
+    "current_samples": 125,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 376,
+        "remaining_samples": 375,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2876,
+        "remaining_samples": 2875,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9876,
+        "remaining_samples": 9875,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
