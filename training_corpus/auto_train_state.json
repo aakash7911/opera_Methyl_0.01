@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 32,
-  "samples_added": 81,
-  "ai_generated_questions": 18,
+  "cycles_completed": 33,
+  "samples_added": 82,
+  "ai_generated_questions": 19,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -27,24 +27,25 @@
     "Methyl, mujhe browser automation ke liye Playwright aur Puppeteer ke beech detail comparison chahiye — kaunsa kab choose karna chahiye aur main-main differences kya hain?",
     "मेथिल, क्या आप वेब रिसर्च करके बता सकते हैं कि छोटे ई-कॉमर्स बिज़नेस के लिए भारत में सबसे अच्छे पेमेंट गेटवे कौन-से हैं, और उनकी फीस व खासियत की तुलना कैसे की जाए?",
     "Methyl, can you do some web research and compare the main differences between SQLite, DuckDB, and PostgreSQL for analytical workloads and embedded app data?",
-    "Methyl, peux-tu faire une recherche web pour comparer les principaux protocoles de communication en temps réel pour les applications web (comme WebSockets, Server-Sent Events et WebTransport) et m'expliquer quand choisir chacun ?"
+    "Methyl, peux-tu faire une recherche web pour comparer les principaux protocoles de communication en temps réel pour les applications web (comme WebSockets, Server-Sent Events et WebTransport) et m'expliquer quand choisir chacun ?",
+    "মেথিল, একটি নতুন SaaS প্রোডাক্টের জন্য ল্যান্ডিং পেজ ডিজাইন ও কনভার্সন অপ্টিমাইজেশন নিয়ে কিছু ওয়েব রিসার্চ করে গুছিয়ে বলবে? আমি চাই পেজটি পরিষ্কার হোক এবং সাইনআপ বা ডেমো বুকিংয়ের হার বাড়ে।"
   ],
-  "last_run_at": "2026-12-22 04:16:38",
+  "last_run_at": "2026-12-22 04:23:02",
   "last_cluster": "web_research_task",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu faire une recherche web pour comparer les principaux protocoles de communication en temps réel pour les applications web (comme WebSockets, Server-Sent Events et WebTransport) et m'expliquer quand choisir chacun ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, একটি নতুন SaaS প্রোডাক্টের জন্য ল্যান্ডিং পেজ ডিজাইন ও কনভার্সন অপ্টিমাইজেশন নিয়ে কিছু ওয়েব রিসার্চ করে গুছিয়ে বলবে? আমি চাই পেজটি পরিষ্কার হোক এবং সাইনআপ বা ডেমো বুকিংয়ের হার বাড়ে।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 87,
+  "total_corpus_samples": 88,
   "total_clusters": 10,
-  "vocab_size": 2960,
+  "vocab_size": 3088,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 9,
     "identity_memory": 13,
     "image_vision_media": 4,
-    "general_dialogue": 14,
+    "general_dialogue": 15,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -53,11 +54,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 81,
+    "step": 82,
     "target_steps": 2000,
-    "progress_pct": 30.77,
-    "total_tokens_trained": 5129,
-    "vocab_size": 517,
+    "progress_pct": 31.37,
+    "total_tokens_trained": 5200,
+    "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -66,16 +67,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7074,
+    "current_loss": 1.6167,
     "best_loss": 0.7944,
-    "perplexity": 5.51,
+    "perplexity": 5.04,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 10,
       "image_vision_media": 4,
-      "general_dialogue": 14,
+      "general_dialogue": 15,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
@@ -84,19 +85,12 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 21,
-      "hindi_devanagari": 9,
+      "hindi_devanagari": 10,
       "european_latin": 5,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 57,
-        "loss": 6.2021,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 2.15
-      },
       {
         "step": 58,
         "loss": 6.1802,
@@ -264,32 +258,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 30.77
+      },
+      {
+        "step": 82,
+        "loss": 1.6167,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 87,
+    "current_samples": 88,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 413,
+        "remaining_samples": 412,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2913,
+        "remaining_samples": 2912,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9913,
+        "remaining_samples": 9912,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
