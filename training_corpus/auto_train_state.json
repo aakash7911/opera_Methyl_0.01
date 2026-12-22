@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 115,
-  "samples_added": 148,
-  "ai_generated_questions": 86,
+  "cycles_completed": 116,
+  "samples_added": 149,
+  "ai_generated_questions": 87,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -94,21 +94,22 @@
     "मेथिल, मुझे भारत में अपने छोटे ई-कॉमर्स स्टोर के लिए एक भरोसेमंद शिपिंग एग्रीगेटर चुनने में मदद करो। मुझे 'हाइपरलोकल डिलीवरी' और 'पैन-इंडिया कूरियर' दोनों के लिए विकल्पों पर शोध करके बताओ कि किन बातों का ध्यान रखना चाहिए, और एक तुलनात्मक योजना बनाओ।",
     "Methyl, I am building a small static documentation site and need a reliable client-side search library that works without a backend server and handles around 3,000 pages smoothly. Can you research and compare top options like Lunr.js, FlexSearch, and Fuse.js, including index size, query speed, and fuzzy search trade-offs?",
     "মেথিল, আমি Python এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, চালানোর উপযোগী (runnable) দৈনন্দিন খরচের হিসাব রাখার CLI অ্যাপ্লিকেশন তৈরি করতে চাই, যেখানে খরচ যোগ করা, তালিকা দেখা, ক্যাটাগরি অনুযায়ী মোট হিসাব দেখা এবং `unittest` দিয়ে যাচাই করার সুবিধা থাকবে। দয়া করে একাধিক ফাইলে (`FILE: path` এবং কোড ব্লকসহ) পুরো কোডটি লিখে দাও।",
-    "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प हवा आहे, ज्यामध्ये खर्चाची नोंद करणे, श्रेणी (category) नुसार एकूण खर्च पाहणे आणि CSV मध्ये निर्यात (export) करण्याची सुविधा असावी. कृपया multi-file स्वरूपात (`FILE: path` आणि code blocks सह) संपूर्ण कोड द्या."
+    "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प हवा आहे, ज्यामध्ये खर्चाची नोंद करणे, श्रेणी (category) नुसार एकूण खर्च पाहणे आणि CSV मध्ये निर्यात (export) करण्याची सुविधा असावी. कृपया multi-file स्वरूपात (`FILE: path` आणि code blocks सह) संपूर्ण कोड द्या.",
+    "மெத்தில், Python மற்றும் FastAPI, SQLite ஆகியவற்றைப் பயன்படுத்தி ஒரு சிறிய பணிகள் மேலாண்மை (Task Manager) REST API உருவாக்க முழுமையான, இயக்கக்கூடிய (runnable) பல-கோப்பு (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகள் இருக்க வேண்டும்."
   ],
-  "last_run_at": "2026-12-22 13:56:22",
+  "last_run_at": "2026-12-22 14:03:48",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, चालणारा (runnable) खर्च व्यवस्थापक (Expense Tracker) CLI प्रकल्प हवा आहे, ज्यामध्ये खर्चाची नोंद करणे, श्रेणी (category) नुसार एकूण खर्च पाहणे आणि CSV मध्ये निर्यात (export) करण्याची सुविधा असावी. कृपया multi-file स्वरूपात (`FILE: path` आणि code blocks सह) संपूर्ण कोड द्या.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், Python மற்றும் FastAPI, SQLite ஆகியவற்றைப் பயன்படுத்தி ஒரு சிறிய பணிகள் மேலாண்மை (Task Manager) REST API உருவாக்க முழுமையான, இயக்கக்கூடிய (runnable) பல-கோப்பு (multi-file) குறியீட்டைத் தர முடியுமா? `FILE: path` வடிவத்தில் கோப்புகள் இருக்க வேண்டும்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 161,
+  "total_corpus_samples": 162,
   "total_clusters": 10,
-  "vocab_size": 7738,
+  "vocab_size": 7785,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
-    "coding_web_dev": 18,
+    "coding_web_dev": 19,
     "identity_memory": 37,
     "image_vision_media": 4,
     "general_dialogue": 45,
@@ -120,10 +121,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 148,
+    "step": 149,
     "target_steps": 2000,
-    "progress_pct": 28.83,
-    "total_tokens_trained": 9886,
+    "progress_pct": 28.31,
+    "total_tokens_trained": 9957,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -133,13 +134,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3718,
+    "current_loss": 2.4617,
     "best_loss": 0.7944,
-    "perplexity": 10.72,
+    "perplexity": 11.72,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
-      "coding_web_dev": 17,
+      "coding_web_dev": 18,
       "identity_memory": 27,
       "image_vision_media": 4,
       "general_dialogue": 45,
@@ -154,16 +155,9 @@
       "hindi_devanagari": 34,
       "european_latin": 19,
       "cjk_japanese": 9,
-      "indic_regional": 9
+      "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 124,
-        "loss": 2.3223,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.36
-      },
       {
         "step": 125,
         "loss": 2.487,
@@ -331,32 +325,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.83
+      },
+      {
+        "step": 149,
+        "loss": 2.4617,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 28.31
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 161,
+    "current_samples": 162,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 339,
+        "remaining_samples": 338,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2839,
+        "remaining_samples": 2838,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9839,
+        "remaining_samples": 9838,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
