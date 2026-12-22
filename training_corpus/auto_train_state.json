@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 86,
-  "samples_added": 123,
-  "ai_generated_questions": 61,
+  "cycles_completed": 87,
+  "samples_added": 124,
+  "ai_generated_questions": 62,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -69,24 +69,25 @@
     "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems ke deadlocks aur page replacement algorithms mein bahut confusion ho raha hai, kaise revise karoon?",
     "मेथिल, मैं अगले महीने UPSC CSE प्रारंभिक परीक्षा के लिए तैयारी कर रहा हूँ और मुझे भारतीय राजव्यवस्था (Indian Polity) में मौलिक अधिकार (Fundamental Rights) और नीति निदेशक तत्व (DPSP) के बीच के मुख्य अंतर तथा परीक्षा में आने वाले ट्रिकी सवालों से बचने के तरीके समझने हैं। क्या तुम इसे सरल और व्यवस्थित तरीके से समझा सकते हो?",
     "Methyl, la próxima semana tengo mi examen de química orgánica y siempre me confundo con las reacciones de sustitución nucleofílica SN1 y SN2. ¿Me explicas la diferencia clave y cómo decidir cuál ocurre en cada caso?",
-    "Methyl, j'ai mon partiel de droit constitutionnel dans dix jours et je confonds toujours le contrôle de constitutionnalité a priori et a posteriori. Peux-tu m'aider à bien les distinguer et me proposer une méthode de révision efficace ?"
+    "Methyl, j'ai mon partiel de droit constitutionnel dans dix jours et je confonds toujours le contrôle de constitutionnalité a priori et a posteriori. Peux-tu m'aider à bien les distinguer et me proposer une méthode de révision efficace ?",
+    "মেথিল, সামনের মাসে আমার ডেটা স্ট্রাকচারস এবং অ্যালগরিদমস (DSA) পরীক্ষার প্রস্তুতির জন্য শেষ তিন সপ্তাহের একটি কার্যকর রিভিশন পরিকল্পনা তৈরি করে দিতে পারবে?"
   ],
-  "last_run_at": "2026-12-22 10:03:15",
+  "last_run_at": "2026-12-22 10:10:33",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai mon partiel de droit constitutionnel dans dix jours et je confonds toujours le contrôle de constitutionnalité a priori et a posteriori. Peux-tu m'aider à bien les distinguer et me proposer une méthode de révision efficace ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, সামনের মাসে আমার ডেটা স্ট্রাকচারস এবং অ্যালগরিদমস (DSA) পরীক্ষার প্রস্তুতির জন্য শেষ তিন সপ্তাহের একটি কার্যকর রিভিশন পরিকল্পনা তৈরি করে দিতে পারবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 136,
+  "total_corpus_samples": 137,
   "total_clusters": 10,
-  "vocab_size": 6067,
+  "vocab_size": 6156,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 31,
     "image_vision_media": 4,
-    "general_dialogue": 30,
+    "general_dialogue": 31,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -95,10 +96,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 123,
+    "step": 124,
     "target_steps": 2000,
-    "progress_pct": 28.0,
-    "total_tokens_trained": 8111,
+    "progress_pct": 28.36,
+    "total_tokens_trained": 8182,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -108,16 +109,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3757,
+    "current_loss": 2.3223,
     "best_loss": 0.7944,
-    "perplexity": 10.76,
+    "perplexity": 10.2,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 15,
       "identity_memory": 21,
       "image_vision_media": 4,
-      "general_dialogue": 30,
+      "general_dialogue": 31,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -126,19 +127,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 24,
-      "hindi_devanagari": 23,
+      "hindi_devanagari": 24,
       "european_latin": 16,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 99,
-        "loss": 2.1563,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.58
-      },
       {
         "step": 100,
         "loss": 2.3092,
@@ -306,32 +300,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.0
+      },
+      {
+        "step": 124,
+        "loss": 2.3223,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.36
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 136,
+    "current_samples": 137,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 364,
+        "remaining_samples": 363,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2864,
+        "remaining_samples": 2863,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9864,
+        "remaining_samples": 9863,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
