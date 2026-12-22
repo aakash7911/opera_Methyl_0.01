@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Mehta — Creative Developer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">aarav.dev</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-btn" aria-label="Switch color theme">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack &amp; UI Engineer</p>
+          <h1>Fast, accessible web apps built with care.</h1>
+          <p class="hero-subtext">
+            Main modern interfaces aur scalable web systems banata hoon jo clean design ko real-world performance ke saath jodte hain.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="status-row">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for select projects</span>
+          </div>
+          <p class="card-quote">"Good software feels effortless because the complexity stays hidden."</p>
+          <ul class="hero-metrics">
+            <li><strong>5+</strong><span>Years building web apps</span></li>
+            <li><strong>28</strong><span>Shipped client &amp; OSS tools</span></li>
+            <li><strong>99</strong><span>Lighthouse performance score</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2>Clarity first, craft in every detail.</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            Pichhle paanch saalon se main startups, design teams aur independent founders ke saath kaam kar raha hoon taaki ideas ko reliable products mein badla ja sake.
+          </p>
+          <p>
+            Mera focus semantic markup, responsive layouts, keyboard accessibility aur clean state logic par rehta hai jisse codebase aage chal kar bhi easy to maintain rahe.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Projects that solve real problems.</h2>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Web App</span>
+              <span>2026</span>
+            </div>
+            <h3>PulseBoard Analytics</h3>
+            <p>
+              Real-time event telemetry dashboard with keyboard-first filtering, CSV export, and low-latency chart updates.
+            </p>
+            <ul class="tag-list">
+              <li>TypeScript</li>
+              <li>React</li>
+              <li>WebSockets</li>
+            </ul>
+            <a href="#contact" class="text-link">Request case study</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Design System</span>
+              <span>2025</span>
+            </div>
+            <h3>QuietUI Components</h3>
+            <p>
+              Accessible UI primitive library featuring focus management, high-contrast tokens, and zero-dependency styling.
+            </p>
+            <ul class="tag-list">
+              <li>HTML5</li>
+              <li>CSS Grid</li>
+              <li>ARIA</li>
+            </ul>
+            <a href="#contact" class="text-link">Request case study</a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta">
+              <span>Developer Tool</span>
+              <span>2025</span>
+            </div>
+            <h3>EnvGuard CLI</h3>
+            <p>
+              Local environment variable validator that catches missing secrets and type mismatches before deployment.
+            </p>
+            <ul class="tag-list">
+              <li>Node.js</li>
+              <li>CLI</li>
+              <li>Testing</li>
+            </ul>
+            <a href="#contact" class="text-link">Request case study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core skills and stack.</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Frontend Architecture</h3>
+            <ul class="clean-list">
+              <li>Semantic HTML5 &amp; WCAG accessibility</li>
+              <li>Responsive CSS, Flexbox, Grid &amp; custom properties</li>
+              <li>Component state, routing &amp; client performance</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Backend &amp; APIs</h3>
+            <ul class="clean-list">
+              <li>REST &amp; event-driven service design</li>
+              <li>Relational schema modeling &amp; query tuning</li>
+              <li>Authentication, rate limiting &amp; observability</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Product &amp; Delivery</h3>
+            <ul class="clean-list">
+              <li>Rapid prototyping &amp; interactive wireframes</li>
+              <li>Automated testing &amp; CI/CD pipelines</li>
+              <li>Clear technical documentation &amp; handoffs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Let us build something useful.</h2>
+          <p class="contact-copy">
+            Naya product launch karna ho ya existing web app ko speed aur UX ke liye polish karna ho, neeche form bhar kar message bhejein.
+          </p>
+        </div>
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Riya Sharma" required />
+            <small class="error-msg" data-for="name"></small>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" placeholder="riya@example.com" required />
+            <small class="error-msg" data-for="email"></small>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Timeline, goals, aur scope ke baare mein likhein..." required></textarea>
+            <small class="error-msg" data-for="message"></small>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Aarav Mehta. Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#hero" class="text-link">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
