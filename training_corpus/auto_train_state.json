@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 37,
-  "samples_added": 85,
-  "ai_generated_questions": 22,
+  "cycles_completed": 38,
+  "samples_added": 86,
+  "ai_generated_questions": 23,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -31,21 +31,22 @@
     "মেথিল, একটি নতুন SaaS প্রোডাক্টের জন্য ল্যান্ডিং পেজ ডিজাইন ও কনভার্সন অপ্টিমাইজেশন নিয়ে কিছু ওয়েব রিসার্চ করে গুছিয়ে বলবে? আমি চাই পেজটি পরিষ্কার হোক এবং সাইনআপ বা ডেমো বুকিংয়ের হার বাড়ে।",
     "மெத்தில், நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடை தொடங்கப் போகிறேன். சுய-வெளியீட்டு எழுத்தாளர்களின் புத்தகங்களைச் சேர்க்க, இணையத்தில் ஆய்வு செய்து (web research) சிறந்த முறைகள் மற்றும் பரிந்துரைகளைத் தர முடியுமா?",
     "メチル、個人のポートフォリオサイトを素早く公開したいのですが、Next.jsとAstroのどちらを選ぶべきでしょうか？デプロイの手順やディレクトリ構成の例も教えてください。",
-    "Methyl, mujhe apne daily WhatsApp aur email notifications manage karne mein bahut time lagta hai aur main ek simple Python script ya automation workflow banana chahta hoon jo urgent alerts ko highlight kare. Kya tum mujhe iska ek practical architecture aur starter code de sakte ho?"
+    "Methyl, mujhe apne daily WhatsApp aur email notifications manage karne mein bahut time lagta hai aur main ek simple Python script ya automation workflow banana chahta hoon jo urgent alerts ko highlight kare. Kya tum mujhe iska ek practical architecture aur starter code de sakte ho?",
+    "मेथिल, मुझे अपने नए AI बैकएंड और REST API प्रोजेक्ट के लिए Python में FastAPI और Flask के बीच चुनना है। दोनों के बीच मुख्य अंतर और सही चुनाव के बारे में विस्तार से बताओ।"
   ],
-  "last_run_at": "2026-12-22 04:51:11",
+  "last_run_at": "2026-12-22 04:58:22",
   "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe apne daily WhatsApp aur email notifications manage karne mein bahut time lagta hai aur main ek simple Python script ya automation workflow banana chahta hoon jo urgent alerts ko highlight kare. Kya tum mujhe iska ek practical architecture aur starter code de sakte ho?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे अपने नए AI बैकएंड और REST API प्रोजेक्ट के लिए Python में FastAPI और Flask के बीच चुनना है। दोनों के बीच मुख्य अंतर और सही चुनाव के बारे में विस्तार से बताओ।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 91,
+  "total_corpus_samples": 92,
   "total_clusters": 10,
-  "vocab_size": 3366,
+  "vocab_size": 3420,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 11,
+    "coding_web_dev": 12,
     "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 15,
@@ -57,10 +58,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 85,
+    "step": 86,
     "target_steps": 2000,
-    "progress_pct": 29.5,
-    "total_tokens_trained": 5413,
+    "progress_pct": 28.53,
+    "total_tokens_trained": 5484,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -70,13 +71,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9337,
+    "current_loss": 2.096,
     "best_loss": 0.7944,
-    "perplexity": 6.92,
+    "perplexity": 8.13,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 10,
       "image_vision_media": 4,
       "general_dialogue": 15,
@@ -88,19 +89,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 21,
-      "hindi_devanagari": 10,
+      "hindi_devanagari": 11,
       "european_latin": 5,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 61,
-        "loss": 6.2083,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 2.24
-      },
       {
         "step": 62,
         "loss": 6.2414,
@@ -268,32 +262,39 @@
         "cluster": "coding_web_dev",
         "language": "hinglish",
         "progress_pct": 29.5
+      },
+      {
+        "step": 86,
+        "loss": 2.096,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.53
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 91,
+    "current_samples": 92,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 409,
+        "remaining_samples": 408,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2909,
+        "remaining_samples": 2908,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9909,
+        "remaining_samples": 9908,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
