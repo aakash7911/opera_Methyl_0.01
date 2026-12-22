@@ -2,8 +2,8 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 16,
-  "samples_added": 67,
+  "cycles_completed": 17,
+  "samples_added": 68,
   "ai_generated_questions": 5,
   "consolidated_turns": 60,
   "used_prompts": [
@@ -13,24 +13,25 @@
     "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
     "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
     "Comment puis-je automatiser le tri de mes e-mails professionnels et extraire les pièces jointes importantes dans un dossier spécifique sans perdre le contexte des conversations ?",
-    "एखाद्या नवीन शहरात स्वस्त आणि सुरक्षित प्रवासासाठी मी कोणते ॲप्स आणि सोप्या सवयी वापरू शकतो?"
+    "एखाद्या नवीन शहरात स्वस्त आणि सुरक्षित प्रवासासाठी मी कोणते ॲप्स आणि सोप्या सवयी वापरू शकतो?",
+    "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?"
   ],
-  "last_run_at": "2026-12-22 02:22:15",
+  "last_run_at": "2026-12-22 02:28:40",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "एखाद्या नवीन शहरात स्वस्त आणि सुरक्षित प्रवासासाठी मी कोणते ॲप्स आणि सोप्या सवयी वापरू शकतो?",
+  "last_language": "Tamil",
+  "last_prompt": "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 73,
+  "total_corpus_samples": 74,
   "total_clusters": 10,
-  "vocab_size": 1776,
+  "vocab_size": 1848,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 8,
     "identity_memory": 8,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -39,11 +40,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 67,
+    "step": 68,
     "target_steps": 2000,
-    "progress_pct": 33.91,
-    "total_tokens_trained": 4135,
-    "vocab_size": 461,
+    "progress_pct": 32.4,
+    "total_tokens_trained": 4206,
+    "vocab_size": 465,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -52,16 +53,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.1275,
+    "current_loss": 1.3771,
     "best_loss": 0.7944,
-    "perplexity": 3.09,
+    "perplexity": 3.96,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 7,
       "identity_memory": 5,
       "image_vision_media": 4,
-      "general_dialogue": 8,
+      "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
@@ -70,17 +71,10 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 20,
-      "hindi_devanagari": 4,
+      "hindi_devanagari": 5,
       "european_latin": 2
     },
     "loss_history": [
-      {
-        "step": 43,
-        "loss": 6.2039,
-        "cluster": "general_dialogue",
-        "language": "hinglish",
-        "progress_pct": 1.68
-      },
       {
         "step": 44,
         "loss": 6.1897,
@@ -248,32 +242,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 33.91
+      },
+      {
+        "step": 68,
+        "loss": 1.3771,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 32.4
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 73,
+    "current_samples": 74,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 427,
+        "remaining_samples": 426,
         "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2927,
+        "remaining_samples": 2926,
         "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9927,
+        "remaining_samples": 9926,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
