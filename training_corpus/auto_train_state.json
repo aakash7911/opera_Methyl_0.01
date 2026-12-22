@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 52,
-  "samples_added": 99,
-  "ai_generated_questions": 37,
+  "cycles_completed": 53,
+  "samples_added": 100,
+  "ai_generated_questions": 38,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -45,21 +45,22 @@
     "Methyl, necesito organizar una ruta de 5 días para conocer la Ciudad de México combinando comida callejera, museos y caminatas tranquilas sin saturarme cada día. ¿Cómo me recomiendas estructurarla y qué detalles prácticos debería tener en cuenta?",
     "Methyl, j'aimerais automatiser la sauvegarde quotidienne de mes fichiers importants vers un serveur distant ou un stockage cloud avec un script Python propre et fiable. Comment structurer ce projet et gérer les erreurs proprement ?",
     "মেথিল, আমি একটি ছোট ই-কমার্স স্টোর চালাচ্ছি এবং গ্রাহকদের অর্ডার ট্র্যাকিং, রিটার্ন রিকোয়েস্ট এবং সাধারণ প্রশ্নের উত্তর দেওয়ার কাজটি অটোমেট করতে চাই। ওয়েব ও মেসেজিং চ্যানেলের জন্য কীভাবে একটি কার্যকর ওয়েব অটোমেশন ও চ্যাট ফ্লো সাজানো যায়, তার একটি বিস্তারিত গাইড দাও।",
-    "मेथिल, मी पुण्यात एक लहान बेकरी चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि ग्राहकांचे फॉलो-अप सोप्या पद्धतीने सांभाळायचे आहेत. मी व्हॉट्सॲप, गुगल शीट्स आणि छोट्या वेब/ऑटोमेशन स्क्रिप्टचा वापर कसा करू शकतो, तसेच मराठी, हिंदी आणि इंग्रजी बोलणाऱ्या ग्राहकांना एकाच वेळी योग्य प्रतिसाद कसा देऊ शकतो?"
+    "मेथिल, मी पुण्यात एक लहान बेकरी चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि ग्राहकांचे फॉलो-अप सोप्या पद्धतीने सांभाळायचे आहेत. मी व्हॉट्सॲप, गुगल शीट्स आणि छोट्या वेब/ऑटोमेशन स्क्रिप्टचा वापर कसा करू शकतो, तसेच मराठी, हिंदी आणि इंग्रजी बोलणाऱ्या ग्राहकांना एकाच वेळी योग्य प्रतिसाद कसा देऊ शकतो?",
+    "மெத்தில், நான் ஒரு சின்ன ரீடெய்ல் கடை நடத்துறேன்; பில்லிங், ஸ்டாக் கணக்கு, WhatsApp-ல ஆர்டர் அப்டேட் அனுப்புறது இது மூணையுமே ஆட்டோமேட் பண்ண Python வெச்சு ஒரு சின்ன டூல் செய்யணும். எந்த லைப்ரரிகள் யூஸ் பண்ணலாம், எப்படி கட்டமைக்கலாம்?"
   ],
-  "last_run_at": "2026-12-22 06:41:33",
+  "last_run_at": "2026-12-22 06:48:45",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी पुण्यात एक लहान बेकरी चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि ग्राहकांचे फॉलो-अप सोप्या पद्धतीने सांभाळायचे आहेत. मी व्हॉट्सॲप, गुगल शीट्स आणि छोट्या वेब/ऑटोमेशन स्क्रिप्टचा वापर कसा करू शकतो, तसेच मराठी, हिंदी आणि इंग्रजी बोलणाऱ्या ग्राहकांना एकाच वेळी योग्य प्रतिसाद कसा देऊ शकतो?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் ஒரு சின்ன ரீடெய்ல் கடை நடத்துறேன்; பில்லிங், ஸ்டாக் கணக்கு, WhatsApp-ல ஆர்டர் அப்டேட் அனுப்புறது இது மூணையுமே ஆட்டோமேட் பண்ண Python வெச்சு ஒரு சின்ன டூல் செய்யணும். எந்த லைப்ரரிகள் யூஸ் பண்ணலாம், எப்படி கட்டமைக்கலாம்?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 105,
+  "total_corpus_samples": 106,
   "total_clusters": 10,
-  "vocab_size": 4432,
+  "vocab_size": 4546,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 14,
+    "coding_web_dev": 15,
     "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 20,
@@ -71,10 +72,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 99,
+    "step": 100,
     "target_steps": 2000,
-    "progress_pct": 28.58,
-    "total_tokens_trained": 6407,
+    "progress_pct": 27.66,
+    "total_tokens_trained": 6478,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -84,13 +85,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1563,
+    "current_loss": 2.3092,
     "best_loss": 0.7944,
-    "perplexity": 8.64,
+    "perplexity": 10.07,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 13,
+      "coding_web_dev": 14,
       "identity_memory": 13,
       "image_vision_media": 4,
       "general_dialogue": 20,
@@ -105,16 +106,9 @@
       "hindi_devanagari": 16,
       "european_latin": 9,
       "cjk_japanese": 4,
-      "indic_regional": 3
+      "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 75,
-        "loss": 1.8116,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.93
-      },
       {
         "step": 76,
         "loss": 1.6037,
@@ -282,32 +276,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.58
+      },
+      {
+        "step": 100,
+        "loss": 2.3092,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 27.66
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 105,
+    "current_samples": 106,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 395,
+        "remaining_samples": 394,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2895,
+        "remaining_samples": 2894,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9895,
+        "remaining_samples": 9894,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
