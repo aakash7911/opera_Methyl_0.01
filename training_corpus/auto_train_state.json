@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 148,
-  "samples_added": 170,
-  "ai_generated_questions": 110,
+  "cycles_completed": 149,
+  "samples_added": 171,
+  "ai_generated_questions": 111,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -116,17 +116,18 @@
     "Methyl, mujhe apne startup ke liye pitch deck banani hai jisme English slides hon, Hindi mein investor talking points hon, aur team ke saath Hinglish mein brainstorming notes bhi chahiye. Kya tum meri madad kar sakte ho?",
     "मेथिल, मेरी तीन महीने बाद प्रतियोगी परीक्षा है और मुझे समझ नहीं आ रहा कि सिलेबस कैसे पूरा करूँ और रिवीजन के लिए समय कैसे निकालूँ, कोई प्रैक्टिकल टाइमटेबल और रणनीति बताओ।",
     "Methyl, I have six weeks left before my university anatomy and physiology finals, and I am struggling to retain all the pathways and structures without burning out. Can you give me a practical study plan and active recall routine that actually sticks?",
-    "Methyl, necesito investigar el mercado de cafés de especialidad en Madrid y ver qué están haciendo mis competidores directos para abrir una cafetería el próximo año. ¿Cómo podemos estructurar la búsqueda y qué fuentes o señales concretas deberíamos revisar?"
+    "Methyl, necesito investigar el mercado de cafés de especialidad en Madrid y ver qué están haciendo mis competidores directos para abrir una cafetería el próximo año. ¿Cómo podemos estructurar la búsqueda y qué fuentes o señales concretas deberíamos revisar?",
+    "Methyl, je veux comparer les réglementations européennes sur la réutilisation des eaux usées traitées pour l'irrigation agricole, notamment en France et en Espagne. Comment structurer une recherche web fiable et quelles sources cibler en priorité ?"
   ],
-  "last_run_at": "2026-12-22 17:34:07",
+  "last_run_at": "2026-12-22 17:43:05",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito investigar el mercado de cafés de especialidad en Madrid y ver qué están haciendo mis competidores directos para abrir una cafetería el próximo año. ¿Cómo podemos estructurar la búsqueda y qué fuentes o señales concretas deberíamos revisar?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je veux comparer les réglementations européennes sur la réutilisation des eaux usées traitées pour l'irrigation agricole, notamment en France et en Espagne. Comment structurer une recherche web fiable et quelles sources cibler en priorité ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 192,
+  "total_corpus_samples": 193,
   "total_clusters": 10,
-  "vocab_size": 8734,
+  "vocab_size": 8809,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 6,
@@ -137,15 +138,15 @@
     "phone_automation": 10,
     "study_exam_qa": 6,
     "detailed_code_gen": 6,
-    "web_research_task": 5
+    "web_research_task": 6
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 170,
+    "step": 171,
     "target_steps": 2000,
-    "progress_pct": 29.87,
-    "total_tokens_trained": 11448,
+    "progress_pct": 28.63,
+    "total_tokens_trained": 11519,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -155,9 +156,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3197,
+    "current_loss": 2.5249,
     "best_loss": 0.7944,
-    "perplexity": 10.17,
+    "perplexity": 12.49,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
@@ -168,24 +169,17 @@
       "phone_automation": 10,
       "study_exam_qa": 5,
       "detailed_code_gen": 3,
-      "web_research_task": 5
+      "web_research_task": 6
     },
     "languages_trained": {
       "hinglish": 53,
       "english": 29,
       "hindi_devanagari": 42,
-      "european_latin": 23,
+      "european_latin": 24,
       "cjk_japanese": 12,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 146,
-        "loss": 2.5213,
-        "cluster": "web_research_task",
-        "language": "english",
-        "progress_pct": 27.84
-      },
       {
         "step": 147,
         "loss": 2.3519,
@@ -353,32 +347,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.87
+      },
+      {
+        "step": 171,
+        "loss": 2.5249,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 28.63
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 192,
+    "current_samples": 193,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 308,
+        "remaining_samples": 307,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2808,
+        "remaining_samples": 2807,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9808,
+        "remaining_samples": 9807,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
