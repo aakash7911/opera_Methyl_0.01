@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 19,
-  "samples_added": 71,
-  "ai_generated_questions": 7,
+  "cycles_completed": 20,
+  "samples_added": 72,
+  "ai_generated_questions": 8,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -17,24 +17,25 @@
     "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
     "एखाद्या नवीन तंत्रज्ञानाबद्दल किंवा बाजारपेठेतील ट्रेंडबद्दल सखोल वेब संशोधन करताना माहिती विश्वासार्ह आहे की नाही हे कसे तपासावे, आणि महत्त्वाचे मुद्दे व्यवस्थित कसे नोंदवावेत?",
     "2026年現在の日本国内におけるリモートワークとハイブリッドワークの普及率や企業の導入動向について調べて、主要なポイントと今後の展望を教えてください。",
-    "Methyl, mujhe 2026 mein global remote aur hybrid work trends ke baare mein deep research karke batao—kaunse sectors sabse zyada flexible hain, companies return-to-office mandates ke saath kya kar rahi hain, aur employees ki productivity ya preferences mein kya bada shift aaya hai?"
+    "Methyl, mujhe 2026 mein global remote aur hybrid work trends ke baare mein deep research karke batao—kaunse sectors sabse zyada flexible hain, companies return-to-office mandates ke saath kya kar rahi hain, aur employees ki productivity ya preferences mein kya bada shift aaya hai?",
+    "मेथिल, क्या आप २०२६ में भारत के डिजिटल भुगतान और यूपीआई (UPI) क्षेत्र में आए प्रमुख आंकड़ों और बदलावों पर वेब रिसर्च करके मुख्य बिंदु बता सकते हैं?"
   ],
-  "last_run_at": "2026-12-22 22:07:40",
+  "last_run_at": "2026-12-22 22:14:36",
   "last_cluster": "web_research_task",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe 2026 mein global remote aur hybrid work trends ke baare mein deep research karke batao—kaunse sectors sabse zyada flexible hain, companies return-to-office mandates ke saath kya kar rahi hain, aur employees ki productivity ya preferences mein kya bada shift aaya hai?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, क्या आप २०२६ में भारत के डिजिटल भुगतान और यूपीआई (UPI) क्षेत्र में आए प्रमुख आंकड़ों और बदलावों पर वेब रिसर्च करके मुख्य बिंदु बता सकते हैं?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 78,
+  "total_corpus_samples": 79,
   "total_clusters": 10,
-  "vocab_size": 2027,
+  "vocab_size": 2120,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 8,
     "identity_memory": 13,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -43,11 +44,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 71,
+    "step": 72,
     "target_steps": 2000,
-    "progress_pct": 34.2,
-    "total_tokens_trained": 4419,
-    "vocab_size": 477,
+    "progress_pct": 31.07,
+    "total_tokens_trained": 4490,
+    "vocab_size": 481,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -56,16 +57,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.1024,
+    "current_loss": 1.6119,
     "best_loss": 0.7819,
-    "perplexity": 3.01,
+    "perplexity": 5.01,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 7,
       "image_vision_media": 4,
-      "general_dialogue": 8,
+      "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
@@ -74,18 +75,11 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 20,
-      "hindi_devanagari": 7,
+      "hindi_devanagari": 8,
       "european_latin": 2,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 47,
-        "loss": 6.2021,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 1.83
-      },
       {
         "step": 48,
         "loss": 6.204,
@@ -253,32 +247,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 34.2
+      },
+      {
+        "step": 72,
+        "loss": 1.6119,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 31.07
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 78,
+    "current_samples": 79,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 422,
+        "remaining_samples": 421,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2922,
+        "remaining_samples": 2921,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9922,
+        "remaining_samples": 9921,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
