@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 68,
-  "samples_added": 106,
-  "ai_generated_questions": 44,
+  "cycles_completed": 69,
+  "samples_added": 107,
+  "ai_generated_questions": 45,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -52,24 +52,25 @@
     "আমাকে Python এবং JSON স্টোরেজ ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত ও চালানোর যোগ্য (runnable) দৈনিক অভ্যাস ট্র্যাকার (Daily Habit Tracker) CLI অ্যাপ্লিকেশনের কোড দাও, যেখানে একাধিক ফাইল (`FILE: path`) ও কোড ব্লক থাকবে এবং অভ্যাস যোগ করা, সম্পন্ন হিসেবে চিহ্নিত করা ও স্ট্রিক (streak) হিসাব করার সুবিধা থাকবে।",
     "Bhai mujhe FastAPI aur SQLite ka use karke ek complete, detailed aur runnable URL shortener API chahiye jisme click counter bhi ho. Multi-file structure (`FILE: path` aur code blocks) ke saath poora code de do.",
     "¿Cómo puedo optimizar imágenes para la web y el móvil sin perder demasiada calidad visual, y qué herramientas o scripts me recomiendas para automatizarlo?",
-    "Comment puis-je préparer et redimensionner automatiquement des photos de produits pour un site e-commerce afin qu'elles chargent vite tout en restant nettes sur écran Retina ?"
+    "Comment puis-je préparer et redimensionner automatiquement des photos de produits pour un site e-commerce afin qu'elles chargent vite tout en restant nettes sur écran Retina ?",
+    "আমার ফোন থেকে তোলা শত শত ছবির ডুপ্লিকেট বা প্রায় একই রকম ছবিগুলো দ্রুত খুঁজে বের করে আলাদা করার জন্য কী কী উপায় বা পাইথন টুল ব্যবহার করতে পারি?"
   ],
-  "last_run_at": "2026-12-23 21:08:33",
+  "last_run_at": "2026-12-23 21:17:35",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Comment puis-je préparer et redimensionner automatiquement des photos de produits pour un site e-commerce afin qu'elles chargent vite tout en restant nettes sur écran Retina ?",
+  "last_language": "Bengali",
+  "last_prompt": "আমার ফোন থেকে তোলা শত শত ছবির ডুপ্লিকেট বা প্রায় একই রকম ছবিগুলো দ্রুত খুঁজে বের করে আলাদা করার জন্য কী কী উপায় বা পাইথন টুল ব্যবহার করতে পারি?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 121,
+  "total_corpus_samples": 122,
   "total_clusters": 10,
-  "vocab_size": 4380,
+  "vocab_size": 4463,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 21,
     "identity_memory": 26,
     "image_vision_media": 4,
-    "general_dialogue": 14,
+    "general_dialogue": 15,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -78,10 +79,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 106,
+    "step": 107,
     "target_steps": 2000,
-    "progress_pct": 27.13,
-    "total_tokens_trained": 6904,
+    "progress_pct": 28.47,
+    "total_tokens_trained": 6975,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -91,16 +92,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4259,
+    "current_loss": 2.2158,
     "best_loss": 0.8973,
-    "perplexity": 11.31,
+    "perplexity": 9.17,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 20,
       "identity_memory": 14,
       "image_vision_media": 4,
-      "general_dialogue": 14,
+      "general_dialogue": 15,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -109,19 +110,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 24,
-      "hindi_devanagari": 19,
+      "hindi_devanagari": 20,
       "european_latin": 11,
       "cjk_japanese": 4,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 82,
-        "loss": 1.861,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.85
-      },
       {
         "step": 83,
         "loss": 1.852,
@@ -289,32 +283,39 @@
         "cluster": "web_research_task",
         "language": "european_latin",
         "progress_pct": 27.13
+      },
+      {
+        "step": 107,
+        "loss": 2.2158,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.47
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 121,
+    "current_samples": 122,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 379,
+        "remaining_samples": 378,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2879,
+        "remaining_samples": 2878,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9879,
+        "remaining_samples": 9878,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
