@@ -1,0 +1,23 @@
+{
+  "chat_id": "29a426177c",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 01:18:41",
+  "updated_at": "2026-12-23 01:20:54",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'study_exam_qa'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, j'ai mon examen de macro\u00e9conomie dans deux semaines ; \u09ae\u09bf\u09a5\u09be\u0987\u09b2, \u0986\u09ae\u09be\u09b0 WBCS \u09aa\u09cd\u09b0\u09bf\u09b2\u09bf\u09ae\u09bf\u09a8\u09be\u09b0\u09bf \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u0986\u09b0 \u09ae\u09be\u09a4\u09cd\u09b0 \u09aa\u09be\u0981\u099a \u09b8\u09aa\u09cd\u09a4\u09be\u09b9; \u092e\u0947\u0925\u093f\u0932, \u092e\u093e\u091d\u0940 MPSC \u0930\u093e\u091c\u094d\u092f\u0938\u0947\u0935\u093e \u092a\u0942\u0930\u094d\u0935\u092a\u0930\u0940\u0915\u094d\u0937\u093e \u0905\u0935\u0918\u094d\u092f\u093e \u0906\u0920 \u0906\u0920\u0935\u0921\u094d\u092f\u093e\u0902\u0935\u0930; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0b8e\u0ba9\u0b95\u0bcd\u0b95\u0bc1 \u0b87\u0ba9\u0bcd\u0ba9\u0bc1\u0bae\u0bcd \u0b86\u0bb1\u0bc1 \u0bb5\u0bbe\u0bb0\u0b99\u0bcd\u0b95\u0bb3\u0bbf\u0bb2\u0bcd GATE \u0b95\u0ba3\u0bbf\u0bbf\u0ba9\u0bbf \u0b85\u0bb1\u0bbf\u0bb5\u0bbf\u0baf\u0bb2\u0bcd; \u30e1\u30c1\u30eb\u3001\u3042\u30683\u9031\u9593\u3067\u65e5\u672c\u53f2\u306e\u5171\u901a\u30c6\u30b9\u30c8\u5bfe\u7b56\u306e\u6a21\u8a66\u304c\u3042\u308b\u3093\u3060\u3051\u3069\u3001\u660e\u6cbb\u7dad\u65b0\u304b\u3089\u5927\u6b63\u30c7\u30e2\u30af\u30e9\u30b7\u30fc\u307e\u3067\u306e\u6d41\u308c\u3092\u52b9\u7387\u3088\u304f\u6574\u7406\u3057\u3066; Methyl, mere UPSC Prelims ke liye Indian Polity ke Fundament]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 01:20:54",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question tengo un examen de biolog\u00eda celular el pr\u00f3ximo mes y me cuesta memorizar las rutas",
+      "timestamp": "2026-12-23 01:20:54",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
