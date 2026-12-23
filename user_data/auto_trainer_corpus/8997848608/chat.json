@@ -1,0 +1,23 @@
+{
+  "chat_id": "8997848608",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 01:38:30",
+  "updated_at": "2026-12-23 01:40:27",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 01:40:27",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo investigar de forma r\u00e1pida y confiable la informaci\u00f3n m\u00e1s reciente sobre el lanzamiento de un producto en el sitio web oficial de una empresa y en noticias tecnol\u00f3gicas? || ANSWER: Para investigar la informaci\u00f3n m\u00e1s reciente sobre el lanzamiento de un producto, empieza revisando el sitio web oficial de la empresa, enfoc\u00e1ndote en su sala de prensa, blog oficial o p\u00e1gina del producto, donde suelen publicarse los anuncios principales y las especificaciones t\u00e9cnicas. Despu\u00e9s, contrasta esos datos con art\u00edculos de medios tecnol\u00f3gicos confiables y rese\u00f1as recientes para verificar fechas de disponibilidad, precios regionales y posibles cambios de \u00faltima hora. Tambi\u00e9n es \u00fatil revisar comunicados oficiales o canales verificados de la marca, comprobar la fecha de publicaci\u00f3n de cada fuente y comparar distintas p\u00e1ginas para asegurarte de que la informaci\u00f3n est\u00e9 actualizada y no sea un rumor antiguo.",
+      "timestamp": "2026-12-23 01:40:27",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
