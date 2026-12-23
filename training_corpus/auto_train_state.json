@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 96,
-  "samples_added": 133,
-  "ai_generated_questions": 69,
+  "cycles_completed": 98,
+  "samples_added": 134,
+  "ai_generated_questions": 70,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -79,24 +79,25 @@
     "Methyl, maine apne ghar ke balcony plants aur indoor succulents ke kaafi saare photos phone se click kiye hain, par unmein lighting kaafi dull aur shadows thode harsh aa rahe hain. Instagram aur ek chhote se plant care blog ke liye in photos ko natural aur clean look dene ke liye kya editing steps aur camera settings use karun?",
     "मेथिल, मैंने अपने नए फ़ूड ब्लॉग और इंस्टाग्राम पेज के लिए स्ट्रीट फ़ूड की कई फ़ोटो फ़ोन से खींची हैं, लेकिन उनमें रोशनी थोड़ी कम है और रंग उतने आकर्षक नहीं लग रहे। क्या तुम मुझे इन्हें एडिट करने, बेहतर बनाने और सोशल मीडिया के लिए ऑप्टिमाइज़ करने का एक आसान तरीका बता सकते हो?",
     "Methyl, tomé fotos de mis velas artesanales de cera de soya con mi teléfono en casa, pero se ven amarillentas y sin brillo. ¿Cómo puedo mejorar la iluminación y editarlas para que se vean limpias y profesionales en mi tienda en línea y en Instagram?",
-    "মিথাইল, আমি আমার হাতে বানানো কাঁথাস্টিচ শাড়ির ছবি মোবাইলে তুলেছি, কিন্তু ছবির রঙগুলো আসল শাড়ির মতো লাগছে না আর আলোও খুব কম। ইনস্টাগ্রাম ও ফেসবুক পেজে পোস্ট করার জন্য ছবিগুলো কীভাবে আরও পরিষ্কার আর আকর্ষণীয় করে তুলব?"
+    "মিথাইল, আমি আমার হাতে বানানো কাঁথাস্টিচ শাড়ির ছবি মোবাইলে তুলেছি, কিন্তু ছবির রঙগুলো আসল শাড়ির মতো লাগছে না আর আলোও খুব কম। ইনস্টাগ্রাম ও ফেসবুক পেজে পোস্ট করার জন্য ছবিগুলো কীভাবে আরও পরিষ্কার আর আকর্ষণীয় করে তুলব?",
+    "மெத்தில், நான் என் சிறிய பித்தளை விளக்குகள் மற்றும் கலைப்பொருட்கள் ஆன்லைன் கடைக்காக எடுத்த புகைப்படங்களில் பிரதிபலிப்புகள் அதிகமாக உள்ளன. இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் தெளிவாகவும் கவர்ச்சிகரமாகவும் காட்ட படங்களை எப்படி எடிட் செய்வது என்று சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-23 06:37:39",
+  "last_run_at": "2026-12-23 06:52:43",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি আমার হাতে বানানো কাঁথাস্টিচ শাড়ির ছবি মোবাইলে তুলেছি, কিন্তু ছবির রঙগুলো আসল শাড়ির মতো লাগছে না আর আলোও খুব কম। ইনস্টাগ্রাম ও ফেসবুক পেজে পোস্ট করার জন্য ছবিগুলো কীভাবে আরও পরিষ্কার আর আকর্ষণীয় করে তুলব?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் என் சிறிய பித்தளை விளக்குகள் மற்றும் கலைப்பொருட்கள் ஆன்லைன் கடைக்காக எடுத்த புகைப்படங்களில் பிரதிபலிப்புகள் அதிகமாக உள்ளன. இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் தெளிவாகவும் கவர்ச்சிகரமாகவும் காட்ட படங்களை எப்படி எடிட் செய்வது என்று சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 146,
+  "total_corpus_samples": 147,
   "total_clusters": 10,
-  "vocab_size": 6635,
+  "vocab_size": 6738,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 17,
     "identity_memory": 37,
     "image_vision_media": 4,
-    "general_dialogue": 32,
+    "general_dialogue": 33,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -105,10 +106,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 133,
+    "step": 134,
     "target_steps": 2000,
-    "progress_pct": 27.86,
-    "total_tokens_trained": 8821,
+    "progress_pct": 30.08,
+    "total_tokens_trained": 8892,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -118,16 +119,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4504,
+    "current_loss": 2.0967,
     "best_loss": 0.7819,
-    "perplexity": 11.59,
+    "perplexity": 8.14,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 17,
       "identity_memory": 26,
       "image_vision_media": 4,
-      "general_dialogue": 32,
+      "general_dialogue": 33,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -139,16 +140,9 @@
       "hindi_devanagari": 28,
       "european_latin": 16,
       "cjk_japanese": 7,
-      "indic_regional": 5
+      "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 109,
-        "loss": 2.2849,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 28.11
-      },
       {
         "step": 110,
         "loss": 2.2517,
@@ -316,32 +310,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 27.86
+      },
+      {
+        "step": 134,
+        "loss": 2.0967,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 30.08
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 146,
+    "current_samples": 147,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 354,
+        "remaining_samples": 353,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2854,
-        "estimated_days_left": 15.9,
+        "remaining_samples": 2853,
+        "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9854,
+        "remaining_samples": 9853,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
