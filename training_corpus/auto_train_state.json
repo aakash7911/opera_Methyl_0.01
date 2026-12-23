@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 100,
-  "samples_added": 136,
-  "ai_generated_questions": 72,
+  "cycles_completed": 101,
+  "samples_added": 137,
+  "ai_generated_questions": 73,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -82,24 +82,25 @@
     "মিথাইল, আমি আমার হাতে বানানো কাঁথাস্টিচ শাড়ির ছবি মোবাইলে তুলেছি, কিন্তু ছবির রঙগুলো আসল শাড়ির মতো লাগছে না আর আলোও খুব কম। ইনস্টাগ্রাম ও ফেসবুক পেজে পোস্ট করার জন্য ছবিগুলো কীভাবে আরও পরিষ্কার আর আকর্ষণীয় করে তুলব?",
     "மெத்தில், நான் என் சிறிய பித்தளை விளக்குகள் மற்றும் கலைப்பொருட்கள் ஆன்லைன் கடைக்காக எடுத்த புகைப்படங்களில் பிரதிபலிப்புகள் அதிகமாக உள்ளன. இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் தெளிவாகவும் கவர்ச்சிகரமாகவும் காட்ட படங்களை எப்படி எடிட் செய்வது என்று சொல்ல முடியுமா?",
     "メチル、自作の陶芸マグカップを自然光の下でスマホ撮影したんだけど、作品の質感や釉薬の色味を損なわずにSNS投稿やネットショップ向けに整えるコツと、一括で効率よく仕上げる方法を教えて。",
-    "Methyl, maine apne naye hand-painted denim jackets ki phone se photos click ki hain, lekin indoor tube light mein colors kaafi dull lag rahe hain aur brush strokes ki detail bhi kho rahi hai. Bina mehenga camera liye inhe clean aur natural kaise dikhaun?"
+    "Methyl, maine apne naye hand-painted denim jackets ki phone se photos click ki hain, lekin indoor tube light mein colors kaafi dull lag rahe hain aur brush strokes ki detail bhi kho rahi hai. Bina mehenga camera liye inhe clean aur natural kaise dikhaun?",
+    "मेथिल, मैंने अपने घर के बने अचार और मसालों के जार की कुछ तस्वीरें फ़ोन से ली हैं, लेकिन अंदर की रसोई की पीली रोशनी की वजह से उनका असली रंग और बनावट ठीक से नहीं दिख रही है। इन्हें बिना ज़्यादा एडिट किए बेहतर और आकर्षक कैसे बनाया जाए?"
   ],
-  "last_run_at": "2026-12-23 07:06:46",
+  "last_run_at": "2026-12-23 07:15:18",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, maine apne naye hand-painted denim jackets ki phone se photos click ki hain, lekin indoor tube light mein colors kaafi dull lag rahe hain aur brush strokes ki detail bhi kho rahi hai. Bina mehenga camera liye inhe clean aur natural kaise dikhaun?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मैंने अपने घर के बने अचार और मसालों के जार की कुछ तस्वीरें फ़ोन से ली हैं, लेकिन अंदर की रसोई की पीली रोशनी की वजह से उनका असली रंग और बनावट ठीक से नहीं दिख रही है। इन्हें बिना ज़्यादा एडिट किए बेहतर और आकर्षक कैसे बनाया जाए?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 149,
+  "total_corpus_samples": 150,
   "total_clusters": 10,
-  "vocab_size": 6808,
+  "vocab_size": 6855,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 17,
     "identity_memory": 37,
     "image_vision_media": 4,
-    "general_dialogue": 34,
+    "general_dialogue": 35,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -108,10 +109,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 136,
+    "step": 137,
     "target_steps": 2000,
-    "progress_pct": 28.87,
-    "total_tokens_trained": 9034,
+    "progress_pct": 28.9,
+    "total_tokens_trained": 9105,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -121,16 +122,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3027,
+    "current_loss": 2.3032,
     "best_loss": 0.7819,
-    "perplexity": 10.0,
+    "perplexity": 10.01,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 17,
       "identity_memory": 26,
       "image_vision_media": 4,
-      "general_dialogue": 34,
+      "general_dialogue": 35,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -139,19 +140,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 27,
-      "hindi_devanagari": 28,
+      "hindi_devanagari": 29,
       "european_latin": 16,
       "cjk_japanese": 8,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 112,
-        "loss": 1.999,
-        "cluster": "identity_memory",
-        "language": "cjk_japanese",
-        "progress_pct": 29.97
-      },
       {
         "step": 113,
         "loss": 2.1989,
@@ -319,32 +313,39 @@
         "cluster": "greeting_casual",
         "language": "hinglish",
         "progress_pct": 28.87
+      },
+      {
+        "step": 137,
+        "loss": 2.3032,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.9
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 149,
+    "current_samples": 150,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 351,
+        "remaining_samples": 350,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2851,
+        "remaining_samples": 2850,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9851,
+        "remaining_samples": 9850,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
