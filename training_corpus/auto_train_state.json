@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 88,
-  "samples_added": 127,
-  "ai_generated_questions": 63,
+  "cycles_completed": 89,
+  "samples_added": 128,
+  "ai_generated_questions": 64,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -73,24 +73,25 @@
     "Methyl, I took photos of my homemade hot sauces in glass bottles for my online shop, and the labels look shiny and washed out under my kitchen lights—how can I shoot and edit them so the colors and textures pop without glare?",
     "Methyl, j'ai pris des photos de mes créations de céramique artisanale (tasses, bols et vases en grès) sur ma table de cuisine pour ma boutique en ligne, mais l'éclairage est irrégulier et les couleurs de l'émail ressortent ternes. Comment puis-je améliorer le rendu visuel sans acheter un studio professionnel ?",
     "মেথিল, আমি আমার ছোট্ট বেকারি ব্যবসার জন্য হাতে তৈরি কেক আর প্যাস্ট্রির কিছু ছবি তুলেছি, কিন্তু আলো কম থাকায় রঙগুলো ঠিকমতো ফুটে ওঠেনি। বাড়িতেই কম খরচে ছবিগুলো আরও আকর্ষণীয় ও পরিষ্কার করার জন্য কী করা যায়?",
-    "मेथिल, मी माझ्या घरगुती मातीच्या पणत्या आणि दिव्यांचे फोटो काढले आहेत, पण ते खूप गडद आणि अस्वच्छ दिसत आहेत. सणांच्या कॅटलॉगसाठी त्यांना स्वच्छ आणि आकर्षक कसे बनवायचे?"
+    "मेथिल, मी माझ्या घरगुती मातीच्या पणत्या आणि दिव्यांचे फोटो काढले आहेत, पण ते खूप गडद आणि अस्वच्छ दिसत आहेत. सणांच्या कॅटलॉगसाठी त्यांना स्वच्छ आणि आकर्षक कसे बनवायचे?",
+    "மெத்தில், நான் என் சிறிய கைவினைப் பொருட்கள் கடைக்காக செய்த மண்பாண்டக் குவளைகளின் போட்டோக்களை எடுத்திருக்கிறேன். இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு இந்தப் போட்டோக்களை எப்படி இன்னும் அழகாகவும், தெளிவாகவும் எடிட் செய்வது?"
   ],
-  "last_run_at": "2026-12-23 05:36:15",
+  "last_run_at": "2026-12-23 05:43:15",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी माझ्या घरगुती मातीच्या पणत्या आणि दिव्यांचे फोटो काढले आहेत, पण ते खूप गडद आणि अस्वच्छ दिसत आहेत. सणांच्या कॅटलॉगसाठी त्यांना स्वच्छ आणि आकर्षक कसे बनवायचे?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் என் சிறிய கைவினைப் பொருட்கள் கடைக்காக செய்த மண்பாண்டக் குவளைகளின் போட்டோக்களை எடுத்திருக்கிறேன். இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு இந்தப் போட்டோக்களை எப்படி இன்னும் அழகாகவும், தெளிவாகவும் எடிட் செய்வது?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 140,
+  "total_corpus_samples": 141,
   "total_clusters": 10,
-  "vocab_size": 6279,
+  "vocab_size": 6378,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 17,
     "identity_memory": 35,
     "image_vision_media": 4,
-    "general_dialogue": 28,
+    "general_dialogue": 29,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -99,10 +100,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 127,
+    "step": 128,
     "target_steps": 2000,
-    "progress_pct": 28.53,
-    "total_tokens_trained": 8395,
+    "progress_pct": 30.48,
+    "total_tokens_trained": 8466,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -112,16 +113,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.311,
+    "current_loss": 2.0018,
     "best_loss": 0.7819,
-    "perplexity": 10.08,
+    "perplexity": 7.4,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 17,
       "identity_memory": 24,
       "image_vision_media": 4,
-      "general_dialogue": 28,
+      "general_dialogue": 29,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -133,16 +134,9 @@
       "hindi_devanagari": 26,
       "european_latin": 15,
       "cjk_japanese": 6,
-      "indic_regional": 4
+      "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 103,
-        "loss": 2.3953,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.23
-      },
       {
         "step": 104,
         "loss": 2.2067,
@@ -310,32 +304,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.53
+      },
+      {
+        "step": 128,
+        "loss": 2.0018,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 30.48
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 140,
+    "current_samples": 141,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 360,
+        "remaining_samples": 359,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2860,
+        "remaining_samples": 2859,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9860,
+        "remaining_samples": 9859,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
