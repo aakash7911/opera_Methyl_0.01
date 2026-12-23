@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 127,
-  "samples_added": 155,
-  "ai_generated_questions": 91,
+  "cycles_completed": 128,
+  "samples_added": 156,
+  "ai_generated_questions": 92,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -101,24 +101,25 @@
     "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र विषयाची परीक्षा आहे आणि मला भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे यांमधील मुख्य फरक सोप्या पद्धतीने समजून घ्यायचा आहे. परीक्षेसाठी हे मुद्दे लक्षात ठेवण्याचा चांगला मार्ग कोणता?",
     "மெத்தில், அடுத்த மாதம் எனக்கு பொது அறிவு மற்றும் இந்திய அரசியலமைப்புத் தேர்வு இருக்கு. முக்கியமான பகுதிகளை எப்படி வேகமாகவும் தெளிவாகவும் படித்து முடிக்கிறது?",
     "メチル、来週の大学入学共通テストに向けて日本史の近代史の復習をしているのですが、明治維新から日露戦争までの主な出来事と因果関係を分かりやすく整理してもらえますか？",
-    "Methyl, agle mahine mera UPSC prelims aur state PCS ke liye Indian Polity ka exam hai, aur Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences aur conflicts ka revision karna hai. Kya tum ise clear tarike se samjha sakte ho?"
+    "Methyl, agle mahine mera UPSC prelims aur state PCS ke liye Indian Polity ka exam hai, aur Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences aur conflicts ka revision karna hai. Kya tum ise clear tarike se samjha sakte ho?",
+    "मेथिल, अगले महीने मेरी बी.एससी. (B.Sc.) की ऑर्गेनिक केमिस्ट्री की परीक्षा है। न्यूक्लियोफिलिक सब्स्टिट्यूशन (SN1 और SN2) अभिक्रियाओं के बीच मुख्य अंतर क्या हैं, और परीक्षा में इनसे जुड़े सवाल हल करते समय मुझे किन बातों का ध्यान रखना चाहिए?"
   ],
-  "last_run_at": "2026-12-23 09:19:29",
+  "last_run_at": "2026-12-23 09:26:28",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, agle mahine mera UPSC prelims aur state PCS ke liye Indian Polity ka exam hai, aur Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences aur conflicts ka revision karna hai. Kya tum ise clear tarike se samjha sakte ho?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, अगले महीने मेरी बी.एससी. (B.Sc.) की ऑर्गेनिक केमिस्ट्री की परीक्षा है। न्यूक्लियोफिलिक सब्स्टिट्यूशन (SN1 और SN2) अभिक्रियाओं के बीच मुख्य अंतर क्या हैं, और परीक्षा में इनसे जुड़े सवाल हल करते समय मुझे किन बातों का ध्यान रखना चाहिए?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 174,
+  "total_corpus_samples": 175,
   "total_clusters": 10,
-  "vocab_size": 7785,
+  "vocab_size": 7843,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 17,
     "identity_memory": 49,
     "image_vision_media": 5,
-    "general_dialogue": 45,
+    "general_dialogue": 46,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -127,10 +128,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 155,
+    "step": 156,
     "target_steps": 2000,
-    "progress_pct": 29.4,
-    "total_tokens_trained": 10383,
+    "progress_pct": 28.24,
+    "total_tokens_trained": 10454,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -140,16 +141,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3169,
+    "current_loss": 2.5102,
     "best_loss": 0.7819,
-    "perplexity": 10.14,
+    "perplexity": 12.31,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 17,
       "identity_memory": 32,
       "image_vision_media": 5,
-      "general_dialogue": 45,
+      "general_dialogue": 46,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -158,19 +159,12 @@
     "languages_trained": {
       "hinglish": 54,
       "english": 28,
-      "hindi_devanagari": 35,
+      "hindi_devanagari": 36,
       "european_latin": 20,
       "cjk_japanese": 10,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 131,
-        "loss": 2.381,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.23
-      },
       {
         "step": 132,
         "loss": 2.4039,
@@ -338,32 +332,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 29.4
+      },
+      {
+        "step": 156,
+        "loss": 2.5102,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.24
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 174,
+    "current_samples": 175,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 326,
+        "remaining_samples": 325,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2826,
+        "remaining_samples": 2825,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9826,
+        "remaining_samples": 9825,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
