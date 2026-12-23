@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 09:26:28",
-  "total_samples": 175,
+  "updated_at": "2026-12-23 09:33:35",
+  "total_samples": 176,
   "total_clusters": 10,
-  "vocab_size": 7843,
+  "vocab_size": 7891,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,12 +87,12 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 49,
+      "samples": 50,
       "languages": {
         "hinglish": 13,
         "hindi_devanagari": 11,
         "bengali": 3,
-        "english": 3,
+        "english": 4,
         "european_latin": 18,
         "cjk_japanese": 1
       },
@@ -106,12 +106,12 @@
         "2026",
         "kiya",
         "name",
+        "acid",
         "amarillentas",
-        "améliorer",
-        "apne"
+        "améliorer"
       ],
       "avg_quality": 0.973,
-      "updated_at": "2026-12-23 09:19:29"
+      "updated_at": "2026-12-23 09:33:35"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -438,6 +438,7 @@
     "355e59dde5cde7f08eee7ff8",
     "a3834b490417400864b5a31b",
     "1e1522fa56d57ca672d3b23a",
-    "14614c7af4874f40af5f6cba"
+    "14614c7af4874f40af5f6cba",
+    "a448d07c8add04744769337a"
   ]
 }
