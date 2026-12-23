@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 105,
+  "cycles_completed": 106,
   "samples_added": 140,
   "ai_generated_questions": 76,
   "consolidated_turns": 60,
@@ -88,20 +88,20 @@
     "Methyl, acabo de tomar fotos con mi celular de unas velas artesanales de cera de soja con flores secas, pero se ven amarillentas y sin brillo. ¿Cómo puedo mejorarlas para mi tienda en línea sin que pierdan su color real?",
     "মেথিল, আমি আমার হাতে বানানো কাঠের চামচ আর পিতলের বাটির কিছু ছবি ফোন দিয়ে তুলেছি, কিন্তু ছবির আলো খুব কড়া হয়ে যাওয়ায় কাঠের দানা আর পিতলের উজ্জ্বলতা ঠিকমতো বোঝা যাচ্ছে না। এগুলো ঠিক করার জন্য কী করণীয়?"
   ],
-  "last_run_at": "2026-12-23 07:29:26",
+  "last_run_at": "2026-12-23 07:30:44",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি আমার হাতে বানানো কাঠের চামচ আর পিতলের বাটির কিছু ছবি ফোন দিয়ে তুলেছি, কিন্তু ছবির আলো খুব কড়া হয়ে যাওয়ায় কাঠের দানা আর পিতলের উজ্জ্বলতা ঠিকমতো বোঝা যাচ্ছে না। এগুলো ঠিক করার জন্য কী করণীয়?",
-  "last_teacher": "browser_teacher",
+  "last_language": "Marathi",
+  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 155,
+  "total_corpus_samples": 156,
   "total_clusters": 10,
-  "vocab_size": 7007,
+  "vocab_size": 870,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 17,
-    "identity_memory": 41,
+    "identity_memory": 42,
     "image_vision_media": 4,
     "general_dialogue": 36,
     "phone_automation": 8,
@@ -328,27 +328,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 155,
+    "current_samples": 156,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 345,
+        "remaining_samples": 344,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2845,
+        "remaining_samples": 2844,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9845,
+        "remaining_samples": 9844,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
