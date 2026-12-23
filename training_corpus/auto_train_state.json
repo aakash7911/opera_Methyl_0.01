@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 68,
-  "samples_added": 110,
-  "ai_generated_questions": 46,
+  "cycles_completed": 70,
+  "samples_added": 111,
+  "ai_generated_questions": 47,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -56,21 +56,22 @@
     "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?",
     "Methyl, can you help me research reliable, low-cost cloud hosting options for a small Node.js and PostgreSQL side project, and compare how they handle scaling and hidden bandwidth fees?",
     "Methyl, ¿puedes ayudarme a investigar alternativas de analítica web autoalojadas y de código abierto a Google Analytics, comparando sus requisitos de servidor, privacidad y funciones principales?",
-    "Methyl, peux-tu écrire un petit gestionnaire de tâches complet et exécutable en Python (bibliothèque standard uniquement, avec persistance SQLite et tests unitaires) organisé en plusieurs fichiers avec le format `FILE: chemin` ?"
+    "Methyl, peux-tu écrire un petit gestionnaire de tâches complet et exécutable en Python (bibliothèque standard uniquement, avec persistance SQLite et tests unitaires) organisé en plusieurs fichiers avec le format `FILE: chemin` ?",
+    "मेथिल, मला Python आणि SQLite वापरून पूर्ण, तपशीलवार आणि चालवता येण्याजोगं (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे. त्यात खर्च जोडणे, श्रेणी (category) नुसार यादी पाहणे आणि महिन्याचा एकूण खर्च काढणे हे पर्याय हवेत, आणि कोड वेगवेगळ्या फाइल्समध्ये (`FILE: path`) विभागलेला हवा."
   ],
-  "last_run_at": "2026-12-23 03:12:35",
+  "last_run_at": "2026-12-23 03:26:59",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu écrire un petit gestionnaire de tâches complet et exécutable en Python (bibliothèque standard uniquement, avec persistance SQLite et tests unitaires) organisé en plusieurs fichiers avec le format `FILE: chemin` ?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला Python आणि SQLite वापरून पूर्ण, तपशीलवार आणि चालवता येण्याजोगं (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे. त्यात खर्च जोडणे, श्रेणी (category) नुसार यादी पाहणे आणि महिन्याचा एकूण खर्च काढणे हे पर्याय हवेत, आणि कोड वेगवेगळ्या फाइल्समध्ये (`FILE: path`) विभागलेला हवा.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 123,
+  "total_corpus_samples": 124,
   "total_clusters": 10,
-  "vocab_size": 5120,
+  "vocab_size": 5187,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 12,
+    "coding_web_dev": 13,
     "identity_memory": 30,
     "image_vision_media": 4,
     "general_dialogue": 23,
@@ -82,10 +83,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 110,
+    "step": 111,
     "target_steps": 2000,
-    "progress_pct": 28.34,
-    "total_tokens_trained": 7188,
+    "progress_pct": 28.13,
+    "total_tokens_trained": 7259,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -95,13 +96,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2517,
+    "current_loss": 2.291,
     "best_loss": 0.7819,
-    "perplexity": 9.5,
+    "perplexity": 9.88,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 12,
+      "coding_web_dev": 13,
       "identity_memory": 19,
       "image_vision_media": 4,
       "general_dialogue": 23,
@@ -113,19 +114,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 25,
-      "hindi_devanagari": 19,
+      "hindi_devanagari": 20,
       "european_latin": 12,
       "cjk_japanese": 4,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 86,
-        "loss": 1.9116,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 29.67
-      },
       {
         "step": 87,
         "loss": 2.0757,
@@ -293,32 +287,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 28.34
+      },
+      {
+        "step": 111,
+        "loss": 2.291,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.13
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 123,
+    "current_samples": 124,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 377,
+        "remaining_samples": 376,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2877,
+        "remaining_samples": 2876,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9877,
+        "remaining_samples": 9876,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
