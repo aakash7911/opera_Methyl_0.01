@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 72,
-  "samples_added": 112,
-  "ai_generated_questions": 48,
+  "cycles_completed": 73,
+  "samples_added": 113,
+  "ai_generated_questions": 49,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -58,21 +58,22 @@
     "Methyl, ¿puedes ayudarme a investigar alternativas de analítica web autoalojadas y de código abierto a Google Analytics, comparando sus requisitos de servidor, privacidad y funciones principales?",
     "Methyl, peux-tu écrire un petit gestionnaire de tâches complet et exécutable en Python (bibliothèque standard uniquement, avec persistance SQLite et tests unitaires) organisé en plusieurs fichiers avec le format `FILE: chemin` ?",
     "मेथिल, मला Python आणि SQLite वापरून पूर्ण, तपशीलवार आणि चालवता येण्याजोगं (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे. त्यात खर्च जोडणे, श्रेणी (category) नुसार यादी पाहणे आणि महिन्याचा एकूण खर्च काढणे हे पर्याय हवेत, आणि कोड वेगवेगळ्या फाइल्समध्ये (`FILE: path`) विभागलेला हवा.",
-    "メチル、PythonとSQLiteを使って、予算管理・支出記録ができる完全で詳細なCLI家計簿アプリを作ってください。複数ファイル構成（`FILE: path`）で、すぐに実行できるコードをお願いします。"
+    "メチル、PythonとSQLiteを使って、予算管理・支出記録ができる完全で詳細なCLI家計簿アプリを作ってください。複数ファイル構成（`FILE: path`）で、すぐに実行できるコードをお願いします。",
+    "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, detailed aur runnable REST API chahiye jo daily reading notes aur links ko tags ke saath store, search, aur delete kar sake, saath mein unit tests bhi hon. Multi-file format (`FILE: path`) mein poora code likh do."
   ],
-  "last_run_at": "2026-12-23 03:43:14",
+  "last_run_at": "2026-12-23 03:51:08",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、PythonとSQLiteを使って、予算管理・支出記録ができる完全で詳細なCLI家計簿アプリを作ってください。複数ファイル構成（`FILE: path`）で、すぐに実行できるコードをお願いします。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, detailed aur runnable REST API chahiye jo daily reading notes aur links ko tags ke saath store, search, aur delete kar sake, saath mein unit tests bhi hon. Multi-file format (`FILE: path`) mein poora code likh do.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 125,
+  "total_corpus_samples": 126,
   "total_clusters": 10,
-  "vocab_size": 5234,
+  "vocab_size": 5251,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 13,
+    "coding_web_dev": 14,
     "identity_memory": 31,
     "image_vision_media": 4,
     "general_dialogue": 23,
@@ -84,10 +85,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 112,
+    "step": 113,
     "target_steps": 2000,
-    "progress_pct": 29.97,
-    "total_tokens_trained": 7330,
+    "progress_pct": 28.77,
+    "total_tokens_trained": 7401,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -97,13 +98,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.999,
+    "current_loss": 2.1989,
     "best_loss": 0.7819,
-    "perplexity": 7.38,
+    "perplexity": 9.02,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 13,
+      "coding_web_dev": 14,
       "identity_memory": 20,
       "image_vision_media": 4,
       "general_dialogue": 23,
@@ -113,7 +114,7 @@
       "web_research_task": 4
     },
     "languages_trained": {
-      "hinglish": 47,
+      "hinglish": 48,
       "english": 25,
       "hindi_devanagari": 20,
       "european_latin": 12,
@@ -121,13 +122,6 @@
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 88,
-        "loss": 1.965,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 29.4
-      },
       {
         "step": 89,
         "loss": 2.082,
@@ -295,32 +289,39 @@
         "cluster": "identity_memory",
         "language": "cjk_japanese",
         "progress_pct": 29.97
+      },
+      {
+        "step": 113,
+        "loss": 2.1989,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 28.77
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 125,
+    "current_samples": 126,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 375,
+        "remaining_samples": 374,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2875,
+        "remaining_samples": 2874,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9875,
+        "remaining_samples": 9874,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
