@@ -1,0 +1,27 @@
+{
+  "chat_id": "b23ba4fc39",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-23 21:01:17",
+  "updated_at": "2026-12-23 21:04:07",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
+      "timestamp": "2026-12-23 21:04:07",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Agar kisi website par login aur session verification ko safely chalana hai, to kaam ko do hisson mein baantna best rehta hai: login ke waqt identity verify karna aur uske baad har request par session verify karna.\n\n- Password ko kabhi plain text mein save mat karo; hamesha strong hashing (jaise bcrypt ya Argon2) use karo aur login endpoint par HTTPS aur rate limiting rakho.\n\n- Login successful hone ke baad server par ek random, unguessable session ID banao aur use HTTP-only, Secure, SameSite cookie mein bhejo taaki JavaScript se easily chori na ho sake.\n\n- Har protected request par cookie se session ID padho, server-side store (jaise Redis ya database) mein expiry aur user status check karo, aur zaroorat pade to session rotation ya CSRF protection bhi lagao.\n\nYeh raha ek chhota sa runnable Node.js example jo HTTP-only session cookie aur session verification dikhata hai:\n\nFILE: server.js\n\n```javascript\nconst http = require(\"http\");\nconst crypto = require(\"crypto\");\n\nconst users = new Map([[\"user@example.com\", \"secret123\"]]);\nconst sessions = new Map();\n\nfunction parseCookies(cookieHeader = \"\") {\n  return Object.fromEntries(\n    cookieHeader\n      .split(\";\")\n      .map((part) => part.trim())\n      .filter(Boolean)\n      .map((part) => {\n        const idx = part.indexOf(\"=\");\n        return [part.slice(0, idx), decodeURIComponent(part.slice(idx + 1))];\n      })\n  );\n}\n\nfunction readJsonBody(req) {\n  return new Promise((resolve, reject) => {\n    let data = \"\";\n    req.on(\"data\", (chunk) => {\n      data += chunk;\n      if (data.length > 1e6) reject(new Error(\"Payload too large\"));\n    });\n    req.on(\"end\", () => {\n      try {\n        resolve(data ? JSON.parse(data) : {});\n      } catch (err) {\n        reject(err);\n      }\n    });\n  });\n}\n\nconst server = http.createServer(async (req, res) => {\n  const url = new URL(req.url, \"http://localhost:3000\");\n\n  if (req.method === \"POST\" && url.pathname === \"/login\") {\n    try {\n      const { email, password } = await readJsonBody(req);\n      const expectedPassword = users.get(email);\n      if (!expectedPassword || expectedPassword !== password) {\n        res.writeHead(401, { \"Content-Type\": \"application/json\" });\n        return res.end(JSON.stringify({ error: \"Invalid credentials\" }));\n      }\n\n      const sessionId = crypto.randomBytes(32).toString(\"hex\");\n      sessions.set(sessionId, {\n        email,\n        expiresAt: Date.now() + 1000 * 60 * 60,\n      });\n\n      res.writeHead(200, {\n        \"Content-Type\": \"application/json\",\n        \"Set-Cookie\": `sid=${sessionId}; HttpOnly; SameSite=Lax; Path=/; Max-Age=3600`,\n      });\n      return res.end(JSON.stringify({ message: \"Logged in\" }));\n    } catch {\n      res.writeHead(400, { \"Content-Type\": \"application/json\" });\n      return res.end(JSON.stringify({ error: \"Bad request\" }));\n    }\n  }\n\n  if (req.method === \"GET\" && url.pathname === \"/profile\") {\n    const cookies = parseCookies(req.headers.cookie);\n    const session = sessions.get(cookies.sid);\n\n    if (!session || session.expiresAt < Date.now()) {\n      if (cookies.sid) sessions.delete(cookies.sid);\n      res.writeHead(401, { \"Content-Type\": \"application/json\" });\n      return res.end(JSON.stringify({ error: \"Session invalid or expired\" }));\n    }\n\n    res.writeHead(200, { \"Content-Type\": \"application/json\" });\n    return res.end(JSON.stringify({ user: session.email, verified: true }));\n  }\n\n  res.writeHead(404, { \"Content-Type\": \"application/json\" });\n  res.end(JSON.stringify({ error: \"Not found\" }));\n});\n\nserver.listen(3000, () => {\n  console.log(\"Server running on http://localhost:3000\");\n});\n```",
+      "timestamp": "2026-12-23 21:04:07",
+      "files": [
+        "server.js"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "server.js": "server.js: const http = require(\"http\"); | const crypto = require(\"crypto\"); | const users = new Map([[\"user@example.com\", \"secret123\"]]); | const sessions = new Map(); | function parseCookies(cookieHeader = \"\") { | const idx = part.indexOf(\"=\"); | function readJsonBody(req) { | const server = http.createServer(async (req, res) => { | const url = new URL(req.url, \"http://localhost:3000\"); | const expectedPassword = users.get(email); | const sessionId = crypto.randomBytes(32).toString(\"hex\"); | const cookies = parseCookies(req.headers.cookie); | const session = sessions.get(cookies.sid);"
+  },
+  "attachments": []
+}
