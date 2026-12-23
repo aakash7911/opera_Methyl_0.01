@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 141,
-  "samples_added": 167,
-  "ai_generated_questions": 103,
+  "cycles_completed": 142,
+  "samples_added": 168,
+  "ai_generated_questions": 104,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -113,24 +113,25 @@
     "मेथिल, मुझे UPSC प्रीलिम्स के लिए भारतीय संविधान के मौलिक अधिकार (Fundamental Rights) और राज्य के नीति निदेशक तत्व (DPSP) के बीच मुख्य अंतर और परीक्षा के लिहाज से सबसे महत्वपूर्ण अनुच्छेदों का आसान रिवीजन नोट बना दो।",
     "Methyl, el próximo mes tengo mi examen de cálculo integral y necesito repasar las técnicas de integración y los teoremas fundamentales; ¿cómo puedo estructurar mi estudio para no confundirme?",
     "Methyl, le mois prochain j'ai mon examen d'histoire contemporaine sur la guerre froide et j'ai du mal à retenir les crises majeures et leurs enjeux. Peux-tu m'aider à organiser mes révisions et à bien comprendre la logique des blocs ?",
-    "মেথিল, আগামী মাসে আমার WBCS প্রিলিমিনারি পরীক্ষা আছে, বাংলার আধুনিক ইতিহাস থেকে কোন কোন বিষয় আর সালগুলো সবচেয়ে ভালোভাবে ঝালিয়ে নেওয়া উচিত?"
+    "মেথিল, আগামী মাসে আমার WBCS প্রিলিমিনারি পরীক্ষা আছে, বাংলার আধুনিক ইতিহাস থেকে কোন কোন বিষয় আর সালগুলো সবচেয়ে ভালোভাবে ঝালিয়ে নেওয়া উচিত?",
+    "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षा आहे आणि मला भारतीय अर्थव्यवस्थेतील 'राष्ट्रीय उत्पन्न' (National Income) आणि जीडीपी (GDP), जीएनपी (GNP), व एनडीपी (NNP) या संकल्पनांमधील फरक नीट समजून घ्यायचा आहे. परीक्षेसाठी नेमका कसा अभ्यास करू?"
   ],
-  "last_run_at": "2026-12-23 11:02:18",
+  "last_run_at": "2026-12-23 11:09:30",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আগামী মাসে আমার WBCS প্রিলিমিনারি পরীক্ষা আছে, বাংলার আধুনিক ইতিহাস থেকে কোন কোন বিষয় আর সালগুলো সবচেয়ে ভালোভাবে ঝালিয়ে নেওয়া উচিত?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षा आहे आणि मला भारतीय अर्थव्यवस्थेतील 'राष्ट्रीय उत्पन्न' (National Income) आणि जीडीपी (GDP), जीएनपी (GNP), व एनडीपी (NNP) या संकल्पनांमधील फरक नीट समजून घ्यायचा आहे. परीक्षेसाठी नेमका कसा अभ्यास करू?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 186,
+  "total_corpus_samples": 187,
   "total_clusters": 10,
-  "vocab_size": 8484,
+  "vocab_size": 8557,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 17,
     "identity_memory": 55,
     "image_vision_media": 5,
-    "general_dialogue": 51,
+    "general_dialogue": 52,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -139,10 +140,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 167,
+    "step": 168,
     "target_steps": 2000,
-    "progress_pct": 28.68,
-    "total_tokens_trained": 11235,
+    "progress_pct": 28.58,
+    "total_tokens_trained": 11306,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -152,16 +153,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4959,
+    "current_loss": 2.5184,
     "best_loss": 0.7819,
-    "perplexity": 12.13,
+    "perplexity": 12.41,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 17,
       "identity_memory": 38,
       "image_vision_media": 5,
-      "general_dialogue": 51,
+      "general_dialogue": 52,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -170,19 +171,12 @@
     "languages_trained": {
       "hinglish": 55,
       "english": 29,
-      "hindi_devanagari": 40,
+      "hindi_devanagari": 41,
       "european_latin": 24,
       "cjk_japanese": 10,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 143,
-        "loss": 2.465,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.09
-      },
       {
         "step": 144,
         "loss": 2.4039,
@@ -350,32 +344,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.68
+      },
+      {
+        "step": 168,
+        "loss": 2.5184,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.58
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 186,
+    "current_samples": 187,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 314,
+        "remaining_samples": 313,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2814,
+        "remaining_samples": 2813,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9814,
+        "remaining_samples": 9813,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
