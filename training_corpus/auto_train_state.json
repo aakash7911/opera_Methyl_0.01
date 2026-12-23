@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 50,
+  "cycles_completed": 52,
   "samples_added": 97,
   "ai_generated_questions": 33,
   "consolidated_turns": 60,
@@ -45,20 +45,20 @@
     "मेथिल, मेरी SSC CGL टियर-1 परीक्षा में केवल चार हफ्ते बचे हैं। सामान्य जागरूकता (General Awareness) के लिए इतिहास और भूगोल के सबसे ज़रूरी टॉपिक्स को कम समय में कैसे रिवाइज़ करूँ ताकि स्कोर बेहतर हो सके?",
     "Methyl, I'm comparing headless browser libraries for automated web scraping and price monitoring across dynamic React sites. Can you help me weigh Playwright vs. Puppeteer and set up a reliable research workflow?"
   ],
-  "last_run_at": "2026-12-23 01:30:19",
+  "last_run_at": "2026-12-23 01:35:21",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
+  "last_language": "Marathi",
   "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 108,
+  "total_corpus_samples": 109,
   "total_clusters": 10,
-  "vocab_size": 537,
+  "vocab_size": 595,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
-    "identity_memory": 26,
+    "identity_memory": 27,
     "image_vision_media": 4,
     "general_dialogue": 20,
     "phone_automation": 8,
@@ -285,27 +285,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 108,
+    "current_samples": 109,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 392,
+        "remaining_samples": 391,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2892,
+        "remaining_samples": 2891,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9892,
+        "remaining_samples": 9891,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
