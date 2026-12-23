@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 74,
-  "samples_added": 114,
-  "ai_generated_questions": 50,
+  "cycles_completed": 75,
+  "samples_added": 115,
+  "ai_generated_questions": 51,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -60,17 +60,18 @@
     "मेथिल, मला Python आणि SQLite वापरून पूर्ण, तपशीलवार आणि चालवता येण्याजोगं (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे. त्यात खर्च जोडणे, श्रेणी (category) नुसार यादी पाहणे आणि महिन्याचा एकूण खर्च काढणे हे पर्याय हवेत, आणि कोड वेगवेगळ्या फाइल्समध्ये (`FILE: path`) विभागलेला हवा.",
     "メチル、PythonとSQLiteを使って、予算管理・支出記録ができる完全で詳細なCLI家計簿アプリを作ってください。複数ファイル構成（`FILE: path`）で、すぐに実行できるコードをお願いします。",
     "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, detailed aur runnable REST API chahiye jo daily reading notes aur links ko tags ke saath store, search, aur delete kar sake, saath mein unit tests bhi hon. Multi-file format (`FILE: path`) mein poora code likh do.",
-    "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी और SQLite का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य CLI हैबिट और डेली स्ट्रीक ट्रैकर ऐप बना कर दो। इसमें आदतें जोड़ने, पूरा करने, वर्तमान और अधिकतम स्ट्रीक गिनने तथा रिपोर्ट देखने की सुविधा होनी चाहिए। कृपया इसे कई फ़ाइलों में `FILE: path` और कोड ब्लॉक्स के साथ लिखो।"
+    "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी और SQLite का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य CLI हैबिट और डेली स्ट्रीक ट्रैकर ऐप बना कर दो। इसमें आदतें जोड़ने, पूरा करने, वर्तमान और अधिकतम स्ट्रीक गिनने तथा रिपोर्ट देखने की सुविधा होनी चाहिए। कृपया इसे कई फ़ाइलों में `FILE: path` और कोड ब्लॉक्स के साथ लिखो।",
+    "Methyl, can you build a complete, detailed, and runnable Python habit and focus-session tracker using SQLite and the Python standard library, organized into clean multi-file `FILE: path` sections?"
   ],
-  "last_run_at": "2026-12-23 03:58:21",
+  "last_run_at": "2026-12-23 04:05:55",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी और SQLite का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य CLI हैबिट और डेली स्ट्रीक ट्रैकर ऐप बना कर दो। इसमें आदतें जोड़ने, पूरा करने, वर्तमान और अधिकतम स्ट्रीक गिनने तथा रिपोर्ट देखने की सुविधा होनी चाहिए। कृपया इसे कई फ़ाइलों में `FILE: path` और कोड ब्लॉक्स के साथ लिखो।",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you build a complete, detailed, and runnable Python habit and focus-session tracker using SQLite and the Python standard library, organized into clean multi-file `FILE: path` sections?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 127,
+  "total_corpus_samples": 128,
   "total_clusters": 10,
-  "vocab_size": 5295,
+  "vocab_size": 5308,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
@@ -80,16 +81,16 @@
     "general_dialogue": 23,
     "phone_automation": 8,
     "study_exam_qa": 4,
-    "detailed_code_gen": 4,
+    "detailed_code_gen": 5,
     "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 114,
+    "step": 115,
     "target_steps": 2000,
-    "progress_pct": 28.37,
-    "total_tokens_trained": 7472,
+    "progress_pct": 27.95,
+    "total_tokens_trained": 7543,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -99,9 +100,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2682,
+    "current_loss": 2.3421,
     "best_loss": 0.7819,
-    "perplexity": 9.66,
+    "perplexity": 10.4,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
@@ -111,25 +112,18 @@
       "general_dialogue": 23,
       "phone_automation": 8,
       "study_exam_qa": 3,
-      "detailed_code_gen": 3,
+      "detailed_code_gen": 4,
       "web_research_task": 4
     },
     "languages_trained": {
       "hinglish": 48,
-      "english": 25,
+      "english": 26,
       "hindi_devanagari": 21,
       "european_latin": 12,
       "cjk_japanese": 5,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 90,
-        "loss": 2.0083,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.2
-      },
       {
         "step": 91,
         "loss": 2.1549,
@@ -297,33 +291,40 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.37
+      },
+      {
+        "step": 115,
+        "loss": 2.3421,
+        "cluster": "detailed_code_gen",
+        "language": "english",
+        "progress_pct": 27.95
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 127,
+    "current_samples": 128,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 373,
+        "remaining_samples": 372,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2873,
+        "remaining_samples": 2872,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9873,
-        "estimated_days_left": 54.9,
+        "remaining_samples": 9872,
+        "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
