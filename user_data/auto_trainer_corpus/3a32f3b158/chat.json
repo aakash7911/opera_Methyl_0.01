@@ -1,0 +1,23 @@
+{
+  "chat_id": "3a32f3b158",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 20:54:12",
+  "updated_at": "2026-12-23 20:56:42",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Bengali for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 20:56:42",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question c\u00f3mo puedo investigar de mani\u00e8re fiable les conditions d'\u00e9ligibilit\u00e9 et les d\u00e9marches officielles",
+      "timestamp": "2026-12-23 20:56:42",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
