@@ -1,0 +1,27 @@
+{
+  "chat_id": "358384f1dc",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-23 20:39:30",
+  "updated_at": "2026-12-23 20:42:43",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-23 20:42:43",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ke liye main step-by-step web research aur data extraction ka tarika use karta hoon.\n\nSabse pehle main query aur target website ko samajhta hoon ki kaunsa exact data chahiye: news, prices, schedules, ya documentation. Uske baad live web search aur page fetching ke zariye latest content check karta hoon, aur publication ya update date dekh kar confirm karta hoon ki info purani nahi hai.\n\nAgar kisi website ka structure simple hai ya API/HTML clean hai, to script ke through bhi directly data pull kiya ja sakta hai. Par agar site dynamic JavaScript render karti hai, login maangti hai, ya bot-protection lagati hai, to direct fetch fail ho sakta hai ya incomplete data aata hai.\n\nEk chhota sa Python script niche diya gaya hai jo kisi public webpage ka latest text nikal kar dikhata hai.\n\nFILE: fetch_latest_info.py\n\n```python\nfrom datetime import datetime, timezone\nfrom urllib.parse import urlparse\nimport requests\nfrom bs4 import BeautifulSoup\n\ndef fetch_page_summary(url: str, max_chars: int = 1200) -> dict:\n    parsed = urlparse(url)\n    if parsed.scheme not in (\"http\", \"https\") or not parsed.netloc:\n        raise ValueError(\"Invalid URL. Please provide a full http or https link.\")\n\n    headers = {\n        \"User-Agent\": \"Mozilla/5.0 (compatible; InfoFetcher/1.0)\"\n    }\n    response = requests.get(url, headers=headers, timeout=15)\n    response.raise_for_status()\n\n    soup = BeautifulSoup(response.text, \"html.parser\")\n    for tag in soup([\"script\", \"style\", \"noscript\"]):\n        tag.decompose()\n\n    title = soup.title.string.strip() if soup.title and soup.title.string else \"No title\"\n    lines = [line.strip() for line in soup.get_text(\"\\n\").splitlines() if line.strip()]\n    clean_text = \"\\n\".join(lines)[:max_chars]\n\n    return {\n        \"url\": url,\n        \"title\": title,\n        \"fetched_at_utc\": datetime.now(timezone.utc).isoformat(),\n        \"preview\": clean_text,\n    }\n\nif __name__ == \"__main__\":\n    sample_url = \"https://example.com\"\n    try:\n        data = fetch_page_summary(sample_url)\n        print(\"Title:\", data[\"title\"])\n        print(\"Fetched At:\", data[\"fetched_at_utc\"])\n        print(\"--- Preview ---\")\n        print(data[\"preview\"])\n    except Exception as exc:\n        print(\"Error:\", exc)\n```\nKya aap kisi specific website ya topic ka naam bata sakte hain jiski latest info aapko nikalni hai?",
+      "timestamp": "2026-12-23 20:42:43",
+      "files": [
+        "fetch_latest_info.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "fetch_latest_info.py": "fetch_latest_info.py: def fetch_page_summary(url, max_chars)"
+  },
+  "attachments": []
+}
