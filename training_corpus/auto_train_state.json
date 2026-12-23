@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 66,
-  "samples_added": 108,
-  "ai_generated_questions": 44,
+  "cycles_completed": 67,
+  "samples_added": 109,
+  "ai_generated_questions": 45,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -54,17 +54,18 @@
     "மெத்தில், எனக்கு அடுத்த மாதம் கம்ப்யூட்டர் நெட்வொர்க்ஸ் (Computer Networks) செமஸ்டர் தேர்வு வருகிறது. TCP மற்றும் UDP இடையிலான முக்கிய வேறுபாடுகள், OSI மாதிரியின் அடுக்குகள், மற்றும் கடைசி நேரத்தில் வேகமாகத் திருப்புதல் (revision) செய்ய எளிய வழி ஆகியவற்றை விளக்க முடியுமா?",
     "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？",
     "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?",
-    "Methyl, can you help me research reliable, low-cost cloud hosting options for a small Node.js and PostgreSQL side project, and compare how they handle scaling and hidden bandwidth fees?"
+    "Methyl, can you help me research reliable, low-cost cloud hosting options for a small Node.js and PostgreSQL side project, and compare how they handle scaling and hidden bandwidth fees?",
+    "Methyl, ¿puedes ayudarme a investigar alternativas de analítica web autoalojadas y de código abierto a Google Analytics, comparando sus requisitos de servidor, privacidad y funciones principales?"
   ],
-  "last_run_at": "2026-12-23 02:59:13",
+  "last_run_at": "2026-12-23 03:05:27",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, can you help me research reliable, low-cost cloud hosting options for a small Node.js and PostgreSQL side project, and compare how they handle scaling and hidden bandwidth fees?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, ¿puedes ayudarme a investigar alternativas de analítica web autoalojadas y de código abierto a Google Analytics, comparando sus requisitos de servidor, privacidad y funciones principales?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 121,
+  "total_corpus_samples": 122,
   "total_clusters": 10,
-  "vocab_size": 5007,
+  "vocab_size": 5082,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
@@ -75,15 +76,15 @@
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 4,
-    "web_research_task": 3
+    "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 108,
+    "step": 109,
     "target_steps": 2000,
-    "progress_pct": 27.88,
-    "total_tokens_trained": 7046,
+    "progress_pct": 28.11,
+    "total_tokens_trained": 7117,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -93,9 +94,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3162,
+    "current_loss": 2.2849,
     "best_loss": 0.7819,
-    "perplexity": 10.14,
+    "perplexity": 9.82,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
@@ -106,24 +107,17 @@
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 3,
-      "web_research_task": 3
+      "web_research_task": 4
     },
     "languages_trained": {
       "hinglish": 47,
       "english": 25,
       "hindi_devanagari": 19,
-      "european_latin": 10,
+      "european_latin": 11,
       "cjk_japanese": 4,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 84,
-        "loss": 2.0016,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.05
-      },
       {
         "step": 85,
         "loss": 1.8837,
@@ -291,32 +285,39 @@
         "cluster": "coding_web_dev",
         "language": "english",
         "progress_pct": 27.88
+      },
+      {
+        "step": 109,
+        "loss": 2.2849,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 28.11
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 121,
+    "current_samples": 122,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 379,
+        "remaining_samples": 378,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2879,
+        "remaining_samples": 2878,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9879,
+        "remaining_samples": 9878,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
