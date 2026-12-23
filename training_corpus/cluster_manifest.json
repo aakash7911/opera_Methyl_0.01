@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 07:20:31",
-  "total_samples": 151,
+  "updated_at": "2026-12-23 07:22:04",
+  "total_samples": 152,
   "total_clusters": 10,
-  "vocab_size": 6904,
+  "vocab_size": 777,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,31 +87,31 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 38,
+      "samples": 39,
       "languages": {
         "hinglish": 9,
         "hindi_devanagari": 9,
-        "bengali": 1,
+        "bengali": 2,
         "english": 3,
         "european_latin": 15,
         "cjk_japanese": 1
       },
       "top_tokens": [
-        "de",
+        "question",
         "methyl",
-        "en",
-        "aur",
-        "mein",
-        "2026",
-        "kiya",
-        "name",
-        "améliorer",
-        "cellulaire",
-        "kya",
-        "अलग"
+        "answer",
+        "ai",
+        "akash",
+        "by",
+        "founded",
+        "raj",
+        "you",
+        "thorough",
+        "user",
+        "helpful"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-23 07:20:31"
+      "avg_quality": 0.983,
+      "updated_at": "2026-12-23 07:22:04"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -414,6 +414,7 @@
     "10c5f949edc779fd177a00fc",
     "b86d2229a41882bf96eebda3",
     "dff16f9369b43191cdb6fa32",
-    "4903cd30d865abef17705101"
+    "4903cd30d865abef17705101",
+    "bc4a32ebc4108bd1a03f6d83"
   ]
 }
