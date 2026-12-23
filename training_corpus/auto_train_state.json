@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 107,
-  "samples_added": 141,
-  "ai_generated_questions": 77,
+  "cycles_completed": 109,
+  "samples_added": 142,
+  "ai_generated_questions": 78,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -87,22 +87,23 @@
     "Methyl, I took photos of my handmade macramé wall hangings with my phone, and the fringe looks fuzzy while the natural cotton tones look a bit washed out indoors. How can I edit and frame them better for my online shop without losing the knot detail?",
     "Methyl, acabo de tomar fotos con mi celular de unas velas artesanales de cera de soja con flores secas, pero se ven amarillentas y sin brillo. ¿Cómo puedo mejorarlas para mi tienda en línea sin que pierdan su color real?",
     "মেথিল, আমি আমার হাতে বানানো কাঠের চামচ আর পিতলের বাটির কিছু ছবি ফোন দিয়ে তুলেছি, কিন্তু ছবির আলো খুব কড়া হয়ে যাওয়ায় কাঠের দানা আর পিতলের উজ্জ্বলতা ঠিকমতো বোঝা যাচ্ছে না। এগুলো ঠিক করার জন্য কী করণীয়?",
-    "மெத்தில், நான் என் கைவினை மண் பாண்டைகள் மற்றும் டெரகோட்டா சிற்பங்களை போனில் போட்டோ எடுத்திருக்கிறேன். அவற்றின் இயற்கையான களிமண் நிறம் மற்றும் கரடுமுரடான மேற்பரப்பு மாறாமல் இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் போஸ்ட் செய்ய எப்படி எடிட் செய்வது?"
+    "மெத்தில், நான் என் கைவினை மண் பாண்டைகள் மற்றும் டெரகோட்டா சிற்பங்களை போனில் போட்டோ எடுத்திருக்கிறேன். அவற்றின் இயற்கையான களிமண் நிறம் மற்றும் கரடுமுரடான மேற்பரப்பு மாறாமல் இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் போஸ்ட் செய்ய எப்படி எடிட் செய்வது?",
+    "Methyl, maine apne chhat par lage indoor aur outdoor plants ke kuch close-up photos liye hain, kya tum unki pattiyon ke rang aur textures dekh kar bata sakte ho ki kis plant ko zyada dhoop, paani, ya fertilizer chahiye aur kya kisi par pests ka attack hua hai?"
   ],
-  "last_run_at": "2026-12-23 07:34:01",
+  "last_run_at": "2026-12-23 07:37:48",
   "last_cluster": "image_vision_media",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் என் கைவினை மண் பாண்டைகள் மற்றும் டெரகோட்டா சிற்பங்களை போனில் போட்டோ எடுத்திருக்கிறேன். அவற்றின் இயற்கையான களிமண் நிறம் மற்றும் கரடுமுரடான மேற்பரப்பு மாறாமல் இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் போஸ்ட் செய்ய எப்படி எடிட் செய்வது?",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, maine apne chhat par lage indoor aur outdoor plants ke kuch close-up photos liye hain, kya tum unki pattiyon ke rang aur textures dekh kar bata sakte ho ki kis plant ko zyada dhoop, paani, ya fertilizer chahiye aur kya kisi par pests ka attack hua hai?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 157,
+  "total_corpus_samples": 159,
   "total_clusters": 10,
-  "vocab_size": 7076,
+  "vocab_size": 7122,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 17,
-    "identity_memory": 42,
+    "identity_memory": 44,
     "image_vision_media": 4,
     "general_dialogue": 37,
     "phone_automation": 8,
@@ -113,10 +114,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 141,
+    "step": 142,
     "target_steps": 2000,
-    "progress_pct": 30.21,
-    "total_tokens_trained": 9389,
+    "progress_pct": 27.91,
+    "total_tokens_trained": 9460,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -126,14 +127,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1136,
+    "current_loss": 2.4897,
     "best_loss": 0.7819,
-    "perplexity": 8.28,
+    "perplexity": 12.06,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 17,
-      "identity_memory": 28,
+      "identity_memory": 29,
       "image_vision_media": 4,
       "general_dialogue": 37,
       "phone_automation": 8,
@@ -142,7 +143,7 @@
       "web_research_task": 4
     },
     "languages_trained": {
-      "hinglish": 51,
+      "hinglish": 52,
       "english": 27,
       "hindi_devanagari": 30,
       "european_latin": 18,
@@ -150,13 +151,6 @@
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 117,
-        "loss": 2.4817,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.15
-      },
       {
         "step": 118,
         "loss": 2.3216,
@@ -324,32 +318,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 30.21
+      },
+      {
+        "step": 142,
+        "loss": 2.4897,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 27.91
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 157,
+    "current_samples": 159,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 343,
+        "remaining_samples": 341,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2843,
+        "remaining_samples": 2841,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9843,
+        "remaining_samples": 9841,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
