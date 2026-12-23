@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 08:35:59",
-  "total_samples": 168,
+  "updated_at": "2026-12-23 08:43:10",
+  "total_samples": 169,
   "total_clusters": 10,
-  "vocab_size": 7449,
+  "vocab_size": 7501,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,13 +87,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 47,
+      "samples": 48,
       "languages": {
         "hinglish": 12,
         "hindi_devanagari": 11,
         "bengali": 3,
         "english": 3,
-        "european_latin": 17,
+        "european_latin": 18,
         "cjk_japanese": 1
       },
       "top_tokens": [
@@ -110,8 +110,8 @@
         "améliorer",
         "apne"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-23 08:35:59"
+      "avg_quality": 0.973,
+      "updated_at": "2026-12-23 08:43:10"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -431,6 +431,7 @@
     "aaec39f009a7966436add91f",
     "fd7c99022425b7a66ff954e3",
     "b75e250751d2c558727708f1",
-    "0311e52b2b3b73ea7584c127"
+    "0311e52b2b3b73ea7584c127",
+    "7b8263e8e0c35b49c51929bf"
   ]
 }
