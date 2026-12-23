@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 61,
+  "cycles_completed": 62,
   "samples_added": 103,
   "ai_generated_questions": 41,
   "consolidated_turns": 60,
@@ -51,20 +51,20 @@
     "¿Me puedes dar código Python completo, detallado y ejecutable organizado en varios archivos (usando `FILE: ruta` y bloques de código) para gestionar un registro de hábitos en consola con SQLite, cálculo de rachas diarias y exportación a JSON?",
     "আমাকে Python এবং JSON স্টোরেজ ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত ও চালানোর যোগ্য (runnable) দৈনিক অভ্যাস ট্র্যাকার (Daily Habit Tracker) CLI অ্যাপ্লিকেশনের কোড দাও, যেখানে একাধিক ফাইল (`FILE: path`) ও কোড ব্লক থাকবে এবং অভ্যাস যোগ করা, সম্পন্ন হিসেবে চিহ্নিত করা ও স্ট্রিক (streak) হিসাব করার সুবিধা থাকবে।"
   ],
-  "last_run_at": "2026-12-23 20:42:34",
+  "last_run_at": "2026-12-23 20:43:05",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
+  "last_language": "Tamil",
   "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 113,
+  "total_corpus_samples": 114,
   "total_clusters": 10,
-  "vocab_size": 4212,
+  "vocab_size": 848,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 21,
-    "identity_memory": 20,
+    "identity_memory": 21,
     "image_vision_media": 4,
     "general_dialogue": 14,
     "phone_automation": 8,
@@ -291,27 +291,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 113,
+    "current_samples": 114,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 387,
+        "remaining_samples": 386,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2887,
+        "remaining_samples": 2886,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9887,
+        "remaining_samples": 9886,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
