@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 76,
-  "samples_added": 116,
-  "ai_generated_questions": 52,
+  "cycles_completed": 77,
+  "samples_added": 117,
+  "ai_generated_questions": 53,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -62,22 +62,23 @@
     "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, detailed aur runnable REST API chahiye jo daily reading notes aur links ko tags ke saath store, search, aur delete kar sake, saath mein unit tests bhi hon. Multi-file format (`FILE: path`) mein poora code likh do.",
     "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी और SQLite का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य CLI हैबिट और डेली स्ट्रीक ट्रैकर ऐप बना कर दो। इसमें आदतें जोड़ने, पूरा करने, वर्तमान और अधिकतम स्ट्रीक गिनने तथा रिपोर्ट देखने की सुविधा होनी चाहिए। कृपया इसे कई फ़ाइलों में `FILE: path` और कोड ब्लॉक्स के साथ लिखो।",
     "Methyl, can you build a complete, detailed, and runnable Python habit and focus-session tracker using SQLite and the Python standard library, organized into clean multi-file `FILE: path` sections?",
-    "Methyl, necesito preparar un lote de 200 fotografías de productos para una tienda en línea: quiero redimensionarlas a 1200x1200 píxeles manteniendo su proporción con un fondo blanco limpio, comprimirlas sin perder nitidez visible y extraer metadatos básicos para revisar cuáles tienen baja resolución. ¿Cómo puedo automatizar este flujo de forma limpia y confiable?"
+    "Methyl, necesito preparar un lote de 200 fotografías de productos para una tienda en línea: quiero redimensionarlas a 1200x1200 píxeles manteniendo su proporción con un fondo blanco limpio, comprimirlas sin perder nitidez visible y extraer metadatos básicos para revisar cuáles tienen baja resolución. ¿Cómo puedo automatizar este flujo de forma limpia y confiable?",
+    "Methyl, j'ai pris une série de photos de produits faits main (céramiques et bougies) avec mon smartphone pour ma boutique en ligne, mais l'éclairage est irrégulier, l'arrière-plan distrait et les fichiers sont trop lourds. Comment puis-je améliorer et standardiser ces images efficacement ?"
   ],
-  "last_run_at": "2026-12-23 04:12:27",
+  "last_run_at": "2026-12-23 04:19:26",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito preparar un lote de 200 fotografías de productos para una tienda en línea: quiero redimensionarlas a 1200x1200 píxeles manteniendo su proporción con un fondo blanco limpio, comprimirlas sin perder nitidez visible y extraer metadatos básicos para revisar cuáles tienen baja resolución. ¿Cómo puedo automatizar este flujo de forma limpia y confiable?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai pris une série de photos de produits faits main (céramiques et bougies) avec mon smartphone pour ma boutique en ligne, mais l'éclairage est irrégulier, l'arrière-plan distrait et les fichiers sont trop lourds. Comment puis-je améliorer et standardiser ces images efficacement ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 129,
+  "total_corpus_samples": 130,
   "total_clusters": 10,
-  "vocab_size": 5398,
+  "vocab_size": 5483,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 15,
-    "identity_memory": 32,
+    "identity_memory": 33,
     "image_vision_media": 4,
     "general_dialogue": 23,
     "phone_automation": 8,
@@ -88,10 +89,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 116,
+    "step": 117,
     "target_steps": 2000,
-    "progress_pct": 27.97,
-    "total_tokens_trained": 7614,
+    "progress_pct": 27.15,
+    "total_tokens_trained": 7685,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -101,14 +102,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3439,
+    "current_loss": 2.4817,
     "best_loss": 0.7819,
-    "perplexity": 10.42,
+    "perplexity": 11.96,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 15,
-      "identity_memory": 21,
+      "identity_memory": 22,
       "image_vision_media": 4,
       "general_dialogue": 23,
       "phone_automation": 8,
@@ -120,18 +121,11 @@
       "hinglish": 48,
       "english": 26,
       "hindi_devanagari": 21,
-      "european_latin": 13,
+      "european_latin": 14,
       "cjk_japanese": 5,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 92,
-        "loss": 2.0536,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.99
-      },
       {
         "step": 93,
         "loss": 1.8877,
@@ -299,32 +293,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 27.97
+      },
+      {
+        "step": 117,
+        "loss": 2.4817,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 27.15
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 129,
+    "current_samples": 130,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 371,
+        "remaining_samples": 370,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2871,
+        "remaining_samples": 2870,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9871,
+        "remaining_samples": 9870,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
