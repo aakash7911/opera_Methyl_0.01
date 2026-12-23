@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 62,
-  "samples_added": 105,
-  "ai_generated_questions": 41,
+  "cycles_completed": 63,
+  "samples_added": 106,
+  "ai_generated_questions": 42,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -51,24 +51,25 @@
     "Methyl, j'ai mon examen de probabilités et statistiques dans deux semaines et j'ai du mal à distinguer quand utiliser une loi binomiale, une loi de Poisson ou une loi normale. Peux-tu m'expliquer clairement la différence et me donner une méthode de révision efficace ?",
     "মেথিল, আমার সামনে ওএস (Operating System)-এর সেমেস্টার পরীক্ষা আছে। প্রসেস সিডিউলিং অ্যালগরিদমগুলোর (FCFS, SJF, Round Robin) মধ্যে মূল পার্থক্য কী এবং পরীক্ষার জন্য কোন বিষয়গুলো সবচেয়ে ভালোভাবে তৈরি করা উচিত?",
     "मेथिल, माझी पुढच्या महिन्यात DBMS (Database Management System) ची परीक्षा आहे. Normalization मधले 1NF, 2NF, आणि 3NF सोप्या भाषेत आणि उदाहरणासह समजावून सांगशील का?",
-    "மெத்தில், எனக்கு அடுத்த மாதம் கம்ப்யூட்டர் நெட்வொர்க்ஸ் (Computer Networks) செமஸ்டர் தேர்வு வருகிறது. TCP மற்றும் UDP இடையிலான முக்கிய வேறுபாடுகள், OSI மாதிரியின் அடுக்குகள், மற்றும் கடைசி நேரத்தில் வேகமாகத் திருப்புதல் (revision) செய்ய எளிய வழி ஆகியவற்றை விளக்க முடியுமா?"
+    "மெத்தில், எனக்கு அடுத்த மாதம் கம்ப்யூட்டர் நெட்வொர்க்ஸ் (Computer Networks) செமஸ்டர் தேர்வு வருகிறது. TCP மற்றும் UDP இடையிலான முக்கிய வேறுபாடுகள், OSI மாதிரியின் அடுக்குகள், மற்றும் கடைசி நேரத்தில் வேகமாகத் திருப்புதல் (revision) செய்ய எளிய வழி ஆகியவற்றை விளக்க முடியுமா?",
+    "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？"
   ],
-  "last_run_at": "2026-12-23 02:30:32",
+  "last_run_at": "2026-12-23 02:37:39",
   "last_cluster": "study_exam_qa",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், எனக்கு அடுத்த மாதம் கம்ப்யூட்டர் நெட்வொர்க்ஸ் (Computer Networks) செமஸ்டர் தேர்வு வருகிறது. TCP மற்றும் UDP இடையிலான முக்கிய வேறுபாடுகள், OSI மாதிரியின் அடுக்குகள், மற்றும் கடைசி நேரத்தில் வேகமாகத் திருப்புதல் (revision) செய்ய எளிய வழி ஆகியவற்றை விளக்க முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 118,
+  "total_corpus_samples": 119,
   "total_clusters": 10,
-  "vocab_size": 4882,
+  "vocab_size": 4925,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 10,
     "identity_memory": 30,
     "image_vision_media": 4,
-    "general_dialogue": 22,
+    "general_dialogue": 23,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -77,10 +78,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 105,
+    "step": 106,
     "target_steps": 2000,
-    "progress_pct": 29.91,
-    "total_tokens_trained": 6833,
+    "progress_pct": 30.2,
+    "total_tokens_trained": 6904,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -90,16 +91,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9733,
+    "current_loss": 1.9305,
     "best_loss": 0.7819,
-    "perplexity": 7.19,
+    "perplexity": 6.89,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 10,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 22,
+      "general_dialogue": 23,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 3,
@@ -110,17 +111,10 @@
       "english": 24,
       "hindi_devanagari": 19,
       "european_latin": 10,
-      "cjk_japanese": 3,
+      "cjk_japanese": 4,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 81,
-        "loss": 1.7181,
-        "cluster": "multilingual_all",
-        "language": "hinglish",
-        "progress_pct": 30.71
-      },
       {
         "step": 82,
         "loss": 1.843,
@@ -288,32 +282,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.91
+      },
+      {
+        "step": 106,
+        "loss": 1.9305,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.2
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 118,
+    "current_samples": 119,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 382,
+        "remaining_samples": 381,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2882,
+        "remaining_samples": 2881,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9882,
+        "remaining_samples": 9881,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
