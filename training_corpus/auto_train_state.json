@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 136,
-  "samples_added": 163,
-  "ai_generated_questions": 99,
+  "cycles_completed": 137,
+  "samples_added": 164,
+  "ai_generated_questions": 100,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -109,24 +109,25 @@
     "মেথিল, আগামী মাসে আমার পদার্থবিজ্ঞানের সেমিস্টার পরীক্ষা আছে এবং তাপগতিবিদ্যার প্রথম ও দ্বিতীয় সূত্রের মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দেবে? আমি পরীক্ষার উত্তরে কী কী পয়েন্ট অবশ্যই রাখব তাও একটু গুছিয়ে বলে দাও।",
     "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षा आहे आणि भारतीय राज्यघटना व पंचायत राज या विषयांची उजळणी कशी करायची याबद्दल मला थोडा गोंधळ आहे. कमी वेळात प्रभावी रिव्हिजनसाठी मला एक व्यवस्थित रणनीती सांगशील का?",
     "மெத்தில், எனக்கு அடுத்த வாரம் போட்டித் தேர்வு இருக்கிறது. இந்திய அரசியலமைப்பில் உள்ள அடிப்படை உரிமைகள் (Fundamental Rights - பகுதி III) மற்றும் அடிப்படை கடமைகள் (Fundamental Duties - பகுதி IV-A) இடையிலான முக்கிய வேறுபாடுகளை எளிமையாகவும், தேர்வுக்குப் பயன்படும் வகையிலும் விளக்க முடியுமா?",
-    "Methyl, mujhe GATE Computer Science ke liye Operating Systems mein deadlock conditions aur Banker's Algorithm samajhna hai, taaki main numericals jaldi solve kar sakun. Kya tum aasan Hinglish mein explain karoge?"
+    "Methyl, mujhe GATE Computer Science ke liye Operating Systems mein deadlock conditions aur Banker's Algorithm samajhna hai, taaki main numericals jaldi solve kar sakun. Kya tum aasan Hinglish mein explain karoge?",
+    "मेथिल, मुझे UPSC प्रीलिम्स के लिए भारतीय संविधान के मौलिक अधिकार (Fundamental Rights) और राज्य के नीति निदेशक तत्व (DPSP) के बीच मुख्य अंतर और परीक्षा के लिहाज से सबसे महत्वपूर्ण अनुच्छेदों का आसान रिवीजन नोट बना दो।"
   ],
-  "last_run_at": "2026-12-23 10:26:27",
+  "last_run_at": "2026-12-23 10:33:41",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe GATE Computer Science ke liye Operating Systems mein deadlock conditions aur Banker's Algorithm samajhna hai, taaki main numericals jaldi solve kar sakun. Kya tum aasan Hinglish mein explain karoge?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे UPSC प्रीलिम्स के लिए भारतीय संविधान के मौलिक अधिकार (Fundamental Rights) और राज्य के नीति निदेशक तत्व (DPSP) के बीच मुख्य अंतर और परीक्षा के लिहाज से सबसे महत्वपूर्ण अनुच्छेदों का आसान रिवीजन नोट बना दो।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 182,
+  "total_corpus_samples": 183,
   "total_clusters": 10,
-  "vocab_size": 8254,
+  "vocab_size": 8296,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 17,
     "identity_memory": 53,
     "image_vision_media": 5,
-    "general_dialogue": 49,
+    "general_dialogue": 50,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -135,10 +136,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 163,
+    "step": 164,
     "target_steps": 2000,
-    "progress_pct": 29.48,
-    "total_tokens_trained": 10951,
+    "progress_pct": 29.57,
+    "total_tokens_trained": 11022,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -148,16 +149,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.347,
+    "current_loss": 2.3372,
     "best_loss": 0.7819,
-    "perplexity": 10.45,
+    "perplexity": 10.35,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 17,
       "identity_memory": 36,
       "image_vision_media": 5,
-      "general_dialogue": 49,
+      "general_dialogue": 50,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -166,19 +167,12 @@
     "languages_trained": {
       "hinglish": 55,
       "english": 29,
-      "hindi_devanagari": 38,
+      "hindi_devanagari": 39,
       "european_latin": 22,
       "cjk_japanese": 10,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 139,
-        "loss": 2.2432,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.34
-      },
       {
         "step": 140,
         "loss": 2.4031,
@@ -346,32 +340,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 29.48
+      },
+      {
+        "step": 164,
+        "loss": 2.3372,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.57
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 182,
+    "current_samples": 183,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 318,
+        "remaining_samples": 317,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2818,
+        "remaining_samples": 2817,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9818,
+        "remaining_samples": 9817,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
