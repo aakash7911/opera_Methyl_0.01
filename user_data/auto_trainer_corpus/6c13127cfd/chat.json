@@ -1,0 +1,23 @@
+{
+  "chat_id": "6c13127cfd",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 20:48:13",
+  "updated_at": "2026-12-23 20:52:39",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 20:52:39",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "-> QUESTION: \u00bfC\u00f3mo puedo comparar los precios y las pol\u00edticas de devoluci\u00f3n de tres tiendas en l\u00ednea distintas para una misma c\u00e1mara sin tener que abrir decenas de pesta\u00f1as a la vez? || ANSWER: Para comparar varias tiendas de forma ordenada y fiable, empieza por definir el modelo exacto de la c\u00e1mara y el kit incluido (por ejemplo, solo cuerpo o con objetivo), ya que los paquetes promocionales suelen variar entre vendedores. Revisa en cada ficha t\u00e9cnica o p\u00e1gina oficial del comercio el precio final con impuestos y gastos de env\u00edo, la disponibilidad real en stock y los plazos exactos de devoluci\u00f3n, incluyendo qui\u00e9n cubre el env\u00edo de retorno y si aplican cargos por reposici\u00f3n. Anota estos datos en una tabla o lista de control con la fecha de consulta para evitar confusiones por cambios r\u00e1pidos de inventario u ofertas temporales, y contrasta las rese\u00f1as recientes de compradores sobre tiempos de entrega y atenci\u00f3n posventa antes de decidirte.",
+      "timestamp": "2026-12-23 20:52:39",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
