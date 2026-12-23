@@ -1,0 +1,23 @@
+{
+  "chat_id": "2a549080b1",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 15:02:10",
+  "updated_at": "2026-12-23 15:04:32",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in French for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u0997\u09be\u09ae\u09c0 \u09ae\u09be\u09b8\u09c7 \u0986\u09ae\u09be\u09b0 WBCS \u09aa\u09cd\u09b0\u09bf\u09b2\u09bf\u09ae\u09bf\u09a8\u09be\u09b0\u09bf \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0986\u099b\u09c7, \u09ac\u09be\u0982\u09b2\u09be\u09b0; \u092e\u0947\u0925\u093f\u0932, \u092a\u0941\u0922\u091a\u094d\u092f\u093e \u092e\u0939\u093f\u0928\u094d\u092f\u093e\u0924 \u092e\u093e\u091d\u0940 MPSC \u0930\u093e\u091c\u094d\u092f\u0938\u0947\u0935\u093e \u092a\u0942\u0930\u094d\u0935\u092a\u0930\u0940\u0915\u094d\u0937\u093e \u0906\u0939\u0947; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bae\u0bbe\u0ba4\u0bae\u0bcd \u0b8e\u0ba9\u0b95\u0bcd\u0b95\u0bc1 TNPSC \u0b95\u0bc1\u0bb0\u0bc2\u0baa\u0bcd 2 \u0bae\u0bc1\u0ba4\u0ba9\u0bcd\u0bae\u0bc8\u0ba4\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5; \u30e1\u30c1\u30eb\u3001\u6765\u6708\u5927\u5b66\u5165\u8a66\u306e\u65e5\u672c\u53f2\u306e\u8a66\u9a13\u304c\u3042\u308b\u3093\u3060\u3051\u3069\u3001\u8fd1\u4ee3\u53f2\u306e\u660e\u6cbb\u7dad\u65b0\u304b\u3089\u65e5\u9732\u6226\u4e89\u307e\u3067\u306e\u6d41\u308c\u3092\u52b9\u7387\u3088\u304f\u6574\u7406\u3057\u3066\u3001\u3072\u3063\u304b\u3051\u554f\u984c; Methyl, agle mahine mera GATE computer science ka exam hai a; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 \u0905\u092a\u0928\u0947 \u0932\u0948\u092a\u091f\u0949\u092a \u0915\u0947 \u0932\u093f\u090f 35,000 \u0930\u0941\u092a\u092f\u0947 \u0938\u0947 \u0915\u092e \u092e\u0947\u0902 \u0915\u094b\u0921\u093f\u0902\u0917]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 15:04:32",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Comment v\u00e9rifier de mani\u00e8re fiable les conditions d'\u00e9ligibilit\u00e9 et les d\u00e9marches officielles pour obtenir une aide au logement \u00e9tudiant en France, et quelles sources privil\u00e9gier sur le web ? || ANSWER: Pour obtenir des informations exactes et \u00e0 jour sur les aides au logement \u00e9tudiant en France, il est essentiel de croiser les sites institutionnels et de v\u00e9rifier les dates de mise \u00e0 jour des pages.\n\nVoici les \u00e9tapes et sources les plus fiables pour mener cette recherche :\n\n- Consulter le site officiel de la Caisse d'Allocations Familiales (caf.fr) : c'est l'organisme de r\u00e9f\u00e9rence pour l'ALS (allocation de logement \u00e0 caract\u00e8re social) et l'APL (aide personnalis\u00e9e au logement). Utilisez le simulateur officiel en ligne pour estimer vos droits selon votre loyer, votre situation familiale et vos ressources.\n\n- V\u00e9rifier les informations transversales sur service-public.fr : ce portail de l'administration fran\u00e7aise r\u00e9sume clairement les conditions g\u00e9n\u00e9rales, les pi\u00e8ces justificatives courantes et les cas particuliers (colocation, r\u00e9sidence universitaire Crous, \u00e9tudiant \u00e9tranger).\n\n- Consulter etudiant.gouv.fr ou le site de votre Crous local : utile pour comprendre l'articulation entre logement en r\u00e9sidence universitaire, bourses sur crit\u00e8res sociaux et aides au logement.\n\nBonnes pratiques de recherche web :\n\n- Privil\u00e9gier les domaines officiels en .gouv.fr et caf.fr plut\u00f4t que les forums ou les blogs non dat\u00e9s, car les bar\u00e8mes et r\u00e8gles de calcul \u00e9voluent r\u00e9guli\u00e8rement.\n\n- V\u00e9rifier la mention de l'ann\u00e9e universitaire ou de la date d'actualisation en bas de page.\n\n- Garder une trace \u00e9crite de vos recherches et de vos simulations, par exemple en cr\u00e9ant un compte ou en enregistrant vos notes si vous utilisez un espace personnel.\n\n- Pr\u00e9parer \u00e0 l'avance les documents demand\u00e9s (bail ou attestation de logement, avis fiscal ou d\u00e9claration de ressources, relev\u00e9 d'identit\u00e9 bancaire) afin d'\u00e9viter les blocages lors de la demande en ligne.",
+      "timestamp": "2026-12-23 15:04:32",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
