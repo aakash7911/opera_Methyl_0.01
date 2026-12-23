@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 01:22:33",
-  "total_samples": 105,
+  "updated_at": "2026-12-23 01:25:01",
+  "total_samples": 106,
   "total_clusters": 10,
-  "vocab_size": 449,
+  "vocab_size": 4312,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -234,27 +234,28 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
         "european_latin": 1,
-        "hindi_devanagari": 1
+        "hindi_devanagari": 1,
+        "english": 1
       },
       "top_tokens": [
         "के",
         "de",
+        "web",
         "और",
         "2026",
+        "across",
         "ai",
         "antes",
         "artículo",
-        "confiable",
-        "cómo",
-        "es",
-        "información",
-        "investigación"
+        "automated",
+        "browser",
+        "can"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-22 23:17:34"
+      "avg_quality": 0.983,
+      "updated_at": "2026-12-23 01:25:01"
     }
   },
   "dedup_hashes": [
@@ -362,6 +363,7 @@
     "9899fce12dd2b93a5ecd8a48",
     "c03fa850c5a5cb8df0606113",
     "87c408f1ac606c2e4082b31a",
-    "74be29652235bdf42ace36d1"
+    "74be29652235bdf42ace36d1",
+    "07f1d291671638b35cafe6b4"
   ]
 }
