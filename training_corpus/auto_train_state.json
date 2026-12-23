@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 44,
-  "samples_added": 90,
-  "ai_generated_questions": 28,
+  "cycles_completed": 45,
+  "samples_added": 91,
+  "ai_generated_questions": 29,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -36,24 +36,25 @@
     "Estoy preparando el examen de cálculo integral y siempre me confundo entre usar integración por partes y sustitución trigonométrica. ¿Cómo puedo decidir rápido cuál método aplicar y qué pasos seguir en cada caso?",
     "Je prépare un examen de philosophie sur le contrat social et j'ai du mal à distinguer clairement les positions de Hobbes, Locke et Rousseau. Peux-tu m'expliquer leurs différences essentielles et me donner une méthode simple pour ne pas les confondre le jour de l'épreuve ?",
     "मी MPSC आणि इतर स्पर्धा परीक्षांची तयारी करत आहे, पण वाचलेले मुद्दे परीक्षेच्या वेळी पटकन आठवत नाहीत. रिव्हिजन करण्याची आणि दीर्घकाळ लक्षात ठेवण्याची प्रभावी पद्धत काय आहे?",
-    "நான் போட்டித் தேர்வுகளுக்குத் தயாராகி வருகிறேன்; படிக்கும்போது தூக்கம் வருவதையும் கவனச் சிதறலையும் தவிர்த்து, குறிப்புகளை வேகமாக நினைவில் கொள்ள சிறந்த வழிகள் என்ன?"
+    "நான் போட்டித் தேர்வுகளுக்குத் தயாராகி வருகிறேன்; படிக்கும்போது தூக்கம் வருவதையும் கவனச் சிதறலையும் தவிர்த்து, குறிப்புகளை வேகமாக நினைவில் கொள்ள சிறந்த வழிகள் என்ன?",
+    "歴史の定期テストに向けて、明治維新の主な改革とその目的を整理したいです。廃藩置県や学制、地租改正がどのように近代国家づくりにつながったのか分かりやすく教えてください。"
   ],
-  "last_run_at": "2026-12-23 18:39:23",
+  "last_run_at": "2026-12-23 18:46:41",
   "last_cluster": "study_exam_qa",
-  "last_language": "Tamil",
-  "last_prompt": "நான் போட்டித் தேர்வுகளுக்குத் தயாராகி வருகிறேன்; படிக்கும்போது தூக்கம் வருவதையும் கவனச் சிதறலையும் தவிர்த்து, குறிப்புகளை வேகமாக நினைவில் கொள்ள சிறந்த வழிகள் என்ன?",
+  "last_language": "Japanese",
+  "last_prompt": "歴史の定期テストに向けて、明治維新の主な改革とその目的を整理したいです。廃藩置県や学制、地租改正がどのように近代国家づくりにつながったのか分かりやすく教えてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 98,
+  "total_corpus_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3609,
+  "vocab_size": 3666,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 14,
     "identity_memory": 16,
     "image_vision_media": 4,
-    "general_dialogue": 12,
+    "general_dialogue": 13,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -62,10 +63,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 90,
+    "step": 91,
     "target_steps": 2000,
-    "progress_pct": 29.04,
-    "total_tokens_trained": 5768,
+    "progress_pct": 31.6,
+    "total_tokens_trained": 5839,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -75,16 +76,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0349,
+    "current_loss": 1.6271,
     "best_loss": 0.8973,
-    "perplexity": 7.65,
+    "perplexity": 5.09,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 13,
       "identity_memory": 11,
       "image_vision_media": 4,
-      "general_dialogue": 12,
+      "general_dialogue": 13,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -95,17 +96,10 @@
       "english": 22,
       "hindi_devanagari": 14,
       "european_latin": 7,
-      "cjk_japanese": 2,
+      "cjk_japanese": 3,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 66,
-        "loss": 0.948,
-        "cluster": "identity_memory",
-        "language": "cjk_japanese",
-        "progress_pct": 34.99
-      },
       {
         "step": 67,
         "loss": 1.4136,
@@ -273,32 +267,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.04
+      },
+      {
+        "step": 91,
+        "loss": 1.6271,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 31.6
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 98,
+    "current_samples": 99,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 402,
+        "remaining_samples": 401,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2902,
+        "remaining_samples": 2901,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9902,
+        "remaining_samples": 9901,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
