@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 123,
-  "samples_added": 151,
-  "ai_generated_questions": 87,
+  "cycles_completed": 124,
+  "samples_added": 152,
+  "ai_generated_questions": 88,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -97,24 +97,25 @@
     "Methyl, I am hosting a multicultural dinner next weekend for friends who speak English, Hindi, and Spanish, and I want to write a warm welcome message and menu guide that feels natural in each language without sounding stiff or machine-translated. Can you help me draft the copy and also set up a quick checklist for prep day?",
     "Methyl, la próxima semana tengo mi examen de historia moderna y siempre me confundo con la diferencia entre el liberalismo clásico del siglo XIX y el neoliberalismo moderno. ¿Me puedes explicar las diferencias clave con ejemplos claros y ayudarme a preparar un repaso rápido?",
     "Methyl, j'ai mon examen de droit constitutionnel dans dix jours et j'ai du mal à distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori, surtout en France. Peux-tu m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?",
-    "মেথিল, আগামী মাসে আমার উচ্চ মাধ্যমিক পদার্থবিজ্ঞান পরীক্ষা। তড়িৎ প্রবাহের চুম্বকীয় ক্রিয়া এবং ফ্যারাডের তড়িৎচুম্বকীয় আবেশের সূত্রগুলো সহজভাবে গুছিয়ে বুঝিয়ে দেবে, যাতে আমি দ্রুত রিভিশন করতে পারি?"
+    "মেথিল, আগামী মাসে আমার উচ্চ মাধ্যমিক পদার্থবিজ্ঞান পরীক্ষা। তড়িৎ প্রবাহের চুম্বকীয় ক্রিয়া এবং ফ্যারাডের তড়িৎচুম্বকীয় আবেশের সূত্রগুলো সহজভাবে গুছিয়ে বুঝিয়ে দেবে, যাতে আমি দ্রুত রিভিশন করতে পারি?",
+    "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र विषयाची परीक्षा आहे आणि मला भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे यांमधील मुख्य फरक सोप्या पद्धतीने समजून घ्यायचा आहे. परीक्षेसाठी हे मुद्दे लक्षात ठेवण्याचा चांगला मार्ग कोणता?"
   ],
-  "last_run_at": "2026-12-23 08:50:40",
+  "last_run_at": "2026-12-23 08:57:47",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আগামী মাসে আমার উচ্চ মাধ্যমিক পদার্থবিজ্ঞান পরীক্ষা। তড়িৎ প্রবাহের চুম্বকীয় ক্রিয়া এবং ফ্যারাডের তড়িৎচুম্বকীয় আবেশের সূত্রগুলো সহজভাবে গুছিয়ে বুঝিয়ে দেবে, যাতে আমি দ্রুত রিভিশন করতে পারি?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र विषयाची परीक्षा आहे आणि मला भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे यांमधील मुख्य फरक सोप्या पद्धतीने समजून घ्यायचा आहे. परीक्षेसाठी हे मुद्दे लक्षात ठेवण्याचा चांगला मार्ग कोणता?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 170,
+  "total_corpus_samples": 171,
   "total_clusters": 10,
-  "vocab_size": 7585,
+  "vocab_size": 7639,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 17,
     "identity_memory": 48,
     "image_vision_media": 5,
-    "general_dialogue": 42,
+    "general_dialogue": 43,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -123,10 +124,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 151,
+    "step": 152,
     "target_steps": 2000,
-    "progress_pct": 27.68,
-    "total_tokens_trained": 10099,
+    "progress_pct": 28.1,
+    "total_tokens_trained": 10170,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -136,16 +137,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5742,
+    "current_loss": 2.5113,
     "best_loss": 0.7819,
-    "perplexity": 13.12,
+    "perplexity": 12.32,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 17,
       "identity_memory": 31,
       "image_vision_media": 5,
-      "general_dialogue": 42,
+      "general_dialogue": 43,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -154,19 +155,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 28,
-      "hindi_devanagari": 34,
+      "hindi_devanagari": 35,
       "european_latin": 20,
       "cjk_japanese": 9,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 127,
-        "loss": 2.311,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.53
-      },
       {
         "step": 128,
         "loss": 2.0018,
@@ -334,32 +328,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 27.68
+      },
+      {
+        "step": 152,
+        "loss": 2.5113,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.1
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 170,
+    "current_samples": 171,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 330,
+        "remaining_samples": 329,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2830,
+        "remaining_samples": 2829,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9830,
+        "remaining_samples": 9829,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
