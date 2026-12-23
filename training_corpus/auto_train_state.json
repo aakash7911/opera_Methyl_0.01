@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 112,
+  "cycles_completed": 113,
   "samples_added": 143,
   "ai_generated_questions": 79,
   "consolidated_turns": 60,
@@ -91,20 +91,20 @@
     "Methyl, maine apne chhat par lage indoor aur outdoor plants ke kuch close-up photos liye hain, kya tum unki pattiyon ke rang aur textures dekh kar bata sakte ho ki kis plant ko zyada dhoop, paani, ya fertilizer chahiye aur kya kisi par pests ka attack hua hai?",
     "मेथिल, मैंने अपने नए पेंट किए हुए टेराकोटा गमलों और बालकनी के डेकोर की कुछ तस्वीरें ली हैं, लेकिन ऑनलाइन शॉप पर डालने से पहले उनकी रोशनी और बैकग्राउंड को बेहतर कैसे बनाऊँ?"
   ],
-  "last_run_at": "2026-12-23 07:42:32",
+  "last_run_at": "2026-12-23 07:45:49",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
+  "last_language": "French",
   "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "consolidation_only",
-  "last_error": "Methyl response timeout (45s). Kripya dubara try karein.",
-  "total_corpus_samples": 160,
+  "last_teacher": "skipped:user_busy",
+  "last_error": "",
+  "total_corpus_samples": 161,
   "total_clusters": 10,
-  "vocab_size": 7162,
+  "vocab_size": 875,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 17,
-    "identity_memory": 44,
+    "identity_memory": 45,
     "image_vision_media": 4,
     "general_dialogue": 38,
     "phone_automation": 8,
@@ -331,27 +331,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 160,
+    "current_samples": 161,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 340,
+        "remaining_samples": 339,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2840,
+        "remaining_samples": 2839,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9840,
+        "remaining_samples": 9839,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
