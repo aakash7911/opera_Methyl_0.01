@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 24,
-  "samples_added": 72,
-  "ai_generated_questions": 9,
+  "cycles_completed": 25,
+  "samples_added": 73,
+  "ai_generated_questions": 10,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -18,21 +18,22 @@
     "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
     "Estoy comparando herramientas de automatización web para extraer precios y disponibilidad de hoteles en varias páginas al mismo tiempo. ¿Qué enfoque me conviene más si algunas webs cargan contenido de forma dinámica y tienen bloqueos básicos?",
     "Je travaille sur un projet bilingue en français et en anglais, et je reçois aussi des notes vocales et des messages en hindi et en hinglish de mon équipe. Comment puis-je centraliser, traduire et résumer tout cela efficacement sans perdre le contexte ?",
-    "আমি বাংলা, ইংরেজি আর হিংলিশ মিলিয়ে কোডিং এবং টেকনোলজি শিখছি। নোটসগুলো কীভাবে গুছিয়ে রাখলে মনে রাখা সহজ হবে এবং দৈনন্দিন কাজের অটোমেশনেও কাজে লাগানো যাবে?"
+    "আমি বাংলা, ইংরেজি আর হিংলিশ মিলিয়ে কোডিং এবং টেকনোলজি শিখছি। নোটসগুলো কীভাবে গুছিয়ে রাখলে মনে রাখা সহজ হবে এবং দৈনন্দিন কাজের অটোমেশনেও কাজে লাগানো যাবে?",
+    "मी मराठी, हिंदी आणि इंग्रजी एकत्र वापरून Python कोडिंग आणि वेब ऑटोमेशन शिकत आहे. मला रोजचा सराव कसा ठेवावा आणि सोप्या प्रोजेक्ट्सची सुरुवात कशी करावी हे सांगशील का?"
   ],
-  "last_run_at": "2026-12-23 16:18:05",
+  "last_run_at": "2026-12-23 16:24:16",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "আমি বাংলা, ইংরেজি আর হিংলিশ মিলিয়ে কোডিং এবং টেকনোলজি শিখছি। নোটসগুলো কীভাবে গুছিয়ে রাখলে মনে রাখা সহজ হবে এবং দৈনন্দিন কাজের অটোমেশনেও কাজে লাগানো যাবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मी मराठी, हिंदी आणि इंग्रजी एकत्र वापरून Python कोडिंग आणि वेब ऑटोमेशन शिकत आहे. मला रोजचा सराव कसा ठेवावा आणि सोप्या प्रोजेक्ट्सची सुरुवात कशी करावी हे सांगशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 80,
+  "total_corpus_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 2286,
+  "vocab_size": 2389,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 8,
+    "coding_web_dev": 9,
     "identity_memory": 12,
     "image_vision_media": 4,
     "general_dialogue": 8,
@@ -44,11 +45,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 72,
+    "step": 73,
     "target_steps": 2000,
-    "progress_pct": 32.09,
-    "total_tokens_trained": 4490,
-    "vocab_size": 481,
+    "progress_pct": 30.65,
+    "total_tokens_trained": 4561,
+    "vocab_size": 485,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -57,13 +58,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4472,
+    "current_loss": 1.6847,
     "best_loss": 0.8973,
-    "perplexity": 4.25,
+    "perplexity": 5.39,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 7,
+      "coding_web_dev": 8,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 8,
@@ -75,18 +76,11 @@
     "languages_trained": {
       "hinglish": 40,
       "english": 20,
-      "hindi_devanagari": 8,
+      "hindi_devanagari": 9,
       "european_latin": 3,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 48,
-        "loss": 6.204,
-        "cluster": "general_dialogue",
-        "language": "hinglish",
-        "progress_pct": 1.85
-      },
       {
         "step": 49,
         "loss": 6.2191,
@@ -254,32 +248,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 32.09
+      },
+      {
+        "step": 73,
+        "loss": 1.6847,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 80,
+    "current_samples": 81,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 420,
+        "remaining_samples": 419,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2920,
+        "remaining_samples": 2919,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9920,
+        "remaining_samples": 9919,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
