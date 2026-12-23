@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 79,
-  "samples_added": 119,
-  "ai_generated_questions": 55,
+  "cycles_completed": 80,
+  "samples_added": 120,
+  "ai_generated_questions": 56,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -65,21 +65,22 @@
     "Methyl, necesito preparar un lote de 200 fotografías de productos para una tienda en línea: quiero redimensionarlas a 1200x1200 píxeles manteniendo su proporción con un fondo blanco limpio, comprimirlas sin perder nitidez visible y extraer metadatos básicos para revisar cuáles tienen baja resolución. ¿Cómo puedo automatizar este flujo de forma limpia y confiable?",
     "Methyl, j'ai pris une série de photos de produits faits main (céramiques et bougies) avec mon smartphone pour ma boutique en ligne, mais l'éclairage est irrégulier, l'arrière-plan distrait et les fichiers sont trop lourds. Comment puis-je améliorer et standardiser ces images efficacement ?",
     "মিথাইল, আমি আমার হাতে বানানো সিরামিকের মগগুলোর ছবি তুলেছি ই-কমার্স ওয়েবসাইটে দেওয়ার জন্য। ছবিগুলো আরও প্রফেশনাল, উজ্জ্বল এবং বিক্রির উপযোগী করতে আমি কী কী ধাপ অনুসরণ করতে পারি?",
-    "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रींचे फोटो काढले आहेत, पण ते सोशल मीडिया आणि वेबसाइटवर टाकण्यापूर्वी मला त्यांचा आकार, ब्राइटनेस आणि वॉटरमार्क व्यवस्थित करायचा आहे. हे काम मी सहज आणि वेगवान कसे करू शकेन?"
+    "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रींचे फोटो काढले आहेत, पण ते सोशल मीडिया आणि वेबसाइटवर टाकण्यापूर्वी मला त्यांचा आकार, ब्राइटनेस आणि वॉटरमार्क व्यवस्थित करायचा आहे. हे काम मी सहज आणि वेगवान कसे करू शकेन?",
+    "மெத்தில், என்னுடைய சிறிய கைவினைப் பொருட்கள் கடையில் உள்ள 150-க்கும் மேற்பட்ட தயாரிப்புப் புகைப்படங்களை ஒரே சீரான அளவில் மாற்றி, வாட்டர்மார்க் சேர்த்து, வேகமாக இணையதளத்தில் பதிவேற்றத் தயார்படுத்த எளிய வழி என்ன?"
   ],
-  "last_run_at": "2026-12-23 04:32:49",
+  "last_run_at": "2026-12-23 04:38:48",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रींचे फोटो काढले आहेत, पण ते सोशल मीडिया आणि वेबसाइटवर टाकण्यापूर्वी मला त्यांचा आकार, ब्राइटनेस आणि वॉटरमार्क व्यवस्थित करायचा आहे. हे काम मी सहज आणि वेगवान कसे करू शकेन?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், என்னுடைய சிறிய கைவினைப் பொருட்கள் கடையில் உள்ள 150-க்கும் மேற்பட்ட தயாரிப்புப் புகைப்படங்களை ஒரே சீரான அளவில் மாற்றி, வாட்டர்மார்க் சேர்த்து, வேகமாக இணையதளத்தில் பதிவேற்றத் தயார்படுத்த எளிய வழி என்ன?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 132,
+  "total_corpus_samples": 133,
   "total_clusters": 10,
-  "vocab_size": 5685,
+  "vocab_size": 5806,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 15,
+    "coding_web_dev": 16,
     "identity_memory": 33,
     "image_vision_media": 4,
     "general_dialogue": 25,
@@ -91,10 +92,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 119,
+    "step": 120,
     "target_steps": 2000,
-    "progress_pct": 28.85,
-    "total_tokens_trained": 7827,
+    "progress_pct": 29.72,
+    "total_tokens_trained": 7898,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -104,13 +105,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2178,
+    "current_loss": 2.0821,
     "best_loss": 0.7819,
-    "perplexity": 9.19,
+    "perplexity": 8.02,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 15,
+      "coding_web_dev": 16,
       "identity_memory": 22,
       "image_vision_media": 4,
       "general_dialogue": 25,
@@ -125,16 +126,9 @@
       "hindi_devanagari": 23,
       "european_latin": 14,
       "cjk_japanese": 5,
-      "indic_regional": 3
+      "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 95,
-        "loss": 1.989,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 29.48
-      },
       {
         "step": 96,
         "loss": 2.1676,
@@ -302,32 +296,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.85
+      },
+      {
+        "step": 120,
+        "loss": 2.0821,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 132,
+    "current_samples": 133,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 368,
+        "remaining_samples": 367,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2868,
+        "remaining_samples": 2867,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9868,
+        "remaining_samples": 9867,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
