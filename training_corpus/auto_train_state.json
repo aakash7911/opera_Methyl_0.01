@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 66,
-  "samples_added": 104,
-  "ai_generated_questions": 42,
+  "cycles_completed": 67,
+  "samples_added": 105,
+  "ai_generated_questions": 43,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -50,22 +50,23 @@
     "Can you give me complete, detailed, and runnable Python code using `FILE: path` and code blocks for a multi-file CLI habit and daily streak tracker backed by SQLite with CSV export and summary analytics?",
     "¿Me puedes dar código Python completo, detallado y ejecutable organizado en varios archivos (usando `FILE: ruta` y bloques de código) para gestionar un registro de hábitos en consola con SQLite, cálculo de rachas diarias y exportación a JSON?",
     "আমাকে Python এবং JSON স্টোরেজ ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত ও চালানোর যোগ্য (runnable) দৈনিক অভ্যাস ট্র্যাকার (Daily Habit Tracker) CLI অ্যাপ্লিকেশনের কোড দাও, যেখানে একাধিক ফাইল (`FILE: path`) ও কোড ব্লক থাকবে এবং অভ্যাস যোগ করা, সম্পন্ন হিসেবে চিহ্নিত করা ও স্ট্রিক (streak) হিসাব করার সুবিধা থাকবে।",
-    "Bhai mujhe FastAPI aur SQLite ka use karke ek complete, detailed aur runnable URL shortener API chahiye jisme click counter bhi ho. Multi-file structure (`FILE: path` aur code blocks) ke saath poora code de do."
+    "Bhai mujhe FastAPI aur SQLite ka use karke ek complete, detailed aur runnable URL shortener API chahiye jisme click counter bhi ho. Multi-file structure (`FILE: path` aur code blocks) ke saath poora code de do.",
+    "¿Cómo puedo optimizar imágenes para la web y el móvil sin perder demasiada calidad visual, y qué herramientas o scripts me recomiendas para automatizarlo?"
   ],
-  "last_run_at": "2026-12-23 20:56:33",
+  "last_run_at": "2026-12-23 21:02:45",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Spanish",
+  "last_prompt": "¿Cómo puedo optimizar imágenes para la web y el móvil sin perder demasiada calidad visual, y qué herramientas o scripts me recomiendas para automatizarlo?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 118,
+  "total_corpus_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 1065,
+  "vocab_size": 4301,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 21,
-    "identity_memory": 24,
+    "identity_memory": 26,
     "image_vision_media": 4,
     "general_dialogue": 14,
     "phone_automation": 8,
@@ -76,10 +77,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 104,
+    "step": 105,
     "target_steps": 2000,
-    "progress_pct": 29.63,
-    "total_tokens_trained": 6762,
+    "progress_pct": 28.91,
+    "total_tokens_trained": 6833,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -89,14 +90,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0132,
+    "current_loss": 2.1346,
     "best_loss": 0.8973,
-    "perplexity": 7.49,
+    "perplexity": 8.45,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 20,
-      "identity_memory": 13,
+      "identity_memory": 14,
       "image_vision_media": 4,
       "general_dialogue": 14,
       "phone_automation": 8,
@@ -108,18 +109,11 @@
       "hinglish": 44,
       "english": 24,
       "hindi_devanagari": 19,
-      "european_latin": 9,
+      "european_latin": 10,
       "cjk_japanese": 4,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 80,
-        "loss": 1.7227,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 30.65
-      },
       {
         "step": 81,
         "loss": 1.7621,
@@ -287,32 +281,39 @@
         "cluster": "detailed_code_gen",
         "language": "hinglish",
         "progress_pct": 29.63
+      },
+      {
+        "step": 105,
+        "loss": 2.1346,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.91
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 118,
+    "current_samples": 120,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 382,
+        "remaining_samples": 380,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2882,
+        "remaining_samples": 2880,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9882,
+        "remaining_samples": 9880,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
