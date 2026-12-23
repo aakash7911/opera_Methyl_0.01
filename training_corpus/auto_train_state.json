@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 37,
-  "samples_added": 84,
-  "ai_generated_questions": 22,
+  "cycles_completed": 38,
+  "samples_added": 85,
+  "ai_generated_questions": 23,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -30,24 +30,25 @@
     "আমি FastAPI এবং SQLite ব্যবহার করে একটি সম্পূর্ণ ও চালানোর উপযোগী Task Manager REST API তৈরি করতে চাই, যেখানে টাস্ক তৈরি, তালিকা দেখা, স্ট্যাটাস আপডেট এবং ডিলিট করার সুবিধা থাকবে। একাধিক ফাইলে সাজানো (multi-file) বিস্তারিত ও চালানোর উপযোগী কোড দিন।",
     "मला Python आणि SQLite वापरून एक पूर्ण, सविस्तर आणि चालवता येण्याजोगे मल्टी-फाइल टास्क मॅनेजर CLI अ‍ॅप तयार करून दे. त्यात कार्ये जोडणे, यादी पाहणे, पूर्ण म्हणून चिन्हांकित करणे आणि हटवणे हे पर्याय हवेत; तसेच डेटाबेस कनेक्शन, क्वेरीज आणि CLI कमांड्स वेगवेगळ्या फायलींमध्ये विभागलेले असावेत.",
     "Python மற்றும் JSON கோப்பு சேமிப்பைப் பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய CLI பணி மேலாளர் (Task Manager) செயலியை உருவாக்க எனக்கு முழு குறியீட்டைத் தர முடியுமா? பல கோப்புகளாக (`FILE: path` மற்றும் code blocks உடன்) பணி சேர்த்தல், பட்டியலிடுதல், முடிந்ததாகக் குறித்தல் மற்றும் நீக்குதல் வசதிகளுடன் தரவும்.",
-    "Mujhe Python aur SQLite ka use karke ek complete, detailed aur runnable CLI task manager chahiye jisme tasks add karne, list karne, complete mark karne aur delete karne ka feature ho. Kripya multi-file structure (`FILE: path`) aur full runnable code do."
+    "Mujhe Python aur SQLite ka use karke ek complete, detailed aur runnable CLI task manager chahiye jisme tasks add karne, list karne, complete mark karne aur delete karne ka feature ho. Kripya multi-file structure (`FILE: path`) aur full runnable code do.",
+    "मैं अपनी हिंदी, हिंग्लिश और अंग्रेज़ी लिखने की गति और स्पष्टता को कैसे बेहतर बना सकता हूँ, और इसके लिए एक व्यावहारिक दैनिक अभ्यास योजना क्या हो सकती है?"
   ],
-  "last_run_at": "2026-12-23 17:48:06",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Mujhe Python aur SQLite ka use karke ek complete, detailed aur runnable CLI task manager chahiye jisme tasks add karne, list karne, complete mark karne aur delete karne ka feature ho. Kripya multi-file structure (`FILE: path`) aur full runnable code do.",
+  "last_run_at": "2026-12-23 17:55:19",
+  "last_cluster": "multilingual_all",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मैं अपनी हिंदी, हिंग्लिश और अंग्रेज़ी लिखने की गति और स्पष्टता को कैसे बेहतर बना सकता हूँ, और इसके लिए एक व्यावहारिक दैनिक अभ्यास योजना क्या हो सकती है?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 92,
+  "total_corpus_samples": 93,
   "total_clusters": 10,
-  "vocab_size": 3084,
+  "vocab_size": 3136,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 14,
     "identity_memory": 15,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -56,10 +57,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 84,
+    "step": 85,
     "target_steps": 2000,
-    "progress_pct": 30.41,
-    "total_tokens_trained": 5342,
+    "progress_pct": 29.33,
+    "total_tokens_trained": 5413,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -69,16 +70,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7816,
+    "current_loss": 1.9607,
     "best_loss": 0.8973,
-    "perplexity": 5.94,
+    "perplexity": 7.1,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 13,
       "identity_memory": 10,
       "image_vision_media": 4,
-      "general_dialogue": 8,
+      "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -87,19 +88,12 @@
     "languages_trained": {
       "hinglish": 42,
       "english": 21,
-      "hindi_devanagari": 12,
+      "hindi_devanagari": 13,
       "european_latin": 5,
       "cjk_japanese": 2,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 60,
-        "loss": 6.2162,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.16
-      },
       {
         "step": 61,
         "loss": 6.2083,
@@ -267,32 +261,39 @@
         "cluster": "detailed_code_gen",
         "language": "hinglish",
         "progress_pct": 30.41
+      },
+      {
+        "step": 85,
+        "loss": 1.9607,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.33
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 92,
+    "current_samples": 93,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 408,
+        "remaining_samples": 407,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2908,
-        "estimated_days_left": 16.2,
+        "remaining_samples": 2907,
+        "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9908,
+        "remaining_samples": 9907,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
