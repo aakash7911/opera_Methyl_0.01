@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 63,
-  "samples_added": 106,
-  "ai_generated_questions": 42,
+  "cycles_completed": 64,
+  "samples_added": 107,
+  "ai_generated_questions": 43,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -52,17 +52,18 @@
     "মেথিল, আমার সামনে ওএস (Operating System)-এর সেমেস্টার পরীক্ষা আছে। প্রসেস সিডিউলিং অ্যালগরিদমগুলোর (FCFS, SJF, Round Robin) মধ্যে মূল পার্থক্য কী এবং পরীক্ষার জন্য কোন বিষয়গুলো সবচেয়ে ভালোভাবে তৈরি করা উচিত?",
     "मेथिल, माझी पुढच्या महिन्यात DBMS (Database Management System) ची परीक्षा आहे. Normalization मधले 1NF, 2NF, आणि 3NF सोप्या भाषेत आणि उदाहरणासह समजावून सांगशील का?",
     "மெத்தில், எனக்கு அடுத்த மாதம் கம்ப்யூட்டர் நெட்வொர்க்ஸ் (Computer Networks) செமஸ்டர் தேர்வு வருகிறது. TCP மற்றும் UDP இடையிலான முக்கிய வேறுபாடுகள், OSI மாதிரியின் அடுக்குகள், மற்றும் கடைசி நேரத்தில் வேகமாகத் திருப்புதல் (revision) செய்ய எளிய வழி ஆகியவற்றை விளக்க முடியுமா?",
-    "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？"
+    "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？",
+    "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?"
   ],
-  "last_run_at": "2026-12-23 02:37:39",
+  "last_run_at": "2026-12-23 02:43:58",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 119,
+  "total_corpus_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 4925,
+  "vocab_size": 4957,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
@@ -71,17 +72,17 @@
     "image_vision_media": 4,
     "general_dialogue": 23,
     "phone_automation": 8,
-    "study_exam_qa": 3,
+    "study_exam_qa": 4,
     "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 106,
+    "step": 107,
     "target_steps": 2000,
-    "progress_pct": 30.2,
-    "total_tokens_trained": 6904,
+    "progress_pct": 29.69,
+    "total_tokens_trained": 6975,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -91,9 +92,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9305,
+    "current_loss": 2.0179,
     "best_loss": 0.7819,
-    "perplexity": 6.89,
+    "perplexity": 7.52,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
@@ -102,12 +103,12 @@
       "image_vision_media": 4,
       "general_dialogue": 23,
       "phone_automation": 8,
-      "study_exam_qa": 2,
+      "study_exam_qa": 3,
       "detailed_code_gen": 3,
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 46,
+      "hinglish": 47,
       "english": 24,
       "hindi_devanagari": 19,
       "european_latin": 10,
@@ -115,13 +116,6 @@
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 82,
-        "loss": 1.843,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.97
-      },
       {
         "step": 83,
         "loss": 1.9904,
@@ -289,32 +283,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 30.2
+      },
+      {
+        "step": 107,
+        "loss": 2.0179,
+        "cluster": "study_exam_qa",
+        "language": "hinglish",
+        "progress_pct": 29.69
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 119,
+    "current_samples": 120,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 381,
+        "remaining_samples": 380,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2881,
+        "remaining_samples": 2880,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9881,
+        "remaining_samples": 9880,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
