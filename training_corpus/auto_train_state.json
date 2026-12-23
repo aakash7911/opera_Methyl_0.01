@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 119,
-  "samples_added": 147,
-  "ai_generated_questions": 83,
+  "cycles_completed": 120,
+  "samples_added": 148,
+  "ai_generated_questions": 84,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -93,20 +93,21 @@
     "মেথিল, আমি আমার হাতে বোনা পাটের ওয়াল হ্যাঙ্গিং আর বাঁশের ল্যাম্পশেডের কিছু ছবি তুলেছি, এগুলো অনলাইনে বিক্রি করার জন্য কীভাবে আরও আকর্ষণীয় করে তোলা যায় আর ক্যাপশন কেমন হওয়া উচিত?",
     "メチル、フリマアプリに出品するために、スマホで撮った陶芸の花瓶と木製トレイの写真をいくつか見てもらえますか？光の当たり方や背景の整理で改善できる点があれば教えてください。",
     "Methyl, maine apne chhote se home studio ke liye kuch vintage brass lamps aur carved wooden frames ki photos khinchi hain—kya tum inki lighting, background clutter, aur framing check karke bata sakte ho ki yeh Instagram reel ya product listing ke liye kaisi lag rahi hain?",
-    "मेथिल, मैंने अपने घर के लिए कुछ पीतल के दीये, हाथ से बनी मोमबत्तियाँ और लकड़ी की ट्रे खरीदी हैं। मैं इन्हें त्यौहार और रोज़मर्रा के इस्तेमाल के लिए कैसे सजाऊँ कि जगह गर्म और शांत दिखे, और आगे चलकर इनकी चमक व बनावट भी बनी रहे?"
+    "मेथिल, मैंने अपने घर के लिए कुछ पीतल के दीये, हाथ से बनी मोमबत्तियाँ और लकड़ी की ट्रे खरीदी हैं। मैं इन्हें त्यौहार और रोज़मर्रा के इस्तेमाल के लिए कैसे सजाऊँ कि जगह गर्म और शांत दिखे, और आगे चलकर इनकी चमक व बनावट भी बनी रहे?",
+    "Methyl, I am hosting a multicultural dinner next weekend for friends who speak English, Hindi, and Spanish, and I want to write a warm welcome message and menu guide that feels natural in each language without sounding stiff or machine-translated. Can you help me draft the copy and also set up a quick checklist for prep day?"
   ],
-  "last_run_at": "2026-12-23 08:21:38",
+  "last_run_at": "2026-12-23 08:28:40",
   "last_cluster": "multilingual_all",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैंने अपने घर के लिए कुछ पीतल के दीये, हाथ से बनी मोमबत्तियाँ और लकड़ी की ट्रे खरीदी हैं। मैं इन्हें त्यौहार और रोज़मर्रा के इस्तेमाल के लिए कैसे सजाऊँ कि जगह गर्म और शांत दिखे, और आगे चलकर इनकी चमक व बनावट भी बनी रहे?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I am hosting a multicultural dinner next weekend for friends who speak English, Hindi, and Spanish, and I want to write a warm welcome message and menu guide that feels natural in each language without sounding stiff or machine-translated. Can you help me draft the copy and also set up a quick checklist for prep day?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 166,
+  "total_corpus_samples": 167,
   "total_clusters": 10,
-  "vocab_size": 7308,
+  "vocab_size": 7366,
   "cluster_counts": {
     "greeting_casual": 32,
-    "multilingual_all": 4,
+    "multilingual_all": 5,
     "coding_web_dev": 17,
     "identity_memory": 46,
     "image_vision_media": 5,
@@ -119,10 +120,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 147,
+    "step": 148,
     "target_steps": 2000,
-    "progress_pct": 28.16,
-    "total_tokens_trained": 9815,
+    "progress_pct": 28.15,
+    "total_tokens_trained": 9886,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -132,12 +133,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4747,
+    "current_loss": 2.4829,
     "best_loss": 0.7819,
-    "perplexity": 11.88,
+    "perplexity": 11.98,
     "clusters_trained": {
       "greeting_casual": 32,
-      "multilingual_all": 4,
+      "multilingual_all": 5,
       "coding_web_dev": 17,
       "identity_memory": 29,
       "image_vision_media": 5,
@@ -149,20 +150,13 @@
     },
     "languages_trained": {
       "hinglish": 53,
-      "english": 27,
+      "english": 28,
       "hindi_devanagari": 33,
       "european_latin": 18,
       "cjk_japanese": 9,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 123,
-        "loss": 2.3551,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.13
-      },
       {
         "step": 124,
         "loss": 2.4262,
@@ -330,32 +324,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.16
+      },
+      {
+        "step": 148,
+        "loss": 2.4829,
+        "cluster": "multilingual_all",
+        "language": "english",
+        "progress_pct": 28.15
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 166,
+    "current_samples": 167,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 334,
+        "remaining_samples": 333,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2834,
+        "remaining_samples": 2833,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9834,
+        "remaining_samples": 9833,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
