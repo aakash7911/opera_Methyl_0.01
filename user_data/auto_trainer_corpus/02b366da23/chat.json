@@ -1,0 +1,23 @@
+{
+  "chat_id": "02b366da23",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 15:16:48",
+  "updated_at": "2026-12-23 15:18:18",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'multilingual_all'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Ek complete responsive portfolio website banao detailed HTML; Write complete detailed Python FastAPI CRUD backend with SQL]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 15:18:18",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo organizar mi tiempo de estudio para preparar un examen importante sin agotarme en el intento? || ANSWER: Para preparar un examen importante sin agotarte, conviene combinar bloques cortos de estudio enfocado con descansos reales y un calendario realista. Empieza por dividir el temario en temas concretos y calcula cu\u00e1nto tiempo real necesitas para cada uno, dejando siempre un margen para repasar lo que m\u00e1s te cuesta. Trabaja en ciclos de 45 a 50 minutos concentrado en un solo tema y haz pausas de 10 minutos lejos de las pantallas para estirar, hidratarte o despejar la mente. Alterna materias o tipos de tareas para mantener la atenci\u00f3n fresca, por ejemplo leyendo teor\u00eda en un bloque y resolviendo ejercicios o res\u00famenes en el siguiente. Dormir bien y mantener un horario constante es parte del estudio, ya que el cerebro fija la memoria durante el descanso. Por \u00faltimo, revisa tu avance cada pocos d\u00edas y ajusta el plan sin culpa si surge alg\u00fan imprevisto, priorizando siempre la constancia diaria sobre las maratones de \u00faltima hora.",
+      "timestamp": "2026-12-23 15:18:18",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
