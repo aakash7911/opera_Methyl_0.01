@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 38,
-  "samples_added": 87,
-  "ai_generated_questions": 23,
+  "cycles_completed": 39,
+  "samples_added": 88,
+  "ai_generated_questions": 24,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -33,22 +33,23 @@
     "মিথাইল, আমার সামনে তিন সপ্তাহ পরে স্নাতক স্তরের ডেটা স্ট্রাকচারস অ্যান্ড অ্যালগরিদমস (DSA) পরীক্ষা আছে এবং সিলেবাসে গ্রাফ, ডাইনামিক প্রোগ্রামিং ও হ্যাশিং রয়েছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার জন্য একটি বাস্তবসম্মত স্টাডি প্ল্যান আর দ্রুত রিভিশনের কৌশল দেবে?",
     "मेथिल, माझी MPSC राज्यसेवा मुख्य परीक्षेची तयारी सुरू आहे आणि भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे या दोन भागांमधील फरक आणि परीक्षेच्या दृष्टीने महत्त्वाचे मुद्दे मला स्पष्ट समजून घ्यायचे आहेत. तू यावर सविस्तर मार्गदर्शक उत्तर देशील का?",
     "Methyl, mera GATE CS ka exam 6 weeks mein hai aur Operating Systems mein deadlocks, CPU scheduling, aur virtual memory mein kaafi confusion ho raha hai. Isko kam time mein high-yield tarike se kaise cover karoon?",
-    "मेथिल, मेरी UPSC सिविल सेवा प्रारंभिक परीक्षा में केवल पाँच सप्ताह बचे हैं और भारतीय राजव्यवस्था (Polity) तथा आधुनिक भारत के इतिहास का सिलेबस अभी पूरा नहीं हुआ है। मैं कम समय में रिवीजन, PYQ प्रैक्टिस और मॉक टेस्ट का संतुलित टाइमटेबल कैसे बनाऊँ?"
+    "मेथिल, मेरी UPSC सिविल सेवा प्रारंभिक परीक्षा में केवल पाँच सप्ताह बचे हैं और भारतीय राजव्यवस्था (Polity) तथा आधुनिक भारत के इतिहास का सिलेबस अभी पूरा नहीं हुआ है। मैं कम समय में रिवीजन, PYQ प्रैक्टिस और मॉक टेस्ट का संतुलित टाइमटेबल कैसे बनाऊँ?",
+    "Methyl, I have my anatomy and physiology midterm in four weeks covering the cardiovascular system, renal physiology, and acid-base balance. How should I structure my study plan so I actually retain the mechanisms instead of just memorizing terms?"
   ],
-  "last_run_at": "2026-12-23 00:24:17",
+  "last_run_at": "2026-12-23 00:31:18",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मेरी UPSC सिविल सेवा प्रारंभिक परीक्षा में केवल पाँच सप्ताह बचे हैं और भारतीय राजव्यवस्था (Polity) तथा आधुनिक भारत के इतिहास का सिलेबस अभी पूरा नहीं हुआ है। मैं कम समय में रिवीजन, PYQ प्रैक्टिस और मॉक टेस्ट का संतुलित टाइमटेबल कैसे बनाऊँ?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I have my anatomy and physiology midterm in four weeks covering the cardiovascular system, renal physiology, and acid-base balance. How should I structure my study plan so I actually retain the mechanisms instead of just memorizing terms?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 94,
+  "total_corpus_samples": 95,
   "total_clusters": 10,
-  "vocab_size": 3485,
+  "vocab_size": 3552,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
-    "identity_memory": 19,
+    "identity_memory": 20,
     "image_vision_media": 4,
     "general_dialogue": 15,
     "phone_automation": 8,
@@ -59,10 +60,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 87,
+    "step": 88,
     "target_steps": 2000,
-    "progress_pct": 28.69,
-    "total_tokens_trained": 5555,
+    "progress_pct": 29.4,
+    "total_tokens_trained": 5626,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -72,14 +73,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0757,
+    "current_loss": 1.965,
     "best_loss": 0.7819,
-    "perplexity": 7.97,
+    "perplexity": 7.13,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 8,
-      "identity_memory": 13,
+      "identity_memory": 14,
       "image_vision_media": 4,
       "general_dialogue": 15,
       "phone_automation": 8,
@@ -89,19 +90,12 @@
     },
     "languages_trained": {
       "hinglish": 44,
-      "english": 21,
+      "english": 22,
       "hindi_devanagari": 14,
       "european_latin": 6,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 63,
-        "loss": 6.2207,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 2.23
-      },
       {
         "step": 64,
         "loss": 6.2625,
@@ -269,32 +263,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.69
+      },
+      {
+        "step": 88,
+        "loss": 1.965,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 29.4
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 94,
+    "current_samples": 95,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 406,
-        "estimated_days_left": 2.3,
+        "remaining_samples": 405,
+        "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2906,
+        "remaining_samples": 2905,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9906,
+        "remaining_samples": 9905,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
