@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 00:31:18",
-  "total_samples": 95,
+  "updated_at": "2026-12-23 00:37:46",
+  "total_samples": 96,
   "total_clusters": 10,
-  "vocab_size": 3552,
+  "vocab_size": 3621,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,21 +84,21 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 20,
+      "samples": 21,
       "languages": {
         "hinglish": 5,
         "hindi_devanagari": 8,
         "bengali": 1,
         "english": 2,
-        "european_latin": 4
+        "european_latin": 5
       },
       "top_tokens": [
         "methyl",
         "mein",
-        "2026",
-        "aur",
         "de",
         "en",
+        "2026",
+        "aur",
         "kiya",
         "name",
         "cellulaire",
@@ -107,7 +107,7 @@
         "कसे"
       ],
       "avg_quality": 0.973,
-      "updated_at": "2026-12-23 00:31:18"
+      "updated_at": "2026-12-23 00:37:46"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -348,6 +348,7 @@
     "ee6dfa7efb3b2a13cf6eaab3",
     "a680f3635ed09f34ad3006f5",
     "0ba836d979dfe7666abfd677",
-    "5f9efbb876431a843ced0d56"
+    "5f9efbb876431a843ced0d56",
+    "f446ddda6ad9bf1d2201d3c3"
   ]
 }
