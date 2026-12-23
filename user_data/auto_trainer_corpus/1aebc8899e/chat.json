@@ -1,0 +1,23 @@
+{
+  "chat_id": "1aebc8899e",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 07:20:45",
+  "updated_at": "2026-12-23 07:22:04",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in English for domain 'image_vision_media'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, tom\u00e9 fotos de mis velas artesanales de cera de soya ; \u09ae\u09bf\u09a5\u09be\u0987\u09b2, \u0986\u09ae\u09bf \u0986\u09ae\u09be\u09b0 \u09b9\u09be\u09a4\u09c7 \u09ac\u09be\u09a8\u09be\u09a8\u09cb \u0995\u09be\u0981\u09a5\u09be\u09b8\u09cd\u099f\u09bf\u099a \u09b6\u09be\u09a1\u09bc\u09bf\u09b0 \u099b\u09ac\u09bf \u09ae\u09cb\u09ac\u09be\u0987\u09b2\u09c7 \u09a4; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0ba8\u0bbe\u0ba9\u0bcd \u0b8e\u0ba9\u0bcd \u0b9a\u0bbf\u0bb1\u0bbf\u0baf \u0baa\u0bbf\u0ba4\u0bcd\u0ba4\u0bb3\u0bc8 \u0bb5\u0bbf\u0bb3\u0b95\u0bcd\u0b95\u0bc1\u0b95\u0bb3\u0bcd \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd \u0b95\u0bb2\u0bc8\u0baa\u0bcd\u0baa\u0bca\u0bb0; \u30e1\u30c1\u30eb\u3001\u81ea\u4f5c\u306e\u9676\u82b8\u30de\u30b0\u30ab\u30c3\u30d7\u3092\u81ea\u7136\u5149\u306e\u4e0b\u3067\u30b9\u30de\u30db\u64ae\u5f71\u3057\u305f\u3093\u3060\u3051\u3069\u3001\u4f5c\u54c1\u306e\u8cea\u611f\u3084\u91c9\u85ac\u306e\u8272\u5473\u3092\u640d\u306a\u308f\u305a\u306bSNS\u6295\u7a3f\u3084\u30cd\u30c3\u30c8\u30b7; Methyl, maine apne naye hand-painted denim jackets ki phone ; \u092e\u0947\u0925\u093f\u0932, \u092e\u0948\u0902\u0928\u0947 \u0905\u092a\u0928\u0947 \u0918\u0930 \u0915\u0947 \u092c\u0928\u0947 \u0905\u091a\u093e\u0930 \u0914\u0930 \u092e\u0938\u093e\u0932\u094b\u0902 \u0915\u0947 \u091c\u093e\u0930 \u0915\u0940 \u0915\u0941\u091b \u0924\u0938\u094d]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 07:22:04",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Methyl, I took photos of my homemade sourdough loaves with my phone camera, and the crust looks dark and flat in the shots\u2014how can I capture the golden blisters, open crumb texture, and warm bakery feel without harsh shadows? || ANSWER: Start by shooting near a bright window with indirect daylight rather than directly under overhead kitchen lights, which flatten texture and cast harsh shadows under the loaf. Angle your phone slightly from the side at about a 30 to 45 degree angle instead of straight overhead so light rakes across the scored ear and blisters, bringing out crisp ridges and depth. Tap the brightest part of the crust on your screen to lock exposure so the highlights do not blow out, then nudge exposure slightly down if the dark crust looks chalky. Wipe the camera lens first, keep a clean neutral surface like a wooden board or parchment paper behind the bread so the loaf stays the focus, and shoot a second close-up right after slicing to show the airy crumb in that same soft side light.",
+      "timestamp": "2026-12-23 07:22:04",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
