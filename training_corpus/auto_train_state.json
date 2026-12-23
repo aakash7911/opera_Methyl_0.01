@@ -2,153 +2,45 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 148,
-  "samples_added": 172,
-  "ai_generated_questions": 108,
+  "cycles_completed": 8,
+  "samples_added": 64,
+  "ai_generated_questions": 3,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
     "अलग-अलग वेबसाइटों से सही और भरोसेमंद जानकारी इकट्ठा करने के लिए वेब रिसर्च के दौरान किन बातों का ध्यान रखना चाहिए?",
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
-    "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
-    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-    "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?",
-    "Comment puis-je automatiser la récupération quotidienne des prix de plusieurs pages produits sur le web et les enregistrer dans un fichier CSV avec un script Python propre ?",
-    "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
-    "एखाद्या नवीन तंत्रज्ञानाबद्दल किंवा बाजारपेठेतील ट्रेंडबद्दल सखोल वेब संशोधन करताना माहिती विश्वासार्ह आहे की नाही हे कसे तपासावे, आणि महत्त्वाचे मुद्दे व्यवस्थित कसे नोंदवावेत?",
-    "2026年現在の日本国内におけるリモートワークとハイブリッドワークの普及率や企業の導入動向について調べて、主要なポイントと今後の展望を教えてください。",
-    "Methyl, mujhe 2026 mein global remote aur hybrid work trends ke baare mein deep research karke batao—kaunse sectors sabse zyada flexible hain, companies return-to-office mandates ke saath kya kar rahi hain, aur employees ki productivity ya preferences mein kya bada shift aaya hai?",
-    "मेथिल, क्या आप २०२६ में भारत के डिजिटल भुगतान और यूपीआई (UPI) क्षेत्र में आए प्रमुख आंकड़ों और बदलावों पर वेब रिसर्च करके मुख्य बिंदु बता सकते हैं?",
-    "Methyl, can you summarize how WebAssembly and WASI are being used in production across the web and server infrastructure in 2026, including major milestones and practical trade-offs?",
-    "Methyl, ¿puedes investigar las tendencias clave del almacenamiento de energía en baterías a gran escala en 2026 y resumir los puntos principales?",
-    "Methyl, peux-tu faire une recherche sur les principales tendances du stockage d'énergie par batteries sur les réseaux électriques en 2026 et m'en résumer les points clés ?",
-    "মেথিল, ২০২৬ সালে গ্রিড-স্কেল ব্যাটারি স্টোরেজ ও রিনিউয়েবল এনার্জি স্টোরেজের প্রধান প্রবণতাগুলো নিয়ে একটু গবেষণা করে মূল বিষয়গুলো গুছিয়ে বলো তো?",
-    "मेथिल, २०२६ मध्ये सोलर पॅनेल कार्यक्षमता आणि टँडम पेरोव्हाइट तंत्रज्ञानामध्ये काय प्रगती झाली आहे, याबद्दल तुम्ही थोडक्यात संशोधन करून सांगू शकाल का?",
-    "メチル、2026年における企業の耐量子暗号（PQC）への移行動向と、クラウド・セキュリティ基盤で進んでいる具体的な変化について調査してまとめてもらえますか？",
-    "Methyl, kya tum 2026 mein browser ke andar WebGPU aur small language models chalane ke key trends aur practical limits ke baare mein detail mein research karke bata sakte ho?",
-    "मेथिल, क्या आप 2026 में वेब ब्राउज़र के भीतर WebAssembly, WebGPU और छोटे भाषा मॉडलों (SLMs) के साथ लोकल AI इन्फ़रेंस के मुख्य रुझानों और व्यावहारिक चुनौतियों पर शोध करके बता सकते हैं?",
-    "Methyl, how can I structure a multilingual customer support bot in Python that smoothly handles English, Hindi, and Hinglish without losing context or repeating greetings across turns?",
-    "Methyl, tengo un examen final en tres semanas con cuatro temas densos y siempre termino releyendo apuntes sin retener casi nada. ¿Cómo puedo organizar mi estudio combinando recuperación activa, repetición espaciada y práctica intercalada sin quemarme?",
-    "Methyl, j'ai un examen de biologie cellulaire dans deux semaines et j'ai du mal à retenir la différence entre la respiration cellulaire aérobie et la fermentation, ainsi que le bilan énergétique de chacune. Peux-tu m'aider à clarifier tout ça et me proposer une méthode de révision efficace ?",
-    "মিথাইল, আমার সামনে তিন সপ্তাহ পরে স্নাতক স্তরের ডেটা স্ট্রাকচারস অ্যান্ড অ্যালগরিদমস (DSA) পরীক্ষা আছে এবং সিলেবাসে গ্রাফ, ডাইনামিক প্রোগ্রামিং ও হ্যাশিং রয়েছে। কম সময়ে গুছিয়ে প্রস্তুতি নেওয়ার জন্য একটি বাস্তবসম্মত স্টাডি প্ল্যান আর দ্রুত রিভিশনের কৌশল দেবে?",
-    "मेथिल, माझी MPSC राज्यसेवा मुख्य परीक्षेची तयारी सुरू आहे आणि भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे या दोन भागांमधील फरक आणि परीक्षेच्या दृष्टीने महत्त्वाचे मुद्दे मला स्पष्ट समजून घ्यायचे आहेत. तू यावर सविस्तर मार्गदर्शक उत्तर देशील का?",
-    "Methyl, mera GATE CS ka exam 6 weeks mein hai aur Operating Systems mein deadlocks, CPU scheduling, aur virtual memory mein kaafi confusion ho raha hai. Isko kam time mein high-yield tarike se kaise cover karoon?",
-    "मेथिल, मेरी UPSC सिविल सेवा प्रारंभिक परीक्षा में केवल पाँच सप्ताह बचे हैं और भारतीय राजव्यवस्था (Polity) तथा आधुनिक भारत के इतिहास का सिलेबस अभी पूरा नहीं हुआ है। मैं कम समय में रिवीजन, PYQ प्रैक्टिस और मॉक टेस्ट का संतुलित टाइमटेबल कैसे बनाऊँ?",
-    "Methyl, I have my anatomy and physiology midterm in four weeks covering the cardiovascular system, renal physiology, and acid-base balance. How should I structure my study plan so I actually retain the mechanisms instead of just memorizing terms?",
-    "Methyl, tengo mi examen final de cálculo diferencial en tres semanas y me cuesta entender la regla de la cadena y las derivadas implícitas. ¿Cómo puedo organizar mi repaso para dominar ambos temas?",
-    "Methyl, j'ai mon examen de macroéconomie dans deux semaines et j'ai du mal à distinguer la politique monétaire de la politique budgétaire. Peux-tu m'aider à organiser mes révisions ?",
-    "মিথাইল, আমার WBCS প্রিলিমিনারি পরীক্ষার আর মাত্র পাঁচ সপ্তাহ বাকি আছে এবং ভারতীয় জাতীয় আন্দোলন (Indian National Movement) অংশটি নিয়ে আমি খুব চিন্তিত। এত কম সময়ে ইতিহাসের এই বিশাল অংশ কীভাবে গুছিয়ে পড়ব এবং কোন টপিকগুলোতে সবচেয়ে বেশি জোর দেব?",
-    "मेथिल, माझी MPSC राज्यसेवा पूर्वपरीक्षा अवघ्या आठ आठवड्यांवर आली आहे आणि भारतीय राज्यघटना व अर्थव्यवस्था हे दोन विषय मला खूप मोठे आणि गुंतागुंतीचे वाटतात. कमी वेळेत या दोन्ही विषयांची परिणामकारक तयारी कशी करू, याचा एक व्यवस्थित अभ्यास आराखडा सांगशील का?",
-    "மெத்தில், எனக்கு இன்னும் ஆறு வாரங்களில் GATE கணிினி அறிவியல் மற்றும் தகவல் தொழில்நுட்பம் (CS/IT) தேர்வு வருகிறது. இயக்க முறைமைகள் (Operating Systems) மற்றும் கணினி நெட்வொர்க்குகள் (Computer Networks) ஆகிய இரண்டு பாடங்களையும் ஒரே நேரத்தில் சமாளித்து எப்படி முழுமையாகத் தயார் செய்வது?",
-    "メチル、あと3週間で日本史の共通テスト対策の模試があるんだけど、明治維新から大正デモクラシーまでの流れを効率よく整理して、頻出ポイントを教えてくれない？",
-    "Methyl, mere UPSC Prelims ke liye Indian Polity ke Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences ko easy tarike se samjha do taaki revision me confusion na ho.",
-    "मेथिल, मेरी SSC CGL टियर-1 परीक्षा में केवल चार हफ्ते बचे हैं। सामान्य जागरूकता (General Awareness) के लिए इतिहास और भूगोल के सबसे ज़रूरी टॉपिक्स को कम समय में कैसे रिवाइज़ करूँ ताकि स्कोर बेहतर हो सके?",
-    "Methyl, I'm comparing headless browser libraries for automated web scraping and price monitoring across dynamic React sites. Can you help me weigh Playwright vs. Puppeteer and set up a reliable research workflow?",
-    "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய தனிப்பட்ட செலவு கண்காணிப்பு (Personal Expense Tracker) CLI செயலியை பல கோப்புகளாக (multi-file) எழுதித் தர முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பிரித்தல், மற்றும் மாதாந்திர அறிக்கை எடுக்கும் வசதிகள் இருக்க வேண்டும்.",
-    "Methyl, mujhe Python FastAPI aur SQLite ke saath ek complete, runnable multi-file task management API chahiye jisme CRUD endpoints, Pydantic validation, aur SQLite table auto-initialization ho. `FILE: path` format aur code blocks ke saath poora code likh do.",
-    "Methyl, I'm building a bilingual English-Hindi customer support bot for a small retail store and want it to handle casual Hinglish naturally without sounding robotic. How should I structure the system prompt, fallback logic, and memory rules?",
-    "Methyl, tengo mi examen de cálculo integral en tres semanas y siempre me confundo al elegir entre integración por partes, sustitución trigonométrica y fracciones parciales. ¿Cómo puedo organizar mi repaso y crear un método rápido para identificar qué técnica aplicar?",
-    "Methyl, j'ai mon examen de probabilités et statistiques dans deux semaines et j'ai du mal à distinguer quand utiliser une loi binomiale, une loi de Poisson ou une loi normale. Peux-tu m'expliquer clairement la différence et me donner une méthode de révision efficace ?",
-    "মেথিল, আমার সামনে ওএস (Operating System)-এর সেমেস্টার পরীক্ষা আছে। প্রসেস সিডিউলিং অ্যালগরিদমগুলোর (FCFS, SJF, Round Robin) মধ্যে মূল পার্থক্য কী এবং পরীক্ষার জন্য কোন বিষয়গুলো সবচেয়ে ভালোভাবে তৈরি করা উচিত?",
-    "मेथिल, माझी पुढच्या महिन्यात DBMS (Database Management System) ची परीक्षा आहे. Normalization मधले 1NF, 2NF, आणि 3NF सोप्या भाषेत आणि उदाहरणासह समजावून सांगशील का?",
-    "மெத்தில், எனக்கு அடுத்த மாதம் கம்ப்யூட்டர் நெட்வொர்க்ஸ் (Computer Networks) செமஸ்டர் தேர்வு வருகிறது. TCP மற்றும் UDP இடையிலான முக்கிய வேறுபாடுகள், OSI மாதிரியின் அடுக்குகள், மற்றும் கடைசி நேரத்தில் வேகமாகத் திருப்புதல் (revision) செய்ய எளிய வழி ஆகியவற்றை விளக்க முடியுமா?",
-    "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？",
-    "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?",
-    "Methyl, can you help me research reliable, low-cost cloud hosting options for a small Node.js and PostgreSQL side project, and compare how they handle scaling and hidden bandwidth fees?",
-    "Methyl, ¿puedes ayudarme a investigar alternativas de analítica web autoalojadas y de código abierto a Google Analytics, comparando sus requisitos de servidor, privacidad y funciones principales?",
-    "Methyl, peux-tu écrire un petit gestionnaire de tâches complet et exécutable en Python (bibliothèque standard uniquement, avec persistance SQLite et tests unitaires) organisé en plusieurs fichiers avec le format `FILE: chemin` ?",
-    "मेथिल, मला Python आणि SQLite वापरून पूर्ण, तपशीलवार आणि चालवता येण्याजोगं (runnable) खर्च व्यवस्थापन CLI (Command Line Interface) ॲप तयार करून दे. त्यात खर्च जोडणे, श्रेणी (category) नुसार यादी पाहणे आणि महिन्याचा एकूण खर्च काढणे हे पर्याय हवेत, आणि कोड वेगवेगळ्या फाइल्समध्ये (`FILE: path`) विभागलेला हवा.",
-    "メチル、PythonとSQLiteを使って、予算管理・支出記録ができる完全で詳細なCLI家計簿アプリを作ってください。複数ファイル構成（`FILE: path`）で、すぐに実行できるコードをお願いします。",
-    "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, detailed aur runnable REST API chahiye jo daily reading notes aur links ko tags ke saath store, search, aur delete kar sake, saath mein unit tests bhi hon. Multi-file format (`FILE: path`) mein poora code likh do.",
-    "मेथिल, मुझे Python की स्टैंडर्ड लाइब्रेरी और SQLite का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य CLI हैबिट और डेली स्ट्रीक ट्रैकर ऐप बना कर दो। इसमें आदतें जोड़ने, पूरा करने, वर्तमान और अधिकतम स्ट्रीक गिनने तथा रिपोर्ट देखने की सुविधा होनी चाहिए। कृपया इसे कई फ़ाइलों में `FILE: path` और कोड ब्लॉक्स के साथ लिखो।",
-    "Methyl, can you build a complete, detailed, and runnable Python habit and focus-session tracker using SQLite and the Python standard library, organized into clean multi-file `FILE: path` sections?",
-    "Methyl, necesito preparar un lote de 200 fotografías de productos para una tienda en línea: quiero redimensionarlas a 1200x1200 píxeles manteniendo su proporción con un fondo blanco limpio, comprimirlas sin perder nitidez visible y extraer metadatos básicos para revisar cuáles tienen baja resolución. ¿Cómo puedo automatizar este flujo de forma limpia y confiable?",
-    "Methyl, j'ai pris une série de photos de produits faits main (céramiques et bougies) avec mon smartphone pour ma boutique en ligne, mais l'éclairage est irrégulier, l'arrière-plan distrait et les fichiers sont trop lourds. Comment puis-je améliorer et standardiser ces images efficacement ?",
-    "মিথাইল, আমি আমার হাতে বানানো সিরামিকের মগগুলোর ছবি তুলেছি ই-কমার্স ওয়েবসাইটে দেওয়ার জন্য। ছবিগুলো আরও প্রফেশনাল, উজ্জ্বল এবং বিক্রির উপযোগী করতে আমি কী কী ধাপ অনুসরণ করতে পারি?",
-    "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रींचे फोटो काढले आहेत, पण ते सोशल मीडिया आणि वेबसाइटवर टाकण्यापूर्वी मला त्यांचा आकार, ब्राइटनेस आणि वॉटरमार्क व्यवस्थित करायचा आहे. हे काम मी सहज आणि वेगवान कसे करू शकेन?",
-    "மெத்தில், என்னுடைய சிறிய கைவினைப் பொருட்கள் கடையில் உள்ள 150-க்கும் மேற்பட்ட தயாரிப்புப் புகைப்படங்களை ஒரே சீரான அளவில் மாற்றி, வாட்டர்மார்க் சேர்த்து, வேகமாக இணையதளத்தில் பதிவேற்றத் தயார்படுத்த எளிய வழி என்ன?",
-    "メチル、オンラインショップ用に手作りの木製カトラリー（スプーンやフォーク）の写真を何枚か撮ったんだけど、背景がごちゃごちゃしていて光も少し暗いんだ。自然な明るさと清潔感のある見た目に整えて、一括でリサイズ・色調補正できるPythonスクリプトを書いてくれる？",
-    "Methyl, maine apne chhote thrift store ke liye vintage denim jackets ki kuch photos khinchi hain, par lighting thodi dull aur uneven aa rahi hai. Instagram aur online listing ke liye inhe clean aur crisp kaise edit karu?",
-    "मेथिल, मैंने अपने होम-बेस्ड कैंडल बिज़नेस के लिए सोया वैक्स कैंडल्स की कुछ तस्वीरें खींची हैं, लेकिन रोशनी कम होने की वजह से रंग फीके लग रहे हैं और बैकग्राउंड भी साधारण सा है। बिना महंगे स्टूडियो लाइट्स या पेड ऐप के मैं इन्हें कैसे बेहतर बना सकता हूँ?",
-    "Methyl, I took photos of my homemade hot sauces in glass bottles for my online shop, and the labels look shiny and washed out under my kitchen lights—how can I shoot and edit them so the colors and textures pop without glare?",
-    "Methyl, j'ai pris des photos de mes créations de céramique artisanale (tasses, bols et vases en grès) sur ma table de cuisine pour ma boutique en ligne, mais l'éclairage est irrégulier et les couleurs de l'émail ressortent ternes. Comment puis-je améliorer le rendu visuel sans acheter un studio professionnel ?",
-    "মেথিল, আমি আমার ছোট্ট বেকারি ব্যবসার জন্য হাতে তৈরি কেক আর প্যাস্ট্রির কিছু ছবি তুলেছি, কিন্তু আলো কম থাকায় রঙগুলো ঠিকমতো ফুটে ওঠেনি। বাড়িতেই কম খরচে ছবিগুলো আরও আকর্ষণীয় ও পরিষ্কার করার জন্য কী করা যায়?",
-    "मेथिल, मी माझ्या घरगुती मातीच्या पणत्या आणि दिव्यांचे फोटो काढले आहेत, पण ते खूप गडद आणि अस्वच्छ दिसत आहेत. सणांच्या कॅटलॉगसाठी त्यांना स्वच्छ आणि आकर्षक कसे बनवायचे?",
-    "மெத்தில், நான் என் சிறிய கைவினைப் பொருட்கள் கடைக்காக செய்த மண்பாண்டக் குவளைகளின் போட்டோக்களை எடுத்திருக்கிறேன். இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு இந்தப் போட்டோக்களை எப்படி இன்னும் அழகாகவும், தெளிவாகவும் எடிட் செய்வது?",
-    "メチル、手描きのトートバッグの商品写真をスマホで撮ったんだけど、SNSやECサイト向けに明るく見栄えよく加工・調整するコツを教えてもらえる？",
-    "Methyl, maine apne ghar ke balcony plants aur indoor succulents ke kaafi saare photos phone se click kiye hain, par unmein lighting kaafi dull aur shadows thode harsh aa rahe hain. Instagram aur ek chhote se plant care blog ke liye in photos ko natural aur clean look dene ke liye kya editing steps aur camera settings use karun?",
-    "मेथिल, मैंने अपने नए फ़ूड ब्लॉग और इंस्टाग्राम पेज के लिए स्ट्रीट फ़ूड की कई फ़ोटो फ़ोन से खींची हैं, लेकिन उनमें रोशनी थोड़ी कम है और रंग उतने आकर्षक नहीं लग रहे। क्या तुम मुझे इन्हें एडिट करने, बेहतर बनाने और सोशल मीडिया के लिए ऑप्टिमाइज़ करने का एक आसान तरीका बता सकते हो?",
-    "Methyl, tomé fotos de mis velas artesanales de cera de soya con mi teléfono en casa, pero se ven amarillentas y sin brillo. ¿Cómo puedo mejorar la iluminación y editarlas para que se vean limpias y profesionales en mi tienda en línea y en Instagram?",
-    "মিথাইল, আমি আমার হাতে বানানো কাঁথাস্টিচ শাড়ির ছবি মোবাইলে তুলেছি, কিন্তু ছবির রঙগুলো আসল শাড়ির মতো লাগছে না আর আলোও খুব কম। ইনস্টাগ্রাম ও ফেসবুক পেজে পোস্ট করার জন্য ছবিগুলো কীভাবে আরও পরিষ্কার আর আকর্ষণীয় করে তুলব?",
-    "மெத்தில், நான் என் சிறிய பித்தளை விளக்குகள் மற்றும் கலைப்பொருட்கள் ஆன்லைன் கடைக்காக எடுத்த புகைப்படங்களில் பிரதிபலிப்புகள் அதிகமாக உள்ளன. இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் தெளிவாகவும் கவர்ச்சிகரமாகவும் காட்ட படங்களை எப்படி எடிட் செய்வது என்று சொல்ல முடியுமா?",
-    "メチル、自作の陶芸マグカップを自然光の下でスマホ撮影したんだけど、作品の質感や釉薬の色味を損なわずにSNS投稿やネットショップ向けに整えるコツと、一括で効率よく仕上げる方法を教えて。",
-    "Methyl, maine apne naye hand-painted denim jackets ki phone se photos click ki hain, lekin indoor tube light mein colors kaafi dull lag rahe hain aur brush strokes ki detail bhi kho rahi hai. Bina mehenga camera liye inhe clean aur natural kaise dikhaun?",
-    "मेथिल, मैंने अपने घर के बने अचार और मसालों के जार की कुछ तस्वीरें फ़ोन से ली हैं, लेकिन अंदर की रसोई की पीली रोशनी की वजह से उनका असली रंग और बनावट ठीक से नहीं दिख रही है। इन्हें बिना ज़्यादा एडिट किए बेहतर और आकर्षक कैसे बनाया जाए?",
-    "Methyl, I took photos of my handmade macramé wall hangings with my phone, and the fringe looks fuzzy while the natural cotton tones look a bit washed out indoors. How can I edit and frame them better for my online shop without losing the knot detail?",
-    "Methyl, acabo de tomar fotos con mi celular de unas velas artesanales de cera de soja con flores secas, pero se ven amarillentas y sin brillo. ¿Cómo puedo mejorarlas para mi tienda en línea sin que pierdan su color real?",
-    "মেথিল, আমি আমার হাতে বানানো কাঠের চামচ আর পিতলের বাটির কিছু ছবি ফোন দিয়ে তুলেছি, কিন্তু ছবির আলো খুব কড়া হয়ে যাওয়ায় কাঠের দানা আর পিতলের উজ্জ্বলতা ঠিকমতো বোঝা যাচ্ছে না। এগুলো ঠিক করার জন্য কী করণীয়?",
-    "மெத்தில், நான் என் கைவினை மண் பாண்டைகள் மற்றும் டெரகோட்டா சிற்பங்களை போனில் போட்டோ எடுத்திருக்கிறேன். அவற்றின் இயற்கையான களிமண் நிறம் மற்றும் கரடுமுரடான மேற்பரப்பு மாறாமல் இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் போஸ்ட் செய்ய எப்படி எடிட் செய்வது?",
-    "Methyl, maine apne chhat par lage indoor aur outdoor plants ke kuch close-up photos liye hain, kya tum unki pattiyon ke rang aur textures dekh kar bata sakte ho ki kis plant ko zyada dhoop, paani, ya fertilizer chahiye aur kya kisi par pests ka attack hua hai?",
-    "मेथिल, मैंने अपने नए पेंट किए हुए टेराकोटा गमलों और बालकनी के डेकोर की कुछ तस्वीरें ली हैं, लेकिन ऑनलाइन शॉप पर डालने से पहले उनकी रोशनी और बैकग्राउंड को बेहतर कैसे बनाऊँ?",
-    "মেথিল, আমি আমার হাতে বোনা পাটের ওয়াল হ্যাঙ্গিং আর বাঁশের ল্যাম্পশেডের কিছু ছবি তুলেছি, এগুলো অনলাইনে বিক্রি করার জন্য কীভাবে আরও আকর্ষণীয় করে তোলা যায় আর ক্যাপশন কেমন হওয়া উচিত?",
-    "メチル、フリマアプリに出品するために、スマホで撮った陶芸の花瓶と木製トレイの写真をいくつか見てもらえますか？光の当たり方や背景の整理で改善できる点があれば教えてください。",
-    "Methyl, maine apne chhote se home studio ke liye kuch vintage brass lamps aur carved wooden frames ki photos khinchi hain—kya tum inki lighting, background clutter, aur framing check karke bata sakte ho ki yeh Instagram reel ya product listing ke liye kaisi lag rahi hain?",
-    "मेथिल, मैंने अपने घर के लिए कुछ पीतल के दीये, हाथ से बनी मोमबत्तियाँ और लकड़ी की ट्रे खरीदी हैं। मैं इन्हें त्यौहार और रोज़मर्रा के इस्तेमाल के लिए कैसे सजाऊँ कि जगह गर्म और शांत दिखे, और आगे चलकर इनकी चमक व बनावट भी बनी रहे?",
-    "Methyl, I am hosting a multicultural dinner next weekend for friends who speak English, Hindi, and Spanish, and I want to write a warm welcome message and menu guide that feels natural in each language without sounding stiff or machine-translated. Can you help me draft the copy and also set up a quick checklist for prep day?",
-    "Methyl, la próxima semana tengo mi examen de historia moderna y siempre me confundo con la diferencia entre el liberalismo clásico del siglo XIX y el neoliberalismo moderno. ¿Me puedes explicar las diferencias clave con ejemplos claros y ayudarme a preparar un repaso rápido?",
-    "Methyl, j'ai mon examen de droit constitutionnel dans dix jours et j'ai du mal à distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori, surtout en France. Peux-tu m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?",
-    "মেথিল, আগামী মাসে আমার উচ্চ মাধ্যমিক পদার্থবিজ্ঞান পরীক্ষা। তড়িৎ প্রবাহের চুম্বকীয় ক্রিয়া এবং ফ্যারাডের তড়িৎচুম্বকীয় আবেশের সূত্রগুলো সহজভাবে গুছিয়ে বুঝিয়ে দেবে, যাতে আমি দ্রুত রিভিশন করতে পারি?",
-    "मेथिल, पुढच्या महिन्यात माझी राज्यशास्त्र विषयाची परीक्षा आहे आणि मला भारतीय संविधानातील मूलभूत हक्क आणि मार्गदर्शक तत्त्वे यांमधील मुख्य फरक सोप्या पद्धतीने समजून घ्यायचा आहे. परीक्षेसाठी हे मुद्दे लक्षात ठेवण्याचा चांगला मार्ग कोणता?",
-    "மெத்தில், அடுத்த மாதம் எனக்கு பொது அறிவு மற்றும் இந்திய அரசியலமைப்புத் தேர்வு இருக்கு. முக்கியமான பகுதிகளை எப்படி வேகமாகவும் தெளிவாகவும் படித்து முடிக்கிறது?",
-    "メチル、来週の大学入学共通テストに向けて日本史の近代史の復習をしているのですが、明治維新から日露戦争までの主な出来事と因果関係を分かりやすく整理してもらえますか？",
-    "Methyl, agle mahine mera UPSC prelims aur state PCS ke liye Indian Polity ka exam hai, aur Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences aur conflicts ka revision karna hai. Kya tum ise clear tarike se samjha sakte ho?",
-    "मेथिल, अगले महीने मेरी बी.एससी. (B.Sc.) की ऑर्गेनिक केमिस्ट्री की परीक्षा है। न्यूक्लियोफिलिक सब्स्टिट्यूशन (SN1 और SN2) अभिक्रियाओं के बीच मुख्य अंतर क्या हैं, और परीक्षा में इनसे जुड़े सवाल हल करते समय मुझे किन बातों का ध्यान रखना चाहिए?",
-    "Methyl, I have my university biochemistry exam next month and I am struggling to keep track of metabolic pathways like glycolysis, the citric acid cycle, and oxidative phosphorylation. How can I organize my revision so I don't confuse their enzymes, rate-limiting steps, and ATP yields?",
-    "Methyl, el próximo mes tengo mi examen de historia contemporánea de Europa y me cuesta distinguir las causas de la Primera Guerra Mundial de las de la Segunda Guerra Mundial. ¿Me ayudas a repasar los puntos clave y a armar un plan de estudio?",
-    "Methyl, le mois prochain j'ai mon examen de droit constitutionnel français et j'ai du mal à distinguer le régime parlementaire et le régime présidentiel, surtout avec l'article 49.3 et la cohabitation. Peux-tu m'expliquer clairement les différences et comment aborder une dissertation sur ce sujet ?",
-    "মেথিল, আগামী মাসে আমার পদার্থবিজ্ঞানের সেমিস্টার পরীক্ষা আছে এবং তাপগতিবিদ্যার প্রথম ও দ্বিতীয় সূত্রের মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দেবে? আমি পরীক্ষার উত্তরে কী কী পয়েন্ট অবশ্যই রাখব তাও একটু গুছিয়ে বলে দাও।",
-    "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षा आहे आणि भारतीय राज्यघटना व पंचायत राज या विषयांची उजळणी कशी करायची याबद्दल मला थोडा गोंधळ आहे. कमी वेळात प्रभावी रिव्हिजनसाठी मला एक व्यवस्थित रणनीती सांगशील का?",
-    "மெத்தில், எனக்கு அடுத்த வாரம் போட்டித் தேர்வு இருக்கிறது. இந்திய அரசியலமைப்பில் உள்ள அடிப்படை உரிமைகள் (Fundamental Rights - பகுதி III) மற்றும் அடிப்படை கடமைகள் (Fundamental Duties - பகுதி IV-A) இடையிலான முக்கிய வேறுபாடுகளை எளிமையாகவும், தேர்வுக்குப் பயன்படும் வகையிலும் விளக்க முடியுமா?",
-    "Methyl, mujhe GATE Computer Science ke liye Operating Systems mein deadlock conditions aur Banker's Algorithm samajhna hai, taaki main numericals jaldi solve kar sakun. Kya tum aasan Hinglish mein explain karoge?",
-    "मेथिल, मुझे UPSC प्रीलिम्स के लिए भारतीय संविधान के मौलिक अधिकार (Fundamental Rights) और राज्य के नीति निदेशक तत्व (DPSP) के बीच मुख्य अंतर और परीक्षा के लिहाज से सबसे महत्वपूर्ण अनुच्छेदों का आसान रिवीजन नोट बना दो।",
-    "Methyl, el próximo mes tengo mi examen de cálculo integral y necesito repasar las técnicas de integración y los teoremas fundamentales; ¿cómo puedo estructurar mi estudio para no confundirme?",
-    "Methyl, le mois prochain j'ai mon examen d'histoire contemporaine sur la guerre froide et j'ai du mal à retenir les crises majeures et leurs enjeux. Peux-tu m'aider à organiser mes révisions et à bien comprendre la logique des blocs ?",
-    "মেথিল, আগামী মাসে আমার WBCS প্রিলিমিনারি পরীক্ষা আছে, বাংলার আধুনিক ইতিহাস থেকে কোন কোন বিষয় আর সালগুলো সবচেয়ে ভালোভাবে ঝালিয়ে নেওয়া উচিত?",
-    "मेथिल, पुढच्या महिन्यात माझी MPSC राज्यसेवा पूर्वपरीक्षा आहे आणि मला भारतीय अर्थव्यवस्थेतील 'राष्ट्रीय उत्पन्न' (National Income) आणि जीडीपी (GDP), जीएनपी (GNP), व एनडीपी (NNP) या संकल्पनांमधील फरक नीट समजून घ्यायचा आहे. परीक्षेसाठी नेमका कसा अभ्यास करू?",
-    "மெத்தில், அடுத்த மாதம் எனக்கு TNPSC குரூப் 2 முதன்மைத் தேர்வு இருக்கு. இந்தியப் பொருளாதாரம் பகுதியில் பணவியல் கொள்கை (Monetary Policy) மற்றும் நிதிக் கொள்கை (Fiscal Policy) இடையிலான முக்கிய வேறுபாடுகளை எளிமையாகவும் தெளிவாகவும் விளக்க முடியுமா?",
-    "メチル、来月大学入試の日本史の試験があるんだけど、近代史の明治維新から日露戦争までの流れを効率よく整理して、ひっかけ問題のポイントも教えてくれない？",
-    "Methyl, agle mahine mera GATE computer science ka exam hai aur operating systems ke deadlocks aur process scheduling mein kaafi confusion ho raha hai. Kya tum in dono topics ko clear examples ke saath samjha sakte ho aur batana ki exam mein kaunse common traps aate hain?",
-    "मेथिल, मुझे अपने लैपटॉप के लिए 35,000 रुपये से कम में कोडिंग और वेब डेवलपमेंट के लिए सबसे अच्छे बजट लैपटॉप पर रिसर्च करनी है। क्या तुम मुझे अभी उपलब्ध विकल्पों की तुलना, मुख्य स्पेसिफिकेशन्स और खरीदने से पहले ध्यान रखने वाली बातों के बारे में बता सकते हो?"
+    "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।"
   ],
-  "last_run_at": "2026-12-23 15:01:41",
-  "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
-  "last_teacher": "consolidation_only",
-  "last_error": "Render workflow job poll timeout",
-  "total_corpus_samples": 191,
+  "last_run_at": "2026-12-23 15:02:09",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Tamil",
+  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
+  "last_teacher": "skipped:user_busy",
+  "last_error": "",
+  "total_corpus_samples": 64,
   "total_clusters": 10,
-  "vocab_size": 8738,
+  "vocab_size": 1478,
   "cluster_counts": {
-    "greeting_casual": 32,
-    "multilingual_all": 5,
-    "coding_web_dev": 17,
-    "identity_memory": 56,
-    "image_vision_media": 5,
-    "general_dialogue": 54,
+    "greeting_casual": 30,
+    "multilingual_all": 1,
+    "coding_web_dev": 6,
+    "identity_memory": 5,
+    "image_vision_media": 4,
+    "general_dialogue": 6,
     "phone_automation": 8,
-    "study_exam_qa": 5,
-    "detailed_code_gen": 5,
-    "web_research_task": 4
+    "study_exam_qa": 2,
+    "detailed_code_gen": 1,
+    "web_research_task": 1
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "numpy",
-    "step": 172,
+    "backend": "pure_python",
+    "step": 64,
     "target_steps": 2000,
-    "progress_pct": 29.25,
-    "total_tokens_trained": 11590,
-    "vocab_size": 521,
+    "progress_pct": 2.08,
+    "total_tokens_trained": 3922,
+    "vocab_size": 449,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -157,231 +49,229 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4302,
-    "best_loss": 0.7819,
-    "perplexity": 11.36,
+    "current_loss": 6.2625,
+    "best_loss": 6.1802,
+    "perplexity": 524.53,
     "clusters_trained": {
-      "greeting_casual": 32,
-      "multilingual_all": 5,
-      "coding_web_dev": 17,
-      "identity_memory": 39,
-      "image_vision_media": 5,
-      "general_dialogue": 54,
+      "greeting_casual": 30,
+      "multilingual_all": 1,
+      "coding_web_dev": 6,
+      "identity_memory": 5,
+      "image_vision_media": 4,
+      "general_dialogue": 6,
       "phone_automation": 8,
-      "study_exam_qa": 4,
-      "detailed_code_gen": 4,
-      "web_research_task": 4
+      "study_exam_qa": 2,
+      "detailed_code_gen": 1,
+      "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 56,
-      "english": 29,
-      "hindi_devanagari": 42,
-      "european_latin": 24,
-      "cjk_japanese": 11,
-      "indic_regional": 10
+      "hinglish": 40,
+      "english": 20,
+      "hindi_devanagari": 3,
+      "european_latin": 1
     },
     "loss_history": [
       {
-        "step": 148,
-        "loss": 2.4829,
-        "cluster": "multilingual_all",
+        "step": 40,
+        "loss": 6.2077,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 1.56
+      },
+      {
+        "step": 41,
+        "loss": 6.2232,
+        "cluster": "study_exam_qa",
         "language": "english",
-        "progress_pct": 28.15
+        "progress_pct": 1.5
       },
       {
-        "step": 149,
-        "loss": 2.4181,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.58
-      },
-      {
-        "step": 150,
-        "loss": 2.4643,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.33
-      },
-      {
-        "step": 151,
-        "loss": 2.5742,
+        "step": 42,
+        "loss": 6.1995,
         "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.68
+        "language": "english",
+        "progress_pct": 1.68
       },
       {
-        "step": 152,
-        "loss": 2.5113,
+        "step": 43,
+        "loss": 6.2039,
         "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.1
+        "language": "hinglish",
+        "progress_pct": 1.68
       },
       {
-        "step": 153,
-        "loss": 2.1174,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 30.57
+        "step": 44,
+        "loss": 6.1897,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 1.8
       },
       {
-        "step": 154,
-        "loss": 2.1325,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.51
+        "step": 45,
+        "loss": 6.182,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 1.88
       },
       {
-        "step": 155,
-        "loss": 2.3169,
+        "step": 46,
+        "loss": 6.2272,
         "cluster": "identity_memory",
         "language": "hinglish",
-        "progress_pct": 29.4
+        "progress_pct": 1.64
       },
       {
-        "step": 156,
-        "loss": 2.5102,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.24
-      },
-      {
-        "step": 157,
-        "loss": 2.3008,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 29.57
-      },
-      {
-        "step": 158,
-        "loss": 2.438,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.75
-      },
-      {
-        "step": 159,
-        "loss": 2.2782,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.77
-      },
-      {
-        "step": 160,
-        "loss": 2.5328,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.23
-      },
-      {
-        "step": 161,
-        "loss": 2.5748,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.0
-      },
-      {
-        "step": 162,
-        "loss": 2.1831,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 30.46
-      },
-      {
-        "step": 163,
-        "loss": 2.347,
+        "step": 47,
+        "loss": 6.2021,
         "cluster": "identity_memory",
         "language": "hinglish",
-        "progress_pct": 29.48
+        "progress_pct": 1.83
       },
       {
-        "step": 164,
-        "loss": 2.3372,
+        "step": 48,
+        "loss": 6.204,
         "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.57
+        "language": "hinglish",
+        "progress_pct": 1.85
       },
       {
-        "step": 165,
-        "loss": 2.3063,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.79
+        "step": 49,
+        "loss": 6.2191,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 1.79
       },
       {
-        "step": 166,
-        "loss": 2.2498,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 30.18
+        "step": 50,
+        "loss": 6.1866,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.02
       },
       {
-        "step": 167,
-        "loss": 2.4959,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.68
+        "step": 51,
+        "loss": 6.2139,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 1.88
       },
       {
-        "step": 168,
-        "loss": 2.5184,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.58
+        "step": 52,
+        "loss": 6.186,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.09
       },
       {
-        "step": 169,
-        "loss": 2.1791,
-        "cluster": "identity_memory",
-        "language": "indic_regional",
-        "progress_pct": 30.71
+        "step": 53,
+        "loss": 6.1889,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.1
       },
       {
-        "step": 170,
-        "loss": 2.1693,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.8
+        "step": 54,
+        "loss": 6.1845,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.16
       },
       {
-        "step": 171,
-        "loss": 2.3825,
+        "step": 55,
+        "loss": 6.2329,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 1.89
+      },
+      {
+        "step": 56,
+        "loss": 6.2048,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.1
+      },
+      {
+        "step": 57,
+        "loss": 6.2021,
         "cluster": "study_exam_qa",
         "language": "hinglish",
-        "progress_pct": 29.52
+        "progress_pct": 2.15
       },
       {
-        "step": 172,
-        "loss": 2.4302,
-        "cluster": "general_dialogue",
+        "step": 58,
+        "loss": 6.1802,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.32
+      },
+      {
+        "step": 59,
+        "loss": 6.1922,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.28
+      },
+      {
+        "step": 60,
+        "loss": 6.2162,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 2.16
+      },
+      {
+        "step": 61,
+        "loss": 6.2083,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 2.24
+      },
+      {
+        "step": 62,
+        "loss": 6.2414,
+        "cluster": "identity_memory",
         "language": "hindi_devanagari",
-        "progress_pct": 29.25
+        "progress_pct": 2.07
+      },
+      {
+        "step": 63,
+        "loss": 6.2207,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 2.23
+      },
+      {
+        "step": 64,
+        "loss": 6.2625,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 2.08
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 191,
+    "current_samples": 64,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 309,
-        "estimated_days_left": 1.7,
+        "remaining_samples": 436,
+        "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2809,
-        "estimated_days_left": 15.6,
+        "remaining_samples": 2936,
+        "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9809,
-        "estimated_days_left": 54.5,
+        "remaining_samples": 9936,
+        "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
