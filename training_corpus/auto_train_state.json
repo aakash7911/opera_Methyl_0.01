@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 59,
-  "samples_added": 102,
-  "ai_generated_questions": 38,
+  "cycles_completed": 60,
+  "samples_added": 103,
+  "ai_generated_questions": 39,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -48,24 +48,25 @@
     "Methyl, mujhe Python FastAPI aur SQLite ke saath ek complete, runnable multi-file task management API chahiye jisme CRUD endpoints, Pydantic validation, aur SQLite table auto-initialization ho. `FILE: path` format aur code blocks ke saath poora code likh do.",
     "Methyl, I'm building a bilingual English-Hindi customer support bot for a small retail store and want it to handle casual Hinglish naturally without sounding robotic. How should I structure the system prompt, fallback logic, and memory rules?",
     "Methyl, tengo mi examen de cálculo integral en tres semanas y siempre me confundo al elegir entre integración por partes, sustitución trigonométrica y fracciones parciales. ¿Cómo puedo organizar mi repaso y crear un método rápido para identificar qué técnica aplicar?",
-    "Methyl, j'ai mon examen de probabilités et statistiques dans deux semaines et j'ai du mal à distinguer quand utiliser une loi binomiale, une loi de Poisson ou une loi normale. Peux-tu m'expliquer clairement la différence et me donner une méthode de révision efficace ?"
+    "Methyl, j'ai mon examen de probabilités et statistiques dans deux semaines et j'ai du mal à distinguer quand utiliser une loi binomiale, une loi de Poisson ou une loi normale. Peux-tu m'expliquer clairement la différence et me donner une méthode de révision efficace ?",
+    "মেথিল, আমার সামনে ওএস (Operating System)-এর সেমেস্টার পরীক্ষা আছে। প্রসেস সিডিউলিং অ্যালগরিদমগুলোর (FCFS, SJF, Round Robin) মধ্যে মূল পার্থক্য কী এবং পরীক্ষার জন্য কোন বিষয়গুলো সবচেয়ে ভালোভাবে তৈরি করা উচিত?"
   ],
-  "last_run_at": "2026-12-23 02:07:19",
+  "last_run_at": "2026-12-23 02:14:33",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai mon examen de probabilités et statistiques dans deux semaines et j'ai du mal à distinguer quand utiliser une loi binomiale, une loi de Poisson ou une loi normale. Peux-tu m'expliquer clairement la différence et me donner une méthode de révision efficace ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমার সামনে ওএস (Operating System)-এর সেমেস্টার পরীক্ষা আছে। প্রসেস সিডিউলিং অ্যালগরিদমগুলোর (FCFS, SJF, Round Robin) মধ্যে মূল পার্থক্য কী এবং পরীক্ষার জন্য কোন বিষয়গুলো সবচেয়ে ভালোভাবে তৈরি করা উচিত?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 115,
+  "total_corpus_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 4597,
+  "vocab_size": 4680,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 9,
     "identity_memory": 30,
     "image_vision_media": 4,
-    "general_dialogue": 20,
+    "general_dialogue": 21,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -74,10 +75,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 102,
+    "step": 103,
     "target_steps": 2000,
-    "progress_pct": 28.64,
-    "total_tokens_trained": 6620,
+    "progress_pct": 27.23,
+    "total_tokens_trained": 6691,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -87,16 +88,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1613,
+    "current_loss": 2.3953,
     "best_loss": 0.7819,
-    "perplexity": 8.68,
+    "perplexity": 10.97,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 9,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 20,
+      "general_dialogue": 21,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 3,
@@ -105,19 +106,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 24,
-      "hindi_devanagari": 17,
+      "hindi_devanagari": 18,
       "european_latin": 10,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 78,
-        "loss": 1.4117,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 32.51
-      },
       {
         "step": 79,
         "loss": 1.5758,
@@ -285,32 +279,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.64
+      },
+      {
+        "step": 103,
+        "loss": 2.3953,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.23
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 115,
+    "current_samples": 116,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 385,
+        "remaining_samples": 384,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2885,
+        "remaining_samples": 2884,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9885,
+        "remaining_samples": 9884,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
