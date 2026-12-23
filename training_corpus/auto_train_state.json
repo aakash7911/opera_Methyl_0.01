@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 64,
-  "samples_added": 107,
-  "ai_generated_questions": 43,
+  "cycles_completed": 66,
+  "samples_added": 108,
+  "ai_generated_questions": 44,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -53,21 +53,22 @@
     "मेथिल, माझी पुढच्या महिन्यात DBMS (Database Management System) ची परीक्षा आहे. Normalization मधले 1NF, 2NF, आणि 3NF सोप्या भाषेत आणि उदाहरणासह समजावून सांगशील का?",
     "மெத்தில், எனக்கு அடுத்த மாதம் கம்ப்யூட்டர் நெட்வொர்க்ஸ் (Computer Networks) செமஸ்டர் தேர்வு வருகிறது. TCP மற்றும் UDP இடையிலான முக்கிய வேறுபாடுகள், OSI மாதிரியின் அடுக்குகள், மற்றும் கடைசி நேரத்தில் வேகமாகத் திருப்புதல் (revision) செய்ய எளிய வழி ஆகியவற்றை விளக்க முடியுமா?",
     "メチル、来月のネットワーク試験に向けてTCPの3ウェイハンドシェイクとフロー制御・輻輳制御の違いを分かりやすく整理してもらえますか？",
-    "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?"
+    "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?",
+    "Methyl, can you help me research reliable, low-cost cloud hosting options for a small Node.js and PostgreSQL side project, and compare how they handle scaling and hidden bandwidth fees?"
   ],
-  "last_run_at": "2026-12-23 02:43:58",
-  "last_cluster": "study_exam_qa",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, agle mahine mera GATE Computer Science ka exam hai aur Operating Systems mein deadlock ke char conditions aur Banker's Algorithm ka concept thoda confuse kar raha hai, kya tum ise simple Hinglish mein samjha sakte ho?",
+  "last_run_at": "2026-12-23 02:59:13",
+  "last_cluster": "web_research_task",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you help me research reliable, low-cost cloud hosting options for a small Node.js and PostgreSQL side project, and compare how they handle scaling and hidden bandwidth fees?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 120,
+  "total_corpus_samples": 121,
   "total_clusters": 10,
-  "vocab_size": 4957,
+  "vocab_size": 5007,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 10,
+    "coding_web_dev": 11,
     "identity_memory": 30,
     "image_vision_media": 4,
     "general_dialogue": 23,
@@ -79,10 +80,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 107,
+    "step": 108,
     "target_steps": 2000,
-    "progress_pct": 29.69,
-    "total_tokens_trained": 6975,
+    "progress_pct": 27.88,
+    "total_tokens_trained": 7046,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -92,13 +93,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0179,
+    "current_loss": 2.3162,
     "best_loss": 0.7819,
-    "perplexity": 7.52,
+    "perplexity": 10.14,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 19,
       "image_vision_media": 4,
       "general_dialogue": 23,
@@ -109,20 +110,13 @@
     },
     "languages_trained": {
       "hinglish": 47,
-      "english": 24,
+      "english": 25,
       "hindi_devanagari": 19,
       "european_latin": 10,
       "cjk_japanese": 4,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 83,
-        "loss": 1.9904,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.08
-      },
       {
         "step": 84,
         "loss": 2.0016,
@@ -290,32 +284,39 @@
         "cluster": "study_exam_qa",
         "language": "hinglish",
         "progress_pct": 29.69
+      },
+      {
+        "step": 108,
+        "loss": 2.3162,
+        "cluster": "coding_web_dev",
+        "language": "english",
+        "progress_pct": 27.88
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 120,
+    "current_samples": 121,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 380,
+        "remaining_samples": 379,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2880,
+        "remaining_samples": 2879,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9880,
+        "remaining_samples": 9879,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
