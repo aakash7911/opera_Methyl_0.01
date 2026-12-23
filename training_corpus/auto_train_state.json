@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 52,
-  "samples_added": 97,
-  "ai_generated_questions": 33,
+  "cycles_completed": 53,
+  "samples_added": 98,
+  "ai_generated_questions": 34,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -43,21 +43,22 @@
     "メチル、あと3週間で日本史の共通テスト対策の模試があるんだけど、明治維新から大正デモクラシーまでの流れを効率よく整理して、頻出ポイントを教えてくれない？",
     "Methyl, mere UPSC Prelims ke liye Indian Polity ke Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences ko easy tarike se samjha do taaki revision me confusion na ho.",
     "मेथिल, मेरी SSC CGL टियर-1 परीक्षा में केवल चार हफ्ते बचे हैं। सामान्य जागरूकता (General Awareness) के लिए इतिहास और भूगोल के सबसे ज़रूरी टॉपिक्स को कम समय में कैसे रिवाइज़ करूँ ताकि स्कोर बेहतर हो सके?",
-    "Methyl, I'm comparing headless browser libraries for automated web scraping and price monitoring across dynamic React sites. Can you help me weigh Playwright vs. Puppeteer and set up a reliable research workflow?"
+    "Methyl, I'm comparing headless browser libraries for automated web scraping and price monitoring across dynamic React sites. Can you help me weigh Playwright vs. Puppeteer and set up a reliable research workflow?",
+    "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய தனிப்பட்ட செலவு கண்காணிப்பு (Personal Expense Tracker) CLI செயலியை பல கோப்புகளாக (multi-file) எழுதித் தர முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பிரித்தல், மற்றும் மாதாந்திர அறிக்கை எடுக்கும் வசதிகள் இருக்க வேண்டும்."
   ],
-  "last_run_at": "2026-12-23 01:35:21",
+  "last_run_at": "2026-12-23 01:39:21",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய தனிப்பட்ட செலவு கண்காணிப்பு (Personal Expense Tracker) CLI செயலியை பல கோப்புகளாக (multi-file) எழுதித் தர முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பிரித்தல், மற்றும் மாதாந்திர அறிக்கை எடுக்கும் வசதிகள் இருக்க வேண்டும்.",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 109,
+  "total_corpus_samples": 110,
   "total_clusters": 10,
-  "vocab_size": 595,
+  "vocab_size": 4392,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 8,
+    "coding_web_dev": 9,
     "identity_memory": 27,
     "image_vision_media": 4,
     "general_dialogue": 20,
@@ -69,10 +70,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 97,
+    "step": 98,
     "target_steps": 2000,
-    "progress_pct": 28.95,
-    "total_tokens_trained": 6265,
+    "progress_pct": 29.32,
+    "total_tokens_trained": 6336,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -82,13 +83,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0849,
+    "current_loss": 2.0312,
     "best_loss": 0.7819,
-    "perplexity": 8.04,
+    "perplexity": 7.62,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 8,
+      "coding_web_dev": 9,
       "identity_memory": 17,
       "image_vision_media": 4,
       "general_dialogue": 20,
@@ -103,16 +104,9 @@
       "hindi_devanagari": 17,
       "european_latin": 8,
       "cjk_japanese": 3,
-      "indic_regional": 1
+      "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 73,
-        "loss": 1.3666,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 32.62
-      },
       {
         "step": 74,
         "loss": 1.4062,
@@ -280,33 +274,40 @@
         "cluster": "web_research_task",
         "language": "english",
         "progress_pct": 28.95
+      },
+      {
+        "step": 98,
+        "loss": 2.0312,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 29.32
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 109,
+    "current_samples": 110,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 391,
+        "remaining_samples": 390,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2891,
+        "remaining_samples": 2890,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9891,
-        "estimated_days_left": 55.0,
+        "remaining_samples": 9890,
+        "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
