@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 91,
-  "samples_added": 130,
-  "ai_generated_questions": 66,
+  "cycles_completed": 92,
+  "samples_added": 131,
+  "ai_generated_questions": 67,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -76,24 +76,25 @@
     "मेथिल, मी माझ्या घरगुती मातीच्या पणत्या आणि दिव्यांचे फोटो काढले आहेत, पण ते खूप गडद आणि अस्वच्छ दिसत आहेत. सणांच्या कॅटलॉगसाठी त्यांना स्वच्छ आणि आकर्षक कसे बनवायचे?",
     "மெத்தில், நான் என் சிறிய கைவினைப் பொருட்கள் கடைக்காக செய்த மண்பாண்டக் குவளைகளின் போட்டோக்களை எடுத்திருக்கிறேன். இன்ஸ்டாகிராம் மற்றும் வெப்சைட்டில் போடுவதற்கு இந்தப் போட்டோக்களை எப்படி இன்னும் அழகாகவும், தெளிவாகவும் எடிட் செய்வது?",
     "メチル、手描きのトートバッグの商品写真をスマホで撮ったんだけど、SNSやECサイト向けに明るく見栄えよく加工・調整するコツを教えてもらえる？",
-    "Methyl, maine apne ghar ke balcony plants aur indoor succulents ke kaafi saare photos phone se click kiye hain, par unmein lighting kaafi dull aur shadows thode harsh aa rahe hain. Instagram aur ek chhote se plant care blog ke liye in photos ko natural aur clean look dene ke liye kya editing steps aur camera settings use karun?"
+    "Methyl, maine apne ghar ke balcony plants aur indoor succulents ke kaafi saare photos phone se click kiye hain, par unmein lighting kaafi dull aur shadows thode harsh aa rahe hain. Instagram aur ek chhote se plant care blog ke liye in photos ko natural aur clean look dene ke liye kya editing steps aur camera settings use karun?",
+    "मेथिल, मैंने अपने नए फ़ूड ब्लॉग और इंस्टाग्राम पेज के लिए स्ट्रीट फ़ूड की कई फ़ोटो फ़ोन से खींची हैं, लेकिन उनमें रोशनी थोड़ी कम है और रंग उतने आकर्षक नहीं लग रहे। क्या तुम मुझे इन्हें एडिट करने, बेहतर बनाने और सोशल मीडिया के लिए ऑप्टिमाइज़ करने का एक आसान तरीका बता सकते हो?"
   ],
-  "last_run_at": "2026-12-23 05:56:34",
+  "last_run_at": "2026-12-23 06:04:51",
   "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, maine apne ghar ke balcony plants aur indoor succulents ke kaafi saare photos phone se click kiye hain, par unmein lighting kaafi dull aur shadows thode harsh aa rahe hain. Instagram aur ek chhote se plant care blog ke liye in photos ko natural aur clean look dene ke liye kya editing steps aur camera settings use karun?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मैंने अपने नए फ़ूड ब्लॉग और इंस्टाग्राम पेज के लिए स्ट्रीट फ़ूड की कई फ़ोटो फ़ोन से खींची हैं, लेकिन उनमें रोशनी थोड़ी कम है और रंग उतने आकर्षक नहीं लग रहे। क्या तुम मुझे इन्हें एडिट करने, बेहतर बनाने और सोशल मीडिया के लिए ऑप्टिमाइज़ करने का एक आसान तरीका बता सकते हो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 143,
+  "total_corpus_samples": 144,
   "total_clusters": 10,
-  "vocab_size": 6445,
+  "vocab_size": 6500,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 17,
     "identity_memory": 36,
     "image_vision_media": 4,
-    "general_dialogue": 30,
+    "general_dialogue": 31,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -102,10 +103,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 130,
+    "step": 131,
     "target_steps": 2000,
-    "progress_pct": 28.12,
-    "total_tokens_trained": 8608,
+    "progress_pct": 28.23,
+    "total_tokens_trained": 8679,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -115,16 +116,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3921,
+    "current_loss": 2.381,
     "best_loss": 0.7819,
-    "perplexity": 10.94,
+    "perplexity": 10.82,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 17,
       "identity_memory": 25,
       "image_vision_media": 4,
-      "general_dialogue": 30,
+      "general_dialogue": 31,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -133,19 +134,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 27,
-      "hindi_devanagari": 26,
+      "hindi_devanagari": 27,
       "european_latin": 15,
       "cjk_japanese": 7,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 106,
-        "loss": 1.9305,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.2
-      },
       {
         "step": 107,
         "loss": 2.0179,
@@ -313,32 +307,39 @@
         "cluster": "identity_memory",
         "language": "hinglish",
         "progress_pct": 28.12
+      },
+      {
+        "step": 131,
+        "loss": 2.381,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.23
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 143,
+    "current_samples": 144,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 357,
+        "remaining_samples": 356,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2857,
+        "remaining_samples": 2856,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9857,
+        "remaining_samples": 9856,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
