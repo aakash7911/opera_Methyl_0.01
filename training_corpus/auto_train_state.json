@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 45,
-  "samples_added": 94,
-  "ai_generated_questions": 30,
+  "cycles_completed": 46,
+  "samples_added": 95,
+  "ai_generated_questions": 31,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -40,22 +40,23 @@
     "মিথাইল, আমার WBCS প্রিলিমিনারি পরীক্ষার আর মাত্র পাঁচ সপ্তাহ বাকি আছে এবং ভারতীয় জাতীয় আন্দোলন (Indian National Movement) অংশটি নিয়ে আমি খুব চিন্তিত। এত কম সময়ে ইতিহাসের এই বিশাল অংশ কীভাবে গুছিয়ে পড়ব এবং কোন টপিকগুলোতে সবচেয়ে বেশি জোর দেব?",
     "मेथिल, माझी MPSC राज्यसेवा पूर्वपरीक्षा अवघ्या आठ आठवड्यांवर आली आहे आणि भारतीय राज्यघटना व अर्थव्यवस्था हे दोन विषय मला खूप मोठे आणि गुंतागुंतीचे वाटतात. कमी वेळेत या दोन्ही विषयांची परिणामकारक तयारी कशी करू, याचा एक व्यवस्थित अभ्यास आराखडा सांगशील का?",
     "மெத்தில், எனக்கு இன்னும் ஆறு வாரங்களில் GATE கணிினி அறிவியல் மற்றும் தகவல் தொழில்நுட்பம் (CS/IT) தேர்வு வருகிறது. இயக்க முறைமைகள் (Operating Systems) மற்றும் கணினி நெட்வொர்க்குகள் (Computer Networks) ஆகிய இரண்டு பாடங்களையும் ஒரே நேரத்தில் சமாளித்து எப்படி முழுமையாகத் தயார் செய்வது?",
-    "メチル、あと3週間で日本史の共通テスト対策の模試があるんだけど、明治維新から大正デモクラシーまでの流れを効率よく整理して、頻出ポイントを教えてくれない？"
+    "メチル、あと3週間で日本史の共通テスト対策の模試があるんだけど、明治維新から大正デモクラシーまでの流れを効率よく整理して、頻出ポイントを教えてくれない？",
+    "Methyl, mere UPSC Prelims ke liye Indian Polity ke Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences ko easy tarike se samjha do taaki revision me confusion na ho."
   ],
-  "last_run_at": "2026-12-23 01:12:59",
+  "last_run_at": "2026-12-23 01:15:57",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、あと3週間で日本史の共通テスト対策の模試があるんだけど、明治維新から大正デモクラシーまでの流れを効率よく整理して、頻出ポイントを教えてくれない？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mere UPSC Prelims ke liye Indian Polity ke Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ke main differences ko easy tarike se samjha do taaki revision me confusion na ho.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 101,
+  "total_corpus_samples": 102,
   "total_clusters": 10,
-  "vocab_size": 4104,
+  "vocab_size": 4155,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
-    "identity_memory": 22,
+    "identity_memory": 23,
     "image_vision_media": 4,
     "general_dialogue": 19,
     "phone_automation": 8,
@@ -66,10 +67,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 94,
+    "step": 95,
     "target_steps": 2000,
-    "progress_pct": 31.04,
-    "total_tokens_trained": 6052,
+    "progress_pct": 29.48,
+    "total_tokens_trained": 6123,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -79,14 +80,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7332,
+    "current_loss": 1.989,
     "best_loss": 0.7819,
-    "perplexity": 5.66,
+    "perplexity": 7.31,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 8,
-      "identity_memory": 16,
+      "identity_memory": 17,
       "image_vision_media": 4,
       "general_dialogue": 19,
       "phone_automation": 8,
@@ -95,7 +96,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 44,
+      "hinglish": 45,
       "english": 22,
       "hindi_devanagari": 16,
       "european_latin": 8,
@@ -103,13 +104,6 @@
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 70,
-        "loss": 1.0695,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 34.37
-      },
       {
         "step": 71,
         "loss": 1.1024,
@@ -277,32 +271,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 31.04
+      },
+      {
+        "step": 95,
+        "loss": 1.989,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 29.48
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 101,
+    "current_samples": 102,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 399,
+        "remaining_samples": 398,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2899,
+        "remaining_samples": 2898,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9899,
+        "remaining_samples": 9898,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
