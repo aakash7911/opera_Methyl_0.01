@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 19:16:00",
-  "total_samples": 103,
+  "updated_at": "2026-12-23 19:31:57",
+  "total_samples": 104,
   "total_clusters": 10,
-  "vocab_size": 3934,
+  "vocab_size": 3991,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,10 +86,10 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 17,
+      "samples": 18,
       "languages": {
         "hinglish": 6,
-        "hindi_devanagari": 8,
+        "hindi_devanagari": 9,
         "cjk_japanese": 2,
         "indic_regional": 1
       },
@@ -101,14 +101,14 @@
         "ヒ",
         "ン",
         "name",
+        "আমি",
         "aur",
+        "file",
         "main",
-        "mein",
-        "policy",
-        "state"
+        "mein"
       ],
-      "avg_quality": 0.976,
-      "updated_at": "2026-12-23 18:54:02"
+      "avg_quality": 0.978,
+      "updated_at": "2026-12-23 19:31:57"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -362,6 +362,7 @@
     "276eec5b3709279e229375a2",
     "5bb46da0183ecd43b74e6065",
     "073fbba8edea341f08098967",
-    "922ce295db8b3e1f8a83cee5"
+    "922ce295db8b3e1f8a83cee5",
+    "145e008a48d5d61c38267024"
   ]
 }
