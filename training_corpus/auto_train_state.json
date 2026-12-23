@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 131,
-  "samples_added": 159,
-  "ai_generated_questions": 95,
+  "cycles_completed": 132,
+  "samples_added": 160,
+  "ai_generated_questions": 96,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -105,24 +105,25 @@
     "मेथिल, अगले महीने मेरी बी.एससी. (B.Sc.) की ऑर्गेनिक केमिस्ट्री की परीक्षा है। न्यूक्लियोफिलिक सब्स्टिट्यूशन (SN1 और SN2) अभिक्रियाओं के बीच मुख्य अंतर क्या हैं, और परीक्षा में इनसे जुड़े सवाल हल करते समय मुझे किन बातों का ध्यान रखना चाहिए?",
     "Methyl, I have my university biochemistry exam next month and I am struggling to keep track of metabolic pathways like glycolysis, the citric acid cycle, and oxidative phosphorylation. How can I organize my revision so I don't confuse their enzymes, rate-limiting steps, and ATP yields?",
     "Methyl, el próximo mes tengo mi examen de historia contemporánea de Europa y me cuesta distinguir las causas de la Primera Guerra Mundial de las de la Segunda Guerra Mundial. ¿Me ayudas a repasar los puntos clave y a armar un plan de estudio?",
-    "Methyl, le mois prochain j'ai mon examen de droit constitutionnel français et j'ai du mal à distinguer le régime parlementaire et le régime présidentiel, surtout avec l'article 49.3 et la cohabitation. Peux-tu m'expliquer clairement les différences et comment aborder une dissertation sur ce sujet ?"
+    "Methyl, le mois prochain j'ai mon examen de droit constitutionnel français et j'ai du mal à distinguer le régime parlementaire et le régime présidentiel, surtout avec l'article 49.3 et la cohabitation. Peux-tu m'expliquer clairement les différences et comment aborder une dissertation sur ce sujet ?",
+    "মেথিল, আগামী মাসে আমার পদার্থবিজ্ঞানের সেমিস্টার পরীক্ষা আছে এবং তাপগতিবিদ্যার প্রথম ও দ্বিতীয় সূত্রের মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দেবে? আমি পরীক্ষার উত্তরে কী কী পয়েন্ট অবশ্যই রাখব তাও একটু গুছিয়ে বলে দাও।"
   ],
-  "last_run_at": "2026-12-23 09:47:38",
+  "last_run_at": "2026-12-23 09:56:15",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, le mois prochain j'ai mon examen de droit constitutionnel français et j'ai du mal à distinguer le régime parlementaire et le régime présidentiel, surtout avec l'article 49.3 et la cohabitation. Peux-tu m'expliquer clairement les différences et comment aborder une dissertation sur ce sujet ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আগামী মাসে আমার পদার্থবিজ্ঞানের সেমিস্টার পরীক্ষা আছে এবং তাপগতিবিদ্যার প্রথম ও দ্বিতীয় সূত্রের মধ্যে মূল পার্থক্যগুলো সহজভাবে বুঝিয়ে দেবে? আমি পরীক্ষার উত্তরে কী কী পয়েন্ট অবশ্যই রাখব তাও একটু গুছিয়ে বলে দাও।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 178,
+  "total_corpus_samples": 179,
   "total_clusters": 10,
-  "vocab_size": 8036,
+  "vocab_size": 8105,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 17,
     "identity_memory": 52,
     "image_vision_media": 5,
-    "general_dialogue": 46,
+    "general_dialogue": 47,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -131,10 +132,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 159,
+    "step": 160,
     "target_steps": 2000,
-    "progress_pct": 29.77,
-    "total_tokens_trained": 10667,
+    "progress_pct": 28.23,
+    "total_tokens_trained": 10738,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -144,16 +145,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2782,
+    "current_loss": 2.5328,
     "best_loss": 0.7819,
-    "perplexity": 9.76,
+    "perplexity": 12.59,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 17,
       "identity_memory": 35,
       "image_vision_media": 5,
-      "general_dialogue": 46,
+      "general_dialogue": 47,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -162,19 +163,12 @@
     "languages_trained": {
       "hinglish": 54,
       "english": 29,
-      "hindi_devanagari": 36,
+      "hindi_devanagari": 37,
       "european_latin": 22,
       "cjk_japanese": 10,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 135,
-        "loss": 2.0848,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.19
-      },
       {
         "step": 136,
         "loss": 2.3027,
@@ -342,32 +336,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.77
+      },
+      {
+        "step": 160,
+        "loss": 2.5328,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.23
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 178,
+    "current_samples": 179,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 322,
+        "remaining_samples": 321,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2822,
+        "remaining_samples": 2821,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9822,
+        "remaining_samples": 9821,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
