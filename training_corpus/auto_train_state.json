@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 122,
-  "samples_added": 150,
-  "ai_generated_questions": 86,
+  "cycles_completed": 123,
+  "samples_added": 151,
+  "ai_generated_questions": 87,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -96,24 +96,25 @@
     "मेथिल, मैंने अपने घर के लिए कुछ पीतल के दीये, हाथ से बनी मोमबत्तियाँ और लकड़ी की ट्रे खरीदी हैं। मैं इन्हें त्यौहार और रोज़मर्रा के इस्तेमाल के लिए कैसे सजाऊँ कि जगह गर्म और शांत दिखे, और आगे चलकर इनकी चमक व बनावट भी बनी रहे?",
     "Methyl, I am hosting a multicultural dinner next weekend for friends who speak English, Hindi, and Spanish, and I want to write a warm welcome message and menu guide that feels natural in each language without sounding stiff or machine-translated. Can you help me draft the copy and also set up a quick checklist for prep day?",
     "Methyl, la próxima semana tengo mi examen de historia moderna y siempre me confundo con la diferencia entre el liberalismo clásico del siglo XIX y el neoliberalismo moderno. ¿Me puedes explicar las diferencias clave con ejemplos claros y ayudarme a preparar un repaso rápido?",
-    "Methyl, j'ai mon examen de droit constitutionnel dans dix jours et j'ai du mal à distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori, surtout en France. Peux-tu m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?"
+    "Methyl, j'ai mon examen de droit constitutionnel dans dix jours et j'ai du mal à distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori, surtout en France. Peux-tu m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?",
+    "মেথিল, আগামী মাসে আমার উচ্চ মাধ্যমিক পদার্থবিজ্ঞান পরীক্ষা। তড়িৎ প্রবাহের চুম্বকীয় ক্রিয়া এবং ফ্যারাডের তড়িৎচুম্বকীয় আবেশের সূত্রগুলো সহজভাবে গুছিয়ে বুঝিয়ে দেবে, যাতে আমি দ্রুত রিভিশন করতে পারি?"
   ],
-  "last_run_at": "2026-12-23 08:43:11",
+  "last_run_at": "2026-12-23 08:50:40",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai mon examen de droit constitutionnel dans dix jours et j'ai du mal à distinguer le contrôle de constitutionnalité a priori du contrôle a posteriori, surtout en France. Peux-tu m'expliquer clairement la différence et me donner une méthode pour réviser efficacement ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আগামী মাসে আমার উচ্চ মাধ্যমিক পদার্থবিজ্ঞান পরীক্ষা। তড়িৎ প্রবাহের চুম্বকীয় ক্রিয়া এবং ফ্যারাডের তড়িৎচুম্বকীয় আবেশের সূত্রগুলো সহজভাবে গুছিয়ে বুঝিয়ে দেবে, যাতে আমি দ্রুত রিভিশন করতে পারি?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 169,
+  "total_corpus_samples": 170,
   "total_clusters": 10,
-  "vocab_size": 7501,
+  "vocab_size": 7585,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 5,
     "coding_web_dev": 17,
     "identity_memory": 48,
     "image_vision_media": 5,
-    "general_dialogue": 41,
+    "general_dialogue": 42,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -122,10 +123,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 150,
+    "step": 151,
     "target_steps": 2000,
-    "progress_pct": 28.33,
-    "total_tokens_trained": 10028,
+    "progress_pct": 27.68,
+    "total_tokens_trained": 10099,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -135,16 +136,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4643,
+    "current_loss": 2.5742,
     "best_loss": 0.7819,
-    "perplexity": 11.76,
+    "perplexity": 13.12,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 5,
       "coding_web_dev": 17,
       "identity_memory": 31,
       "image_vision_media": 5,
-      "general_dialogue": 41,
+      "general_dialogue": 42,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -153,19 +154,12 @@
     "languages_trained": {
       "hinglish": 53,
       "english": 28,
-      "hindi_devanagari": 33,
+      "hindi_devanagari": 34,
       "european_latin": 20,
       "cjk_japanese": 9,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 126,
-        "loss": 2.4291,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.76
-      },
       {
         "step": 127,
         "loss": 2.311,
@@ -333,32 +327,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.33
+      },
+      {
+        "step": 151,
+        "loss": 2.5742,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.68
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 169,
+    "current_samples": 170,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 331,
+        "remaining_samples": 330,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2831,
+        "remaining_samples": 2830,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9831,
+        "remaining_samples": 9830,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
