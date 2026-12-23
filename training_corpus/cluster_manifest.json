@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 18:16:34",
-  "total_samples": 96,
+  "updated_at": "2026-12-23 18:32:12",
+  "total_samples": 97,
   "total_clusters": 10,
-  "vocab_size": 3374,
+  "vocab_size": 3483,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,10 +86,10 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 15,
+      "samples": 16,
       "languages": {
         "hinglish": 5,
-        "hindi_devanagari": 7,
+        "hindi_devanagari": 8,
         "cjk_japanese": 2,
         "indic_regional": 1
       },
@@ -102,13 +102,13 @@
         "ン",
         "name",
         "अलग",
+        "आणि",
+        "आहे",
         "के",
-        "আমি",
-        "acha",
-        "api"
+        "আমি"
       ],
-      "avg_quality": 0.976,
-      "updated_at": "2026-12-23 17:21:04"
+      "avg_quality": 0.977,
+      "updated_at": "2026-12-23 18:32:12"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -353,6 +353,7 @@
     "2acafe091300cae2b66063e3",
     "2f5dd4b8ea54ca78bf6f2d04",
     "a69756b6ba91130f1b049e1e",
-    "ca7d4194b0c3a16c0631ff97"
+    "ca7d4194b0c3a16c0631ff97",
+    "ca1cdf61e45ff864e1c6f318"
   ]
 }
