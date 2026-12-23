@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 55,
-  "samples_added": 99,
-  "ai_generated_questions": 35,
+  "cycles_completed": 57,
+  "samples_added": 100,
+  "ai_generated_questions": 36,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -45,20 +45,21 @@
     "मेथिल, मेरी SSC CGL टियर-1 परीक्षा में केवल चार हफ्ते बचे हैं। सामान्य जागरूकता (General Awareness) के लिए इतिहास और भूगोल के सबसे ज़रूरी टॉपिक्स को कम समय में कैसे रिवाइज़ करूँ ताकि स्कोर बेहतर हो सके?",
     "Methyl, I'm comparing headless browser libraries for automated web scraping and price monitoring across dynamic React sites. Can you help me weigh Playwright vs. Puppeteer and set up a reliable research workflow?",
     "மெத்தில், எனக்கு Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய தனிப்பட்ட செலவு கண்காணிப்பு (Personal Expense Tracker) CLI செயலியை பல கோப்புகளாக (multi-file) எழுதித் தர முடியுமா? இதில் செலவு சேர்த்தல், வகைவாரியாகப் பிரித்தல், மற்றும் மாதாந்திர அறிக்கை எடுக்கும் வசதிகள் இருக்க வேண்டும்.",
-    "Methyl, mujhe Python FastAPI aur SQLite ke saath ek complete, runnable multi-file task management API chahiye jisme CRUD endpoints, Pydantic validation, aur SQLite table auto-initialization ho. `FILE: path` format aur code blocks ke saath poora code likh do."
+    "Methyl, mujhe Python FastAPI aur SQLite ke saath ek complete, runnable multi-file task management API chahiye jisme CRUD endpoints, Pydantic validation, aur SQLite table auto-initialization ho. `FILE: path` format aur code blocks ke saath poora code likh do.",
+    "Methyl, I'm building a bilingual English-Hindi customer support bot for a small retail store and want it to handle casual Hinglish naturally without sounding robotic. How should I structure the system prompt, fallback logic, and memory rules?"
   ],
-  "last_run_at": "2026-12-23 01:43:32",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe Python FastAPI aur SQLite ke saath ek complete, runnable multi-file task management API chahiye jisme CRUD endpoints, Pydantic validation, aur SQLite table auto-initialization ho. `FILE: path` format aur code blocks ke saath poora code likh do.",
+  "last_run_at": "2026-12-23 01:53:54",
+  "last_cluster": "multilingual_all",
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm building a bilingual English-Hindi customer support bot for a small retail store and want it to handle casual Hinglish naturally without sounding robotic. How should I structure the system prompt, fallback logic, and memory rules?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 112,
+  "total_corpus_samples": 113,
   "total_clusters": 10,
-  "vocab_size": 4416,
+  "vocab_size": 4457,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 3,
+    "multilingual_all": 4,
     "coding_web_dev": 9,
     "identity_memory": 28,
     "image_vision_media": 4,
@@ -71,10 +72,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 99,
+    "step": 100,
     "target_steps": 2000,
-    "progress_pct": 29.38,
-    "total_tokens_trained": 6407,
+    "progress_pct": 28.07,
+    "total_tokens_trained": 6478,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -84,12 +85,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0266,
+    "current_loss": 2.2427,
     "best_loss": 0.7819,
-    "perplexity": 7.59,
+    "perplexity": 9.42,
     "clusters_trained": {
       "greeting_casual": 30,
-      "multilingual_all": 3,
+      "multilingual_all": 4,
       "coding_web_dev": 9,
       "identity_memory": 17,
       "image_vision_media": 4,
@@ -101,20 +102,13 @@
     },
     "languages_trained": {
       "hinglish": 46,
-      "english": 23,
+      "english": 24,
       "hindi_devanagari": 17,
       "european_latin": 8,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 75,
-        "loss": 1.578,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 31.38
-      },
       {
         "step": 76,
         "loss": 1.4602,
@@ -282,32 +276,39 @@
         "cluster": "detailed_code_gen",
         "language": "hinglish",
         "progress_pct": 29.38
+      },
+      {
+        "step": 100,
+        "loss": 2.2427,
+        "cluster": "multilingual_all",
+        "language": "english",
+        "progress_pct": 28.07
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 112,
+    "current_samples": 113,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 388,
-        "estimated_days_left": 2.2,
+        "remaining_samples": 387,
+        "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2888,
+        "remaining_samples": 2887,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9888,
+        "remaining_samples": 9887,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
