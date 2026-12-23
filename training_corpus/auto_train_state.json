@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 69,
-  "samples_added": 107,
-  "ai_generated_questions": 45,
+  "cycles_completed": 70,
+  "samples_added": 108,
+  "ai_generated_questions": 46,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -53,22 +53,23 @@
     "Bhai mujhe FastAPI aur SQLite ka use karke ek complete, detailed aur runnable URL shortener API chahiye jisme click counter bhi ho. Multi-file structure (`FILE: path` aur code blocks) ke saath poora code de do.",
     "¿Cómo puedo optimizar imágenes para la web y el móvil sin perder demasiada calidad visual, y qué herramientas o scripts me recomiendas para automatizarlo?",
     "Comment puis-je préparer et redimensionner automatiquement des photos de produits pour un site e-commerce afin qu'elles chargent vite tout en restant nettes sur écran Retina ?",
-    "আমার ফোন থেকে তোলা শত শত ছবির ডুপ্লিকেট বা প্রায় একই রকম ছবিগুলো দ্রুত খুঁজে বের করে আলাদা করার জন্য কী কী উপায় বা পাইথন টুল ব্যবহার করতে পারি?"
+    "আমার ফোন থেকে তোলা শত শত ছবির ডুপ্লিকেট বা প্রায় একই রকম ছবিগুলো দ্রুত খুঁজে বের করে আলাদা করার জন্য কী কী উপায় বা পাইথন টুল ব্যবহার করতে পারি?",
+    "माझ्या उत्पादनांच्या (प्रॉडक्ट्सच्या) फोटोंची पार्श्वभूमी (बॅकग्राउंड) काढून टाकण्यासाठी आणि ते ई-कॉमर्स वेबसाइटसाठी एकसारखे सुंदर बनवण्यासाठी मी कोणती पद्धत किंवा स्क्रिप्ट वापरू शकतो?"
   ],
-  "last_run_at": "2026-12-23 21:17:35",
+  "last_run_at": "2026-12-23 21:24:34",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "আমার ফোন থেকে তোলা শত শত ছবির ডুপ্লিকেট বা প্রায় একই রকম ছবিগুলো দ্রুত খুঁজে বের করে আলাদা করার জন্য কী কী উপায় বা পাইথন টুল ব্যবহার করতে পারি?",
+  "last_language": "Marathi",
+  "last_prompt": "माझ्या उत्पादनांच्या (प्रॉडक्ट्सच्या) फोटोंची पार्श्वभूमी (बॅकग्राउंड) काढून टाकण्यासाठी आणि ते ई-कॉमर्स वेबसाइटसाठी एकसारखे सुंदर बनवण्यासाठी मी कोणती पद्धत किंवा स्क्रिप्ट वापरू शकतो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 122,
+  "total_corpus_samples": 123,
   "total_clusters": 10,
-  "vocab_size": 4463,
+  "vocab_size": 4555,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 21,
-    "identity_memory": 26,
+    "identity_memory": 27,
     "image_vision_media": 4,
     "general_dialogue": 15,
     "phone_automation": 8,
@@ -79,10 +80,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 107,
+    "step": 108,
     "target_steps": 2000,
-    "progress_pct": 28.47,
-    "total_tokens_trained": 6975,
+    "progress_pct": 28.16,
+    "total_tokens_trained": 7046,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -92,14 +93,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2158,
+    "current_loss": 2.2713,
     "best_loss": 0.8973,
-    "perplexity": 9.17,
+    "perplexity": 9.69,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 20,
-      "identity_memory": 14,
+      "identity_memory": 15,
       "image_vision_media": 4,
       "general_dialogue": 15,
       "phone_automation": 8,
@@ -110,19 +111,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 24,
-      "hindi_devanagari": 20,
+      "hindi_devanagari": 21,
       "european_latin": 11,
       "cjk_japanese": 4,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 83,
-        "loss": 1.852,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 29.94
-      },
       {
         "step": 84,
         "loss": 1.7816,
@@ -290,32 +284,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.47
+      },
+      {
+        "step": 108,
+        "loss": 2.2713,
+        "cluster": "identity_memory",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.16
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 122,
+    "current_samples": 123,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 378,
+        "remaining_samples": 377,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2878,
+        "remaining_samples": 2877,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9878,
+        "remaining_samples": 9877,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
