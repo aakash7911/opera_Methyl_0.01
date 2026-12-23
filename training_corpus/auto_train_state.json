@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 113,
-  "samples_added": 143,
-  "ai_generated_questions": 79,
+  "cycles_completed": 114,
+  "samples_added": 144,
+  "ai_generated_questions": 80,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -89,24 +89,25 @@
     "মেথিল, আমি আমার হাতে বানানো কাঠের চামচ আর পিতলের বাটির কিছু ছবি ফোন দিয়ে তুলেছি, কিন্তু ছবির আলো খুব কড়া হয়ে যাওয়ায় কাঠের দানা আর পিতলের উজ্জ্বলতা ঠিকমতো বোঝা যাচ্ছে না। এগুলো ঠিক করার জন্য কী করণীয়?",
     "மெத்தில், நான் என் கைவினை மண் பாண்டைகள் மற்றும் டெரகோட்டா சிற்பங்களை போனில் போட்டோ எடுத்திருக்கிறேன். அவற்றின் இயற்கையான களிமண் நிறம் மற்றும் கரடுமுரடான மேற்பரப்பு மாறாமல் இன்ஸ்டாகிராம் மற்றும் ஆன்லைன் ஸ்டோரில் போஸ்ட் செய்ய எப்படி எடிட் செய்வது?",
     "Methyl, maine apne chhat par lage indoor aur outdoor plants ke kuch close-up photos liye hain, kya tum unki pattiyon ke rang aur textures dekh kar bata sakte ho ki kis plant ko zyada dhoop, paani, ya fertilizer chahiye aur kya kisi par pests ka attack hua hai?",
-    "मेथिल, मैंने अपने नए पेंट किए हुए टेराकोटा गमलों और बालकनी के डेकोर की कुछ तस्वीरें ली हैं, लेकिन ऑनलाइन शॉप पर डालने से पहले उनकी रोशनी और बैकग्राउंड को बेहतर कैसे बनाऊँ?"
+    "मेथिल, मैंने अपने नए पेंट किए हुए टेराकोटा गमलों और बालकनी के डेकोर की कुछ तस्वीरें ली हैं, लेकिन ऑनलाइन शॉप पर डालने से पहले उनकी रोशनी और बैकग्राउंड को बेहतर कैसे बनाऊँ?",
+    "মেথিল, আমি আমার হাতে বোনা পাটের ওয়াল হ্যাঙ্গিং আর বাঁশের ল্যাম্পশেডের কিছু ছবি তুলেছি, এগুলো অনলাইনে বিক্রি করার জন্য কীভাবে আরও আকর্ষণীয় করে তোলা যায় আর ক্যাপশন কেমন হওয়া উচিত?"
   ],
-  "last_run_at": "2026-12-23 07:45:49",
+  "last_run_at": "2026-12-23 07:48:48",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি আমার হাতে বোনা পাটের ওয়াল হ্যাঙ্গিং আর বাঁশের ল্যাম্পশেডের কিছু ছবি তুলেছি, এগুলো অনলাইনে বিক্রি করার জন্য কীভাবে আরও আকর্ষণীয় করে তোলা যায় আর ক্যাপশন কেমন হওয়া উচিত?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 161,
+  "total_corpus_samples": 163,
   "total_clusters": 10,
-  "vocab_size": 875,
+  "vocab_size": 7219,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 17,
-    "identity_memory": 45,
+    "identity_memory": 46,
     "image_vision_media": 4,
-    "general_dialogue": 38,
+    "general_dialogue": 39,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -115,10 +116,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 143,
+    "step": 144,
     "target_steps": 2000,
-    "progress_pct": 28.09,
-    "total_tokens_trained": 9531,
+    "progress_pct": 28.51,
+    "total_tokens_trained": 9602,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -128,16 +129,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.465,
+    "current_loss": 2.4039,
     "best_loss": 0.7819,
-    "perplexity": 11.76,
+    "perplexity": 11.07,
     "clusters_trained": {
       "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 17,
       "identity_memory": 29,
       "image_vision_media": 4,
-      "general_dialogue": 38,
+      "general_dialogue": 39,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -146,19 +147,12 @@
     "languages_trained": {
       "hinglish": 52,
       "english": 27,
-      "hindi_devanagari": 31,
+      "hindi_devanagari": 32,
       "european_latin": 18,
       "cjk_japanese": 8,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 119,
-        "loss": 2.2178,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.85
-      },
       {
         "step": 120,
         "loss": 2.0821,
@@ -326,33 +320,40 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.09
+      },
+      {
+        "step": 144,
+        "loss": 2.4039,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.51
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 161,
+    "current_samples": 163,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 339,
+        "remaining_samples": 337,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2839,
+        "remaining_samples": 2837,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9839,
-        "estimated_days_left": 54.7,
+        "remaining_samples": 9837,
+        "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
