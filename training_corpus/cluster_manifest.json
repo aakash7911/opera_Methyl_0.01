@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 02:00:49",
-  "total_samples": 114,
+  "updated_at": "2026-12-23 02:07:19",
+  "total_samples": 115,
   "total_clusters": 10,
-  "vocab_size": 4525,
+  "vocab_size": 4597,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,13 +86,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 29,
+      "samples": 30,
       "languages": {
         "hinglish": 8,
         "hindi_devanagari": 9,
         "bengali": 1,
         "english": 2,
-        "european_latin": 9
+        "european_latin": 10
       },
       "top_tokens": [
         "methyl",
@@ -108,8 +108,8 @@
         "अलग",
         "कसे"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-23 02:00:49"
+      "avg_quality": 0.975,
+      "updated_at": "2026-12-23 02:07:19"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -374,6 +374,7 @@
     "0b87ced6e75085e46383fe10",
     "aec56f3f6d4d5c02b3f6be4d",
     "f779462b23798e6111fa12e2",
-    "cbcffb9ffe3652300edd3d35"
+    "cbcffb9ffe3652300edd3d35",
+    "4ef5e4534401695edc0f7a50"
   ]
 }
