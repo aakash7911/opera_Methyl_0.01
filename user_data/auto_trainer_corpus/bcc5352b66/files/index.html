@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma | Developer & Designer Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="brand">Aarav.dev</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack Web Developer</p>
+          <h1>Fast, clean, aur responsive web experiences banata hoon.</h1>
+          <p class="hero-copy">
+            Main modern HTML, CSS, aur JavaScript ka use karke scalable websites aur interactive web apps banata hoon jo mobile se desktop tak har screen par smooth chalte hain.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Projects Dekho</a>
+            <a href="#contact" class="btn btn-secondary">Baat Karo</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="stat-box">
+            <span class="stat-number">3+</span>
+            <span class="stat-label">Years Building Web Apps</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">25+</span>
+            <span class="stat-label">Completed Projects</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Responsive Layouts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-lead">
+          Mujhe clean UI architecture, fast loading performance, aur accessible interactions pasand hain. Har project me main clear code structure aur smooth user experience par focus karta hoon.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <h2 class="section-title">Core Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Frontend Architecture</h3>
+            <p>Semantic HTML5, CSS Grid, Flexbox, responsive design systems, aur modern JavaScript (ES6+).</p>
+          </div>
+          <div class="skill-card">
+            <h3>UI & Interactions</h3>
+            <p>Accessible navigation, smooth scrolling, form validation, aur clean state management.</p>
+          </div>
+          <div class="skill-card">
+            <h3>Performance & SEO</h3>
+            <p>Lightweight assets, fast layout rendering, structured sections, aur cross-browser testing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+        </div>
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>TaskFlow Workspace</h3>
+            <p>Daily sprints, priorities, aur deadlines track karne ke liye lightweight browser dashboard.</p>
+            <a href="#contact" class="project-link">Case Details</a>
+          </article>
+          <article class="project-card" data-category="ui">
+            <span class="tag">UI System</span>
+            <h3>Commerce Kit</h3>
+            <p>Product cards, filters, aur checkout layouts ke liye modular responsive component set.</p>
+            <a href="#contact" class="project-link">Case Details</a>
+          </article>
+          <article class="project-card" data-category="web">
+            <span class="tag">Web App</span>
+            <h3>Pulse Analytics</h3>
+            <p>Real-time traffic aur conversion metrics dikhane wala fast single-page interface.</p>
+            <a href="#contact" class="project-link">Case Details</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container contact-box">
+        <div>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-lead">
+            Naya project start karna ho ya existing website ko fast aur responsive banana ho, neeche message bhejein.
+          </p>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Naam</label>
+            <input type="text" id="name" name="name" placeholder="Apna naam likhein" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Apne project ke baare me batayein..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Message Bhejein</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Aarav Sharma. All rights reserved.</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
