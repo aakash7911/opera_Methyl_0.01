@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 28,
-  "samples_added": 76,
-  "ai_generated_questions": 13,
+  "cycles_completed": 29,
+  "samples_added": 77,
+  "ai_generated_questions": 14,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -22,21 +22,22 @@
     "मी मराठी, हिंदी आणि इंग्रजी एकत्र वापरून Python कोडिंग आणि वेब ऑटोमेशन शिकत आहे. मला रोजचा सराव कसा ठेवावा आणि सोप्या प्रोजेक्ट्सची सुरुवात कशी करावी हे सांगशील का?",
     "நான் ஒரு புதிய நகரத்திற்கு வேலைக்காக மாறுகிறேன்; அங்கே வீடு தேடுவதற்கும், ஆவணங்களை மாற்றுவதற்கும், என் தினசரி வேலைகளை எளிதாகத் திட்டமிடவும் எனக்கு ஒரு தெளிவான திட்டம் வேண்டும். எனக்கு எப்படி உதவ முடியும்?",
     "日本語、英語、そしてヒンディー語（ローマ字のヒングリッシュも含む）を混ぜて日常の学習やアプリ開発のメモを取っているのですが、言語が混ざった文章を整理しやすくするコツや、自動化スクリプトで扱う際の注意点を教えてください。",
-    "Main Hindi, English aur Hinglish teeno mein voice notes aur daily tasks manage karne ke liye ek personal workflow banana chahta hoon, taaki mujhe baar-baar language switch karne mein friction na aaye. Kya tu mere liye ek practical setup suggest kar sakta hai?"
+    "Main Hindi, English aur Hinglish teeno mein voice notes aur daily tasks manage karne ke liye ek personal workflow banana chahta hoon, taaki mujhe baar-baar language switch karne mein friction na aaye. Kya tu mere liye ek practical setup suggest kar sakta hai?",
+    "मुझे एक नए open-source Python web scraping framework के बारे में research करनी है जो dynamic JavaScript pages को बिना भारी browser overhead के handle कर सके और async workflows को support करे। मैं किस तरह से इसकी documentation, GitHub issues, real-world benchmarks और community feedback को systematically evaluate करूँ ताकि यह मेरे production project के लिए सही साबित हो?"
   ],
-  "last_run_at": "2026-12-23 16:45:08",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Main Hindi, English aur Hinglish teeno mein voice notes aur daily tasks manage karne ke liye ek personal workflow banana chahta hoon, taaki mujhe baar-baar language switch karne mein friction na aaye. Kya tu mere liye ek practical setup suggest kar sakta hai?",
+  "last_run_at": "2026-12-23 16:51:26",
+  "last_cluster": "web_research_task",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मुझे एक नए open-source Python web scraping framework के बारे में research करनी है जो dynamic JavaScript pages को बिना भारी browser overhead के handle कर सके और async workflows को support करे। मैं किस तरह से इसकी documentation, GitHub issues, real-world benchmarks और community feedback को systematically evaluate करूँ ताकि यह मेरे production project के लिए सही साबित हो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 84,
+  "total_corpus_samples": 85,
   "total_clusters": 10,
-  "vocab_size": 2637,
+  "vocab_size": 2722,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 9,
+    "coding_web_dev": 10,
     "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 8,
@@ -48,11 +49,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 76,
+    "step": 77,
     "target_steps": 2000,
-    "progress_pct": 32.27,
-    "total_tokens_trained": 4774,
-    "vocab_size": 497,
+    "progress_pct": 30.94,
+    "total_tokens_trained": 4845,
+    "vocab_size": 501,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -61,13 +62,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4389,
+    "current_loss": 1.6591,
     "best_loss": 0.8973,
-    "perplexity": 4.22,
+    "perplexity": 5.25,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 8,
+      "coding_web_dev": 9,
       "identity_memory": 9,
       "image_vision_media": 4,
       "general_dialogue": 8,
@@ -79,19 +80,12 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 20,
-      "hindi_devanagari": 9,
+      "hindi_devanagari": 10,
       "european_latin": 3,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 52,
-        "loss": 6.186,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.09
-      },
       {
         "step": 53,
         "loss": 6.1889,
@@ -259,32 +253,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 32.27
+      },
+      {
+        "step": 77,
+        "loss": 1.6591,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.94
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 85,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
+        "remaining_samples": 415,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
+        "remaining_samples": 2915,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
+        "remaining_samples": 9915,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
