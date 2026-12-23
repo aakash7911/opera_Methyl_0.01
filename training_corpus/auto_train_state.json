@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 57,
-  "samples_added": 101,
-  "ai_generated_questions": 39,
+  "cycles_completed": 58,
+  "samples_added": 102,
+  "ai_generated_questions": 40,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -47,21 +47,22 @@
     "பைதான் (Python) மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) கட்டளை வரி (CLI) செயலியை உருவாக்க எனக்கு விரிவான குறியீடு வேண்டும். பல கோப்புகளாக (`FILE: path` வடிவில்) `db.py`, `models.py`, மற்றும் `main.py` ஆகியவற்றை பிரித்து, பணி சேர்த்தல், பட்டியலிடுதல், முடித்ததாகக் குறித்தல் மற்றும் நீக்குதல் வசதிகளுடன் முழு குறியீட்டையும் தாருங்கள்.",
     "FastAPIとSQLite（aiosqlite）を使って、タスク管理（ToDo）用の完全で実行可能なREST APIを作成してください。設定・DB接続・モデル・ルーター・起動エントリーポイントを複数ファイル（`FILE: path` 形式）に分けて詳細に書いてください。",
     "मुझे Python और SQLite का उपयोग करके एक पूरी, विस्तृत और चलाने योग्य (runnable) आदत ट्रैकर (Habit Tracker) CLI एप्लिकेशन बनानी है, जिसमें आदतें जोड़ना, पूरा दिन चिह्नित करना, स्ट्रीक (streak) गिनना और सारांश देखना शामिल हो। कृपया इसे कई फ़ाइलों (`FILE: path`) में विभाजित करके पूरा कोड दें।",
-    "Can you give me complete, detailed, and runnable Python code using `FILE: path` and code blocks for a multi-file CLI habit and daily streak tracker backed by SQLite with CSV export and summary analytics?"
+    "Can you give me complete, detailed, and runnable Python code using `FILE: path` and code blocks for a multi-file CLI habit and daily streak tracker backed by SQLite with CSV export and summary analytics?",
+    "¿Me puedes dar código Python completo, detallado y ejecutable organizado en varios archivos (usando `FILE: ruta` y bloques de código) para gestionar un registro de hábitos en consola con SQLite, cálculo de rachas diarias y exportación a JSON?"
   ],
-  "last_run_at": "2026-12-23 20:18:42",
+  "last_run_at": "2026-12-23 20:25:53",
   "last_cluster": "detailed_code_gen",
-  "last_language": "English",
-  "last_prompt": "Can you give me complete, detailed, and runnable Python code using `FILE: path` and code blocks for a multi-file CLI habit and daily streak tracker backed by SQLite with CSV export and summary analytics?",
+  "last_language": "Spanish",
+  "last_prompt": "¿Me puedes dar código Python completo, detallado y ejecutable organizado en varios archivos (usando `FILE: ruta` y bloques de código) para gestionar un registro de hábitos en consola con SQLite, cálculo de rachas diarias y exportación a JSON?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 109,
+  "total_corpus_samples": 110,
   "total_clusters": 10,
-  "vocab_size": 4142,
+  "vocab_size": 4181,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 19,
+    "coding_web_dev": 20,
     "identity_memory": 18,
     "image_vision_media": 4,
     "general_dialogue": 14,
@@ -73,10 +74,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 101,
+    "step": 102,
     "target_steps": 2000,
-    "progress_pct": 28.05,
-    "total_tokens_trained": 6549,
+    "progress_pct": 27.95,
+    "total_tokens_trained": 6620,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -86,13 +87,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2523,
+    "current_loss": 2.2735,
     "best_loss": 0.8973,
-    "perplexity": 9.51,
+    "perplexity": 9.71,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 18,
+      "coding_web_dev": 19,
       "identity_memory": 13,
       "image_vision_media": 4,
       "general_dialogue": 14,
@@ -105,18 +106,11 @@
       "hinglish": 43,
       "english": 24,
       "hindi_devanagari": 18,
-      "european_latin": 8,
+      "european_latin": 9,
       "cjk_japanese": 4,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 77,
-        "loss": 1.6591,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 30.94
-      },
       {
         "step": 78,
         "loss": 1.5259,
@@ -284,33 +278,40 @@
         "cluster": "coding_web_dev",
         "language": "english",
         "progress_pct": 28.05
+      },
+      {
+        "step": 102,
+        "loss": 2.2735,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 27.95
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 109,
+    "current_samples": 110,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 391,
+        "remaining_samples": 390,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2891,
+        "remaining_samples": 2890,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9891,
-        "estimated_days_left": 55.0,
+        "remaining_samples": 9890,
+        "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
