@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 32,
-  "samples_added": 80,
-  "ai_generated_questions": 17,
+  "cycles_completed": 33,
+  "samples_added": 81,
+  "ai_generated_questions": 18,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -26,22 +26,23 @@
     "मुझे एक नए open-source Python web scraping framework के बारे में research करनी है जो dynamic JavaScript pages को बिना भारी browser overhead के handle कर सके और async workflows को support करे। मैं किस तरह से इसकी documentation, GitHub issues, real-world benchmarks और community feedback को systematically evaluate करूँ ताकि यह मेरे production project के लिए सही साबित हो?",
     "I need to compare Playwright and BeautifulSoup with Requests for a web research project that pulls pricing and feature specs from about 150 SaaS documentation and pricing pages once a week. Which stack should I use, and how should I structure the pipeline so it stays reliable without getting blocked?",
     "¿Cómo puedo investigar y monitorear de forma confiable los cambios de precios y actualizaciones en varias páginas web sin que se bloqueen mis consultas ni perder datos importantes?",
-    "Peux-tu me fournir le code complet et exécutable en Python (avec FastAPI et SQLite) d'une petite API REST de gestion de tâches avec validation des données, gestion des erreurs HTTP propres et tests unitaires ? Organise le projet en plusieurs fichiers avec le format `FILE: chemin`."
+    "Peux-tu me fournir le code complet et exécutable en Python (avec FastAPI et SQLite) d'une petite API REST de gestion de tâches avec validation des données, gestion des erreurs HTTP propres et tests unitaires ? Organise le projet en plusieurs fichiers avec le format `FILE: chemin`.",
+    "আমি FastAPI এবং SQLite ব্যবহার করে একটি সম্পূর্ণ ও চালানোর উপযোগী Task Manager REST API তৈরি করতে চাই, যেখানে টাস্ক তৈরি, তালিকা দেখা, স্ট্যাটাস আপডেট এবং ডিলিট করার সুবিধা থাকবে। একাধিক ফাইলে সাজানো (multi-file) বিস্তারিত ও চালানোর উপযোগী কোড দিন।"
   ],
-  "last_run_at": "2026-12-23 17:12:24",
+  "last_run_at": "2026-12-23 17:21:07",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Peux-tu me fournir le code complet et exécutable en Python (avec FastAPI et SQLite) d'une petite API REST de gestion de tâches avec validation des données, gestion des erreurs HTTP propres et tests unitaires ? Organise le projet en plusieurs fichiers avec le format `FILE: chemin`.",
+  "last_language": "Bengali",
+  "last_prompt": "আমি FastAPI এবং SQLite ব্যবহার করে একটি সম্পূর্ণ ও চালানোর উপযোগী Task Manager REST API তৈরি করতে চাই, যেখানে টাস্ক তৈরি, তালিকা দেখা, স্ট্যাটাস আপডেট এবং ডিলিট করার সুবিধা থাকবে। একাধিক ফাইলে সাজানো (multi-file) বিস্তারিত ও চালানোর উপযোগী কোড দিন।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 88,
+  "total_corpus_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 2890,
+  "vocab_size": 2956,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 12,
-    "identity_memory": 14,
+    "identity_memory": 15,
     "image_vision_media": 4,
     "general_dialogue": 8,
     "phone_automation": 8,
@@ -52,11 +53,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 80,
+    "step": 81,
     "target_steps": 2000,
-    "progress_pct": 30.65,
-    "total_tokens_trained": 5058,
-    "vocab_size": 513,
+    "progress_pct": 30.43,
+    "total_tokens_trained": 5129,
+    "vocab_size": 517,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -65,14 +66,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7227,
+    "current_loss": 1.7621,
     "best_loss": 0.8973,
-    "perplexity": 5.6,
+    "perplexity": 5.82,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 11,
-      "identity_memory": 9,
+      "identity_memory": 10,
       "image_vision_media": 4,
       "general_dialogue": 8,
       "phone_automation": 8,
@@ -83,19 +84,12 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 21,
-      "hindi_devanagari": 10,
+      "hindi_devanagari": 11,
       "european_latin": 5,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 56,
-        "loss": 6.2048,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.1
-      },
       {
         "step": 57,
         "loss": 6.2021,
@@ -263,32 +257,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 30.65
+      },
+      {
+        "step": 81,
+        "loss": 1.7621,
+        "cluster": "identity_memory",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.43
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 88,
+    "current_samples": 89,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 412,
+        "remaining_samples": 411,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2912,
+        "remaining_samples": 2911,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9912,
+        "remaining_samples": 9911,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
