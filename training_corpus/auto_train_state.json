@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 64,
+  "cycles_completed": 65,
   "samples_added": 104,
   "ai_generated_questions": 42,
   "consolidated_turns": 60,
@@ -52,20 +52,20 @@
     "আমাকে Python এবং JSON স্টোরেজ ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত ও চালানোর যোগ্য (runnable) দৈনিক অভ্যাস ট্র্যাকার (Daily Habit Tracker) CLI অ্যাপ্লিকেশনের কোড দাও, যেখানে একাধিক ফাইল (`FILE: path`) ও কোড ব্লক থাকবে এবং অভ্যাস যোগ করা, সম্পন্ন হিসেবে চিহ্নিত করা ও স্ট্রিক (streak) হিসাব করার সুবিধা থাকবে।",
     "Bhai mujhe FastAPI aur SQLite ka use karke ek complete, detailed aur runnable URL shortener API chahiye jisme click counter bhi ho. Multi-file structure (`FILE: path` aur code blocks) ke saath poora code de do."
   ],
-  "last_run_at": "2026-12-23 20:51:12",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Bhai mujhe FastAPI aur SQLite ka use karke ek complete, detailed aur runnable URL shortener API chahiye jisme click counter bhi ho. Multi-file structure (`FILE: path` aur code blocks) ke saath poora code de do.",
-  "last_teacher": "browser_teacher",
+  "last_run_at": "2026-12-23 20:54:11",
+  "last_cluster": "image_vision_media",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 117,
+  "total_corpus_samples": 118,
   "total_clusters": 10,
-  "vocab_size": 4235,
+  "vocab_size": 1065,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 21,
-    "identity_memory": 23,
+    "identity_memory": 24,
     "image_vision_media": 4,
     "general_dialogue": 14,
     "phone_automation": 8,
@@ -292,27 +292,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 117,
+    "current_samples": 118,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 383,
+        "remaining_samples": 382,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2883,
+        "remaining_samples": 2882,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9883,
+        "remaining_samples": 9882,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
