@@ -1,0 +1,27 @@
+{
+  "chat_id": "fe3c4d5fe6",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-23 20:45:36",
+  "updated_at": "2026-12-23 20:47:13",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-23 20:47:13",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ke liye main step-by-step web research aur parsing ka process use karunga, taaki aapko accurate aur fresh data mile.\n\nKaise kaam karta hai:\n\n- Target URL ya topic identify karna: Pehle dekhte hain ki kaunsa page ya section latest update deta hai (jaise news, blog, docs, ya price page).\n\n- Page fetch aur render karna: Website ka HTML/content laate hain. Agar site JavaScript se load hoti hai, to rendered content ya API endpoint dekhte hain.\n\n- Relevant data extract karna: Heading, date/timestamp, main article ya table se kaam ki jaankari nikalte hain aur ads/menu jaisa extra noise hata dete hain.\n\n- Freshness aur accuracy check karna: Publish/update date aur source ki reliability verify karte hain, aur zaroorat pade to 2-3 sources cross-check karte hain.\n\n- Clean summary dena: Jo mila usko seedhe aur organized tarike se aapke saamne rakhte hain.\n\nEk simple Python example dekhiye jo kisi page se text nikal sakta hai:\n\n`FILE: fetch_latest.py`\n\n```python\nimport re\nfrom urllib.request import Request, urlopen\n\ndef fetch_clean_text(url: str) -> str:\n  req = Request(url, headers={\"User-Agent\": \"Mozilla/5.0\"})\n  with urlopen(req, timeout=10) as resp:\n    html = resp.read().decode(\"utf-8\", errors=\"ignore\")\n  html = re.sub(\n      r\"<(script|style).*?>.*?</\\1>\", \" \", html, flags=re.S | re.I\n  )\n  text = re.sub(r\"<[^>]+>\", \" \", html)\n  return re.sub(r\"\\s+\", \" \", text).strip()\n\nif __name__ == \"__main__\":\n  sample_url = \"https://example.com\"\n  print(fetch_clean_text(sample_url)[:300])\n```",
+      "timestamp": "2026-12-23 20:47:13",
+      "files": [
+        "main.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "main.py": "main.py: def fetch_clean_text(url)"
+  },
+  "attachments": []
+}
