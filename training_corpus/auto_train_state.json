@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 47,
-  "samples_added": 93,
-  "ai_generated_questions": 31,
+  "cycles_completed": 48,
+  "samples_added": 94,
+  "ai_generated_questions": 32,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -39,17 +39,18 @@
     "நான் போட்டித் தேர்வுகளுக்குத் தயாராகி வருகிறேன்; படிக்கும்போது தூக்கம் வருவதையும் கவனச் சிதறலையும் தவிர்த்து, குறிப்புகளை வேகமாக நினைவில் கொள்ள சிறந்த வழிகள் என்ன?",
     "歴史の定期テストに向けて、明治維新の主な改革とその目的を整理したいです。廃藩置県や学制、地租改正がどのように近代国家づくりにつながったのか分かりやすく教えてください。",
     "Main UPSC/state PCS ke liye Indian Polity mein Fundamental Rights aur Directive Principles of State Policy (DPSP) ke beech ka main difference aur exam mein aane wale tricky points kaise yaad rakhun?",
-    "मैं SSC और रेलवे परीक्षाओं की तैयारी कर रहा हूँ, लेकिन भारतीय संविधान के अनुच्छेदों और संशोधनों को लंबे समय तक याद रखने में दिक्कत आती है। इसे आसानी से याद करने की कोई प्रभावी रणनीति बताइए?"
+    "मैं SSC और रेलवे परीक्षाओं की तैयारी कर रहा हूँ, लेकिन भारतीय संविधान के अनुच्छेदों और संशोधनों को लंबे समय तक याद रखने में दिक्कत आती है। इसे आसानी से याद करने की कोई प्रभावी रणनीति बताइए?",
+    "I am preparing for my university microeconomics exam and keep mixing up price elasticity of demand and cross-price elasticity of demand. Can you explain the difference clearly, show how each formula works with a concrete example, and tell me how to tell them apart on exam questions?"
   ],
-  "last_run_at": "2026-12-23 19:01:18",
+  "last_run_at": "2026-12-23 19:08:32",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मैं SSC और रेलवे परीक्षाओं की तैयारी कर रहा हूँ, लेकिन भारतीय संविधान के अनुच्छेदों और संशोधनों को लंबे समय तक याद रखने में दिक्कत आती है। इसे आसानी से याद करने की कोई प्रभावी रणनीति बताइए?",
+  "last_language": "English",
+  "last_prompt": "I am preparing for my university microeconomics exam and keep mixing up price elasticity of demand and cross-price elasticity of demand. Can you explain the difference clearly, show how each formula works with a concrete example, and tell me how to tell them apart on exam questions?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 101,
+  "total_corpus_samples": 102,
   "total_clusters": 10,
-  "vocab_size": 3810,
+  "vocab_size": 3859,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
@@ -58,17 +59,17 @@
     "image_vision_media": 4,
     "general_dialogue": 14,
     "phone_automation": 8,
-    "study_exam_qa": 3,
+    "study_exam_qa": 4,
     "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 93,
+    "step": 94,
     "target_steps": 2000,
-    "progress_pct": 28.86,
-    "total_tokens_trained": 5981,
+    "progress_pct": 28.78,
+    "total_tokens_trained": 6052,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -78,9 +79,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0784,
+    "current_loss": 2.0967,
     "best_loss": 0.8973,
-    "perplexity": 7.99,
+    "perplexity": 8.14,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
@@ -89,26 +90,19 @@
       "image_vision_media": 4,
       "general_dialogue": 14,
       "phone_automation": 8,
-      "study_exam_qa": 3,
+      "study_exam_qa": 4,
       "detailed_code_gen": 2,
       "web_research_task": 3
     },
     "languages_trained": {
       "hinglish": 43,
-      "english": 22,
+      "english": 23,
       "hindi_devanagari": 15,
       "european_latin": 7,
       "cjk_japanese": 3,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 69,
-        "loss": 0.8973,
-        "cluster": "multilingual_all",
-        "language": "hindi_devanagari",
-        "progress_pct": 35.4
-      },
       {
         "step": 70,
         "loss": 1.0398,
@@ -276,32 +270,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.86
+      },
+      {
+        "step": 94,
+        "loss": 2.0967,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 28.78
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 101,
+    "current_samples": 102,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 399,
+        "remaining_samples": 398,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2899,
+        "remaining_samples": 2898,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9899,
+        "remaining_samples": 9898,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
