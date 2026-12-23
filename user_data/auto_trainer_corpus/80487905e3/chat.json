@@ -1,0 +1,23 @@
+{
+  "chat_id": "80487905e3",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-23 15:08:06",
+  "updated_at": "2026-12-23 15:12:17",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in English for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u0997\u09be\u09ae\u09c0 \u09ae\u09be\u09b8\u09c7 \u0986\u09ae\u09be\u09b0 WBCS \u09aa\u09cd\u09b0\u09bf\u09b2\u09bf\u09ae\u09bf\u09a8\u09be\u09b0\u09bf \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0986\u099b\u09c7, \u09ac\u09be\u0982\u09b2\u09be\u09b0; \u092e\u0947\u0925\u093f\u0932, \u092a\u0941\u0922\u091a\u094d\u092f\u093e \u092e\u0939\u093f\u0928\u094d\u092f\u093e\u0924 \u092e\u093e\u091d\u0940 MPSC \u0930\u093e\u091c\u094d\u092f\u0938\u0947\u0935\u093e \u092a\u0942\u0930\u094d\u0935\u092a\u0930\u0940\u0915\u094d\u0937\u093e \u0906\u0939\u0947; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bae\u0bbe\u0ba4\u0bae\u0bcd \u0b8e\u0ba9\u0b95\u0bcd\u0b95\u0bc1 TNPSC \u0b95\u0bc1\u0bb0\u0bc2\u0baa\u0bcd 2 \u0bae\u0bc1\u0ba4\u0ba9\u0bcd\u0bae\u0bc8\u0ba4\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5; \u30e1\u30c1\u30eb\u3001\u6765\u6708\u5927\u5b66\u5165\u8a66\u306e\u65e5\u672c\u53f2\u306e\u8a66\u9a13\u304c\u3042\u308b\u3093\u3060\u3051\u3069\u3001\u8fd1\u4ee3\u53f2\u306e\u660e\u6cbb\u7dad\u65b0\u304b\u3089\u65e5\u9732\u6226\u4e89\u307e\u3067\u306e\u6d41\u308c\u3092\u52b9\u7387\u3088\u304f\u6574\u7406\u3057\u3066\u3001\u3072\u3063\u304b\u3051\u554f\u984c; Methyl, agle mahine mera GATE computer science ka exam hai a; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 \u0905\u092a\u0928\u0947 \u0932\u0948\u092a\u091f\u0949\u092a \u0915\u0947 \u0932\u093f\u090f 35,000 \u0930\u0941\u092a\u092f\u0947 \u0938\u0947 \u0915\u092e \u092e\u0947\u0902 \u0915\u094b\u0921\u093f\u0902\u0917]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-23 15:12:17",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: How can I verify whether a third-party clinical trial registry listing is legitimate, currently active, and not an outdated or duplicate record? || ANSWER: Start by checking the primary registry identifier such as an NCT number on ClinicalTrials.gov or an equivalent national or regional registry entry, then confirm the record's overall recruitment status and last-updated date directly on the registry page rather than relying on secondary news summaries. Cross-check the sponsor, principal investigator, and study locations against official university, hospital, or trial-network pages to see if the contact details and sites match. Look closely at the study phase, eligibility criteria, and intervention details for inconsistencies, missing endpoints, or vague descriptions that often appear in unverified or stale entries. Finally, search peer-reviewed journals or conference abstracts using the trial ID or title to see if results, protocol amendments, or termination notices have been published.",
+      "timestamp": "2026-12-23 15:12:17",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
