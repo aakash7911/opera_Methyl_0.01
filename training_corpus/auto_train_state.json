@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 83,
-  "samples_added": 123,
-  "ai_generated_questions": 59,
+  "cycles_completed": 84,
+  "samples_added": 124,
+  "ai_generated_questions": 60,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -69,22 +69,23 @@
     "மெத்தில், என்னுடைய சிறிய கைவினைப் பொருட்கள் கடையில் உள்ள 150-க்கும் மேற்பட்ட தயாரிப்புப் புகைப்படங்களை ஒரே சீரான அளவில் மாற்றி, வாட்டர்மார்க் சேர்த்து, வேகமாக இணையதளத்தில் பதிவேற்றத் தயார்படுத்த எளிய வழி என்ன?",
     "メチル、オンラインショップ用に手作りの木製カトラリー（スプーンやフォーク）の写真を何枚か撮ったんだけど、背景がごちゃごちゃしていて光も少し暗いんだ。自然な明るさと清潔感のある見た目に整えて、一括でリサイズ・色調補正できるPythonスクリプトを書いてくれる？",
     "Methyl, maine apne chhote thrift store ke liye vintage denim jackets ki kuch photos khinchi hain, par lighting thodi dull aur uneven aa rahi hai. Instagram aur online listing ke liye inhe clean aur crisp kaise edit karu?",
-    "मेथिल, मैंने अपने होम-बेस्ड कैंडल बिज़नेस के लिए सोया वैक्स कैंडल्स की कुछ तस्वीरें खींची हैं, लेकिन रोशनी कम होने की वजह से रंग फीके लग रहे हैं और बैकग्राउंड भी साधारण सा है। बिना महंगे स्टूडियो लाइट्स या पेड ऐप के मैं इन्हें कैसे बेहतर बना सकता हूँ?"
+    "मेथिल, मैंने अपने होम-बेस्ड कैंडल बिज़नेस के लिए सोया वैक्स कैंडल्स की कुछ तस्वीरें खींची हैं, लेकिन रोशनी कम होने की वजह से रंग फीके लग रहे हैं और बैकग्राउंड भी साधारण सा है। बिना महंगे स्टूडियो लाइट्स या पेड ऐप के मैं इन्हें कैसे बेहतर बना सकता हूँ?",
+    "Methyl, I took photos of my homemade hot sauces in glass bottles for my online shop, and the labels look shiny and washed out under my kitchen lights—how can I shoot and edit them so the colors and textures pop without glare?"
   ],
-  "last_run_at": "2026-12-23 04:59:15",
+  "last_run_at": "2026-12-23 05:05:29",
   "last_cluster": "image_vision_media",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैंने अपने होम-बेस्ड कैंडल बिज़नेस के लिए सोया वैक्स कैंडल्स की कुछ तस्वीरें खींची हैं, लेकिन रोशनी कम होने की वजह से रंग फीके लग रहे हैं और बैकग्राउंड भी साधारण सा है। बिना महंगे स्टूडियो लाइट्स या पेड ऐप के मैं इन्हें कैसे बेहतर बना सकता हूँ?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I took photos of my homemade hot sauces in glass bottles for my online shop, and the labels look shiny and washed out under my kitchen lights—how can I shoot and edit them so the colors and textures pop without glare?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 136,
+  "total_corpus_samples": 137,
   "total_clusters": 10,
-  "vocab_size": 5979,
+  "vocab_size": 6043,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 17,
-    "identity_memory": 33,
+    "identity_memory": 34,
     "image_vision_media": 4,
     "general_dialogue": 26,
     "phone_automation": 8,
@@ -95,10 +96,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 123,
+    "step": 124,
     "target_steps": 2000,
-    "progress_pct": 28.13,
-    "total_tokens_trained": 8111,
+    "progress_pct": 27.72,
+    "total_tokens_trained": 8182,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -108,14 +109,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3551,
+    "current_loss": 2.4262,
     "best_loss": 0.7819,
-    "perplexity": 10.54,
+    "perplexity": 11.32,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 17,
-      "identity_memory": 22,
+      "identity_memory": 23,
       "image_vision_media": 4,
       "general_dialogue": 26,
       "phone_automation": 8,
@@ -125,20 +126,13 @@
     },
     "languages_trained": {
       "hinglish": 49,
-      "english": 26,
+      "english": 27,
       "hindi_devanagari": 24,
       "european_latin": 14,
       "cjk_japanese": 6,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 99,
-        "loss": 2.0266,
-        "cluster": "detailed_code_gen",
-        "language": "hinglish",
-        "progress_pct": 29.38
-      },
       {
         "step": 100,
         "loss": 2.2427,
@@ -306,32 +300,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.13
+      },
+      {
+        "step": 124,
+        "loss": 2.4262,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 27.72
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 136,
+    "current_samples": 137,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 364,
+        "remaining_samples": 363,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2864,
+        "remaining_samples": 2863,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9864,
+        "remaining_samples": 9863,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
