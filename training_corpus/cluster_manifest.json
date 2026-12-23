@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 05:05:29",
-  "total_samples": 137,
+  "updated_at": "2026-12-23 05:22:50",
+  "total_samples": 138,
   "total_clusters": 10,
-  "vocab_size": 6043,
+  "vocab_size": 6117,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,13 +87,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 34,
+      "samples": 35,
       "languages": {
         "hinglish": 8,
         "hindi_devanagari": 9,
         "bengali": 1,
         "english": 3,
-        "european_latin": 12,
+        "european_latin": 13,
         "cjk_japanese": 1
       },
       "top_tokens": [
@@ -105,13 +105,13 @@
         "2026",
         "kiya",
         "name",
+        "améliorer",
         "cellulaire",
         "kya",
-        "अलग",
-        "कसे"
+        "अलग"
       ],
       "avg_quality": 0.975,
-      "updated_at": "2026-12-23 05:05:29"
+      "updated_at": "2026-12-23 05:22:50"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -400,6 +400,7 @@
     "b102b246c8da73df44419e9f",
     "d2ba687ced10d3b2a329c6c9",
     "ffb201c1c10bf85ee000cf29",
-    "a057b92690f0e378ea4622ec"
+    "a057b92690f0e378ea4622ec",
+    "0bab4523e73b4a570f0676dd"
   ]
 }
