@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 78,
-  "samples_added": 118,
-  "ai_generated_questions": 54,
+  "cycles_completed": 79,
+  "samples_added": 119,
+  "ai_generated_questions": 55,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -64,24 +64,25 @@
     "Methyl, can you build a complete, detailed, and runnable Python habit and focus-session tracker using SQLite and the Python standard library, organized into clean multi-file `FILE: path` sections?",
     "Methyl, necesito preparar un lote de 200 fotografías de productos para una tienda en línea: quiero redimensionarlas a 1200x1200 píxeles manteniendo su proporción con un fondo blanco limpio, comprimirlas sin perder nitidez visible y extraer metadatos básicos para revisar cuáles tienen baja resolución. ¿Cómo puedo automatizar este flujo de forma limpia y confiable?",
     "Methyl, j'ai pris une série de photos de produits faits main (céramiques et bougies) avec mon smartphone pour ma boutique en ligne, mais l'éclairage est irrégulier, l'arrière-plan distrait et les fichiers sont trop lourds. Comment puis-je améliorer et standardiser ces images efficacement ?",
-    "মিথাইল, আমি আমার হাতে বানানো সিরামিকের মগগুলোর ছবি তুলেছি ই-কমার্স ওয়েবসাইটে দেওয়ার জন্য। ছবিগুলো আরও প্রফেশনাল, উজ্জ্বল এবং বিক্রির উপযোগী করতে আমি কী কী ধাপ অনুসরণ করতে পারি?"
+    "মিথাইল, আমি আমার হাতে বানানো সিরামিকের মগগুলোর ছবি তুলেছি ই-কমার্স ওয়েবসাইটে দেওয়ার জন্য। ছবিগুলো আরও প্রফেশনাল, উজ্জ্বল এবং বিক্রির উপযোগী করতে আমি কী কী ধাপ অনুসরণ করতে পারি?",
+    "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रींचे फोटो काढले आहेत, पण ते सोशल मीडिया आणि वेबसाइटवर टाकण्यापूर्वी मला त्यांचा आकार, ब्राइटनेस आणि वॉटरमार्क व्यवस्थित करायचा आहे. हे काम मी सहज आणि वेगवान कसे करू शकेन?"
   ],
-  "last_run_at": "2026-12-23 04:25:42",
+  "last_run_at": "2026-12-23 04:32:49",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমি আমার হাতে বানানো সিরামিকের মগগুলোর ছবি তুলেছি ই-কমার্স ওয়েবসাইটে দেওয়ার জন্য। ছবিগুলো আরও প্রফেশনাল, উজ্জ্বল এবং বিক্রির উপযোগী করতে আমি কী কী ধাপ অনুসরণ করতে পারি?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी माझ्या लहान बेकरीसाठी केक आणि पेस्ट्रींचे फोटो काढले आहेत, पण ते सोशल मीडिया आणि वेबसाइटवर टाकण्यापूर्वी मला त्यांचा आकार, ब्राइटनेस आणि वॉटरमार्क व्यवस्थित करायचा आहे. हे काम मी सहज आणि वेगवान कसे करू शकेन?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 131,
+  "total_corpus_samples": 132,
   "total_clusters": 10,
-  "vocab_size": 5590,
+  "vocab_size": 5685,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 15,
     "identity_memory": 33,
     "image_vision_media": 4,
-    "general_dialogue": 24,
+    "general_dialogue": 25,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -90,10 +91,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 118,
+    "step": 119,
     "target_steps": 2000,
-    "progress_pct": 28.17,
-    "total_tokens_trained": 7756,
+    "progress_pct": 28.85,
+    "total_tokens_trained": 7827,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -103,16 +104,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3216,
+    "current_loss": 2.2178,
     "best_loss": 0.7819,
-    "perplexity": 10.19,
+    "perplexity": 9.19,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 15,
       "identity_memory": 22,
       "image_vision_media": 4,
-      "general_dialogue": 24,
+      "general_dialogue": 25,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 4,
@@ -121,19 +122,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 26,
-      "hindi_devanagari": 22,
+      "hindi_devanagari": 23,
       "european_latin": 14,
       "cjk_japanese": 5,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 94,
-        "loss": 1.7332,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 31.04
-      },
       {
         "step": 95,
         "loss": 1.989,
@@ -301,32 +295,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.17
+      },
+      {
+        "step": 119,
+        "loss": 2.2178,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.85
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 131,
+    "current_samples": 132,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 369,
+        "remaining_samples": 368,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2869,
+        "remaining_samples": 2868,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9869,
+        "remaining_samples": 9868,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
