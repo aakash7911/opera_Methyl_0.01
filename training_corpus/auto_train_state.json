@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 42,
-  "samples_added": 91,
-  "ai_generated_questions": 27,
+  "cycles_completed": 43,
+  "samples_added": 92,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -37,24 +37,25 @@
     "Methyl, I have my anatomy and physiology midterm in four weeks covering the cardiovascular system, renal physiology, and acid-base balance. How should I structure my study plan so I actually retain the mechanisms instead of just memorizing terms?",
     "Methyl, tengo mi examen final de cálculo diferencial en tres semanas y me cuesta entender la regla de la cadena y las derivadas implícitas. ¿Cómo puedo organizar mi repaso para dominar ambos temas?",
     "Methyl, j'ai mon examen de macroéconomie dans deux semaines et j'ai du mal à distinguer la politique monétaire de la politique budgétaire. Peux-tu m'aider à organiser mes révisions ?",
-    "মিথাইল, আমার WBCS প্রিলিমিনারি পরীক্ষার আর মাত্র পাঁচ সপ্তাহ বাকি আছে এবং ভারতীয় জাতীয় আন্দোলন (Indian National Movement) অংশটি নিয়ে আমি খুব চিন্তিত। এত কম সময়ে ইতিহাসের এই বিশাল অংশ কীভাবে গুছিয়ে পড়ব এবং কোন টপিকগুলোতে সবচেয়ে বেশি জোর দেব?"
+    "মিথাইল, আমার WBCS প্রিলিমিনারি পরীক্ষার আর মাত্র পাঁচ সপ্তাহ বাকি আছে এবং ভারতীয় জাতীয় আন্দোলন (Indian National Movement) অংশটি নিয়ে আমি খুব চিন্তিত। এত কম সময়ে ইতিহাসের এই বিশাল অংশ কীভাবে গুছিয়ে পড়ব এবং কোন টপিকগুলোতে সবচেয়ে বেশি জোর দেব?",
+    "मेथिल, माझी MPSC राज्यसेवा पूर्वपरीक्षा अवघ्या आठ आठवड्यांवर आली आहे आणि भारतीय राज्यघटना व अर्थव्यवस्था हे दोन विषय मला खूप मोठे आणि गुंतागुंतीचे वाटतात. कमी वेळेत या दोन्ही विषयांची परिणामकारक तयारी कशी करू, याचा एक व्यवस्थित अभ्यास आराखडा सांगशील का?"
   ],
-  "last_run_at": "2026-12-23 00:52:21",
+  "last_run_at": "2026-12-23 00:59:37",
   "last_cluster": "study_exam_qa",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমার WBCS প্রিলিমিনারি পরীক্ষার আর মাত্র পাঁচ সপ্তাহ বাকি আছে এবং ভারতীয় জাতীয় আন্দোলন (Indian National Movement) অংশটি নিয়ে আমি খুব চিন্তিত। এত কম সময়ে ইতিহাসের এই বিশাল অংশ কীভাবে গুছিয়ে পড়ব এবং কোন টপিকগুলোতে সবচেয়ে বেশি জোর দেব?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, माझी MPSC राज्यसेवा पूर्वपरीक्षा अवघ्या आठ आठवड्यांवर आली आहे आणि भारतीय राज्यघटना व अर्थव्यवस्था हे दोन विषय मला खूप मोठे आणि गुंतागुंतीचे वाटतात. कमी वेळेत या दोन्ही विषयांची परिणामकारक तयारी कशी करू, याचा एक व्यवस्थित अभ्यास आराखडा सांगशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 98,
+  "total_corpus_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3818,
+  "vocab_size": 3927,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 22,
     "image_vision_media": 4,
-    "general_dialogue": 16,
+    "general_dialogue": 17,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -63,10 +64,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 91,
+    "step": 92,
     "target_steps": 2000,
-    "progress_pct": 28.33,
-    "total_tokens_trained": 5839,
+    "progress_pct": 28.99,
+    "total_tokens_trained": 5910,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -76,16 +77,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1549,
+    "current_loss": 2.0536,
     "best_loss": 0.7819,
-    "perplexity": 8.63,
+    "perplexity": 7.8,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 16,
       "image_vision_media": 4,
-      "general_dialogue": 16,
+      "general_dialogue": 17,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -94,18 +95,11 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 22,
-      "hindi_devanagari": 15,
+      "hindi_devanagari": 16,
       "european_latin": 8,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 67,
-        "loss": 1.0246,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 34.55
-      },
       {
         "step": 68,
         "loss": 1.1553,
@@ -273,32 +267,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.33
+      },
+      {
+        "step": 92,
+        "loss": 2.0536,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.99
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 98,
+    "current_samples": 99,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 402,
+        "remaining_samples": 401,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2902,
+        "remaining_samples": 2901,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9902,
+        "remaining_samples": 9901,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
