@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 16:18:03",
-  "total_samples": 80,
+  "updated_at": "2026-12-23 16:24:16",
+  "total_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 2286,
+  "vocab_size": 2389,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -58,28 +58,28 @@
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 8,
+      "samples": 9,
       "languages": {
         "hinglish": 4,
         "english": 2,
-        "hindi_devanagari": 2
+        "hindi_devanagari": 3
       },
       "top_tokens": [
+        "आणि",
         "aa",
         "do",
         "nhi",
         "pdf",
+        "python",
         "yad",
+        "आहे",
         "এবং",
         "ane",
         "bhi",
-        "english",
-        "ho",
-        "information",
-        "inka"
+        "english"
       ],
-      "avg_quality": 0.978,
-      "updated_at": "2026-12-23 15:21:53"
+      "avg_quality": 0.977,
+      "updated_at": "2026-12-23 16:24:16"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
@@ -332,6 +332,7 @@
     "22dde272541895ab8c6b426f",
     "d0dfd3ae2e00f1e3793ac544",
     "f9abd2e6d9c923c4bbf9ba7c",
-    "b59e69907432c3b8d80c244e"
+    "b59e69907432c3b8d80c244e",
+    "817d538f013601c15ed6c792"
   ]
 }
