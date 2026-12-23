@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Mehta — Creative Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand">Aarav<span>.dev</span></a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Frontend &amp; UI Engineer</p>
+          <h1>Fast, accessible web experiences built with care.</h1>
+          <p class="hero-copy">
+            Main modern web applications, clean design systems, aur responsive interfaces banata hoon jo real users ke liye smooth aur reliable kaam karein.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <strong>4+ Yrs</strong>
+              <span>Web Development</span>
+            </div>
+            <div>
+              <strong>25+</strong>
+              <span>Shipped Builds</span>
+            </div>
+            <div>
+              <strong>99/100</strong>
+              <span>Performance Focus</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Featured highlight">
+          <div class="status-row">
+            <span class="status-dot"></span>
+            <span>Available for select projects</span>
+          </div>
+          <h2>Current Focus</h2>
+          <p>
+            Building responsive product interfaces, interactive dashboards, aur accessible component libraries with clean HTML, CSS, aur JavaScript.
+          </p>
+          <ul class="tag-list">
+            <li>Semantic HTML5</li>
+            <li>Modern CSS Grid</li>
+            <li>Vanilla JS</li>
+            <li>Accessibility</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">About Me</p>
+          <h2>Clarity first, performance always.</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            Mujhe aise interfaces pasand hain jo pehli nazar me simple lagen par andar se well-structured, keyboard-friendly, aur har screen size par crisp hon.
+          </p>
+          <p>
+            Chahe mobile phone ho, tablet ho, ya wide desktop monitor, layout naturally adapt hona chahiye bina kisi broken alignment ya slow interaction ke.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-head projects-head">
+          <div>
+            <p class="eyebrow">Selected Work</p>
+            <h2>Featured Projects</h2>
+          </div>
+          <div class="filter-group" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Apps</button>
+            <button class="filter-btn" data-filter="ui">UI Systems</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <span class="project-tag">Web App</span>
+            <h3>PulseMetric Analytics</h3>
+            <p>
+              Real-time KPI dashboard with responsive cards, clean typography, aur instant filter controls for product teams.
+            </p>
+            <div class="project-meta">HTML · CSS · JavaScript</div>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <span class="project-tag">UI System</span>
+            <h3>KiteUI Component Kit</h3>
+            <p>
+              Lightweight buttons, modals, forms, aur navigation patterns designed with WCAG contrast aur keyboard support.
+            </p>
+            <div class="project-meta">Design Tokens · Grid · ARIA</div>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <span class="project-tag">Web App</span>
+            <h3>RouteCraft Planner</h3>
+            <p>
+              Multi-day itinerary organizer with mobile-first drawers, offline-ready state habits, aur fast search.
+            </p>
+            <div class="project-meta">Responsive Layout · State · DOM</div>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <span class="project-tag">UI System</span>
+            <h3>Editorial Type Scale</h3>
+            <p>
+              Fluid clamp-based typography system that scales smoothly from 320px phones to large desktop displays.
+            </p>
+            <div class="project-meta">Fluid CSS · Typography</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core Skills</h2>
+        </div>
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Frontend Architecture</h3>
+            <p>Semantic markup, modular CSS custom properties, progressive enhancement, aur clean DOM scripting.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Responsive Engineering</h3>
+            <p>Mobile-first breakpoints, CSS Grid &amp; Flexbox layouts, fluid spacing, aur touch-friendly controls.</p>
+          </div>
+          <div class="skill-box">
+            <h3>UX &amp; Polish</h3>
+            <p>Clear visual hierarchy, subtle motion with reduced-motion respect, aur accessible contrast ratios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container contact-box">
+        <div class="section-head">
+          <p class="eyebrow">Contact</p>
+          <h2>Let us build something useful.</h2>
+          <p class="contact-sub">
+            Koi project idea ho ya collaboration ki baat karni ho, neeche form bharo.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Rohan Sharma" required />
+            </div>
+            <div class="form-field">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="rohan@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your timeline, goals, aur requirements..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Aarav Mehta. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
