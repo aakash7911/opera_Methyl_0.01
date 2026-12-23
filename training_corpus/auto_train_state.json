@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 41,
-  "samples_added": 88,
-  "ai_generated_questions": 26,
+  "cycles_completed": 43,
+  "samples_added": 89,
+  "ai_generated_questions": 27,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -34,22 +34,23 @@
     "मैं अपनी हिंदी, हिंग्लिश और अंग्रेज़ी लिखने की गति और स्पष्टता को कैसे बेहतर बना सकता हूँ, और इसके लिए एक व्यावहारिक दैनिक अभ्यास योजना क्या हो सकती है?",
     "I'm building a bilingual customer-support bot for users who switch mid-sentence between English, Hindi, and Hinglish. How should I structure my intent-detection prompts and test cases so it doesn't break on code-mixed phrasing?",
     "Estoy preparando el examen de cálculo integral y siempre me confundo entre usar integración por partes y sustitución trigonométrica. ¿Cómo puedo decidir rápido cuál método aplicar y qué pasos seguir en cada caso?",
-    "Je prépare un examen de philosophie sur le contrat social et j'ai du mal à distinguer clairement les positions de Hobbes, Locke et Rousseau. Peux-tu m'expliquer leurs différences essentielles et me donner une méthode simple pour ne pas les confondre le jour de l'épreuve ?"
+    "Je prépare un examen de philosophie sur le contrat social et j'ai du mal à distinguer clairement les positions de Hobbes, Locke et Rousseau. Peux-tu m'expliquer leurs différences essentielles et me donner une méthode simple pour ne pas les confondre le jour de l'épreuve ?",
+    "मी MPSC आणि इतर स्पर्धा परीक्षांची तयारी करत आहे, पण वाचलेले मुद्दे परीक्षेच्या वेळी पटकन आठवत नाहीत. रिव्हिजन करण्याची आणि दीर्घकाळ लक्षात ठेवण्याची प्रभावी पद्धत काय आहे?"
   ],
-  "last_run_at": "2026-12-23 18:16:34",
+  "last_run_at": "2026-12-23 18:32:13",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Je prépare un examen de philosophie sur le contrat social et j'ai du mal à distinguer clairement les positions de Hobbes, Locke et Rousseau. Peux-tu m'expliquer leurs différences essentielles et me donner une méthode simple pour ne pas les confondre le jour de l'épreuve ?",
+  "last_language": "Marathi",
+  "last_prompt": "मी MPSC आणि इतर स्पर्धा परीक्षांची तयारी करत आहे, पण वाचलेले मुद्दे परीक्षेच्या वेळी पटकन आठवत नाहीत. रिव्हिजन करण्याची आणि दीर्घकाळ लक्षात ठेवण्याची प्रभावी पद्धत काय आहे?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 96,
+  "total_corpus_samples": 97,
   "total_clusters": 10,
-  "vocab_size": 3374,
+  "vocab_size": 3483,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 14,
-    "identity_memory": 15,
+    "identity_memory": 16,
     "image_vision_media": 4,
     "general_dialogue": 11,
     "phone_automation": 8,
@@ -60,10 +61,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 88,
+    "step": 89,
     "target_steps": 2000,
-    "progress_pct": 29.12,
-    "total_tokens_trained": 5626,
+    "progress_pct": 29.71,
+    "total_tokens_trained": 5697,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -73,14 +74,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0113,
+    "current_loss": 1.9215,
     "best_loss": 0.8973,
-    "perplexity": 7.47,
+    "perplexity": 6.83,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 13,
-      "identity_memory": 10,
+      "identity_memory": 11,
       "image_vision_media": 4,
       "general_dialogue": 11,
       "phone_automation": 8,
@@ -91,19 +92,12 @@
     "languages_trained": {
       "hinglish": 42,
       "english": 22,
-      "hindi_devanagari": 13,
+      "hindi_devanagari": 14,
       "european_latin": 7,
       "cjk_japanese": 2,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 64,
-        "loss": 6.2625,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.08
-      },
       {
         "step": 65,
         "loss": 1.011,
@@ -271,32 +265,39 @@
         "cluster": "general_dialogue",
         "language": "european_latin",
         "progress_pct": 29.12
+      },
+      {
+        "step": 89,
+        "loss": 1.9215,
+        "cluster": "identity_memory",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 96,
+    "current_samples": 97,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 404,
+        "remaining_samples": 403,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2904,
+        "remaining_samples": 2903,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9904,
+        "remaining_samples": 9903,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
