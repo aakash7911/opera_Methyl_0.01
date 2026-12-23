@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 30,
-  "samples_added": 78,
-  "ai_generated_questions": 15,
+  "cycles_completed": 31,
+  "samples_added": 79,
+  "ai_generated_questions": 16,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -24,17 +24,18 @@
     "日本語、英語、そしてヒンディー語（ローマ字のヒングリッシュも含む）を混ぜて日常の学習やアプリ開発のメモを取っているのですが、言語が混ざった文章を整理しやすくするコツや、自動化スクリプトで扱う際の注意点を教えてください。",
     "Main Hindi, English aur Hinglish teeno mein voice notes aur daily tasks manage karne ke liye ek personal workflow banana chahta hoon, taaki mujhe baar-baar language switch karne mein friction na aaye. Kya tu mere liye ek practical setup suggest kar sakta hai?",
     "मुझे एक नए open-source Python web scraping framework के बारे में research करनी है जो dynamic JavaScript pages को बिना भारी browser overhead के handle कर सके और async workflows को support करे। मैं किस तरह से इसकी documentation, GitHub issues, real-world benchmarks और community feedback को systematically evaluate करूँ ताकि यह मेरे production project के लिए सही साबित हो?",
-    "I need to compare Playwright and BeautifulSoup with Requests for a web research project that pulls pricing and feature specs from about 150 SaaS documentation and pricing pages once a week. Which stack should I use, and how should I structure the pipeline so it stays reliable without getting blocked?"
+    "I need to compare Playwright and BeautifulSoup with Requests for a web research project that pulls pricing and feature specs from about 150 SaaS documentation and pricing pages once a week. Which stack should I use, and how should I structure the pipeline so it stays reliable without getting blocked?",
+    "¿Cómo puedo investigar y monitorear de forma confiable los cambios de precios y actualizaciones en varias páginas web sin que se bloqueen mis consultas ni perder datos importantes?"
   ],
-  "last_run_at": "2026-12-23 16:58:34",
+  "last_run_at": "2026-12-23 17:05:08",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "I need to compare Playwright and BeautifulSoup with Requests for a web research project that pulls pricing and feature specs from about 150 SaaS documentation and pricing pages once a week. Which stack should I use, and how should I structure the pipeline so it stays reliable without getting blocked?",
+  "last_language": "Spanish",
+  "last_prompt": "¿Cómo puedo investigar y monitorear de forma confiable los cambios de precios y actualizaciones en varias páginas web sin que se bloqueen mis consultas ni perder datos importantes?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 86,
+  "total_corpus_samples": 87,
   "total_clusters": 10,
-  "vocab_size": 2789,
+  "vocab_size": 2860,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
@@ -45,16 +46,16 @@
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
-    "web_research_task": 2
+    "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 78,
+    "step": 79,
     "target_steps": 2000,
-    "progress_pct": 31.8,
-    "total_tokens_trained": 4916,
-    "vocab_size": 505,
+    "progress_pct": 30.82,
+    "total_tokens_trained": 4987,
+    "vocab_size": 509,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -63,9 +64,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.5259,
+    "current_loss": 1.6886,
     "best_loss": 0.8973,
-    "perplexity": 4.6,
+    "perplexity": 5.41,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
@@ -76,24 +77,17 @@
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
-      "web_research_task": 2
+      "web_research_task": 3
     },
     "languages_trained": {
       "hinglish": 41,
       "english": 21,
       "hindi_devanagari": 10,
-      "european_latin": 3,
+      "european_latin": 4,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 54,
-        "loss": 6.1845,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.16
-      },
       {
         "step": 55,
         "loss": 6.2329,
@@ -261,32 +255,39 @@
         "cluster": "coding_web_dev",
         "language": "english",
         "progress_pct": 31.8
+      },
+      {
+        "step": 79,
+        "loss": 1.6886,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 30.82
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 86,
+    "current_samples": 87,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 414,
+        "remaining_samples": 413,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2914,
+        "remaining_samples": 2913,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9914,
+        "remaining_samples": 9913,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
