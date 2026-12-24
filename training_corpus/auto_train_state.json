@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 34,
-  "samples_added": 81,
-  "ai_generated_questions": 18,
+  "cycles_completed": 36,
+  "samples_added": 82,
+  "ai_generated_questions": 20,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -27,24 +27,25 @@
     "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas y recordatorios con fechas límite, prioridades y filtros por estado. Divídelo en múltiples archivos usando `FILE: ruta` y asegúrate de que incluya validaciones, manejo de errores y pruebas básicas.",
     "Methyl, j'ai besoin d'un script Python propre et prêt à l'emploi pour automatiser le nettoyage et l'organisation d'un dossier de téléchargements (tri par extension, renommage avec horodatage et journalisation). Peux-tu me montrer comment faire et m'expliquer les points clés ?",
     "মেথিল, আমি বাংলা, ইংরেজি এবং হিংলিশে কথা বলতে পারি, কিন্তু কাজের সময় প্রায়ই ইংরেজি ও বাংলার মিশ্রণে নোট লিখি। দৈনন্দিন কাজের রুটিন, কোডিং টাস্ক আর ব্রাউজার বা ফোনের সাধারণ অটোমেশন—সব মিলিয়ে একটি পরিষ্কার ও কার্যকর ওয়ার্কফ্লো কীভাবে সাজাতে পারি?",
-    "मेथिल, मला एकाच वेळी मराठी, हिंदी, हिंग्लिश आणि इंग्रजीमध्ये नोट्स घ्यायच्या आहेत आणि त्यासोबत Python वापरून त्या नोट्समधून ठराविक विषय शोधून वेगळ्या फाइलमध्ये सेव्ह करायचे आहेत. मी हे कसे करू शकतो आणि मला याचा सोपा मार्ग सांगशील का?"
+    "मेथिल, मला एकाच वेळी मराठी, हिंदी, हिंग्लिश आणि इंग्रजीमध्ये नोट्स घ्यायच्या आहेत आणि त्यासोबत Python वापरून त्या नोट्समधून ठराविक विषय शोधून वेगळ्या फाइलमध्ये सेव्ह करायचे आहेत. मी हे कसे करू शकतो आणि मला याचा सोपा मार्ग सांगशील का?",
+    "メチル、来月東京と京都へ旅行する予定なのですが、日本語、英語、ヒングリッシュを混ぜながら、効率的な移動ルートやおすすめの観光スポット、さらにスマートフォンのブラウザやマップアプリを使った事前準備のコツを教えてもらえますか？"
   ],
-  "last_run_at": "2026-12-24 23:10:19",
+  "last_run_at": "2026-12-24 23:24:40",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला एकाच वेळी मराठी, हिंदी, हिंग्लिश आणि इंग्रजीमध्ये नोट्स घ्यायच्या आहेत आणि त्यासोबत Python वापरून त्या नोट्समधून ठराविक विषय शोधून वेगळ्या फाइलमध्ये सेव्ह करायचे आहेत. मी हे कसे करू शकतो आणि मला याचा सोपा मार्ग सांगशील का?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月東京と京都へ旅行する予定なのですが、日本語、英語、ヒングリッシュを混ぜながら、効率的な移動ルートやおすすめの観光スポット、さらにスマートフォンのブラウザやマップアプリを使った事前準備のコツを教えてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 88,
+  "total_corpus_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 2726,
+  "vocab_size": 2793,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 15,
     "identity_memory": 14,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -53,11 +54,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 81,
+    "step": 82,
     "target_steps": 2000,
-    "progress_pct": 29.56,
-    "total_tokens_trained": 5129,
-    "vocab_size": 517,
+    "progress_pct": 31.26,
+    "total_tokens_trained": 5200,
+    "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -66,16 +67,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9033,
+    "current_loss": 1.6344,
     "best_loss": 0.8047,
-    "perplexity": 6.71,
+    "perplexity": 5.13,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 15,
       "identity_memory": 8,
       "image_vision_media": 4,
-      "general_dialogue": 8,
+      "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -86,17 +87,10 @@
       "english": 20,
       "hindi_devanagari": 11,
       "european_latin": 5,
-      "cjk_japanese": 2,
+      "cjk_japanese": 3,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 57,
-        "loss": 6.2021,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 2.15
-      },
       {
         "step": 58,
         "loss": 6.1802,
@@ -264,32 +258,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.56
+      },
+      {
+        "step": 82,
+        "loss": 1.6344,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 31.26
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 88,
+    "current_samples": 89,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 412,
+        "remaining_samples": 411,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2912,
+        "remaining_samples": 2911,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9912,
+        "remaining_samples": 9911,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
