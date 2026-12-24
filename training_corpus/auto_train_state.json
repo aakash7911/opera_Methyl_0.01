@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 92,
-  "samples_added": 133,
-  "ai_generated_questions": 72,
+  "cycles_completed": 93,
+  "samples_added": 134,
+  "ai_generated_questions": 73,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -79,17 +79,18 @@
     "மெத்தில், TypeScript, Express மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் உடனடியாக இயக்கக்கூடிய (runnable) செலவுக் கண்காணிப்பு (expense tracker) REST API-ஐ எழுத முடியுமா? பல கோப்புகளாக (multi-file `FILE: path` வடிவத்தில்) தரவுத்தள இணைப்பு, வகைப்படுத்தப்பட்ட செலவுகள், மாதாந்திரச் சுருக்கம் மற்றும் பிழை கையாளுதல் ஆகியவற்றுடன் முழுமையான குறியீட்டைத் தாருங்கள்.",
     "メチル、GoとSQLiteを使って、完全で詳細かつそのまま実行可能なメモ管理REST API（作成・一覧・取得・更新・削除・検索）を複数ファイル構成で書いてください。各ファイルは `FILE: path` の形式で示してください。",
     "Methyl, Python, FastAPI aur SQLite ka use karke ek complete, detailed aur runnable expense tracker REST API banao jisme add, list, summary aur delete endpoints hon. Multi-file `FILE: path` format mein saara code aur setup steps do.",
-    "मेथिल, Python और `sqlite3` का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) कार्य प्रबंधन (Task Manager) CLI एप्लिकेशन लिखो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा हो। इसे कई फ़ाइलों में (`FILE: path`) विभाजित करो।"
+    "मेथिल, Python और `sqlite3` का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) कार्य प्रबंधन (Task Manager) CLI एप्लिकेशन लिखो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा हो। इसे कई फ़ाइलों में (`FILE: path`) विभाजित करो।",
+    "Methyl, can you write complete, detailed, and runnable Python code for a multi-file asynchronous job queue and worker pool backed by SQLite, complete with exponential backoff retries, graceful shutdown on SIGINT/SIGTERM, and a CLI to enqueue and run workers?"
   ],
-  "last_run_at": "2026-12-24 10:37:15",
+  "last_run_at": "2026-12-24 10:44:35",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, Python और `sqlite3` का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) कार्य प्रबंधन (Task Manager) CLI एप्लिकेशन लिखो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा हो। इसे कई फ़ाइलों में (`FILE: path`) विभाजित करो।",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you write complete, detailed, and runnable Python code for a multi-file asynchronous job queue and worker pool backed by SQLite, complete with exponential backoff retries, graceful shutdown on SIGINT/SIGTERM, and a CLI to enqueue and run workers?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 145,
+  "total_corpus_samples": 146,
   "total_clusters": 10,
-  "vocab_size": 6273,
+  "vocab_size": 6293,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
@@ -99,16 +100,16 @@
     "general_dialogue": 28,
     "phone_automation": 8,
     "study_exam_qa": 4,
-    "detailed_code_gen": 4,
+    "detailed_code_gen": 5,
     "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 133,
+    "step": 134,
     "target_steps": 2000,
-    "progress_pct": 28.96,
-    "total_tokens_trained": 8821,
+    "progress_pct": 28.93,
+    "total_tokens_trained": 8892,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -118,9 +119,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2721,
+    "current_loss": 2.2832,
     "best_loss": 0.7487,
-    "perplexity": 9.7,
+    "perplexity": 9.81,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
@@ -130,25 +131,18 @@
       "general_dialogue": 28,
       "phone_automation": 8,
       "study_exam_qa": 4,
-      "detailed_code_gen": 2,
+      "detailed_code_gen": 3,
       "web_research_task": 4
     },
     "languages_trained": {
       "hinglish": 47,
-      "english": 24,
+      "english": 25,
       "hindi_devanagari": 29,
       "european_latin": 17,
       "cjk_japanese": 8,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 109,
-        "loss": 1.9283,
-        "cluster": "identity_memory",
-        "language": "cjk_japanese",
-        "progress_pct": 30.31
-      },
       {
         "step": 110,
         "loss": 2.3587,
@@ -316,33 +310,40 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.96
+      },
+      {
+        "step": 134,
+        "loss": 2.2832,
+        "cluster": "detailed_code_gen",
+        "language": "english",
+        "progress_pct": 28.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 145,
+    "current_samples": 146,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 355,
+        "remaining_samples": 354,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2855,
+        "remaining_samples": 2854,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9855,
-        "estimated_days_left": 54.8,
+        "remaining_samples": 9854,
+        "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
