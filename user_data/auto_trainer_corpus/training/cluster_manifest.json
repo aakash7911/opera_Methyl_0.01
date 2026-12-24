@@ -1,101 +1,38 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-23 20:56:42",
-  "total_samples": 15,
-  "total_clusters": 3,
-  "vocab_size": 1066,
+  "updated_at": "2026-12-24 00:50:07",
+  "total_samples": 1,
+  "total_clusters": 1,
+  "vocab_size": 158,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 12,
+      "samples": 1,
       "languages": {
-        "hindi_devanagari": 6,
-        "hinglish": 4,
-        "european_latin": 2
+        "bengali": 1
       },
       "top_tokens": [
-        "question",
-        "ai",
-        "akash",
-        "answer",
-        "by",
-        "founded",
-        "methyl",
-        "raj",
-        "you",
-        "thorough",
-        "user",
-        "helpful"
-      ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-23 20:56:42"
-    },
-    "detailed_code_gen": {
-      "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 2,
-      "languages": {
-        "hindi_devanagari": 1,
-        "european_latin": 1
-      },
-      "top_tokens": [
-        "complete",
-        "detailed",
-        "code",
         "question",
         "1",
         "ai",
         "akash",
         "answer",
+        "aur",
         "avoid",
-        "banao",
+        "bhai",
         "by",
-        "create"
-      ],
-      "avg_quality": 0.972,
-      "updated_at": "2026-12-23 15:18:18"
-    },
-    "coding_web_dev": {
-      "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 1,
-      "languages": {
-        "english": 1
-      },
-      "top_tokens": [
-        "code",
-        "complete",
-        "file",
-        "ai",
-        "akash",
-        "asked",
-        "blocks",
-        "by",
-        "clear",
-        "cluster",
-        "clutter",
-        "detailed"
+        "create",
+        "domain",
+        "fastapi"
       ],
       "avg_quality": 1.0,
-      "updated_at": "2026-12-23 15:14:58"
+      "updated_at": "2026-12-24 00:50:07"
     }
   },
   "dedup_hashes": [
-    "5a08e8a7dcce0cbdfac7091c",
-    "6369c2f92551673af2572c98",
-    "51163039b59fa31c821b37d1",
-    "33396740ff6d43923fc898b7",
-    "f65bb748c6048bfceab36d75",
-    "4b45e20b1435a627a2d4f40a",
-    "a2795c9a7bdd0f358779fc8c",
-    "3ba6666c05913d5806375781",
-    "289912b1c4a0344f0b197e65",
-    "abbad3c44eaa94950dd81854",
-    "0e0b3a09435244c2a4278d66",
-    "66180773e8867a9727bb1118",
-    "143196294118c75046c47c19",
-    "dc403040a90c38d5e12327d2",
-    "6bc74cf4473e5f21e4aa3aee"
+    "4ec42a27f2dd1f4670ce1d63"
   ]
 }
