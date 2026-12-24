@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 81,
-  "samples_added": 125,
-  "ai_generated_questions": 63,
+  "cycles_completed": 83,
+  "samples_added": 126,
+  "ai_generated_questions": 64,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -71,21 +71,22 @@
     "মেথিল, আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python প্রজেক্ট তৈরি করে দাও যা একটি দৈনন্দিন হ্যাবিট ও টাস্ক ট্র্যাকার হিসেবে কাজ করবে এবং JSON ফাইলে ডেটা সংরক্ষণ করবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) কোড দাও যাতে আমি সহজেই চালাতে পারি।",
     "मेथिल, मला Python आणि SQLite वापरून एक पूर्ण, सविस्तर आणि चालवता येणारा (runnable) वैयक्तिक खर्च व्यवस्थापक (Expense Tracker CLI) तयार करून दे. यात अनेक फायली (`FILE: path`) असाव्यात—उदाहरणार्थ डेटाबेस हाताळणी, व्यवसाय तर्क (business logic), आणि मुख्य CLI इंटरफेस—जेणेकरून मी खर्च जोडू, यादी पाहू आणि श्रेणीनुसार एकूण रक्कम मोजू शकेन.",
     "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, விரிவான மற்றும் இயக்கக்கூடிய (runnable) தனிநபர் செலவு கண்காணிப்பு (Personal Expense Tracker) CLI செயலியை உருவாக்க முடியுமா? பல கோப்புகளாக (`FILE: path`) பிரித்து, தரவுத்தள இணைப்பு, செலவுகளைச் சேர்த்தல், பட்டியலிடுதல், வகை வாரியாகத் தொகுத்தல் மற்றும் நீக்குதல் ஆகிய அம்சங்களுடன் முழு குறியீட்டையும் தாருங்கள்.",
-    "メチル、Python、FastAPI、SQLiteを使って、完全で詳細かつそのまま実行可能なタスク管理REST APIを作ってください。複数ファイル構成（`FILE: パス` とコードブロック）で、データベース初期化、CRUDエンドポイント、バリデーション、単体テストまで含めてください。"
+    "メチル、Python、FastAPI、SQLiteを使って、完全で詳細かつそのまま実行可能なタスク管理REST APIを作ってください。複数ファイル構成（`FILE: パス` とコードブロック）で、データベース初期化、CRUDエンドポイント、バリデーション、単体テストまで含めてください。",
+    "मेथिल, Node.js, Express और SQLite का उपयोग करके एक पूर्ण, विस्तृत और सीधे चलाने योग्य (runnable) नोट्स प्रबंधन REST API बनाओ, जिसमें CRUD ऑपरेशंस, इनपुट वैलिडेशन, त्रुटि हैंडलिंग और डेटाबेस इनिशियलाइज़ेशन शामिल हों। कृपया कोड को अलग-अलग फ़ाइलों (`FILE: path`) और कोड ब्लॉक्स में दो।"
   ],
-  "last_run_at": "2026-12-24 09:04:49",
+  "last_run_at": "2026-12-24 09:21:09",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、Python、FastAPI、SQLiteを使って、完全で詳細かつそのまま実行可能なタスク管理REST APIを作ってください。複数ファイル構成（`FILE: パス` とコードブロック）で、データベース初期化、CRUDエンドポイント、バリデーション、単体テストまで含めてください。",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, Node.js, Express और SQLite का उपयोग करके एक पूर्ण, विस्तृत और सीधे चलाने योग्य (runnable) नोट्स प्रबंधन REST API बनाओ, जिसमें CRUD ऑपरेशंस, इनपुट वैलिडेशन, त्रुटि हैंडलिंग और डेटाबेस इनिशियलाइज़ेशन शामिल हों। कृपया कोड को अलग-अलग फ़ाइलों (`FILE: path`) और कोड ब्लॉक्स में दो।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 137,
+  "total_corpus_samples": 138,
   "total_clusters": 10,
-  "vocab_size": 6109,
+  "vocab_size": 6137,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
-    "coding_web_dev": 21,
+    "coding_web_dev": 22,
     "identity_memory": 28,
     "image_vision_media": 5,
     "general_dialogue": 28,
@@ -97,10 +98,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 125,
+    "step": 126,
     "target_steps": 2000,
-    "progress_pct": 30.07,
-    "total_tokens_trained": 8253,
+    "progress_pct": 28.15,
+    "total_tokens_trained": 8324,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -110,13 +111,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0509,
+    "current_loss": 2.3668,
     "best_loss": 0.7487,
-    "perplexity": 7.77,
+    "perplexity": 10.66,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
-      "coding_web_dev": 21,
+      "coding_web_dev": 22,
       "identity_memory": 18,
       "image_vision_media": 5,
       "general_dialogue": 28,
@@ -128,19 +129,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 24,
-      "hindi_devanagari": 26,
+      "hindi_devanagari": 27,
       "european_latin": 15,
       "cjk_japanese": 7,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 101,
-        "loss": 1.7174,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 31.36
-      },
       {
         "step": 102,
         "loss": 1.9552,
@@ -308,32 +302,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 30.07
+      },
+      {
+        "step": 126,
+        "loss": 2.3668,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.15
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 137,
+    "current_samples": 138,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 363,
+        "remaining_samples": 362,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2863,
+        "remaining_samples": 2862,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9863,
+        "remaining_samples": 9862,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
