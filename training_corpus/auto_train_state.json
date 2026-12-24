@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 64,
-  "samples_added": 109,
-  "ai_generated_questions": 47,
+  "cycles_completed": 65,
+  "samples_added": 110,
+  "ai_generated_questions": 48,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -55,21 +55,22 @@
     "মেথিল, একটি লোকাল SQLite ডাটাবেস ব্যবহার করে সিম্পল নোটস ও রিমাইন্ডার CLI অ্যাপের জন্য সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) Python কোড লিখে দাও। একাধিক ফাইলে সাজিয়ে `FILE: path` ফরম্যাট ব্যবহার করবে।",
     "मेथिल, मला FastAPI आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवणारा एक पूर्ण, चालवता येण्याजोगा (runnable) REST API प्रकल्प हवा आहे. त्यात खर्च जोडणे, यादी पाहणे, श्रेणीप्रमाणे एकूण खर्च मोजणे आणि खर्च हटवणे हे सर्व endpoints असले पाहिजेत. कृपया सर्व फाइल्स (`FILE: path`) तपशीलवार कोडसह दे.",
     "மெத்தில், SQLite மற்றும் Python பயன்படுத்தி தனிப்பட்ட வரவு-செலவு மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க முழுமையாக இயங்கக்கூடிய பல கோப்புகள் (multi-file) கொண்ட CLI செயலியை உருவாக்கித் தாருங்கள்.",
-    "メチル、PythonとSQLiteを使って、毎日の読書記録と目標達成率を管理できるシンプルなCLIタスク・読書トラッカーの完全で実行可能なコードを複数ファイル（`FILE: path` 形式）で作成してください。"
+    "メチル、PythonとSQLiteを使って、毎日の読書記録と目標達成率を管理できるシンプルなCLIタスク・読書トラッカーの完全で実行可能なコードを複数ファイル（`FILE: path` 形式）で作成してください。",
+    "मेथिल, मुझे Python और SQLite का उपयोग करके एक पूरा, चलने योग्य CLI फोकस टाइमर और हैबिट ट्रैकर बनाना है जिसमें सेशन लॉगिंग, दैनिक आदतें पूरी करने का रिकॉर्ड और सारांश रिपोर्ट हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना के साथ पूरा विस्तृत कोड दें।"
   ],
-  "last_run_at": "2026-12-24 07:04:18",
+  "last_run_at": "2026-12-24 07:08:48",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे Python और SQLite का उपयोग करके एक पूरा, चलने योग्य CLI फोकस टाइमर और हैबिट ट्रैकर बनाना है जिसमें सेशन लॉगिंग, दैनिक आदतें पूरी करने का रिकॉर्ड और सारांश रिपोर्ट हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना के साथ पूरा विस्तृत कोड दें।",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 120,
+  "total_corpus_samples": 121,
   "total_clusters": 10,
-  "vocab_size": 5303,
+  "vocab_size": 5336,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
-    "coding_web_dev": 11,
+    "coding_web_dev": 12,
     "identity_memory": 26,
     "image_vision_media": 5,
     "general_dialogue": 27,
@@ -81,10 +82,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 109,
+    "step": 110,
     "target_steps": 2000,
-    "progress_pct": 30.31,
-    "total_tokens_trained": 7117,
+    "progress_pct": 27.68,
+    "total_tokens_trained": 7188,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -94,13 +95,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9283,
+    "current_loss": 2.3587,
     "best_loss": 0.7487,
-    "perplexity": 6.88,
+    "perplexity": 10.58,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
-      "coding_web_dev": 11,
+      "coding_web_dev": 12,
       "identity_memory": 17,
       "image_vision_media": 5,
       "general_dialogue": 27,
@@ -112,19 +113,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 23,
-      "hindi_devanagari": 20,
+      "hindi_devanagari": 21,
       "european_latin": 11,
       "cjk_japanese": 5,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 85,
-        "loss": 2.0052,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.06
-      },
       {
         "step": 86,
         "loss": 1.886,
@@ -292,32 +286,39 @@
         "cluster": "identity_memory",
         "language": "cjk_japanese",
         "progress_pct": 30.31
+      },
+      {
+        "step": 110,
+        "loss": 2.3587,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.68
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 120,
+    "current_samples": 121,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 380,
+        "remaining_samples": 379,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2880,
+        "remaining_samples": 2879,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9880,
+        "remaining_samples": 9879,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
