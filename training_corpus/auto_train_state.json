@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 27,
-  "samples_added": 76,
-  "ai_generated_questions": 13,
+  "cycles_completed": 28,
+  "samples_added": 77,
+  "ai_generated_questions": 14,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -22,22 +22,23 @@
     "আমার ল্যাপটপে লোকাল LLM চালানোর জন্য জনপ্রিয় টুলগুলোর মধ্যে পার্থক্যগুলো কী কী? একটি তুলনামূলক গবেষণা করে বুঝিয়ে বলুন কোনটি কার জন্য ভালো।",
     "माझा लॅपटॉप खूप स्लो चालतो आहे आणि वारंवार हँग होतो; तो वेगवान करण्यासाठी कोणते मोफत सॉफ्टवेअर आणि सोपे उपाय सर्वोत्तम आहेत?",
     "எனது சிறிய ஆன்லைன் கடைக்கு ஒரு நம்பகமான பேமெண்ட் கேட்வே (payment gateway) தேர்ந்தெடுக்க வேண்டும். இந்தியாவில் பிரபலமான பேமெண்ட் கேட்வேக்களின் கட்டணங்கள், வசதிகள் மற்றும் முக்கிய வேறுபாடுகளை ஆராய்ந்து விரிவாகச் சொல்ல முடியுமா?",
-    "来週から関西地方へ3泊4日の旅行に行く予定です。雨の日でも楽しめる屋内の観光スポットや体験施設をいくつかリサーチして、それぞれの特徴やおすすめのポイントを教えてもらえますか？"
+    "来週から関西地方へ3泊4日の旅行に行く予定です。雨の日でも楽しめる屋内の観光スポットや体験施設をいくつかリサーチして、それぞれの特徴やおすすめのポイントを教えてもらえますか？",
+    "Methyl, mujhe apne small home-based bakery ke liye eco-friendly packaging suppliers research karne hain—jaise biodegradable cake boxes aur compostable bags. Kaunse options ache rehte hain aur search karte waqt mujhe kin cheezon ka dhyan rakhna chahiye?"
   ],
-  "last_run_at": "2026-12-24 02:36:42",
+  "last_run_at": "2026-12-24 02:45:25",
   "last_cluster": "web_research_task",
-  "last_language": "Japanese",
-  "last_prompt": "来週から関西地方へ3泊4日の旅行に行く予定です。雨の日でも楽しめる屋内の観光スポットや体験施設をいくつかリサーチして、それぞれの特徴やおすすめのポイントを教えてもらえますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe apne small home-based bakery ke liye eco-friendly packaging suppliers research karne hain—jaise biodegradable cake boxes aur compostable bags. Kaunse options ache rehte hain aur search karte waqt mujhe kin cheezon ka dhyan rakhna chahiye?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 84,
+  "total_corpus_samples": 85,
   "total_clusters": 10,
-  "vocab_size": 2670,
+  "vocab_size": 2753,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 8,
-    "identity_memory": 13,
+    "identity_memory": 14,
     "image_vision_media": 5,
     "general_dialogue": 12,
     "phone_automation": 8,
@@ -48,11 +49,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 76,
+    "step": 77,
     "target_steps": 2000,
-    "progress_pct": 32.41,
-    "total_tokens_trained": 4774,
-    "vocab_size": 497,
+    "progress_pct": 33.09,
+    "total_tokens_trained": 4845,
+    "vocab_size": 501,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -61,14 +62,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4166,
+    "current_loss": 1.312,
     "best_loss": 0.7487,
-    "perplexity": 4.12,
+    "perplexity": 3.71,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
-      "identity_memory": 7,
+      "identity_memory": 8,
       "image_vision_media": 5,
       "general_dialogue": 12,
       "phone_automation": 8,
@@ -77,7 +78,7 @@
       "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 41,
+      "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 9,
       "european_latin": 3,
@@ -85,13 +86,6 @@
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 52,
-        "loss": 6.186,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.09
-      },
       {
         "step": 53,
         "loss": 6.1889,
@@ -259,32 +253,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 32.41
+      },
+      {
+        "step": 77,
+        "loss": 1.312,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 33.09
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 85,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
+        "remaining_samples": 415,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
+        "remaining_samples": 2915,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
+        "remaining_samples": 9915,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
