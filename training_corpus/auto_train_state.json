@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 98,
-  "samples_added": 139,
-  "ai_generated_questions": 78,
+  "cycles_completed": 99,
+  "samples_added": 140,
+  "ai_generated_questions": 79,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -85,22 +85,23 @@
     "Methyl, j'aimerais créer une API REST complète et exécutable en Node.js avec TypeScript, Express et SQLite pour gérer des notes (création, lecture, mise à jour, suppression). Peux-tu me fournir le code et m'expliquer comment le lancer ?",
     "মিথাইল, আমি প্রতিদিন আমার খরচ আর জরুরি কাজের রিমাইন্ডার সহজে ট্র্যাক করতে চাই—ফোন বা কম্পিউটারে কোনো জটিল অ্যাপ ছাড়াই শুরু করার সবচেয়ে ভালো উপায় কী?",
     "मेथिल, मला माझ्या लहान ऑनलाइन बेकरीसाठी रोजच्या ऑर्डर्स, ग्राहकांचा पेमेंट स्टेटस आणि डिलिव्हरी वेळापत्रक एकाच ठिकाणी व्यवस्थित ठेवण्यासाठी एक साधी प्रणाली तयार करायची आहे. मी कोडिंगमध्ये नवीन आहे, त्यामुळे मला सोप्या पद्धतीने सुरुवात कशी करायची, कोणती साधने वापरता येतील आणि मी माझा वेळ कसा वाचवू शकतो हे सांगशील का?",
-    "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை நடத்துகிறேன். தினசரி ஆர்டர்கள், வாடிக்கையாளர் விவரங்கள், ஸ்டாக் இருப்பு மற்றும் பேமெண்ட் நிலை ஆகியவற்றை எளிதாக டிராக் செய்ய `SQLite` மற்றும் `Python` பயன்படுத்தி ஒரு முழுமையான சிஸ்டம் உருவாக்க உதவ முடியுமா? இதில் வாய்ஸ் அல்லது மெசேஜ் வழியாக வரும் ஆர்டர்களை ஆட்டோமேட் செய்வதற்கான ஐடியாக்களும் இருந்தால் நன்றாக இருக்கும்."
+    "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை நடத்துகிறேன். தினசரி ஆர்டர்கள், வாடிக்கையாளர் விவரங்கள், ஸ்டாக் இருப்பு மற்றும் பேமெண்ட் நிலை ஆகியவற்றை எளிதாக டிராக் செய்ய `SQLite` மற்றும் `Python` பயன்படுத்தி ஒரு முழுமையான சிஸ்டம் உருவாக்க உதவ முடியுமா? இதில் வாய்ஸ் அல்லது மெசேஜ் வழியாக வரும் ஆர்டர்களை ஆட்டோமேட் செய்வதற்கான ஐடியாக்களும் இருந்தால் நன்றாக இருக்கும்.",
+    "メチル、小さなオンラインコーヒー焙煎店を運営しているのですが、毎日の注文管理、在庫の減り具合の把握、そしてリピーターへのフォローアップメッセージを自動化・効率化する方法を教えてください。Pythonスクリプトの例や、スマホ・Web連携のアイデアも知りたいです。"
   ],
-  "last_run_at": "2026-12-24 11:23:27",
+  "last_run_at": "2026-12-24 11:32:23",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை நடத்துகிறேன். தினசரி ஆர்டர்கள், வாடிக்கையாளர் விவரங்கள், ஸ்டாக் இருப்பு மற்றும் பேமெண்ட் நிலை ஆகியவற்றை எளிதாக டிராக் செய்ய `SQLite` மற்றும் `Python` பயன்படுத்தி ஒரு முழுமையான சிஸ்டம் உருவாக்க உதவ முடியுமா? இதில் வாய்ஸ் அல்லது மெசேஜ் வழியாக வரும் ஆர்டர்களை ஆட்டோமேட் செய்வதற்கான ஐடியாக்களும் இருந்தால் நன்றாக இருக்கும்.",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、小さなオンラインコーヒー焙煎店を運営しているのですが、毎日の注文管理、在庫の減り具合の把握、そしてリピーターへのフォローアップメッセージを自動化・効率化する方法を教えてください。Pythonスクリプトの例や、スマホ・Web連携のアイデアも知りたいです。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 151,
+  "total_corpus_samples": 152,
   "total_clusters": 10,
-  "vocab_size": 6606,
+  "vocab_size": 6637,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 32,
-    "identity_memory": 28,
+    "identity_memory": 29,
     "image_vision_media": 5,
     "general_dialogue": 30,
     "phone_automation": 8,
@@ -111,10 +112,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 139,
+    "step": 140,
     "target_steps": 2000,
-    "progress_pct": 28.72,
-    "total_tokens_trained": 9247,
+    "progress_pct": 29.96,
+    "total_tokens_trained": 9318,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -124,14 +125,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.343,
+    "current_loss": 2.1479,
     "best_loss": 0.7487,
-    "perplexity": 10.41,
+    "perplexity": 8.57,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 32,
-      "identity_memory": 18,
+      "identity_memory": 19,
       "image_vision_media": 5,
       "general_dialogue": 30,
       "phone_automation": 8,
@@ -144,17 +145,10 @@
       "english": 25,
       "hindi_devanagari": 31,
       "european_latin": 19,
-      "cjk_japanese": 8,
+      "cjk_japanese": 9,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 115,
-        "loss": 2.273,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 28.37
-      },
       {
         "step": 116,
         "loss": 1.9581,
@@ -322,32 +316,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 28.72
+      },
+      {
+        "step": 140,
+        "loss": 2.1479,
+        "cluster": "identity_memory",
+        "language": "cjk_japanese",
+        "progress_pct": 29.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 151,
+    "current_samples": 152,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 349,
+        "remaining_samples": 348,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2849,
+        "remaining_samples": 2848,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9849,
+        "remaining_samples": 9848,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
