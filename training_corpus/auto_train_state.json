@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 20,
-  "samples_added": 74,
-  "ai_generated_questions": 10,
+  "cycles_completed": 21,
+  "samples_added": 75,
+  "ai_generated_questions": 11,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -20,21 +20,22 @@
     "मला एका नवीन लहान व्यवसायासाठी (उदा. घरगुती बेकरी किंवा क्राफ्ट स्टोअर) ऑनलाइन पेमेंट गेटवे आणि शिपिंग पर्यायांची तुलना करून द्या. भारतात कोणते पर्याय स्वस्त, सुरक्षित आणि सोपे आहेत ते सांगा.",
     "நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையைத் தொடங்க விரும்புகிறேன்; தமிழ் மற்றும் ஆங்கிலப் புத்தகங்களுக்கான சப்ளையர்கள், விலை நிர்ணயம் மற்றும் ஷிப்பிங் விருப்பங்களை இணையத்தில் எப்படித் திறமையாக ஆராய்வது?",
     "京都から東京へ新幹線で行く場合、スマートEXと通常の窓口・券売機でのきっぷ購入はどう違いますか？料金や予約の手間を比較して教えてください。",
-    "मुझे भारत में सौर ऊर्जा (Solar Rooftop) लगवाने के लिए सरकारी सब्सिडी, अनुमानित लागत और आवेदन प्रक्रिया के बारे में पूरी जानकारी चाहिए। अपने घर की छत पर सोलर पैनल लगाने से पहले मुझे किन बातों की जाँच करनी चाहिए?"
+    "मुझे भारत में सौर ऊर्जा (Solar Rooftop) लगवाने के लिए सरकारी सब्सिडी, अनुमानित लागत और आवेदन प्रक्रिया के बारे में पूरी जानकारी चाहिए। अपने घर की छत पर सोलर पैनल लगाने से पहले मुझे किन बातों की जाँच करनी चाहिए?",
+    "Can you compare static site generators like Hugo, Astro, and Next.js for a technical blog, and explain when each makes the most sense?"
   ],
-  "last_run_at": "2026-12-24 15:35:34",
+  "last_run_at": "2026-12-24 15:42:49",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मुझे भारत में सौर ऊर्जा (Solar Rooftop) लगवाने के लिए सरकारी सब्सिडी, अनुमानित लागत और आवेदन प्रक्रिया के बारे में पूरी जानकारी चाहिए। अपने घर की छत पर सोलर पैनल लगाने से पहले मुझे किन बातों की जाँच करनी चाहिए?",
+  "last_language": "English",
+  "last_prompt": "Can you compare static site generators like Hugo, Astro, and Next.js for a technical blog, and explain when each makes the most sense?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 80,
+  "total_corpus_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 2340,
+  "vocab_size": 2425,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 9,
+    "coding_web_dev": 10,
     "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -46,11 +47,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 74,
+    "step": 75,
     "target_steps": 2000,
-    "progress_pct": 31.18,
-    "total_tokens_trained": 4632,
-    "vocab_size": 489,
+    "progress_pct": 31.99,
+    "total_tokens_trained": 4703,
+    "vocab_size": 493,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -59,13 +60,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6057,
+    "current_loss": 1.4789,
     "best_loss": 0.7704,
-    "perplexity": 4.98,
+    "perplexity": 4.39,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 9,
+      "coding_web_dev": 10,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -76,7 +77,7 @@
     },
     "languages_trained": {
       "hinglish": 41,
-      "english": 21,
+      "english": 22,
       "hindi_devanagari": 7,
       "european_latin": 2,
       "bengali": 1,
@@ -84,13 +85,6 @@
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 50,
-        "loss": 6.1866,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.02
-      },
       {
         "step": 51,
         "loss": 6.2139,
@@ -258,32 +252,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 31.18
+      },
+      {
+        "step": 75,
+        "loss": 1.4789,
+        "cluster": "coding_web_dev",
+        "language": "english",
+        "progress_pct": 31.99
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 80,
+    "current_samples": 81,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 420,
+        "remaining_samples": 419,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2920,
+        "remaining_samples": 2919,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9920,
+        "remaining_samples": 9919,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
