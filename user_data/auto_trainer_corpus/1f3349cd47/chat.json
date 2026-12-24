@@ -1,0 +1,27 @@
+{
+  "chat_id": "1f3349cd47",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-24 00:48:14",
+  "updated_at": "2026-12-24 00:51:39",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hinglish for domain 'image_vision_media'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u0986\u09ae\u09be\u0995\u09c7 Python \u098f\u09ac\u0982 JSON \u09b8\u09cd\u099f\u09cb\u09b0\u09c7\u099c \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c7 \u098f\u0995\u099f\u09bf \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3, \u09ac\u09bf\u09b8; Bhai mujhe FastAPI aur SQLite ka use karke ek complete, deta; \u00bfC\u00f3mo puedo optimizar im\u00e1genes para la web y el m\u00f3vil sin pe; Comment puis-je pr\u00e9parer et redimensionner automatiquement d; \u0986\u09ae\u09be\u09b0 \u09ab\u09cb\u09a8 \u09a5\u09c7\u0995\u09c7 \u09a4\u09cb\u09b2\u09be \u09b6\u09a4 \u09b6\u09a4 \u099b\u09ac\u09bf\u09b0 \u09a1\u09c1\u09aa\u09cd\u09b2\u09bf\u0995\u09c7\u099f \u09ac\u09be \u09aa\u09cd\u09b0\u09be\u09df \u098f\u0995\u0987 \u09b0\u0995\u09ae \u099b\u09ac\u09bf; \u092e\u093e\u091d\u094d\u092f\u093e \u0909\u0924\u094d\u092a\u093e\u0926\u0928\u093e\u0902\u091a\u094d\u092f\u093e (\u092a\u094d\u0930\u0949\u0921\u0915\u094d\u091f\u094d\u0938\u091a\u094d\u092f\u093e) \u092b\u094b\u091f\u094b\u0902\u091a\u0940 \u092a\u093e\u0930\u094d\u0936\u094d\u0935\u092d\u0942\u092e\u0940 (\u092c]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-24 00:51:39",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "-> QUESTION: Bhai mujhe apne travel photos ka size kam karna hai aur unhe ek fixed width pe resize karna hai bina quality zyada khoye, woh bhi Python se. Kya koi clean script mil sakti hai jo orientation bhi sambhal le? || ANSWER: Haan bilkul, phone ya camera se li gayi photos mein aksar EXIF orientation tag hota hai jisse bina handle kiye resize karne par photo ghoom sakti hai. Neeche diya gaya Python script Pillow ka use karke har image ki orientation fix karta hai, aspect ratio maintain rakhte hue max width par resize karta hai, aur JPEG quality optimize karke naye folder mein save karta hai.\n\n- Pehle `pip install Pillow` chala kar library install kar lo.\n\n- Script input folder ki `.jpg`, `.jpeg`, aur `.png` files read karega aur output folder mein compress karke save karega.\n\n- Agar image pehle se hi `max_width` se choti hai, to usse upscale nahi karega taaki blur na aaye.\n\nYe raha ek ready-to-run script jise tum apne folder ke hisaab se chala sakte ho:\n\nFILE: resize_travel_photos.py\n\n```python\nfrom pathlib import Path\nfrom PIL import Image, ImageOps\n\ndef optimize_images(input_dir: str, output_dir: str, max_width: int = 1600, quality: int = 82) -> None:\n    src = Path(input_dir)\n    dst = Path(output_dir)\n    dst.mkdir(parents=True, exist_ok=True)\n\n    supported = {\".jpg\", \".jpeg\", \".png\"}\n\n    for file_path in src.iterdir():\n        if not file_path.is_file() or file_path.suffix.lower() not in supported:\n            continue\n\n        with Image.open(file_path) as img:\n            img = ImageOps.exif_transpose(img)\n\n            if img.width > max_width:\n                ratio = max_width / float(img.width)\n                new_height = int(img.height * ratio)\n                img = img.resize((max_width, new_height), Image.Resampling.LANCZOS)\n\n            if img.mode in (\"RGBA\", \"P\"):\n                img = img.convert(\"RGB\")\n\n            out_file = dst / f\"{file_path.stem}.jpg\"\n            img.save(out_file, format=\"JPEG\", quality=quality, optimize=True, progressive=True)\n\nif __name__ == \"__main__\":\n    optimize_images(\"raw_photos\", \"compressed_photos\", max_width=1600, quality=82)\n```\nAgar tum chaaho to ismein watermark add karne ya HEIC support jodne ka option bhi aaram se add kiya ja sakta hai.",
+      "timestamp": "2026-12-24 00:51:39",
+      "files": [
+        "resize_travel_photos.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "resize_travel_photos.py": "resize_travel_photos.py: def optimize_images(input_dir, output_dir, max_width, quality)"
+  },
+  "attachments": []
+}
