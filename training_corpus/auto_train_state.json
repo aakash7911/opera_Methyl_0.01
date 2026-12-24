@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 36,
-  "samples_added": 82,
-  "ai_generated_questions": 20,
+  "cycles_completed": 37,
+  "samples_added": 83,
+  "ai_generated_questions": 21,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -28,20 +28,21 @@
     "Methyl, j'ai besoin d'un script Python propre et prêt à l'emploi pour automatiser le nettoyage et l'organisation d'un dossier de téléchargements (tri par extension, renommage avec horodatage et journalisation). Peux-tu me montrer comment faire et m'expliquer les points clés ?",
     "মেথিল, আমি বাংলা, ইংরেজি এবং হিংলিশে কথা বলতে পারি, কিন্তু কাজের সময় প্রায়ই ইংরেজি ও বাংলার মিশ্রণে নোট লিখি। দৈনন্দিন কাজের রুটিন, কোডিং টাস্ক আর ব্রাউজার বা ফোনের সাধারণ অটোমেশন—সব মিলিয়ে একটি পরিষ্কার ও কার্যকর ওয়ার্কফ্লো কীভাবে সাজাতে পারি?",
     "मेथिल, मला एकाच वेळी मराठी, हिंदी, हिंग्लिश आणि इंग्रजीमध्ये नोट्स घ्यायच्या आहेत आणि त्यासोबत Python वापरून त्या नोट्समधून ठराविक विषय शोधून वेगळ्या फाइलमध्ये सेव्ह करायचे आहेत. मी हे कसे करू शकतो आणि मला याचा सोपा मार्ग सांगशील का?",
-    "メチル、来月東京と京都へ旅行する予定なのですが、日本語、英語、ヒングリッシュを混ぜながら、効率的な移動ルートやおすすめの観光スポット、さらにスマートフォンのブラウザやマップアプリを使った事前準備のコツを教えてもらえますか？"
+    "メチル、来月東京と京都へ旅行する予定なのですが、日本語、英語、ヒングリッシュを混ぜながら、効率的な移動ルートやおすすめの観光スポット、さらにスマートフォンのブラウザやマップアプリを使った事前準備のコツを教えてもらえますか？",
+    "Methyl, mujhe ek multilingual project pitch deck banana hai jisme English, Hindi, Hinglish, aur Spanish teeno ka context samajh aaye—kya tum structure aur tone balance karne mein meri madad kar sakte ho?"
   ],
-  "last_run_at": "2026-12-24 23:24:40",
+  "last_run_at": "2026-12-24 23:33:29",
   "last_cluster": "multilingual_all",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月東京と京都へ旅行する予定なのですが、日本語、英語、ヒングリッシュを混ぜながら、効率的な移動ルートやおすすめの観光スポット、さらにスマートフォンのブラウザやマップアプリを使った事前準備のコツを教えてもらえますか？",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe ek multilingual project pitch deck banana hai jisme English, Hindi, Hinglish, aur Spanish teeno ka context samajh aaye—kya tum structure aur tone balance karne mein meri madad kar sakte ho?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 89,
+  "total_corpus_samples": 90,
   "total_clusters": 10,
-  "vocab_size": 2793,
+  "vocab_size": 2849,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 2,
+    "multilingual_all": 3,
     "coding_web_dev": 15,
     "identity_memory": 14,
     "image_vision_media": 4,
@@ -54,10 +55,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 82,
+    "step": 83,
     "target_steps": 2000,
-    "progress_pct": 31.26,
-    "total_tokens_trained": 5200,
+    "progress_pct": 31.25,
+    "total_tokens_trained": 5271,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -67,12 +68,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6344,
+    "current_loss": 1.6412,
     "best_loss": 0.8047,
-    "perplexity": 5.13,
+    "perplexity": 5.16,
     "clusters_trained": {
       "greeting_casual": 30,
-      "multilingual_all": 2,
+      "multilingual_all": 3,
       "coding_web_dev": 15,
       "identity_memory": 8,
       "image_vision_media": 4,
@@ -83,7 +84,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 42,
+      "hinglish": 43,
       "english": 20,
       "hindi_devanagari": 11,
       "european_latin": 5,
@@ -91,13 +92,6 @@
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 58,
-        "loss": 6.1802,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.32
-      },
       {
         "step": 59,
         "loss": 6.1922,
@@ -265,32 +259,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 31.26
+      },
+      {
+        "step": 83,
+        "loss": 1.6412,
+        "cluster": "multilingual_all",
+        "language": "hinglish",
+        "progress_pct": 31.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 89,
+    "current_samples": 90,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 411,
+        "remaining_samples": 410,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2911,
+        "remaining_samples": 2910,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9911,
+        "remaining_samples": 9910,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
