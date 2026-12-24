@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 61,
-  "samples_added": 107,
-  "ai_generated_questions": 45,
+  "cycles_completed": 62,
+  "samples_added": 108,
+  "ai_generated_questions": 46,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -53,22 +53,23 @@
     "Methyl, necesito hacer una investigación web rápida y ordenada para comparar opciones de alojamiento en la nube para un proyecto web pequeño con tráfico variable. ¿Qué criterios debería revisar, qué plataformas conviene contrastar y cómo estructurar la comparativa para elegir bien?",
     "Methyl, j'ai besoin de faire une recherche web structurée pour comparer les principales bases de données vectorielles open source (comme Qdrant, Weaviate, Milvus et pgvector) afin d'en choisir une pour un projet RAG en production. Quels critères dois-je vérifier en priorité, comment organiser l'enquête sur le web et quel premier comparatif peux-tu déjà me donner ?",
     "মেথিল, একটি লোকাল SQLite ডাটাবেস ব্যবহার করে সিম্পল নোটস ও রিমাইন্ডার CLI অ্যাপের জন্য সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) Python কোড লিখে দাও। একাধিক ফাইলে সাজিয়ে `FILE: path` ফরম্যাট ব্যবহার করবে।",
-    "मेथिल, मला FastAPI आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवणारा एक पूर्ण, चालवता येण्याजोगा (runnable) REST API प्रकल्प हवा आहे. त्यात खर्च जोडणे, यादी पाहणे, श्रेणीप्रमाणे एकूण खर्च मोजणे आणि खर्च हटवणे हे सर्व endpoints असले पाहिजेत. कृपया सर्व फाइल्स (`FILE: path`) तपशीलवार कोडसह दे."
+    "मेथिल, मला FastAPI आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवणारा एक पूर्ण, चालवता येण्याजोगा (runnable) REST API प्रकल्प हवा आहे. त्यात खर्च जोडणे, यादी पाहणे, श्रेणीप्रमाणे एकूण खर्च मोजणे आणि खर्च हटवणे हे सर्व endpoints असले पाहिजेत. कृपया सर्व फाइल्स (`FILE: path`) तपशीलवार कोडसह दे.",
+    "மெத்தில், SQLite மற்றும் Python பயன்படுத்தி தனிப்பட்ட வரவு-செலவு மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க முழுமையாக இயங்கக்கூடிய பல கோப்புகள் (multi-file) கொண்ட CLI செயலியை உருவாக்கித் தாருங்கள்."
   ],
-  "last_run_at": "2026-12-24 06:54:16",
+  "last_run_at": "2026-12-24 06:59:13",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला FastAPI आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवणारा एक पूर्ण, चालवता येण्याजोगा (runnable) REST API प्रकल्प हवा आहे. त्यात खर्च जोडणे, यादी पाहणे, श्रेणीप्रमाणे एकूण खर्च मोजणे आणि खर्च हटवणे हे सर्व endpoints असले पाहिजेत. कृपया सर्व फाइल्स (`FILE: path`) तपशीलवार कोडसह दे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், SQLite மற்றும் Python பயன்படுத்தி தனிப்பட்ட வரவு-செலவு மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க முழுமையாக இயங்கக்கூடிய பல கோப்புகள் (multi-file) கொண்ட CLI செயலியை உருவாக்கித் தாருங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 116,
+  "total_corpus_samples": 118,
   "total_clusters": 10,
-  "vocab_size": 5232,
+  "vocab_size": 5274,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
-    "coding_web_dev": 10,
-    "identity_memory": 23,
+    "coding_web_dev": 11,
+    "identity_memory": 24,
     "image_vision_media": 5,
     "general_dialogue": 27,
     "phone_automation": 8,
@@ -79,10 +80,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 107,
+    "step": 108,
     "target_steps": 2000,
-    "progress_pct": 28.33,
-    "total_tokens_trained": 6975,
+    "progress_pct": 27.57,
+    "total_tokens_trained": 7046,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -92,13 +93,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2379,
+    "current_loss": 2.3654,
     "best_loss": 0.7487,
-    "perplexity": 9.37,
+    "perplexity": 10.65,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 16,
       "image_vision_media": 5,
       "general_dialogue": 27,
@@ -113,16 +114,9 @@
       "hindi_devanagari": 20,
       "european_latin": 11,
       "cjk_japanese": 4,
-      "indic_regional": 4
+      "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 83,
-        "loss": 2.0804,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.53
-      },
       {
         "step": 84,
         "loss": 1.6541,
@@ -290,32 +284,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.33
+      },
+      {
+        "step": 108,
+        "loss": 2.3654,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 27.57
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 116,
+    "current_samples": 118,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 384,
+        "remaining_samples": 382,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2884,
+        "remaining_samples": 2882,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9884,
+        "remaining_samples": 9882,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
