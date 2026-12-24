@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 08:16:30",
-  "total_samples": 131,
+  "updated_at": "2026-12-24 08:23:41",
+  "total_samples": 132,
   "total_clusters": 10,
-  "vocab_size": 5905,
+  "vocab_size": 5974,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -238,27 +238,27 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 3,
+      "samples": 4,
       "languages": {
-        "european_latin": 2,
+        "european_latin": 3,
         "english": 1
       },
       "top_tokens": [
         "de",
         "en",
         "methyl",
+        "cómo",
+        "el",
+        "5",
         "afin",
+        "alojamiento",
         "antes",
         "artículo",
         "bases",
-        "before",
-        "besoin",
-        "booking",
-        "can",
-        "case"
+        "before"
       ],
-      "avg_quality": 0.973,
-      "updated_at": "2026-12-24 06:44:04"
+      "avg_quality": 0.975,
+      "updated_at": "2026-12-24 08:23:41"
     }
   },
   "dedup_hashes": [
@@ -392,6 +392,7 @@
     "ffe25df2672873c25c4015f1",
     "0a8f8e54d9b2f5141f2ec2bb",
     "a4102049e6f955be508198e9",
-    "aca095baf93d1f93f9f3fb40"
+    "aca095baf93d1f93f9f3fb40",
+    "20ee77e162369a1fba963c39"
   ]
 }
