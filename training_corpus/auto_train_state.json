@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 62,
-  "samples_added": 108,
-  "ai_generated_questions": 46,
+  "cycles_completed": 63,
+  "samples_added": 109,
+  "ai_generated_questions": 47,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -54,22 +54,23 @@
     "Methyl, j'ai besoin de faire une recherche web structurée pour comparer les principales bases de données vectorielles open source (comme Qdrant, Weaviate, Milvus et pgvector) afin d'en choisir une pour un projet RAG en production. Quels critères dois-je vérifier en priorité, comment organiser l'enquête sur le web et quel premier comparatif peux-tu déjà me donner ?",
     "মেথিল, একটি লোকাল SQLite ডাটাবেস ব্যবহার করে সিম্পল নোটস ও রিমাইন্ডার CLI অ্যাপের জন্য সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) Python কোড লিখে দাও। একাধিক ফাইলে সাজিয়ে `FILE: path` ফরম্যাট ব্যবহার করবে।",
     "मेथिल, मला FastAPI आणि SQLite वापरून दैनंदिन खर्चाचा हिशोब ठेवणारा एक पूर्ण, चालवता येण्याजोगा (runnable) REST API प्रकल्प हवा आहे. त्यात खर्च जोडणे, यादी पाहणे, श्रेणीप्रमाणे एकूण खर्च मोजणे आणि खर्च हटवणे हे सर्व endpoints असले पाहिजेत. कृपया सर्व फाइल्स (`FILE: path`) तपशीलवार कोडसह दे.",
-    "மெத்தில், SQLite மற்றும் Python பயன்படுத்தி தனிப்பட்ட வரவு-செலவு மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க முழுமையாக இயங்கக்கூடிய பல கோப்புகள் (multi-file) கொண்ட CLI செயலியை உருவாக்கித் தாருங்கள்."
+    "மெத்தில், SQLite மற்றும் Python பயன்படுத்தி தனிப்பட்ட வரவு-செலவு மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க முழுமையாக இயங்கக்கூடிய பல கோப்புகள் (multi-file) கொண்ட CLI செயலியை உருவாக்கித் தாருங்கள்.",
+    "メチル、PythonとSQLiteを使って、毎日の読書記録と目標達成率を管理できるシンプルなCLIタスク・読書トラッカーの完全で実行可能なコードを複数ファイル（`FILE: path` 形式）で作成してください。"
   ],
-  "last_run_at": "2026-12-24 06:59:13",
+  "last_run_at": "2026-12-24 07:03:35",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், SQLite மற்றும் Python பயன்படுத்தி தனிப்பட்ட வரவு-செலவு மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க முழுமையாக இயங்கக்கூடிய பல கோப்புகள் (multi-file) கொண்ட CLI செயலியை உருவாக்கித் தாருங்கள்.",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、PythonとSQLiteを使って、毎日の読書記録と目標達成率を管理できるシンプルなCLIタスク・読書トラッカーの完全で実行可能なコードを複数ファイル（`FILE: path` 形式）で作成してください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 118,
+  "total_corpus_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 5274,
+  "vocab_size": 5303,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 11,
-    "identity_memory": 24,
+    "identity_memory": 26,
     "image_vision_media": 5,
     "general_dialogue": 27,
     "phone_automation": 8,
@@ -80,10 +81,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 108,
+    "step": 109,
     "target_steps": 2000,
-    "progress_pct": 27.57,
-    "total_tokens_trained": 7046,
+    "progress_pct": 30.31,
+    "total_tokens_trained": 7117,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -93,14 +94,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3654,
+    "current_loss": 1.9283,
     "best_loss": 0.7487,
-    "perplexity": 10.65,
+    "perplexity": 6.88,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 11,
-      "identity_memory": 16,
+      "identity_memory": 17,
       "image_vision_media": 5,
       "general_dialogue": 27,
       "phone_automation": 8,
@@ -113,17 +114,10 @@
       "english": 23,
       "hindi_devanagari": 20,
       "european_latin": 11,
-      "cjk_japanese": 4,
+      "cjk_japanese": 5,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 84,
-        "loss": 1.6541,
-        "cluster": "multilingual_all",
-        "language": "hinglish",
-        "progress_pct": 31.2
-      },
       {
         "step": 85,
         "loss": 2.0052,
@@ -291,32 +285,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 27.57
+      },
+      {
+        "step": 109,
+        "loss": 1.9283,
+        "cluster": "identity_memory",
+        "language": "cjk_japanese",
+        "progress_pct": 30.31
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 118,
+    "current_samples": 120,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 382,
+        "remaining_samples": 380,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2882,
+        "remaining_samples": 2880,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9882,
+        "remaining_samples": 9880,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
