@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 06:51:16",
-  "total_samples": 115,
+  "updated_at": "2026-12-24 06:54:15",
+  "total_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 493,
+  "vocab_size": 5232,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -58,29 +58,29 @@
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 9,
+      "samples": 10,
       "languages": {
         "hinglish": 5,
         "english": 1,
-        "hindi_devanagari": 2,
+        "hindi_devanagari": 3,
         "indic_regional": 1
       },
       "top_tokens": [
+        "file",
         "এবং",
         "aa",
         "do",
-        "file",
         "js",
         "nhi",
         "website",
         "yad",
         "ane",
+        "api",
         "aur",
-        "banao",
-        "bhi"
+        "banao"
       ],
-      "avg_quality": 0.986,
-      "updated_at": "2026-12-24 06:49:46"
+      "avg_quality": 0.987,
+      "updated_at": "2026-12-24 06:54:15"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
@@ -373,6 +373,7 @@
     "abf1286051829846c887be76",
     "3315f2a749e4d89b843c1f57",
     "8452decc70a4e34b9a76c162",
-    "a7a611f9f4e8c07b153af1ee"
+    "a7a611f9f4e8c07b153af1ee",
+    "eb1baf5a37cf004f474b00a2"
   ]
 }
