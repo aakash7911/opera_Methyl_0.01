@@ -1,0 +1,23 @@
+{
+  "chat_id": "ad6227de4a",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-24 14:38:40",
+  "updated_at": "2026-12-24 14:39:32",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in English for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09b0 \u09ae\u09be\u09a4\u09cd\u09b0 \u09a6\u09c1'\u09b8\u09aa\u09cd\u09a4\u09be\u09b9 \u09aa\u09b0\u09c7\u0987 \u0986\u09ae\u09be\u09b0 \u09ab\u09be\u0987\u09a8\u09be\u09b2 \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae ; \u092e\u0947\u0925\u093f\u0932, \u092e\u093e\u091d\u0940 \u090f\u092e\u092a\u0940\u090f\u0938\u0938\u0940 (MPSC) \u0930\u093e\u091c\u094d\u092f\u0938\u0947\u0935\u093e \u092a\u0942\u0930\u094d\u0935\u092a\u0930\u0940\u0915\u094d\u0937\u093e \u091c\u0935\u0933 \u0906\u0932\u0940 \u0906; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0ba8\u0bbe\u0ba9\u0bcd \u0baa\u0bcb\u0b9f\u0bcd\u0b9f\u0bbf\u0ba4\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0baa\u0bcd \u0baa\u0b9f\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f\u0bbf\u0bb0\u0bc1\u0b95\u0bcd; \u30e1\u30c1\u30eb\u3001\u6765\u6708\u306e\u5927\u5b66\u5165\u8a66\u306e\u73fe\u4ee3\u6587\u306b\u5411\u3051\u3066\u3001\u8a55\u8ad6\u306e\u300c\u5bfe\u6bd4\u69cb\u9020\u300d\u3092\u7d20\u65e9\u304f\u898b\u629c\u304f\u30b3\u30c4\u3068\u3001\u8a18\u8ff0\u554f\u984c\u3067\u6e1b\u70b9\u3055\u308c\u306b\u304f\u3044\u307e\u3068\u3081\u65b9\u3092\u6559\u3048\u3066; Methyl, agle mahine mera GATE Computer Science ka exam hai a; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 \u0905\u092a\u0928\u0947 \u091b\u094b\u091f\u0947 \u0908-\u0915\u0949\u092e\u0930\u094d\u0938 \u092c\u093f\u091c\u093c\u0928\u0947\u0938 \u0915\u0947 \u0932\u093f\u090f \u092a\u0930\u094d\u092f\u093e\u0935\u0930\u0923 \u0915\u0947 \u0905\u0928]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-24 14:39:32",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "-> QUESTION: How do I verify whether a niche environmental claim or sustainability statistic I found online is accurate before citing it in a report? || ANSWER: Start by tracing the statistic back to its primary source rather than trusting a secondary blog post or news summary. Check the methodology section or footnotes to see what timeframe, geographic area, and baseline year the numbers actually cover, because a global figure and a local figure can mean very different things.\n\nNext, compare the claim against independent or peer-reviewed sources such as government agencies, academic studies, or established research institutions. Watch out for vague terms like carbon neutral or eco-friendly that are not backed by clear lifecycle boundaries, scope definitions, or verifiable data.\n\nFinally, look at the publication date and check whether newer data has superseded the report. When you cite it in your report, state the exact metric, scope, and year clearly so readers see the real context behind the number.",
+      "timestamp": "2026-12-24 14:39:32",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
