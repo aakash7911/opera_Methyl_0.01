@@ -2,59 +2,45 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 26,
-  "samples_added": 78,
-  "ai_generated_questions": 14,
+  "cycles_completed": 7,
+  "samples_added": 64,
+  "ai_generated_questions": 3,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
     "अलग-अलग वेबसाइटों से सही और भरोसेमंद जानकारी इकट्ठा करने के लिए वेब रिसर्च के दौरान किन बातों का ध्यान रखना चाहिए?",
     "¿Cómo puedo verificar si la información de un artículo o página web es confiable antes de usarla para una investigación?",
-    "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।",
-    "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
-    "பைதான் (Python) பயன்படுத்தி ஒரு முழுமையான கমান্ড-லைன் (CLI) வேலை மற்றும் செலவு மேலாண்மை செயலியை உருவாக்க எனக்கு முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) குறியீட்டைத் தர முடியுமா? JSON கோப்பில் தரவுகளைச் சேமிப்பது, புதிய பணிகள்/செலவுகளைச் சேர்ப்பது, பட்டியலிடுவது மற்றும் முடிந்த பணிகளை நீக்குவது ஆகியவை இருக்க வேண்டும்.",
-    "Write a complete, detailed, runnable Python CLI personal task and recurring reminder manager using SQLite, with multi-file `FILE: path` structure so I can run it directly from the terminal.",
-    "हिंदी में बताओ कि आर्टिफिशियल इंटेलिजेंस कैसे सीखता है और न्यूरल नेटवर्क क्या होता है?",
-    "Comment puis-je organiser efficacement mon temps entre mon travail à temps plein, l'apprentissage du code le soir et mes pauses quotidiennes sans m'épuiser ?",
-    "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
-    "मला एका नवीन लहान व्यवसायासाठी (उदा. घरगुती बेकरी किंवा क्राफ्ट स्टोअर) ऑनलाइन पेमेंट गेटवे आणि शिपिंग पर्यायांची तुलना करून द्या. भारतात कोणते पर्याय स्वस्त, सुरक्षित आणि सोपे आहेत ते सांगा.",
-    "நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையைத் தொடங்க விரும்புகிறேன்; தமிழ் மற்றும் ஆங்கிலப் புத்தகங்களுக்கான சப்ளையர்கள், விலை நிர்ணயம் மற்றும் ஷிப்பிங் விருப்பங்களை இணையத்தில் எப்படித் திறமையாக ஆராய்வது?",
-    "京都から東京へ新幹線で行く場合、スマートEXと通常の窓口・券売機でのきっぷ購入はどう違いますか？料金や予約の手間を比較して教えてください。",
-    "मुझे भारत में सौर ऊर्जा (Solar Rooftop) लगवाने के लिए सरकारी सब्सिडी, अनुमानित लागत और आवेदन प्रक्रिया के बारे में पूरी जानकारी चाहिए। अपने घर की छत पर सोलर पैनल लगाने से पहले मुझे किन बातों की जाँच करनी चाहिए?",
-    "Can you compare static site generators like Hugo, Astro, and Next.js for a technical blog, and explain when each makes the most sense?",
-    "¿Cómo puedo investigar de forma efectiva las tendencias reales de búsqueda y demanda de un nicho antes de lanzar una tienda online?",
-    "Peux-tu me fournir un code complet, détaillé et exécutable en Python pour un gestionnaire de budget personnel en ligne de commande (CLI) organisé en plusieurs fichiers (`FILE: chemin`), permettant d'ajouter des dépenses ou revenus, d'afficher le solde et un résumé par catégorie, et de sauvegarder les données dans un fichier JSON ?",
-    "FastAPI এবং SQLite ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) To-Do Task Manager REST API তৈরি করে দাও, যেখানে একাধিক ফাইল (`FILE: path` আকারে) থাকবে, Pydantic ভ্যালিডেশন থাকবে, এবং CRUD (তৈরি করা, দেখা, আপডেট করা, মুছে ফেলা) অপারেশন কাজ করবে।"
+    "একটি ছোট কমান্ড-লাইন বাজেট এবং খরচ ট্র্যাকার অ্যাপের সম্পূর্ণ, চালানোর উপযোগী মাল্টি-ফাইল পাইথন কোড দাও, যেখানে আয় ও খরচ যোগ করা, মোট ব্যালেন্স দেখা এবং JSON ফাইলে ডেটা সংরক্ষণ করার সুবিধা থাকবে।"
   ],
-  "last_run_at": "2026-12-24 20:15:12",
-  "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
+  "last_run_at": "2026-12-24 20:15:50",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Marathi",
+  "last_prompt": "Ek complete responsive portfolio website banao detailed HTML CSS aur JS code ke sath FILE format me",
   "last_teacher": "consolidation_only",
-  "last_error": "Render workflow job poll timeout",
-  "total_corpus_samples": 84,
+  "last_error": "Methyl response timeout (45s). Kripya dubara try karein.",
+  "total_corpus_samples": 64,
   "total_clusters": 10,
-  "vocab_size": 2622,
+  "vocab_size": 1478,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 2,
-    "coding_web_dev": 11,
-    "identity_memory": 13,
+    "multilingual_all": 1,
+    "coding_web_dev": 6,
+    "identity_memory": 5,
     "image_vision_media": 4,
-    "general_dialogue": 9,
+    "general_dialogue": 6,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 3,
-    "web_research_task": 2
+    "detailed_code_gen": 1,
+    "web_research_task": 1
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "numpy",
-    "step": 78,
+    "backend": "pure_python",
+    "step": 64,
     "target_steps": 2000,
-    "progress_pct": 32.42,
-    "total_tokens_trained": 4916,
-    "vocab_size": 505,
+    "progress_pct": 2.08,
+    "total_tokens_trained": 3922,
+    "vocab_size": 449,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -63,31 +49,126 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4261,
-    "best_loss": 0.7704,
-    "perplexity": 4.16,
+    "current_loss": 6.2625,
+    "best_loss": 6.1802,
+    "perplexity": 524.53,
     "clusters_trained": {
       "greeting_casual": 30,
-      "multilingual_all": 2,
-      "coding_web_dev": 11,
-      "identity_memory": 7,
+      "multilingual_all": 1,
+      "coding_web_dev": 6,
+      "identity_memory": 5,
       "image_vision_media": 4,
-      "general_dialogue": 9,
+      "general_dialogue": 6,
       "phone_automation": 8,
       "study_exam_qa": 2,
-      "detailed_code_gen": 3,
-      "web_research_task": 2
+      "detailed_code_gen": 1,
+      "web_research_task": 1
     },
     "languages_trained": {
-      "hinglish": 41,
-      "english": 22,
-      "hindi_devanagari": 8,
-      "european_latin": 4,
-      "bengali": 1,
-      "indic_regional": 1,
-      "cjk_japanese": 1
+      "hinglish": 40,
+      "english": 20,
+      "hindi_devanagari": 3,
+      "european_latin": 1
     },
     "loss_history": [
+      {
+        "step": 40,
+        "loss": 6.2077,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 1.56
+      },
+      {
+        "step": 41,
+        "loss": 6.2232,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 1.5
+      },
+      {
+        "step": 42,
+        "loss": 6.1995,
+        "cluster": "general_dialogue",
+        "language": "english",
+        "progress_pct": 1.68
+      },
+      {
+        "step": 43,
+        "loss": 6.2039,
+        "cluster": "general_dialogue",
+        "language": "hinglish",
+        "progress_pct": 1.68
+      },
+      {
+        "step": 44,
+        "loss": 6.1897,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 1.8
+      },
+      {
+        "step": 45,
+        "loss": 6.182,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 1.88
+      },
+      {
+        "step": 46,
+        "loss": 6.2272,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 1.64
+      },
+      {
+        "step": 47,
+        "loss": 6.2021,
+        "cluster": "identity_memory",
+        "language": "hinglish",
+        "progress_pct": 1.83
+      },
+      {
+        "step": 48,
+        "loss": 6.204,
+        "cluster": "general_dialogue",
+        "language": "hinglish",
+        "progress_pct": 1.85
+      },
+      {
+        "step": 49,
+        "loss": 6.2191,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 1.79
+      },
+      {
+        "step": 50,
+        "loss": 6.1866,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.02
+      },
+      {
+        "step": 51,
+        "loss": 6.2139,
+        "cluster": "phone_automation",
+        "language": "hinglish",
+        "progress_pct": 1.88
+      },
+      {
+        "step": 52,
+        "loss": 6.186,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.09
+      },
+      {
+        "step": 53,
+        "loss": 6.1889,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 2.1
+      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -164,131 +245,33 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 2.08
-      },
-      {
-        "step": 65,
-        "loss": 0.7704,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 36.06
-      },
-      {
-        "step": 66,
-        "loss": 1.1437,
-        "cluster": "coding_web_dev",
-        "language": "bengali",
-        "progress_pct": 33.78
-      },
-      {
-        "step": 67,
-        "loss": 1.0247,
-        "cluster": "detailed_code_gen",
-        "language": "english",
-        "progress_pct": 34.55
-      },
-      {
-        "step": 68,
-        "loss": 1.1549,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 33.77
-      },
-      {
-        "step": 69,
-        "loss": 1.2236,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 33.38
-      },
-      {
-        "step": 70,
-        "loss": 1.3427,
-        "cluster": "multilingual_all",
-        "language": "hindi_devanagari",
-        "progress_pct": 32.67
-      },
-      {
-        "step": 71,
-        "loss": 1.5664,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.32
-      },
-      {
-        "step": 72,
-        "loss": 1.5627,
-        "cluster": "identity_memory",
-        "language": "indic_regional",
-        "progress_pct": 31.38
-      },
-      {
-        "step": 73,
-        "loss": 1.0215,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 34.76
-      },
-      {
-        "step": 74,
-        "loss": 1.6057,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.18
-      },
-      {
-        "step": 75,
-        "loss": 1.4789,
-        "cluster": "coding_web_dev",
-        "language": "english",
-        "progress_pct": 31.99
-      },
-      {
-        "step": 76,
-        "loss": 1.468,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 32.09
-      },
-      {
-        "step": 77,
-        "loss": 1.7087,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 30.63
-      },
-      {
-        "step": 78,
-        "loss": 1.4261,
-        "cluster": "detailed_code_gen",
-        "language": "hindi_devanagari",
-        "progress_pct": 32.42
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 64,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
-        "estimated_days_left": 2.3,
+        "remaining_samples": 436,
+        "estimated_days_left": 2.4,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
-        "estimated_days_left": 16.2,
+        "remaining_samples": 2936,
+        "estimated_days_left": 16.3,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
-        "estimated_days_left": 55.1,
+        "remaining_samples": 9936,
+        "estimated_days_left": 55.2,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
