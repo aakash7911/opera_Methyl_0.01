@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 73,
+  "step": 74,
   "target_steps": 2000,
-  "progress_pct": 34.76,
-  "total_tokens_trained": 4561,
-  "vocab_size": 485,
+  "progress_pct": 31.18,
+  "total_tokens_trained": 4632,
+  "vocab_size": 489,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,16 +14,16 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.0215,
+  "current_loss": 1.6057,
   "best_loss": 0.7704,
-  "perplexity": 2.78,
+  "perplexity": 4.98,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 9,
     "identity_memory": 7,
     "image_vision_media": 4,
-    "general_dialogue": 8,
+    "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -32,20 +32,13 @@
   "languages_trained": {
     "hinglish": 41,
     "english": 21,
-    "hindi_devanagari": 6,
+    "hindi_devanagari": 7,
     "european_latin": 2,
     "bengali": 1,
     "indic_regional": 1,
     "cjk_japanese": 1
   },
   "loss_history": [
-    {
-      "step": 49,
-      "loss": 6.2191,
-      "cluster": "coding_web_dev",
-      "language": "hinglish",
-      "progress_pct": 1.79
-    },
     {
       "step": 50,
       "loss": 6.1866,
@@ -213,6 +206,13 @@
       "cluster": "general_dialogue",
       "language": "cjk_japanese",
       "progress_pct": 34.76
+    },
+    {
+      "step": 74,
+      "loss": 1.6057,
+      "cluster": "general_dialogue",
+      "language": "hindi_devanagari",
+      "progress_pct": 31.18
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -229,7 +229,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 485,
+    "vocab_size": 489,
     "merges": [
       [
         110,
@@ -1330,6 +1330,26 @@
         481,
         183,
         484
+      ],
+      [
+        440,
+        438,
+        485
+      ],
+      [
+        173,
+        438,
+        486
+      ],
+      [
+        476,
+        438,
+        487
+      ],
+      [
+        463,
+        438,
+        488
       ]
     ]
   }
