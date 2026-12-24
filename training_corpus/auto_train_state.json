@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 32,
-  "samples_added": 81,
-  "ai_generated_questions": 18,
+  "cycles_completed": 34,
+  "samples_added": 82,
+  "ai_generated_questions": 19,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -27,24 +27,25 @@
     "मेथिल, मैं अपने छोटे से होम-स्टूडियो के लिए एक किफायती और कम शोर वाला कंडेंसर माइक्रोफ़ोन ढूँढ रहा हूँ, जिसमें यूएसबी और एक्सएलआर दोनों कनेक्टिविटी हो। क्या तुम इसके लिए कुछ अच्छे विकल्प खोज सकते हो और उनकी खास बातें बता सकते हो?",
     "Methyl, I'm planning a weekend trip to Chicago in early spring and want to research a few indoor cultural spots and casual food neighborhoods in case the weather is chilly or rainy. Can you give me a practical overview and suggest what I should verify before booking?",
     "Methyl, estoy organizando una rutina semanal de estudio y programación desde casa, pero me cuesta mantener el enfoque y evitar distracciones. ¿Cómo puedo estructurar mis días para avanzar de forma constante sin agotarme?",
-    "Methyl, je prépare mon premier voyage de quatre jours à Montréal en février et je voudrais savoir comment m'habiller face au froid, quels quartiers explorer et comment me déplacer facilement entre l'aéroport et le centre-ville."
+    "Methyl, je prépare mon premier voyage de quatre jours à Montréal en février et je voudrais savoir comment m'habiller face au froid, quels quartiers explorer et comment me déplacer facilement entre l'aéroport et le centre-ville.",
+    "मेथिल, मी माझ्या लहानशा ऑनलाइन कपड्यांच्या ब्रँडसाठी सोशल मीडियावर रिल्स आणि शॉर्ट्स बनवण्याचं नियोजन करत आहे. कमी बजेटमध्ये अधिक लोकांपर्यंत पोहोचण्यासाठी कोणती रणनीती, कंटेंट कल्पना आणि मोफत किंवा स्वस्त टूल्स वापरता येतील?"
   ],
-  "last_run_at": "2026-12-24 03:15:57",
+  "last_run_at": "2026-12-24 03:30:52",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Methyl, je prépare mon premier voyage de quatre jours à Montréal en février et je voudrais savoir comment m'habiller face au froid, quels quartiers explorer et comment me déplacer facilement entre l'aéroport et le centre-ville.",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी माझ्या लहानशा ऑनलाइन कपड्यांच्या ब्रँडसाठी सोशल मीडियावर रिल्स आणि शॉर्ट्स बनवण्याचं नियोजन करत आहे. कमी बजेटमध्ये अधिक लोकांपर्यंत पोहोचण्यासाठी कोणती रणनीती, कंटेंट कल्पना आणि मोफत किंवा स्वस्त टूल्स वापरता येतील?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 89,
+  "total_corpus_samples": 90,
   "total_clusters": 10,
-  "vocab_size": 3115,
+  "vocab_size": 3224,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 8,
     "identity_memory": 16,
     "image_vision_media": 5,
-    "general_dialogue": 13,
+    "general_dialogue": 14,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -53,11 +54,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 81,
+    "step": 82,
     "target_steps": 2000,
-    "progress_pct": 31.31,
-    "total_tokens_trained": 5129,
-    "vocab_size": 517,
+    "progress_pct": 29.91,
+    "total_tokens_trained": 5200,
+    "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -66,16 +67,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6213,
+    "current_loss": 1.8518,
     "best_loss": 0.7487,
-    "perplexity": 5.06,
+    "perplexity": 6.37,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 8,
       "identity_memory": 10,
       "image_vision_media": 5,
-      "general_dialogue": 13,
+      "general_dialogue": 14,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
@@ -84,19 +85,12 @@
     "languages_trained": {
       "hinglish": 42,
       "english": 21,
-      "hindi_devanagari": 10,
+      "hindi_devanagari": 11,
       "european_latin": 5,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 57,
-        "loss": 6.2021,
-        "cluster": "study_exam_qa",
-        "language": "hinglish",
-        "progress_pct": 2.15
-      },
       {
         "step": 58,
         "loss": 6.1802,
@@ -264,32 +258,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 31.31
+      },
+      {
+        "step": 82,
+        "loss": 1.8518,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.91
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 89,
+    "current_samples": 90,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 411,
+        "remaining_samples": 410,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2911,
+        "remaining_samples": 2910,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9911,
+        "remaining_samples": 9910,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
