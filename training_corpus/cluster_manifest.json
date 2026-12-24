@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 20:50:30",
-  "total_samples": 75,
+  "updated_at": "2026-12-24 20:59:39",
+  "total_samples": 76,
   "total_clusters": 10,
-  "vocab_size": 1885,
+  "vocab_size": 2009,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -83,11 +83,12 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 12,
+      "samples": 13,
       "languages": {
         "hinglish": 5,
         "hindi_devanagari": 6,
-        "english": 1
+        "english": 1,
+        "cjk_japanese": 1
       },
       "top_tokens": [
         "kiya",
@@ -96,15 +97,15 @@
         "के",
         "पायरी",
         "acha",
+        "cli",
         "ho",
         "hosted",
         "mena",
         "platfform",
-        "policy",
-        "tum"
+        "policy"
       ],
-      "avg_quality": 0.975,
-      "updated_at": "2026-12-24 20:44:11"
+      "avg_quality": 0.979,
+      "updated_at": "2026-12-24 20:59:39"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -323,6 +324,7 @@
     "e3e8767c305598947ce30927",
     "ad62895ca5afc57c0a6e247f",
     "fa60ad3e42322dd144b214c2",
-    "055a41233829bc76ad287b77"
+    "055a41233829bc76ad287b77",
+    "798a20f6ad1107e59175b5bf"
   ]
 }
