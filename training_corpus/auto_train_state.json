@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 29,
-  "samples_added": 77,
-  "ai_generated_questions": 13,
+  "cycles_completed": 31,
+  "samples_added": 78,
+  "ai_generated_questions": 15,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -23,17 +23,18 @@
     "பைத்தானில் (Python) தனிப்பட்ட செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க JSON சேமிப்புடன் கூடிய முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) கமாண்ட்-லைன் (CLI) செயலியை உருவாக்கத் தரவும்.",
     "Pythonでタグ付け・検索・JSON/Markdownエクスポートに対応したローカルメモ＆コードスニペット管理CLIアプリを作りたいです。複数ファイル構成で、そのまま実行できる完全で詳細なコードを見せてください。",
     "Methyl, mujhe Python (FastAPI) mein ek complete aur runnable task & expense tracker backend API bana ke do jisme SQLite database, CRUD endpoints, category filter, aur monthly summary report ho. Multi-file `FILE: path` format mein poora code likhna.",
-    "मेथिल, मुझे Python में एक पूर्ण, विस्तृत और चलाने योग्य (runnable) CLI कार्य और आदत ट्रैकर (Task & Habit Tracker) चाहिए जो SQLite डेटाबेस में डेटा सेव करे, दैनिक आदतों की स्ट्रीक (streak) गिने, और CSV रिपोर्ट एक्सपोर्ट कर सके। कृपया इसे `FILE: path` के साथ मल्टी-फ़ाइल कोड में दें।"
+    "मेथिल, मुझे Python में एक पूर्ण, विस्तृत और चलाने योग्य (runnable) CLI कार्य और आदत ट्रैकर (Task & Habit Tracker) चाहिए जो SQLite डेटाबेस में डेटा सेव करे, दैनिक आदतों की स्ट्रीक (streak) गिने, और CSV रिपोर्ट एक्सपोर्ट कर सके। कृपया इसे `FILE: path` के साथ मल्टी-फ़ाइल कोड में दें।",
+    "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas y recordatorios con fechas límite, prioridades y filtros por estado. Divídelo en múltiples archivos usando `FILE: ruta` y asegúrate de que incluya validaciones, manejo de errores y pruebas básicas."
   ],
-  "last_run_at": "2026-12-24 22:29:49",
+  "last_run_at": "2026-12-24 22:47:04",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे Python में एक पूर्ण, विस्तृत और चलाने योग्य (runnable) CLI कार्य और आदत ट्रैकर (Task & Habit Tracker) चाहिए जो SQLite डेटाबेस में डेटा सेव करे, दैनिक आदतों की स्ट्रीक (streak) गिने, और CSV रिपोर्ट एक्सपोर्ट कर सके। कृपया इसे `FILE: path` के साथ मल्टी-फ़ाइल कोड में दें।",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas y recordatorios con fechas límite, prioridades y filtros por estado. Divídelo en múltiples archivos usando `FILE: ruta` y asegúrate de que incluya validaciones, manejo de errores y pruebas básicas.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 84,
+  "total_corpus_samples": 85,
   "total_clusters": 10,
-  "vocab_size": 2380,
+  "vocab_size": 2420,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
@@ -43,17 +44,17 @@
     "general_dialogue": 7,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 2,
+    "detailed_code_gen": 3,
     "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 77,
+    "step": 78,
     "target_steps": 2000,
-    "progress_pct": 29.81,
-    "total_tokens_trained": 4845,
-    "vocab_size": 501,
+    "progress_pct": 31.46,
+    "total_tokens_trained": 4916,
+    "vocab_size": 505,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -62,9 +63,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8422,
+    "current_loss": 1.5807,
     "best_loss": 0.8047,
-    "perplexity": 6.31,
+    "perplexity": 4.86,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
@@ -74,25 +75,18 @@
       "general_dialogue": 7,
       "phone_automation": 8,
       "study_exam_qa": 2,
-      "detailed_code_gen": 1,
+      "detailed_code_gen": 2,
       "web_research_task": 2
     },
     "languages_trained": {
       "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 9,
-      "european_latin": 3,
+      "european_latin": 4,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -260,32 +254,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.81
+      },
+      {
+        "step": 78,
+        "loss": 1.5807,
+        "cluster": "detailed_code_gen",
+        "language": "european_latin",
+        "progress_pct": 31.46
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 85,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
+        "remaining_samples": 415,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
+        "remaining_samples": 2915,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
+        "remaining_samples": 9915,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
