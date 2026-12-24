@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 72,
-  "samples_added": 116,
-  "ai_generated_questions": 54,
+  "cycles_completed": 73,
+  "samples_added": 117,
+  "ai_generated_questions": 55,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -62,20 +62,21 @@
     "মেথিল, আমি একজন ফ্রিল্যান্স ওয়েব ডেভেলপার হিসেবে কাজ করছি। আমার ক্লায়েন্টদের প্রজেক্টের ডেডলাইন, ইনভয়েসের অবস্থা এবং কাজের অগ্রগতি ট্র্যাক করার জন্য আমি একটি সহজ কমান্ড-লাইন টুল বা ছোট Python স্ক্রিপ্ট বানাতে চাই। কীভাবে শুরু করতে পারি এবং কী কী ফিচার রাখা উচিত তা বিস্তারিত বুঝিয়ে বলো।",
     "मेथिल, मला Python वापरून एक सोपा आणि चालणारा दैनंदिन अभ्यास आणि रिव्हिजन ट्रॅकर तयार करून देशील का? ज्यामध्ये मी विषय, टॉपिक, लागलेला वेळ आणि पुढच्या रिव्हिजनची तारीख JSON फाइलमध्ये सेव्ह करू शकेन आणि पूर्ण झालेले टॉपिक पाहू शकेन.",
     "மெத்தில், நான் ஒரு சிறிய கடை நடத்துகிறேன். என் தினசரி வரவு-செலவு, வாடிக்கையாளர் கடன் பட்டியல், மற்றும் வாராந்திர சரக்கு இருப்பை நிர்வகிக்க Python மற்றும் SQLite பயன்படுத்தி ஒரு எளிய CLI செயலியை உருவாக்க முடியுமா? இதில் முந்தைய குறிப்புகளை நினைவில் வைத்துக்கொள்வது போலவும், விளக்கங்களை எளிய தமிழிலும் ஆங்கிலத்திலும் கலந்து தருவது போலவும் வழிகாட்டவும்.",
-    "メチル、個人で使える簡単な家計簿と支出分析用のPythonスクリプトを作成してください。JSONファイルにデータを保存して、カテゴリごとの合計を計算できるようにしたいです。"
+    "メチル、個人で使える簡単な家計簿と支出分析用のPythonスクリプトを作成してください。JSONファイルにデータを保存して、カテゴリごとの合計を計算できるようにしたいです。",
+    "Methyl, main ek startup ke liye Hindi aur English dono mein customer support messages aur product onboarding emails likh raha hoon. Kya aap mujhe ek structured approach bata sakte hain jisse tone natural aur consistent rahe, aur saath mein ek chhota Python script bhi de sakte hain jo placeholders replace karke draft ready kare?"
   ],
-  "last_run_at": "2026-12-24 07:51:24",
+  "last_run_at": "2026-12-24 07:58:37",
   "last_cluster": "multilingual_all",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、個人で使える簡単な家計簿と支出分析用のPythonスクリプトを作成してください。JSONファイルにデータを保存して、カテゴリごとの合計を計算できるようにしたいです。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, main ek startup ke liye Hindi aur English dono mein customer support messages aur product onboarding emails likh raha hoon. Kya aap mujhe ek structured approach bata sakte hain jisse tone natural aur consistent rahe, aur saath mein ek chhota Python script bhi de sakte hain jo placeholders replace karke draft ready kare?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 128,
+  "total_corpus_samples": 129,
   "total_clusters": 10,
-  "vocab_size": 5736,
+  "vocab_size": 5787,
   "cluster_counts": {
     "greeting_casual": 31,
-    "multilingual_all": 3,
+    "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 28,
     "image_vision_media": 5,
@@ -88,10 +89,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 116,
+    "step": 117,
     "target_steps": 2000,
-    "progress_pct": 30.36,
-    "total_tokens_trained": 7614,
+    "progress_pct": 29.86,
+    "total_tokens_trained": 7685,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -101,12 +102,12 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9581,
+    "current_loss": 2.0434,
     "best_loss": 0.7487,
-    "perplexity": 7.09,
+    "perplexity": 7.72,
     "clusters_trained": {
       "greeting_casual": 31,
-      "multilingual_all": 3,
+      "multilingual_all": 4,
       "coding_web_dev": 16,
       "identity_memory": 18,
       "image_vision_media": 5,
@@ -117,7 +118,7 @@
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 45,
+      "hinglish": 46,
       "english": 23,
       "hindi_devanagari": 23,
       "european_latin": 13,
@@ -125,13 +126,6 @@
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 92,
-        "loss": 1.5504,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 32.1
-      },
       {
         "step": 93,
         "loss": 1.8875,
@@ -299,32 +293,39 @@
         "cluster": "identity_memory",
         "language": "cjk_japanese",
         "progress_pct": 30.36
+      },
+      {
+        "step": 117,
+        "loss": 2.0434,
+        "cluster": "multilingual_all",
+        "language": "hinglish",
+        "progress_pct": 29.86
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 128,
+    "current_samples": 129,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 372,
+        "remaining_samples": 371,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2872,
-        "estimated_days_left": 16.0,
+        "remaining_samples": 2871,
+        "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9872,
+        "remaining_samples": 9871,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
