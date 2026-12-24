@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 74,
-  "samples_added": 118,
-  "ai_generated_questions": 56,
+  "cycles_completed": 75,
+  "samples_added": 119,
+  "ai_generated_questions": 57,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -64,17 +64,18 @@
     "மெத்தில், நான் ஒரு சிறிய கடை நடத்துகிறேன். என் தினசரி வரவு-செலவு, வாடிக்கையாளர் கடன் பட்டியல், மற்றும் வாராந்திர சரக்கு இருப்பை நிர்வகிக்க Python மற்றும் SQLite பயன்படுத்தி ஒரு எளிய CLI செயலியை உருவாக்க முடியுமா? இதில் முந்தைய குறிப்புகளை நினைவில் வைத்துக்கொள்வது போலவும், விளக்கங்களை எளிய தமிழிலும் ஆங்கிலத்திலும் கலந்து தருவது போலவும் வழிகாட்டவும்.",
     "メチル、個人で使える簡単な家計簿と支出分析用のPythonスクリプトを作成してください。JSONファイルにデータを保存して、カテゴリごとの合計を計算できるようにしたいです。",
     "Methyl, main ek startup ke liye Hindi aur English dono mein customer support messages aur product onboarding emails likh raha hoon. Kya aap mujhe ek structured approach bata sakte hain jisse tone natural aur consistent rahe, aur saath mein ek chhota Python script bhi de sakte hain jo placeholders replace karke draft ready kare?",
-    "मेथिल, मैं अगले तीन महीनों में होने वाली प्रतियोगी परीक्षा की तैयारी कर रहा हूँ और मुझे सिलेबस पूरा करने, रिवीजन करने और मॉक टेस्ट एनालिसिस के लिए एक व्यावहारिक टाइमटेबल चाहिए—क्या तुम मेरी मदद कर सकते हो?"
+    "मेथिल, मैं अगले तीन महीनों में होने वाली प्रतियोगी परीक्षा की तैयारी कर रहा हूँ और मुझे सिलेबस पूरा करने, रिवीजन करने और मॉक टेस्ट एनालिसिस के लिए एक व्यावहारिक टाइमटेबल चाहिए—क्या तुम मेरी मदद कर सकते हो?",
+    "I have a biology exam in three weeks covering cellular respiration and photosynthesis, and I keep mixing up the stages, locations, and net ATP or energy outputs. How can I structure my study sessions and build a clear comparison framework so I actually retain it?"
   ],
-  "last_run_at": "2026-12-24 08:07:20",
+  "last_run_at": "2026-12-24 08:16:30",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अगले तीन महीनों में होने वाली प्रतियोगी परीक्षा की तैयारी कर रहा हूँ और मुझे सिलेबस पूरा करने, रिवीजन करने और मॉक टेस्ट एनालिसिस के लिए एक व्यावहारिक टाइमटेबल चाहिए—क्या तुम मेरी मदद कर सकते हो?",
+  "last_language": "English",
+  "last_prompt": "I have a biology exam in three weeks covering cellular respiration and photosynthesis, and I keep mixing up the stages, locations, and net ATP or energy outputs. How can I structure my study sessions and build a clear comparison framework so I actually retain it?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 130,
+  "total_corpus_samples": 131,
   "total_clusters": 10,
-  "vocab_size": 5835,
+  "vocab_size": 5905,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
@@ -83,17 +84,17 @@
     "image_vision_media": 5,
     "general_dialogue": 28,
     "phone_automation": 8,
-    "study_exam_qa": 3,
+    "study_exam_qa": 4,
     "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 118,
+    "step": 119,
     "target_steps": 2000,
-    "progress_pct": 27.37,
-    "total_tokens_trained": 7756,
+    "progress_pct": 28.4,
+    "total_tokens_trained": 7827,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -103,9 +104,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4507,
+    "current_loss": 2.2903,
     "best_loss": 0.7487,
-    "perplexity": 11.6,
+    "perplexity": 9.88,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
@@ -114,26 +115,19 @@
       "image_vision_media": 5,
       "general_dialogue": 28,
       "phone_automation": 8,
-      "study_exam_qa": 3,
+      "study_exam_qa": 4,
       "detailed_code_gen": 2,
       "web_research_task": 3
     },
     "languages_trained": {
       "hinglish": 46,
-      "english": 23,
+      "english": 24,
       "hindi_devanagari": 24,
       "european_latin": 13,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 94,
-        "loss": 2.0524,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.06
-      },
       {
         "step": 95,
         "loss": 1.9,
@@ -301,32 +295,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 27.37
+      },
+      {
+        "step": 119,
+        "loss": 2.2903,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 28.4
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 130,
+    "current_samples": 131,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 370,
-        "estimated_days_left": 2.1,
+        "remaining_samples": 369,
+        "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2870,
+        "remaining_samples": 2869,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9870,
+        "remaining_samples": 9869,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
