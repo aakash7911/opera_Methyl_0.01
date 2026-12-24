@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 50,
-  "samples_added": 97,
-  "ai_generated_questions": 34,
+  "cycles_completed": 51,
+  "samples_added": 98,
+  "ai_generated_questions": 35,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -43,24 +43,25 @@
     "मेथिल, मेरी गेट (GATE) कंप्यूटर साइंस की परीक्षा में अब केवल ढाई महीने बचे हैं और ऑपरेटिंग सिस्टम में डेडलॉक, पेज रिप्लेसमेंट और सीपीयू शेड्यूलिंग के न्यूमेरिकल्स में मुझे काफी उलझन होती है। मैं कम समय में इन टॉपिक्स की पक्की तैयारी कैसे करूँ?",
     "Methyl, I have six weeks left before my university organic chemistry exam, and I keep mixing up SN1, SN2, E1, and E2 reactions on synthesis and prediction problems. How can I structure my revision so I actually get these right under exam pressure?",
     "Metil, tengo un mes y medio para mi examen de termodinámica en la ingeniería y me cuesta mucho distinguir entre entalpía, entropía y energía libre de Gibbs en problemas prácticos. ¿Cómo puedo estudiar y aplicar estos conceptos sin confundirme?",
-    "Methyl, il me reste cinq semaines avant mon examen de probabilités et statistiques en licence de mathématiques, et j'ai beaucoup de mal avec les variables aléatoires continues, la fonction de densité et le théorème central limite. Comment puis-je m'organiser efficacement pour maîtriser ces notions à temps ?"
+    "Methyl, il me reste cinq semaines avant mon examen de probabilités et statistiques en licence de mathématiques, et j'ai beaucoup de mal avec les variables aléatoires continues, la fonction de densité et le théorème central limite. Comment puis-je m'organiser efficacement pour maîtriser ces notions à temps ?",
+    "মিথাইল, আমার বিশ্ববিদ্যালয়ের অপারেটিং সিস্টেম (Operating System) পরীক্ষার আর মাত্র এক মাস বাকি। ডেডলক (Deadlock), পেজিং (Paging) এবং সিপিইউ শিডিউলিং (CPU Scheduling) অ্যালগরিদমগুলো নিয়ে আমি বেশ চাপে আছি। কম সময়ে কীভাবে এগুলো গুছিয়ে প্রস্তুতি নেব?"
   ],
-  "last_run_at": "2026-12-24 05:35:31",
+  "last_run_at": "2026-12-24 05:44:01",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, il me reste cinq semaines avant mon examen de probabilités et statistiques en licence de mathématiques, et j'ai beaucoup de mal avec les variables aléatoires continues, la fonction de densité et le théorème central limite. Comment puis-je m'organiser efficacement pour maîtriser ces notions à temps ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমার বিশ্ববিদ্যালয়ের অপারেটিং সিস্টেম (Operating System) পরীক্ষার আর মাত্র এক মাস বাকি। ডেডলক (Deadlock), পেজিং (Paging) এবং সিপিইউ শিডিউলিং (CPU Scheduling) অ্যালগরিদমগুলো নিয়ে আমি বেশ চাপে আছি। কম সময়ে কীভাবে এগুলো গুছিয়ে প্রস্তুতি নেব?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 105,
+  "total_corpus_samples": 106,
   "total_clusters": 10,
-  "vocab_size": 4519,
+  "vocab_size": 4616,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 21,
     "image_vision_media": 5,
-    "general_dialogue": 22,
+    "general_dialogue": 23,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -69,10 +70,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 97,
+    "step": 98,
     "target_steps": 2000,
-    "progress_pct": 29.19,
-    "total_tokens_trained": 6265,
+    "progress_pct": 27.75,
+    "total_tokens_trained": 6336,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -82,16 +83,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0463,
+    "current_loss": 2.2842,
     "best_loss": 0.7487,
-    "perplexity": 7.74,
+    "perplexity": 9.82,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 15,
       "image_vision_media": 5,
-      "general_dialogue": 22,
+      "general_dialogue": 23,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
@@ -100,19 +101,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 23,
-      "hindi_devanagari": 15,
+      "hindi_devanagari": 16,
       "european_latin": 9,
       "cjk_japanese": 3,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 73,
-        "loss": 1.3906,
-        "cluster": "image_vision_media",
-        "language": "hindi_devanagari",
-        "progress_pct": 32.48
-      },
       {
         "step": 74,
         "loss": 1.8001,
@@ -280,32 +274,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.19
+      },
+      {
+        "step": 98,
+        "loss": 2.2842,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.75
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 105,
+    "current_samples": 106,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 395,
+        "remaining_samples": 394,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2895,
+        "remaining_samples": 2894,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9895,
+        "remaining_samples": 9894,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
