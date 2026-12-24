@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 03:01:51",
-  "total_samples": 87,
+  "updated_at": "2026-12-24 03:08:51",
+  "total_samples": 88,
   "total_clusters": 10,
-  "vocab_size": 2927,
+  "vocab_size": 3028,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,29 +84,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 14,
+      "samples": 15,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 3,
         "bengali": 3,
-        "english": 1
+        "english": 1,
+        "european_latin": 1
       },
       "top_tokens": [
         "kiya",
         "आणि",
         "name",
         "aur",
+        "de",
+        "methyl",
         "mujhe",
         "अलग",
         "के",
         "acha",
         "ache",
-        "apne",
-        "bags",
-        "bakery"
+        "agotarme"
       ],
       "avg_quality": 0.978,
-      "updated_at": "2026-12-24 02:45:25"
+      "updated_at": "2026-12-24 03:08:51"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -341,6 +342,7 @@
     "84fb38d128e0a0b67d075e98",
     "bbe2ac562d8e2e7307141a38",
     "cbde0d2fe8062f436a9102db",
-    "939bc95bfd28ae0a32faf230"
+    "939bc95bfd28ae0a32faf230",
+    "e7e0bb9d087af75305298922"
   ]
 }
