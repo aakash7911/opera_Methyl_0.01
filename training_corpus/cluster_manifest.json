@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 06:36:58",
-  "total_samples": 112,
+  "updated_at": "2026-12-24 06:44:04",
+  "total_samples": 113,
   "total_clusters": 10,
-  "vocab_size": 5026,
+  "vocab_size": 5119,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -235,27 +235,27 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
-        "european_latin": 1,
+        "european_latin": 2,
         "english": 1
       },
       "top_tokens": [
         "de",
+        "en",
+        "methyl",
+        "afin",
         "antes",
         "artículo",
+        "bases",
         "before",
+        "besoin",
         "booking",
         "can",
-        "case",
-        "casual",
-        "chicago",
-        "chilly",
-        "confiable",
-        "cultural"
+        "case"
       ],
-      "avg_quality": 0.972,
-      "updated_at": "2026-12-24 03:01:51"
+      "avg_quality": 0.973,
+      "updated_at": "2026-12-24 06:44:04"
     }
   },
   "dedup_hashes": [
@@ -370,6 +370,7 @@
     "eca90c46ede50fe7ea217dfa",
     "13dd11b1359b0c07f201a75d",
     "76b80e1396b17a63f55bfc73",
-    "abf1286051829846c887be76"
+    "abf1286051829846c887be76",
+    "3315f2a749e4d89b843c1f57"
   ]
 }
