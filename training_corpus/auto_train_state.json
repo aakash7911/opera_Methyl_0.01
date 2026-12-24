@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 104,
-  "samples_added": 144,
-  "ai_generated_questions": 83,
+  "cycles_completed": 105,
+  "samples_added": 145,
+  "ai_generated_questions": 84,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -90,24 +90,25 @@
     "Methyl, main apne chhote se YouTube channel aur freelance video editing ka kaam ek saath manage kar raha hoon, toh client revision requests, script ideas, aur weekly upload schedule track karne ke liye ek simple workflow aur Python script bana sakte ho kya?",
     "मेथिल, मैं एक छोटा सा ऑनलाइन आयुर्वेदिक और हर्बल स्किनकेयर ब्रांड चला रहा हूँ। मुझे रोज़ाना के ऑर्डर ट्रैक करने, कच्चे माल के स्टॉक पर नज़र रखने, ग्राहकों को ऑर्डर स्टेटस अपडेट भेजने और सोशल मीडिया पोस्ट व प्रोडक्ट कैप्शन हिंदी व अंग्रेज़ी दोनों में तैयार करने के लिए एक आसान सिस्टम चाहिए। तुम इसमें मेरी कैसे मदद कर सकते हो?",
     "Methyl, I run a small cross-border home decor shop selling to customers in the US, India, and the UK, and I juggle WhatsApp messages in English, Hindi, and Hinglish while tracking shipping updates and automating repetitive order replies. How can I set up a smooth daily workflow without losing track of custom orders or timing?",
-    "Methyl, j'ai un examen de droit constitutionnel dans trois semaines et j'ai du mal à distinguer clairement le contrôle de constitutionnalité a priori et le contrôle de constitutionnalité a posteriori, surtout avec la question prioritaire de constitutionnalité en France. Peux-tu m'expliquer la différence avec un exemple concret et me proposer une méthode de révision efficace ?"
+    "Methyl, j'ai un examen de droit constitutionnel dans trois semaines et j'ai du mal à distinguer clairement le contrôle de constitutionnalité a priori et le contrôle de constitutionnalité a posteriori, surtout avec la question prioritaire de constitutionnalité en France. Peux-tu m'expliquer la différence avec un exemple concret et me proposer une méthode de révision efficace ?",
+    "মেথিল, আর মাত্র দু'সপ্তাহ পরেই আমার ফাইনাল পরীক্ষার সিস্টেম ডিজাইন ও অপারেটিং সিস্টেমস পেপার আছে। সিলেবাস অনেক বড়, বিশেষ করে ডেডলক, পেজিং, আর লোড ব্যালেন্সিং নিয়ে জট পাকিয়ে যাচ্ছে। কীভাবে দ্রুত ও গোছানোভাবে প্রস্তুতি নেব একটা প্র্যাকটিক্যাল স্টাডি প্ল্যান বানিয়ে দেবে?"
   ],
-  "last_run_at": "2026-12-24 12:09:54",
+  "last_run_at": "2026-12-24 12:17:15",
   "last_cluster": "study_exam_qa",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai un examen de droit constitutionnel dans trois semaines et j'ai du mal à distinguer clairement le contrôle de constitutionnalité a priori et le contrôle de constitutionnalité a posteriori, surtout avec la question prioritaire de constitutionnalité en France. Peux-tu m'expliquer la différence avec un exemple concret et me proposer une méthode de révision efficace ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আর মাত্র দু'সপ্তাহ পরেই আমার ফাইনাল পরীক্ষার সিস্টেম ডিজাইন ও অপারেটিং সিস্টেমস পেপার আছে। সিলেবাস অনেক বড়, বিশেষ করে ডেডলক, পেজিং, আর লোড ব্যালেন্সিং নিয়ে জট পাকিয়ে যাচ্ছে। কীভাবে দ্রুত ও গোছানোভাবে প্রস্তুতি নেব একটা প্র্যাকটিক্যাল স্টাডি প্ল্যান বানিয়ে দেবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 156,
+  "total_corpus_samples": 157,
   "total_clusters": 10,
-  "vocab_size": 6858,
+  "vocab_size": 6928,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 5,
     "coding_web_dev": 33,
     "identity_memory": 30,
     "image_vision_media": 5,
-    "general_dialogue": 31,
+    "general_dialogue": 32,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -116,10 +117,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 144,
+    "step": 145,
     "target_steps": 2000,
-    "progress_pct": 29.01,
-    "total_tokens_trained": 9602,
+    "progress_pct": 27.91,
+    "total_tokens_trained": 9673,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -129,16 +130,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3219,
+    "current_loss": 2.5049,
     "best_loss": 0.7487,
-    "perplexity": 10.2,
+    "perplexity": 12.24,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 5,
       "coding_web_dev": 33,
       "identity_memory": 20,
       "image_vision_media": 5,
-      "general_dialogue": 31,
+      "general_dialogue": 32,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -147,19 +148,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 26,
-      "hindi_devanagari": 32,
+      "hindi_devanagari": 33,
       "european_latin": 20,
       "cjk_japanese": 9,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 120,
-        "loss": 2.2628,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 28.6
-      },
       {
         "step": 121,
         "loss": 2.2843,
@@ -327,32 +321,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.01
+      },
+      {
+        "step": 145,
+        "loss": 2.5049,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.91
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 156,
+    "current_samples": 157,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 344,
+        "remaining_samples": 343,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2844,
+        "remaining_samples": 2843,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9844,
+        "remaining_samples": 9843,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
