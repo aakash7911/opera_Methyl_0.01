@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Creative Developer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="logo">Aarav.dev</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Frontend Engineer & UI Designer</p>
+        <h1>Building fast, thoughtful interfaces for the web.</h1>
+        <p class="hero-sub">
+          I craft clean web applications, design systems, and interactive experiences with a focus on performance and accessibility.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About Me</h2>
+        <p class="section-lead">
+          With 4+ years of experience building modern web products, I turn complex workflows into simple, reliable user interfaces.
+        </p>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Frontend</h3>
+            <p>Semantic HTML5, Modern CSS (Grid, Flexbox, Custom Properties), JavaScript (ES2024+), TypeScript, React.</p>
+          </div>
+          <div class="skill-card">
+            <h3>UI & Prototyping</h3>
+            <p>Responsive layouts, design tokens, accessible components, micro-interactions, and Figma-to-code handoff.</p>
+          </div>
+          <div class="skill-card">
+            <h3>Performance</h3>
+            <p>Core Web Vitals optimization, clean asset loading, modular architecture, and cross-browser polish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <h2>Selected Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-tag">Web App</div>
+            <h3>PulseBoard Analytics</h3>
+            <p>Real-time metrics dashboard with filterable views, keyboard shortcuts, and mobile-first responsive tables.</p>
+            <div class="project-meta">HTML · CSS · JavaScript</div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">Design System</div>
+            <h3>Kite UI Kit</h3>
+            <p>Lightweight component library featuring theme variables, focus management, and high-contrast palettes.</p>
+            <div class="project-meta">CSS Variables · ARIA · JS</div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-tag">Productivity</div>
+            <h3>FocusFlow Timer</h3>
+            <p>Minimalist session planner with local storage persistence, custom intervals, and clean progress feedback.</p>
+            <div class="project-meta">HTML5 · CSS Grid · LocalStorage</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <div>
+          <h2>Let's Work Together</h2>
+          <p class="section-lead">
+            Have a project idea, freelance role, or product team opening? Send a message below.
+          </p>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Rohan Verma" required />
+            <small class="error-msg" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="rohan@example.com" required />
+            <small class="error-msg" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Aarav Sharma. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
