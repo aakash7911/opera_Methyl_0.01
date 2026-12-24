@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 06:22:25",
-  "total_samples": 111,
+  "updated_at": "2026-12-24 06:36:58",
+  "total_samples": 112,
   "total_clusters": 10,
-  "vocab_size": 4962,
+  "vocab_size": 5026,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,13 +84,13 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 21,
+      "samples": 22,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 3,
         "bengali": 3,
         "english": 3,
-        "european_latin": 5
+        "european_latin": 6
       },
       "top_tokens": [
         "de",
@@ -98,16 +98,16 @@
         "comment",
         "kiya",
         "आणि",
+        "cómo",
         "name",
         "actually",
         "aur",
         "avant",
         "before",
-        "can",
-        "chemistry"
+        "can"
       ],
-      "avg_quality": 0.978,
-      "updated_at": "2026-12-24 05:35:31"
+      "avg_quality": 0.977,
+      "updated_at": "2026-12-24 06:36:58"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -369,6 +369,7 @@
     "11c646d87c58b1eb4c992a95",
     "eca90c46ede50fe7ea217dfa",
     "13dd11b1359b0c07f201a75d",
-    "76b80e1396b17a63f55bfc73"
+    "76b80e1396b17a63f55bfc73",
+    "abf1286051829846c887be76"
   ]
 }
