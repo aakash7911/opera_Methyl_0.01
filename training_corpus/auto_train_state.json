@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 76,
-  "samples_added": 120,
-  "ai_generated_questions": 58,
+  "cycles_completed": 77,
+  "samples_added": 121,
+  "ai_generated_questions": 59,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -66,21 +66,22 @@
     "Methyl, main ek startup ke liye Hindi aur English dono mein customer support messages aur product onboarding emails likh raha hoon. Kya aap mujhe ek structured approach bata sakte hain jisse tone natural aur consistent rahe, aur saath mein ek chhota Python script bhi de sakte hain jo placeholders replace karke draft ready kare?",
     "मेथिल, मैं अगले तीन महीनों में होने वाली प्रतियोगी परीक्षा की तैयारी कर रहा हूँ और मुझे सिलेबस पूरा करने, रिवीजन करने और मॉक टेस्ट एनालिसिस के लिए एक व्यावहारिक टाइमटेबल चाहिए—क्या तुम मेरी मदद कर सकते हो?",
     "I have a biology exam in three weeks covering cellular respiration and photosynthesis, and I keep mixing up the stages, locations, and net ATP or energy outputs. How can I structure my study sessions and build a clear comparison framework so I actually retain it?",
-    "Methyl, necesito investigar opciones de alojamiento y rutas en tren para un viaje de 5 días por el norte de España el próximo mes. ¿Cómo puedo organizar esta búsqueda en la web de forma rápida y fiable para comparar precios, tiempos de trayecto y cancelación gratuita?"
+    "Methyl, necesito investigar opciones de alojamiento y rutas en tren para un viaje de 5 días por el norte de España el próximo mes. ¿Cómo puedo organizar esta búsqueda en la web de forma rápida y fiable para comparar precios, tiempos de trayecto y cancelación gratuita?",
+    "Methyl, peux-tu me fournir un code Python complet, détaillé et exécutable structuré en plusieurs fichiers (`FILE: chemin`) pour gérer une liste de tâches prioritaires avec persistance SQLite et filtres en ligne de commande ?"
   ],
-  "last_run_at": "2026-12-24 08:23:41",
-  "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito investigar opciones de alojamiento y rutas en tren para un viaje de 5 días por el norte de España el próximo mes. ¿Cómo puedo organizar esta búsqueda en la web de forma rápida y fiable para comparar precios, tiempos de trayecto y cancelación gratuita?",
+  "last_run_at": "2026-12-24 08:32:51",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "French",
+  "last_prompt": "Methyl, peux-tu me fournir un code Python complet, détaillé et exécutable structuré en plusieurs fichiers (`FILE: chemin`) pour gérer une liste de tâches prioritaires avec persistance SQLite et filtres en ligne de commande ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 132,
+  "total_corpus_samples": 133,
   "total_clusters": 10,
-  "vocab_size": 5974,
+  "vocab_size": 5994,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
-    "coding_web_dev": 16,
+    "coding_web_dev": 17,
     "identity_memory": 28,
     "image_vision_media": 5,
     "general_dialogue": 28,
@@ -92,10 +93,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 120,
+    "step": 121,
     "target_steps": 2000,
-    "progress_pct": 28.6,
-    "total_tokens_trained": 7898,
+    "progress_pct": 28.5,
+    "total_tokens_trained": 7969,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -105,13 +106,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2628,
+    "current_loss": 2.2843,
     "best_loss": 0.7487,
-    "perplexity": 9.61,
+    "perplexity": 9.82,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
-      "coding_web_dev": 16,
+      "coding_web_dev": 17,
       "identity_memory": 18,
       "image_vision_media": 5,
       "general_dialogue": 28,
@@ -124,18 +125,11 @@
       "hinglish": 46,
       "english": 24,
       "hindi_devanagari": 24,
-      "european_latin": 14,
+      "european_latin": 15,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 96,
-        "loss": 2.0699,
-        "cluster": "general_dialogue",
-        "language": "european_latin",
-        "progress_pct": 29.01
-      },
       {
         "step": 97,
         "loss": 2.0463,
@@ -303,32 +297,39 @@
         "cluster": "web_research_task",
         "language": "european_latin",
         "progress_pct": 28.6
+      },
+      {
+        "step": 121,
+        "loss": 2.2843,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 28.5
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 132,
+    "current_samples": 133,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 368,
+        "remaining_samples": 367,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2868,
+        "remaining_samples": 2867,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9868,
+        "remaining_samples": 9867,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
