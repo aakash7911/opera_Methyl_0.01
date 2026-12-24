@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 26,
-  "samples_added": 74,
-  "ai_generated_questions": 10,
+  "cycles_completed": 27,
+  "samples_added": 75,
+  "ai_generated_questions": 11,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -20,22 +20,23 @@
     "Peux-tu me fournir un code complet, détaillé et exécutable en Python pour une application CLI de suivi des dépenses personnelles avec base de données SQLite, budgets mensuels par catégorie et export CSV ? Organise le projet en plusieurs fichiers avec des balises `FILE: chemin` suivies de blocs de code complets.",
     "আমি পাইথনে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) কমান্ড-লাইন হ্যাবিট এবং স্টাডি সেশন ট্র্যাকার অ্যাপ্লিকেশন তৈরি করতে চাই, যেখানে SQLite ডাটাবেস ব্যবহার করে হ্যাবিট যুক্ত করা, সেশন লগ করা, এবং সারসংক্ষেপ দেখা যাবে। অনুগ্রহ করে একাধিক ফাইলে (`FILE: path` এবং কোড ব্লকসহ) সম্পূর্ণ কোড দিন।",
     "मला पायथनमध्ये (Python) वैयक्तिक खर्च आणि मासिक बजेट ट्रॅक करणारे एक पूर्ण, तपशीलवार आणि चालवता येण्याजोगे (runnable) कमांड-लाइन ॲप (CLI) तयार करायचे आहे. यामध्ये खर्च जोडणे, श्रेणी (category) नुसार एकूण खर्च पाहणे, उर्वरित बजेट तपासणे आणि JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय हवी. कृपया मल्टी-फाइल (`FILE: path` स्वरूपात) संपूर्ण कोड द्या.",
-    "பைத்தானில் (Python) தனிப்பட்ட செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க JSON சேமிப்புடன் கூடிய முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) கமாண்ட்-லைன் (CLI) செயலியை உருவாக்கத் தரவும்."
+    "பைத்தானில் (Python) தனிப்பட்ட செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க JSON சேமிப்புடன் கூடிய முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) கமாண்ட்-லைன் (CLI) செயலியை உருவாக்கத் தரவும்.",
+    "Pythonでタグ付け・検索・JSON/Markdownエクスポートに対応したローカルメモ＆コードスニペット管理CLIアプリを作りたいです。複数ファイル構成で、そのまま実行できる完全で詳細なコードを見せてください。"
   ],
-  "last_run_at": "2026-12-24 22:07:19",
+  "last_run_at": "2026-12-24 22:14:32",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "பைத்தானில் (Python) தனிப்பட்ட செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க JSON சேமிப்புடன் கூடிய முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) கமாண்ட்-லைன் (CLI) செயலியை உருவாக்கத் தரவும்.",
+  "last_language": "Japanese",
+  "last_prompt": "Pythonでタグ付け・検索・JSON/Markdownエクスポートに対応したローカルメモ＆コードスニペット管理CLIアプリを作りたいです。複数ファイル構成で、そのまま実行できる完全で詳細なコードを見せてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 81,
+  "total_corpus_samples": 82,
   "total_clusters": 10,
-  "vocab_size": 2278,
+  "vocab_size": 2310,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 11,
-    "identity_memory": 13,
+    "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 7,
     "phone_automation": 8,
@@ -46,11 +47,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 74,
+    "step": 75,
     "target_steps": 2000,
-    "progress_pct": 31.11,
-    "total_tokens_trained": 4632,
-    "vocab_size": 489,
+    "progress_pct": 33.13,
+    "total_tokens_trained": 4703,
+    "vocab_size": 493,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -59,14 +60,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6168,
+    "current_loss": 1.2953,
     "best_loss": 0.8047,
-    "perplexity": 5.04,
+    "perplexity": 3.65,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 11,
-      "identity_memory": 7,
+      "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 7,
       "phone_automation": 8,
@@ -79,17 +80,10 @@
       "english": 20,
       "hindi_devanagari": 8,
       "european_latin": 3,
-      "cjk_japanese": 1,
+      "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 50,
-        "loss": 6.1866,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.02
-      },
       {
         "step": 51,
         "loss": 6.2139,
@@ -257,32 +251,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 31.11
+      },
+      {
+        "step": 75,
+        "loss": 1.2953,
+        "cluster": "identity_memory",
+        "language": "cjk_japanese",
+        "progress_pct": 33.13
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 81,
+    "current_samples": 82,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 419,
+        "remaining_samples": 418,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2919,
+        "remaining_samples": 2918,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9919,
+        "remaining_samples": 9918,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
