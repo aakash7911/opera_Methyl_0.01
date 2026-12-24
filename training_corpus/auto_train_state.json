@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 27,
-  "samples_added": 75,
-  "ai_generated_questions": 11,
+  "cycles_completed": 28,
+  "samples_added": 76,
+  "ai_generated_questions": 12,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -21,21 +21,22 @@
     "আমি পাইথনে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর উপযোগী (runnable) কমান্ড-লাইন হ্যাবিট এবং স্টাডি সেশন ট্র্যাকার অ্যাপ্লিকেশন তৈরি করতে চাই, যেখানে SQLite ডাটাবেস ব্যবহার করে হ্যাবিট যুক্ত করা, সেশন লগ করা, এবং সারসংক্ষেপ দেখা যাবে। অনুগ্রহ করে একাধিক ফাইলে (`FILE: path` এবং কোড ব্লকসহ) সম্পূর্ণ কোড দিন।",
     "मला पायथनमध्ये (Python) वैयक्तिक खर्च आणि मासिक बजेट ट्रॅक करणारे एक पूर्ण, तपशीलवार आणि चालवता येण्याजोगे (runnable) कमांड-लाइन ॲप (CLI) तयार करायचे आहे. यामध्ये खर्च जोडणे, श्रेणी (category) नुसार एकूण खर्च पाहणे, उर्वरित बजेट तपासणे आणि JSON फाइलमध्ये डेटा सेव्ह करण्याची सोय हवी. कृपया मल्टी-फाइल (`FILE: path` स्वरूपात) संपूर्ण कोड द्या.",
     "பைத்தானில் (Python) தனிப்பட்ட செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டை நிர்வகிக்க JSON சேமிப்புடன் கூடிய முழுமையான, இயக்கக்கூடிய பல-கோப்பு (multi-file) கமாண்ட்-லைன் (CLI) செயலியை உருவாக்கத் தரவும்.",
-    "Pythonでタグ付け・検索・JSON/Markdownエクスポートに対応したローカルメモ＆コードスニペット管理CLIアプリを作りたいです。複数ファイル構成で、そのまま実行できる完全で詳細なコードを見せてください。"
+    "Pythonでタグ付け・検索・JSON/Markdownエクスポートに対応したローカルメモ＆コードスニペット管理CLIアプリを作りたいです。複数ファイル構成で、そのまま実行できる完全で詳細なコードを見せてください。",
+    "Methyl, mujhe Python (FastAPI) mein ek complete aur runnable task & expense tracker backend API bana ke do jisme SQLite database, CRUD endpoints, category filter, aur monthly summary report ho. Multi-file `FILE: path` format mein poora code likhna."
   ],
-  "last_run_at": "2026-12-24 22:14:32",
+  "last_run_at": "2026-12-24 22:21:55",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "Pythonでタグ付け・検索・JSON/Markdownエクスポートに対応したローカルメモ＆コードスニペット管理CLIアプリを作りたいです。複数ファイル構成で、そのまま実行できる完全で詳細なコードを見せてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Python (FastAPI) mein ek complete aur runnable task & expense tracker backend API bana ke do jisme SQLite database, CRUD endpoints, category filter, aur monthly summary report ho. Multi-file `FILE: path` format mein poora code likhna.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 82,
+  "total_corpus_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 2310,
+  "vocab_size": 2341,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 11,
+    "coding_web_dev": 12,
     "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 7,
@@ -47,11 +48,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 75,
+    "step": 76,
     "target_steps": 2000,
-    "progress_pct": 33.13,
-    "total_tokens_trained": 4703,
-    "vocab_size": 493,
+    "progress_pct": 33.17,
+    "total_tokens_trained": 4774,
+    "vocab_size": 497,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -60,13 +61,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.2953,
+    "current_loss": 1.2949,
     "best_loss": 0.8047,
     "perplexity": 3.65,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 11,
+      "coding_web_dev": 12,
       "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -76,7 +77,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 41,
+      "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 8,
       "european_latin": 3,
@@ -84,13 +85,6 @@
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 51,
-        "loss": 6.2139,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 1.88
-      },
       {
         "step": 52,
         "loss": 6.186,
@@ -258,32 +252,39 @@
         "cluster": "identity_memory",
         "language": "cjk_japanese",
         "progress_pct": 33.13
+      },
+      {
+        "step": 76,
+        "loss": 1.2949,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 33.17
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 82,
+    "current_samples": 83,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 418,
+        "remaining_samples": 417,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2918,
+        "remaining_samples": 2917,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9918,
+        "remaining_samples": 9917,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
