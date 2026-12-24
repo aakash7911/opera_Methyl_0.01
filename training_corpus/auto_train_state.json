@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 48,
-  "samples_added": 95,
-  "ai_generated_questions": 32,
+  "cycles_completed": 49,
+  "samples_added": 96,
+  "ai_generated_questions": 33,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -41,24 +41,25 @@
     "メチル、大学の線形代数の期末試験まであと1か月半しかありません。行列の固有値・固有ベクトルと対角化の分野が苦手で、限られた時間で効率よく点数を伸ばす勉強法と、復習スケジュールの立て方を教えてください。",
     "Methyl, mera UPSC prelims ka exam ab sirf 3 mahine dur hai aur modern Indian history mein freedom movement ke timelines aur movements mix ho jaate hain. Kam time mein isko strong kaise karun?",
     "मेथिल, मेरी गेट (GATE) कंप्यूटर साइंस की परीक्षा में अब केवल ढाई महीने बचे हैं और ऑपरेटिंग सिस्टम में डेडलॉक, पेज रिप्लेसमेंट और सीपीयू शेड्यूलिंग के न्यूमेरिकल्स में मुझे काफी उलझन होती है। मैं कम समय में इन टॉपिक्स की पक्की तैयारी कैसे करूँ?",
-    "Methyl, I have six weeks left before my university organic chemistry exam, and I keep mixing up SN1, SN2, E1, and E2 reactions on synthesis and prediction problems. How can I structure my revision so I actually get these right under exam pressure?"
+    "Methyl, I have six weeks left before my university organic chemistry exam, and I keep mixing up SN1, SN2, E1, and E2 reactions on synthesis and prediction problems. How can I structure my revision so I actually get these right under exam pressure?",
+    "Metil, tengo un mes y medio para mi examen de termodinámica en la ingeniería y me cuesta mucho distinguir entre entalpía, entropía y energía libre de Gibbs en problemas prácticos. ¿Cómo puedo estudiar y aplicar estos conceptos sin confundirme?"
   ],
-  "last_run_at": "2026-12-24 05:19:12",
+  "last_run_at": "2026-12-24 05:28:11",
   "last_cluster": "study_exam_qa",
-  "last_language": "English",
-  "last_prompt": "Methyl, I have six weeks left before my university organic chemistry exam, and I keep mixing up SN1, SN2, E1, and E2 reactions on synthesis and prediction problems. How can I structure my revision so I actually get these right under exam pressure?",
+  "last_language": "Spanish",
+  "last_prompt": "Metil, tengo un mes y medio para mi examen de termodinámica en la ingeniería y me cuesta mucho distinguir entre entalpía, entropía y energía libre de Gibbs en problemas prácticos. ¿Cómo puedo estudiar y aplicar estos conceptos sin confundirme?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 103,
+  "total_corpus_samples": 104,
   "total_clusters": 10,
-  "vocab_size": 4388,
+  "vocab_size": 4462,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 20,
     "image_vision_media": 5,
-    "general_dialogue": 21,
+    "general_dialogue": 22,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -67,10 +68,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 95,
+    "step": 96,
     "target_steps": 2000,
-    "progress_pct": 30.03,
-    "total_tokens_trained": 6123,
+    "progress_pct": 29.01,
+    "total_tokens_trained": 6194,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -80,16 +81,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9,
+    "current_loss": 2.0699,
     "best_loss": 0.7487,
-    "perplexity": 6.69,
+    "perplexity": 7.92,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 14,
       "image_vision_media": 5,
-      "general_dialogue": 21,
+      "general_dialogue": 22,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
@@ -99,18 +100,11 @@
       "hinglish": 44,
       "english": 23,
       "hindi_devanagari": 15,
-      "european_latin": 7,
+      "european_latin": 8,
       "cjk_japanese": 3,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 71,
-        "loss": 1.2664,
-        "cluster": "general_dialogue",
-        "language": "european_latin",
-        "progress_pct": 33.18
-      },
       {
         "step": 72,
         "loss": 1.3338,
@@ -278,32 +272,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 30.03
+      },
+      {
+        "step": 96,
+        "loss": 2.0699,
+        "cluster": "general_dialogue",
+        "language": "european_latin",
+        "progress_pct": 29.01
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 103,
+    "current_samples": 104,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 397,
+        "remaining_samples": 396,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2897,
+        "remaining_samples": 2896,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9897,
+        "remaining_samples": 9896,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
