@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 24,
-  "samples_added": 73,
-  "ai_generated_questions": 10,
+  "cycles_completed": 25,
+  "samples_added": 74,
+  "ai_generated_questions": 11,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -19,22 +19,23 @@
     "मुझे एक नए स्मार्ट होम थर्मोस्टेट के लिए तीन लोकप्रिय मॉडलों के बीच मुख्य अंतर, कीमत की रेंज और स्मार्ट असिस्टेंट सपोर्ट की तुलना करके एक संक्षिप्त रिसर्च रिपोर्ट तैयार करके दो।",
     "¿Puedes ayudarme a investigar cuáles son las mejores herramientas gratuitas de código abierto para alojar y administrar una base de datos vectorial en un proyecto de inteligencia artificial, comparando sus ventajas y casos de uso ideales?",
     "Peux-tu m'aider à rechercher des options d'hébergement écologique et des itinéraires de train en Suisse pour un voyage d'une semaine au printemps, en comparant les pass de transport et les conseils pratiques pour éviter les foules ?",
-    "আমার ল্যাপটপে লোকাল LLM চালানোর জন্য জনপ্রিয় টুলগুলোর মধ্যে পার্থক্যগুলো কী কী? একটি তুলনামূলক গবেষণা করে বুঝিয়ে বলুন কোনটি কার জন্য ভালো।"
+    "আমার ল্যাপটপে লোকাল LLM চালানোর জন্য জনপ্রিয় টুলগুলোর মধ্যে পার্থক্যগুলো কী কী? একটি তুলনামূলক গবেষণা করে বুঝিয়ে বলুন কোনটি কার জন্য ভালো।",
+    "माझा लॅपटॉप खूप स्लो चालतो आहे आणि वारंवार हँग होतो; तो वेगवान करण्यासाठी कोणते मोफत सॉफ्टवेअर आणि सोपे उपाय सर्वोत्तम आहेत?"
   ],
-  "last_run_at": "2026-12-24 02:15:17",
+  "last_run_at": "2026-12-24 02:22:32",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "আমার ল্যাপটপে লোকাল LLM চালানোর জন্য জনপ্রিয় টুলগুলোর মধ্যে পার্থক্যগুলো কী কী? একটি তুলনামূলক গবেষণা করে বুঝিয়ে বলুন কোনটি কার জন্য ভালো।",
+  "last_language": "Marathi",
+  "last_prompt": "माझा लॅपटॉप खूप स्लो चालतो आहे आणि वारंवार हँग होतो; तो वेगवान करण्यासाठी कोणते मोफत सॉफ्टवेअर आणि सोपे उपाय सर्वोत्तम आहेत?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 81,
+  "total_corpus_samples": 82,
   "total_clusters": 10,
-  "vocab_size": 2366,
+  "vocab_size": 2474,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 7,
-    "identity_memory": 12,
+    "identity_memory": 13,
     "image_vision_media": 5,
     "general_dialogue": 11,
     "phone_automation": 8,
@@ -45,11 +46,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 73,
+    "step": 74,
     "target_steps": 2000,
-    "progress_pct": 32.48,
-    "total_tokens_trained": 4561,
-    "vocab_size": 485,
+    "progress_pct": 29.97,
+    "total_tokens_trained": 4632,
+    "vocab_size": 489,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -58,14 +59,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.3906,
+    "current_loss": 1.8001,
     "best_loss": 0.7487,
-    "perplexity": 4.02,
+    "perplexity": 6.05,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 7,
-      "identity_memory": 6,
+      "identity_memory": 7,
       "image_vision_media": 5,
       "general_dialogue": 11,
       "phone_automation": 8,
@@ -76,18 +77,11 @@
     "languages_trained": {
       "hinglish": 41,
       "english": 20,
-      "hindi_devanagari": 8,
+      "hindi_devanagari": 9,
       "european_latin": 3,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 49,
-        "loss": 6.2191,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 1.79
-      },
       {
         "step": 50,
         "loss": 6.1866,
@@ -255,32 +249,39 @@
         "cluster": "image_vision_media",
         "language": "hindi_devanagari",
         "progress_pct": 32.48
+      },
+      {
+        "step": 74,
+        "loss": 1.8001,
+        "cluster": "identity_memory",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.97
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 81,
+    "current_samples": 82,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 419,
+        "remaining_samples": 418,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2919,
+        "remaining_samples": 2918,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9919,
+        "remaining_samples": 9918,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
