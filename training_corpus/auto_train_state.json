@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 22,
-  "samples_added": 76,
-  "ai_generated_questions": 12,
+  "cycles_completed": 23,
+  "samples_added": 77,
+  "ai_generated_questions": 13,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -22,21 +22,22 @@
     "京都から東京へ新幹線で行く場合、スマートEXと通常の窓口・券売機でのきっぷ購入はどう違いますか？料金や予約の手間を比較して教えてください。",
     "मुझे भारत में सौर ऊर्जा (Solar Rooftop) लगवाने के लिए सरकारी सब्सिडी, अनुमानित लागत और आवेदन प्रक्रिया के बारे में पूरी जानकारी चाहिए। अपने घर की छत पर सोलर पैनल लगाने से पहले मुझे किन बातों की जाँच करनी चाहिए?",
     "Can you compare static site generators like Hugo, Astro, and Next.js for a technical blog, and explain when each makes the most sense?",
-    "¿Cómo puedo investigar de forma efectiva las tendencias reales de búsqueda y demanda de un nicho antes de lanzar una tienda online?"
+    "¿Cómo puedo investigar de forma efectiva las tendencias reales de búsqueda y demanda de un nicho antes de lanzar una tienda online?",
+    "Peux-tu me fournir un code complet, détaillé et exécutable en Python pour un gestionnaire de budget personnel en ligne de commande (CLI) organisé en plusieurs fichiers (`FILE: chemin`), permettant d'ajouter des dépenses ou revenus, d'afficher le solde et un résumé par catégorie, et de sauvegarder les données dans un fichier JSON ?"
   ],
-  "last_run_at": "2026-12-24 15:50:14",
-  "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "¿Cómo puedo investigar de forma efectiva las tendencias reales de búsqueda y demanda de un nicho antes de lanzar una tienda online?",
+  "last_run_at": "2026-12-24 15:58:04",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "French",
+  "last_prompt": "Peux-tu me fournir un code complet, détaillé et exécutable en Python pour un gestionnaire de budget personnel en ligne de commande (CLI) organisé en plusieurs fichiers (`FILE: chemin`), permettant d'ajouter des dépenses ou revenus, d'afficher le solde et un résumé par catégorie, et de sauvegarder les données dans un fichier JSON ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 82,
+  "total_corpus_samples": 83,
   "total_clusters": 10,
-  "vocab_size": 2517,
+  "vocab_size": 2576,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 10,
+    "coding_web_dev": 11,
     "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 9,
@@ -48,11 +49,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 76,
+    "step": 77,
     "target_steps": 2000,
-    "progress_pct": 32.09,
-    "total_tokens_trained": 4774,
-    "vocab_size": 497,
+    "progress_pct": 30.63,
+    "total_tokens_trained": 4845,
+    "vocab_size": 501,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -61,13 +62,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.468,
+    "current_loss": 1.7087,
     "best_loss": 0.7704,
-    "perplexity": 4.34,
+    "perplexity": 5.52,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 10,
+      "coding_web_dev": 11,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 9,
@@ -80,19 +81,12 @@
       "hinglish": 41,
       "english": 22,
       "hindi_devanagari": 7,
-      "european_latin": 3,
+      "european_latin": 4,
       "bengali": 1,
       "indic_regional": 1,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 52,
-        "loss": 6.186,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.09
-      },
       {
         "step": 53,
         "loss": 6.1889,
@@ -260,32 +254,39 @@
         "cluster": "web_research_task",
         "language": "european_latin",
         "progress_pct": 32.09
+      },
+      {
+        "step": 77,
+        "loss": 1.7087,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 30.63
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 82,
+    "current_samples": 83,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 418,
+        "remaining_samples": 417,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2918,
+        "remaining_samples": 2917,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9918,
+        "remaining_samples": 9917,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
