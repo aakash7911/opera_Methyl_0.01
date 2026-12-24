@@ -1,0 +1,23 @@
+{
+  "chat_id": "a694d693bc",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-24 14:29:22",
+  "updated_at": "2026-12-24 14:30:42",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09b0 \u09ae\u09be\u09a4\u09cd\u09b0 \u09a6\u09c1'\u09b8\u09aa\u09cd\u09a4\u09be\u09b9 \u09aa\u09b0\u09c7\u0987 \u0986\u09ae\u09be\u09b0 \u09ab\u09be\u0987\u09a8\u09be\u09b2 \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be\u09b0 \u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae ; \u092e\u0947\u0925\u093f\u0932, \u092e\u093e\u091d\u0940 \u090f\u092e\u092a\u0940\u090f\u0938\u0938\u0940 (MPSC) \u0930\u093e\u091c\u094d\u092f\u0938\u0947\u0935\u093e \u092a\u0942\u0930\u094d\u0935\u092a\u0930\u0940\u0915\u094d\u0937\u093e \u091c\u0935\u0933 \u0906\u0932\u0940 \u0906; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0ba8\u0bbe\u0ba9\u0bcd \u0baa\u0bcb\u0b9f\u0bcd\u0b9f\u0bbf\u0ba4\u0bcd \u0ba4\u0bc7\u0bb0\u0bcd\u0bb5\u0bc1\u0b95\u0bb3\u0bc1\u0b95\u0bcd\u0b95\u0bc1\u0baa\u0bcd \u0baa\u0b9f\u0bbf\u0ba4\u0bcd\u0ba4\u0bc1\u0b95\u0bcd \u0b95\u0bca\u0ba3\u0bcd\u0b9f\u0bbf\u0bb0\u0bc1\u0b95\u0bcd; \u30e1\u30c1\u30eb\u3001\u6765\u6708\u306e\u5927\u5b66\u5165\u8a66\u306e\u73fe\u4ee3\u6587\u306b\u5411\u3051\u3066\u3001\u8a55\u8ad6\u306e\u300c\u5bfe\u6bd4\u69cb\u9020\u300d\u3092\u7d20\u65e9\u304f\u898b\u629c\u304f\u30b3\u30c4\u3068\u3001\u8a18\u8ff0\u554f\u984c\u3067\u6e1b\u70b9\u3055\u308c\u306b\u304f\u3044\u307e\u3068\u3081\u65b9\u3092\u6559\u3048\u3066; Methyl, agle mahine mera GATE Computer Science ka exam hai a; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 \u0905\u092a\u0928\u0947 \u091b\u094b\u091f\u0947 \u0908-\u0915\u0949\u092e\u0930\u094d\u0938 \u092c\u093f\u091c\u093c\u0928\u0947\u0938 \u0915\u0947 \u0932\u093f\u090f \u092a\u0930\u094d\u092f\u093e\u0935\u0930\u0923 \u0915\u0947 \u0905\u0928]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-24 14:30:42",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo verificar si una fuente en l\u00ednea es confiable antes de citarla en un informe de investigaci\u00f3n? || ANSWER: Para comprobar si una fuente en l\u00ednea es confiable antes de citarla, revisa primero qui\u00e9n la publica y cu\u00e1l es su prop\u00f3sito. Busca informaci\u00f3n sobre el autor o la organizaci\u00f3n, como sus credenciales, afiliaci\u00f3n institucional o historial en el tema, y f\u00edjate si el sitio tiene fines informativos, acad\u00e9micos, comerciales o de opini\u00f3n. Tambi\u00e9n conviene revisar la fecha de publicaci\u00f3n o actualizaci\u00f3n, ya que en temas t\u00e9cnicos, cient\u00edficos o legales la informaci\u00f3n antigua puede haber quedado obsoleta.\n\nA continuaci\u00f3n, contrasta los datos principales con otras fuentes independientes que cubran el mismo tema. Si un sitio presenta afirmaciones llamativas sin respaldarlas con estudios, datos verificables, documentos oficiales o citas claras, tr\u00e1talo con cautela. Asimismo, revisa si el art\u00edculo mezcla hechos con comentarios editoriales o si muestra un sesgo marcado en el lenguaje.\n\nPor \u00faltimo, abre los enlaces o referencias que citan dentro del propio texto para comprobar que digan lo mismo que resume el art\u00edculo y que no est\u00e9n sacados de contexto. Si el informe es para un trabajo acad\u00e9mico o profesional, prioriza repositorios institucionales, publicaciones revisadas por pares, organismos oficiales y medios con est\u00e1ndares editoriales claros, y guarda los enlaces exactos junto con la fecha de consulta para facilitar la verificaci\u00f3n posterior.",
+      "timestamp": "2026-12-24 14:30:42",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
