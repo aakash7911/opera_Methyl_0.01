@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 07:00:36",
-  "total_samples": 119,
+  "updated_at": "2026-12-24 07:03:35",
+  "total_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 578,
+  "vocab_size": 5303,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,30 +84,31 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 25,
+      "samples": 26,
       "languages": {
         "hinglish": 8,
         "hindi_devanagari": 5,
         "bengali": 3,
         "english": 3,
-        "european_latin": 6
+        "european_latin": 6,
+        "cjk_japanese": 1
       },
       "top_tokens": [
-        "question",
-        "ai",
-        "akash",
-        "by",
-        "code",
-        "founded",
+        "de",
         "methyl",
-        "raj",
-        "you",
-        "thorough",
-        "user",
-        "answer"
+        "comment",
+        "kiya",
+        "आणि",
+        "cómo",
+        "name",
+        "actually",
+        "aur",
+        "avant",
+        "before",
+        "can"
       ],
-      "avg_quality": 0.997,
-      "updated_at": "2026-12-24 07:00:36"
+      "avg_quality": 0.978,
+      "updated_at": "2026-12-24 07:03:35"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -377,6 +378,7 @@
     "eb1baf5a37cf004f474b00a2",
     "f958733e137f4ba5b5ca45c8",
     "39ce0512a4600de24a488121",
-    "6f4b298d8726e8f308147f3f"
+    "6f4b298d8726e8f308147f3f",
+    "67a5f86caa77aa9575a4333f"
   ]
 }
