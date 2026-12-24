@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 31,
-  "samples_added": 78,
-  "ai_generated_questions": 15,
+  "cycles_completed": 32,
+  "samples_added": 79,
+  "ai_generated_questions": 16,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -24,21 +24,22 @@
     "Pythonでタグ付け・検索・JSON/Markdownエクスポートに対応したローカルメモ＆コードスニペット管理CLIアプリを作りたいです。複数ファイル構成で、そのまま実行できる完全で詳細なコードを見せてください。",
     "Methyl, mujhe Python (FastAPI) mein ek complete aur runnable task & expense tracker backend API bana ke do jisme SQLite database, CRUD endpoints, category filter, aur monthly summary report ho. Multi-file `FILE: path` format mein poora code likhna.",
     "मेथिल, मुझे Python में एक पूर्ण, विस्तृत और चलाने योग्य (runnable) CLI कार्य और आदत ट्रैकर (Task & Habit Tracker) चाहिए जो SQLite डेटाबेस में डेटा सेव करे, दैनिक आदतों की स्ट्रीक (streak) गिने, और CSV रिपोर्ट एक्सपोर्ट कर सके। कृपया इसे `FILE: path` के साथ मल्टी-फ़ाइल कोड में दें।",
-    "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas y recordatorios con fechas límite, prioridades y filtros por estado. Divídelo en múltiples archivos usando `FILE: ruta` y asegúrate de que incluya validaciones, manejo de errores y pruebas básicas."
+    "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas y recordatorios con fechas límite, prioridades y filtros por estado. Divídelo en múltiples archivos usando `FILE: ruta` y asegúrate de que incluya validaciones, manejo de errores y pruebas básicas.",
+    "Methyl, j'ai besoin d'un script Python propre et prêt à l'emploi pour automatiser le nettoyage et l'organisation d'un dossier de téléchargements (tri par extension, renommage avec horodatage et journalisation). Peux-tu me montrer comment faire et m'expliquer les points clés ?"
   ],
-  "last_run_at": "2026-12-24 22:47:04",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito un proyecto completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas y recordatorios con fechas límite, prioridades y filtros por estado. Divídelo en múltiples archivos usando `FILE: ruta` y asegúrate de que incluya validaciones, manejo de errores y pruebas básicas.",
+  "last_run_at": "2026-12-24 22:55:54",
+  "last_cluster": "multilingual_all",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai besoin d'un script Python propre et prêt à l'emploi pour automatiser le nettoyage et l'organisation d'un dossier de téléchargements (tri par extension, renommage avec horodatage et journalisation). Peux-tu me montrer comment faire et m'expliquer les points clés ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 85,
+  "total_corpus_samples": 86,
   "total_clusters": 10,
-  "vocab_size": 2420,
+  "vocab_size": 2511,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 13,
+    "coding_web_dev": 14,
     "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 7,
@@ -50,11 +51,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 78,
+    "step": 79,
     "target_steps": 2000,
-    "progress_pct": 31.46,
-    "total_tokens_trained": 4916,
-    "vocab_size": 505,
+    "progress_pct": 30.57,
+    "total_tokens_trained": 4987,
+    "vocab_size": 509,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -63,13 +64,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.5807,
+    "current_loss": 1.7294,
     "best_loss": 0.8047,
-    "perplexity": 4.86,
+    "perplexity": 5.64,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 13,
+      "coding_web_dev": 14,
       "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 7,
@@ -82,18 +83,11 @@
       "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 9,
-      "european_latin": 4,
+      "european_latin": 5,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 54,
-        "loss": 6.1845,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.16
-      },
       {
         "step": 55,
         "loss": 6.2329,
@@ -261,32 +255,39 @@
         "cluster": "detailed_code_gen",
         "language": "european_latin",
         "progress_pct": 31.46
+      },
+      {
+        "step": 79,
+        "loss": 1.7294,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 30.57
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 85,
+    "current_samples": 86,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 415,
+        "remaining_samples": 414,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2915,
+        "remaining_samples": 2914,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9915,
+        "remaining_samples": 9914,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
