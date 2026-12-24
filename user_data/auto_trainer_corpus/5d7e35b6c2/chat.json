@@ -1,0 +1,23 @@
+{
+  "chat_id": "5d7e35b6c2",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-24 00:54:50",
+  "updated_at": "2026-12-24 00:58:19",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Tamil for domain 'image_vision_media'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u0986\u09ae\u09be\u0995\u09c7 Python \u098f\u09ac\u0982 JSON \u09b8\u09cd\u099f\u09cb\u09b0\u09c7\u099c \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c7 \u098f\u0995\u099f\u09bf \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3, \u09ac\u09bf\u09b8; Bhai mujhe FastAPI aur SQLite ka use karke ek complete, deta; \u00bfC\u00f3mo puedo optimizar im\u00e1genes para la web y el m\u00f3vil sin pe; Comment puis-je pr\u00e9parer et redimensionner automatiquement d; \u0986\u09ae\u09be\u09b0 \u09ab\u09cb\u09a8 \u09a5\u09c7\u0995\u09c7 \u09a4\u09cb\u09b2\u09be \u09b6\u09a4 \u09b6\u09a4 \u099b\u09ac\u09bf\u09b0 \u09a1\u09c1\u09aa\u09cd\u09b2\u09bf\u0995\u09c7\u099f \u09ac\u09be \u09aa\u09cd\u09b0\u09be\u09df \u098f\u0995\u0987 \u09b0\u0995\u09ae \u099b\u09ac\u09bf; \u092e\u093e\u091d\u094d\u092f\u093e \u0909\u0924\u094d\u092a\u093e\u0926\u0928\u093e\u0902\u091a\u094d\u092f\u093e (\u092a\u094d\u0930\u0949\u0921\u0915\u094d\u091f\u094d\u0938\u091a\u094d\u092f\u093e) \u092b\u094b\u091f\u094b\u0902\u091a\u0940 \u092a\u093e\u0930\u094d\u0936\u094d\u0935\u092d\u0942\u092e\u0940 (\u092c]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-24 00:58:19",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question bhai mujhe apne travel photos ka size kam karna hai aur unhe ek fixed width",
+      "timestamp": "2026-12-24 00:58:19",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
