@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 39,
-  "samples_added": 86,
-  "ai_generated_questions": 23,
+  "cycles_completed": 40,
+  "samples_added": 87,
+  "ai_generated_questions": 24,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -32,22 +32,23 @@
     "மெத்தில், நான் என் சிறிய வீட்டு சமையலறையிலிருந்து இனிப்புகள் மற்றும் பலகாரங்கள் விற்கும் பிசினஸைத் தொடங்கப் போகிறேன். ஆரம்பக் கட்டத்தில் வாடிக்கையாளர்களை ஈர்க்கவும், ஆர்டர்களை ஒழுங்காக நிர்வகிக்கவும் எனக்கு ஒரு எளிய திட்டம் சொல்ல முடியுமா?",
     "Methyl, main apne chhote se tech blog ke liye English aur Hindi dono mein articles publish karta hoon, par har post ko manually translate aur format karne mein bahut time lagta hai. Kya hum ek aisa simple Python script ya automation workflow bana sakte hain jo Markdown posts ko clean tarike se Hindi-English bilingual version mein convert kare aur SEO metadata bhi ready rakhe?",
     "मेथिल, अगले तीन महीनों में मेरी बोर्ड परीक्षा है और भौतिकी (Physics) के न्यूमेरिकल्स हल करते समय मैं फॉर्मूला तो याद रख लेता हूँ, पर सही वैल्यू डालना और यूनिट कन्वर्ज़न गलत हो जाता है। इसे सुधारने के लिए एक व्यावहारिक तरीका बताओ।",
-    "Methyl, I have six weeks left before my university calculus and organic chemistry exams, and I keep getting stuck on multi-step synthesis problems and integration by parts. How can I structure my daily study block so I actually retain the methods instead of just recognizing solutions in the textbook?"
+    "Methyl, I have six weeks left before my university calculus and organic chemistry exams, and I keep getting stuck on multi-step synthesis problems and integration by parts. How can I structure my daily study block so I actually retain the methods instead of just recognizing solutions in the textbook?",
+    "Methyl, me quedan cinco semanas para el examen de anatomía humana y necesito organizar un método de estudio efectivo sin saturarme de memoria pura. ¿Cómo puedo estructurar mi repaso?"
   ],
-  "last_run_at": "2026-12-24 04:08:13",
+  "last_run_at": "2026-12-24 04:15:23",
   "last_cluster": "study_exam_qa",
-  "last_language": "English",
-  "last_prompt": "Methyl, I have six weeks left before my university calculus and organic chemistry exams, and I keep getting stuck on multi-step synthesis problems and integration by parts. How can I structure my daily study block so I actually retain the methods instead of just recognizing solutions in the textbook?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, me quedan cinco semanas para el examen de anatomía humana y necesito organizar un método de estudio efectivo sin saturarme de memoria pura. ¿Cómo puedo estructurar mi repaso?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 94,
+  "total_corpus_samples": 95,
   "total_clusters": 10,
-  "vocab_size": 3571,
+  "vocab_size": 3652,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
-    "identity_memory": 17,
+    "identity_memory": 18,
     "image_vision_media": 5,
     "general_dialogue": 16,
     "phone_automation": 8,
@@ -58,10 +59,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 86,
+    "step": 87,
     "target_steps": 2000,
-    "progress_pct": 29.83,
-    "total_tokens_trained": 5484,
+    "progress_pct": 29.24,
+    "total_tokens_trained": 5555,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -71,14 +72,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.886,
+    "current_loss": 1.9861,
     "best_loss": 0.7487,
-    "perplexity": 6.59,
+    "perplexity": 7.29,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 8,
-      "identity_memory": 11,
+      "identity_memory": 12,
       "image_vision_media": 5,
       "general_dialogue": 16,
       "phone_automation": 8,
@@ -90,18 +91,11 @@
       "hinglish": 43,
       "english": 22,
       "hindi_devanagari": 12,
-      "european_latin": 5,
+      "european_latin": 6,
       "cjk_japanese": 2,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 62,
-        "loss": 6.2414,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.07
-      },
       {
         "step": 63,
         "loss": 6.2207,
@@ -269,32 +263,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 29.83
+      },
+      {
+        "step": 87,
+        "loss": 1.9861,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.24
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 94,
+    "current_samples": 95,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 406,
-        "estimated_days_left": 2.3,
+        "remaining_samples": 405,
+        "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2906,
+        "remaining_samples": 2905,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9906,
+        "remaining_samples": 9905,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
