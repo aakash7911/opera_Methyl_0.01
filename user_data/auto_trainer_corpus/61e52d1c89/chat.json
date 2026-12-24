@@ -1,0 +1,27 @@
+{
+  "chat_id": "61e52d1c89",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-24 14:33:43",
+  "updated_at": "2026-12-24 14:36:25",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-24 14:36:25",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ka tareeka is baat par depend karta hai ki wo site static hai ya dynamic (JavaScript se load hoti hai), aur uska data publicly accessible hai ya login/API ke peeche hai.\n\nAam taur par main in steps ka istemal karta hoon:\n\n- Official API ya RSS/Atom feed check karna (sabse clean aur reliable tareeka).\n\n- Web page ka HTML fetch karke zaroori text, headlines, ya tables nikalna.\n\n- Agar page JavaScript se render hota hai, to headless browser ka istemal karke final loaded content lena.\n\n- Data ko clean karna, timestamps/dates verify karna, aur duplicate ya outdated lines hatana.\n\n- Website ke terms, rate limits, aur `robots.txt` ka dhyan rakhna taaki requests safe aur smooth rahein.\n\nYahan ek simple Python example hai jo kisi public webpage se latest headings nikalta hai:\n\n`FILE: fetch_latest.py`\n\n```python\nfrom urllib.parse import urljoin\nimport requests\nfrom bs4 import BeautifulSoup\n\ndef get_latest_headlines(url: str, limit: int = 10) -> list[dict[str, str]]:\n  headers = {\"User-Agent\": \"Mozilla/5.0 (compatible; InfoFetcher/1.0)\"}\n  response = requests.get(url, headers=headers, timeout=15)\n  response.raise_for_status()\n\n  soup = BeautifulSoup(response.text, \"html.parser\")\n  results = []\n\n  for tag in soup.find_all([\"h1\", \"h2\", \"h3\"]):\n    text = \" \".join(tag.get_text().split())\n    link = tag.find(\"a\", href=True)\n    href = urljoin(url, link[\"href\"]) if link else url\n    if text and {\"title\": text, \"url\": href} not in results:\n      results.append({\"title\": text, \"url\": href})\n    if len(results) >= limit:\n      break\n\n  return results\n\nif __name__ == \"__main__\":\n  sample_url = \"https://example.com\"\n  items = get_latest_headlines(sample_url, limit=5)\n  for item in items:\n    print(f\"- {item['title']} ({item['url']})\")\n```\nAgar aap kisi specific website ka naam ya link bataoge, to uske structure ke hisab se exact selector ya tareeka share kiya ja sakta hai.",
+      "timestamp": "2026-12-24 14:36:25",
+      "files": [
+        "main.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "main.py": "main.py: def get_latest_headlines(url, limit)"
+  },
+  "attachments": []
+}
