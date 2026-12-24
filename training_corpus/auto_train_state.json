@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 73,
-  "samples_added": 117,
-  "ai_generated_questions": 55,
+  "cycles_completed": 74,
+  "samples_added": 118,
+  "ai_generated_questions": 56,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -63,24 +63,25 @@
     "मेथिल, मला Python वापरून एक सोपा आणि चालणारा दैनंदिन अभ्यास आणि रिव्हिजन ट्रॅकर तयार करून देशील का? ज्यामध्ये मी विषय, टॉपिक, लागलेला वेळ आणि पुढच्या रिव्हिजनची तारीख JSON फाइलमध्ये सेव्ह करू शकेन आणि पूर्ण झालेले टॉपिक पाहू शकेन.",
     "மெத்தில், நான் ஒரு சிறிய கடை நடத்துகிறேன். என் தினசரி வரவு-செலவு, வாடிக்கையாளர் கடன் பட்டியல், மற்றும் வாராந்திர சரக்கு இருப்பை நிர்வகிக்க Python மற்றும் SQLite பயன்படுத்தி ஒரு எளிய CLI செயலியை உருவாக்க முடியுமா? இதில் முந்தைய குறிப்புகளை நினைவில் வைத்துக்கொள்வது போலவும், விளக்கங்களை எளிய தமிழிலும் ஆங்கிலத்திலும் கலந்து தருவது போலவும் வழிகாட்டவும்.",
     "メチル、個人で使える簡単な家計簿と支出分析用のPythonスクリプトを作成してください。JSONファイルにデータを保存して、カテゴリごとの合計を計算できるようにしたいです。",
-    "Methyl, main ek startup ke liye Hindi aur English dono mein customer support messages aur product onboarding emails likh raha hoon. Kya aap mujhe ek structured approach bata sakte hain jisse tone natural aur consistent rahe, aur saath mein ek chhota Python script bhi de sakte hain jo placeholders replace karke draft ready kare?"
+    "Methyl, main ek startup ke liye Hindi aur English dono mein customer support messages aur product onboarding emails likh raha hoon. Kya aap mujhe ek structured approach bata sakte hain jisse tone natural aur consistent rahe, aur saath mein ek chhota Python script bhi de sakte hain jo placeholders replace karke draft ready kare?",
+    "मेथिल, मैं अगले तीन महीनों में होने वाली प्रतियोगी परीक्षा की तैयारी कर रहा हूँ और मुझे सिलेबस पूरा करने, रिवीजन करने और मॉक टेस्ट एनालिसिस के लिए एक व्यावहारिक टाइमटेबल चाहिए—क्या तुम मेरी मदद कर सकते हो?"
   ],
-  "last_run_at": "2026-12-24 07:58:37",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, main ek startup ke liye Hindi aur English dono mein customer support messages aur product onboarding emails likh raha hoon. Kya aap mujhe ek structured approach bata sakte hain jisse tone natural aur consistent rahe, aur saath mein ek chhota Python script bhi de sakte hain jo placeholders replace karke draft ready kare?",
+  "last_run_at": "2026-12-24 08:07:20",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मैं अगले तीन महीनों में होने वाली प्रतियोगी परीक्षा की तैयारी कर रहा हूँ और मुझे सिलेबस पूरा करने, रिवीजन करने और मॉक टेस्ट एनालिसिस के लिए एक व्यावहारिक टाइमटेबल चाहिए—क्या तुम मेरी मदद कर सकते हो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 129,
+  "total_corpus_samples": 130,
   "total_clusters": 10,
-  "vocab_size": 5787,
+  "vocab_size": 5835,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 16,
     "identity_memory": 28,
     "image_vision_media": 5,
-    "general_dialogue": 27,
+    "general_dialogue": 28,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 4,
@@ -89,10 +90,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 117,
+    "step": 118,
     "target_steps": 2000,
-    "progress_pct": 29.86,
-    "total_tokens_trained": 7685,
+    "progress_pct": 27.37,
+    "total_tokens_trained": 7756,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -102,16 +103,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0434,
+    "current_loss": 2.4507,
     "best_loss": 0.7487,
-    "perplexity": 7.72,
+    "perplexity": 11.6,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 16,
       "identity_memory": 18,
       "image_vision_media": 5,
-      "general_dialogue": 27,
+      "general_dialogue": 28,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -120,19 +121,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 23,
-      "hindi_devanagari": 23,
+      "hindi_devanagari": 24,
       "european_latin": 13,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 93,
-        "loss": 1.8875,
-        "cluster": "greeting_casual",
-        "language": "hinglish",
-        "progress_pct": 30.05
-      },
       {
         "step": 94,
         "loss": 2.0524,
@@ -300,32 +294,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 29.86
+      },
+      {
+        "step": 118,
+        "loss": 2.4507,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 129,
+    "current_samples": 130,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 371,
+        "remaining_samples": 370,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2871,
+        "remaining_samples": 2870,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9871,
+        "remaining_samples": 9870,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
