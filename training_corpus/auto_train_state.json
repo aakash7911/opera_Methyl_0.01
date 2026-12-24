@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 17,
-  "samples_added": 72,
-  "ai_generated_questions": 8,
+  "cycles_completed": 18,
+  "samples_added": 73,
+  "ai_generated_questions": 9,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -18,24 +18,25 @@
     "Comment puis-je organiser efficacement mon temps entre mon travail à temps plein, l'apprentissage du code le soir et mes pauses quotidiennes sans m'épuiser ?",
     "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
     "मला एका नवीन लहान व्यवसायासाठी (उदा. घरगुती बेकरी किंवा क्राफ्ट स्टोअर) ऑनलाइन पेमेंट गेटवे आणि शिपिंग पर्यायांची तुलना करून द्या. भारतात कोणते पर्याय स्वस्त, सुरक्षित आणि सोपे आहेत ते सांगा.",
-    "நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையைத் தொடங்க விரும்புகிறேன்; தமிழ் மற்றும் ஆங்கிலப் புத்தகங்களுக்கான சப்ளையர்கள், விலை நிர்ணயம் மற்றும் ஷிப்பிங் விருப்பங்களை இணையத்தில் எப்படித் திறமையாக ஆராய்வது?"
+    "நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையைத் தொடங்க விரும்புகிறேன்; தமிழ் மற்றும் ஆங்கிலப் புத்தகங்களுக்கான சப்ளையர்கள், விலை நிர்ணயம் மற்றும் ஷிப்பிங் விருப்பங்களை இணையத்தில் எப்படித் திறமையாக ஆராய்வது?",
+    "京都から東京へ新幹線で行く場合、スマートEXと通常の窓口・券売機でのきっぷ購入はどう違いますか？料金や予約の手間を比較して教えてください。"
   ],
-  "last_run_at": "2026-12-24 15:13:05",
+  "last_run_at": "2026-12-24 15:20:17",
   "last_cluster": "web_research_task",
-  "last_language": "Tamil",
-  "last_prompt": "நான் ஒரு சிறிய ஆன்லைன் புத்தகக் கடையைத் தொடங்க விரும்புகிறேன்; தமிழ் மற்றும் ஆங்கிலப் புத்தகங்களுக்கான சப்ளையர்கள், விலை நிர்ணயம் மற்றும் ஷிப்பிங் விருப்பங்களை இணையத்தில் எப்படித் திறமையாக ஆராய்வது?",
+  "last_language": "Japanese",
+  "last_prompt": "京都から東京へ新幹線で行く場合、スマートEXと通常の窓口・券売機でのきっぷ購入はどう違いますか？料金や予約の手間を比較して教えてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 78,
+  "total_corpus_samples": 79,
   "total_clusters": 10,
-  "vocab_size": 2137,
+  "vocab_size": 2248,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 9,
     "identity_memory": 13,
     "image_vision_media": 4,
-    "general_dialogue": 7,
+    "general_dialogue": 8,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 2,
@@ -44,11 +45,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 72,
+    "step": 73,
     "target_steps": 2000,
-    "progress_pct": 31.38,
-    "total_tokens_trained": 4490,
-    "vocab_size": 481,
+    "progress_pct": 34.76,
+    "total_tokens_trained": 4561,
+    "vocab_size": 485,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -57,16 +58,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.5627,
+    "current_loss": 1.0215,
     "best_loss": 0.7704,
-    "perplexity": 4.77,
+    "perplexity": 2.78,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 9,
       "identity_memory": 7,
       "image_vision_media": 4,
-      "general_dialogue": 7,
+      "general_dialogue": 8,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -78,16 +79,10 @@
       "hindi_devanagari": 6,
       "european_latin": 2,
       "bengali": 1,
-      "indic_regional": 1
+      "indic_regional": 1,
+      "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 48,
-        "loss": 6.204,
-        "cluster": "general_dialogue",
-        "language": "hinglish",
-        "progress_pct": 1.85
-      },
       {
         "step": 49,
         "loss": 6.2191,
@@ -255,32 +250,39 @@
         "cluster": "identity_memory",
         "language": "indic_regional",
         "progress_pct": 31.38
+      },
+      {
+        "step": 73,
+        "loss": 1.0215,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 34.76
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 78,
+    "current_samples": 79,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 422,
+        "remaining_samples": 421,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2922,
+        "remaining_samples": 2921,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9922,
+        "remaining_samples": 9921,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
