@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 150,
+  "step": 65,
   "target_steps": 2000,
-  "progress_pct": 28.64,
-  "total_tokens_trained": 10028,
-  "vocab_size": 521,
+  "progress_pct": 36.06,
+  "total_tokens_trained": 3993,
+  "vocab_size": 453,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,204 +14,202 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 2.4136,
-  "best_loss": 0.7487,
-  "perplexity": 11.17,
+  "current_loss": 0.7704,
+  "best_loss": 0.7704,
+  "perplexity": 2.16,
   "clusters_trained": {
-    "greeting_casual": 31,
-    "multilingual_all": 5,
-    "coding_web_dev": 33,
-    "identity_memory": 20,
-    "image_vision_media": 5,
-    "general_dialogue": 36,
+    "greeting_casual": 30,
+    "multilingual_all": 1,
+    "coding_web_dev": 7,
+    "identity_memory": 5,
+    "image_vision_media": 4,
+    "general_dialogue": 6,
     "phone_automation": 8,
-    "study_exam_qa": 5,
-    "detailed_code_gen": 3,
-    "web_research_task": 4
+    "study_exam_qa": 2,
+    "detailed_code_gen": 1,
+    "web_research_task": 1
   },
   "languages_trained": {
-    "hinglish": 49,
-    "english": 26,
-    "hindi_devanagari": 35,
-    "european_latin": 20,
-    "cjk_japanese": 10,
-    "indic_regional": 10
+    "hinglish": 41,
+    "english": 20,
+    "hindi_devanagari": 3,
+    "european_latin": 1
   },
   "loss_history": [
     {
-      "step": 126,
-      "loss": 2.3668,
-      "cluster": "coding_web_dev",
-      "language": "hindi_devanagari",
-      "progress_pct": 28.15
+      "step": 41,
+      "loss": 6.2232,
+      "cluster": "study_exam_qa",
+      "language": "english",
+      "progress_pct": 1.5
     },
     {
-      "step": 127,
-      "loss": 2.2983,
-      "cluster": "coding_web_dev",
-      "language": "european_latin",
-      "progress_pct": 28.61
+      "step": 42,
+      "loss": 6.1995,
+      "cluster": "general_dialogue",
+      "language": "english",
+      "progress_pct": 1.68
     },
     {
-      "step": 128,
-      "loss": 2.2712,
-      "cluster": "coding_web_dev",
-      "language": "european_latin",
-      "progress_pct": 28.81
-    },
-    {
-      "step": 129,
-      "loss": 2.4543,
-      "cluster": "coding_web_dev",
-      "language": "hindi_devanagari",
-      "progress_pct": 27.71
-    },
-    {
-      "step": 130,
-      "loss": 2.5019,
-      "cluster": "coding_web_dev",
-      "language": "indic_regional",
-      "progress_pct": 27.44
-    },
-    {
-      "step": 131,
-      "loss": 2.023,
-      "cluster": "coding_web_dev",
-      "language": "cjk_japanese",
-      "progress_pct": 30.44
-    },
-    {
-      "step": 132,
-      "loss": 2.1522,
-      "cluster": "coding_web_dev",
+      "step": 43,
+      "loss": 6.2039,
+      "cluster": "general_dialogue",
       "language": "hinglish",
-      "progress_pct": 29.67
+      "progress_pct": 1.68
     },
     {
-      "step": 133,
-      "loss": 2.2721,
-      "cluster": "coding_web_dev",
-      "language": "hindi_devanagari",
-      "progress_pct": 28.96
-    },
-    {
-      "step": 134,
-      "loss": 2.2832,
+      "step": 44,
+      "loss": 6.1897,
       "cluster": "detailed_code_gen",
+      "language": "hinglish",
+      "progress_pct": 1.8
+    },
+    {
+      "step": 45,
+      "loss": 6.182,
+      "cluster": "greeting_casual",
       "language": "english",
-      "progress_pct": 28.93
+      "progress_pct": 1.88
     },
     {
-      "step": 135,
-      "loss": 2.4412,
-      "cluster": "coding_web_dev",
-      "language": "european_latin",
-      "progress_pct": 27.98
-    },
-    {
-      "step": 136,
-      "loss": 2.2594,
-      "cluster": "coding_web_dev",
-      "language": "european_latin",
-      "progress_pct": 29.14
-    },
-    {
-      "step": 137,
-      "loss": 2.5689,
-      "cluster": "general_dialogue",
-      "language": "hindi_devanagari",
-      "progress_pct": 27.26
-    },
-    {
-      "step": 138,
-      "loss": 2.3762,
-      "cluster": "general_dialogue",
-      "language": "hindi_devanagari",
-      "progress_pct": 28.48
-    },
-    {
-      "step": 139,
-      "loss": 2.343,
-      "cluster": "coding_web_dev",
-      "language": "indic_regional",
-      "progress_pct": 28.72
-    },
-    {
-      "step": 140,
-      "loss": 2.1479,
+      "step": 46,
+      "loss": 6.2272,
       "cluster": "identity_memory",
-      "language": "cjk_japanese",
-      "progress_pct": 29.96
+      "language": "hinglish",
+      "progress_pct": 1.64
     },
     {
-      "step": 141,
-      "loss": 2.3266,
+      "step": 47,
+      "loss": 6.2021,
+      "cluster": "identity_memory",
+      "language": "hinglish",
+      "progress_pct": 1.83
+    },
+    {
+      "step": 48,
+      "loss": 6.204,
+      "cluster": "general_dialogue",
+      "language": "hinglish",
+      "progress_pct": 1.85
+    },
+    {
+      "step": 49,
+      "loss": 6.2191,
       "cluster": "coding_web_dev",
       "language": "hinglish",
-      "progress_pct": 28.89
+      "progress_pct": 1.79
     },
     {
-      "step": 142,
-      "loss": 2.4171,
-      "cluster": "general_dialogue",
-      "language": "hindi_devanagari",
-      "progress_pct": 28.36
-    },
-    {
-      "step": 143,
-      "loss": 2.4342,
-      "cluster": "multilingual_all",
+      "step": 50,
+      "loss": 6.1866,
+      "cluster": "greeting_casual",
       "language": "english",
-      "progress_pct": 28.29
+      "progress_pct": 2.02
     },
     {
-      "step": 144,
-      "loss": 2.3219,
-      "cluster": "identity_memory",
-      "language": "european_latin",
-      "progress_pct": 29.01
+      "step": 51,
+      "loss": 6.2139,
+      "cluster": "phone_automation",
+      "language": "hinglish",
+      "progress_pct": 1.88
     },
     {
-      "step": 145,
-      "loss": 2.5049,
-      "cluster": "general_dialogue",
-      "language": "hindi_devanagari",
-      "progress_pct": 27.91
+      "step": 52,
+      "loss": 6.186,
+      "cluster": "greeting_casual",
+      "language": "english",
+      "progress_pct": 2.09
     },
     {
-      "step": 146,
-      "loss": 2.3364,
-      "cluster": "general_dialogue",
-      "language": "hindi_devanagari",
-      "progress_pct": 28.99
+      "step": 53,
+      "loss": 6.1889,
+      "cluster": "greeting_casual",
+      "language": "english",
+      "progress_pct": 2.1
     },
     {
-      "step": 147,
-      "loss": 2.3888,
-      "cluster": "general_dialogue",
-      "language": "indic_regional",
-      "progress_pct": 28.7
+      "step": 54,
+      "loss": 6.1845,
+      "cluster": "greeting_casual",
+      "language": "english",
+      "progress_pct": 2.16
     },
     {
-      "step": 148,
-      "loss": 2.1758,
-      "cluster": "general_dialogue",
-      "language": "cjk_japanese",
-      "progress_pct": 30.05
+      "step": 55,
+      "loss": 6.2329,
+      "cluster": "greeting_casual",
+      "language": "hinglish",
+      "progress_pct": 1.89
     },
     {
-      "step": 149,
-      "loss": 2.3493,
+      "step": 56,
+      "loss": 6.2048,
+      "cluster": "phone_automation",
+      "language": "hinglish",
+      "progress_pct": 2.1
+    },
+    {
+      "step": 57,
+      "loss": 6.2021,
       "cluster": "study_exam_qa",
       "language": "hinglish",
-      "progress_pct": 29.01
+      "progress_pct": 2.15
     },
     {
-      "step": 150,
-      "loss": 2.4136,
-      "cluster": "general_dialogue",
+      "step": 58,
+      "loss": 6.1802,
+      "cluster": "greeting_casual",
+      "language": "english",
+      "progress_pct": 2.32
+    },
+    {
+      "step": 59,
+      "loss": 6.1922,
+      "cluster": "phone_automation",
+      "language": "hinglish",
+      "progress_pct": 2.28
+    },
+    {
+      "step": 60,
+      "loss": 6.2162,
+      "cluster": "phone_automation",
+      "language": "hinglish",
+      "progress_pct": 2.16
+    },
+    {
+      "step": 61,
+      "loss": 6.2083,
+      "cluster": "coding_web_dev",
+      "language": "hinglish",
+      "progress_pct": 2.24
+    },
+    {
+      "step": 62,
+      "loss": 6.2414,
+      "cluster": "identity_memory",
       "language": "hindi_devanagari",
-      "progress_pct": 28.64
+      "progress_pct": 2.07
+    },
+    {
+      "step": 63,
+      "loss": 6.2207,
+      "cluster": "web_research_task",
+      "language": "european_latin",
+      "progress_pct": 2.23
+    },
+    {
+      "step": 64,
+      "loss": 6.2625,
+      "cluster": "coding_web_dev",
+      "language": "hindi_devanagari",
+      "progress_pct": 2.08
+    },
+    {
+      "step": 65,
+      "loss": 0.7704,
+      "cluster": "coding_web_dev",
+      "language": "hinglish",
+      "progress_pct": 36.06
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -228,7 +226,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 521,
+    "vocab_size": 453,
     "merges": [
       [
         110,
@@ -1161,354 +1159,14 @@
         450
       ],
       [
+        127,
         265,
-        121,
         451
       ],
       [
-        436,
-        118,
+        340,
+        449,
         452
-      ],
-      [
-        437,
-        199,
-        453
-      ],
-      [
-        453,
-        437,
-        454
-      ],
-      [
-        439,
-        150,
-        455
-      ],
-      [
-        455,
-        437,
-        456
-      ],
-      [
-        437,
-        185,
-        457
-      ],
-      [
-        437,
-        200,
-        458
-      ],
-      [
-        458,
-        437,
-        459
-      ],
-      [
-        440,
-        437,
-        460
-      ],
-      [
-        236,
-        138,
-        461
-      ],
-      [
-        236,
-        139,
-        462
-      ],
-      [
-        461,
-        183,
-        463
-      ],
-      [
-        461,
-        180,
-        464
-      ],
-      [
-        123,
-        309,
-        465
-      ],
-      [
-        465,
-        124,
-        466
-      ],
-      [
-        466,
-        117,
-        467
-      ],
-      [
-        119,
-        41,
-        468
-      ],
-      [
-        456,
-        168,
-        469
-      ],
-      [
-        439,
-        148,
-        470
-      ],
-      [
-        439,
-        137,
-        471
-      ],
-      [
-        470,
-        437,
-        472
-      ],
-      [
-        109,
-        265,
-        473
-      ],
-      [
-        120,
-        318,
-        474
-      ],
-      [
-        117,
-        114,
-        475
-      ],
-      [
-        107,
-        114,
-        476
-      ],
-      [
-        204,
-        178,
-        477
-      ],
-      [
-        321,
-        41,
-        478
-      ],
-      [
-        281,
-        41,
-        479
-      ],
-      [
-        381,
-        318,
-        480
-      ],
-      [
-        445,
-        187,
-        481
-      ],
-      [
-        447,
-        150,
-        482
-      ],
-      [
-        482,
-        445,
-        483
-      ],
-      [
-        448,
-        445,
-        484
-      ],
-      [
-        437,
-        179,
-        485
-      ],
-      [
-        143,
-        437,
-        486
-      ],
-      [
-        437,
-        190,
-        487
-      ],
-      [
-        438,
-        194,
-        488
-      ],
-      [
-        233,
-        183,
-        489
-      ],
-      [
-        233,
-        184,
-        490
-      ],
-      [
-        490,
-        150,
-        491
-      ],
-      [
-        41,
-        489,
-        492
-      ],
-      [
-        236,
-        140,
-        493
-      ],
-      [
-        461,
-        176,
-        494
-      ],
-      [
-        239,
-        160,
-        495
-      ],
-      [
-        236,
-        137,
-        496
-      ],
-      [
-        113,
-        130,
-        497
-      ],
-      [
-        117,
-        282,
-        498
-      ],
-      [
-        115,
-        397,
-        499
-      ],
-      [
-        118,
-        110,
-        500
-      ],
-      [
-        139,
-        437,
-        501
-      ],
-      [
-        457,
-        438,
-        502
-      ],
-      [
-        438,
-        158,
-        503
-      ],
-      [
-        152,
-        437,
-        504
-      ],
-      [
-        108,
-        106,
-        505
-      ],
-      [
-        123,
-        106,
-        506
-      ],
-      [
-        114,
-        318,
-        507
-      ],
-      [
-        128,
-        110,
-        508
-      ],
-      [
-        110,
-        124,
-        509
-      ],
-      [
-        109,
-        277,
-        510
-      ],
-      [
-        108,
-        114,
-        511
-      ],
-      [
-        123,
-        126,
-        512
-      ],
-      [
-        123,
-        477,
-        513
-      ],
-      [
-        204,
-        169,
-        514
-      ],
-      [
-        514,
-        41,
-        515
-      ],
-      [
-        321,
-        125,
-        516
-      ],
-      [
-        456,
-        184,
-        517
-      ],
-      [
-        437,
-        183,
-        518
-      ],
-      [
-        437,
-        177,
-        519
-      ],
-      [
-        453,
-        438,
-        520
       ]
     ]
   }
