@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 04:08:13",
-  "total_samples": 94,
+  "updated_at": "2026-12-24 04:15:23",
+  "total_samples": 95,
   "total_clusters": 10,
-  "vocab_size": 3571,
+  "vocab_size": 3652,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -84,30 +84,30 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 17,
+      "samples": 18,
       "languages": {
         "hinglish": 7,
         "hindi_devanagari": 3,
         "bengali": 3,
         "english": 2,
-        "european_latin": 2
+        "european_latin": 3
       },
       "top_tokens": [
-        "kiya",
-        "methyl",
-        "आणि",
         "de",
+        "methyl",
+        "kiya",
+        "आणि",
         "name",
         "aur",
         "comment",
+        "cómo",
         "mujhe",
         "अलग",
         "के",
-        "acha",
-        "ache"
+        "acha"
       ],
-      "avg_quality": 0.977,
-      "updated_at": "2026-12-24 04:08:13"
+      "avg_quality": 0.978,
+      "updated_at": "2026-12-24 04:15:23"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -350,6 +350,7 @@
     "cf8aa15de965b706f7317b6f",
     "b7e1a91c86871c210ad2bec6",
     "a01a839dfabecb8e458b8273",
-    "ccc743233bd8043419012628"
+    "ccc743233bd8043419012628",
+    "530608b5c31b7f5a48ca9507"
   ]
 }
