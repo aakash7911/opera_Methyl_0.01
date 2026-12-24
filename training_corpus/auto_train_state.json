@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 106,
-  "samples_added": 146,
-  "ai_generated_questions": 85,
+  "cycles_completed": 107,
+  "samples_added": 147,
+  "ai_generated_questions": 86,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -92,24 +92,25 @@
     "Methyl, I run a small cross-border home decor shop selling to customers in the US, India, and the UK, and I juggle WhatsApp messages in English, Hindi, and Hinglish while tracking shipping updates and automating repetitive order replies. How can I set up a smooth daily workflow without losing track of custom orders or timing?",
     "Methyl, j'ai un examen de droit constitutionnel dans trois semaines et j'ai du mal à distinguer clairement le contrôle de constitutionnalité a priori et le contrôle de constitutionnalité a posteriori, surtout avec la question prioritaire de constitutionnalité en France. Peux-tu m'expliquer la différence avec un exemple concret et me proposer une méthode de révision efficace ?",
     "মেথিল, আর মাত্র দু'সপ্তাহ পরেই আমার ফাইনাল পরীক্ষার সিস্টেম ডিজাইন ও অপারেটিং সিস্টেমস পেপার আছে। সিলেবাস অনেক বড়, বিশেষ করে ডেডলক, পেজিং, আর লোড ব্যালেন্সিং নিয়ে জট পাকিয়ে যাচ্ছে। কীভাবে দ্রুত ও গোছানোভাবে প্রস্তুতি নেব একটা প্র্যাকটিক্যাল স্টাডি প্ল্যান বানিয়ে দেবে?",
-    "मेथिल, माझी एमपीएससी (MPSC) राज्यसेवा पूर्वपरीक्षा जवळ आली आहे आणि भारतीय संविधानातील मूलभूत हक्क व मार्गदर्शक तत्त्वे यामधील फरक आणि महत्त्वाची कलमे मला सोप्या पद्धतीने समजून घ्यायची आहेत. अभ्यास पक्का करण्यासाठी तू मला मदत करशील का?"
+    "मेथिल, माझी एमपीएससी (MPSC) राज्यसेवा पूर्वपरीक्षा जवळ आली आहे आणि भारतीय संविधानातील मूलभूत हक्क व मार्गदर्शक तत्त्वे यामधील फरक आणि महत्त्वाची कलमे मला सोप्या पद्धतीने समजून घ्यायची आहेत. अभ्यास पक्का करण्यासाठी तू मला मदत करशील का?",
+    "மெத்தில், நான் போட்டித் தேர்வுகளுக்குப் படித்துக் கொண்டிருக்கிறேன். நீண்ட நேரம் படித்தாலும் படித்த விஷயங்கள் விரைவில் மறந்துவிடுகின்றன; நினைவாற்றலை அதிகரிக்கவும், தேர்வுக்கு நன்றாகத் தயாராகவும் என்ன வழிமுறைகளைப் பின்பற்றலாம்?"
   ],
-  "last_run_at": "2026-12-24 12:24:39",
+  "last_run_at": "2026-12-24 12:31:52",
   "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, माझी एमपीएससी (MPSC) राज्यसेवा पूर्वपरीक्षा जवळ आली आहे आणि भारतीय संविधानातील मूलभूत हक्क व मार्गदर्शक तत्त्वे यामधील फरक आणि महत्त्वाची कलमे मला सोप्या पद्धतीने समजून घ्यायची आहेत. अभ्यास पक्का करण्यासाठी तू मला मदत करशील का?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் போட்டித் தேர்வுகளுக்குப் படித்துக் கொண்டிருக்கிறேன். நீண்ட நேரம் படித்தாலும் படித்த விஷயங்கள் விரைவில் மறந்துவிடுகின்றன; நினைவாற்றலை அதிகரிக்கவும், தேர்வுக்கு நன்றாகத் தயாராகவும் என்ன வழிமுறைகளைப் பின்பற்றலாம்?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 158,
+  "total_corpus_samples": 159,
   "total_clusters": 10,
-  "vocab_size": 7005,
+  "vocab_size": 7106,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 5,
     "coding_web_dev": 33,
     "identity_memory": 30,
     "image_vision_media": 5,
-    "general_dialogue": 33,
+    "general_dialogue": 34,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -118,10 +119,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 146,
+    "step": 147,
     "target_steps": 2000,
-    "progress_pct": 28.99,
-    "total_tokens_trained": 9744,
+    "progress_pct": 28.7,
+    "total_tokens_trained": 9815,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -131,16 +132,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3364,
+    "current_loss": 2.3888,
     "best_loss": 0.7487,
-    "perplexity": 10.34,
+    "perplexity": 10.9,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 5,
       "coding_web_dev": 33,
       "identity_memory": 20,
       "image_vision_media": 5,
-      "general_dialogue": 33,
+      "general_dialogue": 34,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -152,16 +153,9 @@
       "hindi_devanagari": 34,
       "european_latin": 20,
       "cjk_japanese": 9,
-      "indic_regional": 9
+      "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 122,
-        "loss": 2.4162,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.71
-      },
       {
         "step": 123,
         "loss": 2.3028,
@@ -329,32 +323,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.99
+      },
+      {
+        "step": 147,
+        "loss": 2.3888,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 28.7
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 158,
+    "current_samples": 159,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 342,
+        "remaining_samples": 341,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2842,
+        "remaining_samples": 2841,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9842,
+        "remaining_samples": 9841,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
