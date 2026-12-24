@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 58,
-  "samples_added": 104,
-  "ai_generated_questions": 42,
+  "cycles_completed": 59,
+  "samples_added": 105,
+  "ai_generated_questions": 43,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -50,17 +50,18 @@
     "メチル、大学の線形代数の期末試験まであと4週間しかありません。固有値と固有ベクトル、対角化を中心に効率よく復習して過去問を解けるようになるための学習計画を立ててもらえますか？",
     "Methyl, mere DBMS ke end-semester exam mein sirf 3 weeks bache hain aur normalization, ACID properties, aur SQL joins mein kaafi confusion hai. Ek practical revision plan aur short notes share kar sakte ho taaki main exam tak sab achhe se cover kar loon?",
     "मेथिल, मुझे भारत में सोलर रूफटॉप सब्सिडी (पीएम सूर्य घर: मुफ्त बिजली योजना) के लिए आवेदन करने की प्रक्रिया, पात्रता और ज़रूरी दस्तावेज़ों के बारे में ऑनलाइन रिसर्च करके एक साफ-सुथरी गाइड चाहिए। क्या तुम आसान भाषा में सब कुछ समझा सकते हो?",
-    "Methyl, necesito hacer una investigación web rápida y ordenada para comparar opciones de alojamiento en la nube para un proyecto web pequeño con tráfico variable. ¿Qué criterios debería revisar, qué plataformas conviene contrastar y cómo estructurar la comparativa para elegir bien?"
+    "Methyl, necesito hacer una investigación web rápida y ordenada para comparar opciones de alojamiento en la nube para un proyecto web pequeño con tráfico variable. ¿Qué criterios debería revisar, qué plataformas conviene contrastar y cómo estructurar la comparativa para elegir bien?",
+    "Methyl, j'ai besoin de faire une recherche web structurée pour comparer les principales bases de données vectorielles open source (comme Qdrant, Weaviate, Milvus et pgvector) afin d'en choisir une pour un projet RAG en production. Quels critères dois-je vérifier en priorité, comment organiser l'enquête sur le web et quel premier comparatif peux-tu déjà me donner ?"
   ],
-  "last_run_at": "2026-12-24 06:36:58",
+  "last_run_at": "2026-12-24 06:44:04",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito hacer una investigación web rápida y ordenada para comparar opciones de alojamiento en la nube para un proyecto web pequeño con tráfico variable. ¿Qué criterios debería revisar, qué plataformas conviene contrastar y cómo estructurar la comparativa para elegir bien?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'ai besoin de faire une recherche web structurée pour comparer les principales bases de données vectorielles open source (comme Qdrant, Weaviate, Milvus et pgvector) afin d'en choisir une pour un projet RAG en production. Quels critères dois-je vérifier en priorité, comment organiser l'enquête sur le web et quel premier comparatif peux-tu déjà me donner ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 112,
+  "total_corpus_samples": 113,
   "total_clusters": 10,
-  "vocab_size": 5026,
+  "vocab_size": 5119,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
@@ -71,15 +72,15 @@
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
-    "web_research_task": 2
+    "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 104,
+    "step": 105,
     "target_steps": 2000,
-    "progress_pct": 28.99,
-    "total_tokens_trained": 6762,
+    "progress_pct": 29.22,
+    "total_tokens_trained": 6833,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -89,9 +90,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1164,
+    "current_loss": 2.0839,
     "best_loss": 0.7487,
-    "perplexity": 8.3,
+    "perplexity": 8.04,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
@@ -102,24 +103,17 @@
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 1,
-      "web_research_task": 2
+      "web_research_task": 3
     },
     "languages_trained": {
       "hinglish": 45,
       "english": 23,
       "hindi_devanagari": 18,
-      "european_latin": 10,
+      "european_latin": 11,
       "cjk_japanese": 4,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 80,
-        "loss": 1.5104,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 31.96
-      },
       {
         "step": 81,
         "loss": 1.6213,
@@ -287,32 +281,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.99
+      },
+      {
+        "step": 105,
+        "loss": 2.0839,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 29.22
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 112,
+    "current_samples": 113,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 388,
-        "estimated_days_left": 2.2,
+        "remaining_samples": 387,
+        "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2888,
+        "remaining_samples": 2887,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9888,
+        "remaining_samples": 9887,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
