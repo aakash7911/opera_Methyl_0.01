@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 77,
-  "samples_added": 121,
-  "ai_generated_questions": 59,
+  "cycles_completed": 78,
+  "samples_added": 122,
+  "ai_generated_questions": 60,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -67,21 +67,22 @@
     "मेथिल, मैं अगले तीन महीनों में होने वाली प्रतियोगी परीक्षा की तैयारी कर रहा हूँ और मुझे सिलेबस पूरा करने, रिवीजन करने और मॉक टेस्ट एनालिसिस के लिए एक व्यावहारिक टाइमटेबल चाहिए—क्या तुम मेरी मदद कर सकते हो?",
     "I have a biology exam in three weeks covering cellular respiration and photosynthesis, and I keep mixing up the stages, locations, and net ATP or energy outputs. How can I structure my study sessions and build a clear comparison framework so I actually retain it?",
     "Methyl, necesito investigar opciones de alojamiento y rutas en tren para un viaje de 5 días por el norte de España el próximo mes. ¿Cómo puedo organizar esta búsqueda en la web de forma rápida y fiable para comparar precios, tiempos de trayecto y cancelación gratuita?",
-    "Methyl, peux-tu me fournir un code Python complet, détaillé et exécutable structuré en plusieurs fichiers (`FILE: chemin`) pour gérer une liste de tâches prioritaires avec persistance SQLite et filtres en ligne de commande ?"
+    "Methyl, peux-tu me fournir un code Python complet, détaillé et exécutable structuré en plusieurs fichiers (`FILE: chemin`) pour gérer une liste de tâches prioritaires avec persistance SQLite et filtres en ligne de commande ?",
+    "মেথিল, আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python প্রজেক্ট তৈরি করে দাও যা একটি দৈনন্দিন হ্যাবিট ও টাস্ক ট্র্যাকার হিসেবে কাজ করবে এবং JSON ফাইলে ডেটা সংরক্ষণ করবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) কোড দাও যাতে আমি সহজেই চালাতে পারি।"
   ],
-  "last_run_at": "2026-12-24 08:32:51",
+  "last_run_at": "2026-12-24 08:40:17",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu me fournir un code Python complet, détaillé et exécutable structuré en plusieurs fichiers (`FILE: chemin`) pour gérer une liste de tâches prioritaires avec persistance SQLite et filtres en ligne de commande ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমাকে একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর যোগ্য (runnable) Python প্রজেক্ট তৈরি করে দাও যা একটি দৈনন্দিন হ্যাবিট ও টাস্ক ট্র্যাকার হিসেবে কাজ করবে এবং JSON ফাইলে ডেটা সংরক্ষণ করবে। একাধিক ফাইলে (`FILE: path` ফরম্যাটে) কোড দাও যাতে আমি সহজেই চালাতে পারি।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 133,
+  "total_corpus_samples": 134,
   "total_clusters": 10,
-  "vocab_size": 5994,
+  "vocab_size": 6020,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
-    "coding_web_dev": 17,
+    "coding_web_dev": 18,
     "identity_memory": 28,
     "image_vision_media": 5,
     "general_dialogue": 28,
@@ -93,10 +94,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 121,
+    "step": 122,
     "target_steps": 2000,
-    "progress_pct": 28.5,
-    "total_tokens_trained": 7969,
+    "progress_pct": 27.71,
+    "total_tokens_trained": 8040,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -106,13 +107,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2843,
+    "current_loss": 2.4162,
     "best_loss": 0.7487,
-    "perplexity": 9.82,
+    "perplexity": 11.2,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
-      "coding_web_dev": 17,
+      "coding_web_dev": 18,
       "identity_memory": 18,
       "image_vision_media": 5,
       "general_dialogue": 28,
@@ -124,19 +125,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 24,
-      "hindi_devanagari": 24,
+      "hindi_devanagari": 25,
       "european_latin": 15,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 97,
-        "loss": 2.0463,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.19
-      },
       {
         "step": 98,
         "loss": 2.2842,
@@ -304,32 +298,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 28.5
+      },
+      {
+        "step": 122,
+        "loss": 2.4162,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 133,
+    "current_samples": 134,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 367,
+        "remaining_samples": 366,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2867,
+        "remaining_samples": 2866,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9867,
+        "remaining_samples": 9866,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
