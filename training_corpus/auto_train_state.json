@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 70,
-  "samples_added": 114,
-  "ai_generated_questions": 52,
+  "cycles_completed": 71,
+  "samples_added": 115,
+  "ai_generated_questions": 53,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -60,21 +60,22 @@
     "Methyl, necesito el código completo, detallado y ejecutable de una API REST con FastAPI y SQLite para gestionar un inventario de productos con control de stock, alertas de stock bajo y registro de movimientos de entrada/salida. Divídelo en múltiples archivos usando el formato `FILE: ruta` seguido de bloques de código.",
     "Methyl, j'ai besoin d'un script Python complet et exécutable utilisant SQLite pour gérer mes habitudes quotidiennes et calculer mon taux de réussite sur la semaine. Peux-tu me donner le code et m'expliquer comment l'utiliser ?",
     "মেথিল, আমি একজন ফ্রিল্যান্স ওয়েব ডেভেলপার হিসেবে কাজ করছি। আমার ক্লায়েন্টদের প্রজেক্টের ডেডলাইন, ইনভয়েসের অবস্থা এবং কাজের অগ্রগতি ট্র্যাক করার জন্য আমি একটি সহজ কমান্ড-লাইন টুল বা ছোট Python স্ক্রিপ্ট বানাতে চাই। কীভাবে শুরু করতে পারি এবং কী কী ফিচার রাখা উচিত তা বিস্তারিত বুঝিয়ে বলো।",
-    "मेथिल, मला Python वापरून एक सोपा आणि चालणारा दैनंदिन अभ्यास आणि रिव्हिजन ट्रॅकर तयार करून देशील का? ज्यामध्ये मी विषय, टॉपिक, लागलेला वेळ आणि पुढच्या रिव्हिजनची तारीख JSON फाइलमध्ये सेव्ह करू शकेन आणि पूर्ण झालेले टॉपिक पाहू शकेन."
+    "मेथिल, मला Python वापरून एक सोपा आणि चालणारा दैनंदिन अभ्यास आणि रिव्हिजन ट्रॅकर तयार करून देशील का? ज्यामध्ये मी विषय, टॉपिक, लागलेला वेळ आणि पुढच्या रिव्हिजनची तारीख JSON फाइलमध्ये सेव्ह करू शकेन आणि पूर्ण झालेले टॉपिक पाहू शकेन.",
+    "மெத்தில், நான் ஒரு சிறிய கடை நடத்துகிறேன். என் தினசரி வரவு-செலவு, வாடிக்கையாளர் கடன் பட்டியல், மற்றும் வாராந்திர சரக்கு இருப்பை நிர்வகிக்க Python மற்றும் SQLite பயன்படுத்தி ஒரு எளிய CLI செயலியை உருவாக்க முடியுமா? இதில் முந்தைய குறிப்புகளை நினைவில் வைத்துக்கொள்வது போலவும், விளக்கங்களை எளிய தமிழிலும் ஆங்கிலத்திலும் கலந்து தருவது போலவும் வழிகாட்டவும்."
   ],
-  "last_run_at": "2026-12-24 07:36:35",
+  "last_run_at": "2026-12-24 07:43:57",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला Python वापरून एक सोपा आणि चालणारा दैनंदिन अभ्यास आणि रिव्हिजन ट्रॅकर तयार करून देशील का? ज्यामध्ये मी विषय, टॉपिक, लागलेला वेळ आणि पुढच्या रिव्हिजनची तारीख JSON फाइलमध्ये सेव्ह करू शकेन आणि पूर्ण झालेले टॉपिक पाहू शकेन.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் ஒரு சிறிய கடை நடத்துகிறேன். என் தினசரி வரவு-செலவு, வாடிக்கையாளர் கடன் பட்டியல், மற்றும் வாராந்திர சரக்கு இருப்பை நிர்வகிக்க Python மற்றும் SQLite பயன்படுத்தி ஒரு எளிய CLI செயலியை உருவாக்க முடியுமா? இதில் முந்தைய குறிப்புகளை நினைவில் வைத்துக்கொள்வது போலவும், விளக்கங்களை எளிய தமிழிலும் ஆங்கிலத்திலும் கலந்து தருவது போலவும் வழிகாட்டவும்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 126,
+  "total_corpus_samples": 127,
   "total_clusters": 10,
-  "vocab_size": 5615,
+  "vocab_size": 5703,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 3,
-    "coding_web_dev": 15,
+    "coding_web_dev": 16,
     "identity_memory": 27,
     "image_vision_media": 5,
     "general_dialogue": 27,
@@ -86,10 +87,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 114,
+    "step": 115,
     "target_steps": 2000,
-    "progress_pct": 27.59,
-    "total_tokens_trained": 7472,
+    "progress_pct": 28.37,
+    "total_tokens_trained": 7543,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -99,13 +100,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3942,
+    "current_loss": 2.273,
     "best_loss": 0.7487,
-    "perplexity": 10.96,
+    "perplexity": 9.71,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 3,
-      "coding_web_dev": 15,
+      "coding_web_dev": 16,
       "identity_memory": 17,
       "image_vision_media": 5,
       "general_dialogue": 27,
@@ -120,16 +121,9 @@
       "hindi_devanagari": 23,
       "european_latin": 13,
       "cjk_japanese": 5,
-      "indic_regional": 5
+      "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 90,
-        "loss": 2.0352,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.03
-      },
       {
         "step": 91,
         "loss": 2.2037,
@@ -297,32 +291,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 27.59
+      },
+      {
+        "step": 115,
+        "loss": 2.273,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 28.37
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 126,
+    "current_samples": 127,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 374,
+        "remaining_samples": 373,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2874,
+        "remaining_samples": 2873,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9874,
+        "remaining_samples": 9873,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
