@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 43,
-  "samples_added": 90,
-  "ai_generated_questions": 27,
+  "cycles_completed": 44,
+  "samples_added": 91,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -36,24 +36,25 @@
     "Methyl, me quedan cinco semanas para el examen de anatomía humana y necesito organizar un método de estudio efectivo sin saturarme de memoria pura. ¿Cómo puedo estructurar mi repaso?",
     "Methyl, il me reste quatre semaines avant mon examen de droit constitutionnel à la fac et j'ai du mal à retenir la jurisprudence du Conseil constitutionnel ainsi que la structure des dissertations juridiques. Comment puis-je organiser mes révisions efficacement ?",
     "মেথিল, আর মাত্র দু'মাস পরেই আমার বিশ্ববিদ্যালয়ের ডেটা স্ট্রাকচারস এবং অ্যালগরিদম (DSA) পরীক্ষা। রিকার্সন, গ্রাফ ট্রাভার্সাল আর ডায়নামিক প্রোগ্রামিংয়ের মতো জটিল বিষয়গুলো কীভাবে গুছিয়ে পড়ে দ্রুত আত্মস্থ করতে পারি, তার একটি কার্যকরী স্টাডি প্ল্যান ও প্র্যাকটিস কৌশল দাও।",
-    "मेथिल, माझी एमपीएससी (MPSC) पूर्वपरीक्षेसाठी फक्त दोन महिने उरले आहेत आणि भारतीय राज्यघटना व इतिहास हे दोन विषय मला लवकर आणि पक्के करायचे आहेत. या कमी वेळेत मी प्रभावी रिव्हिजन कशी करू?"
+    "मेथिल, माझी एमपीएससी (MPSC) पूर्वपरीक्षेसाठी फक्त दोन महिने उरले आहेत आणि भारतीय राज्यघटना व इतिहास हे दोन विषय मला लवकर आणि पक्के करायचे आहेत. या कमी वेळेत मी प्रभावी रिव्हिजन कशी करू?",
+    "மெத்தில், இன்னும் இரண்டு மாதங்களில் என் போட்டித் தேர்வு வருகிறது. வரலாறு மற்றும் அரசியல் அமைப்பு பாடங்களை மறக்காமல் நினைவில் வைத்துக் கொள்ளவும், குறைந்த நேரத்தில் சிறப்பாகத் திருப்புதல் செய்யவும் ஒரு நடைமுறைத் திட்டத்தைத் தாருங்கள்."
   ],
-  "last_run_at": "2026-12-24 04:40:28",
+  "last_run_at": "2026-12-24 04:47:28",
   "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, माझी एमपीएससी (MPSC) पूर्वपरीक्षेसाठी फक्त दोन महिने उरले आहेत आणि भारतीय राज्यघटना व इतिहास हे दोन विषय मला लवकर आणि पक्के करायचे आहेत. या कमी वेळेत मी प्रभावी रिव्हिजन कशी करू?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், இன்னும் இரண்டு மாதங்களில் என் போட்டித் தேர்வு வருகிறது. வரலாறு மற்றும் அரசியல் அமைப்பு பாடங்களை மறக்காமல் நினைவில் வைத்துக் கொள்ளவும், குறைந்த நேரத்தில் சிறப்பாகத் திருப்புதல் செய்யவும் ஒரு நடைமுறைத் திட்டத்தைத் தாருங்கள்.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 98,
+  "total_corpus_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3975,
+  "vocab_size": 4092,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 19,
     "image_vision_media": 5,
-    "general_dialogue": 18,
+    "general_dialogue": 19,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -62,10 +63,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 90,
+    "step": 91,
     "target_steps": 2000,
-    "progress_pct": 29.03,
-    "total_tokens_trained": 5768,
+    "progress_pct": 28.02,
+    "total_tokens_trained": 5839,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -75,16 +76,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0352,
+    "current_loss": 2.2037,
     "best_loss": 0.7487,
-    "perplexity": 7.65,
+    "perplexity": 9.06,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 13,
       "image_vision_media": 5,
-      "general_dialogue": 18,
+      "general_dialogue": 19,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 1,
@@ -96,16 +97,9 @@
       "hindi_devanagari": 14,
       "european_latin": 7,
       "cjk_japanese": 2,
-      "indic_regional": 2
+      "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 66,
-        "loss": 1.0702,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 34.23
-      },
       {
         "step": 67,
         "loss": 1.4146,
@@ -273,32 +267,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.03
+      },
+      {
+        "step": 91,
+        "loss": 2.2037,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 28.02
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 98,
+    "current_samples": 99,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 402,
+        "remaining_samples": 401,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2902,
+        "remaining_samples": 2901,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9902,
+        "remaining_samples": 9901,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
