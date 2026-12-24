@@ -1,0 +1,37 @@
+{
+  "chat_id": "a388742f0d",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-24 01:00:12",
+  "updated_at": "2026-12-24 01:01:46",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: [\u092e\u0941\u091d\u0947 Python \u092e\u0947\u0902 FastAPI \u0914\u0930 SQLite \u0915\u093e \u0909\u092a\u092f\u094b\u0917 \u0915\u0930\u0915\u0947 \u090f\u0915 \u092a\u0942\u0930\u093e, \u0935\u093f\u0938]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-24 01:01:46",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: Escribe una aplicaci\u00f3n completa y ejecutable en Python con Flask y SQLite para gestionar tareas pendientes, dividida en varios archivos con configuraci\u00f3n, base de datos, l\u00f3gica de negocio y rutas REST. || ANSWER: Aqu\u00ed tienes una aplicaci\u00f3n Flask multiarchivo lista para ejecutar con SQLite.\n\nFILE: app/init.py\n\n```python\nfrom flask import Flask\nfrom app.config import Config\nfrom app.db import init_db\nfrom app.routes import tasks_bp\n\ndef create_app() -> Flask:\n    app = Flask(__name__)\n    app.config.from_object(Config)\n    init_db(app.config[\"DATABASE_PATH\"])\n    app.register_blueprint(tasks_bp, url_prefix=\"/api\")\n    return app\n```\nFILE: app/config.py\n\n```python\nimport os\n\nclass Config:\n    BASE_DIR = os.path.abspath(os.path.dirname(os.path.dirname(__file__)))\n    DATABASE_PATH = os.environ.get(\"TASKS_DB_PATH\", os.path.join(BASE_DIR, \"tasks.db\"))\n    DEBUG = os.environ.get(\"FLASK_DEBUG\", \"false\").lower() == \"true\"\n```\nFILE: app/db.py\n\n```python\nimport sqlite3\nfrom contextlib import contextmanager\nfrom typing import Iterator\n\ndef init_db(db_path: str) -> None:\n    with sqlite3.connect(db_path) as conn:\n        conn.execute(\n            \"\"\"\n            CREATE TABLE IF NOT EXISTS tasks (\n                id INTEGER PRIMARY KEY AUTOINCREMENT,\n                title TEXT NOT NULL,\n                completed INTEGER NOT NULL DEFAULT 0,\n                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP\n            )\n            \"\"\"\n        )\n        conn.commit()\n\n@contextmanager\ndef get_connection(db_path: str) -> Iterator[sqlite3.Connection]:\n    conn = sqlite3.connect(db_path)\n    conn.row_factory = sqlite3.Row\n    try:\n        yield conn\n        conn.commit()\n    except Exception:\n        conn.rollback()\n        raise\n    finally:\n        conn.close()\n```\nFILE: app/service.py\n\n```python\nfrom typing import Any, Dict, List, Optional\nfrom app.db import get_connection\n\ndef create_task(db_path: str, title: str) -> Dict[str, Any]:\n    clean_title = title.strip()\n    if not clean_title:\n        raise ValueError(\"El t\u00edtulo de la tarea no puede estar vac\u00edo.\")\n    with get_connection(db_path) as conn:\n        cursor = conn.execute(\n            \"INSERT INTO tasks (title, completed) VALUES (?, 0)\",\n            (clean_title,),\n        )\n        row = conn.execute(\n            \"SELECT id, title, completed, created_at FROM tasks WHERE id = ?\",\n            (cursor.lastrowid,),\n        ).fetchone()\n    return _row_to_dict(row)\n\ndef list_tasks(db_path: str) -> List[Dict[str, Any]]:\n    with get_connection(db_path) as conn:\n        rows = conn.execute(\n            \"SELECT id, title, completed, created_at FROM tasks ORDER BY id DESC\"\n        ).fetchall()\n    return [_row_to_dict(r) for r in rows]\n\ndef toggle_task(db_path: str, task_id: int) -> Optional[Dict[str, Any]]:\n    with get_connection(db_path) as conn:\n        existing = conn.execute(\n            \"SELECT id, completed FROM tasks WHERE id = ?\",\n            (task_id,),\n        ).fetchone()\n        if existing is None:\n            return None\n        new_state = 0 if existing[\"completed\"] else 1\n        conn.execute(\n            \"UPDATE tasks SET completed = ? WHERE id = ?\",\n            (new_state, task_id),\n        )\n        row = conn.execute(\n            \"SELECT id, title, completed, created_at FROM tasks WHERE id = ?\",\n            (task_id,),\n        ).fetchone()\n    return _row_to_dict(row)\n\ndef delete_task(db_path: str, task_id: int) -> bool:\n    with get_connection(db_path) as conn:\n        cursor = conn.execute(\"DELETE FROM tasks WHERE id = ?\", (task_id,))\n        return cursor.rowcount > 0\n\ndef _row_to_dict(row: sqlite3.Row) -> Dict[str, Any]:\n    return {\n        \"id\": row[\"id\"],\n        \"title\": row[\"title\"],\n        \"completed\": bool(row[\"completed\"]),\n        \"created_at\": row[\"created_at\"],\n    }\n```\nFILE: app/routes.py\n\n```python\nfrom flask import Blueprint, current_app, jsonify, request\nfrom app.service import create_task, delete_task, list_tasks, toggle_task\n\ntasks_bp = Blueprint(\"tasks\", __name__)\n\n@tasks_bp.get(\"/health\")\ndef health() -> tuple:\n    return jsonify({\"status\": \"ok\"}), 200\n\n@tasks_bp.get(\"/tasks\")\ndef get_tasks() -> tuple:\n    tasks = list_tasks(current_app.config[\"DATABASE_PATH\"])\n    return jsonify({\"tasks\": tasks}), 200\n\n@tasks_bp.post(\"/tasks\")\ndef post_task() -> tuple:\n    payload = request.get_json(silent=True) or {}\n    title = payload.get(\"title\", \"\")\n    if not isinstance(title, str):\n        return jsonify({\"error\": \"El campo 'title' debe ser texto.\"}), 400\n    try:\n        task = create_task(current_app.config[\"DATABASE_PATH\"], title)\n    except ValueError as exc:\n        return jsonify({\"error\": str(exc)}), 400\n    return jsonify(task), 201\n\n@tasks_bp.patch(\"/tasks/<int:task_id>/toggle\")\ndef patch_toggle_task(task_id: int) -> tuple:\n    task = toggle_task(current_app.config[\"DATABASE_PATH\"], task_id)\n    if task is None:\n        return jsonify({\"error\": \"Tarea no encontrada.\"}), 404\n    return jsonify(task), 200\n\n@tasks_bp.delete(\"/tasks/<int:task_id>\")\ndef remove_task(task_id: int) -> tuple:\n    deleted = delete_task(current_app.config[\"DATABASE_PATH\"], task_id)\n    if not deleted:\n        return jsonify({\"error\": \"Tarea no encontrada.\"}), 404\n    return jsonify({\"deleted\": True, \"id\": task_id}), 200\n```\nFILE: run.py\n\n```python\nfrom app import create_app\n\napp = create_app()\n\nif __name__ == \"__main__\":\n    app.run(host=\"127.0.0.1\", port=5000, debug=app.config[\"DEBUG\"])\n```",
+      "timestamp": "2026-12-24 01:01:46",
+      "files": [
+        "app/init.py",
+        "app/config.py",
+        "app/db.py",
+        "app/service.py",
+        "app/routes.py",
+        "run.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "app/init.py": "app/init.py: def create_app()",
+    "app/config.py": "app/config.py: class Config []",
+    "app/db.py": "app/db.py: def init_db(db_path); def get_connection(db_path)",
+    "app/service.py": "app/service.py: def create_task(db_path, title); def list_tasks(db_path); def toggle_task(db_path, task_id); def delete_task(db_path, task_id); def _row_to_dict(row)",
+    "app/routes.py": "app/routes.py: def health(); def get_tasks(); def post_task(); def patch_toggle_task(task_id); def remove_task(task_id)",
+    "run.py": "run.py: (6 lines implemented)"
+  },
+  "attachments": []
+}
