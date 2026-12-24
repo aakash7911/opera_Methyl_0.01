@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 95,
-  "samples_added": 136,
-  "ai_generated_questions": 75,
+  "cycles_completed": 96,
+  "samples_added": 137,
+  "ai_generated_questions": 76,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -82,24 +82,25 @@
     "मेथिल, Python और `sqlite3` का उपयोग करके एक पूरा, विस्तृत और चलाने योग्य (runnable) कार्य प्रबंधन (Task Manager) CLI एप्लिकेशन लिखो, जिसमें कार्य जोड़ने, सूची देखने, पूरा करने और हटाने की सुविधा हो। इसे कई फ़ाइलों में (`FILE: path`) विभाजित करो।",
     "Methyl, can you write complete, detailed, and runnable Python code for a multi-file asynchronous job queue and worker pool backed by SQLite, complete with exponential backoff retries, graceful shutdown on SIGINT/SIGTERM, and a CLI to enqueue and run workers?",
     "Methyl, necesito crear un pequeño gestor de tareas en Python usando `argparse` y SQLite desde la terminal, con comandos para añadir, listar y marcar tareas como completadas. ¿Puedes darme un ejemplo completo y ejecutable?",
-    "Methyl, j'aimerais créer une API REST complète et exécutable en Node.js avec TypeScript, Express et SQLite pour gérer des notes (création, lecture, mise à jour, suppression). Peux-tu me fournir le code et m'expliquer comment le lancer ?"
+    "Methyl, j'aimerais créer une API REST complète et exécutable en Node.js avec TypeScript, Express et SQLite pour gérer des notes (création, lecture, mise à jour, suppression). Peux-tu me fournir le code et m'expliquer comment le lancer ?",
+    "মিথাইল, আমি প্রতিদিন আমার খরচ আর জরুরি কাজের রিমাইন্ডার সহজে ট্র্যাক করতে চাই—ফোন বা কম্পিউটারে কোনো জটিল অ্যাপ ছাড়াই শুরু করার সবচেয়ে ভালো উপায় কী?"
   ],
-  "last_run_at": "2026-12-24 11:01:00",
+  "last_run_at": "2026-12-24 11:08:18",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'aimerais créer une API REST complète et exécutable en Node.js avec TypeScript, Express et SQLite pour gérer des notes (création, lecture, mise à jour, suppression). Peux-tu me fournir le code et m'expliquer comment le lancer ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমি প্রতিদিন আমার খরচ আর জরুরি কাজের রিমাইন্ডার সহজে ট্র্যাক করতে চাই—ফোন বা কম্পিউটারে কোনো জটিল অ্যাপ ছাড়াই শুরু করার সবচেয়ে ভালো উপায় কী?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 148,
+  "total_corpus_samples": 149,
   "total_clusters": 10,
-  "vocab_size": 6385,
+  "vocab_size": 6455,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 31,
     "identity_memory": 28,
     "image_vision_media": 5,
-    "general_dialogue": 28,
+    "general_dialogue": 29,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -108,10 +109,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 136,
+    "step": 137,
     "target_steps": 2000,
-    "progress_pct": 29.14,
-    "total_tokens_trained": 9034,
+    "progress_pct": 27.26,
+    "total_tokens_trained": 9105,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -121,16 +122,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2594,
+    "current_loss": 2.5689,
     "best_loss": 0.7487,
-    "perplexity": 9.58,
+    "perplexity": 13.05,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 31,
       "identity_memory": 18,
       "image_vision_media": 5,
-      "general_dialogue": 28,
+      "general_dialogue": 29,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 3,
@@ -139,19 +140,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 25,
-      "hindi_devanagari": 29,
+      "hindi_devanagari": 30,
       "european_latin": 19,
       "cjk_japanese": 8,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 112,
-        "loss": 2.303,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 28.09
-      },
       {
         "step": 113,
         "loss": 2.413,
@@ -319,32 +313,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 29.14
+      },
+      {
+        "step": 137,
+        "loss": 2.5689,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.26
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 148,
+    "current_samples": 149,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 352,
-        "estimated_days_left": 2.0,
+        "remaining_samples": 351,
+        "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2852,
+        "remaining_samples": 2851,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9852,
+        "remaining_samples": 9851,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
