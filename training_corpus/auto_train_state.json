@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 45,
-  "samples_added": 92,
-  "ai_generated_questions": 29,
+  "cycles_completed": 46,
+  "samples_added": 93,
+  "ai_generated_questions": 30,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -38,19 +38,20 @@
     "মেথিল, আর মাত্র দু'মাস পরেই আমার বিশ্ববিদ্যালয়ের ডেটা স্ট্রাকচারস এবং অ্যালগরিদম (DSA) পরীক্ষা। রিকার্সন, গ্রাফ ট্রাভার্সাল আর ডায়নামিক প্রোগ্রামিংয়ের মতো জটিল বিষয়গুলো কীভাবে গুছিয়ে পড়ে দ্রুত আত্মস্থ করতে পারি, তার একটি কার্যকরী স্টাডি প্ল্যান ও প্র্যাকটিস কৌশল দাও।",
     "मेथिल, माझी एमपीएससी (MPSC) पूर्वपरीक्षेसाठी फक्त दोन महिने उरले आहेत आणि भारतीय राज्यघटना व इतिहास हे दोन विषय मला लवकर आणि पक्के करायचे आहेत. या कमी वेळेत मी प्रभावी रिव्हिजन कशी करू?",
     "மெத்தில், இன்னும் இரண்டு மாதங்களில் என் போட்டித் தேர்வு வருகிறது. வரலாறு மற்றும் அரசியல் அமைப்பு பாடங்களை மறக்காமல் நினைவில் வைத்துக் கொள்ளவும், குறைந்த நேரத்தில் சிறப்பாகத் திருப்புதல் செய்யவும் ஒரு நடைமுறைத் திட்டத்தைத் தாருங்கள்.",
-    "メチル、大学の線形代数の期末試験まであと1か月半しかありません。行列の固有値・固有ベクトルと対角化の分野が苦手で、限られた時間で効率よく点数を伸ばす勉強法と、復習スケジュールの立て方を教えてください。"
+    "メチル、大学の線形代数の期末試験まであと1か月半しかありません。行列の固有値・固有ベクトルと対角化の分野が苦手で、限られた時間で効率よく点数を伸ばす勉強法と、復習スケジュールの立て方を教えてください。",
+    "Methyl, mera UPSC prelims ka exam ab sirf 3 mahine dur hai aur modern Indian history mein freedom movement ke timelines aur movements mix ho jaate hain. Kam time mein isko strong kaise karun?"
   ],
-  "last_run_at": "2026-12-24 04:54:44",
+  "last_run_at": "2026-12-24 05:03:30",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、大学の線形代数の期末試験まであと1か月半しかありません。行列の固有値・固有ベクトルと対角化の分野が苦手で、限られた時間で効率よく点数を伸ばす勉強法と、復習スケジュールの立て方を教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mera UPSC prelims ka exam ab sirf 3 mahine dur hai aur modern Indian history mein freedom movement ke timelines aur movements mix ho jaate hain. Kam time mein isko strong kaise karun?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 100,
+  "total_corpus_samples": 101,
   "total_clusters": 10,
-  "vocab_size": 4158,
+  "vocab_size": 4248,
   "cluster_counts": {
-    "greeting_casual": 30,
+    "greeting_casual": 31,
     "multilingual_all": 3,
     "coding_web_dev": 8,
     "identity_memory": 19,
@@ -64,10 +65,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 92,
+    "step": 93,
     "target_steps": 2000,
-    "progress_pct": 32.1,
-    "total_tokens_trained": 5910,
+    "progress_pct": 30.05,
+    "total_tokens_trained": 5981,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -77,11 +78,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.5504,
+    "current_loss": 1.8875,
     "best_loss": 0.7487,
-    "perplexity": 4.71,
+    "perplexity": 6.6,
     "clusters_trained": {
-      "greeting_casual": 30,
+      "greeting_casual": 31,
       "multilingual_all": 3,
       "coding_web_dev": 8,
       "identity_memory": 13,
@@ -93,7 +94,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 43,
+      "hinglish": 44,
       "english": 22,
       "hindi_devanagari": 14,
       "european_latin": 7,
@@ -101,13 +102,6 @@
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 68,
-        "loss": 1.0065,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 34.69
-      },
       {
         "step": 69,
         "loss": 1.0218,
@@ -275,32 +269,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 32.1
+      },
+      {
+        "step": 93,
+        "loss": 1.8875,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 30.05
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 100,
+    "current_samples": 101,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 400,
+        "remaining_samples": 399,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2900,
+        "remaining_samples": 2899,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9900,
+        "remaining_samples": 9899,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
