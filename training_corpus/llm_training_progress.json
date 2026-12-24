@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 75,
+  "step": 76,
   "target_steps": 2000,
-  "progress_pct": 33.13,
-  "total_tokens_trained": 4703,
-  "vocab_size": 493,
+  "progress_pct": 33.17,
+  "total_tokens_trained": 4774,
+  "vocab_size": 497,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,13 +14,13 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.2953,
+  "current_loss": 1.2949,
   "best_loss": 0.8047,
   "perplexity": 3.65,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 11,
+    "coding_web_dev": 12,
     "identity_memory": 8,
     "image_vision_media": 4,
     "general_dialogue": 7,
@@ -30,7 +30,7 @@
     "web_research_task": 2
   },
   "languages_trained": {
-    "hinglish": 41,
+    "hinglish": 42,
     "english": 20,
     "hindi_devanagari": 8,
     "european_latin": 3,
@@ -38,13 +38,6 @@
     "indic_regional": 1
   },
   "loss_history": [
-    {
-      "step": 51,
-      "loss": 6.2139,
-      "cluster": "phone_automation",
-      "language": "hinglish",
-      "progress_pct": 1.88
-    },
     {
       "step": 52,
       "loss": 6.186,
@@ -212,6 +205,13 @@
       "cluster": "identity_memory",
       "language": "cjk_japanese",
       "progress_pct": 33.13
+    },
+    {
+      "step": 76,
+      "loss": 1.2949,
+      "cluster": "coding_web_dev",
+      "language": "hinglish",
+      "progress_pct": 33.17
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -228,7 +228,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 493,
+    "vocab_size": 497,
     "merges": [
       [
         110,
@@ -1369,6 +1369,26 @@
         466,
         176,
         492
+      ],
+      [
+        106,
+        124,
+        493
+      ],
+      [
+        74,
+        89,
+        494
+      ],
+      [
+        125,
+        113,
+        495
+      ],
+      [
+        119,
+        106,
+        496
       ]
     ]
   }
