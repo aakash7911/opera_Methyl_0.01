@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-24 02:54:30",
-  "total_samples": 86,
+  "updated_at": "2026-12-24 03:01:51",
+  "total_samples": 87,
   "total_clusters": 10,
-  "vocab_size": 2836,
+  "vocab_size": 2927,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -231,26 +231,27 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 1,
+      "samples": 2,
       "languages": {
-        "european_latin": 1
+        "european_latin": 1,
+        "english": 1
       },
       "top_tokens": [
         "de",
         "antes",
         "artículo",
+        "before",
+        "booking",
+        "can",
+        "case",
+        "casual",
+        "chicago",
+        "chilly",
         "confiable",
-        "cómo",
-        "es",
-        "información",
-        "investigación",
-        "la",
-        "o",
-        "para",
-        "puedo"
+        "cultural"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-16 15:38:04"
+      "avg_quality": 0.972,
+      "updated_at": "2026-12-24 03:01:51"
     }
   },
   "dedup_hashes": [
@@ -339,6 +340,7 @@
     "80782fc8650b71528b7e7fd6",
     "84fb38d128e0a0b67d075e98",
     "bbe2ac562d8e2e7307141a38",
-    "cbde0d2fe8062f436a9102db"
+    "cbde0d2fe8062f436a9102db",
+    "939bc95bfd28ae0a32faf230"
   ]
 }
