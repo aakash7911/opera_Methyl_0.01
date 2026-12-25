@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 111,
-  "samples_added": 144,
-  "ai_generated_questions": 82,
+  "cycles_completed": 112,
+  "samples_added": 145,
+  "ai_generated_questions": 83,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -90,17 +90,18 @@
     "メチル、個人のポートフォリオサイトを新しく立ち上げる時、最近のトレンドやレイアウト構成で押さえておくべきポイントをWebでリサーチしてまとめてもらえるかな？",
     "Methyl, web research karke bata sakte ho ki India mein ek naya cloud kitchen shuru karne ke liye kaun-kaun se licenses aur registrations zaroori hote hain, aur approximate cost kya aati hai?",
     "मेथिल, क्या तुम वेब रिसर्च करके बता सकते हो कि भारत में किसी नए ई-कॉमर्स स्टार्टअप के लिए पेमेंट गेटवे चुनते समय किन बातों का ध्यान रखना चाहिए और कौन-से विकल्प लोकप्रिय हैं?",
-    "Methyl, can you do some web research and share what pricing models work best for a B2B SaaS startup launching an AI workflow automation tool for mid-market teams?"
+    "Methyl, can you do some web research and share what pricing models work best for a B2B SaaS startup launching an AI workflow automation tool for mid-market teams?",
+    "Methyl, ¿puedes hacer una búsqueda web para recomendarme las mejores herramientas gratuitas o de código abierto de automatización de navegador y extracción web, y explicar cuál conviene más según mi nivel técnico?"
   ],
-  "last_run_at": "2026-12-25 07:44:05",
+  "last_run_at": "2026-12-25 07:51:16",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, can you do some web research and share what pricing models work best for a B2B SaaS startup launching an AI workflow automation tool for mid-market teams?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, ¿puedes hacer una búsqueda web para recomendarme las mejores herramientas gratuitas o de código abierto de automatización de navegador y extracción web, y explicar cuál conviene más según mi nivel técnico?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 163,
+  "total_corpus_samples": 164,
   "total_clusters": 10,
-  "vocab_size": 7155,
+  "vocab_size": 7218,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
@@ -111,15 +112,15 @@
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
-    "web_research_task": 2
+    "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 144,
+    "step": 145,
     "target_steps": 2000,
-    "progress_pct": 28.86,
-    "total_tokens_trained": 9602,
+    "progress_pct": 28.52,
+    "total_tokens_trained": 9673,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -129,9 +130,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3469,
+    "current_loss": 2.4064,
     "best_loss": 0.8047,
-    "perplexity": 10.45,
+    "perplexity": 11.09,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
@@ -142,24 +143,17 @@
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
-      "web_research_task": 2
+      "web_research_task": 3
     },
     "languages_trained": {
       "hinglish": 48,
       "english": 29,
       "hindi_devanagari": 32,
-      "european_latin": 18,
+      "european_latin": 19,
       "cjk_japanese": 9,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 120,
-        "loss": 2.2791,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 28.5
-      },
       {
         "step": 121,
         "loss": 2.2682,
@@ -327,32 +321,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 28.86
+      },
+      {
+        "step": 145,
+        "loss": 2.4064,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 28.52
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 163,
+    "current_samples": 164,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 337,
+        "remaining_samples": 336,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2837,
+        "remaining_samples": 2836,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9837,
+        "remaining_samples": 9836,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
