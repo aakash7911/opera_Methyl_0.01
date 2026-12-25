@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 22:44:36",
-  "total_samples": 94,
+  "updated_at": "2026-12-25 22:52:02",
+  "total_samples": 95,
   "total_clusters": 10,
-  "vocab_size": 3200,
+  "vocab_size": 3257,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,10 +86,11 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 13,
+      "samples": 14,
       "languages": {
         "hinglish": 6,
-        "hindi_devanagari": 7
+        "hindi_devanagari": 7,
+        "cjk_japanese": 1
       },
       "top_tokens": [
         "kiya",
@@ -99,14 +100,14 @@
         "आणि",
         "और",
         "acha",
+        "file",
         "ho",
         "hosted",
-        "mena",
-        "platfform",
-        "policy"
+        "jsonファイルで永続化できる",
+        "mena"
       ],
-      "avg_quality": 0.973,
-      "updated_at": "2026-12-25 21:58:43"
+      "avg_quality": 0.976,
+      "updated_at": "2026-12-25 22:52:02"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -350,6 +351,7 @@
     "b929d61af3fcb50bf32c2af6",
     "36249e39777251348f44edc7",
     "3b145b6738602417fa531ff0",
-    "7b751bc6da9a1ba26a713a0a"
+    "7b751bc6da9a1ba26a713a0a",
+    "e95027760aacae98686565af"
   ]
 }
