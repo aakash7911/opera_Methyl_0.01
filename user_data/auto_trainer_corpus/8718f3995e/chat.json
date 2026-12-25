@@ -1,0 +1,23 @@
+{
+  "chat_id": "8718f3995e",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-25 14:21:42",
+  "updated_at": "2026-12-25 14:24:13",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: [Ek complete responsive portfolio website banao detailed HTML]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-25 14:24:13",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question \u0ba4\u0bae\u0bbf\u0bb4\u0bcd\u0ba8\u0bbe\u0b9f\u0bcd\u0b9f\u0bbf\u0bb2\u0bcd \u0b92\u0bb0\u0bc1 \u0b9a\u0bbf\u0bb1\u0bc1 \u0ba4\u0bca\u0bb4\u0bbf\u0bb2\u0bcd \u0ba4\u0bca\u0b9f\u0b99\u0bcd\u0b95",
+      "timestamp": "2026-12-25 14:24:13",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
