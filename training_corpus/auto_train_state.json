@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 116,
-  "samples_added": 149,
-  "ai_generated_questions": 87,
+  "cycles_completed": 117,
+  "samples_added": 150,
+  "ai_generated_questions": 88,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -95,21 +95,22 @@
     "Methyl, peux-tu me fournir un code complet, détaillé et exécutable en Python (avec SQLite et tests unitaires) pour une application en ligne de commande de suivi des dépenses personnelles, structuré en plusieurs fichiers avec `FILE: chemin` et des blocs de code ?",
     "মেথিল, Python, FastAPI এবং SQLite ব্যবহার করে একটি পূর্ণাঙ্গ ও চালানোর উপযোগী টাস্ক ম্যানেজার REST API তৈরি করে দাও, যেখানে একাধিক ফাইলে (`FILE: path` আকারে) ডাটাবেস কানেকশন, মডেল, রাউটার, এবং টেস্ট কোড থাকবে।",
     "मेथिल, मला Python, FastAPI आणि SQLite वापरून पूर्ण, चालवता येण्याजोगा (runnable) टास्क मॅनेजर REST API हवा आहे. कृपया मल्टी-फाइल (`FILE: path`) रचनेसह संपूर्ण कोड देशील का?",
-    "மெத்தில், Python, FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API-க்கான பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா?"
+    "மெத்தில், Python, FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API-க்கான பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா?",
+    "メチル、Pythonの標準ライブラリ（`sqlite3`、`argparse`、`datetime`）だけを使って、ローカルで動作する完全で詳細なタスク管理CLIツールの実行可能なコードを複数ファイル（`FILE: パス`）で作成してください。タスクの追加、一覧表示、完了切替、削除、およびSQLiteデータベースの自動初期化を含めてください。"
   ],
-  "last_run_at": "2026-12-25 08:24:24",
+  "last_run_at": "2026-12-25 08:33:04",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், Python, FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API-க்கான பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、Pythonの標準ライブラリ（`sqlite3`、`argparse`、`datetime`）だけを使って、ローカルで動作する完全で詳細なタスク管理CLIツールの実行可能なコードを複数ファイル（`FILE: パス`）で作成してください。タスクの追加、一覧表示、完了切替、削除、およびSQLiteデータベースの自動初期化を含めてください。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 168,
+  "total_corpus_samples": 169,
   "total_clusters": 10,
-  "vocab_size": 7308,
+  "vocab_size": 7321,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 20,
+    "coding_web_dev": 21,
     "identity_memory": 53,
     "image_vision_media": 4,
     "general_dialogue": 40,
@@ -121,10 +122,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 149,
+    "step": 150,
     "target_steps": 2000,
-    "progress_pct": 29.67,
-    "total_tokens_trained": 9957,
+    "progress_pct": 29.23,
+    "total_tokens_trained": 10028,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -134,13 +135,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2423,
+    "current_loss": 2.3188,
     "best_loss": 0.8047,
-    "perplexity": 9.41,
+    "perplexity": 10.16,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 20,
+      "coding_web_dev": 21,
       "identity_memory": 35,
       "image_vision_media": 4,
       "general_dialogue": 40,
@@ -154,17 +155,10 @@
       "english": 29,
       "hindi_devanagari": 34,
       "european_latin": 20,
-      "cjk_japanese": 9,
+      "cjk_japanese": 10,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 125,
-        "loss": 1.9213,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.88
-      },
       {
         "step": 126,
         "loss": 2.1878,
@@ -332,32 +326,39 @@
         "cluster": "coding_web_dev",
         "language": "indic_regional",
         "progress_pct": 29.67
+      },
+      {
+        "step": 150,
+        "loss": 2.3188,
+        "cluster": "coding_web_dev",
+        "language": "cjk_japanese",
+        "progress_pct": 29.23
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 168,
+    "current_samples": 169,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 332,
+        "remaining_samples": 331,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2832,
+        "remaining_samples": 2831,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9832,
+        "remaining_samples": 9831,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
