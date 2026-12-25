@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 42,
+  "cycles_completed": 44,
   "samples_added": 91,
   "ai_generated_questions": 28,
   "consolidated_turns": 60,
@@ -39,20 +39,20 @@
     "Peux-tu créer un projet Python complet, détaillé et directement exécutable en ligne de commande pour gérer l'inventaire d'un petit entrepôt, suivre les quantités en stock, enregistrer les entrées et sorties, déclencher des alertes de stock bas et sauvegarder les données dans un fichier JSON local ? Fournis l'architecture multi-fichiers avec `FILE: chemin` et des blocs de code complets.",
     "একটি ছোট ক্লিনিক বা ডাক্তারের চেম্বারের অ্যাপয়েন্টমেন্ট এবং রোগীর ভিজিট রেকর্ড ম্যানেজ করার জন্য Python দিয়ে একটি সম্পূর্ণ, বিস্তারিত ও সরাসরি চালানোর যোগ্য (runnable) প্রজেক্ট তৈরি করে দাও। JSON ফাইলে ডেটা সেভ হবে এবং একাধিক ফাইলে (multi-file `FILE: path` + code blocks) কাঠামোবদ্ধ কোড দাও।"
   ],
-  "last_run_at": "2026-12-25 23:40:57",
+  "last_run_at": "2026-12-25 23:44:52",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "একটি ছোট ক্লিনিক বা ডাক্তারের চেম্বারের অ্যাপয়েন্টমেন্ট এবং রোগীর ভিজিট রেকর্ড ম্যানেজ করার জন্য Python দিয়ে একটি সম্পূর্ণ, বিস্তারিত ও সরাসরি চালানোর যোগ্য (runnable) প্রজেক্ট তৈরি করে দাও। JSON ফাইলে ডেটা সেভ হবে এবং একাধিক ফাইলে (multi-file `FILE: path` + code blocks) কাঠামোবদ্ধ কোড দাও।",
-  "last_teacher": "browser_teacher",
+  "last_language": "Tamil",
+  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 98,
+  "total_corpus_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3340,
+  "vocab_size": 325,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 19,
-    "identity_memory": 14,
+    "identity_memory": 15,
     "image_vision_media": 4,
     "general_dialogue": 11,
     "phone_automation": 8,
@@ -279,27 +279,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 98,
+    "current_samples": 99,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 402,
+        "remaining_samples": 401,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2902,
+        "remaining_samples": 2901,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9902,
+        "remaining_samples": 9901,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
