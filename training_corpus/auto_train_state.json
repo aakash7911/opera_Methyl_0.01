@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 106,
-  "samples_added": 139,
-  "ai_generated_questions": 77,
+  "cycles_completed": 107,
+  "samples_added": 140,
+  "ai_generated_questions": 78,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -85,24 +85,25 @@
     "Methyl, ¿puedes investigar en la web cuáles son los requisitos principales, los ingresos mínimos y las vías de solicitud para obtener la visa de nómada digital en España en 2026?",
     "Methyl, peux-tu faire une recherche sur le web pour m'expliquer comment fonctionnent les programmes de fidélité dans les cafés indépendants et ce qui pousse les clients à y revenir ?",
     "মিথাইল, ওয়েব রিসার্চ করে একটু জানাতে পারবে যে একটি ছোট লোকাল ক্যাফে বা বেকারির জন্য লোকাল এসইও (Local SEO) শুরু করার মূল ধাপগুলো কী কী?",
-    "मेथिल, वेब रिसर्च करून सांगू शकशील का की महाराष्ट्रातील एखाद्या नवीन लहान व्यवसायासाठी MSME (उद्यम) नोंदणी करताना कोणते फायदे, निकष आणि कागदपत्रे विचारात घ्यावी लागतात?"
+    "मेथिल, वेब रिसर्च करून सांगू शकशील का की महाराष्ट्रातील एखाद्या नवीन लहान व्यवसायासाठी MSME (उद्यम) नोंदणी करताना कोणते फायदे, निकष आणि कागदपत्रे विचारात घ्यावी लागतात?",
+    "மெத்தில், ஒரு சிறிய சில்லறை விற்பனைக் கடைக்கு (retail store) சரியான POS பில்லிங் மென்பொருளை (POS billing software) தேர்ந்தெடுக்கும்போது எந்த முக்கிய அம்சங்களை இணையத்தில் ஆராய்ந்து ஒப்பிட வேண்டும் என்று சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-25 07:08:26",
+  "last_run_at": "2026-12-25 07:15:26",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, वेब रिसर्च करून सांगू शकशील का की महाराष्ट्रातील एखाद्या नवीन लहान व्यवसायासाठी MSME (उद्यम) नोंदणी करताना कोणते फायदे, निकष आणि कागदपत्रे विचारात घ्यावी लागतात?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், ஒரு சிறிய சில்லறை விற்பனைக் கடைக்கு (retail store) சரியான POS பில்லிங் மென்பொருளை (POS billing software) தேர்ந்தெடுக்கும்போது எந்த முக்கிய அம்சங்களை இணையத்தில் ஆராய்ந்து ஒப்பிட வேண்டும் என்று சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 158,
+  "total_corpus_samples": 159,
   "total_clusters": 10,
-  "vocab_size": 6890,
+  "vocab_size": 6991,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 51,
     "image_vision_media": 4,
-    "general_dialogue": 37,
+    "general_dialogue": 38,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -111,10 +112,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 139,
+    "step": 140,
     "target_steps": 2000,
-    "progress_pct": 28.52,
-    "total_tokens_trained": 9247,
+    "progress_pct": 28.56,
+    "total_tokens_trained": 9318,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -124,16 +125,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3749,
+    "current_loss": 2.374,
     "best_loss": 0.8047,
-    "perplexity": 10.75,
+    "perplexity": 10.74,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 33,
       "image_vision_media": 4,
-      "general_dialogue": 37,
+      "general_dialogue": 38,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -145,16 +146,9 @@
       "hindi_devanagari": 31,
       "european_latin": 18,
       "cjk_japanese": 8,
-      "indic_regional": 7
+      "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 115,
-        "loss": 2.2497,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.52
-      },
       {
         "step": 116,
         "loss": 2.2089,
@@ -322,32 +316,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.52
+      },
+      {
+        "step": 140,
+        "loss": 2.374,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 28.56
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 158,
+    "current_samples": 159,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 342,
+        "remaining_samples": 341,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2842,
+        "remaining_samples": 2841,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9842,
+        "remaining_samples": 9841,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
