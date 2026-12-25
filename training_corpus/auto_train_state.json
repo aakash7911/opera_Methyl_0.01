@@ -3,8 +3,8 @@
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
   "cycles_completed": 42,
-  "samples_added": 90,
-  "ai_generated_questions": 27,
+  "samples_added": 91,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -36,21 +36,22 @@
     "எனது தனிப்பட்ட செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டைக் கண்காணிக்க Python மூலம் முழுமையான, விரிவான மற்றும் உடனடியாக இயக்கக்கூடிய திட்டத்தை உருவாக்க முடியுமா? பல கோப்புகளை (`FILE: path`) பிரித்து முழு குறியீட்டையும் தாருங்கள்.",
     "図書館の蔵書管理と貸出・返却をローカルのJSONファイルで永続化できる、完全で実行可能なPythonプロジェクトを作成してください。複数ファイル構成（`FILE: path` 形式とコードブロック）で、CLIメニューから本の登録、一覧表示、貸出、返却、検索、期限超過チェックができるように実装してください。",
     "Mujhe gym membership aur member check-in/check-out track karne ke liye ek complete, detailed aur directly runnable Python CLI project chahiye jo data ko local JSON file mein save kare aur CLI commands (`add-member`, `checkin`, `checkout`, `status`, `report`) ke saath kaam kare. Multi-file structure (`FILE: path`) aur full code dena.",
-    "Peux-tu créer un projet Python complet, détaillé et directement exécutable en ligne de commande pour gérer l'inventaire d'un petit entrepôt, suivre les quantités en stock, enregistrer les entrées et sorties, déclencher des alertes de stock bas et sauvegarder les données dans un fichier JSON local ? Fournis l'architecture multi-fichiers avec `FILE: chemin` et des blocs de code complets."
+    "Peux-tu créer un projet Python complet, détaillé et directement exécutable en ligne de commande pour gérer l'inventaire d'un petit entrepôt, suivre les quantités en stock, enregistrer les entrées et sorties, déclencher des alertes de stock bas et sauvegarder les données dans un fichier JSON local ? Fournis l'architecture multi-fichiers avec `FILE: chemin` et des blocs de code complets.",
+    "একটি ছোট ক্লিনিক বা ডাক্তারের চেম্বারের অ্যাপয়েন্টমেন্ট এবং রোগীর ভিজিট রেকর্ড ম্যানেজ করার জন্য Python দিয়ে একটি সম্পূর্ণ, বিস্তারিত ও সরাসরি চালানোর যোগ্য (runnable) প্রজেক্ট তৈরি করে দাও। JSON ফাইলে ডেটা সেভ হবে এবং একাধিক ফাইলে (multi-file `FILE: path` + code blocks) কাঠামোবদ্ধ কোড দাও।"
   ],
-  "last_run_at": "2026-12-25 23:40:00",
+  "last_run_at": "2026-12-25 23:40:57",
   "last_cluster": "detailed_code_gen",
   "last_language": "Bengali",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
-  "last_teacher": "consolidation_only",
-  "last_error": "Render workflow job poll timeout",
-  "total_corpus_samples": 97,
+  "last_prompt": "একটি ছোট ক্লিনিক বা ডাক্তারের চেম্বারের অ্যাপয়েন্টমেন্ট এবং রোগীর ভিজিট রেকর্ড ম্যানেজ করার জন্য Python দিয়ে একটি সম্পূর্ণ, বিস্তারিত ও সরাসরি চালানোর যোগ্য (runnable) প্রজেক্ট তৈরি করে দাও। JSON ফাইলে ডেটা সেভ হবে এবং একাধিক ফাইলে (multi-file `FILE: path` + code blocks) কাঠামোবদ্ধ কোড দাও।",
+  "last_teacher": "browser_teacher",
+  "last_error": "",
+  "total_corpus_samples": 98,
   "total_clusters": 10,
-  "vocab_size": 3299,
+  "vocab_size": 3340,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 18,
+    "coding_web_dev": 19,
     "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 11,
@@ -61,11 +62,11 @@
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "numpy",
-    "step": 90,
+    "backend": "pure_python",
+    "step": 91,
     "target_steps": 2000,
-    "progress_pct": 29.55,
-    "total_tokens_trained": 5768,
+    "progress_pct": 29.5,
+    "total_tokens_trained": 5839,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -75,13 +76,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9521,
+    "current_loss": 1.9652,
     "best_loss": 0.7484,
-    "perplexity": 7.04,
+    "perplexity": 7.14,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 18,
+      "coding_web_dev": 19,
       "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 11,
@@ -93,19 +94,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 22,
-      "hindi_devanagari": 12,
+      "hindi_devanagari": 13,
       "european_latin": 7,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 66,
-        "loss": 1.1296,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 33.86
-      },
       {
         "step": 67,
         "loss": 1.0337,
@@ -273,32 +267,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 29.55
+      },
+      {
+        "step": 91,
+        "loss": 1.9652,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.5
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 97,
+    "current_samples": 98,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 403,
+        "remaining_samples": 402,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2903,
+        "remaining_samples": 2902,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9903,
+        "remaining_samples": 9902,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
