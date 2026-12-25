@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer & Task Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Pomodoro Focus</h1>
+      <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle theme">
+        Dark Mode
+      </button>
+    </header>
+
+    <section class="timer-card" aria-live="polite">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-btn active" data-mode="focus" type="button">Focus (25m)</button>
+        <button class="mode-btn" data-mode="short" type="button">Short Break (5m)</button>
+        <button class="mode-btn" data-mode="long" type="button">Long Break (15m)</button>
+      </div>
+
+      <div id="timeDisplay" class="time-display">25:00</div>
+      <p id="statusText" class="status-text">Ready to focus</p>
+
+      <div class="controls">
+        <button id="startPauseBtn" class="btn btn-primary" type="button">Start</button>
+        <button id="resetBtn" class="btn btn-secondary" type="button">Reset</button>
+        <button id="soundTestBtn" class="btn btn-ghost" type="button">Test Sound</button>
+      </div>
+
+      <div class="session-meta">
+        <span>Completed Focus Sessions: <strong id="completedCount">0</strong></span>
+      </div>
+    </section>
+
+    <section class="tasks-card">
+      <h2>Tasks</h2>
+      <form id="taskForm" class="task-form">
+        <input
+          id="taskInput"
+          type="text"
+          placeholder="Add a task for this session..."
+          autocomplete="off"
+          required
+        />
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
