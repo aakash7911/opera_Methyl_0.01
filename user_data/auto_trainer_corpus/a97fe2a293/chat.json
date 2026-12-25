@@ -1,0 +1,27 @@
+{
+  "chat_id": "a97fe2a293",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-25 00:25:20",
+  "updated_at": "2026-12-25 00:28:52",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-25 00:28:52",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Agar kisi website se latest information nikalni ho, to main uske URL ya topic ke hisaab se live web search karke taaza updates, headlines, prices, ya announcements fetch kar sakta hoon, aur agar aap direct link ya HTML/API data do to usse zaroori details parse karke clean summary mein nikaal sakta hoon.\n\nKaise kaam karta hai step by step:\n\n- Direct Web Search: Aap topic, brand, ya keyword batate hain, aur main latest published pages, news, aur official updates dhoondh kar summarize karta hoon.\n\n- Specific Page / Link Analysis: Agar aap kisi specific website ya article ka link ya content share karte hain, to main uske main points, dates, aur facts nikaalta hoon.\n\n- Structured Extraction (Scraping / API): Agar aap khud kisi page se automatically data nikalna chahte hain, to official API ya HTML parsing script ke zariye clean JSON/text nikaala ja sakta hai.\n\n- Verification & Freshness: Latest results mein publish/update date aur source check karke purani ya outdated info ko filter kiya jata hai.\n\nEk simple Python example jo kisi webpage ka text fetch karke headlines ya paragraphs nikal sakta hai:\n\nFILE: fetch_latest.py\n\n```python\nfrom bs4 import BeautifulSoup\nimport requests\n\ndef get_page_headlines(url: str, limit: int = 5) -> list[str]:\n    headers = {\"User-Agent\": \"Mozilla/5.0\"}\n    response = requests.get(url, headers=headers, timeout=10)\n    response.raise_for_status()\n\n    soup = BeautifulSoup(response.text, \"html.parser\")\n    headlines = []\n\n    for tag in soup.find_all([\"h1\", \"h2\", \"h3\"]):\n        text = tag.get_text(\" \", strip=True)\n        if text and text not in headlines:\n            headlines.append(text)\n        if len(headlines) >= limit:\n            break\n\n    return headlines\n\nif __name__ == \"__main__\":\n    sample_url = \"https://example.com\"\n    for item in get_page_headlines(sample_url):\n        print(\"-\", item)\n```",
+      "timestamp": "2026-12-25 00:28:52",
+      "files": [
+        "fetch_latest.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "fetch_latest.py": "fetch_latest.py: def get_page_headlines(url, limit)"
+  },
+  "attachments": []
+}
