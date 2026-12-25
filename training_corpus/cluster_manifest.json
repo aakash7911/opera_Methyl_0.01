@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 11:00:07",
-  "total_samples": 183,
+  "updated_at": "2026-12-25 11:15:19",
+  "total_samples": 184,
   "total_clusters": 10,
-  "vocab_size": 7735,
+  "vocab_size": 7796,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -188,27 +188,27 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 3,
+      "samples": 4,
       "languages": {
-        "english": 2,
+        "english": 3,
         "hinglish": 1
       },
       "top_tokens": [
         "i",
-        "can",
         "up",
+        "can",
+        "coming",
+        "exam",
+        "give",
+        "have",
         "aa",
         "always",
         "apart",
-        "break",
-        "chemistry",
-        "college",
-        "coming",
-        "conditions",
-        "decision"
+        "biology",
+        "break"
       ],
-      "avg_quality": 0.953,
-      "updated_at": "2026-12-24 23:49:06"
+      "avg_quality": 0.954,
+      "updated_at": "2026-12-25 11:15:19"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -443,6 +443,7 @@
     "6900e62e6276ce653f417e8f",
     "67644ea23e419deba15af378",
     "a73b2be3fcd8de153ee55387",
-    "5c3f9221302220a7ff0ceccd"
+    "5c3f9221302220a7ff0ceccd",
+    "44e722bda38ee84743a3e9f1"
   ]
 }
