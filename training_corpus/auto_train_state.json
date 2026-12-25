@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 156,
-  "samples_added": 177,
-  "ai_generated_questions": 121,
+  "cycles_completed": 157,
+  "samples_added": 178,
+  "ai_generated_questions": 122,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -123,21 +123,22 @@
     "মিথাইল, আমাকে পাইথন (Python) ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) লোকাল JSON-ভিত্তিক টাস্ক ম্যানেজার ও রিটাই (retry) কিউ সিস্টেম তৈরি করে দাও, যেখানে একাধিক ফাইল থাকবে এবং প্রতিটি ফাইলের আগে `FILE: path` উল্লেখ থাকবে।",
     "メチル、Pythonの標準ライブラリとSQLiteを使って、支出記録・カテゴリ別集計・月間予算アラートを管理できる完全で詳細な実行可能コード（複数ファイルの `FILE: パス` 形式とコードブロック）を作成してください。",
     "मिथाइल, मुझे Python के मानक पुस्तकालय (Standard Library) और SQLite का उपयोग करके एक पूरी, विस्तृत और चलाने योग्य (runnable) मल्टी-फ़ाइल CLI हैबिट और दैनिक लक्ष्य ट्रैकर (Habit & Daily Goal Tracker) एप्लिकेशन बना कर दो, जिसमें आदत जोड़ना, आज की आदत लॉग करना, लगातार दिनों की स्ट्रीक (streak) गिनना और रिपोर्ट देखना शामिल हो।",
-    "Methyl, can you give me complete, detailed, runnable code in Python using only the standard library (`http.server`, `sqlite3`, `json`, `urllib.parse`, `hashlib`, `os`, `datetime`) to build a small personal expense tracker with a web UI, category summaries, and a monthly budget alert? Organize it across multiple files using `FILE: path` headers."
+    "Methyl, can you give me complete, detailed, runnable code in Python using only the standard library (`http.server`, `sqlite3`, `json`, `urllib.parse`, `hashlib`, `os`, `datetime`) to build a small personal expense tracker with a web UI, category summaries, and a monthly budget alert? Organize it across multiple files using `FILE: path` headers.",
+    "Methyl, ¿puedes darme el código completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas con prioridades, fechas límite y pruebas automatizadas? Organízalo en varios archivos usando `FILE: ruta` y bloques de código."
   ],
-  "last_run_at": "2026-12-25 13:35:55",
+  "last_run_at": "2026-12-25 13:43:06",
   "last_cluster": "detailed_code_gen",
-  "last_language": "English",
-  "last_prompt": "Methyl, can you give me complete, detailed, runnable code in Python using only the standard library (`http.server`, `sqlite3`, `json`, `urllib.parse`, `hashlib`, `os`, `datetime`) to build a small personal expense tracker with a web UI, category summaries, and a monthly budget alert? Organize it across multiple files using `FILE: path` headers.",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, ¿puedes darme el código completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas con prioridades, fechas límite y pruebas automatizadas? Organízalo en varios archivos usando `FILE: ruta` y bloques de código.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 196,
+  "total_corpus_samples": 197,
   "total_clusters": 10,
-  "vocab_size": 8355,
+  "vocab_size": 8359,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 38,
+    "coding_web_dev": 39,
     "identity_memory": 56,
     "image_vision_media": 4,
     "general_dialogue": 42,
@@ -149,10 +150,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 177,
+    "step": 178,
     "target_steps": 2000,
-    "progress_pct": 29.57,
-    "total_tokens_trained": 11945,
+    "progress_pct": 29.26,
+    "total_tokens_trained": 12016,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -162,13 +163,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4048,
+    "current_loss": 2.4608,
     "best_loss": 0.8047,
-    "perplexity": 11.08,
+    "perplexity": 11.71,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 38,
+      "coding_web_dev": 39,
       "identity_memory": 38,
       "image_vision_media": 4,
       "general_dialogue": 42,
@@ -181,18 +182,11 @@
       "hinglish": 50,
       "english": 33,
       "hindi_devanagari": 43,
-      "european_latin": 27,
+      "european_latin": 28,
       "cjk_japanese": 13,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 153,
-        "loss": 2.4038,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 28.8
-      },
       {
         "step": 154,
         "loss": 2.4508,
@@ -360,32 +354,39 @@
         "cluster": "coding_web_dev",
         "language": "english",
         "progress_pct": 29.57
+      },
+      {
+        "step": 178,
+        "loss": 2.4608,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 29.26
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 196,
+    "current_samples": 197,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 304,
+        "remaining_samples": 303,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2804,
+        "remaining_samples": 2803,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9804,
+        "remaining_samples": 9803,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
