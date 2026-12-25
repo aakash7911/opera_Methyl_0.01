@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 65,
-  "samples_added": 103,
-  "ai_generated_questions": 41,
+  "cycles_completed": 66,
+  "samples_added": 104,
+  "ai_generated_questions": 42,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -49,22 +49,23 @@
     "மெத்தில், நான் தமிழ்நாட்டில் உள்ள பாரம்பரிய நெசவுத் தொகுப்புகள் மற்றும் புவிசார் குறியீடு (GI) பெற்ற கைத்தறி சேலைகள் குறித்து இணையத்தில் ஆராய்ச்சி செய்து வருகிறேன். காஞ்சிபுரம், கோவை மற்றும் பரமக்குடி போன்ற இடங்களின் சிறப்புகள் மற்றும் தற்போதைய சந்தை நிலவரம் குறித்து எனக்கு விரிவான தகவல்களைத் தர முடியுமா?",
     "メチル、日本の地方自治体におけるオープンデータポータルの活用事例や公開フォーマットの傾向について調査してもらえますか？特に観光や防災分野での使われ方を知りたいです。",
     "Methyl, mujhe Indian electric vehicle charging infrastructure ke current trends aur major charging networks ke baare mein research karni hai. Kya tum bata sakte ho ki abhi market kaisa chal raha hai, kaunse players lead kar rahe hain, aur Tier-2/Tier-3 cities mein kya challenges aa rahe hain?",
-    "मेथिल, मैं अपने छोटे ई-कॉमर्स बिज़नेस के लिए भारत में टियर-2 और टियर-3 शहरों के लॉजिस्टिक्स और शिपिंग विकल्पों पर रिसर्च कर रहा हूँ। क्या तुम मुझे डिलीवरी पार्टनर्स, लागत को नियंत्रित करने के तरीके और कैश-ऑन-डिलीवरी (COD) से जुड़ी चुनौतियों के बारे में एक व्यवस्थित जानकारी दे सकते हो ताकि मैं सही निर्णय ले सकूँ?"
+    "मेथिल, मैं अपने छोटे ई-कॉमर्स बिज़नेस के लिए भारत में टियर-2 और टियर-3 शहरों के लॉजिस्टिक्स और शिपिंग विकल्पों पर रिसर्च कर रहा हूँ। क्या तुम मुझे डिलीवरी पार्टनर्स, लागत को नियंत्रित करने के तरीके और कैश-ऑन-डिलीवरी (COD) से जुड़ी चुनौतियों के बारे में एक व्यवस्थित जानकारी दे सकते हो ताकि मैं सही निर्णय ले सकूँ?",
+    "Methyl, can you research how municipal water utilities in the Pacific Northwest monitor real-time pipe leaks and compare acoustic sensor networks with satellite-based leak detection?"
   ],
-  "last_run_at": "2026-12-25 02:27:28",
+  "last_run_at": "2026-12-25 02:34:52",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मैं अपने छोटे ई-कॉमर्स बिज़नेस के लिए भारत में टियर-2 और टियर-3 शहरों के लॉजिस्टिक्स और शिपिंग विकल्पों पर रिसर्च कर रहा हूँ। क्या तुम मुझे डिलीवरी पार्टनर्स, लागत को नियंत्रित करने के तरीके और कैश-ऑन-डिलीवरी (COD) से जुड़ी चुनौतियों के बारे में एक व्यवस्थित जानकारी दे सकते हो ताकि मैं सही निर्णय ले सकूँ?",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you research how municipal water utilities in the Pacific Northwest monitor real-time pipe leaks and compare acoustic sensor networks with satellite-based leak detection?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 117,
+  "total_corpus_samples": 118,
   "total_clusters": 10,
-  "vocab_size": 4571,
+  "vocab_size": 4634,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 28,
+    "identity_memory": 29,
     "image_vision_media": 4,
     "general_dialogue": 19,
     "phone_automation": 9,
@@ -75,10 +76,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 103,
+    "step": 104,
     "target_steps": 2000,
-    "progress_pct": 28.71,
-    "total_tokens_trained": 6691,
+    "progress_pct": 29.07,
+    "total_tokens_trained": 6762,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -88,14 +89,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1555,
+    "current_loss": 2.1026,
     "best_loss": 0.8047,
-    "perplexity": 8.63,
+    "perplexity": 8.19,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
-      "identity_memory": 15,
+      "identity_memory": 16,
       "image_vision_media": 4,
       "general_dialogue": 19,
       "phone_automation": 9,
@@ -105,20 +106,13 @@
     },
     "languages_trained": {
       "hinglish": 44,
-      "english": 23,
+      "english": 24,
       "hindi_devanagari": 18,
       "european_latin": 9,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 79,
-        "loss": 1.7294,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 30.57
-      },
       {
         "step": 80,
         "loss": 1.7654,
@@ -286,32 +280,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.71
+      },
+      {
+        "step": 104,
+        "loss": 2.1026,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 29.07
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 117,
+    "current_samples": 118,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 383,
+        "remaining_samples": 382,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2883,
+        "remaining_samples": 2882,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9883,
+        "remaining_samples": 9882,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
