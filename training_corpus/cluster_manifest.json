@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 03:58:12",
-  "total_samples": 128,
+  "updated_at": "2026-12-25 04:05:35",
+  "total_samples": 129,
   "total_clusters": 10,
-  "vocab_size": 5407,
+  "vocab_size": 5501,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -137,10 +137,10 @@
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
-      "samples": 23,
+      "samples": 24,
       "languages": {
         "english": 2,
-        "hindi_devanagari": 12,
+        "hindi_devanagari": 13,
         "hinglish": 3,
         "cjk_japanese": 3,
         "indic_regional": 3
@@ -160,7 +160,7 @@
         "int"
       ],
       "avg_quality": 0.954,
-      "updated_at": "2026-12-25 03:35:55"
+      "updated_at": "2026-12-25 04:05:35"
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
@@ -386,6 +386,7 @@
     "8f7ab746cfa05d96d8bbae5d",
     "c3972f6c08a0aa85ccab74cd",
     "44168449b954b96a474b982b",
-    "cf793b0a00e5a6b6c0cf7405"
+    "cf793b0a00e5a6b6c0cf7405",
+    "d3f48bc05faab46acbbd578f"
   ]
 }
