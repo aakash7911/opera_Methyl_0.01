@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 86,
-  "samples_added": 121,
-  "ai_generated_questions": 59,
+  "cycles_completed": 87,
+  "samples_added": 122,
+  "ai_generated_questions": 60,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -67,24 +67,25 @@
     "Methyl, kya tum RBI ke UPI Lite aur special UPI transaction limits ke baare mein latest rules research karke bata sakte ho? Mujhe clear chahiye ki abhi per-transaction aur balance limits kya hain.",
     "मेथिल, क्या तुम भारत में सरकारी ज़मीन या प्रॉपर्टी रिकॉर्ड (जैसे खसरा, खतौनी या ई-डिस्ट्रिक्ट पोर्टल) ऑनलाइन चेक करने के तरीके और मुख्य सरकारी पोर्टल्स के बारे में रिसर्च करके समझा सकते हो? साथ ही यह भी बताओ कि ऑनलाइन रिकॉर्ड देखते समय किन बातों का ध्यान रखना चाहिए ताकि कोई धोखाधड़ी या गलत जानकारी न मिले।",
     "Methyl, can you look up what happened to the federal heat pump tax credit for 2026 in the US and what incentives homeowners can still get?",
-    "Methyl, peux-tu chercher comment fonctionnent les aides à la rénovation énergétique en France en 2026, notamment MaPrimeRénov' et ce qu'il faut vérifier avant de lancer des travaux ?"
+    "Methyl, peux-tu chercher comment fonctionnent les aides à la rénovation énergétique en France en 2026, notamment MaPrimeRénov' et ce qu'il faut vérifier avant de lancer des travaux ?",
+    "মেথিল, পশ্চিমবঙ্গে জমির খতিয়ান, দাগ নম্বর আর পর্চার তথ্য কীভাবে অনলাইনে যাচাই করা যায়, আর রেকর্ড ভুল থাকলে কী করণীয়?"
   ],
-  "last_run_at": "2026-12-25 05:10:14",
+  "last_run_at": "2026-12-25 05:17:36",
   "last_cluster": "web_research_task",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu chercher comment fonctionnent les aides à la rénovation énergétique en France en 2026, notamment MaPrimeRénov' et ce qu'il faut vérifier avant de lancer des travaux ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, পশ্চিমবঙ্গে জমির খতিয়ান, দাগ নম্বর আর পর্চার তথ্য কীভাবে অনলাইনে যাচাই করা যায়, আর রেকর্ড ভুল থাকলে কী করণীয়?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 135,
+  "total_corpus_samples": 136,
   "total_clusters": 10,
-  "vocab_size": 5777,
+  "vocab_size": 5841,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 39,
     "image_vision_media": 4,
-    "general_dialogue": 26,
+    "general_dialogue": 27,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -93,10 +94,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 121,
+    "step": 122,
     "target_steps": 2000,
-    "progress_pct": 28.6,
-    "total_tokens_trained": 7969,
+    "progress_pct": 28.1,
+    "total_tokens_trained": 8040,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -106,16 +107,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2682,
+    "current_loss": 2.3535,
     "best_loss": 0.8047,
-    "perplexity": 9.66,
+    "perplexity": 10.52,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 26,
       "image_vision_media": 4,
-      "general_dialogue": 26,
+      "general_dialogue": 27,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -124,19 +125,12 @@
     "languages_trained": {
       "hinglish": 46,
       "english": 26,
-      "hindi_devanagari": 23,
+      "hindi_devanagari": 24,
       "european_latin": 14,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 97,
-        "loss": 2.1935,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.28
-      },
       {
         "step": 98,
         "loss": 2.1082,
@@ -304,32 +298,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.6
+      },
+      {
+        "step": 122,
+        "loss": 2.3535,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.1
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 135,
+    "current_samples": 136,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 365,
+        "remaining_samples": 364,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2865,
+        "remaining_samples": 2864,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9865,
+        "remaining_samples": 9864,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
