@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 122,
-  "samples_added": 153,
-  "ai_generated_questions": 93,
+  "cycles_completed": 124,
+  "samples_added": 154,
+  "ai_generated_questions": 95,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -99,21 +99,22 @@
     "メチル、Pythonの標準ライブラリ（`sqlite3`、`argparse`、`datetime`）だけを使って、ローカルで動作する完全で詳細なタスク管理CLIツールの実行可能なコードを複数ファイル（`FILE: パス`）で作成してください。タスクの追加、一覧表示、完了切替、削除、およびSQLiteデータベースの自動初期化を含めてください。",
     "मेथिल, क्या तुम मुझे Python की मानक लाइब्रेरी (`sqlite3`, `argparse`, `datetime`, `pathlib`) का उपयोग करके एक पूरा, विस्तृत और चलने योग्य खर्च तथा बजट ट्रैकर CLI एप्लिकेशन बना सकते हो, जिसमें मल्टी-फ़ाइल संरचना (`FILE: path`) और स्पष्ट कोड ब्लॉक हों?",
     "Methyl, can you give me complete, detailed, and runnable code in Python using only the standard library (`sqlite3`, `argparse`, `datetime`, `pathlib`, `contextlib`) to build a local habit and streak tracker CLI with SQLite persistence, habit creation, check-ins, streak calculation, and a summary report?",
-    "Methyl, peux-tu me donner un code complet, détaillé et exécutable en Python utilisant uniquement la bibliothèque standard (`sqlite3`, `argparse`, `datetime`, `pathlib`) pour gérer un suivi de budget personnel en plusieurs fichiers avec `FILE: chemin` et des blocs de code ?"
+    "Methyl, peux-tu me donner un code complet, détaillé et exécutable en Python utilisant uniquement la bibliothèque standard (`sqlite3`, `argparse`, `datetime`, `pathlib`) pour gérer un suivi de budget personnel en plusieurs fichiers avec `FILE: chemin` et des blocs de code ?",
+    "मेथिल, मला Python ची मानक लायब्ररी (`sqlite3`, `argparse`, `json`, `datetime`) वापरून एक पूर्ण, तपशीलवार आणि चालवता येणारे CLI बुकमार्क व नोट्स व्यवस्थापक (Bookmark & Notes Manager) तयार करून दे. यात बुकमार्क्स जोडणे, टॅगनुसार शोधणे, वाचल्याची स्थिती अद्यतनित करणे आणि JSON मध्ये निर्यात करणे या सुविधा हव्यात. कृपया प्रत्येक फाइलसाठी `FILE: path` आणि पूर्ण कोड दे."
   ],
-  "last_run_at": "2026-12-25 09:10:13",
+  "last_run_at": "2026-12-25 09:26:32",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu me donner un code complet, détaillé et exécutable en Python utilisant uniquement la bibliothèque standard (`sqlite3`, `argparse`, `datetime`, `pathlib`) pour gérer un suivi de budget personnel en plusieurs fichiers avec `FILE: chemin` et des blocs de code ?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला Python ची मानक लायब्ररी (`sqlite3`, `argparse`, `json`, `datetime`) वापरून एक पूर्ण, तपशीलवार आणि चालवता येणारे CLI बुकमार्क व नोट्स व्यवस्थापक (Bookmark & Notes Manager) तयार करून दे. यात बुकमार्क्स जोडणे, टॅगनुसार शोधणे, वाचल्याची स्थिती अद्यतनित करणे आणि JSON मध्ये निर्यात करणे या सुविधा हव्यात. कृपया प्रत्येक फाइलसाठी `FILE: path` आणि पूर्ण कोड दे.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 172,
+  "total_corpus_samples": 173,
   "total_clusters": 10,
-  "vocab_size": 7367,
+  "vocab_size": 7389,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 24,
+    "coding_web_dev": 25,
     "identity_memory": 53,
     "image_vision_media": 4,
     "general_dialogue": 40,
@@ -125,10 +126,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 153,
+    "step": 154,
     "target_steps": 2000,
-    "progress_pct": 28.8,
-    "total_tokens_trained": 10241,
+    "progress_pct": 28.54,
+    "total_tokens_trained": 10312,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -138,13 +139,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4038,
+    "current_loss": 2.4508,
     "best_loss": 0.8047,
-    "perplexity": 11.07,
+    "perplexity": 11.6,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 24,
+      "coding_web_dev": 25,
       "identity_memory": 35,
       "image_vision_media": 4,
       "general_dialogue": 40,
@@ -156,19 +157,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 30,
-      "hindi_devanagari": 35,
+      "hindi_devanagari": 36,
       "european_latin": 21,
       "cjk_japanese": 10,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 129,
-        "loss": 2.3491,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.36
-      },
       {
         "step": 130,
         "loss": 2.4229,
@@ -336,32 +330,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 28.8
+      },
+      {
+        "step": 154,
+        "loss": 2.4508,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.54
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 172,
+    "current_samples": 173,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 328,
+        "remaining_samples": 327,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2828,
+        "remaining_samples": 2827,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9828,
+        "remaining_samples": 9827,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
