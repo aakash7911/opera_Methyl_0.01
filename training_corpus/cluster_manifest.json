@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 02:11:13",
-  "total_samples": 115,
+  "updated_at": "2026-12-25 02:20:13",
+  "total_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 4429,
+  "vocab_size": 4494,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -85,10 +85,10 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 27,
+      "samples": 28,
       "languages": {
         "hinglish": 8,
-        "hindi_devanagari": 8,
+        "hindi_devanagari": 9,
         "english": 2,
         "cjk_japanese": 2,
         "european_latin": 5,
@@ -105,11 +105,11 @@
         "name",
         "necesito",
         "antes",
-        "confiables",
-        "código"
+        "aur",
+        "charging"
       ],
       "avg_quality": 0.981,
-      "updated_at": "2026-12-25 01:40:07"
+      "updated_at": "2026-12-25 02:20:13"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -373,6 +373,7 @@
     "582c36dd417cd04671e1ad83",
     "293a30f922b6a3ba075b5eb2",
     "a782e9f99d70d006b463e16b",
-    "1793fe62e8233ae81ccf298f"
+    "1793fe62e8233ae81ccf298f",
+    "3766c8e6401cbc1ac38f89a6"
   ]
 }
