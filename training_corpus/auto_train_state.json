@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 193,
-  "samples_added": 205,
-  "ai_generated_questions": 151,
+  "cycles_completed": 194,
+  "samples_added": 206,
+  "ai_generated_questions": 152,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -151,22 +151,23 @@
     "Methyl, phone ke camera se night sky aur stars ki clean photo click karne ke liye kaunsi settings aur tips kaam aati hain?",
     "मिथाइल, घर के अंदर खिड़की की हल्की रोशनी में पौधों या किताबों की तस्वीर खींचते समय परछाइयाँ और धुंधलापन कैसे कम किया जा सकता है?",
     "Methyl, how can I get sharp, realistic photos of moving pets indoors without turning the lights into harsh glare or washing out their fur?",
-    "Methyl, necesito tomar fotos de mis productos artesanales para una tienda en línea usando solo mi teléfono, pero las sombras quedan muy duras y los colores salen distintos a la realidad. ¿Cómo puedo mejorar la iluminación y la fidelidad del color?"
+    "Methyl, necesito tomar fotos de mis productos artesanales para una tienda en línea usando solo mi teléfono, pero las sombras quedan muy duras y los colores salen distintos a la realidad. ¿Cómo puedo mejorar la iluminación y la fidelidad del color?",
+    "Methyl, comment puis-je éviter les reflets gênants sur les lunettes ou les vitres quand je prends une photo en intérieur ?"
   ],
-  "last_run_at": "2026-12-25 17:28:08",
+  "last_run_at": "2026-12-25 17:35:23",
   "last_cluster": "image_vision_media",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, necesito tomar fotos de mis productos artesanales para una tienda en línea usando solo mi teléfono, pero las sombras quedan muy duras y los colores salen distintos a la realidad. ¿Cómo puedo mejorar la iluminación y la fidelidad del color?",
+  "last_language": "French",
+  "last_prompt": "Methyl, comment puis-je éviter les reflets gênants sur les lunettes ou les vitres quand je prends une photo en intérieur ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 229,
+  "total_corpus_samples": 230,
   "total_clusters": 10,
-  "vocab_size": 9759,
+  "vocab_size": 9817,
   "cluster_counts": {
     "greeting_casual": 34,
     "multilingual_all": 4,
     "coding_web_dev": 42,
-    "identity_memory": 66,
+    "identity_memory": 67,
     "image_vision_media": 4,
     "general_dialogue": 55,
     "phone_automation": 10,
@@ -177,10 +178,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 205,
+    "step": 206,
     "target_steps": 2000,
-    "progress_pct": 30.09,
-    "total_tokens_trained": 13933,
+    "progress_pct": 28.2,
+    "total_tokens_trained": 14004,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -190,14 +191,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4681,
+    "current_loss": 2.7787,
     "best_loss": 0.8047,
-    "perplexity": 11.8,
+    "perplexity": 16.1,
     "clusters_trained": {
       "greeting_casual": 34,
       "multilingual_all": 4,
       "coding_web_dev": 41,
-      "identity_memory": 46,
+      "identity_memory": 47,
       "image_vision_media": 4,
       "general_dialogue": 55,
       "phone_automation": 10,
@@ -209,18 +210,11 @@
       "hinglish": 54,
       "english": 36,
       "hindi_devanagari": 52,
-      "european_latin": 33,
+      "european_latin": 34,
       "cjk_japanese": 16,
       "indic_regional": 14
     },
     "loss_history": [
-      {
-        "step": 181,
-        "loss": 2.578,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.63
-      },
       {
         "step": 182,
         "loss": 2.4415,
@@ -388,32 +382,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 30.09
+      },
+      {
+        "step": 206,
+        "loss": 2.7787,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.2
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 229,
+    "current_samples": 230,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 271,
+        "remaining_samples": 270,
         "estimated_days_left": 1.5,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2771,
+        "remaining_samples": 2770,
         "estimated_days_left": 15.4,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9771,
+        "remaining_samples": 9770,
         "estimated_days_left": 54.3,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
