@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 100,
-  "samples_added": 133,
-  "ai_generated_questions": 71,
+  "cycles_completed": 101,
+  "samples_added": 134,
+  "ai_generated_questions": 72,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -79,24 +79,25 @@
     "Methyl, peux-tu chercher sur le web comment un étudiant étranger en France obtient sa carte Vitale, quels documents sont demandés et combien de temps cela prend généralement ?",
     "মিথাইল, ২০২৬ সালে বাংলাদেশে ই-পাসপোর্টের (e-Passport) আবেদন ফি, পেমেন্ট পদ্ধতি এবং ডেলিভারির সময়সীমা কত—একটু যাচাই করে বিস্তারিত জানাবে?",
     "मेथिल, महाराष्ट्रात स्वतःच्या घरात होमस्टे (Homestay) सुरू करण्यासाठी पर्यटन विभागाकडे नोंदणी कशी करायची आणि कोणती कागदपत्रे लागतात, याबद्दल सविस्तर माहिती शोधून सांगशील का?",
-    "メチル、初めて海外にフリーランスやリモートワーク向けのビザ（デジタルノマドビザなど）で滞在する場合、一般的にどのような条件や書類が必要になるかウェブで調べてまとめてくれませんか？"
+    "メチル、初めて海外にフリーランスやリモートワーク向けのビザ（デジタルノマドビザなど）で滞在する場合、一般的にどのような条件や書類が必要になるかウェブで調べてまとめてくれませんか？",
+    "मेथिल, क्या आप रिसर्च करके बता सकते हैं कि भारत में किसी नए शहर में रहने के लिए किराए का घर खोजते समय ब्रोकर और मकान मालिक के साथ फ्रॉड से बचने के लिए किन बातों का ध्यान रखना चाहिए और कौन-से दस्तावेज़ जांचने ज़रूरी हैं?"
   ],
-  "last_run_at": "2026-12-25 06:34:10",
+  "last_run_at": "2026-12-25 06:39:21",
   "last_cluster": "web_research_task",
-  "last_language": "Hinglish",
-  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, क्या आप रिसर्च करके बता सकते हैं कि भारत में किसी नए शहर में रहने के लिए किराए का घर खोजते समय ब्रोकर और मकान मालिक के साथ फ्रॉड से बचने के लिए किन बातों का ध्यान रखना चाहिए और कौन-से दस्तावेज़ जांचने ज़रूरी हैं?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 149,
+  "total_corpus_samples": 151,
   "total_clusters": 10,
-  "vocab_size": 6511,
+  "vocab_size": 6561,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 45,
+    "identity_memory": 46,
     "image_vision_media": 4,
-    "general_dialogue": 34,
+    "general_dialogue": 35,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -105,10 +106,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 133,
+    "step": 134,
     "target_steps": 2000,
-    "progress_pct": 29.29,
-    "total_tokens_trained": 8821,
+    "progress_pct": 28.48,
+    "total_tokens_trained": 8892,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -118,16 +119,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2198,
+    "current_loss": 2.355,
     "best_loss": 0.8047,
-    "perplexity": 9.21,
+    "perplexity": 10.54,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 30,
       "image_vision_media": 4,
-      "general_dialogue": 34,
+      "general_dialogue": 35,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -136,19 +137,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 27,
-      "hindi_devanagari": 28,
+      "hindi_devanagari": 29,
       "european_latin": 16,
       "cjk_japanese": 8,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 109,
-        "loss": 2.3007,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.01
-      },
       {
         "step": 110,
         "loss": 2.162,
@@ -316,32 +310,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.29
+      },
+      {
+        "step": 134,
+        "loss": 2.355,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.48
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 149,
+    "current_samples": 151,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 351,
+        "remaining_samples": 349,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2851,
+        "remaining_samples": 2849,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9851,
+        "remaining_samples": 9849,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
