@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aarav Sharma — Creative Developer Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand">aarav.dev</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="theme-btn" id="themeToggle" aria-label="Switch color theme" title="Toggle theme">
+          <span id="themeIcon">Light</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">Full-Stack &amp; UI Developer</p>
+          <h1 class="hero-title">Building fast, accessible, and thoughtful web products.</h1>
+          <p class="hero-subtitle">
+            I craft clean interfaces, resilient APIs, and smooth digital experiences that help teams ship with confidence.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick profile highlight">
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            Available for select projects
+          </div>
+          <h2>Current Focus</h2>
+          <p>Designing high-performance web applications with semantic HTML, modern CSS architecture, and clean JavaScript.</p>
+          <ul class="hero-stats">
+            <li>
+              <strong>5+ yrs</strong>
+              <span>Web Engineering</span>
+            </li>
+            <li>
+              <strong>28+</strong>
+              <span>Shipped Apps</span>
+            </li>
+            <li>
+              <strong>99/100</strong>
+              <span>Avg. Lighthouse</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">About</p>
+          <h2>Practical engineering with sharp visual polish</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            I am Aarav Sharma, a developer focused on turning complex workflows into calm, intuitive interfaces. From early wireframes to production deployment, I care deeply about load speed, keyboard accessibility, and maintainable code.
+          </p>
+          <p>
+            Whether working solo or collaborating with product designers and backend engineers, I structure every project around clarity, reusability, and measurable user outcomes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Selected Work</p>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Apps</button>
+          <button class="filter-btn" data-filter="ui">UI Systems</button>
+          <button class="filter-btn" data-filter="tools">Developer Tools</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card" data-category="web">
+            <div class="project-top">
+              <span class="project-tag">Web App</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>PulseBoard Analytics</h3>
+            <p>Real-time team metrics dashboard with responsive charts, keyboard shortcuts, and instant CSV exports.</p>
+            <ul class="stack-list">
+              <li>HTML5</li>
+              <li>CSS Grid</li>
+              <li>JavaScript</li>
+            </ul>
+            <a href="#contact" class="project-link">Case study on request</a>
+          </article>
+
+          <article class="project-card" data-category="ui">
+            <div class="project-top">
+              <span class="project-tag">UI System</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>Solstice Design Tokens</h3>
+            <p>Accessible multi-theme component primitives with high-contrast tokens, focus rings, and fluid typography.</p>
+            <ul class="stack-list">
+              <li>CSS Variables</li>
+              <li>ARIA</li>
+              <li>Design Tokens</li>
+            </ul>
+            <a href="#contact" class="project-link">Case study on request</a>
+          </article>
+
+          <article class="project-card" data-category="tools">
+            <div class="project-top">
+              <span class="project-tag">Developer Tool</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>SchemaLint CLI &amp; Web</h3>
+            <p>Browser-based JSON and API payload validator that pinpoints structural errors with clear fix suggestions.</p>
+            <ul class="stack-list">
+              <li>TypeScript</li>
+              <li>Web Workers</li>
+              <li>REST</li>
+            </ul>
+            <a href="#contact" class="project-link">Case study on request</a>
+          </article>
+
+          <article class="project-card" data-category="web">
+            <div class="project-top">
+              <span class="project-tag">Web App</span>
+              <span class="project-year">2024</span>
+            </div>
+            <h3>TrailLog Studio</h3>
+            <p>Offline-ready route planner and gear checklist built for hikers and weekend travelers.</p>
+            <ul class="stack-list">
+              <li>PWA</li>
+              <li>IndexedDB</li>
+              <li>Responsive UI</li>
+            </ul>
+            <a href="#contact" class="project-link">Case study on request</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3>Frontend Architecture</h3>
+            <p>Semantic HTML5, modern CSS (Grid, Flexbox, custom properties), responsive layouts, and WCAG accessibility.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Interactive JavaScript</h3>
+            <p>Clean ES modules, state handling, DOM performance, form validation, and progressive enhancement.</p>
+          </div>
+          <div class="skill-box">
+            <h3>Backend &amp; Integrations</h3>
+            <p>RESTful APIs, authentication flows, database modeling, and reliable deployment pipelines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-wrapper">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Let us build something useful</h2>
+          <p class="contact-copy">
+            Have a project idea, freelance brief, or engineering role in mind? Send a message below.
+          </p>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Riya Verma" required />
+              <small class="error-msg" id="nameError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="riya@example.com" required />
+              <small class="error-msg" id="emailError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your timeline, goals, and scope..." required></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Aarav Sharma. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
