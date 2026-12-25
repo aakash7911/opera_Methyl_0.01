@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 78,
-  "samples_added": 115,
-  "ai_generated_questions": 53,
+  "cycles_completed": 80,
+  "samples_added": 116,
+  "ai_generated_questions": 54,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -61,22 +61,23 @@
     "Methyl, can you research how municipal water utilities in the Pacific Northwest use automated leak detection and pressure management to reduce non-revenue water, and summarize the main approaches?",
     "Methyl, ¿puedes investigar qué ayudas fiscales e incentivos existen en España en 2026 para instalar paneles solares en viviendas y cómo se tramitan sin caer en errores comunes?",
     "Methyl, peux-tu rechercher quelles sont les principales aides financières et subventions disponibles en France en 2026 pour la rénovation énergétique d'un logement ?",
-    "মেথিল, তুমি কি একটু রিসার্চ করে বলতে পারবে যে পশ্চিমবঙ্গে হাতের তৈরি টেরাকোটা ও কাঁসার শিল্পের জন্য কী কী সরকারি সাহায্য বা ঋণ প্রকল্প চালু আছে?"
+    "মেথিল, তুমি কি একটু রিসার্চ করে বলতে পারবে যে পশ্চিমবঙ্গে হাতের তৈরি টেরাকোটা ও কাঁসার শিল্পের জন্য কী কী সরকারি সাহায্য বা ঋণ প্রকল্প চালু আছে?",
+    "மெத்தில், தமிழ்நாட்டில் வீட்டு மேற்கூரை சோலார் (rooftop solar) அமைப்பதற்கான மானியத் திட்டங்கள், தகுதிகள் மற்றும் விண்ணப்பிக்கும் முறை பற்றித் தேடிப் பார்த்து விரிவாகச் சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-25 04:05:35",
+  "last_run_at": "2026-12-25 04:21:28",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, তুমি কি একটু রিসার্চ করে বলতে পারবে যে পশ্চিমবঙ্গে হাতের তৈরি টেরাকোটা ও কাঁসার শিল্পের জন্য কী কী সরকারি সাহায্য বা ঋণ প্রকল্প চালু আছে?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், தமிழ்நாட்டில் வீட்டு மேற்கூரை சோலார் (rooftop solar) அமைப்பதற்கான மானியத் திட்டங்கள், தகுதிகள் மற்றும் விண்ணப்பிக்கும் முறை பற்றித் தேடிப் பார்த்து விரிவாகச் சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 129,
+  "total_corpus_samples": 130,
   "total_clusters": 10,
-  "vocab_size": 5501,
+  "vocab_size": 5568,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 35,
+    "identity_memory": 36,
     "image_vision_media": 4,
     "general_dialogue": 24,
     "phone_automation": 9,
@@ -87,10 +88,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 115,
+    "step": 116,
     "target_steps": 2000,
-    "progress_pct": 28.52,
-    "total_tokens_trained": 7543,
+    "progress_pct": 28.8,
+    "total_tokens_trained": 7614,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -100,14 +101,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2497,
+    "current_loss": 2.2089,
     "best_loss": 0.8047,
-    "perplexity": 9.48,
+    "perplexity": 9.11,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
-      "identity_memory": 22,
+      "identity_memory": 23,
       "image_vision_media": 4,
       "general_dialogue": 24,
       "phone_automation": 9,
@@ -121,16 +122,9 @@
       "hindi_devanagari": 22,
       "european_latin": 13,
       "cjk_japanese": 5,
-      "indic_regional": 5
+      "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 91,
-        "loss": 2.2741,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 27.59
-      },
       {
         "step": 92,
         "loss": 1.7687,
@@ -298,32 +292,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.52
+      },
+      {
+        "step": 116,
+        "loss": 2.2089,
+        "cluster": "identity_memory",
+        "language": "indic_regional",
+        "progress_pct": 28.8
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 129,
+    "current_samples": 130,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 371,
+        "remaining_samples": 370,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2871,
+        "remaining_samples": 2870,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9871,
+        "remaining_samples": 9870,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
