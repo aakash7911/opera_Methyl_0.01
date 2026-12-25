@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 95,
-  "samples_added": 130,
-  "ai_generated_questions": 68,
+  "cycles_completed": 96,
+  "samples_added": 131,
+  "ai_generated_questions": 69,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -76,24 +76,25 @@
     "मेथिल, भारत में किसी नए शहर या राज्य में जाने पर रेंटल एग्रीमेंट, पुलिस वेरिफिकेशन और सिक्योरिटी डिपॉजिट के सामान्य नियम क्या होते हैं? ज़रा वेब से रिसर्च करके आसान भाषा में समझाओ।",
     "Methyl, can you research how electric vehicle home charger tax credits work in the US right now, including eligibility limits, required documentation, and how to claim them?",
     "Methyl, ¿puedes investigar qué documentos y requisitos suelen pedir los bancos en España o México para abrir una cuenta corriente o de nómina como extranjero o residente temporal, y qué diferencias principales existen entre ambas opciones?",
-    "Methyl, peux-tu chercher sur le web comment un étudiant étranger en France obtient sa carte Vitale, quels documents sont demandés et combien de temps cela prend généralement ?"
+    "Methyl, peux-tu chercher sur le web comment un étudiant étranger en France obtient sa carte Vitale, quels documents sont demandés et combien de temps cela prend généralement ?",
+    "মিথাইল, ২০২৬ সালে বাংলাদেশে ই-পাসপোর্টের (e-Passport) আবেদন ফি, পেমেন্ট পদ্ধতি এবং ডেলিভারির সময়সীমা কত—একটু যাচাই করে বিস্তারিত জানাবে?"
   ],
-  "last_run_at": "2026-12-25 06:17:14",
+  "last_run_at": "2026-12-25 06:23:55",
   "last_cluster": "web_research_task",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu chercher sur le web comment un étudiant étranger en France obtient sa carte Vitale, quels documents sont demandés et combien de temps cela prend généralement ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, ২০২৬ সালে বাংলাদেশে ই-পাসপোর্টের (e-Passport) আবেদন ফি, পেমেন্ট পদ্ধতি এবং ডেলিভারির সময়সীমা কত—একটু যাচাই করে বিস্তারিত জানাবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 144,
+  "total_corpus_samples": 145,
   "total_clusters": 10,
-  "vocab_size": 6336,
+  "vocab_size": 6397,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 43,
     "image_vision_media": 4,
-    "general_dialogue": 31,
+    "general_dialogue": 32,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -102,10 +103,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 130,
+    "step": 131,
     "target_steps": 2000,
-    "progress_pct": 27.93,
-    "total_tokens_trained": 8608,
+    "progress_pct": 27.61,
+    "total_tokens_trained": 8679,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -115,16 +116,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4229,
+    "current_loss": 2.4808,
     "best_loss": 0.8047,
-    "perplexity": 11.28,
+    "perplexity": 11.95,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 30,
       "image_vision_media": 4,
-      "general_dialogue": 31,
+      "general_dialogue": 32,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -133,19 +134,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 27,
-      "hindi_devanagari": 26,
+      "hindi_devanagari": 27,
       "european_latin": 16,
       "cjk_japanese": 7,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 106,
-        "loss": 2.268,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.11
-      },
       {
         "step": 107,
         "loss": 2.1766,
@@ -313,32 +307,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 27.93
+      },
+      {
+        "step": 131,
+        "loss": 2.4808,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.61
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 144,
+    "current_samples": 145,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 356,
+        "remaining_samples": 355,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2856,
+        "remaining_samples": 2855,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9856,
+        "remaining_samples": 9855,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
