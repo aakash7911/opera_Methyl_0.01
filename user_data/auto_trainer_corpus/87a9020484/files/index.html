@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>टास्क मैनेजर</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 16px;
+      background: #f7f8fa;
+      color: #1f2937;
+    }
+    h1 {
+      margin-bottom: 16px;
+    }
+    form {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+    button {
+      padding: 10px 16px;
+      font-size: 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+    }
+    button.delete {
+      background: #dc2626;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .done {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <h1>टास्क मैनेजर</h1>
+  <form id="task-form">
+    <input id="task-input" type="text" placeholder="नया टास्क लिखें..." required />
+    <button type="submit">जोड़ें</button>
+  </form>
+  <ul id="task-list"></ul>
+
+  <script>
+    const form = document.getElementById('task-form');
+    const input = document.getElementById('task-input');
+    const list = document.getElementById('task-list');
+
+    async function loadTasks() {
+      const res = await fetch('/api/tasks');
+      const tasks = await res.json();
+      renderTasks(tasks);
+    }
+
+    function renderTasks(tasks) {
+      list.innerHTML = '';
+      tasks.forEach(task => {
+        const li = document.createElement('li');
+
+        const left = document.createElement('div');
+        left.className = 'task-left';
+
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = task.done;
+        checkbox.addEventListener('change', () => toggleTask(task.id));
+
+        const title = document.createElement('span');
+        title.textContent = task.title;
+        if (task.done) title.classList.add('done');
+
+        left.appendChild(checkbox);
+        left.appendChild(title);
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'हटाएं';
+        delBtn.className = 'delete';
+        delBtn.addEventListener('click', () => deleteTask(task.id));
+
+        li.appendChild(left);
+        li.appendChild(delBtn);
+        list.appendChild(li);
+      });
+    }
+
+    async function toggleTask(id) {
+      await fetch(`/api/tasks/${id}`, { method: 'PATCH' });
+      loadTasks();
+    }
+
+    async function deleteTask(id) {
+      await fetch(`/api/tasks/${id}`, { method: 'DELETE' });
+      loadTasks();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = input.value.trim();
+      if (!title) return;
+      await fetch('/api/tasks', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title })
+      });
+      input.value = '';
+      loadTasks();
+    });
+
+    loadTasks();
+  </script>
+</body>
+</html>
