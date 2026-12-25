@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 63,
-  "samples_added": 101,
-  "ai_generated_questions": 39,
+  "cycles_completed": 64,
+  "samples_added": 102,
+  "ai_generated_questions": 40,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -47,22 +47,23 @@
     "মেথিল, আমি আমাদের বাড়ির ছাদে সোলার প্যানেল বসানোর আগে সরকারি ভর্তুকি, নেট মিটারিং নিয়ম এবং নির্ভরযোগ্য ভেন্ডর যাচাই করার জন্য অনলাইনে কী কী এবং কীভাবে রিসার্চ করব?",
     "मेथिल, मला माझ्या शेतीच्या प्रकल्पासाठी भारतातील सूक्ष्म सिंचन योजना (ठिबक आणि तुषार सिंचन) आणि त्यावरील अनुदानाबद्दल माहिती शोधायला मदत करशील का?",
     "மெத்தில், நான் தமிழ்நாட்டில் உள்ள பாரம்பரிய நெசவுத் தொகுப்புகள் மற்றும் புவிசார் குறியீடு (GI) பெற்ற கைத்தறி சேலைகள் குறித்து இணையத்தில் ஆராய்ச்சி செய்து வருகிறேன். காஞ்சிபுரம், கோவை மற்றும் பரமக்குடி போன்ற இடங்களின் சிறப்புகள் மற்றும் தற்போதைய சந்தை நிலவரம் குறித்து எனக்கு விரிவான தகவல்களைத் தர முடியுமா?",
-    "メチル、日本の地方自治体におけるオープンデータポータルの活用事例や公開フォーマットの傾向について調査してもらえますか？特に観光や防災分野での使われ方を知りたいです。"
+    "メチル、日本の地方自治体におけるオープンデータポータルの活用事例や公開フォーマットの傾向について調査してもらえますか？特に観光や防災分野での使われ方を知りたいです。",
+    "Methyl, mujhe Indian electric vehicle charging infrastructure ke current trends aur major charging networks ke baare mein research karni hai. Kya tum bata sakte ho ki abhi market kaisa chal raha hai, kaunse players lead kar rahe hain, aur Tier-2/Tier-3 cities mein kya challenges aa rahe hain?"
   ],
-  "last_run_at": "2026-12-25 02:11:13",
+  "last_run_at": "2026-12-25 02:20:13",
   "last_cluster": "web_research_task",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、日本の地方自治体におけるオープンデータポータルの活用事例や公開フォーマットの傾向について調査してもらえますか？特に観光や防災分野での使われ方を知りたいです。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Indian electric vehicle charging infrastructure ke current trends aur major charging networks ke baare mein research karni hai. Kya tum bata sakte ho ki abhi market kaisa chal raha hai, kaunse players lead kar rahe hain, aur Tier-2/Tier-3 cities mein kya challenges aa rahe hain?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 115,
+  "total_corpus_samples": 116,
   "total_clusters": 10,
-  "vocab_size": 4429,
+  "vocab_size": 4494,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 27,
+    "identity_memory": 28,
     "image_vision_media": 4,
     "general_dialogue": 18,
     "phone_automation": 9,
@@ -73,10 +74,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 101,
+    "step": 102,
     "target_steps": 2000,
-    "progress_pct": 29.89,
-    "total_tokens_trained": 6549,
+    "progress_pct": 28.71,
+    "total_tokens_trained": 6620,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -86,14 +87,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9548,
+    "current_loss": 2.1502,
     "best_loss": 0.8047,
-    "perplexity": 7.06,
+    "perplexity": 8.59,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
-      "identity_memory": 14,
+      "identity_memory": 15,
       "image_vision_media": 4,
       "general_dialogue": 18,
       "phone_automation": 9,
@@ -104,19 +105,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 23,
-      "hindi_devanagari": 16,
+      "hindi_devanagari": 17,
       "european_latin": 9,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 77,
-        "loss": 1.8422,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.81
-      },
       {
         "step": 78,
         "loss": 1.5807,
@@ -284,32 +278,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 29.89
+      },
+      {
+        "step": 102,
+        "loss": 2.1502,
+        "cluster": "identity_memory",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.71
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 115,
+    "current_samples": 116,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 385,
+        "remaining_samples": 384,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2885,
+        "remaining_samples": 2884,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9885,
+        "remaining_samples": 9884,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
