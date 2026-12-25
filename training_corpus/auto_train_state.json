@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 74,
-  "samples_added": 111,
-  "ai_generated_questions": 49,
+  "cycles_completed": 75,
+  "samples_added": 112,
+  "ai_generated_questions": 50,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -57,22 +57,23 @@
     "मेथिल, महाराष्ट्रातील लहान आणि मध्यम उद्योगांसाठी (MSMEs) सरकारी अनुदान योजना आणि डिजिटल ऑनबोर्डिंग प्रक्रियेबद्दल वेबवरून सविस्तर माहिती शोधून देशील का?",
     "மெத்தில், தமிழ்நாட்டில் உள்ள சிறு மற்றும் குறு வணிகங்கள் (MSME) தங்கள் உணவுப் பொருட்களை ஏற்றுமதி செய்யத் தேவையான முக்கிய உரிமங்கள், சான்றிதழ்கள் மற்றும் ஏற்றுமதி ஊக்குவிப்புத் திட்டங்கள் குறித்து இணையத்தில் ஆராய்ந்து விரிவாகச் சொல்ல முடியுமா?",
     "Methyl, kya tum research karke bata sakte ho ki India mein Tier-2 aur Tier-3 cities ke cold storage startups ke liye kaun-kaun se government grants, subsidies ya logistics schemes available hain, aur unke liye apply karne ka process kya hai?",
-    "मेथिल, क्या तुम रिसर्च करके बता सकते हो कि भारत में छोटे शहरों या टियर-3 शहरों में कोल्ड स्टोरेज बिज़नेस शुरू करने के लिए मुख्य सरकारी सब्सिडी योजनाएं, ज़रूरी लाइसेंस और शुरुआती लागत के क्या पहलू हैं?"
+    "मेथिल, क्या तुम रिसर्च करके बता सकते हो कि भारत में छोटे शहरों या टियर-3 शहरों में कोल्ड स्टोरेज बिज़नेस शुरू करने के लिए मुख्य सरकारी सब्सिडी योजनाएं, ज़रूरी लाइसेंस और शुरुआती लागत के क्या पहलू हैं?",
+    "Methyl, can you research how municipal water utilities in the Pacific Northwest use automated leak detection and pressure management to reduce non-revenue water, and summarize the main approaches?"
   ],
-  "last_run_at": "2026-12-25 03:35:55",
+  "last_run_at": "2026-12-25 03:43:16",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, क्या तुम रिसर्च करके बता सकते हो कि भारत में छोटे शहरों या टियर-3 शहरों में कोल्ड स्टोरेज बिज़नेस शुरू करने के लिए मुख्य सरकारी सब्सिडी योजनाएं, ज़रूरी लाइसेंस और शुरुआती लागत के क्या पहलू हैं?",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you research how municipal water utilities in the Pacific Northwest use automated leak detection and pressure management to reduce non-revenue water, and summarize the main approaches?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 125,
+  "total_corpus_samples": 126,
   "total_clusters": 10,
-  "vocab_size": 5205,
+  "vocab_size": 5254,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 32,
+    "identity_memory": 33,
     "image_vision_media": 4,
     "general_dialogue": 23,
     "phone_automation": 9,
@@ -83,10 +84,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 111,
+    "step": 112,
     "target_steps": 2000,
-    "progress_pct": 28.52,
-    "total_tokens_trained": 7259,
+    "progress_pct": 29.21,
+    "total_tokens_trained": 7330,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -96,14 +97,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.228,
+    "current_loss": 2.1226,
     "best_loss": 0.8047,
-    "perplexity": 9.28,
+    "perplexity": 8.35,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
-      "identity_memory": 19,
+      "identity_memory": 20,
       "image_vision_media": 4,
       "general_dialogue": 23,
       "phone_automation": 9,
@@ -113,20 +114,13 @@
     },
     "languages_trained": {
       "hinglish": 45,
-      "english": 24,
+      "english": 25,
       "hindi_devanagari": 21,
       "european_latin": 11,
       "cjk_japanese": 5,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 87,
-        "loss": 1.9583,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.41
-      },
       {
         "step": 88,
         "loss": 2.2362,
@@ -294,32 +288,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.52
+      },
+      {
+        "step": 112,
+        "loss": 2.1226,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 29.21
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 125,
+    "current_samples": 126,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 375,
+        "remaining_samples": 374,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2875,
+        "remaining_samples": 2874,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9875,
+        "remaining_samples": 9874,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
