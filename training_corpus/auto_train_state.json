@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 102,
-  "samples_added": 135,
-  "ai_generated_questions": 73,
+  "cycles_completed": 103,
+  "samples_added": 136,
+  "ai_generated_questions": 74,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -81,22 +81,23 @@
     "मेथिल, महाराष्ट्रात स्वतःच्या घरात होमस्टे (Homestay) सुरू करण्यासाठी पर्यटन विभागाकडे नोंदणी कशी करायची आणि कोणती कागदपत्रे लागतात, याबद्दल सविस्तर माहिती शोधून सांगशील का?",
     "メチル、初めて海外にフリーランスやリモートワーク向けのビザ（デジタルノマドビザなど）で滞在する場合、一般的にどのような条件や書類が必要になるかウェブで調べてまとめてくれませんか？",
     "मेथिल, क्या आप रिसर्च करके बता सकते हैं कि भारत में किसी नए शहर में रहने के लिए किराए का घर खोजते समय ब्रोकर और मकान मालिक के साथ फ्रॉड से बचने के लिए किन बातों का ध्यान रखना चाहिए और कौन-से दस्तावेज़ जांचने ज़रूरी हैं?",
-    "Methyl, can you research how small e-commerce stores typically set up automated abandoned cart recovery workflows without annoying customers?"
+    "Methyl, can you research how small e-commerce stores typically set up automated abandoned cart recovery workflows without annoying customers?",
+    "Methyl, ¿puedes investigar en la web cuáles son los requisitos principales, los ingresos mínimos y las vías de solicitud para obtener la visa de nómada digital en España en 2026?"
   ],
-  "last_run_at": "2026-12-25 06:43:40",
+  "last_run_at": "2026-12-25 06:48:01",
   "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "Methyl, can you research how small e-commerce stores typically set up automated abandoned cart recovery workflows without annoying customers?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, ¿puedes investigar en la web cuáles son los requisitos principales, los ingresos mínimos y las vías de solicitud para obtener la visa de nómada digital en España en 2026?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 153,
+  "total_corpus_samples": 154,
   "total_clusters": 10,
-  "vocab_size": 6617,
+  "vocab_size": 6679,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 48,
+    "identity_memory": 49,
     "image_vision_media": 4,
     "general_dialogue": 35,
     "phone_automation": 9,
@@ -107,10 +108,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 135,
+    "step": 136,
     "target_steps": 2000,
-    "progress_pct": 29.23,
-    "total_tokens_trained": 8963,
+    "progress_pct": 29.94,
+    "total_tokens_trained": 9034,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -120,14 +121,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2393,
+    "current_loss": 2.1307,
     "best_loss": 0.8047,
-    "perplexity": 9.39,
+    "perplexity": 8.42,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
-      "identity_memory": 31,
+      "identity_memory": 32,
       "image_vision_media": 4,
       "general_dialogue": 35,
       "phone_automation": 9,
@@ -139,18 +140,11 @@
       "hinglish": 47,
       "english": 28,
       "hindi_devanagari": 29,
-      "european_latin": 16,
+      "european_latin": 17,
       "cjk_japanese": 8,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 111,
-        "loss": 2.228,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.52
-      },
       {
         "step": 112,
         "loss": 2.1226,
@@ -318,32 +312,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 29.23
+      },
+      {
+        "step": 136,
+        "loss": 2.1307,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.94
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 153,
+    "current_samples": 154,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 347,
+        "remaining_samples": 346,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2847,
+        "remaining_samples": 2846,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9847,
+        "remaining_samples": 9846,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
