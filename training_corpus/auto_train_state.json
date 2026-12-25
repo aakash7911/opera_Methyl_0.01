@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 33,
-  "samples_added": 85,
-  "ai_generated_questions": 21,
+  "cycles_completed": 34,
+  "samples_added": 86,
+  "ai_generated_questions": 22,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -31,21 +31,22 @@
     "I am launching an online boutique that sells handmade ceramic tableware and want to research how competitors in North America price their products, structure shipping fees, and handle breakages in transit. How can I run a thorough web research workflow to gather accurate pricing and policy data?",
     "Necesito un proyecto completo, detallado y ejecutable en Python con FastAPI que implemente una API REST de tareas con persistencia en SQLite usando SQLAlchemy, validación con Pydantic, manejo de errores limpio y pruebas automatizadas con pytest. Organízalo en múltiples archivos usando `FILE: ruta` y bloques de código.",
     "Je veux un projet Python complet, détaillé et directement exécutable pour gérer des tâches avec un minuteur Pomodoro en ligne de commande (sauvegarde JSON persistante, priorités, filtres, statistiques et tests unitaires). Donne-moi l'architecture multi-fichiers avec `FILE: chemin` et des blocs de code complets.",
-    "আমি একটি ছোট ই-কমার্স বা দোকান পরিচালনার জন্য Python দিয়ে একটি সম্পূর্ণ, চালানোর উপযোগী ইনভেন্টরি এবং বিলিং ম্যানেজমেন্ট প্রজেক্ট চাই যেখানে একাধিক ফাইল (`FILE: path`) থাকবে। পণ্যের স্টক যোগ করা, নতুন বিল তৈরি করা, স্বয়ংক্রিয়ভাবে স্টক কমানো এবং রসিদ/রিপোর্ট সংরক্ষণ করার ব্যবস্থা থাকতে হবে। অনুগ্রহ করে পুরো কোডটি দিন।"
+    "আমি একটি ছোট ই-কমার্স বা দোকান পরিচালনার জন্য Python দিয়ে একটি সম্পূর্ণ, চালানোর উপযোগী ইনভেন্টরি এবং বিলিং ম্যানেজমেন্ট প্রজেক্ট চাই যেখানে একাধিক ফাইল (`FILE: path`) থাকবে। পণ্যের স্টক যোগ করা, নতুন বিল তৈরি করা, স্বয়ংক্রিয়ভাবে স্টক কমানো এবং রসিদ/রিপোর্ট সংরক্ষণ করার ব্যবস্থা থাকতে হবে। অনুগ্রহ করে পুরো কোডটি দিন।",
+    "मला माझ्या वैयक्तिक खर्चाचा आणि मासिक बजेटचा मागोवा घेण्यासाठी Python मध्ये एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) मल्टी-फाइल CLI प्रोजेक्ट हवा आहे, ज्यामध्ये SQLite डेटाबेस वापरून खर्च नोंदवणे, श्रेणीनिहाय (category-wise) बेरीज करणे आणि बजेट मर्यादा ओलांडल्यास चेतावणी देण्याची सोय असेल. कृपया सर्व फाइल्स (`FILE: path`) आणि संपूर्ण कोड द्या."
   ],
-  "last_run_at": "2026-12-25 22:30:07",
+  "last_run_at": "2026-12-25 22:37:24",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "আমি একটি ছোট ই-কমার্স বা দোকান পরিচালনার জন্য Python দিয়ে একটি সম্পূর্ণ, চালানোর উপযোগী ইনভেন্টরি এবং বিলিং ম্যানেজমেন্ট প্রজেক্ট চাই যেখানে একাধিক ফাইল (`FILE: path`) থাকবে। পণ্যের স্টক যোগ করা, নতুন বিল তৈরি করা, স্বয়ংক্রিয়ভাবে স্টক কমানো এবং রসিদ/রিপোর্ট সংরক্ষণ করার ব্যবস্থা থাকতে হবে। অনুগ্রহ করে পুরো কোডটি দিন।",
+  "last_language": "Marathi",
+  "last_prompt": "मला माझ्या वैयक्तिक खर्चाचा आणि मासिक बजेटचा मागोवा घेण्यासाठी Python मध्ये एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) मल्टी-फाइल CLI प्रोजेक्ट हवा आहे, ज्यामध्ये SQLite डेटाबेस वापरून खर्च नोंदवणे, श्रेणीनिहाय (category-wise) बेरीज करणे आणि बजेट मर्यादा ओलांडल्यास चेतावणी देण्याची सोय असेल. कृपया सर्व फाइल्स (`FILE: path`) आणि संपूर्ण कोड द्या.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 92,
+  "total_corpus_samples": 93,
   "total_clusters": 10,
-  "vocab_size": 3091,
+  "vocab_size": 3151,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 14,
+    "coding_web_dev": 15,
     "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 11,
@@ -57,10 +58,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 85,
+    "step": 86,
     "target_steps": 2000,
-    "progress_pct": 29.36,
-    "total_tokens_trained": 5413,
+    "progress_pct": 29.4,
+    "total_tokens_trained": 5484,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -70,13 +71,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9561,
+    "current_loss": 1.9554,
     "best_loss": 0.7484,
     "perplexity": 7.07,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 14,
+      "coding_web_dev": 15,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 11,
@@ -88,19 +89,12 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 22,
-      "hindi_devanagari": 11,
+      "hindi_devanagari": 12,
       "european_latin": 6,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 61,
-        "loss": 6.2083,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 2.24
-      },
       {
         "step": 62,
         "loss": 6.2414,
@@ -268,32 +262,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 29.36
+      },
+      {
+        "step": 86,
+        "loss": 1.9554,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.4
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 92,
+    "current_samples": 93,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 408,
+        "remaining_samples": 407,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2908,
-        "estimated_days_left": 16.2,
+        "remaining_samples": 2907,
+        "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9908,
+        "remaining_samples": 9907,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
