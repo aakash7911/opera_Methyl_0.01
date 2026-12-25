@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 119,
-  "samples_added": 151,
-  "ai_generated_questions": 90,
+  "cycles_completed": 120,
+  "samples_added": 152,
+  "ai_generated_questions": 91,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -97,21 +97,22 @@
     "मेथिल, मला Python, FastAPI आणि SQLite वापरून पूर्ण, चालवता येण्याजोगा (runnable) टास्क मॅनेजर REST API हवा आहे. कृपया मल्टी-फाइल (`FILE: path`) रचनेसह संपूर्ण कोड देशील का?",
     "மெத்தில், Python, FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API-க்கான பல கோப்புகள் கொண்ட (multi-file) குறியீட்டைத் தர முடியுமா?",
     "メチル、Pythonの標準ライブラリ（`sqlite3`、`argparse`、`datetime`）だけを使って、ローカルで動作する完全で詳細なタスク管理CLIツールの実行可能なコードを複数ファイル（`FILE: パス`）で作成してください。タスクの追加、一覧表示、完了切替、削除、およびSQLiteデータベースの自動初期化を含めてください。",
-    "मेथिल, क्या तुम मुझे Python की मानक लाइब्रेरी (`sqlite3`, `argparse`, `datetime`, `pathlib`) का उपयोग करके एक पूरा, विस्तृत और चलने योग्य खर्च तथा बजट ट्रैकर CLI एप्लिकेशन बना सकते हो, जिसमें मल्टी-फ़ाइल संरचना (`FILE: path`) और स्पष्ट कोड ब्लॉक हों?"
+    "मेथिल, क्या तुम मुझे Python की मानक लाइब्रेरी (`sqlite3`, `argparse`, `datetime`, `pathlib`) का उपयोग करके एक पूरा, विस्तृत और चलने योग्य खर्च तथा बजट ट्रैकर CLI एप्लिकेशन बना सकते हो, जिसमें मल्टी-फ़ाइल संरचना (`FILE: path`) और स्पष्ट कोड ब्लॉक हों?",
+    "Methyl, can you give me complete, detailed, and runnable code in Python using only the standard library (`sqlite3`, `argparse`, `datetime`, `pathlib`, `contextlib`) to build a local habit and streak tracker CLI with SQLite persistence, habit creation, check-ins, streak calculation, and a summary report?"
   ],
-  "last_run_at": "2026-12-25 08:47:53",
+  "last_run_at": "2026-12-25 08:55:40",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, क्या तुम मुझे Python की मानक लाइब्रेरी (`sqlite3`, `argparse`, `datetime`, `pathlib`) का उपयोग करके एक पूरा, विस्तृत और चलने योग्य खर्च तथा बजट ट्रैकर CLI एप्लिकेशन बना सकते हो, जिसमें मल्टी-फ़ाइल संरचना (`FILE: path`) और स्पष्ट कोड ब्लॉक हों?",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you give me complete, detailed, and runnable code in Python using only the standard library (`sqlite3`, `argparse`, `datetime`, `pathlib`, `contextlib`) to build a local habit and streak tracker CLI with SQLite persistence, habit creation, check-ins, streak calculation, and a summary report?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 170,
+  "total_corpus_samples": 171,
   "total_clusters": 10,
-  "vocab_size": 7344,
+  "vocab_size": 7350,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 22,
+    "coding_web_dev": 23,
     "identity_memory": 53,
     "image_vision_media": 4,
     "general_dialogue": 40,
@@ -123,10 +124,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 151,
+    "step": 152,
     "target_steps": 2000,
-    "progress_pct": 28.4,
-    "total_tokens_trained": 10099,
+    "progress_pct": 29.04,
+    "total_tokens_trained": 10170,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -136,13 +137,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4573,
+    "current_loss": 2.3596,
     "best_loss": 0.8047,
-    "perplexity": 11.67,
+    "perplexity": 10.59,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 22,
+      "coding_web_dev": 23,
       "identity_memory": 35,
       "image_vision_media": 4,
       "general_dialogue": 40,
@@ -153,20 +154,13 @@
     },
     "languages_trained": {
       "hinglish": 48,
-      "english": 29,
+      "english": 30,
       "hindi_devanagari": 35,
       "european_latin": 20,
       "cjk_japanese": 10,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 127,
-        "loss": 2.4301,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 27.79
-      },
       {
         "step": 128,
         "loss": 2.3032,
@@ -334,32 +328,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.4
+      },
+      {
+        "step": 152,
+        "loss": 2.3596,
+        "cluster": "coding_web_dev",
+        "language": "english",
+        "progress_pct": 29.04
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 170,
+    "current_samples": 171,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 330,
+        "remaining_samples": 329,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2830,
+        "remaining_samples": 2829,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9830,
+        "remaining_samples": 9829,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
