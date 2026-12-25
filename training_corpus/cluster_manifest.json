@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 11:51:29",
-  "total_samples": 189,
+  "updated_at": "2026-12-25 12:16:23",
+  "total_samples": 190,
   "total_clusters": 10,
-  "vocab_size": 8168,
+  "vocab_size": 8226,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -165,14 +165,16 @@
     },
     "phone_automation": {
       "shard": "clusters/phone_automation.jsonl",
-      "samples": 9,
+      "samples": 10,
       "languages": {
-        "hinglish": 9
+        "hinglish": 9,
+        "hindi_devanagari": 1
       },
       "top_tokens": [
         "ho",
         "meri",
         "aur",
+        "battery",
         "seting",
         "9pn",
         "agar",
@@ -180,11 +182,10 @@
         "apna",
         "apne",
         "batteries",
-        "battery",
         "chahiye"
       ],
-      "avg_quality": 0.944,
-      "updated_at": "2026-12-25 01:08:38"
+      "avg_quality": 0.946,
+      "updated_at": "2026-12-25 12:16:23"
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
@@ -449,6 +450,7 @@
     "39fc847c027a6224f2384df4",
     "762e02fe19dde7244886a2d1",
     "2f952b46b28f4bfa204b3f1e",
-    "c7f24be60e40d3c566a75ca1"
+    "c7f24be60e40d3c566a75ca1",
+    "03221fd3bc7602fc4e77b67c"
   ]
 }
