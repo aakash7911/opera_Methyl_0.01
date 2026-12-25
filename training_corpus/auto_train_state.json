@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 142,
-  "samples_added": 169,
-  "ai_generated_questions": 110,
+  "cycles_completed": 143,
+  "samples_added": 170,
+  "ai_generated_questions": 111,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -115,22 +115,23 @@
     "Methyl, necesito investigar los precios, características y reseñas reales de tres aspiradoras inalámbricas para pelo de mascotas antes de comprar una esta semana. ¿Cómo podemos organizar esta búsqueda web para compararlas bien y evitar reseñas falsas o patrocinadas?",
     "Methyl, j'ai besoin de faire une recherche web approfondie pour comparer trois logiciels open-source d'automatisation de workflows (comme n8n, Node-RED et Activepieces) destinés à une petite entreprise. Peux-tu me donner une méthode structurée pour mener cette investigation efficacement, les critères essentiels à vérifier sur leurs pages officielles, dépôts GitHub et retours communautaires, ainsi ",
     "মিথাইল, আমি একটা ফ্রিল্যান্স ওয়েব ডেভেলপমেন্ট প্রজেক্টের জন্য ই-কমার্স পেমেন্ট গেটওয়ে নিয়ে ওয়েব রিসার্চ করতে চাই। ভারত ও আন্তর্জাতিক বাজারের জনপ্রিয় পেমেন্ট গেটওয়েগুলোর ফি, সাপোর্ট করা কারেন্সি এবং ইন্টিগ্রেশন সহজ কি না—এই বিষয়গুলো কীভাবে গুছিয়ে যাচাই করব এবং কোন দিকগুলো মাথায় রাখব?",
-    "मिथाईल, मला पुण्यातील स्टार्टअप इकोसिस्टम आणि तिथल्या सीड-स्टेज फंडिंग ट्रेंड्सबद्दल सखोल वेब रिसर्च करायचा आहे. मी प्रभावीपणे माहिती कशी गोळा करू, कोणते स्रोत तपासावे आणि अंतिम रिपोर्ट कसा तयार करावा याचे मार्गदर्शन करशील का?"
+    "मिथाईल, मला पुण्यातील स्टार्टअप इकोसिस्टम आणि तिथल्या सीड-स्टेज फंडिंग ट्रेंड्सबद्दल सखोल वेब रिसर्च करायचा आहे. मी प्रभावीपणे माहिती कशी गोळा करू, कोणते स्रोत तपासावे आणि अंतिम रिपोर्ट कसा तयार करावा याचे मार्गदर्शन करशील का?",
+    "மெத்தைல், தமிழ்நாட்டின் ஸ்டார்ட்அப் சூழல், முன்னணி இன்குபேட்டர்கள் மற்றும் சீட்-ஸ்டேஜ் நிதித் திட்டங்கள் குறித்து விரிவாக ஆய்வு செய்து சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-25 11:44:13",
+  "last_run_at": "2026-12-25 11:51:29",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मिथाईल, मला पुण्यातील स्टार्टअप इकोसिस्टम आणि तिथल्या सीड-स्टेज फंडिंग ट्रेंड्सबद्दल सखोल वेब रिसर्च करायचा आहे. मी प्रभावीपणे माहिती कशी गोळा करू, कोणते स्रोत तपासावे आणि अंतिम रिपोर्ट कसा तयार करावा याचे मार्गदर्शन करशील का?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தைல், தமிழ்நாட்டின் ஸ்டார்ட்அப் சூழல், முன்னணி இன்குபேட்டர்கள் மற்றும் சீட்-ஸ்டேஜ் நிதித் திட்டங்கள் குறித்து விரிவாக ஆய்வு செய்து சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 188,
+  "total_corpus_samples": 189,
   "total_clusters": 10,
-  "vocab_size": 8085,
+  "vocab_size": 8168,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 33,
-    "identity_memory": 55,
+    "identity_memory": 56,
     "image_vision_media": 4,
     "general_dialogue": 42,
     "phone_automation": 9,
@@ -141,10 +142,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 169,
+    "step": 170,
     "target_steps": 2000,
-    "progress_pct": 28.81,
-    "total_tokens_trained": 11377,
+    "progress_pct": 29.24,
+    "total_tokens_trained": 11448,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -154,14 +155,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4867,
+    "current_loss": 2.4216,
     "best_loss": 0.8047,
-    "perplexity": 12.02,
+    "perplexity": 11.26,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 33,
-      "identity_memory": 37,
+      "identity_memory": 38,
       "image_vision_media": 4,
       "general_dialogue": 42,
       "phone_automation": 9,
@@ -175,16 +176,9 @@
       "hindi_devanagari": 40,
       "european_latin": 25,
       "cjk_japanese": 12,
-      "indic_regional": 10
+      "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 145,
-        "loss": 2.4064,
-        "cluster": "web_research_task",
-        "language": "european_latin",
-        "progress_pct": 28.52
-      },
       {
         "step": 146,
         "loss": 2.3434,
@@ -352,32 +346,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.81
+      },
+      {
+        "step": 170,
+        "loss": 2.4216,
+        "cluster": "identity_memory",
+        "language": "indic_regional",
+        "progress_pct": 29.24
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 188,
+    "current_samples": 189,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 312,
+        "remaining_samples": 311,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2812,
+        "remaining_samples": 2811,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9812,
+        "remaining_samples": 9811,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
