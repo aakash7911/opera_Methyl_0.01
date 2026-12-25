@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 21:58:43",
-  "total_samples": 88,
+  "updated_at": "2026-12-25 22:05:45",
+  "total_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 2850,
+  "vocab_size": 2942,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -231,27 +231,28 @@
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
         "european_latin": 1,
-        "hindi_devanagari": 1
+        "hindi_devanagari": 1,
+        "english": 1
       },
       "top_tokens": [
-        "de",
+        "research",
         "web",
+        "de",
+        "how",
+        "i",
+        "accurate",
+        "america",
         "antes",
         "artículo",
-        "confiable",
-        "cómo",
-        "es",
-        "información",
-        "investigación",
-        "la",
-        "o",
-        "para"
+        "boutique",
+        "breakages",
+        "can"
       ],
-      "avg_quality": 0.976,
-      "updated_at": "2026-12-25 20:22:17"
+      "avg_quality": 0.979,
+      "updated_at": "2026-12-25 22:05:45"
     }
   },
   "dedup_hashes": [
@@ -342,6 +343,7 @@
     "1b8e83064a334d10b2b94b28",
     "ab5db94908c8fe4eef6a0c7c",
     "fd9a15a5704ebcac89e3251e",
-    "035d2aadddb30310950f2eb1"
+    "035d2aadddb30310950f2eb1",
+    "a3d044210badf2f617f2b62f"
   ]
 }
