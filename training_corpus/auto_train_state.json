@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 21,
-  "samples_added": 73,
-  "ai_generated_questions": 9,
+  "cycles_completed": 22,
+  "samples_added": 74,
+  "ai_generated_questions": 10,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -19,21 +19,22 @@
     "Pythonと標準ライブラリだけで動く、集中セッションと休憩を記録できるCLIポモドーロタイマーアプリを作ってください。履歴をJSONファイルに保存し、累計集中時間や完了セッション数を集計できるようにしたいです。複数ファイル構成で、そのまま実行できる完全なコードを書いてください。",
     "Ek complete aur runnable FastAPI + SQLite habit aur study tracker backend banao jisme user habits add kar sake, daily progress log kar sake, aur streak calculate ho. Multi-file structure (`FILE: path`) ke saath poora code do.",
     "मुझे अपनी रोज़मर्रा की पढ़ाई, कोडिंग प्रैक्टिस और पर्सनल प्रोजेक्ट्स के बीच संतुलन बनाने के लिए एक साप्ताहिक रूटीन कैसे तैयार करना चाहिए, ताकि काम टालने (प्रोक्रेस्टिनेशन) की आदत कम हो?",
-    "How can I organize my bilingual Hindi-English study notes and coding projects so I can review them quickly before exams and technical interviews?"
+    "How can I organize my bilingual Hindi-English study notes and coding projects so I can review them quickly before exams and technical interviews?",
+    "Estoy preparando una entrevista técnica de desarrollo backend en Python y quiero practicar cómo explicar la diferencia entre concurrencia y paralelismo, además de pedirte un pequeño script de ejemplo. ¿Me ayudas a estructurar la respuesta de forma clara y natural en español?"
   ],
-  "last_run_at": "2026-12-25 20:58:19",
+  "last_run_at": "2026-12-25 21:05:26",
   "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "How can I organize my bilingual Hindi-English study notes and coding projects so I can review them quickly before exams and technical interviews?",
+  "last_language": "Spanish",
+  "last_prompt": "Estoy preparando una entrevista técnica de desarrollo backend en Python y quiero practicar cómo explicar la diferencia entre concurrencia y paralelismo, además de pedirte un pequeño script de ejemplo. ¿Me ayudas a estructurar la respuesta de forma clara y natural en español?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 80,
+  "total_corpus_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 2140,
+  "vocab_size": 2241,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
-    "coding_web_dev": 9,
+    "coding_web_dev": 10,
     "identity_memory": 11,
     "image_vision_media": 4,
     "general_dialogue": 8,
@@ -45,11 +46,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 73,
+    "step": 74,
     "target_steps": 2000,
-    "progress_pct": 32.86,
-    "total_tokens_trained": 4561,
-    "vocab_size": 485,
+    "progress_pct": 31.62,
+    "total_tokens_trained": 4632,
+    "vocab_size": 489,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -58,13 +59,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.3279,
+    "current_loss": 1.5335,
     "best_loss": 0.7484,
-    "perplexity": 3.77,
+    "perplexity": 4.63,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
-      "coding_web_dev": 9,
+      "coding_web_dev": 10,
       "identity_memory": 5,
       "image_vision_media": 4,
       "general_dialogue": 8,
@@ -77,17 +78,10 @@
       "hinglish": 42,
       "english": 21,
       "hindi_devanagari": 7,
-      "european_latin": 2,
+      "european_latin": 3,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 49,
-        "loss": 6.2191,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 1.79
-      },
       {
         "step": 50,
         "loss": 6.1866,
@@ -255,32 +249,39 @@
         "cluster": "study_exam_qa",
         "language": "english",
         "progress_pct": 32.86
+      },
+      {
+        "step": 74,
+        "loss": 1.5335,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 31.62
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 80,
+    "current_samples": 81,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 420,
+        "remaining_samples": 419,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2920,
+        "remaining_samples": 2919,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9920,
+        "remaining_samples": 9919,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
