@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 36,
-  "samples_added": 88,
-  "ai_generated_questions": 24,
+  "cycles_completed": 37,
+  "samples_added": 89,
+  "ai_generated_questions": 25,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -34,21 +34,22 @@
     "আমি একটি ছোট ই-কমার্স বা দোকান পরিচালনার জন্য Python দিয়ে একটি সম্পূর্ণ, চালানোর উপযোগী ইনভেন্টরি এবং বিলিং ম্যানেজমেন্ট প্রজেক্ট চাই যেখানে একাধিক ফাইল (`FILE: path`) থাকবে। পণ্যের স্টক যোগ করা, নতুন বিল তৈরি করা, স্বয়ংক্রিয়ভাবে স্টক কমানো এবং রসিদ/রিপোর্ট সংরক্ষণ করার ব্যবস্থা থাকতে হবে। অনুগ্রহ করে পুরো কোডটি দিন।",
     "मला माझ्या वैयक्तिक खर्चाचा आणि मासिक बजेटचा मागोवा घेण्यासाठी Python मध्ये एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगा (runnable) मल्टी-फाइल CLI प्रोजेक्ट हवा आहे, ज्यामध्ये SQLite डेटाबेस वापरून खर्च नोंदवणे, श्रेणीनिहाय (category-wise) बेरीज करणे आणि बजेट मर्यादा ओलांडल्यास चेतावणी देण्याची सोय असेल. कृपया सर्व फाइल्स (`FILE: path`) आणि संपूर्ण कोड द्या.",
     "எனது தனிப்பட்ட செலவுகள் மற்றும் மாதாந்திர பட்ஜெட்டைக் கண்காணிக்க Python மூலம் முழுமையான, விரிவான மற்றும் உடனடியாக இயக்கக்கூடிய திட்டத்தை உருவாக்க முடியுமா? பல கோப்புகளை (`FILE: path`) பிரித்து முழு குறியீட்டையும் தாருங்கள்.",
-    "図書館の蔵書管理と貸出・返却をローカルのJSONファイルで永続化できる、完全で実行可能なPythonプロジェクトを作成してください。複数ファイル構成（`FILE: path` 形式とコードブロック）で、CLIメニューから本の登録、一覧表示、貸出、返却、検索、期限超過チェックができるように実装してください。"
+    "図書館の蔵書管理と貸出・返却をローカルのJSONファイルで永続化できる、完全で実行可能なPythonプロジェクトを作成してください。複数ファイル構成（`FILE: path` 形式とコードブロック）で、CLIメニューから本の登録、一覧表示、貸出、返却、検索、期限超過チェックができるように実装してください。",
+    "Mujhe gym membership aur member check-in/check-out track karne ke liye ek complete, detailed aur directly runnable Python CLI project chahiye jo data ko local JSON file mein save kare aur CLI commands (`add-member`, `checkin`, `checkout`, `status`, `report`) ke saath kaam kare. Multi-file structure (`FILE: path`) aur full code dena."
   ],
-  "last_run_at": "2026-12-25 22:52:03",
+  "last_run_at": "2026-12-25 23:02:02",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "図書館の蔵書管理と貸出・返却をローカルのJSONファイルで永続化できる、完全で実行可能なPythonプロジェクトを作成してください。複数ファイル構成（`FILE: path` 形式とコードブロック）で、CLIメニューから本の登録、一覧表示、貸出、返却、検索、期限超過チェックができるように実装してください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Mujhe gym membership aur member check-in/check-out track karne ke liye ek complete, detailed aur directly runnable Python CLI project chahiye jo data ko local JSON file mein save kare aur CLI commands (`add-member`, `checkin`, `checkout`, `status`, `report`) ke saath kaam kare. Multi-file structure (`FILE: path`) aur full code dena.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 95,
+  "total_corpus_samples": 96,
   "total_clusters": 10,
-  "vocab_size": 3257,
+  "vocab_size": 3277,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 16,
+    "coding_web_dev": 17,
     "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 11,
@@ -60,10 +61,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 88,
+    "step": 89,
     "target_steps": 2000,
-    "progress_pct": 31.02,
-    "total_tokens_trained": 5626,
+    "progress_pct": 29.73,
+    "total_tokens_trained": 5697,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -73,13 +74,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.7042,
+    "current_loss": 1.9184,
     "best_loss": 0.7484,
-    "perplexity": 5.5,
+    "perplexity": 6.81,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 16,
+      "coding_web_dev": 17,
       "identity_memory": 8,
       "image_vision_media": 4,
       "general_dialogue": 11,
@@ -89,7 +90,7 @@
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 43,
+      "hinglish": 44,
       "english": 22,
       "hindi_devanagari": 12,
       "european_latin": 6,
@@ -97,13 +98,6 @@
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 64,
-        "loss": 6.2625,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.08
-      },
       {
         "step": 65,
         "loss": 0.7484,
@@ -271,32 +265,39 @@
         "cluster": "identity_memory",
         "language": "cjk_japanese",
         "progress_pct": 31.02
+      },
+      {
+        "step": 89,
+        "loss": 1.9184,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 29.73
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 95,
+    "current_samples": 96,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 405,
+        "remaining_samples": 404,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2905,
+        "remaining_samples": 2904,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9905,
+        "remaining_samples": 9904,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
