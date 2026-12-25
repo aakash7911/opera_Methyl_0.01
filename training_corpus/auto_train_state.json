@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 149,
-  "samples_added": 173,
-  "ai_generated_questions": 115,
+  "cycles_completed": 150,
+  "samples_added": 174,
+  "ai_generated_questions": 116,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -119,21 +119,22 @@
     "மெத்தைல், தமிழ்நாட்டின் ஸ்டார்ட்அப் சூழல், முன்னணி இன்குபேட்டர்கள் மற்றும் சீட்-ஸ்டேஜ் நிதித் திட்டங்கள் குறித்து விரிவாக ஆய்வு செய்து சொல்ல முடியுமா?",
     "मिथाइल, मुझे भारत में सॉलिड-स्टेट बैटरी (Solid-State Battery) तकनीक पर चल रहे प्रमुख शोध, मुख्य कंपनियों और व्यावसायीकरण की समयसीमा के बारे में गहराई से वेब रिसर्च करनी है। क्या तुम इन सभी बिंदुओं को स्पष्ट और व्यवस्थित तरीके से समझा सकते हो?",
     "Methyl, necesito hacer una investigación web sobre bases de datos vectoriales de código abierto para un proyecto de búsqueda semántica en español. ¿Qué opciones destacan, qué criterios debo comparar y cómo puedo estructurar mi evaluación?",
-    "Methyl, peux-tu me fournir le code complet, détaillé et exécutable d'une petite API REST en Python avec FastAPI et SQLite pour gérer une liste de tâches (avec validation Pydantic, création, lecture, mise à jour du statut et suppression, plus un script de test) organisée en plusieurs fichiers avec `FILE: chemin` ?"
+    "Methyl, peux-tu me fournir le code complet, détaillé et exécutable d'une petite API REST en Python avec FastAPI et SQLite pour gérer une liste de tâches (avec validation Pydantic, création, lecture, mise à jour du statut et suppression, plus un script de test) organisée en plusieurs fichiers avec `FILE: chemin` ?",
+    "মিথাইল, আমাকে পাইথন (Python) ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) লোকাল JSON-ভিত্তিক টাস্ক ম্যানেজার ও রিটাই (retry) কিউ সিস্টেম তৈরি করে দাও, যেখানে একাধিক ফাইল থাকবে এবং প্রতিটি ফাইলের আগে `FILE: path` উল্লেখ থাকবে।"
   ],
-  "last_run_at": "2026-12-25 12:37:48",
+  "last_run_at": "2026-12-25 12:46:50",
   "last_cluster": "detailed_code_gen",
-  "last_language": "French",
-  "last_prompt": "Methyl, peux-tu me fournir le code complet, détaillé et exécutable d'une petite API REST en Python avec FastAPI et SQLite pour gérer une liste de tâches (avec validation Pydantic, création, lecture, mise à jour du statut et suppression, plus un script de test) organisée en plusieurs fichiers avec `FILE: chemin` ?",
+  "last_language": "Bengali",
+  "last_prompt": "মিথাইল, আমাকে পাইথন (Python) ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) লোকাল JSON-ভিত্তিক টাস্ক ম্যানেজার ও রিটাই (retry) কিউ সিস্টেম তৈরি করে দাও, যেখানে একাধিক ফাইল থাকবে এবং প্রতিটি ফাইলের আগে `FILE: path` উল্লেখ থাকবে।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 192,
+  "total_corpus_samples": 193,
   "total_clusters": 10,
-  "vocab_size": 8290,
+  "vocab_size": 8323,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 34,
+    "coding_web_dev": 35,
     "identity_memory": 56,
     "image_vision_media": 4,
     "general_dialogue": 42,
@@ -145,10 +146,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 173,
+    "step": 174,
     "target_steps": 2000,
-    "progress_pct": 29.7,
-    "total_tokens_trained": 11661,
+    "progress_pct": 28.39,
+    "total_tokens_trained": 11732,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -158,13 +159,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3632,
+    "current_loss": 2.58,
     "best_loss": 0.8047,
-    "perplexity": 10.62,
+    "perplexity": 13.2,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 34,
+      "coding_web_dev": 35,
       "identity_memory": 38,
       "image_vision_media": 4,
       "general_dialogue": 42,
@@ -176,19 +177,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 32,
-      "hindi_devanagari": 41,
+      "hindi_devanagari": 42,
       "european_latin": 27,
       "cjk_japanese": 12,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 149,
-        "loss": 2.2423,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 29.67
-      },
       {
         "step": 150,
         "loss": 2.3188,
@@ -356,32 +350,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 29.7
+      },
+      {
+        "step": 174,
+        "loss": 2.58,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.39
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 192,
+    "current_samples": 193,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 308,
+        "remaining_samples": 307,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2808,
+        "remaining_samples": 2807,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9808,
+        "remaining_samples": 9807,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
