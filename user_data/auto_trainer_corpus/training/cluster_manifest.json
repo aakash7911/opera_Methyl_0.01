@@ -1,8 +1,8 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 14:12:31",
-  "total_samples": 21,
+  "updated_at": "2026-12-25 14:24:13",
+  "total_samples": 22,
   "total_clusters": 2,
   "vocab_size": 1273,
   "dataset_file": "sft_dataset.jsonl",
@@ -37,14 +37,16 @@
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 1,
+      "samples": 2,
       "languages": {
-        "hindi_devanagari": 1
+        "hindi_devanagari": 1,
+        "indic_regional": 1
       },
       "top_tokens": [
         "code",
         "detailed",
         "file",
+        "complete",
         "1",
         "ai",
         "akash",
@@ -52,11 +54,10 @@
         "ask",
         "avoid",
         "blocks",
-        "by",
-        "complete"
+        "by"
       ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-24 20:29:02"
+      "avg_quality": 0.885,
+      "updated_at": "2026-12-25 14:24:13"
     }
   },
   "dedup_hashes": [
@@ -80,6 +81,7 @@
     "8578af8bd269289886647ad2",
     "e22f7df8335a738086fabedf",
     "d8a5586521910f0e10466740",
-    "25500f5895f68a6158ccda37"
+    "25500f5895f68a6158ccda37",
+    "6ac1005f86673e38c62a37a9"
   ]
 }
