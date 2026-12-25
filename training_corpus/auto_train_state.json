@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 51,
+  "cycles_completed": 52,
   "samples_added": 90,
   "ai_generated_questions": 28,
   "consolidated_turns": 60,
@@ -38,20 +38,20 @@
     "Methyl, I'm comparing headless browser libraries for a web scraping pipeline in Node.js—Playwright vs. Puppeteer vs. Crawlee—and need to know how each handles anti-bot detection, parallelization, and memory overhead. Can you break down the trade-offs and give me a solid recommendation for a mid-sized daily crawl?",
     "Methyl, necesito investigar qué sitios o bases de datos confiables ofrecen datos abiertos y estadísticas gratuitas sobre transporte urbano y movilidad en ciudades de América Latina para un análisis comparativo. ¿Por dónde me recomiendas empezar y qué criterios debo revisar antes de usar los datos?"
   ],
-  "last_run_at": "2026-12-25 00:44:56",
+  "last_run_at": "2026-12-25 00:46:52",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
+  "last_language": "Marathi",
   "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 103,
+  "total_corpus_samples": 104,
   "total_clusters": 10,
-  "vocab_size": 916,
+  "vocab_size": 1004,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 23,
+    "identity_memory": 24,
     "image_vision_media": 4,
     "general_dialogue": 11,
     "phone_automation": 8,
@@ -278,27 +278,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 103,
+    "current_samples": 104,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 397,
+        "remaining_samples": 396,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2897,
+        "remaining_samples": 2896,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9897,
+        "remaining_samples": 9896,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
