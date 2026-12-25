@@ -1,0 +1,23 @@
+{
+  "chat_id": "49fced90cf",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-25 20:00:05",
+  "updated_at": "2026-12-25 20:01:45",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'multilingual_all'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Ek complete responsive portfolio website banao detailed HTML; Write complete detailed Python FastAPI CRUD backend with SQL]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-25 20:01:45",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo organizar mi tiempo de estudio si trabajo a tiempo completo y tengo ex\u00e1menes el pr\u00f3ximo mes? || ANSWER: Organizar el tiempo cuando combinas trabajo a tiempo completo y ex\u00e1menes exige realismo, constancia y bloques cortos bien definidos. Empieza calculando cu\u00e1ntas horas libres reales tienes entre semana y los fines de semana, y resta tiempo para descansar y comer bien, porque estudiar agotado rinde mucho menos. Divide todo el temario en temas concretos y as\u00edgnales prioridades seg\u00fan su dificultad o peso en el examen. Durante los d\u00edas laborales, apunta a sesiones de 45 a 60 minutos con descansos de 10 minutos, en lugar de intentar maratones nocturnos que no sostendr\u00e1s. Usa los fines de semana para repasar lo avanzado, hacer res\u00famenes claros o resolver ex\u00e1menes de pr\u00e1ctica con tiempo. Adem\u00e1s, avisa a tu entorno cercano sobre tus semanas de mayor carga para reducir distracciones y protege al menos un bloque breve cada semana para desconectar y evitar el agotamiento.",
+      "timestamp": "2026-12-25 20:01:45",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
