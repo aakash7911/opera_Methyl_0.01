@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 25,
-  "samples_added": 77,
-  "ai_generated_questions": 13,
+  "cycles_completed": 26,
+  "samples_added": 78,
+  "ai_generated_questions": 14,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -23,24 +23,25 @@
     "Estoy preparando una entrevista técnica de desarrollo backend en Python y quiero practicar cómo explicar la diferencia entre concurrencia y paralelismo, además de pedirte un pequeño script de ejemplo. ¿Me ayudas a estructurar la respuesta de forma clara y natural en español?",
     "Comment puis-je organiser efficacement mes notes de révision multilingues (français, anglais et hindi) tout en automatisant la création de fiches de révision et le suivi de mes sessions d'étude avec un script Python ?",
     "আমি বাংলা, হিন্দি আর ইংরেজিতে একসাথে পড়াশোনা ও কোডিং নোট রাখি। এগুলো গুছিয়ে রাখার পাশাপাশি কোন টপিকে বেশি মনোযোগ দেওয়া দরকার তা কীভাবে সহজে ট্র্যাক করব?",
-    "मी मराठी, हिंदी आणि इंग्रजी या तिन्ही भाषांमध्ये अभ्यासाच्या नोट्स, कोडिंगचे मुद्दे आणि रोजची कामे एकत्र कशी व्यवस्थित ठेवू शकतो?"
+    "मी मराठी, हिंदी आणि इंग्रजी या तिन्ही भाषांमध्ये अभ्यासाच्या नोट्स, कोडिंगचे मुद्दे आणि रोजची कामे एकत्र कशी व्यवस्थित ठेवू शकतो?",
+    "நான் தமிழ், ஹிந்தி மற்றும் ஆங்கிலம் ஆகிய மூன்று மொழிகளிலும் என் படிப்பு குறிப்புகள், கோடிங் பயிற்சிகள் மற்றும் தனிப்பட்ட திட்டங்களை எப்படி ஒழுங்காக நிர்வகிப்பது? எனது நீண்டகால நினைவாற்றல் மற்றும் ஆட்டோமேஷன் வசதிகளை வைத்து எனக்கு ஒரு நடைமுறை வழிகாட்டியைத் தர முடியுமா?"
   ],
-  "last_run_at": "2026-12-25 21:28:39",
+  "last_run_at": "2026-12-25 21:36:04",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मी मराठी, हिंदी आणि इंग्रजी या तिन्ही भाषांमध्ये अभ्यासाच्या नोट्स, कोडिंगचे मुद्दे आणि रोजची कामे एकत्र कशी व्यवस्थित ठेवू शकतो?",
+  "last_language": "Tamil",
+  "last_prompt": "நான் தமிழ், ஹிந்தி மற்றும் ஆங்கிலம் ஆகிய மூன்று மொழிகளிலும் என் படிப்பு குறிப்புகள், கோடிங் பயிற்சிகள் மற்றும் தனிப்பட்ட திட்டங்களை எப்படி ஒழுங்காக நிர்வகிப்பது? எனது நீண்டகால நினைவாற்றல் மற்றும் ஆட்டோமேஷன் வசதிகளை வைத்து எனக்கு ஒரு நடைமுறை வழிகாட்டியைத் தர முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 84,
+  "total_corpus_samples": 85,
   "total_clusters": 10,
-  "vocab_size": 2529,
+  "vocab_size": 2659,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
     "coding_web_dev": 11,
     "identity_memory": 12,
     "image_vision_media": 4,
-    "general_dialogue": 9,
+    "general_dialogue": 10,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -49,11 +50,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 77,
+    "step": 78,
     "target_steps": 2000,
-    "progress_pct": 30.96,
-    "total_tokens_trained": 4845,
-    "vocab_size": 501,
+    "progress_pct": 30.88,
+    "total_tokens_trained": 4916,
+    "vocab_size": 505,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -62,16 +63,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6562,
+    "current_loss": 1.6738,
     "best_loss": 0.7484,
-    "perplexity": 5.24,
+    "perplexity": 5.33,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
       "coding_web_dev": 11,
       "identity_memory": 6,
       "image_vision_media": 4,
-      "general_dialogue": 9,
+      "general_dialogue": 10,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -82,16 +83,10 @@
       "english": 21,
       "hindi_devanagari": 9,
       "european_latin": 4,
-      "cjk_japanese": 1
+      "cjk_japanese": 1,
+      "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 53,
-        "loss": 6.1889,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.1
-      },
       {
         "step": 54,
         "loss": 6.1845,
@@ -259,32 +254,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 30.96
+      },
+      {
+        "step": 78,
+        "loss": 1.6738,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 30.88
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 84,
+    "current_samples": 85,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 416,
+        "remaining_samples": 415,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2916,
+        "remaining_samples": 2915,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9916,
+        "remaining_samples": 9915,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
