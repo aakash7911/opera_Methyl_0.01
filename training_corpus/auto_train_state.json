@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 127,
-  "samples_added": 156,
-  "ai_generated_questions": 97,
+  "cycles_completed": 128,
+  "samples_added": 157,
+  "ai_generated_questions": 98,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -102,21 +102,22 @@
     "Methyl, peux-tu me donner un code complet, détaillé et exécutable en Python utilisant uniquement la bibliothèque standard (`sqlite3`, `argparse`, `datetime`, `pathlib`) pour gérer un suivi de budget personnel en plusieurs fichiers avec `FILE: chemin` et des blocs de code ?",
     "मेथिल, मला Python ची मानक लायब्ररी (`sqlite3`, `argparse`, `json`, `datetime`) वापरून एक पूर्ण, तपशीलवार आणि चालवता येणारे CLI बुकमार्क व नोट्स व्यवस्थापक (Bookmark & Notes Manager) तयार करून दे. यात बुकमार्क्स जोडणे, टॅगनुसार शोधणे, वाचल्याची स्थिती अद्यतनित करणे आणि JSON मध्ये निर्यात करणे या सुविधा हव्यात. कृपया प्रत्येक फाइलसाठी `FILE: path` आणि पूर्ण कोड दे.",
     "メチル、Pythonの標準ライブラリ（`json`、`pathlib`、`argparse`、`dataclasses`）だけで動く、タグ付きブックマーク管理CLIツールの完全で詳細なコードを書いてください。複数ファイル（`FILE: パス` とコードブロック）で構成し、追加、一覧表示、タグ検索、削除ができるようにしてください。",
-    "Methyl, mujhe Python ke standard library (`http.server`, `json`, `urllib.parse`, `argparse`, `threading`, `time`) ka use karke ek complete, detailed, aur runnable local task queue aur worker HTTP service bana kar do jisme jobs enqueue, lease, heartbeat, complete, fail/retry, aur status check ho sakein. Multi-file structure (`FILE: path`) aur full runnable code dena."
+    "Methyl, mujhe Python ke standard library (`http.server`, `json`, `urllib.parse`, `argparse`, `threading`, `time`) ka use karke ek complete, detailed, aur runnable local task queue aur worker HTTP service bana kar do jisme jobs enqueue, lease, heartbeat, complete, fail/retry, aur status check ho sakein. Multi-file structure (`FILE: path`) aur full runnable code dena.",
+    "मेथिल, क्या तुम मुझे Python की मानक लाइब्रेरी (`json`, `pathlib`, `argparse`, `datetime`) का उपयोग करके एक पूरा, विस्तृत और चलने योग्य (runnable) मल्टी-फ़ाइल बजट और खर्च ट्रैकर CLI टूल दे सकते हो, जिसमें बजट सेट करने, खर्च जोड़ने, श्रेणी-वार सारांश देखने और CSV एक्सपोर्ट करने की सुविधा हो?"
   ],
-  "last_run_at": "2026-12-25 09:51:35",
+  "last_run_at": "2026-12-25 09:58:54",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe Python ke standard library (`http.server`, `json`, `urllib.parse`, `argparse`, `threading`, `time`) ka use karke ek complete, detailed, aur runnable local task queue aur worker HTTP service bana kar do jisme jobs enqueue, lease, heartbeat, complete, fail/retry, aur status check ho sakein. Multi-file structure (`FILE: path`) aur full runnable code dena.",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, क्या तुम मुझे Python की मानक लाइब्रेरी (`json`, `pathlib`, `argparse`, `datetime`) का उपयोग करके एक पूरा, विस्तृत और चलने योग्य (runnable) मल्टी-फ़ाइल बजट और खर्च ट्रैकर CLI टूल दे सकते हो, जिसमें बजट सेट करने, खर्च जोड़ने, श्रेणी-वार सारांश देखने और CSV एक्सपोर्ट करने की सुविधा हो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 175,
+  "total_corpus_samples": 176,
   "total_clusters": 10,
-  "vocab_size": 7429,
+  "vocab_size": 7439,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 27,
+    "coding_web_dev": 28,
     "identity_memory": 53,
     "image_vision_media": 4,
     "general_dialogue": 40,
@@ -128,10 +129,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 156,
+    "step": 157,
     "target_steps": 2000,
-    "progress_pct": 30.09,
-    "total_tokens_trained": 10454,
+    "progress_pct": 28.45,
+    "total_tokens_trained": 10525,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -141,13 +142,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2105,
+    "current_loss": 2.4815,
     "best_loss": 0.8047,
-    "perplexity": 9.12,
+    "perplexity": 11.96,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 27,
+      "coding_web_dev": 28,
       "identity_memory": 35,
       "image_vision_media": 4,
       "general_dialogue": 40,
@@ -159,19 +160,12 @@
     "languages_trained": {
       "hinglish": 49,
       "english": 30,
-      "hindi_devanagari": 36,
+      "hindi_devanagari": 37,
       "european_latin": 21,
       "cjk_japanese": 11,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 132,
-        "loss": 2.2458,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.1
-      },
       {
         "step": 133,
         "loss": 2.2198,
@@ -339,32 +333,39 @@
         "cluster": "coding_web_dev",
         "language": "hinglish",
         "progress_pct": 30.09
+      },
+      {
+        "step": 157,
+        "loss": 2.4815,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.45
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 175,
+    "current_samples": 176,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 325,
+        "remaining_samples": 324,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2825,
+        "remaining_samples": 2824,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9825,
+        "remaining_samples": 9824,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
