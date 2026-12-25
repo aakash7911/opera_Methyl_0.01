@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 166,
+  "cycles_completed": 167,
   "samples_added": 180,
   "ai_generated_questions": 126,
   "consolidated_turns": 60,
@@ -128,15 +128,15 @@
     "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररी (Standard Library) आणि `sqlite3` वापरून दैनंदिन सवयी (Habits) आणि कामे (Tasks) व्यवस्थापित करणारा एक पूर्ण, तपशीलवार आणि चालवता येण्याजोगा (runnable) CLI ॲप्लिकेशन तयार करून दे. त्यामध्ये सवय/काम जोडणे, पूर्ण केलेले नोंदवणे, स्ट्रीक (streak) मोजणे आणि प्रगतीचा अहवाल पाहणे अशी वैशिष्ट्ये हवीत. कोड वेगवेगळ्या फायलींमध्ये (`FILE: path`) आणि कोड ब्लॉक्समध्ये द",
     "Methyl, mujhe Python aur SQLite ke saath ek complete, detailed aur runnable CLI task aur habit tracker ka multi-file code de do jisme tasks add karne, complete mark karne, daily streak track karne aur JSON/CSV export karne ka feature ho."
   ],
-  "last_run_at": "2026-12-25 14:21:41",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Spanish",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
+  "last_run_at": "2026-12-25 14:24:15",
+  "last_cluster": "image_vision_media",
+  "last_language": "French",
+  "last_prompt": "ek neon purple cyberpunk city ki photo banao",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 201,
+  "total_corpus_samples": 202,
   "total_clusters": 10,
-  "vocab_size": 8409,
+  "vocab_size": 1273,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
@@ -146,7 +146,7 @@
     "general_dialogue": 42,
     "phone_automation": 10,
     "study_exam_qa": 4,
-    "detailed_code_gen": 4,
+    "detailed_code_gen": 5,
     "web_research_task": 4
   },
   "llm_progress": {
@@ -368,27 +368,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 201,
+    "current_samples": 202,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 299,
+        "remaining_samples": 298,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2799,
-        "estimated_days_left": 15.6,
+        "remaining_samples": 2798,
+        "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9799,
+        "remaining_samples": 9798,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
