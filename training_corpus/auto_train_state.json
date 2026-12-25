@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 30,
-  "samples_added": 82,
-  "ai_generated_questions": 18,
+  "cycles_completed": 31,
+  "samples_added": 83,
+  "ai_generated_questions": 19,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -28,21 +28,22 @@
     "日本語、ヒンディー語、英語の3言語でプログラミングの学習ノートやコードスニペットを整理し、復習しやすくする実践的な方法を教えてください。",
     "Mujhe Hindi, Hinglish aur English teeno mein apne daily coding notes, debugging logs aur interview prep ke flashcards organize karne ka ek practical system batao taaki revision ke waqt confusion na ho.",
     "मैं अपने लोकल बिजनेस के लिए स्थानीय प्रतियोगियों की कीमतों, सेवाओं और ग्राहक समीक्षाओं पर वेब रिसर्च कैसे करूँ ताकि सही रणनीति बना सकूँ?",
-    "I am launching an online boutique that sells handmade ceramic tableware and want to research how competitors in North America price their products, structure shipping fees, and handle breakages in transit. How can I run a thorough web research workflow to gather accurate pricing and policy data?"
+    "I am launching an online boutique that sells handmade ceramic tableware and want to research how competitors in North America price their products, structure shipping fees, and handle breakages in transit. How can I run a thorough web research workflow to gather accurate pricing and policy data?",
+    "Necesito un proyecto completo, detallado y ejecutable en Python con FastAPI que implemente una API REST de tareas con persistencia en SQLite usando SQLAlchemy, validación con Pydantic, manejo de errores limpio y pruebas automatizadas con pytest. Organízalo en múltiples archivos usando `FILE: ruta` y bloques de código."
   ],
-  "last_run_at": "2026-12-25 22:05:46",
-  "last_cluster": "web_research_task",
-  "last_language": "English",
-  "last_prompt": "I am launching an online boutique that sells handmade ceramic tableware and want to research how competitors in North America price their products, structure shipping fees, and handle breakages in transit. How can I run a thorough web research workflow to gather accurate pricing and policy data?",
+  "last_run_at": "2026-12-25 22:14:36",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Spanish",
+  "last_prompt": "Necesito un proyecto completo, detallado y ejecutable en Python con FastAPI que implemente una API REST de tareas con persistencia en SQLite usando SQLAlchemy, validación con Pydantic, manejo de errores limpio y pruebas automatizadas con pytest. Organízalo en múltiples archivos usando `FILE: ruta` y bloques de código.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 89,
+  "total_corpus_samples": 90,
   "total_clusters": 10,
-  "vocab_size": 2942,
+  "vocab_size": 2971,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 11,
+    "coding_web_dev": 12,
     "identity_memory": 13,
     "image_vision_media": 4,
     "general_dialogue": 11,
@@ -54,10 +55,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 82,
+    "step": 83,
     "target_steps": 2000,
-    "progress_pct": 30.93,
-    "total_tokens_trained": 5200,
+    "progress_pct": 29.42,
+    "total_tokens_trained": 5271,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -67,13 +68,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.6873,
+    "current_loss": 1.9364,
     "best_loss": 0.7484,
-    "perplexity": 5.4,
+    "perplexity": 6.93,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 11,
+      "coding_web_dev": 12,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 11,
@@ -86,18 +87,11 @@
       "hinglish": 43,
       "english": 22,
       "hindi_devanagari": 10,
-      "european_latin": 4,
+      "european_latin": 5,
       "cjk_japanese": 2,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 58,
-        "loss": 6.1802,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.32
-      },
       {
         "step": 59,
         "loss": 6.1922,
@@ -265,32 +259,39 @@
         "cluster": "web_research_task",
         "language": "english",
         "progress_pct": 30.93
+      },
+      {
+        "step": 83,
+        "loss": 1.9364,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 29.42
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 89,
+    "current_samples": 90,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 411,
+        "remaining_samples": 410,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2911,
+        "remaining_samples": 2910,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9911,
+        "remaining_samples": 9910,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
