@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 42,
-  "samples_added": 86,
-  "ai_generated_questions": 24,
+  "cycles_completed": 43,
+  "samples_added": 87,
+  "ai_generated_questions": 25,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -32,24 +32,25 @@
     "Methyl, mujhe ek multilingual project pitch deck banana hai jisme English, Hindi, Hinglish, aur Spanish teeno ka context samajh aaye—kya tum structure aur tone balance karne mein meri madad kar sakte ho?",
     "Methyl, I have an organic chemistry exam coming up in two weeks and I always mix up SN1, SN2, E1, and E2 reactions under timed conditions. Can you break down how to tell them apart quickly and give me a simple decision framework I can practice with?",
     "Methyl, necesito investigar qué licencias de código abierto permiten uso comercial sin exigir liberar el código fuente modificado, y cómo compararlas rápido antes de elegir una para mi proyecto.",
-    "মেথিল, আমি একটি ব্রাউজার-ভিত্তিক ভিডিও ও ইমেজ এডিটর তৈরি করছি এবং ওয়েব রিসার্চ করে জানতে চাই WebAssembly (Wasm) SIMD এবং Relaxed SIMD-এর বর্তমান ব্রাউজার সাপোর্ট, পারফরম্যান্স সুবিধা এবং প্রোডাকশনে ব্যবহারের সময় কী কী সতর্কতা মাথায় রাখা উচিত। পাশাপাশি WASI এবং Component Model-এর সাম্প্রতিক আপডেটও সংক্ষেপে বলো।"
+    "মেথিল, আমি একটি ব্রাউজার-ভিত্তিক ভিডিও ও ইমেজ এডিটর তৈরি করছি এবং ওয়েব রিসার্চ করে জানতে চাই WebAssembly (Wasm) SIMD এবং Relaxed SIMD-এর বর্তমান ব্রাউজার সাপোর্ট, পারফরম্যান্স সুবিধা এবং প্রোডাকশনে ব্যবহারের সময় কী কী সতর্কতা মাথায় রাখা উচিত। পাশাপাশি WASI এবং Component Model-এর সাম্প্রতিক আপডেটও সংক্ষেপে বলো।",
+    "मेथिल, मला एकाच वेळी मराठी, हिंदी, हिंग्लिश आणि इंग्रजीमध्ये माहिती देऊन एक काम करायचे आहे: मी पुढच्या महिन्यात युरोपमध्ये सोलो बॅकपॅकिंग ट्रिपला जात आहे, तर तिथल्या मुख्य शहरांमधील स्वस्त ट्रेन पास, हॉस्टेल बुकिंगचे विश्वसनीय प्लॅटफॉर्म्स आणि प्रवासाचा सुरक्षित मार्ग याबद्दल सखोल वेब रिसर्च करून मला व्यवस्थित मार्गदर्शक तयार करून देशील का?"
   ],
-  "last_run_at": "2026-12-25 00:14:31",
+  "last_run_at": "2026-12-25 00:20:47",
   "last_cluster": "web_research_task",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি একটি ব্রাউজার-ভিত্তিক ভিডিও ও ইমেজ এডিটর তৈরি করছি এবং ওয়েব রিসার্চ করে জানতে চাই WebAssembly (Wasm) SIMD এবং Relaxed SIMD-এর বর্তমান ব্রাউজার সাপোর্ট, পারফরম্যান্স সুবিধা এবং প্রোডাকশনে ব্যবহারের সময় কী কী সতর্কতা মাথায় রাখা উচিত। পাশাপাশি WASI এবং Component Model-এর সাম্প্রতিক আপডেটও সংক্ষেপে বলো।",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला एकाच वेळी मराठी, हिंदी, हिंग्लिश आणि इंग्रजीमध्ये माहिती देऊन एक काम करायचे आहे: मी पुढच्या महिन्यात युरोपमध्ये सोलो बॅकपॅकिंग ट्रिपला जात आहे, तर तिथल्या मुख्य शहरांमधील स्वस्त ट्रेन पास, हॉस्टेल बुकिंगचे विश्वसनीय प्लॅटफॉर्म्स आणि प्रवासाचा सुरक्षित मार्ग याबद्दल सखोल वेब रिसर्च करून मला व्यवस्थित मार्गदर्शक तयार करून देशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 93,
+  "total_corpus_samples": 94,
   "total_clusters": 10,
-  "vocab_size": 3113,
+  "vocab_size": 3210,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 15,
     "identity_memory": 15,
     "image_vision_media": 4,
-    "general_dialogue": 10,
+    "general_dialogue": 11,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -58,10 +59,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 86,
+    "step": 87,
     "target_steps": 2000,
-    "progress_pct": 29.21,
-    "total_tokens_trained": 5484,
+    "progress_pct": 29.41,
+    "total_tokens_trained": 5555,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -71,16 +72,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9858,
+    "current_loss": 1.9583,
     "best_loss": 0.8047,
-    "perplexity": 7.28,
+    "perplexity": 7.09,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 15,
       "identity_memory": 9,
       "image_vision_media": 4,
-      "general_dialogue": 10,
+      "general_dialogue": 11,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -89,19 +90,12 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 21,
-      "hindi_devanagari": 12,
+      "hindi_devanagari": 13,
       "european_latin": 6,
       "cjk_japanese": 3,
       "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 62,
-        "loss": 6.2414,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 2.07
-      },
       {
         "step": 63,
         "loss": 6.2207,
@@ -269,32 +263,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.21
+      },
+      {
+        "step": 87,
+        "loss": 1.9583,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.41
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 93,
+    "current_samples": 94,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 407,
+        "remaining_samples": 406,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2907,
+        "remaining_samples": 2906,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9907,
+        "remaining_samples": 9906,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
