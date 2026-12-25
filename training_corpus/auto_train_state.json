@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 83,
-  "samples_added": 119,
-  "ai_generated_questions": 57,
+  "cycles_completed": 84,
+  "samples_added": 120,
+  "ai_generated_questions": 58,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -65,22 +65,23 @@
     "மெத்தில், தமிழ்நாட்டில் வீட்டு மேற்கூரை சோலார் (rooftop solar) அமைப்பதற்கான மானியத் திட்டங்கள், தகுதிகள் மற்றும் விண்ணப்பிக்கும் முறை பற்றித் தேடிப் பார்த்து விரிவாகச் சொல்ல முடியுமா?",
     "メチル、日本の自治体における住宅用太陽光発電の補助金制度について調べて教えてくれる？2026年時点の最新動向や、戸建てとマンションでの違い、国の制度との併用で気をつけるべきポイントも知りたいな。",
     "Methyl, kya tum RBI ke UPI Lite aur special UPI transaction limits ke baare mein latest rules research karke bata sakte ho? Mujhe clear chahiye ki abhi per-transaction aur balance limits kya hain.",
-    "मेथिल, क्या तुम भारत में सरकारी ज़मीन या प्रॉपर्टी रिकॉर्ड (जैसे खसरा, खतौनी या ई-डिस्ट्रिक्ट पोर्टल) ऑनलाइन चेक करने के तरीके और मुख्य सरकारी पोर्टल्स के बारे में रिसर्च करके समझा सकते हो? साथ ही यह भी बताओ कि ऑनलाइन रिकॉर्ड देखते समय किन बातों का ध्यान रखना चाहिए ताकि कोई धोखाधड़ी या गलत जानकारी न मिले।"
+    "मेथिल, क्या तुम भारत में सरकारी ज़मीन या प्रॉपर्टी रिकॉर्ड (जैसे खसरा, खतौनी या ई-डिस्ट्रिक्ट पोर्टल) ऑनलाइन चेक करने के तरीके और मुख्य सरकारी पोर्टल्स के बारे में रिसर्च करके समझा सकते हो? साथ ही यह भी बताओ कि ऑनलाइन रिकॉर्ड देखते समय किन बातों का ध्यान रखना चाहिए ताकि कोई धोखाधड़ी या गलत जानकारी न मिले।",
+    "Methyl, can you look up what happened to the federal heat pump tax credit for 2026 in the US and what incentives homeowners can still get?"
   ],
-  "last_run_at": "2026-12-25 04:45:29",
+  "last_run_at": "2026-12-25 04:52:58",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, क्या तुम भारत में सरकारी ज़मीन या प्रॉपर्टी रिकॉर्ड (जैसे खसरा, खतौनी या ई-डिस्ट्रिक्ट पोर्टल) ऑनलाइन चेक करने के तरीके और मुख्य सरकारी पोर्टल्स के बारे में रिसर्च करके समझा सकते हो? साथ ही यह भी बताओ कि ऑनलाइन रिकॉर्ड देखते समय किन बातों का ध्यान रखना चाहिए ताकि कोई धोखाधड़ी या गलत जानकारी न मिले।",
+  "last_language": "English",
+  "last_prompt": "Methyl, can you look up what happened to the federal heat pump tax credit for 2026 in the US and what incentives homeowners can still get?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 133,
+  "total_corpus_samples": 134,
   "total_clusters": 10,
-  "vocab_size": 5683,
+  "vocab_size": 5733,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 37,
+    "identity_memory": 38,
     "image_vision_media": 4,
     "general_dialogue": 26,
     "phone_automation": 9,
@@ -91,10 +92,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 119,
+    "step": 120,
     "target_steps": 2000,
-    "progress_pct": 28.41,
-    "total_tokens_trained": 7827,
+    "progress_pct": 28.5,
+    "total_tokens_trained": 7898,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -104,14 +105,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2883,
+    "current_loss": 2.2791,
     "best_loss": 0.8047,
-    "perplexity": 9.86,
+    "perplexity": 9.77,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
-      "identity_memory": 24,
+      "identity_memory": 25,
       "image_vision_media": 4,
       "general_dialogue": 26,
       "phone_automation": 9,
@@ -121,20 +122,13 @@
     },
     "languages_trained": {
       "hinglish": 46,
-      "english": 25,
+      "english": 26,
       "hindi_devanagari": 23,
       "european_latin": 13,
       "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 95,
-        "loss": 2.0704,
-        "cluster": "identity_memory",
-        "language": "english",
-        "progress_pct": 28.98
-      },
       {
         "step": 96,
         "loss": 2.0876,
@@ -302,32 +296,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.41
+      },
+      {
+        "step": 120,
+        "loss": 2.2791,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 28.5
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 133,
+    "current_samples": 134,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 367,
+        "remaining_samples": 366,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2867,
+        "remaining_samples": 2866,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9867,
+        "remaining_samples": 9866,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
