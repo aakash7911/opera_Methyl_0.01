@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 180,
-  "samples_added": 192,
-  "ai_generated_questions": 138,
+  "cycles_completed": 181,
+  "samples_added": 193,
+  "ai_generated_questions": 139,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -138,19 +138,20 @@
     "মিথাইল, রাস্তার দোকানের খাবার বা হকারের স্ট্রিট ফুডের ছবি তোলার সময় আলোর ভারসাম্য ও রঙ ঠিক রাখতে কী কী করা উচিত?",
     "मिथाइल, सूर्योदय किंवा सूर्यास्ताच्या वेळी निसर्गाचे फोटो काढताना आकाशातले रंग आणि जमिनीवरचा भाग दोन्ही व्यवस्थित कसे टिपायचे?",
     "மிதைல், இரவு நேர தெரு விளக்குகளின் வெளிச்சத்தில் (night neon or street light) தெளிவான, சத்தம் (noise/grain) குறைந்த புகைப்படங்களை எடுக்க கேமரா செட்டிங்ஸ் மற்றும் போஸ்/கோணங்களை எப்படி அமைப்பது?",
-    "メチル、屋内やカフェの薄暗い照明でも、料理や飲み物の写真を美味しそうに撮るコツを教えてください。"
+    "メチル、屋内やカフェの薄暗い照明でも、料理や飲み物の写真を美味しそうに撮るコツを教えてください。",
+    "Methyl, phone ke camera se concert ya stage performance ke videos aur photos mein harsh stage lights ke bawajood clear details aur smooth video kaise nikaalun?"
   ],
-  "last_run_at": "2026-12-25 15:48:47",
+  "last_run_at": "2026-12-25 15:55:54",
   "last_cluster": "image_vision_media",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、屋内やカフェの薄暗い照明でも、料理や飲み物の写真を美味しそうに撮るコツを教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, phone ke camera se concert ya stage performance ke videos aur photos mein harsh stage lights ke bawajood clear details aur smooth video kaise nikaalun?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 216,
+  "total_corpus_samples": 217,
   "total_clusters": 10,
-  "vocab_size": 9142,
+  "vocab_size": 9179,
   "cluster_counts": {
-    "greeting_casual": 32,
+    "greeting_casual": 33,
     "multilingual_all": 4,
     "coding_web_dev": 42,
     "identity_memory": 61,
@@ -164,10 +165,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 192,
+    "step": 193,
     "target_steps": 2000,
-    "progress_pct": 30.02,
-    "total_tokens_trained": 13010,
+    "progress_pct": 29.2,
+    "total_tokens_trained": 13081,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -177,11 +178,11 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4119,
+    "current_loss": 2.5485,
     "best_loss": 0.8047,
-    "perplexity": 11.16,
+    "perplexity": 12.79,
     "clusters_trained": {
-      "greeting_casual": 32,
+      "greeting_casual": 33,
       "multilingual_all": 4,
       "coding_web_dev": 41,
       "identity_memory": 41,
@@ -193,7 +194,7 @@
       "web_research_task": 4
     },
     "languages_trained": {
-      "hinglish": 52,
+      "hinglish": 53,
       "english": 34,
       "hindi_devanagari": 48,
       "european_latin": 30,
@@ -201,13 +202,6 @@
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 168,
-        "loss": 2.4686,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.89
-      },
       {
         "step": 169,
         "loss": 2.4867,
@@ -375,32 +369,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 30.02
+      },
+      {
+        "step": 193,
+        "loss": 2.5485,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 29.2
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 216,
+    "current_samples": 217,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 284,
+        "remaining_samples": 283,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2784,
+        "remaining_samples": 2783,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9784,
+        "remaining_samples": 9783,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
