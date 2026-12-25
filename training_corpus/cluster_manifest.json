@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 01:32:43",
-  "total_samples": 110,
+  "updated_at": "2026-12-25 01:40:07",
+  "total_samples": 111,
   "total_clusters": 10,
-  "vocab_size": 3997,
+  "vocab_size": 4085,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -85,19 +85,19 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 26,
+      "samples": 27,
       "languages": {
         "hinglish": 8,
         "hindi_devanagari": 8,
         "english": 2,
         "cjk_japanese": 2,
-        "european_latin": 4,
+        "european_latin": 5,
         "indic_regional": 2
       },
       "top_tokens": [
         "de",
-        "kiya",
         "methyl",
+        "kiya",
         "qué",
         "datos",
         "el",
@@ -108,8 +108,8 @@
         "confiables",
         "código"
       ],
-      "avg_quality": 0.982,
-      "updated_at": "2026-12-25 01:32:43"
+      "avg_quality": 0.981,
+      "updated_at": "2026-12-25 01:40:07"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -368,6 +368,7 @@
     "81d86ecc7ff4e1c2bb10a81d",
     "008449f928f4cf83565cb676",
     "c5e38fc7eb5e16a38aaca4d6",
-    "556e3d96798b0003ae39f84a"
+    "556e3d96798b0003ae39f84a",
+    "9a711f4c44957b1099170ff4"
   ]
 }
