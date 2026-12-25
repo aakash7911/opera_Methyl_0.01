@@ -1,0 +1,27 @@
+{
+  "chat_id": "3798760715",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-25 06:26:29",
+  "updated_at": "2026-12-25 06:28:08",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-25 06:28:08",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ke liye main step-by-step yeh process apnaunga:\n\n- Sabse pehle website ka exact URL aur woh specific section dekhenge jahan latest update aata hai (jaise news, blog, releases, ya announcements).\n\n- Agar website mein RSS feed, sitemap, ya public API available ho, to wahan se fresh data nikalna sabse tez aur clean rehta hai.\n\n- Agar sirf web page hi available hai, to page fetch karke HTML se kaam ka text, dates, aur links nikalenge, aur ads, navbars, ya purane widgets ko hata denge.\n\n- Latest items ko publish date ya order ke hisaab se filter karke verify karenge ki woh waqai naya hai ya cached/purana.\n\n- Akhir mein extracted info ko simple, clear points mein summarize karke de denge.\n\nYahan ek chhota sa Python example hai jo kisi page se text nikal kar basic structure dikhata hai:\n\n`FILE: fetch_latest.py`\n\n```python\nfrom bs4 import BeautifulSoup\nimport urllib.request\n\ndef fetch_page_preview(url: str) -> str:\n  req = urllib.request.Request(\n      url, headers={\"User-Agent\": \"Mozilla/5.0 (compatible; MethylBot/1.0)\"}\n  )\n  with urllib.request.urlopen(req, timeout=10) as response:\n    html = response.read().decode(\"utf-8\", errors=\"ignore\")\n\n  soup = BeautifulSoup(html, \"html.parser\")\n  for tag in soup([\"script\", \"style\", \"noscript\"]):\n    tag.decompose()\n\n  lines = [\n      line.strip() for line in soup.get_text(\"\\n\").splitlines() if line.strip()\n  ]\n  return \"\\n\".join(lines[:20])\n\nif __name__ == \"__main__\":\n  sample_url = \"https://example.com\"\n  print(fetch_page_preview(sample_url))\n```",
+      "timestamp": "2026-12-25 06:28:08",
+      "files": [
+        "main.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "main.py": "main.py: def fetch_page_preview(url)"
+  },
+  "attachments": []
+}
