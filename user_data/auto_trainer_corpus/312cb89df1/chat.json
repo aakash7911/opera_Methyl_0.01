@@ -1,0 +1,23 @@
+{
+  "chat_id": "312cb89df1",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-25 00:36:27",
+  "updated_at": "2026-12-25 00:37:50",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-25 00:37:50",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo comparar los planes de precios y caracter\u00edsticas de tres herramientas de gesti\u00f3n de proyectos desde sus sitios oficiales sin perderme detalles importantes? || ANSWER: Para comparar varias herramientas desde sus p\u00e1ginas oficiales de forma ordenada, empieza abriendo la secci\u00f3n de precios y la de funciones de cada sitio en pesta\u00f1as separadas para revisar los mismos criterios en todos. Haz una lista previa de lo que realmente necesitas, como el l\u00edmite de usuarios, automatizaciones, vistas de tablero o permisos, y anota las condiciones de facturaci\u00f3n mensual frente a la anual. Revisa tambi\u00e9n la letra peque\u00f1a, como los cargos extra por almacenamiento o funciones bloqueadas en planes inferiores, y verifica si la informaci\u00f3n est\u00e1 actualizada con las fechas o anuncios recientes en sus blogs o centros de ayuda. Por \u00faltimo, resume todo en una tabla o nota comparativa con los enlaces directos a cada fuente para poder consultarla f\u00e1cilmente despu\u00e9s.",
+      "timestamp": "2026-12-25 00:37:50",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
