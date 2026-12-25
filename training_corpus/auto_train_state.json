@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 162,
-  "samples_added": 179,
-  "ai_generated_questions": 125,
+  "cycles_completed": 163,
+  "samples_added": 180,
+  "ai_generated_questions": 126,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -125,22 +125,23 @@
     "मिथाइल, मुझे Python के मानक पुस्तकालय (Standard Library) और SQLite का उपयोग करके एक पूरी, विस्तृत और चलाने योग्य (runnable) मल्टी-फ़ाइल CLI हैबिट और दैनिक लक्ष्य ट्रैकर (Habit & Daily Goal Tracker) एप्लिकेशन बना कर दो, जिसमें आदत जोड़ना, आज की आदत लॉग करना, लगातार दिनों की स्ट्रीक (streak) गिनना और रिपोर्ट देखना शामिल हो।",
     "Methyl, can you give me complete, detailed, runnable code in Python using only the standard library (`http.server`, `sqlite3`, `json`, `urllib.parse`, `hashlib`, `os`, `datetime`) to build a small personal expense tracker with a web UI, category summaries, and a monthly budget alert? Organize it across multiple files using `FILE: path` headers.",
     "Methyl, ¿puedes darme el código completo, detallado y ejecutable en Python con FastAPI y SQLite para gestionar tareas con prioridades, fechas límite y pruebas automatizadas? Organízalo en varios archivos usando `FILE: ruta` y bloques de código.",
-    "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररी (Standard Library) आणि `sqlite3` वापरून दैनंदिन सवयी (Habits) आणि कामे (Tasks) व्यवस्थापित करणारा एक पूर्ण, तपशीलवार आणि चालवता येण्याजोगा (runnable) CLI ॲप्लिकेशन तयार करून दे. त्यामध्ये सवय/काम जोडणे, पूर्ण केलेले नोंदवणे, स्ट्रीक (streak) मोजणे आणि प्रगतीचा अहवाल पाहणे अशी वैशिष्ट्ये हवीत. कोड वेगवेगळ्या फायलींमध्ये (`FILE: path`) आणि कोड ब्लॉक्समध्ये द"
+    "मिथाइल, मला Python च्या स्टँडर्ड लायब्ररी (Standard Library) आणि `sqlite3` वापरून दैनंदिन सवयी (Habits) आणि कामे (Tasks) व्यवस्थापित करणारा एक पूर्ण, तपशीलवार आणि चालवता येण्याजोगा (runnable) CLI ॲप्लिकेशन तयार करून दे. त्यामध्ये सवय/काम जोडणे, पूर्ण केलेले नोंदवणे, स्ट्रीक (streak) मोजणे आणि प्रगतीचा अहवाल पाहणे अशी वैशिष्ट्ये हवीत. कोड वेगवेगळ्या फायलींमध्ये (`FILE: path`) आणि कोड ब्लॉक्समध्ये द",
+    "Methyl, mujhe Python aur SQLite ke saath ek complete, detailed aur runnable CLI task aur habit tracker ka multi-file code de do jisme tasks add karne, complete mark karne, daily streak track karne aur JSON/CSV export karne ka feature ho."
   ],
-  "last_run_at": "2026-12-25 14:10:49",
+  "last_run_at": "2026-12-25 14:17:15",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "Write complete detailed Python FastAPI CRUD backend with SQLite authentication and error handling",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Python aur SQLite ke saath ek complete, detailed aur runnable CLI task aur habit tracker ka multi-file code de do jisme tasks add karne, complete mark karne, daily streak track karne aur JSON/CSV export karne ka feature ho.",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 199,
+  "total_corpus_samples": 201,
   "total_clusters": 10,
-  "vocab_size": 1256,
+  "vocab_size": 8409,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
-    "coding_web_dev": 40,
-    "identity_memory": 57,
+    "coding_web_dev": 41,
+    "identity_memory": 58,
     "image_vision_media": 4,
     "general_dialogue": 42,
     "phone_automation": 10,
@@ -151,10 +152,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 179,
+    "step": 180,
     "target_steps": 2000,
-    "progress_pct": 28.87,
-    "total_tokens_trained": 12087,
+    "progress_pct": 31.14,
+    "total_tokens_trained": 12158,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -164,13 +165,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5281,
+    "current_loss": 2.1674,
     "best_loss": 0.8047,
-    "perplexity": 12.53,
+    "perplexity": 8.74,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
-      "coding_web_dev": 40,
+      "coding_web_dev": 41,
       "identity_memory": 38,
       "image_vision_media": 4,
       "general_dialogue": 42,
@@ -180,7 +181,7 @@
       "web_research_task": 4
     },
     "languages_trained": {
-      "hinglish": 50,
+      "hinglish": 51,
       "english": 33,
       "hindi_devanagari": 44,
       "european_latin": 28,
@@ -188,13 +189,6 @@
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 155,
-        "loss": 2.2571,
-        "cluster": "coding_web_dev",
-        "language": "cjk_japanese",
-        "progress_pct": 29.77
-      },
       {
         "step": 156,
         "loss": 2.2105,
@@ -362,33 +356,40 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.87
+      },
+      {
+        "step": 180,
+        "loss": 2.1674,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 31.14
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 199,
+    "current_samples": 201,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 301,
+        "remaining_samples": 299,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2801,
+        "remaining_samples": 2799,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9801,
-        "estimated_days_left": 54.5,
+        "remaining_samples": 9799,
+        "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
