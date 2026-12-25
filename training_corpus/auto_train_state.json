@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 61,
-  "samples_added": 99,
-  "ai_generated_questions": 37,
+  "cycles_completed": 62,
+  "samples_added": 100,
+  "ai_generated_questions": 38,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -45,24 +45,25 @@
     "Methyl, necesito investigar la historia, las rutas comerciales y el impacto económico actual de las especias en el sudeste asiático para un ensayo universitario. ¿Qué fuentes confiables, archivos o enfoques de búsqueda me recomiendas?",
     "Methyl, je prépare un mémoire sur la transition énergétique des réseaux électriques européens et je cherche des sources fiables pour comparer l'intégration du stockage par batteries à grande échelle. Par où me conseilles-tu de commencer mes recherches sur le web ?",
     "মেথিল, আমি আমাদের বাড়ির ছাদে সোলার প্যানেল বসানোর আগে সরকারি ভর্তুকি, নেট মিটারিং নিয়ম এবং নির্ভরযোগ্য ভেন্ডর যাচাই করার জন্য অনলাইনে কী কী এবং কীভাবে রিসার্চ করব?",
-    "मेथिल, मला माझ्या शेतीच्या प्रकल्पासाठी भारतातील सूक्ष्म सिंचन योजना (ठिबक आणि तुषार सिंचन) आणि त्यावरील अनुदानाबद्दल माहिती शोधायला मदत करशील का?"
+    "मेथिल, मला माझ्या शेतीच्या प्रकल्पासाठी भारतातील सूक्ष्म सिंचन योजना (ठिबक आणि तुषार सिंचन) आणि त्यावरील अनुदानाबद्दल माहिती शोधायला मदत करशील का?",
+    "மெத்தில், நான் தமிழ்நாட்டில் உள்ள பாரம்பரிய நெசவுத் தொகுப்புகள் மற்றும் புவிசார் குறியீடு (GI) பெற்ற கைத்தறி சேலைகள் குறித்து இணையத்தில் ஆராய்ச்சி செய்து வருகிறேன். காஞ்சிபுரம், கோவை மற்றும் பரமக்குடி போன்ற இடங்களின் சிறப்புகள் மற்றும் தற்போதைய சந்தை நிலவரம் குறித்து எனக்கு விரிவான தகவல்களைத் தர முடியுமா?"
   ],
-  "last_run_at": "2026-12-25 01:55:08",
+  "last_run_at": "2026-12-25 02:04:03",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला माझ्या शेतीच्या प्रकल्पासाठी भारतातील सूक्ष्म सिंचन योजना (ठिबक आणि तुषार सिंचन) आणि त्यावरील अनुदानाबद्दल माहिती शोधायला मदत करशील का?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் தமிழ்நாட்டில் உள்ள பாரம்பரிய நெசவுத் தொகுப்புகள் மற்றும் புவிசார் குறியீடு (GI) பெற்ற கைத்தறி சேலைகள் குறித்து இணையத்தில் ஆராய்ச்சி செய்து வருகிறேன். காஞ்சிபுரம், கோவை மற்றும் பரமக்குடி போன்ற இடங்களின் சிறப்புகள் மற்றும் தற்போதைய சந்தை நிலவரம் குறித்து எனக்கு விரிவான தகவல்களைத் தர முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 113,
+  "total_corpus_samples": 114,
   "total_clusters": 10,
-  "vocab_size": 4291,
+  "vocab_size": 4396,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 27,
     "image_vision_media": 4,
-    "general_dialogue": 16,
+    "general_dialogue": 17,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -71,10 +72,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 99,
+    "step": 100,
     "target_steps": 2000,
-    "progress_pct": 28.4,
-    "total_tokens_trained": 6407,
+    "progress_pct": 27.9,
+    "total_tokens_trained": 6478,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -84,16 +85,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.185,
+    "current_loss": 2.2712,
     "best_loss": 0.8047,
-    "perplexity": 8.89,
+    "perplexity": 9.69,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 14,
       "image_vision_media": 4,
-      "general_dialogue": 16,
+      "general_dialogue": 17,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -105,16 +106,9 @@
       "hindi_devanagari": 16,
       "european_latin": 9,
       "cjk_japanese": 4,
-      "indic_regional": 3
+      "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 75,
-        "loss": 1.2953,
-        "cluster": "identity_memory",
-        "language": "cjk_japanese",
-        "progress_pct": 33.13
-      },
       {
         "step": 76,
         "loss": 1.2949,
@@ -282,32 +276,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.4
+      },
+      {
+        "step": 100,
+        "loss": 2.2712,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 27.9
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 113,
+    "current_samples": 114,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 387,
+        "remaining_samples": 386,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2887,
+        "remaining_samples": 2886,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9887,
+        "remaining_samples": 9886,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
