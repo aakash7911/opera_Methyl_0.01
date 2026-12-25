@@ -1,0 +1,23 @@
+{
+  "chat_id": "4f246b8aaf",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-25 06:39:11",
+  "updated_at": "2026-12-25 06:40:31",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-25 06:40:31",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo comparar los precios actuales y las especificaciones t\u00e9cnicas de dos modelos de c\u00e1maras sin abrir decenas de pesta\u00f1as en el navegador? || ANSWER: Para comparar dos modelos de c\u00e1maras de forma r\u00e1pida y fiable, comienza identificando el nombre exacto de cada modelo junto con el a\u00f1o o versi\u00f3n para evitar confusiones entre variantes similares. Luego busca las fichas t\u00e9cnicas oficiales de ambos fabricantes para verificar datos clave como el tipo de sensor, resoluci\u00f3n, rango ISO, estabilizaci\u00f3n, capacidad de video y montura de lente. Despu\u00e9s, revisa rese\u00f1as independientes recientes o comparativas especializadas para contrastar el rendimiento real en condiciones de poca luz, enfoque autom\u00e1tico y bater\u00eda. Finalmente, consulta tiendas confiables o comparadores de precios verificando si el precio corresponde al cuerpo solo o incluye kit de lente, impuestos y disponibilidad actual. Organizar estos datos en una tabla o lista lado a lado te permitir\u00e1 elegir seg\u00fan tu uso principal, ya sea fotograf\u00eda de viajes, retrato, deporte o video.",
+      "timestamp": "2026-12-25 06:40:31",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
