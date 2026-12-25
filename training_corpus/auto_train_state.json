@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 80,
-  "samples_added": 116,
-  "ai_generated_questions": 54,
+  "cycles_completed": 81,
+  "samples_added": 117,
+  "ai_generated_questions": 55,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -62,24 +62,25 @@
     "Methyl, ¿puedes investigar qué ayudas fiscales e incentivos existen en España en 2026 para instalar paneles solares en viviendas y cómo se tramitan sin caer en errores comunes?",
     "Methyl, peux-tu rechercher quelles sont les principales aides financières et subventions disponibles en France en 2026 pour la rénovation énergétique d'un logement ?",
     "মেথিল, তুমি কি একটু রিসার্চ করে বলতে পারবে যে পশ্চিমবঙ্গে হাতের তৈরি টেরাকোটা ও কাঁসার শিল্পের জন্য কী কী সরকারি সাহায্য বা ঋণ প্রকল্প চালু আছে?",
-    "மெத்தில், தமிழ்நாட்டில் வீட்டு மேற்கூரை சோலார் (rooftop solar) அமைப்பதற்கான மானியத் திட்டங்கள், தகுதிகள் மற்றும் விண்ணப்பிக்கும் முறை பற்றித் தேடிப் பார்த்து விரிவாகச் சொல்ல முடியுமா?"
+    "மெத்தில், தமிழ்நாட்டில் வீட்டு மேற்கூரை சோலார் (rooftop solar) அமைப்பதற்கான மானியத் திட்டங்கள், தகுதிகள் மற்றும் விண்ணப்பிக்கும் முறை பற்றித் தேடிப் பார்த்து விரிவாகச் சொல்ல முடியுமா?",
+    "メチル、日本の自治体における住宅用太陽光発電の補助金制度について調べて教えてくれる？2026年時点の最新動向や、戸建てとマンションでの違い、国の制度との併用で気をつけるべきポイントも知りたいな。"
   ],
-  "last_run_at": "2026-12-25 04:21:28",
+  "last_run_at": "2026-12-25 04:28:59",
   "last_cluster": "web_research_task",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், தமிழ்நாட்டில் வீட்டு மேற்கூரை சோலார் (rooftop solar) அமைப்பதற்கான மானியத் திட்டங்கள், தகுதிகள் மற்றும் விண்ணப்பிக்கும் முறை பற்றித் தேடிப் பார்த்து விரிவாகச் சொல்ல முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、日本の自治体における住宅用太陽光発電の補助金制度について調べて教えてくれる？2026年時点の最新動向や、戸建てとマンションでの違い、国の制度との併用で気をつけるべきポイントも知りたいな。",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 130,
+  "total_corpus_samples": 131,
   "total_clusters": 10,
-  "vocab_size": 5568,
+  "vocab_size": 5603,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 36,
     "image_vision_media": 4,
-    "general_dialogue": 24,
+    "general_dialogue": 25,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -88,10 +89,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 116,
+    "step": 117,
     "target_steps": 2000,
-    "progress_pct": 28.8,
-    "total_tokens_trained": 7614,
+    "progress_pct": 30.58,
+    "total_tokens_trained": 7685,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -101,16 +102,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2089,
+    "current_loss": 1.9267,
     "best_loss": 0.8047,
-    "perplexity": 9.11,
+    "perplexity": 6.87,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 23,
       "image_vision_media": 4,
-      "general_dialogue": 24,
+      "general_dialogue": 25,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -121,17 +122,10 @@
       "english": 25,
       "hindi_devanagari": 22,
       "european_latin": 13,
-      "cjk_japanese": 5,
+      "cjk_japanese": 6,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 92,
-        "loss": 1.7687,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.75
-      },
       {
         "step": 93,
         "loss": 1.8834,
@@ -299,32 +293,39 @@
         "cluster": "identity_memory",
         "language": "indic_regional",
         "progress_pct": 28.8
+      },
+      {
+        "step": 117,
+        "loss": 1.9267,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.58
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 130,
+    "current_samples": 131,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 370,
-        "estimated_days_left": 2.1,
+        "remaining_samples": 369,
+        "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2870,
+        "remaining_samples": 2869,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9870,
+        "remaining_samples": 9869,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
