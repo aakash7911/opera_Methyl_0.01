@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 03:43:15",
-  "total_samples": 126,
+  "updated_at": "2026-12-25 03:50:43",
+  "total_samples": 127,
   "total_clusters": 10,
-  "vocab_size": 5254,
+  "vocab_size": 5322,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -85,22 +85,22 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 33,
+      "samples": 34,
       "languages": {
         "hinglish": 9,
         "hindi_devanagari": 9,
         "english": 4,
         "cjk_japanese": 2,
-        "european_latin": 7,
+        "european_latin": 8,
         "indic_regional": 2
       },
       "top_tokens": [
         "methyl",
         "de",
         "qué",
+        "investigar",
         "aur",
         "el",
-        "investigar",
         "kiya",
         "can",
         "datos",
@@ -108,8 +108,8 @@
         "necesito",
         "2"
       ],
-      "avg_quality": 0.973,
-      "updated_at": "2026-12-25 03:43:15"
+      "avg_quality": 0.972,
+      "updated_at": "2026-12-25 03:50:43"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -384,6 +384,7 @@
     "9204a42ac532951d98bb05c1",
     "7efdb86040e389bd0ae0d759",
     "8f7ab746cfa05d96d8bbae5d",
-    "c3972f6c08a0aa85ccab74cd"
+    "c3972f6c08a0aa85ccab74cd",
+    "44168449b954b96a474b982b"
   ]
 }
