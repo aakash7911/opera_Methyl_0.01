@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 174,
-  "samples_added": 186,
-  "ai_generated_questions": 132,
+  "cycles_completed": 175,
+  "samples_added": 187,
+  "ai_generated_questions": 133,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -132,22 +132,23 @@
     "メチル、スマホで撮影した風景や料理の写真を、SNSに投稿する前に見栄えよく加工・調整する具体的な手順とコツを教えてください。特別な有料アプリを使わずにできる方法がいいです。",
     "Methyl, phone se night sky ya stars ki clear photo lene ke liye camera settings aur editing ke best tips kya hain?",
     "मिथाइल, घर के अंदर कम रोशनी में परिवार या पालतू जानवरों की साफ और बिना ब्लर वाली फोटो लेने के लिए कैमरा सेटिंग्स और रोशनी के क्या आसान तरीके हैं?",
-    "Methyl, how can I capture sharp action shots of moving vehicles or runners on my camera or smartphone without everything turning into a blurry mess?"
+    "Methyl, how can I capture sharp action shots of moving vehicles or runners on my camera or smartphone without everything turning into a blurry mess?",
+    "Methyl, ¿cómo puedo tomar fotos nítidas de aves en vuelo con mi cámara o teléfono sin que salgan borrosas?"
   ],
-  "last_run_at": "2026-12-25 15:04:03",
+  "last_run_at": "2026-12-25 15:12:54",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, how can I capture sharp action shots of moving vehicles or runners on my camera or smartphone without everything turning into a blurry mess?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, ¿cómo puedo tomar fotos nítidas de aves en vuelo con mi cámara o teléfono sin que salgan borrosas?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 210,
+  "total_corpus_samples": 211,
   "total_clusters": 10,
-  "vocab_size": 8730,
+  "vocab_size": 8795,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 4,
     "coding_web_dev": 42,
-    "identity_memory": 59,
+    "identity_memory": 60,
     "image_vision_media": 4,
     "general_dialogue": 46,
     "phone_automation": 10,
@@ -158,10 +159,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 186,
+    "step": 187,
     "target_steps": 2000,
-    "progress_pct": 28.25,
-    "total_tokens_trained": 12584,
+    "progress_pct": 29.24,
+    "total_tokens_trained": 12655,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -171,14 +172,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.6653,
+    "current_loss": 2.511,
     "best_loss": 0.8047,
-    "perplexity": 14.37,
+    "perplexity": 12.32,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 4,
       "coding_web_dev": 41,
-      "identity_memory": 39,
+      "identity_memory": 40,
       "image_vision_media": 4,
       "general_dialogue": 46,
       "phone_automation": 10,
@@ -190,18 +191,11 @@
       "hinglish": 52,
       "english": 34,
       "hindi_devanagari": 46,
-      "european_latin": 28,
+      "european_latin": 29,
       "cjk_japanese": 14,
       "indic_regional": 12
     },
     "loss_history": [
-      {
-        "step": 162,
-        "loss": 2.2833,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 29.84
-      },
       {
         "step": 163,
         "loss": 2.2459,
@@ -369,32 +363,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 28.25
+      },
+      {
+        "step": 187,
+        "loss": 2.511,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 29.24
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 210,
+    "current_samples": 211,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 290,
+        "remaining_samples": 289,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2790,
+        "remaining_samples": 2789,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9790,
+        "remaining_samples": 9789,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
