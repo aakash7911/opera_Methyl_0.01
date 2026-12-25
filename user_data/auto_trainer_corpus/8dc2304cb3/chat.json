@@ -1,0 +1,23 @@
+{
+  "chat_id": "8dc2304cb3",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-25 23:46:34",
+  "updated_at": "2026-12-25 23:48:36",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'detailed_code_gen'. Make QUESTION ask for complete, detailed, runnable code (multi-file FILE: path + code blocks) and write the full detailed code in ANSWER. Avoid: []. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-25 23:48:36",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question \u098f\u0995\u099f\u09bf \u09b8\u09cd\u09a5\u09be\u09a8\u09c0\u09af\u09bc sqlite \u09a1\u09be\u099f\u09be\u09ac\u09c7\u09b8 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c7 \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf\u0997\u09a4 \u09ac\u0987\u09af\u09bc\u09c7\u09b0 \u09b8\u0982\u0997\u09cd\u09b0\u09b9 \u09aa\u09a1\u09bc\u09be\u09b0 \u0985\u0997\u09cd\u09b0\u0997\u09a4\u09bf \u098f\u09ac\u0982 \u09a8\u09cb\u099f \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09a3\u09c7\u09b0 \u099c\u09a8\u09cd\u09af",
+      "timestamp": "2026-12-25 23:48:36",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
