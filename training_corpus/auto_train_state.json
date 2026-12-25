@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 136,
-  "samples_added": 164,
-  "ai_generated_questions": 105,
+  "cycles_completed": 138,
+  "samples_added": 165,
+  "ai_generated_questions": 106,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -110,17 +110,18 @@
     "মেথিল, আমি একটি ছোট বাংলা ও ইংরেজি নোট-টেকিং ওয়েব অ্যাপ বানাতে চাই, যেখানে ইউজার নোট সেভ করতে পারবে, ট্যাগ দিয়ে খুঁজতে পারবে এবং ব্রাউজারের লোকাল স্টোরেজে ডেটা থাকবে। তুমি কি এর ফ্রন্টএন্ড কাঠামো, মূল জাভাস্ক্রিপ্ট লজিক এবং একটি পরিচ্ছন্ন উদাহরণ কোড লিখে দিতে পারো?",
     "மெத்தில், தமிழ் மற்றும் ஆங்கிலம் இரண்டிலும் வேலை செய்யும் ஒரு சிறிய தனிப்பட்ட செலவு கண்காணிப்பு (expense tracker) இணைய செயலியை Python மற்றும் HTML/JS பயன்படுத்தி எப்படி வடிவமைப்பது என்று விளக்க முடியுமா? முழுமையான, இயக்கக்கூடிய குறியீட்டையும் தாருங்கள்.",
     "メチル、日本語と英語の両方に対応したシンプルなタスク管理やメモ用のPythonスクリプトをどう構成すればいいか教えてくれる？コマンドラインから手軽に使える形にしたいんだ。",
-    "Methyl, mujhe ek aisa Python CLI tool banana hai jo Hindi aur English dono mein user se input le aur output bhi same language mein de, saath hi JSON file mein notes save kare. Iska architecture kaise rakhna chahiye?"
+    "Methyl, mujhe ek aisa Python CLI tool banana hai jo Hindi aur English dono mein user se input le aur output bhi same language mein de, saath hi JSON file mein notes save kare. Iska architecture kaise rakhna chahiye?",
+    "I have a biology exam coming up next week and keep mixing up mitosis and meiosis. Can you explain the key differences clearly and give me a quick way to remember them?"
   ],
-  "last_run_at": "2026-12-25 11:00:08",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe ek aisa Python CLI tool banana hai jo Hindi aur English dono mein user se input le aur output bhi same language mein de, saath hi JSON file mein notes save kare. Iska architecture kaise rakhna chahiye?",
+  "last_run_at": "2026-12-25 11:15:19",
+  "last_cluster": "study_exam_qa",
+  "last_language": "English",
+  "last_prompt": "I have a biology exam coming up next week and keep mixing up mitosis and meiosis. Can you explain the key differences clearly and give me a quick way to remember them?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 183,
+  "total_corpus_samples": 184,
   "total_clusters": 10,
-  "vocab_size": 7735,
+  "vocab_size": 7796,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
@@ -129,17 +130,17 @@
     "image_vision_media": 4,
     "general_dialogue": 40,
     "phone_automation": 9,
-    "study_exam_qa": 3,
+    "study_exam_qa": 4,
     "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 164,
+    "step": 165,
     "target_steps": 2000,
-    "progress_pct": 29.72,
-    "total_tokens_trained": 11022,
+    "progress_pct": 27.25,
+    "total_tokens_trained": 11093,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -149,9 +150,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3128,
+    "current_loss": 2.7164,
     "best_loss": 0.8047,
-    "perplexity": 10.1,
+    "perplexity": 15.13,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
@@ -160,26 +161,19 @@
       "image_vision_media": 4,
       "general_dialogue": 40,
       "phone_automation": 9,
-      "study_exam_qa": 3,
+      "study_exam_qa": 4,
       "detailed_code_gen": 3,
       "web_research_task": 3
     },
     "languages_trained": {
       "hinglish": 50,
-      "english": 31,
+      "english": 32,
       "hindi_devanagari": 38,
       "european_latin": 23,
       "cjk_japanese": 12,
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 140,
-        "loss": 2.374,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.56
-      },
       {
         "step": 141,
         "loss": 2.2301,
@@ -347,32 +341,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 29.72
+      },
+      {
+        "step": 165,
+        "loss": 2.7164,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 27.25
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 183,
+    "current_samples": 184,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 317,
+        "remaining_samples": 316,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2817,
-        "estimated_days_left": 15.7,
+        "remaining_samples": 2816,
+        "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9817,
+        "remaining_samples": 9816,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
