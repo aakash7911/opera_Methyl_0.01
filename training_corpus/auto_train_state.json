@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 52,
-  "samples_added": 90,
-  "ai_generated_questions": 28,
+  "cycles_completed": 53,
+  "samples_added": 91,
+  "ai_generated_questions": 29,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -36,24 +36,25 @@
     "मेथिल, मला एकाच वेळी मराठी, हिंदी, हिंग्लिश आणि इंग्रजीमध्ये माहिती देऊन एक काम करायचे आहे: मी पुढच्या महिन्यात युरोपमध्ये सोलो बॅकपॅकिंग ट्रिपला जात आहे, तर तिथल्या मुख्य शहरांमधील स्वस्त ट्रेन पास, हॉस्टेल बुकिंगचे विश्वसनीय प्लॅटफॉर्म्स आणि प्रवासाचा सुरक्षित मार्ग याबद्दल सखोल वेब रिसर्च करून मला व्यवस्थित मार्गदर्शक तयार करून देशील का?",
     "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்கப் போகிறேன். இந்தியாவுக்குள் புத்தகங்களை அனுப்ப எந்தக் கூரியர் சேவைகள் (courier services) சிறப்பாக இருக்கும், அவற்றின் கட்டணங்கள் மற்றும் சேவைத் தரம் எப்படி இருக்கும் என்று இணையத்தில் தேடிச் சொல்ல முடியுமா?",
     "Methyl, I'm comparing headless browser libraries for a web scraping pipeline in Node.js—Playwright vs. Puppeteer vs. Crawlee—and need to know how each handles anti-bot detection, parallelization, and memory overhead. Can you break down the trade-offs and give me a solid recommendation for a mid-sized daily crawl?",
-    "Methyl, necesito investigar qué sitios o bases de datos confiables ofrecen datos abiertos y estadísticas gratuitas sobre transporte urbano y movilidad en ciudades de América Latina para un análisis comparativo. ¿Por dónde me recomiendas empezar y qué criterios debo revisar antes de usar los datos?"
+    "Methyl, necesito investigar qué sitios o bases de datos confiables ofrecen datos abiertos y estadísticas gratuitas sobre transporte urbano y movilidad en ciudades de América Latina para un análisis comparativo. ¿Por dónde me recomiendas empezar y qué criterios debo revisar antes de usar los datos?",
+    "மெத்தில், நான் ஒரு தமிழ் ஆடியோ பாட்காஸ்ட் (audio podcast) தொடங்கப் போகிறேன். இதற்கு எந்த ஹோஸ்டிங் தளங்களைப் (hosting platforms) பயன்படுத்தலாம், மேலும் Spotify, Apple Podcasts போன்றவற்றில் எளிதாகப் பகிர (distribute) என்னென்ன விஷயங்களை ஆராய வேண்டும்?"
   ],
-  "last_run_at": "2026-12-25 00:46:52",
+  "last_run_at": "2026-12-25 00:53:53",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் ஒரு தமிழ் ஆடியோ பாட்காஸ்ட் (audio podcast) தொடங்கப் போகிறேன். இதற்கு எந்த ஹோஸ்டிங் தளங்களைப் (hosting platforms) பயன்படுத்தலாம், மேலும் Spotify, Apple Podcasts போன்றவற்றில் எளிதாகப் பகிர (distribute) என்னென்ன விஷயங்களை ஆராய வேண்டும்?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 104,
+  "total_corpus_samples": 105,
   "total_clusters": 10,
-  "vocab_size": 1004,
+  "vocab_size": 3642,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 24,
     "image_vision_media": 4,
-    "general_dialogue": 11,
+    "general_dialogue": 12,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -62,10 +63,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 90,
+    "step": 91,
     "target_steps": 2000,
-    "progress_pct": 29.66,
-    "total_tokens_trained": 5768,
+    "progress_pct": 27.59,
+    "total_tokens_trained": 5839,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -75,16 +76,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9344,
+    "current_loss": 2.2741,
     "best_loss": 0.8047,
-    "perplexity": 6.92,
+    "perplexity": 9.72,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 11,
       "image_vision_media": 4,
-      "general_dialogue": 11,
+      "general_dialogue": 12,
       "phone_automation": 8,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -96,16 +97,9 @@
       "hindi_devanagari": 13,
       "european_latin": 7,
       "cjk_japanese": 3,
-      "indic_regional": 2
+      "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 66,
-        "loss": 1.1202,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 33.92
-      },
       {
         "step": 67,
         "loss": 1.5159,
@@ -273,32 +267,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 29.66
+      },
+      {
+        "step": 91,
+        "loss": 2.2741,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 27.59
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 104,
+    "current_samples": 105,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 396,
+        "remaining_samples": 395,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2896,
+        "remaining_samples": 2895,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9896,
+        "remaining_samples": 9895,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
