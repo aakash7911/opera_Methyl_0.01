@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 67,
-  "samples_added": 105,
-  "ai_generated_questions": 43,
+  "cycles_completed": 68,
+  "samples_added": 106,
+  "ai_generated_questions": 44,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -51,22 +51,23 @@
     "Methyl, mujhe Indian electric vehicle charging infrastructure ke current trends aur major charging networks ke baare mein research karni hai. Kya tum bata sakte ho ki abhi market kaisa chal raha hai, kaunse players lead kar rahe hain, aur Tier-2/Tier-3 cities mein kya challenges aa rahe hain?",
     "मेथिल, मैं अपने छोटे ई-कॉमर्स बिज़नेस के लिए भारत में टियर-2 और टियर-3 शहरों के लॉजिस्टिक्स और शिपिंग विकल्पों पर रिसर्च कर रहा हूँ। क्या तुम मुझे डिलीवरी पार्टनर्स, लागत को नियंत्रित करने के तरीके और कैश-ऑन-डिलीवरी (COD) से जुड़ी चुनौतियों के बारे में एक व्यवस्थित जानकारी दे सकते हो ताकि मैं सही निर्णय ले सकूँ?",
     "Methyl, can you research how municipal water utilities in the Pacific Northwest monitor real-time pipe leaks and compare acoustic sensor networks with satellite-based leak detection?",
-    "Methyl, ¿puedes investigar cómo están regulando los países de América Latina las criptomonedas y las stablecoins en el comercio transfronterizo, y qué plataformas o marcos legales destacan más?"
+    "Methyl, ¿puedes investigar cómo están regulando los países de América Latina las criptomonedas y las stablecoins en el comercio transfronterizo, y qué plataformas o marcos legales destacan más?",
+    "Methyl, peux-tu faire une recherche sur la manière dont les collectivités européennes déploient la tarification dynamique ou zonale des transports publics et sur les retours d'expérience concrets ?"
   ],
-  "last_run_at": "2026-12-25 02:42:04",
+  "last_run_at": "2026-12-25 02:49:31",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, ¿puedes investigar cómo están regulando los países de América Latina las criptomonedas y las stablecoins en el comercio transfronterizo, y qué plataformas o marcos legales destacan más?",
+  "last_language": "French",
+  "last_prompt": "Methyl, peux-tu faire une recherche sur la manière dont les collectivités européennes déploient la tarification dynamique ou zonale des transports publics et sur les retours d'expérience concrets ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 119,
+  "total_corpus_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 4719,
+  "vocab_size": 4798,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
-    "identity_memory": 30,
+    "identity_memory": 31,
     "image_vision_media": 4,
     "general_dialogue": 19,
     "phone_automation": 9,
@@ -77,10 +78,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 105,
+    "step": 106,
     "target_steps": 2000,
-    "progress_pct": 28.92,
-    "total_tokens_trained": 6833,
+    "progress_pct": 28.11,
+    "total_tokens_trained": 6904,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -90,14 +91,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1325,
+    "current_loss": 2.268,
     "best_loss": 0.8047,
-    "perplexity": 8.44,
+    "perplexity": 9.66,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
-      "identity_memory": 17,
+      "identity_memory": 18,
       "image_vision_media": 4,
       "general_dialogue": 19,
       "phone_automation": 9,
@@ -109,18 +110,11 @@
       "hinglish": 44,
       "english": 24,
       "hindi_devanagari": 18,
-      "european_latin": 10,
+      "european_latin": 11,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 81,
-        "loss": 1.9033,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.56
-      },
       {
         "step": 82,
         "loss": 1.6344,
@@ -288,32 +282,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.92
+      },
+      {
+        "step": 106,
+        "loss": 2.268,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.11
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 119,
+    "current_samples": 120,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 381,
+        "remaining_samples": 380,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2881,
+        "remaining_samples": 2880,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9881,
+        "remaining_samples": 9880,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
