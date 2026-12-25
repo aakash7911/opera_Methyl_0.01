@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 04:45:28",
-  "total_samples": 133,
+  "updated_at": "2026-12-25 04:52:58",
+  "total_samples": 134,
   "total_clusters": 10,
-  "vocab_size": 5683,
+  "vocab_size": 5733,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -85,11 +85,11 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 37,
+      "samples": 38,
       "languages": {
         "hinglish": 10,
         "hindi_devanagari": 9,
-        "english": 4,
+        "english": 5,
         "cjk_japanese": 2,
         "european_latin": 9,
         "indic_regional": 3
@@ -99,17 +99,17 @@
         "de",
         "aur",
         "qué",
+        "can",
         "investigar",
         "el",
         "kiya",
+        "2026",
         "bata",
-        "can",
         "datos",
-        "name",
-        "necesito"
+        "name"
       ],
       "avg_quality": 0.971,
-      "updated_at": "2026-12-25 04:38:09"
+      "updated_at": "2026-12-25 04:52:58"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -391,6 +391,7 @@
     "0b4ed5c6d4111d5d921de1ca",
     "e08e90b3e8b3369b3a896241",
     "1d9b41838a942c9ddf607aeb",
-    "ef1309a80ae9263eb68c2533"
+    "ef1309a80ae9263eb68c2533",
+    "9566ca718ec8fedc77a2e5a2"
   ]
 }
