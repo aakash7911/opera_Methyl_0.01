@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 88,
-  "samples_added": 123,
-  "ai_generated_questions": 61,
+  "cycles_completed": 89,
+  "samples_added": 124,
+  "ai_generated_questions": 62,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -69,24 +69,25 @@
     "Methyl, can you look up what happened to the federal heat pump tax credit for 2026 in the US and what incentives homeowners can still get?",
     "Methyl, peux-tu chercher comment fonctionnent les aides à la rénovation énergétique en France en 2026, notamment MaPrimeRénov' et ce qu'il faut vérifier avant de lancer des travaux ?",
     "মেথিল, পশ্চিমবঙ্গে জমির খতিয়ান, দাগ নম্বর আর পর্চার তথ্য কীভাবে অনলাইনে যাচাই করা যায়, আর রেকর্ড ভুল থাকলে কী করণীয়?",
-    "मेथिल, पीएम सूर्य घर: मोफत वीज योजनेच्या सबसिडीचे नियम काय आहेत आणि डिसेंबर २०२६ मध्ये नवीन अर्ज का थांबवले आहेत, याबद्दल सविस्तर माहिती शोधून सांगशील का?"
+    "मेथिल, पीएम सूर्य घर: मोफत वीज योजनेच्या सबसिडीचे नियम काय आहेत आणि डिसेंबर २०२६ मध्ये नवीन अर्ज का थांबवले आहेत, याबद्दल सविस्तर माहिती शोधून सांगशील का?",
+    "மெத்தில், தமிழ்நாட்டில் நிலத்தின் பட்டா, சிட்டா மற்றும் வில்லங்கச் சான்றிதழ் (EC) விவரங்களை ஆன்லைனில் எப்படிப் பார்ப்பது என்றும், பட்டா மாறுதலுக்கு என்னென்ன ஆவணங்கள் தேவைப்படும் என்றும் சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-25 05:24:51",
+  "last_run_at": "2026-12-25 05:32:02",
   "last_cluster": "web_research_task",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, पीएम सूर्य घर: मोफत वीज योजनेच्या सबसिडीचे नियम काय आहेत आणि डिसेंबर २०२६ मध्ये नवीन अर्ज का थांबवले आहेत, याबद्दल सविस्तर माहिती शोधून सांगशील का?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், தமிழ்நாட்டில் நிலத்தின் பட்டா, சிட்டா மற்றும் வில்லங்கச் சான்றிதழ் (EC) விவரங்களை ஆன்லைனில் எப்படிப் பார்ப்பது என்றும், பட்டா மாறுதலுக்கு என்னென்ன ஆவணங்கள் தேவைப்படும் என்றும் சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 137,
+  "total_corpus_samples": 138,
   "total_clusters": 10,
-  "vocab_size": 5923,
+  "vocab_size": 6016,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 16,
     "identity_memory": 39,
     "image_vision_media": 4,
-    "general_dialogue": 28,
+    "general_dialogue": 29,
     "phone_automation": 9,
     "study_exam_qa": 3,
     "detailed_code_gen": 3,
@@ -95,10 +96,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 123,
+    "step": 124,
     "target_steps": 2000,
-    "progress_pct": 28.47,
-    "total_tokens_trained": 8111,
+    "progress_pct": 28.93,
+    "total_tokens_trained": 8182,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -108,16 +109,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2999,
+    "current_loss": 2.2304,
     "best_loss": 0.8047,
-    "perplexity": 9.97,
+    "perplexity": 9.3,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 16,
       "identity_memory": 26,
       "image_vision_media": 4,
-      "general_dialogue": 28,
+      "general_dialogue": 29,
       "phone_automation": 9,
       "study_exam_qa": 3,
       "detailed_code_gen": 2,
@@ -129,16 +130,9 @@
       "hindi_devanagari": 25,
       "european_latin": 14,
       "cjk_japanese": 6,
-      "indic_regional": 6
+      "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 99,
-        "loss": 2.185,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.4
-      },
       {
         "step": 100,
         "loss": 2.2712,
@@ -306,32 +300,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.47
+      },
+      {
+        "step": 124,
+        "loss": 2.2304,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 28.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 137,
+    "current_samples": 138,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 363,
+        "remaining_samples": 362,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2863,
+        "remaining_samples": 2862,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9863,
+        "remaining_samples": 9862,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
