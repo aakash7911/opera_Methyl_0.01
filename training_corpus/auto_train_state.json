@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 18,
-  "samples_added": 70,
-  "ai_generated_questions": 6,
+  "cycles_completed": 19,
+  "samples_added": 71,
+  "ai_generated_questions": 7,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -16,17 +16,18 @@
     "Comment puis-je organiser mes notes de révision et mes projets de code sur plusieurs langues tout en gardant un suivi clair de mes tâches quotidiennes ?",
     "Translate 'Knowledge grows when you practice every day' into Hindi, Hinglish, Spanish, French, and Bengali",
     "इंटरनेटवर एखाद्या नवीन विषयावर सखोल संशोधन (web research) करताना माहिती अचूक, विश्वासार्ह आणि अद्ययावत आहे की नाही हे पडताळून पाहण्याची प्रभावी पद्धत कोणती?",
-    "Pythonと標準ライブラリだけで動く、集中セッションと休憩を記録できるCLIポモドーロタイマーアプリを作ってください。履歴をJSONファイルに保存し、累計集中時間や完了セッション数を集計できるようにしたいです。複数ファイル構成で、そのまま実行できる完全なコードを書いてください。"
+    "Pythonと標準ライブラリだけで動く、集中セッションと休憩を記録できるCLIポモドーロタイマーアプリを作ってください。履歴をJSONファイルに保存し、累計集中時間や完了セッション数を集計できるようにしたいです。複数ファイル構成で、そのまま実行できる完全なコードを書いてください。",
+    "Ek complete aur runnable FastAPI + SQLite habit aur study tracker backend banao jisme user habits add kar sake, daily progress log kar sake, aur streak calculate ho. Multi-file structure (`FILE: path`) ke saath poora code do."
   ],
-  "last_run_at": "2026-12-25 20:36:47",
+  "last_run_at": "2026-12-25 20:44:50",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "Pythonと標準ライブラリだけで動く、集中セッションと休憩を記録できるCLIポモドーロタイマーアプリを作ってください。履歴をJSONファイルに保存し、累計集中時間や完了セッション数を集計できるようにしたいです。複数ファイル構成で、そのまま実行できる完全なコードを書いてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Ek complete aur runnable FastAPI + SQLite habit aur study tracker backend banao jisme user habits add kar sake, daily progress log kar sake, aur streak calculate ho. Multi-file structure (`FILE: path`) ke saath poora code do.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 77,
+  "total_corpus_samples": 78,
   "total_clusters": 10,
-  "vocab_size": 1944,
+  "vocab_size": 1972,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
@@ -36,17 +37,17 @@
     "general_dialogue": 7,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 2,
+    "detailed_code_gen": 3,
     "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 70,
+    "step": 71,
     "target_steps": 2000,
-    "progress_pct": 34.54,
-    "total_tokens_trained": 4348,
-    "vocab_size": 473,
+    "progress_pct": 33.44,
+    "total_tokens_trained": 4419,
+    "vocab_size": 477,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -55,9 +56,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.0415,
+    "current_loss": 1.2247,
     "best_loss": 0.7484,
-    "perplexity": 2.83,
+    "perplexity": 3.4,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
@@ -67,24 +68,17 @@
       "general_dialogue": 7,
       "phone_automation": 8,
       "study_exam_qa": 2,
-      "detailed_code_gen": 1,
+      "detailed_code_gen": 2,
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 41,
+      "hinglish": 42,
       "english": 20,
       "hindi_devanagari": 6,
       "european_latin": 2,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 46,
-        "loss": 6.2272,
-        "cluster": "identity_memory",
-        "language": "hinglish",
-        "progress_pct": 1.64
-      },
       {
         "step": 47,
         "loss": 6.2021,
@@ -252,32 +246,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 34.54
+      },
+      {
+        "step": 71,
+        "loss": 1.2247,
+        "cluster": "detailed_code_gen",
+        "language": "hinglish",
+        "progress_pct": 33.44
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 77,
+    "current_samples": 78,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 423,
-        "estimated_days_left": 2.4,
+        "remaining_samples": 422,
+        "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2923,
+        "remaining_samples": 2922,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9923,
+        "remaining_samples": 9922,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
