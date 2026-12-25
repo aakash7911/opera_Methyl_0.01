@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-25 07:22:35",
-  "total_samples": 160,
+  "updated_at": "2026-12-25 07:29:50",
+  "total_samples": 161,
   "total_clusters": 10,
-  "vocab_size": 7016,
+  "vocab_size": 7048,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -85,9 +85,9 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 51,
+      "samples": 52,
       "languages": {
-        "hinglish": 12,
+        "hinglish": 13,
         "hindi_devanagari": 11,
         "english": 7,
         "cjk_japanese": 2,
@@ -97,19 +97,19 @@
       "top_tokens": [
         "methyl",
         "de",
-        "qué",
         "aur",
+        "qué",
         "can",
         "investigar",
         "2026",
+        "bata",
         "el",
         "kiya",
         "abhi",
-        "bata",
         "datos"
       ],
       "avg_quality": 0.968,
-      "updated_at": "2026-12-25 06:52:39"
+      "updated_at": "2026-12-25 07:29:50"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -418,6 +418,7 @@
     "eb383ec0429e6925c3facd90",
     "e88f6035c44cebdd2c324d5c",
     "e16020314ae7d0dd005dd130",
-    "a257d772e17235bf7ffbcff9"
+    "a257d772e17235bf7ffbcff9",
+    "61c1953185c3db65e73f3ad4"
   ]
 }
