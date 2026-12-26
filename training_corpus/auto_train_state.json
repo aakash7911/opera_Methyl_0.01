@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 146,
-  "samples_added": 170,
-  "ai_generated_questions": 108,
+  "cycles_completed": 147,
+  "samples_added": 171,
+  "ai_generated_questions": 109,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -116,36 +116,37 @@
     "মেথিল, আমি একটি ছোট বাংলা, ইংরেজি ও বাংলিশ কাস্টমার সাপোর্ট চ্যাটবট বানাচ্ছি—কীভাবে ভাষা ডিটেকশন, উত্তর টেমপ্লেট এবং ফলব্যাক হ্যান্ডলিং সাজালে বটটি সহজেই ব্যবহারকারীর মেজাজ ও ভাষা বুঝতে পারবে?",
     "மெத்தில், நான் போட்டித் தேர்வுகளுக்குப் (competitive exams) படித்து வருகிறேன். ஒரு பெரிய பாடத்தைக் குறைந்த நேரத்தில் ஆழமாகப் புரிந்துகொண்டு, மறக்காமல் நினைவில் வைத்துக்கொள்ள எனக்கு ஒரு சிறந்த படிப்புத் திட்டத்தையும் (study strategy) ரிவிஷன் முறையையும் சொல்ல முடியுமா?",
     "Methyl, mujhe apne tech newsletter ke liye AI agents aur browser automation tools par ek deep-dive research karni hai—kya tu mujhe ek structured research plan bana ke de sakta hai jisme key comparison criteria, credible sources, aur verification steps hon?",
-    "मेथिल, मुझे अपने छोटे ई-कॉमर्स स्टोर के लिए भारत में शिपिंग और रिटर्न पॉलिसी से जुड़े नियम और बेस्ट प्रैक्टिस रिसर्च करनी हैं। क्या तुम मुझे बता सकते हो कि किन मुख्य बातों की जाँच करनी चाहिए और मैं इस रिसर्च को तेज़ी से कैसे करूँ?"
+    "मेथिल, मुझे अपने छोटे ई-कॉमर्स स्टोर के लिए भारत में शिपिंग और रिटर्न पॉलिसी से जुड़े नियम और बेस्ट प्रैक्टिस रिसर्च करनी हैं। क्या तुम मुझे बता सकते हो कि किन मुख्य बातों की जाँच करनी चाहिए और मैं इस रिसर्च को तेज़ी से कैसे करूँ?",
+    "Hey Methyl, I'm launching a niche B2B SaaS tool for independent accounting firms and want to map out my top 15 competitor websites and see how they position their pricing and features. How should I run a structured web research workflow so I don't miss anything or get stuck in browser tabs?"
   ],
-  "last_run_at": "2026-12-26 10:46:02",
+  "last_run_at": "2026-12-26 10:55:14",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे अपने छोटे ई-कॉमर्स स्टोर के लिए भारत में शिपिंग और रिटर्न पॉलिसी से जुड़े नियम और बेस्ट प्रैक्टिस रिसर्च करनी हैं। क्या तुम मुझे बता सकते हो कि किन मुख्य बातों की जाँच करनी चाहिए और मैं इस रिसर्च को तेज़ी से कैसे करूँ?",
+  "last_language": "English",
+  "last_prompt": "Hey Methyl, I'm launching a niche B2B SaaS tool for independent accounting firms and want to map out my top 15 competitor websites and see how they position their pricing and features. How should I run a structured web research workflow so I don't miss anything or get stuck in browser tabs?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 195,
+  "total_corpus_samples": 197,
   "total_clusters": 10,
-  "vocab_size": 8263,
+  "vocab_size": 8312,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 7,
     "coding_web_dev": 40,
-    "identity_memory": 47,
+    "identity_memory": 48,
     "image_vision_media": 7,
     "general_dialogue": 36,
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 7,
-    "web_research_task": 6
+    "web_research_task": 7
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 170,
+    "step": 171,
     "target_steps": 2000,
-    "progress_pct": 29.35,
-    "total_tokens_trained": 11448,
+    "progress_pct": 29.1,
+    "total_tokens_trained": 11519,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -155,9 +156,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4046,
+    "current_loss": 2.4497,
     "best_loss": 0.7484,
-    "perplexity": 11.07,
+    "perplexity": 11.58,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
@@ -168,24 +169,17 @@
       "phone_automation": 8,
       "study_exam_qa": 7,
       "detailed_code_gen": 4,
-      "web_research_task": 6
+      "web_research_task": 7
     },
     "languages_trained": {
       "hinglish": 51,
-      "english": 29,
+      "english": 30,
       "hindi_devanagari": 39,
       "european_latin": 28,
       "cjk_japanese": 11,
       "indic_regional": 12
     },
     "loss_history": [
-      {
-        "step": 146,
-        "loss": 2.5283,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 27.8
-      },
       {
         "step": 147,
         "loss": 2.394,
@@ -353,32 +347,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.35
+      },
+      {
+        "step": 171,
+        "loss": 2.4497,
+        "cluster": "web_research_task",
+        "language": "english",
+        "progress_pct": 29.1
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 195,
+    "current_samples": 197,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 305,
+        "remaining_samples": 303,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2805,
+        "remaining_samples": 2803,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9805,
+        "remaining_samples": 9803,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
