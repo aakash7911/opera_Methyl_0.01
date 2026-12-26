@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 154,
-  "samples_added": 178,
-  "ai_generated_questions": 116,
+  "cycles_completed": 155,
+  "samples_added": 179,
+  "ai_generated_questions": 117,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -124,21 +124,22 @@
     "मेथिल, मी पुण्यातील एका लहान बेकरीचा व्यवसाय चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि कस्टमर फॉलो-अप सोपे करण्यासाठी काय करता येईल याचा प्लॅन हवा आहे.",
     "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்குகிறேன். இந்தியாவில் குறைந்த செலவில் புத்தகங்களைப் பாதுகாப்பாக அனுப்ப எந்த கூரியர் சேவைகள், பேக்கேஜிங் முறைகள் மற்றும் கட்டண வசதிகளைப் பயன்படுத்தலாம்?",
     "メチル、日本語と英語のビジネスメールを素早く書き分けるための実践的なプロンプトやテンプレート、さらに定型返信を自動化する簡単なPythonスクリプトを作ってもらえますか？",
-    "Methyl, main apne chhote se home-bakery aur tiffin business ke liye Hindi, English aur Hinglish mein customer order messages, billing reminders aur Instagram captions jaldi kaise generate kar sakta hoon, saath hi unhe WhatsApp aur Google Sheets ke saath automate kaise karoon?"
+    "Methyl, main apne chhote se home-bakery aur tiffin business ke liye Hindi, English aur Hinglish mein customer order messages, billing reminders aur Instagram captions jaldi kaise generate kar sakta hoon, saath hi unhe WhatsApp aur Google Sheets ke saath automate kaise karoon?",
+    "मेथिल, मैं एक छोटा ऑनलाइन हस्तकला और क्राफ्ट स्टोर चलाता हूँ जहाँ मैं हिंदी, हिंग्लिश और अंग्रेज़ी बोलने वाले ग्राहकों के साथ काम करता हूँ। क्या आप मुझे ऑर्डर ट्रैकिंग, ग्राहक पूछताछ के जवाब और एक साधारण इन्वेंट्री स्क्रिप्ट को ऑटोमेट करने में मदद कर सकते हैं?"
   ],
-  "last_run_at": "2026-12-26 11:47:25",
+  "last_run_at": "2026-12-26 11:54:31",
   "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, main apne chhote se home-bakery aur tiffin business ke liye Hindi, English aur Hinglish mein customer order messages, billing reminders aur Instagram captions jaldi kaise generate kar sakta hoon, saath hi unhe WhatsApp aur Google Sheets ke saath automate kaise karoon?",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मैं एक छोटा ऑनलाइन हस्तकला और क्राफ्ट स्टोर चलाता हूँ जहाँ मैं हिंदी, हिंग्लिश और अंग्रेज़ी बोलने वाले ग्राहकों के साथ काम करता हूँ। क्या आप मुझे ऑर्डर ट्रैकिंग, ग्राहक पूछताछ के जवाब और एक साधारण इन्वेंट्री स्क्रिप्ट को ऑटोमेट करने में मदद कर सकते हैं?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 204,
+  "total_corpus_samples": 205,
   "total_clusters": 10,
-  "vocab_size": 8696,
+  "vocab_size": 8719,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 7,
-    "coding_web_dev": 41,
+    "coding_web_dev": 42,
     "identity_memory": 50,
     "image_vision_media": 8,
     "general_dialogue": 38,
@@ -150,10 +151,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 178,
+    "step": 179,
     "target_steps": 2000,
-    "progress_pct": 30.43,
-    "total_tokens_trained": 12016,
+    "progress_pct": 30.18,
+    "total_tokens_trained": 12087,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -163,13 +164,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2723,
+    "current_loss": 2.3177,
     "best_loss": 0.7484,
-    "perplexity": 9.7,
+    "perplexity": 10.15,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
-      "coding_web_dev": 41,
+      "coding_web_dev": 42,
       "identity_memory": 29,
       "image_vision_media": 7,
       "general_dialogue": 38,
@@ -181,19 +182,12 @@
     "languages_trained": {
       "hinglish": 51,
       "english": 30,
-      "hindi_devanagari": 42,
+      "hindi_devanagari": 43,
       "european_latin": 30,
       "cjk_japanese": 12,
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 154,
-        "loss": 2.4229,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 28.71
-      },
       {
         "step": 155,
         "loss": 2.4555,
@@ -361,32 +355,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 30.43
+      },
+      {
+        "step": 179,
+        "loss": 2.3177,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.18
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 204,
+    "current_samples": 205,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 296,
+        "remaining_samples": 295,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2796,
+        "remaining_samples": 2795,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9796,
+        "remaining_samples": 9795,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
