@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-26 02:19:16",
-  "total_samples": 123,
+  "updated_at": "2026-12-26 02:26:21",
+  "total_samples": 124,
   "total_clusters": 10,
-  "vocab_size": 4735,
+  "vocab_size": 4824,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -86,31 +86,31 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 23,
+      "samples": 24,
       "languages": {
         "hinglish": 6,
         "hindi_devanagari": 10,
         "cjk_japanese": 1,
         "bengali": 1,
         "english": 1,
-        "european_latin": 4
+        "european_latin": 5
       },
       "top_tokens": [
         "de",
         "et",
+        "methyl",
         "आणि",
         "des",
-        "kiya",
-        "methyl",
         "je",
+        "kiya",
         "name",
         "के",
         "en",
         "end",
         "livres"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2026-12-26 02:19:16"
+      "avg_quality": 0.973,
+      "updated_at": "2026-12-26 02:26:21"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -384,6 +384,7 @@
     "cd1a7d8685237d517647c944",
     "bd02800986de98346eca1a30",
     "00460f0df780ddb544b17660",
-    "5520a52c88a83d8824d456b0"
+    "5520a52c88a83d8824d456b0",
+    "5b3aa68ec44db22a381c2047"
   ]
 }
