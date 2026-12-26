@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-26 03:52:23",
-  "total_samples": 143,
+  "updated_at": "2026-12-26 03:59:49",
+  "total_samples": 144,
   "total_clusters": 10,
-  "vocab_size": 5699,
+  "vocab_size": 5764,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,14 +87,14 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 34,
+      "samples": 35,
       "languages": {
         "hinglish": 8,
         "hindi_devanagari": 14,
         "cjk_japanese": 1,
         "bengali": 1,
         "english": 2,
-        "european_latin": 8
+        "european_latin": 9
       },
       "top_tokens": [
         "de",
@@ -104,14 +104,14 @@
         "je",
         "आणि",
         "kiya",
+        "comment",
+        "en",
         "name",
         "के",
-        "ajustes",
-        "avec",
-        "comment"
+        "ajustes"
       ],
       "avg_quality": 0.971,
-      "updated_at": "2026-12-26 03:52:23"
+      "updated_at": "2026-12-26 03:59:49"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -406,6 +406,7 @@
     "6954780b07d322cc7761da81",
     "75b2e9fc4dc51e44b4c75b27",
     "d2f8ac2ce91847fad6cd897f",
-    "f915e8c0a7807354c9bfe489"
+    "f915e8c0a7807354c9bfe489",
+    "64b23cb33f03e48251f87d31"
   ]
 }
