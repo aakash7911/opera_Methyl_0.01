@@ -2,8 +2,8 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 81,
-  "samples_added": 120,
+  "cycles_completed": 82,
+  "samples_added": 121,
   "ai_generated_questions": 57,
   "consolidated_turns": 60,
   "used_prompts": [
@@ -66,24 +66,25 @@
     "Methyl, I want to shoot macro photos of insects and small flowers on my smartphone without buying an external clip-on lens—what camera settings, lighting tricks, and focus techniques give the sharpest results?",
     "Methyl, quiero tomar fotos de arquitectura urbana por la noche con mi smartphone y lograr líneas rectas y luces sin quemar. ¿Qué ajustes y técnicas me recomiendas?",
     "Methyl, comment puis-je réussir des photos de rue dynamiques avec mon smartphone sous un éclairage de néons et d'enseignes lumineuses la nuit ?",
-    "मेथिल, मला माझ्या स्मार्टफोनवरून घरातील कमी प्रकाशात (low light) कुटुंबाचे आणि पाळीव प्राण्यांचे स्पष्ट आणि नैसर्गिक फोटो काढायचे आहेत. कॅमेरा सेटिंग्ज आणि कोनांचे कोणते सोपे उपाय तू सुचवशील?"
+    "मेथिल, मला माझ्या स्मार्टफोनवरून घरातील कमी प्रकाशात (low light) कुटुंबाचे आणि पाळीव प्राण्यांचे स्पष्ट आणि नैसर्गिक फोटो काढायचे आहेत. कॅमेरा सेटिंग्ज आणि कोनांचे कोणते सोपे उपाय तू सुचवशील?",
+    "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español."
   ],
-  "last_run_at": "2026-12-26 03:35:28",
+  "last_run_at": "2026-12-26 03:40:54",
   "last_cluster": "multilingual_all",
-  "last_language": "Japanese",
+  "last_language": "Hinglish",
   "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-  "last_teacher": "skipped:user_busy",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 138,
+  "total_corpus_samples": 140,
   "total_clusters": 10,
-  "vocab_size": 658,
+  "vocab_size": 5589,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 31,
+    "identity_memory": 32,
     "image_vision_media": 5,
-    "general_dialogue": 25,
+    "general_dialogue": 26,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -92,10 +93,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 120,
+    "step": 121,
     "target_steps": 2000,
-    "progress_pct": 28.56,
-    "total_tokens_trained": 7898,
+    "progress_pct": 27.93,
+    "total_tokens_trained": 7969,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -105,16 +106,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.27,
+    "current_loss": 2.3756,
     "best_loss": 0.7484,
-    "perplexity": 9.68,
+    "perplexity": 10.76,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 17,
       "image_vision_media": 4,
-      "general_dialogue": 25,
+      "general_dialogue": 26,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -124,18 +125,11 @@
       "hinglish": 45,
       "english": 25,
       "hindi_devanagari": 25,
-      "european_latin": 14,
+      "european_latin": 15,
       "cjk_japanese": 6,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 96,
-        "loss": 2.1908,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.27
-      },
       {
         "step": 97,
         "loss": 2.3188,
@@ -303,32 +297,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.56
+      },
+      {
+        "step": 121,
+        "loss": 2.3756,
+        "cluster": "general_dialogue",
+        "language": "european_latin",
+        "progress_pct": 27.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 138,
+    "current_samples": 140,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 362,
+        "remaining_samples": 360,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2862,
+        "remaining_samples": 2860,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9862,
+        "remaining_samples": 9860,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
