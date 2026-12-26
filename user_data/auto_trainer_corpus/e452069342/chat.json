@@ -1,0 +1,23 @@
+{
+  "chat_id": "e452069342",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2026-12-26 10:16:50",
+  "updated_at": "2026-12-26 10:18:48",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hinglish for domain 'image_vision_media'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, agle mahine mere computer networks ke exam ke liye O; \u092e\u0947\u0925\u093f\u0932, \u092e\u0941\u091d\u0947 \u0905\u092a\u0928\u0947 \u092a\u094d\u0930\u094b\u091c\u0947\u0915\u094d\u091f \u0915\u0947 \u0932\u093f\u090f \u0913\u092a\u0928-\u0938\u094b\u0930\u094d\u0938 \u0921\u0947\u091f\u093e\u0938\u0947\u091f \u0914\u0930 \u0930\u093f\u0938\u0930\u094d; Hola Methyl, necesito investigar el mercado de veh\u00edculos el\u00e9; Salut Methyl, je pr\u00e9pare un expos\u00e9 sur l'\u00e9conomie circulaire; \u0bae\u0bc6\u0ba4\u0bcd\u0ba4\u0bbf\u0bb2\u0bcd, \u0b8e\u0ba9\u0b95\u0bcd\u0b95\u0bc1 FastAPI \u0bae\u0bb1\u0bcd\u0bb1\u0bc1\u0bae\u0bcd SQLite \u0baa\u0baf\u0ba9\u0bcd\u0baa\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4\u0bbf \u0b92\u0bb0\u0bc1 \u0bae\u0bc1\u0bb4\u0bc1; \u30e1\u30c1\u30eb\u3001\u6765\u9031\u306e\u65c5\u884c\u3067\u591c\u666f\u3084\u5ba4\u5185\u306e\u6697\u3044\u30b7\u30fc\u30f3\u3092\u304d\u308c\u3044\u306b\u64ae\u308a\u305f\u3044\u3093\u3060\u3051\u3069\u3001\u30b9\u30de\u30db\u3084\u30ab\u30e1\u30e9\u306e\u8a2d\u5b9a\u3068\u30e9\u30a4\u30c6\u30a3\u30f3\u30b0\u306e\u30b3\u30c4\u3092\u6559\u3048\u3066\u304f]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2026-12-26 10:18:48",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Ye rahi aapki photo methyl_photo jpg aap is par studio click karke filters text edit bhi",
+      "timestamp": "2026-12-26 10:18:48",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
