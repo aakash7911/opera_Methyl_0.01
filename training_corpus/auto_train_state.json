@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 151,
-  "samples_added": 175,
-  "ai_generated_questions": 113,
+  "cycles_completed": 152,
+  "samples_added": 176,
+  "ai_generated_questions": 114,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -121,24 +121,25 @@
     "Hola Methyl, necesito un script completo y ejecutable en Python con FastAPI y SQLite para gestionar un registro de hábitos diarios con recordatorios locales. Por favor entrégalo dividido en varios archivos usando `FILE: ruta` y bloques de código, incluyendo modelos, base de datos, rutas CRUD y pruebas básicas.",
     "Salut Methyl, j'ai pris une photo d'un composant électronique sur une carte mère grillée et je veux identifier la pièce exacte avant de commander un remplacement. Comment devrais-je préparer l'image et quels détails vérifier pour éviter une erreur ?",
     "মেথিল, আমি একটি নতুন কনটেন্ট ক্রিয়েশন প্ল্যাটফর্ম তৈরি করছি যেখানে ব্যবহারকারীরা বাংলা, হিন্দি এবং ইংরেজিতে একসাথে ভয়েস কমান্ড দিয়ে ভিডিও এডিট করতে পারবেন। তুমি কি আমাকে সিস্টেম আর্কিটেকচার এবং কোড-লেভেল ওয়ার্কফ্লো ডিজাইন করতে সাহায্য করতে পারো?",
-    "मेथिल, मी पुण्यातील एका लहान बेकरीचा व्यवसाय चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि कस्टमर फॉलो-अप सोपे करण्यासाठी काय करता येईल याचा प्लॅन हवा आहे."
+    "मेथिल, मी पुण्यातील एका लहान बेकरीचा व्यवसाय चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि कस्टमर फॉलो-अप सोपे करण्यासाठी काय करता येईल याचा प्लॅन हवा आहे.",
+    "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்குகிறேன். இந்தியாவில் குறைந்த செலவில் புத்தகங்களைப் பாதுகாப்பாக அனுப்ப எந்த கூரியர் சேவைகள், பேக்கேஜிங் முறைகள் மற்றும் கட்டண வசதிகளைப் பயன்படுத்தலாம்?"
   ],
-  "last_run_at": "2026-12-26 11:24:35",
+  "last_run_at": "2026-12-26 11:32:59",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी पुण्यातील एका लहान बेकरीचा व्यवसाय चालवतो आणि मला सणासुदीच्या काळात ऑर्डर, इन्व्हेंटरी आणि कस्टमर फॉलो-अप सोपे करण्यासाठी काय करता येईल याचा प्लॅन हवा आहे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் புத்தகக் கடை தொடங்குகிறேன். இந்தியாவில் குறைந்த செலவில் புத்தகங்களைப் பாதுகாப்பாக அனுப்ப எந்த கூரியர் சேவைகள், பேக்கேஜிங் முறைகள் மற்றும் கட்டண வசதிகளைப் பயன்படுத்தலாம்?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 201,
+  "total_corpus_samples": 202,
   "total_clusters": 10,
-  "vocab_size": 8552,
+  "vocab_size": 8647,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 7,
     "coding_web_dev": 41,
     "identity_memory": 48,
     "image_vision_media": 8,
-    "general_dialogue": 37,
+    "general_dialogue": 38,
     "phone_automation": 8,
     "study_exam_qa": 7,
     "detailed_code_gen": 8,
@@ -147,10 +148,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 175,
+    "step": 176,
     "target_steps": 2000,
-    "progress_pct": 29.11,
-    "total_tokens_trained": 11803,
+    "progress_pct": 29.96,
+    "total_tokens_trained": 11874,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -160,16 +161,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4685,
+    "current_loss": 2.337,
     "best_loss": 0.7484,
-    "perplexity": 11.8,
+    "perplexity": 10.35,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
       "coding_web_dev": 41,
       "identity_memory": 27,
       "image_vision_media": 7,
-      "general_dialogue": 37,
+      "general_dialogue": 38,
       "phone_automation": 8,
       "study_exam_qa": 7,
       "detailed_code_gen": 5,
@@ -181,16 +182,9 @@
       "hindi_devanagari": 41,
       "european_latin": 30,
       "cjk_japanese": 11,
-      "indic_regional": 12
+      "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 151,
-        "loss": 2.2817,
-        "cluster": "multilingual_all",
-        "language": "hinglish",
-        "progress_pct": 29.49
-      },
       {
         "step": 152,
         "loss": 2.3151,
@@ -358,32 +352,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 29.11
+      },
+      {
+        "step": 176,
+        "loss": 2.337,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 29.96
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 201,
+    "current_samples": 202,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 299,
+        "remaining_samples": 298,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2799,
-        "estimated_days_left": 15.6,
+        "remaining_samples": 2798,
+        "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9799,
+        "remaining_samples": 9798,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
