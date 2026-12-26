@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 113,
-  "samples_added": 146,
-  "ai_generated_questions": 84,
+  "cycles_completed": 114,
+  "samples_added": 147,
+  "ai_generated_questions": 85,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -92,21 +92,22 @@
     "Methyl, mujhe ek aisa Python script chahiye jo Hindi, Hinglish, aur English mein likhe customer feedback emails ko padh kar unka sentiment nikaale aur ek clean summary report CSV mein save kare—kya tu iska code aur setup samjha sakta hai?",
     "मेथिल, मुझे एक ऐसा पाइथन (Python) स्क्रिप्ट चाहिए जो हिंदी (देवनागरी), हिंग्लिश और अंग्रेज़ी में लिखी गई ग्राहक समीक्षाओं (customer reviews) की भाषा पहचान सके और उनका सकारात्मक, नकारात्मक या तटस्थ भाव (sentiment) निकालकर एक CSV फ़ाइल में सेव करे। क्या तुम पूरा कोड और समझने लायक व्याख्या दे सकते हो?",
     "Methyl, necesito organizar mis notas de estudio de programación y vocabulario en español, inglés y hinglish para repasar rápido antes de entrevistas técnicas. ¿Cómo puedo estructurar un sistema de tarjetas de repaso o una pequeña herramienta en Python que guarde todo en un archivo JSON y me permita buscar o practicar por idioma o tema?",
-    "Methyl, j'ai des notes de révision en français, en hinglish et en anglais pour mon projet d'automatisation web, et je veux un petit script Python qui regroupe tout proprement par thème sans perdre les termes techniques. Peux-tu m'aider à structurer ça ?"
+    "Methyl, j'ai des notes de révision en français, en hinglish et en anglais pour mon projet d'automatisation web, et je veux un petit script Python qui regroupe tout proprement par thème sans perdre les termes techniques. Peux-tu m'aider à structurer ça ?",
+    "মেথিল, আমি একটি ছোট ট্রাভেল ও কমিউনিকেশন নোটবুক অ্যাপ তৈরি করতে চাই যেখানে আমি বাংলা, হিংলিশ (রোমান হরফে লেখা হিন্দি) এবং ইংরেজিতে দরকারি বাক্যাংশ ও দৈনন্দিন কাজের নোট সাজিয়ে রাখতে পারব। একটি পরিষ্কার Python স্ক্রিপ্ট দিতে পারবে যাতে JSON ফাইলে নোট সেভ হয়, ভাষা অনুযায়ী ফিল্টার করা যায় এবং নতুন নোট যোগ বা খোঁজা যায়?"
   ],
-  "last_run_at": "2026-12-26 07:24:06",
+  "last_run_at": "2026-12-26 07:31:20",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Methyl, j'ai des notes de révision en français, en hinglish et en anglais pour mon projet d'automatisation web, et je veux un petit script Python qui regroupe tout proprement par thème sans perdre les termes techniques. Peux-tu m'aider à structurer ça ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি একটি ছোট ট্রাভেল ও কমিউনিকেশন নোটবুক অ্যাপ তৈরি করতে চাই যেখানে আমি বাংলা, হিংলিশ (রোমান হরফে লেখা হিন্দি) এবং ইংরেজিতে দরকারি বাক্যাংশ ও দৈনন্দিন কাজের নোট সাজিয়ে রাখতে পারব। একটি পরিষ্কার Python স্ক্রিপ্ট দিতে পারবে যাতে JSON ফাইলে নোট সেভ হয়, ভাষা অনুযায়ী ফিল্টার করা যায় এবং নতুন নোট যোগ বা খোঁজা যায়?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 166,
+  "total_corpus_samples": 167,
   "total_clusters": 10,
-  "vocab_size": 7037,
+  "vocab_size": 7094,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
-    "coding_web_dev": 34,
+    "coding_web_dev": 35,
     "identity_memory": 36,
     "image_vision_media": 6,
     "general_dialogue": 31,
@@ -118,10 +119,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 146,
+    "step": 147,
     "target_steps": 2000,
-    "progress_pct": 27.8,
-    "total_tokens_trained": 9744,
+    "progress_pct": 28.66,
+    "total_tokens_trained": 9815,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -131,13 +132,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5283,
+    "current_loss": 2.394,
     "best_loss": 0.7484,
-    "perplexity": 12.53,
+    "perplexity": 10.96,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
-      "coding_web_dev": 34,
+      "coding_web_dev": 35,
       "identity_memory": 20,
       "image_vision_media": 5,
       "general_dialogue": 31,
@@ -149,19 +150,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 28,
-      "hindi_devanagari": 32,
+      "hindi_devanagari": 33,
       "european_latin": 23,
       "cjk_japanese": 8,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 122,
-        "loss": 2.3834,
-        "cluster": "multilingual_all",
-        "language": "english",
-        "progress_pct": 27.92
-      },
       {
         "step": 123,
         "loss": 2.4112,
@@ -329,32 +323,39 @@
         "cluster": "coding_web_dev",
         "language": "european_latin",
         "progress_pct": 27.8
+      },
+      {
+        "step": 147,
+        "loss": 2.394,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.66
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 166,
+    "current_samples": 167,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 334,
+        "remaining_samples": 333,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2834,
+        "remaining_samples": 2833,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9834,
+        "remaining_samples": 9833,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
