@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 69,
-  "samples_added": 112,
-  "ai_generated_questions": 49,
+  "cycles_completed": 70,
+  "samples_added": 113,
+  "ai_generated_questions": 50,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -58,24 +58,25 @@
     "Methyl, I'm building a lightweight web dashboard for a local bike repair shop that needs to pull live weather forecasts and local transit alerts alongside basic customer appointment data. Can you research and compare practical APIs and data sources I should look into, and explain how to structure the polling and caching so I don't hit rate limits?",
     "Methyl, estoy preparando fotos de producto para una tienda en línea de joyería artesanal y quiero que las imágenes se vean nítidas, con buena iluminación y listas tanto para el catálogo web como para redes sociales. ¿Qué pasos y ajustes me recomiendas para lograr un acabado profesional sin gastar en un estudio caro?",
     "Methyl, je prépare une série de photos culinaires avec mon smartphone pour un compte Instagram de recettes maison, mais mes plats paraissent souvent plats ou mal éclairés. Quels réglages caméra, éclairage naturel et retouches simples peux-tu me conseiller ?",
-    "মেথিল, আমি আমার স্মার্টফোন দিয়ে রাতের বেলা আউটডোর ফটোগ্রাফি করার সময় ছবিতে প্রচুর গ্রেইনি নয়েজ আসছে। ক্যামেরার সেটিংস, আলো আর এডিটিংয়ে কী কী পরিবর্তন আনলে ছবি আরও পরিষ্কার ও শার্প হবে?"
+    "মেথিল, আমি আমার স্মার্টফোন দিয়ে রাতের বেলা আউটডোর ফটোগ্রাফি করার সময় ছবিতে প্রচুর গ্রেইনি নয়েজ আসছে। ক্যামেরার সেটিংস, আলো আর এডিটিংয়ে কী কী পরিবর্তন আনলে ছবি আরও পরিষ্কার ও শার্প হবে?",
+    "मेथिल, मी माझ्या स्मार्टफोनने कमी प्रकाशात किंवा घराच्या आत चांगले फोटो काढण्यासाठी कोणते कॅमेरा सेटिंग्ज आणि प्रकाशयोजनेचे सोपे नियम वापरू शकतो?"
   ],
-  "last_run_at": "2026-12-26 02:33:27",
+  "last_run_at": "2026-12-26 02:40:36",
   "last_cluster": "image_vision_media",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি আমার স্মার্টফোন দিয়ে রাতের বেলা আউটডোর ফটোগ্রাফি করার সময় ছবিতে প্রচুর গ্রেইনি নয়েজ আসছে। ক্যামেরার সেটিংস, আলো আর এডিটিংয়ে কী কী পরিবর্তন আনলে ছবি আরও পরিষ্কার ও শার্প হবে?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मी माझ्या स्मार्टफोनने कमी प्रकाशात किंवा घराच्या आत चांगले फोटो काढण्यासाठी कोणते कॅमेरा सेटिंग्ज आणि प्रकाशयोजनेचे सोपे नियम वापरू शकतो?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 125,
+  "total_corpus_samples": 126,
   "total_clusters": 10,
-  "vocab_size": 4917,
+  "vocab_size": 5014,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 24,
     "image_vision_media": 4,
-    "general_dialogue": 20,
+    "general_dialogue": 21,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -84,10 +85,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 112,
+    "step": 113,
     "target_steps": 2000,
-    "progress_pct": 28.11,
-    "total_tokens_trained": 7330,
+    "progress_pct": 28.49,
+    "total_tokens_trained": 7401,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -97,16 +98,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2991,
+    "current_loss": 2.2445,
     "best_loss": 0.7484,
-    "perplexity": 9.97,
+    "perplexity": 9.44,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 14,
       "image_vision_media": 4,
-      "general_dialogue": 20,
+      "general_dialogue": 21,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -115,19 +116,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 24,
-      "hindi_devanagari": 22,
+      "hindi_devanagari": 23,
       "european_latin": 12,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 88,
-        "loss": 1.7042,
-        "cluster": "identity_memory",
-        "language": "cjk_japanese",
-        "progress_pct": 31.02
-      },
       {
         "step": 89,
         "loss": 1.9184,
@@ -295,32 +289,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.11
+      },
+      {
+        "step": 113,
+        "loss": 2.2445,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.49
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 125,
+    "current_samples": 126,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 375,
+        "remaining_samples": 374,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2875,
+        "remaining_samples": 2874,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9875,
+        "remaining_samples": 9874,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
