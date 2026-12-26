@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 79,
+  "cycles_completed": 81,
   "samples_added": 120,
   "ai_generated_questions": 57,
   "consolidated_turns": 60,
@@ -68,20 +68,20 @@
     "Methyl, comment puis-je réussir des photos de rue dynamiques avec mon smartphone sous un éclairage de néons et d'enseignes lumineuses la nuit ?",
     "मेथिल, मला माझ्या स्मार्टफोनवरून घरातील कमी प्रकाशात (low light) कुटुंबाचे आणि पाळीव प्राण्यांचे स्पष्ट आणि नैसर्गिक फोटो काढायचे आहेत. कॅमेरा सेटिंग्ज आणि कोनांचे कोणते सोपे उपाय तू सुचवशील?"
   ],
-  "last_run_at": "2026-12-26 03:33:06",
+  "last_run_at": "2026-12-26 03:35:28",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला माझ्या स्मार्टफोनवरून घरातील कमी प्रकाशात (low light) कुटुंबाचे आणि पाळीव प्राण्यांचे स्पष्ट आणि नैसर्गिक फोटो काढायचे आहेत. कॅमेरा सेटिंग्ज आणि कोनांचे कोणते सोपे उपाय तू सुचवशील?",
-  "last_teacher": "browser_teacher",
+  "last_language": "Japanese",
+  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
+  "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 137,
+  "total_corpus_samples": 138,
   "total_clusters": 10,
-  "vocab_size": 5524,
+  "vocab_size": 658,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 30,
+    "identity_memory": 31,
     "image_vision_media": 5,
     "general_dialogue": 25,
     "phone_automation": 8,
@@ -308,27 +308,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 137,
+    "current_samples": 138,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 363,
+        "remaining_samples": 362,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2863,
+        "remaining_samples": 2862,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9863,
+        "remaining_samples": 9862,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
