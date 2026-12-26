@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 70,
-  "samples_added": 113,
-  "ai_generated_questions": 50,
+  "cycles_completed": 71,
+  "samples_added": 114,
+  "ai_generated_questions": 51,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -59,24 +59,25 @@
     "Methyl, estoy preparando fotos de producto para una tienda en línea de joyería artesanal y quiero que las imágenes se vean nítidas, con buena iluminación y listas tanto para el catálogo web como para redes sociales. ¿Qué pasos y ajustes me recomiendas para lograr un acabado profesional sin gastar en un estudio caro?",
     "Methyl, je prépare une série de photos culinaires avec mon smartphone pour un compte Instagram de recettes maison, mais mes plats paraissent souvent plats ou mal éclairés. Quels réglages caméra, éclairage naturel et retouches simples peux-tu me conseiller ?",
     "মেথিল, আমি আমার স্মার্টফোন দিয়ে রাতের বেলা আউটডোর ফটোগ্রাফি করার সময় ছবিতে প্রচুর গ্রেইনি নয়েজ আসছে। ক্যামেরার সেটিংস, আলো আর এডিটিংয়ে কী কী পরিবর্তন আনলে ছবি আরও পরিষ্কার ও শার্প হবে?",
-    "मेथिल, मी माझ्या स्मार्टफोनने कमी प्रकाशात किंवा घराच्या आत चांगले फोटो काढण्यासाठी कोणते कॅमेरा सेटिंग्ज आणि प्रकाशयोजनेचे सोपे नियम वापरू शकतो?"
+    "मेथिल, मी माझ्या स्मार्टफोनने कमी प्रकाशात किंवा घराच्या आत चांगले फोटो काढण्यासाठी कोणते कॅमेरा सेटिंग्ज आणि प्रकाशयोजनेचे सोपे नियम वापरू शकतो?",
+    "மெத்தில், நான் என் ஸ்மார்ட்போனில் இயற்கை ஒளியை (natural light) பயன்படுத்தி கைவினைப் பொருட்களின் (handmade crafts) படங்களை எடுக்க விரும்புகிறேன். வீட்டிற்குள் சாளர ஒளியைச் சரியாகப் பயன்படுத்தி, நிழல்கள் அதிகம் இல்லாமல் தெளிவான புகைப்படங்களை எடுக்க எனக்கு சில எளிய குறிப்புகள் சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-26 02:40:36",
+  "last_run_at": "2026-12-26 02:49:14",
   "last_cluster": "image_vision_media",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मी माझ्या स्मार्टफोनने कमी प्रकाशात किंवा घराच्या आत चांगले फोटो काढण्यासाठी कोणते कॅमेरा सेटिंग्ज आणि प्रकाशयोजनेचे सोपे नियम वापरू शकतो?",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் என் ஸ்மார்ட்போனில் இயற்கை ஒளியை (natural light) பயன்படுத்தி கைவினைப் பொருட்களின் (handmade crafts) படங்களை எடுக்க விரும்புகிறேன். வீட்டிற்குள் சாளர ஒளியைச் சரியாகப் பயன்படுத்தி, நிழல்கள் அதிகம் இல்லாமல் தெளிவான புகைப்படங்களை எடுக்க எனக்கு சில எளிய குறிப்புகள் சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 126,
+  "total_corpus_samples": 127,
   "total_clusters": 10,
-  "vocab_size": 5014,
+  "vocab_size": 5141,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 24,
     "image_vision_media": 4,
-    "general_dialogue": 21,
+    "general_dialogue": 22,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -85,10 +86,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 113,
+    "step": 114,
     "target_steps": 2000,
-    "progress_pct": 28.49,
-    "total_tokens_trained": 7401,
+    "progress_pct": 27.53,
+    "total_tokens_trained": 7472,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -98,16 +99,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2445,
+    "current_loss": 2.4048,
     "best_loss": 0.7484,
-    "perplexity": 9.44,
+    "perplexity": 11.08,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 14,
       "image_vision_media": 4,
-      "general_dialogue": 21,
+      "general_dialogue": 22,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -119,16 +120,9 @@
       "hindi_devanagari": 23,
       "european_latin": 12,
       "cjk_japanese": 5,
-      "indic_regional": 4
+      "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 89,
-        "loss": 1.9184,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 29.73
-      },
       {
         "step": 90,
         "loss": 1.9521,
@@ -296,32 +290,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.49
+      },
+      {
+        "step": 114,
+        "loss": 2.4048,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 27.53
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 126,
+    "current_samples": 127,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 374,
+        "remaining_samples": 373,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2874,
+        "remaining_samples": 2873,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9874,
+        "remaining_samples": 9873,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
