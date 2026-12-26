@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-26 07:47:45",
-  "total_samples": 169,
+  "updated_at": "2026-12-26 07:55:00",
+  "total_samples": 170,
   "total_clusters": 10,
-  "vocab_size": 7226,
+  "vocab_size": 7237,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -59,13 +59,13 @@
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 37,
+      "samples": 38,
       "languages": {
         "hinglish": 8,
         "english": 2,
         "hindi_devanagari": 10,
         "european_latin": 10,
-        "cjk_japanese": 2,
+        "cjk_japanese": 3,
         "indic_regional": 5
       },
       "top_tokens": [
@@ -83,7 +83,7 @@
         "chahiye"
       ],
       "avg_quality": 0.99,
-      "updated_at": "2026-12-26 07:47:45"
+      "updated_at": "2026-12-26 07:55:00"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
@@ -432,6 +432,7 @@
     "2ba607049586277d242ad742",
     "a28eeafbbba5b29d6cf78339",
     "28b7b87782ec2dfbf95b968c",
-    "e38cfd2d39e8d6adf1c9d507"
+    "e38cfd2d39e8d6adf1c9d507",
+    "9374091795eb037826e4dd52"
   ]
 }
