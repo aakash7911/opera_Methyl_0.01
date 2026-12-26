@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 136,
-  "samples_added": 164,
-  "ai_generated_questions": 102,
+  "cycles_completed": 137,
+  "samples_added": 165,
+  "ai_generated_questions": 103,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -110,22 +110,23 @@
     "Salut Methyl, je prépare un exposé sur l'économie circulaire dans la mode et j'ai besoin de faire une recherche web structurée : quelles sources fiables consulter, quels mots-clés utiliser et comment vérifier les allégations écologiques des marques ?",
     "மெத்தில், எனக்கு FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான Task Manager REST API வேண்டும். பல கோப்புகளாக (multi-file `FILE: path`) பிரித்து, CRUD செயல்பாடுகள் மற்றும் SQLite டேட்டாபேஸ் இணைப்புடன் உடனே இயக்கக்கூடிய (runnable) விரிவான குறியீட்டைத் தாருங்கள்.",
     "メチル、来週の旅行で夜景や室内の暗いシーンをきれいに撮りたいんだけど、スマホやカメラの設定とライティングのコツを教えてくれる？",
-    "Methyl, mujhe apne home studio product photography ke liye softbox lighting setup aur camera settings ke baare mein batao taaki jewelry aur matte skincare bottles mein harsh reflections na aayein."
+    "Methyl, mujhe apne home studio product photography ke liye softbox lighting setup aur camera settings ke baare mein batao taaki jewelry aur matte skincare bottles mein harsh reflections na aayein.",
+    "मेथिल, मुझे अपने हिंदी और हिंग्लिश कस्टमर सपोर्ट चैटबॉट के लिए एक ऐसा सिस्टम प्रॉम्प्ट और डेटा-कलेक्शन प्लान बनाने में मदद करो जो यूज़र्स के इरादे को सही समझे और ज़रूरत पड़ने पर आसान भाषा में जवाब दे सके।"
   ],
-  "last_run_at": "2026-12-26 10:17:06",
-  "last_cluster": "image_vision_media",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe apne home studio product photography ke liye softbox lighting setup aur camera settings ke baare mein batao taaki jewelry aur matte skincare bottles mein harsh reflections na aayein.",
+  "last_run_at": "2026-12-26 10:21:47",
+  "last_cluster": "multilingual_all",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे अपने हिंदी और हिंग्लिश कस्टमर सपोर्ट चैटबॉट के लिए एक ऐसा सिस्टम प्रॉम्प्ट और डेटा-कलेक्शन प्लान बनाने में मदद करो जो यूज़र्स के इरादे को सही समझे और ज़रूरत पड़ने पर आसान भाषा में जवाब दे सके।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 184,
+  "total_corpus_samples": 186,
   "total_clusters": 10,
-  "vocab_size": 7904,
+  "vocab_size": 7956,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 6,
-    "coding_web_dev": 39,
-    "identity_memory": 41,
+    "coding_web_dev": 40,
+    "identity_memory": 42,
     "image_vision_media": 7,
     "general_dialogue": 34,
     "phone_automation": 8,
@@ -136,10 +137,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 164,
+    "step": 165,
     "target_steps": 2000,
-    "progress_pct": 27.8,
-    "total_tokens_trained": 11022,
+    "progress_pct": 29.31,
+    "total_tokens_trained": 11093,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -149,13 +150,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.622,
+    "current_loss": 2.3836,
     "best_loss": 0.7484,
-    "perplexity": 13.76,
+    "perplexity": 10.84,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
-      "coding_web_dev": 39,
+      "coding_web_dev": 40,
       "identity_memory": 25,
       "image_vision_media": 6,
       "general_dialogue": 34,
@@ -167,19 +168,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 29,
-      "hindi_devanagari": 36,
+      "hindi_devanagari": 37,
       "european_latin": 27,
       "cjk_japanese": 11,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 140,
-        "loss": 2.3391,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.78
-      },
       {
         "step": 141,
         "loss": 2.3779,
@@ -347,32 +341,39 @@
         "cluster": "image_vision_media",
         "language": "hinglish",
         "progress_pct": 27.8
+      },
+      {
+        "step": 165,
+        "loss": 2.3836,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.31
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 184,
+    "current_samples": 186,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 316,
-        "estimated_days_left": 1.8,
+        "remaining_samples": 314,
+        "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2816,
+        "remaining_samples": 2814,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9816,
+        "remaining_samples": 9814,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
