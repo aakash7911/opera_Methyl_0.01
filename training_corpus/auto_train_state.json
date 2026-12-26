@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 78,
-  "samples_added": 119,
-  "ai_generated_questions": 56,
+  "cycles_completed": 79,
+  "samples_added": 120,
+  "ai_generated_questions": 57,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -65,24 +65,25 @@
     "मेथिल, मैं अपने स्मार्टफोन से सुनहरी शाम की रोशनी (golden hour) में पोर्ट्रेट तस्वीरें खींचना चाहता हूँ। चेहरे पर कड़े साए (harsh shadows) और बैकग्राउंड के ज़्यादा चमकने (overexposure) से बचने के लिए मुझे कैमरे की सेटिंग्स और पोज़िंग के क्या टिप्स अपनाने चाहिए?",
     "Methyl, I want to shoot macro photos of insects and small flowers on my smartphone without buying an external clip-on lens—what camera settings, lighting tricks, and focus techniques give the sharpest results?",
     "Methyl, quiero tomar fotos de arquitectura urbana por la noche con mi smartphone y lograr líneas rectas y luces sin quemar. ¿Qué ajustes y técnicas me recomiendas?",
-    "Methyl, comment puis-je réussir des photos de rue dynamiques avec mon smartphone sous un éclairage de néons et d'enseignes lumineuses la nuit ?"
+    "Methyl, comment puis-je réussir des photos de rue dynamiques avec mon smartphone sous un éclairage de néons et d'enseignes lumineuses la nuit ?",
+    "मेथिल, मला माझ्या स्मार्टफोनवरून घरातील कमी प्रकाशात (low light) कुटुंबाचे आणि पाळीव प्राण्यांचे स्पष्ट आणि नैसर्गिक फोटो काढायचे आहेत. कॅमेरा सेटिंग्ज आणि कोनांचे कोणते सोपे उपाय तू सुचवशील?"
   ],
-  "last_run_at": "2026-12-26 03:27:00",
+  "last_run_at": "2026-12-26 03:33:06",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला माझ्या स्मार्टफोनवरून घरातील कमी प्रकाशात (low light) कुटुंबाचे आणि पाळीव प्राण्यांचे स्पष्ट आणि नैसर्गिक फोटो काढायचे आहेत. कॅमेरा सेटिंग्ज आणि कोनांचे कोणते सोपे उपाय तू सुचवशील?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 135,
+  "total_corpus_samples": 137,
   "total_clusters": 10,
-  "vocab_size": 473,
+  "vocab_size": 5524,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 29,
+    "identity_memory": 30,
     "image_vision_media": 5,
-    "general_dialogue": 24,
+    "general_dialogue": 25,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -91,10 +92,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 119,
+    "step": 120,
     "target_steps": 2000,
-    "progress_pct": 28.23,
-    "total_tokens_trained": 7827,
+    "progress_pct": 28.56,
+    "total_tokens_trained": 7898,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -104,16 +105,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3179,
+    "current_loss": 2.27,
     "best_loss": 0.7484,
-    "perplexity": 10.15,
+    "perplexity": 9.68,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 17,
       "image_vision_media": 4,
-      "general_dialogue": 24,
+      "general_dialogue": 25,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -122,19 +123,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 25,
-      "hindi_devanagari": 24,
+      "hindi_devanagari": 25,
       "european_latin": 14,
       "cjk_japanese": 6,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 95,
-        "loss": 2.1671,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.38
-      },
       {
         "step": 96,
         "loss": 2.1908,
@@ -302,32 +296,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.23
+      },
+      {
+        "step": 120,
+        "loss": 2.27,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.56
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 135,
+    "current_samples": 137,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 365,
+        "remaining_samples": 363,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2865,
+        "remaining_samples": 2863,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9865,
+        "remaining_samples": 9863,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
