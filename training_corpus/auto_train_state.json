@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 63,
-  "samples_added": 107,
-  "ai_generated_questions": 44,
+  "cycles_completed": 65,
+  "samples_added": 108,
+  "ai_generated_questions": 45,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -53,24 +53,25 @@
     "মেথিল, আমি একটি নতুন ছোট ব্যবসার জন্য সস্তা কিন্তু নির্ভরযোগ্য ক্লাউড হোস্টিং এবং ডোমেইন প্রোভাইডার খুঁজছি। ওয়েব রিসার্চ করে সেরা বিকল্পগুলো, তাদের সুবিধা-অসুবিধা এবং একটি নতুন স্টার্টআপের জন্য কোনটি ভালো হবে তা গুছিয়ে বলতে পারবে?",
     "मेथिल, मला लहान घरगुती व्यवसायासाठी कमी खर्चात सुरू करता येतील अशा काही व्यावहारिक कल्पना शोधून देशील का आणि त्यांसाठी ऑनलाईन काय तपासायला हवे ते सांगशील का?",
     "மெத்தில், என் வீட்டில் ஒரு சிறிய ஆர்கானிக் சமையலறைத் தோட்டம் (kitchen garden) தொடங்க, மலிவான மற்றும் நம்பகமான விதைகள், உரங்கள் வாங்க சிறந்த ஆன்லைன் தளங்களை இணையத்தில் தேடி ஒப்பிட்டுச் சொல்ல முடியுமா?",
-    "メチル、個人開発のWebアプリ向けに認証とデータベースをまとめて扱えるバックエンドサービスを比較して、それぞれの特徴と選び方のポイントを教えてくれませんか？"
+    "メチル、個人開発のWebアプリ向けに認証とデータベースをまとめて扱えるバックエンドサービスを比較して、それぞれの特徴と選び方のポイントを教えてくれませんか？",
+    "मेथिल, मुझे एक नया ई-कॉमर्स स्टोर शुरू करना है और मैं भारत के लिए सबसे उपयुक्त पेमेंट गेटवे की तुलना करना चाहता हूँ। कृपया सेटअप शुल्क, ट्रांजैक्शन फीस, सपोर्ट किए जाने वाले पेमेंट मोड्स और सेटलमेंट समय के आधार पर 3–4 प्रमुख विकल्पों पर वेब रिसर्च करके एक स्पष्ट तुलना दो।"
   ],
-  "last_run_at": "2026-12-26 01:48:07",
+  "last_run_at": "2026-12-26 02:05:12",
   "last_cluster": "web_research_task",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、個人開発のWebアプリ向けに認証とデータベースをまとめて扱えるバックエンドサービスを比較して、それぞれの特徴と選び方のポイントを教えてくれませんか？",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे एक नया ई-कॉमर्स स्टोर शुरू करना है और मैं भारत के लिए सबसे उपयुक्त पेमेंट गेटवे की तुलना करना चाहता हूँ। कृपया सेटअप शुल्क, ट्रांजैक्शन फीस, सपोर्ट किए जाने वाले पेमेंट मोड्स और सेटलमेंट समय के आधार पर 3–4 प्रमुख विकल्पों पर वेब रिसर्च करके एक स्पष्ट तुलना दो।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 120,
+  "total_corpus_samples": 121,
   "total_clusters": 10,
-  "vocab_size": 4493,
+  "vocab_size": 4564,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 22,
     "image_vision_media": 4,
-    "general_dialogue": 18,
+    "general_dialogue": 19,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -79,10 +80,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 107,
+    "step": 108,
     "target_steps": 2000,
-    "progress_pct": 30.17,
-    "total_tokens_trained": 6975,
+    "progress_pct": 28.3,
+    "total_tokens_trained": 7046,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -92,16 +93,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9415,
+    "current_loss": 2.2481,
     "best_loss": 0.7484,
-    "perplexity": 6.97,
+    "perplexity": 9.47,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 12,
       "image_vision_media": 4,
-      "general_dialogue": 18,
+      "general_dialogue": 19,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -110,19 +111,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 23,
-      "hindi_devanagari": 20,
+      "hindi_devanagari": 21,
       "european_latin": 10,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 83,
-        "loss": 1.9364,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 29.42
-      },
       {
         "step": 84,
         "loss": 1.8855,
@@ -290,32 +284,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 30.17
+      },
+      {
+        "step": 108,
+        "loss": 2.2481,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.3
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 120,
+    "current_samples": 121,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 380,
+        "remaining_samples": 379,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2880,
+        "remaining_samples": 2879,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9880,
+        "remaining_samples": 9879,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
