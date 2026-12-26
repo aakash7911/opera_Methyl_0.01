@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 142,
-  "samples_added": 167,
-  "ai_generated_questions": 105,
+  "cycles_completed": 143,
+  "samples_added": 168,
+  "ai_generated_questions": 106,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -113,36 +113,37 @@
     "Methyl, mujhe apne home studio product photography ke liye softbox lighting setup aur camera settings ke baare mein batao taaki jewelry aur matte skincare bottles mein harsh reflections na aayein.",
     "मेथिल, मुझे अपने हिंदी और हिंग्लिश कस्टमर सपोर्ट चैटबॉट के लिए एक ऐसा सिस्टम प्रॉम्प्ट और डेटा-कलेक्शन प्लान बनाने में मदद करो जो यूज़र्स के इरादे को सही समझे और ज़रूरत पड़ने पर आसान भाषा में जवाब दे सके।",
     "Hola Methyl, estoy organizando un viaje de senderismo de tres días por los Pirineos en primavera y necesito ayuda para planificar la ruta, el equipo y un respaldo por si cambia el clima.",
-    "মেথিল, আমি একটি ছোট বাংলা, ইংরেজি ও বাংলিশ কাস্টমার সাপোর্ট চ্যাটবট বানাচ্ছি—কীভাবে ভাষা ডিটেকশন, উত্তর টেমপ্লেট এবং ফলব্যাক হ্যান্ডলিং সাজালে বটটি সহজেই ব্যবহারকারীর মেজাজ ও ভাষা বুঝতে পারবে?"
+    "মেথিল, আমি একটি ছোট বাংলা, ইংরেজি ও বাংলিশ কাস্টমার সাপোর্ট চ্যাটবট বানাচ্ছি—কীভাবে ভাষা ডিটেকশন, উত্তর টেমপ্লেট এবং ফলব্যাক হ্যান্ডলিং সাজালে বটটি সহজেই ব্যবহারকারীর মেজাজ ও ভাষা বুঝতে পারবে?",
+    "மெத்தில், நான் போட்டித் தேர்வுகளுக்குப் (competitive exams) படித்து வருகிறேன். ஒரு பெரிய பாடத்தைக் குறைந்த நேரத்தில் ஆழமாகப் புரிந்துகொண்டு, மறக்காமல் நினைவில் வைத்துக்கொள்ள எனக்கு ஒரு சிறந்த படிப்புத் திட்டத்தையும் (study strategy) ரிவிஷன் முறையையும் சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2026-12-26 10:32:22",
-  "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "Bonjour! Peux-tu expliquer la différence entre HTTP et HTTPS en français simple?",
-  "last_teacher": "skipped:user_busy",
+  "last_run_at": "2026-12-26 10:35:39",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் போட்டித் தேர்வுகளுக்குப் (competitive exams) படித்து வருகிறேன். ஒரு பெரிய பாடத்தைக் குறைந்த நேரத்தில் ஆழமாகப் புரிந்துகொண்டு, மறக்காமல் நினைவில் வைத்துக்கொள்ள எனக்கு ஒரு சிறந்த படிப்புத் திட்டத்தையும் (study strategy) ரிவிஷன் முறையையும் சொல்ல முடியுமா?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 190,
+  "total_corpus_samples": 192,
   "total_clusters": 10,
-  "vocab_size": 8101,
+  "vocab_size": 8191,
   "cluster_counts": {
     "greeting_casual": 30,
-    "multilingual_all": 6,
+    "multilingual_all": 7,
     "coding_web_dev": 40,
     "identity_memory": 45,
     "image_vision_media": 7,
     "general_dialogue": 35,
     "phone_automation": 8,
-    "study_exam_qa": 6,
+    "study_exam_qa": 7,
     "detailed_code_gen": 7,
     "web_research_task": 6
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 167,
+    "step": 168,
     "target_steps": 2000,
-    "progress_pct": 28.95,
-    "total_tokens_trained": 11235,
+    "progress_pct": 29.49,
+    "total_tokens_trained": 11306,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -152,9 +153,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4524,
+    "current_loss": 2.3712,
     "best_loss": 0.7484,
-    "perplexity": 11.62,
+    "perplexity": 10.71,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
@@ -163,7 +164,7 @@
       "image_vision_media": 6,
       "general_dialogue": 35,
       "phone_automation": 8,
-      "study_exam_qa": 6,
+      "study_exam_qa": 7,
       "detailed_code_gen": 4,
       "web_research_task": 6
     },
@@ -173,16 +174,9 @@
       "hindi_devanagari": 38,
       "european_latin": 28,
       "cjk_japanese": 11,
-      "indic_regional": 11
+      "indic_regional": 12
     },
     "loss_history": [
-      {
-        "step": 143,
-        "loss": 2.4047,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 28.47
-      },
       {
         "step": 144,
         "loss": 2.3589,
@@ -350,32 +344,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.95
+      },
+      {
+        "step": 168,
+        "loss": 2.3712,
+        "cluster": "study_exam_qa",
+        "language": "indic_regional",
+        "progress_pct": 29.49
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 190,
+    "current_samples": 192,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 310,
+        "remaining_samples": 308,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2810,
+        "remaining_samples": 2808,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9810,
+        "remaining_samples": 9808,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
