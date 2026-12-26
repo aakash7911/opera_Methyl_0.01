@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 52,
-  "samples_added": 96,
-  "ai_generated_questions": 33,
+  "cycles_completed": 53,
+  "samples_added": 97,
+  "ai_generated_questions": 34,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -42,21 +42,22 @@
     "मुझे एक छोटा रेस्तरां टेबल और ऑर्डर मैनेजमेंट CLI ऐप बनाने के लिए पूरा, विस्तृत और सीधे चलने योग्य Python प्रोजेक्ट चाहिए, जो डेटा को स्थानीय JSON फ़ाइल में सेव करे, बिल और टैक्स की गणना करे, और जिसमें यूनिट टेस्ट भी शामिल हों। कृपया इसे कई फ़ाइलों (`FILE: path` और कोड ब्लॉक) में दें।",
     "Bonjour Methyl ! J'ai environ 120 livres chez moi, des documents administratifs importants et des reçus de garantie que je perds tout le temps. Comment puis-je organiser tout ça de façon simple et durable, et peux-tu m'aider à garder une trace de mes prêts de livres et des dates d'expiration de garantie ?",
     "আমি একসাথে বাংলা, হিন্দি/হিংলিশ এবং ইংরেজিতে কথা বলি, কাজের নোট রাখি আর মাঝে মাঝে ফোন বা ওয়েবের সহজ কাজ অটোমেট করতে চাই—তুমি কীভাবে আমাকে সাহায্য করতে পারো এবং আমি কী দিয়ে শুরু করতে পারি?",
-    "मी रोजच्या कामात आणि संभाषणात मराठी, हिंदी/हिंग्लिश आणि इंग्रजी या तिन्ही भाषा एकत्र वापरतो. मला माझ्या वैयक्तिक नोट्स, प्रवास नियोजन आणि लहानसहान ऑटोमेशनसाठी एक सोपी प्रणाली तयार करायची आहे—तू मला कशी मदत करू शकतोस?"
+    "मी रोजच्या कामात आणि संभाषणात मराठी, हिंदी/हिंग्लिश आणि इंग्रजी या तिन्ही भाषा एकत्र वापरतो. मला माझ्या वैयक्तिक नोट्स, प्रवास नियोजन आणि लहानसहान ऑटोमेशनसाठी एक सोपी प्रणाली तयार करायची आहे—तू मला कशी मदत करू शकतोस?",
+    "வணக்கம் மெத்தில்! நான் தினசரி வேலைகளிலும் குடும்பச் சூழலிலும் தமிழ், ஹிந்தி/ஹிங்கிலிஷ் மற்றும் ஆங்கிலம் மூன்றையும் கலந்து பேசுகிறேன். என் வீட்டில் உள்ள சுமார் 200 புத்தகங்கள், கடன் கொடுத்த பொருட்கள், மற்றும் முக்கியமான PDF/பில் ஆவணங்களைத் தேடவும், நிர்வகிக்கவும், மற்றும் எளிய வலை/ஃபோன் ஆட்டோமேஷன் வேலைகளுடன் இணைக்கவும் ஒரு முழுமையான Python CLI கருவி உருவாக்க முடியுமா? இதில் என் நீண்டகால நினைவாற்றல்"
   ],
-  "last_run_at": "2026-12-26 00:27:35",
+  "last_run_at": "2026-12-26 00:35:44",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मी रोजच्या कामात आणि संभाषणात मराठी, हिंदी/हिंग्लिश आणि इंग्रजी या तिन्ही भाषा एकत्र वापरतो. मला माझ्या वैयक्तिक नोट्स, प्रवास नियोजन आणि लहानसहान ऑटोमेशनसाठी एक सोपी प्रणाली तयार करायची आहे—तू मला कशी मदत करू शकतोस?",
+  "last_language": "Tamil",
+  "last_prompt": "வணக்கம் மெத்தில்! நான் தினசரி வேலைகளிலும் குடும்பச் சூழலிலும் தமிழ், ஹிந்தி/ஹிங்கிலிஷ் மற்றும் ஆங்கிலம் மூன்றையும் கலந்து பேசுகிறேன். என் வீட்டில் உள்ள சுமார் 200 புத்தகங்கள், கடன் கொடுத்த பொருட்கள், மற்றும் முக்கியமான PDF/பில் ஆவணங்களைத் தேடவும், நிர்வகிக்கவும், மற்றும் எளிய வலை/ஃபோன் ஆட்டோமேஷன் வேலைகளுடன் இணைக்கவும் ஒரு முழுமையான Python CLI கருவி உருவாக்க முடியுமா? இதில் என் நீண்டகால நினைவாற்றல்",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 109,
+  "total_corpus_samples": 110,
   "total_clusters": 10,
-  "vocab_size": 3662,
+  "vocab_size": 3760,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
-    "coding_web_dev": 21,
+    "coding_web_dev": 22,
     "identity_memory": 20,
     "image_vision_media": 4,
     "general_dialogue": 12,
@@ -68,10 +69,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 96,
+    "step": 97,
     "target_steps": 2000,
-    "progress_pct": 28.27,
-    "total_tokens_trained": 6194,
+    "progress_pct": 27.51,
+    "total_tokens_trained": 6265,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -81,13 +82,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1908,
+    "current_loss": 2.3188,
     "best_loss": 0.7484,
-    "perplexity": 8.94,
+    "perplexity": 10.16,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
-      "coding_web_dev": 21,
+      "coding_web_dev": 22,
       "identity_memory": 10,
       "image_vision_media": 4,
       "general_dialogue": 12,
@@ -102,16 +103,9 @@
       "hindi_devanagari": 16,
       "european_latin": 8,
       "cjk_japanese": 3,
-      "indic_regional": 2
+      "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 72,
-        "loss": 1.5427,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.5
-      },
       {
         "step": 73,
         "loss": 1.3279,
@@ -279,33 +273,40 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 28.27
+      },
+      {
+        "step": 97,
+        "loss": 2.3188,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 27.51
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 109,
+    "current_samples": 110,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 391,
+        "remaining_samples": 390,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2891,
+        "remaining_samples": 2890,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9891,
-        "estimated_days_left": 55.0,
+        "remaining_samples": 9890,
+        "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
     ]
