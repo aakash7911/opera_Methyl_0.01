@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 65,
-  "samples_added": 108,
-  "ai_generated_questions": 45,
+  "cycles_completed": 66,
+  "samples_added": 109,
+  "ai_generated_questions": 46,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -54,17 +54,18 @@
     "मेथिल, मला लहान घरगुती व्यवसायासाठी कमी खर्चात सुरू करता येतील अशा काही व्यावहारिक कल्पना शोधून देशील का आणि त्यांसाठी ऑनलाईन काय तपासायला हवे ते सांगशील का?",
     "மெத்தில், என் வீட்டில் ஒரு சிறிய ஆர்கானிக் சமையலறைத் தோட்டம் (kitchen garden) தொடங்க, மலிவான மற்றும் நம்பகமான விதைகள், உரங்கள் வாங்க சிறந்த ஆன்லைன் தளங்களை இணையத்தில் தேடி ஒப்பிட்டுச் சொல்ல முடியுமா?",
     "メチル、個人開発のWebアプリ向けに認証とデータベースをまとめて扱えるバックエンドサービスを比較して、それぞれの特徴と選び方のポイントを教えてくれませんか？",
-    "मेथिल, मुझे एक नया ई-कॉमर्स स्टोर शुरू करना है और मैं भारत के लिए सबसे उपयुक्त पेमेंट गेटवे की तुलना करना चाहता हूँ। कृपया सेटअप शुल्क, ट्रांजैक्शन फीस, सपोर्ट किए जाने वाले पेमेंट मोड्स और सेटलमेंट समय के आधार पर 3–4 प्रमुख विकल्पों पर वेब रिसर्च करके एक स्पष्ट तुलना दो।"
+    "मेथिल, मुझे एक नया ई-कॉमर्स स्टोर शुरू करना है और मैं भारत के लिए सबसे उपयुक्त पेमेंट गेटवे की तुलना करना चाहता हूँ। कृपया सेटअप शुल्क, ट्रांजैक्शन फीस, सपोर्ट किए जाने वाले पेमेंट मोड्स और सेटलमेंट समय के आधार पर 3–4 प्रमुख विकल्पों पर वेब रिसर्च करके एक स्पष्ट तुलना दो।",
+    "Methyl, I'm building a lightweight web dashboard for a local bike repair shop that needs to pull live weather forecasts and local transit alerts alongside basic customer appointment data. Can you research and compare practical APIs and data sources I should look into, and explain how to structure the polling and caching so I don't hit rate limits?"
   ],
-  "last_run_at": "2026-12-26 02:05:12",
+  "last_run_at": "2026-12-26 02:12:14",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे एक नया ई-कॉमर्स स्टोर शुरू करना है और मैं भारत के लिए सबसे उपयुक्त पेमेंट गेटवे की तुलना करना चाहता हूँ। कृपया सेटअप शुल्क, ट्रांजैक्शन फीस, सपोर्ट किए जाने वाले पेमेंट मोड्स और सेटलमेंट समय के आधार पर 3–4 प्रमुख विकल्पों पर वेब रिसर्च करके एक स्पष्ट तुलना दो।",
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm building a lightweight web dashboard for a local bike repair shop that needs to pull live weather forecasts and local transit alerts alongside basic customer appointment data. Can you research and compare practical APIs and data sources I should look into, and explain how to structure the polling and caching so I don't hit rate limits?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 121,
+  "total_corpus_samples": 122,
   "total_clusters": 10,
-  "vocab_size": 4564,
+  "vocab_size": 4644,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
@@ -75,15 +76,15 @@
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
-    "web_research_task": 3
+    "web_research_task": 4
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 108,
+    "step": 109,
     "target_steps": 2000,
-    "progress_pct": 28.3,
-    "total_tokens_trained": 7046,
+    "progress_pct": 29.03,
+    "total_tokens_trained": 7117,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -93,9 +94,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2481,
+    "current_loss": 2.1351,
     "best_loss": 0.7484,
-    "perplexity": 9.47,
+    "perplexity": 8.46,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
@@ -106,24 +107,17 @@
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
-      "web_research_task": 3
+      "web_research_task": 4
     },
     "languages_trained": {
       "hinglish": 45,
-      "english": 23,
+      "english": 24,
       "hindi_devanagari": 21,
       "european_latin": 10,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 84,
-        "loss": 1.8855,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 29.77
-      },
       {
         "step": 85,
         "loss": 1.9561,
@@ -291,32 +285,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.3
+      },
+      {
+        "step": 109,
+        "loss": 2.1351,
+        "cluster": "web_research_task",
+        "language": "english",
+        "progress_pct": 29.03
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 121,
+    "current_samples": 122,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 379,
+        "remaining_samples": 378,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2879,
+        "remaining_samples": 2878,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9879,
+        "remaining_samples": 9878,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
