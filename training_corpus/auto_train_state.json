@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 92,
-  "samples_added": 130,
-  "ai_generated_questions": 66,
+  "cycles_completed": 93,
+  "samples_added": 131,
+  "ai_generated_questions": 67,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -76,21 +76,22 @@
     "மெத்தில், அடுத்த மாதம் எனக்கு உயிரியல் (Biology) தேர்வு வருகிறது. செல் பிரிவு (Cell Division) பாடத்தில் மைட்டாசிஸ் (Mitosis) மற்றும் மியோசிஸ் (Meiosis) இடையிலான முக்கிய வேறுபாடுகளை எளிமையாகவும், தேர்வுக்குப் பயனுள்ளதாகவும் விளக்க முடியுமா?",
     "メチル、来月データベース設計の試験があるんだけど、正規化（第1正規形〜第3正規形）の違いと実際のテーブル分割の手順を分かりやすく教えてくれる？",
     "Methyl, agle mahine mera computer networks ka exam hai aur TCP aur UDP ke beech ka farak aur real-world use cases samajhne mein thodi dikkat aa rahi hai. Kya tum easy tarike se explain kar sakte ho?",
-    "मेथिल, मुझे एक नए AI स्टार्टअप के लिए भारत के टियर-2 शहरों में डिजिटल पेमेंट अपनाने की दर (adoption rate) और प्रमुख चुनौतियों पर वेब रिसर्च करनी है। मैं विश्वसनीय स्रोत कैसे ढूँढूँ और अपनी रिसर्च को व्यवस्थित कैसे रखूँ?"
+    "मेथिल, मुझे एक नए AI स्टार्टअप के लिए भारत के टियर-2 शहरों में डिजिटल पेमेंट अपनाने की दर (adoption rate) और प्रमुख चुनौतियों पर वेब रिसर्च करनी है। मैं विश्वसनीय स्रोत कैसे ढूँढूँ और अपनी रिसर्च को व्यवस्थित कैसे रखूँ?",
+    "Methyl, I'm comparing headless browser automation tools for a web research pipeline that scrapes dynamic JavaScript-heavy sites and extracts structured tables without getting blocked easily. Between Playwright, Puppeteer, and Selenium, what are the practical trade-offs right now, and how would you structure a resilient research workflow around them?"
   ],
-  "last_run_at": "2026-12-26 04:44:01",
+  "last_run_at": "2026-12-26 04:52:25",
   "last_cluster": "web_research_task",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मुझे एक नए AI स्टार्टअप के लिए भारत के टियर-2 शहरों में डिजिटल पेमेंट अपनाने की दर (adoption rate) और प्रमुख चुनौतियों पर वेब रिसर्च करनी है। मैं विश्वसनीय स्रोत कैसे ढूँढूँ और अपनी रिसर्च को व्यवस्थित कैसे रखूँ?",
+  "last_language": "English",
+  "last_prompt": "Methyl, I'm comparing headless browser automation tools for a web research pipeline that scrapes dynamic JavaScript-heavy sites and extracts structured tables without getting blocked easily. Between Playwright, Puppeteer, and Selenium, what are the practical trade-offs right now, and how would you structure a resilient research workflow around them?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 150,
+  "total_corpus_samples": 151,
   "total_clusters": 10,
-  "vocab_size": 6179,
+  "vocab_size": 6241,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
-    "coding_web_dev": 22,
+    "coding_web_dev": 23,
     "identity_memory": 35,
     "image_vision_media": 5,
     "general_dialogue": 31,
@@ -102,10 +103,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 130,
+    "step": 131,
     "target_steps": 2000,
-    "progress_pct": 28.02,
-    "total_tokens_trained": 8608,
+    "progress_pct": 27.97,
+    "total_tokens_trained": 8679,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -115,13 +116,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4095,
+    "current_loss": 2.4229,
     "best_loss": 0.7484,
-    "perplexity": 11.13,
+    "perplexity": 11.28,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
-      "coding_web_dev": 22,
+      "coding_web_dev": 23,
       "identity_memory": 19,
       "image_vision_media": 4,
       "general_dialogue": 31,
@@ -132,20 +133,13 @@
     },
     "languages_trained": {
       "hinglish": 46,
-      "english": 26,
+      "english": 27,
       "hindi_devanagari": 28,
       "european_latin": 17,
       "cjk_japanese": 7,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 106,
-        "loss": 2.326,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 27.75
-      },
       {
         "step": 107,
         "loss": 1.9415,
@@ -313,32 +307,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.02
+      },
+      {
+        "step": 131,
+        "loss": 2.4229,
+        "cluster": "coding_web_dev",
+        "language": "english",
+        "progress_pct": 27.97
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 150,
+    "current_samples": 151,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 350,
+        "remaining_samples": 349,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2850,
+        "remaining_samples": 2849,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9850,
+        "remaining_samples": 9849,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
