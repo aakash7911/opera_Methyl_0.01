@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 102,
-  "samples_added": 136,
-  "ai_generated_questions": 74,
+  "cycles_completed": 103,
+  "samples_added": 137,
+  "ai_generated_questions": 75,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -82,21 +82,22 @@
     "Methyl, j'ai besoin d'une application CLI complète et exécutable en Python (avec `argparse`, journalisation structurée et persistance JSON atomique) pour gérer des tâches de suivi de projets avec filtrage, mise à jour de statut et statistiques. Peux-tu me fournir le code détaillé réparti sur plusieurs fichiers (`FILE: path`) avec des blocs de code prêts à être exécutés ?",
     "மெத்தில், Python மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய (runnable) Command-Line Task Manager செயலியை உருவாக்கித் தா. பல கோப்புகளாக (`FILE: path` வடிவில்) தரவுத்தள இணைப்பு, CRUD செயல்பாடுகள், நிலை மாற்றம், மற்றும் யூனிட் டெஸ்ட்கள் அனைத்தையும் விரிவான குறியீட்டுடன் கொடு.",
     "मेथिल, मुझे FastAPI और SQLite का उपयोग करके एक पूरा और चलने योग्य कार्य तथा रिमाइंडर मैनेजर API चाहिए, जिसमें कई फ़ाइलें (`FILE: path` के साथ) हों और tasks को बनाने, सूचीबद्ध करने तथा पूरा करने के endpoints शामिल हों।",
-    "Methyl, I took a photo of a circuit board with a burnt resistor and a faded part label—how can I use vision analysis and media tools to identify the replacement and inspect it safely?"
+    "Methyl, I took a photo of a circuit board with a burnt resistor and a faded part label—how can I use vision analysis and media tools to identify the replacement and inspect it safely?",
+    "Methyl, estoy automatizando un flujo de trabajo en Android donde necesito abrir una app bancaria o de finanzas, leer un código de verificación temporal y enviarlo a una API interna, pero quiero que sea seguro y fiable. ¿Cómo estructurarías esa automatización y qué precauciones tomarías?"
   ],
-  "last_run_at": "2026-12-26 05:59:22",
-  "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, I took a photo of a circuit board with a burnt resistor and a faded part label—how can I use vision analysis and media tools to identify the replacement and inspect it safely?",
+  "last_run_at": "2026-12-26 06:06:23",
+  "last_cluster": "multilingual_all",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, estoy automatizando un flujo de trabajo en Android donde necesito abrir una app bancaria o de finanzas, leer un código de verificación temporal y enviarlo a una API interna, pero quiero que sea seguro y fiable. ¿Cómo estructurarías esa automatización y qué precauciones tomarías?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 156,
+  "total_corpus_samples": 157,
   "total_clusters": 10,
-  "vocab_size": 6480,
+  "vocab_size": 6543,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
-    "coding_web_dev": 25,
+    "coding_web_dev": 26,
     "identity_memory": 35,
     "image_vision_media": 6,
     "general_dialogue": 31,
@@ -108,10 +109,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 136,
+    "step": 137,
     "target_steps": 2000,
-    "progress_pct": 27.69,
-    "total_tokens_trained": 9034,
+    "progress_pct": 28.11,
+    "total_tokens_trained": 9105,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -121,13 +122,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.4944,
+    "current_loss": 2.4311,
     "best_loss": 0.7484,
-    "perplexity": 12.11,
+    "perplexity": 11.37,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
-      "coding_web_dev": 25,
+      "coding_web_dev": 26,
       "identity_memory": 19,
       "image_vision_media": 5,
       "general_dialogue": 31,
@@ -140,18 +141,11 @@
       "hinglish": 46,
       "english": 28,
       "hindi_devanagari": 29,
-      "european_latin": 19,
+      "european_latin": 20,
       "cjk_japanese": 7,
       "indic_regional": 7
     },
     "loss_history": [
-      {
-        "step": 112,
-        "loss": 2.2991,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.11
-      },
       {
         "step": 113,
         "loss": 2.2445,
@@ -319,32 +313,39 @@
         "cluster": "image_vision_media",
         "language": "english",
         "progress_pct": 27.69
+      },
+      {
+        "step": 137,
+        "loss": 2.4311,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 28.11
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 156,
+    "current_samples": 157,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 344,
+        "remaining_samples": 343,
         "estimated_days_left": 1.9,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2844,
+        "remaining_samples": 2843,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9844,
+        "remaining_samples": 9843,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
