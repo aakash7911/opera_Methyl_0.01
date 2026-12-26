@@ -1,0 +1,13 @@
+{
+  "name": "tasks-rest-api",
+  "version": "1.0.0",
+  "description": "Complete REST API for tasks using Node.js, Express, and SQLite",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "sqlite3": "^5.1.7"
+  }
+}
