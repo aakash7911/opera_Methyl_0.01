@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 134,
-  "samples_added": 162,
-  "ai_generated_questions": 100,
+  "cycles_completed": 135,
+  "samples_added": 163,
+  "ai_generated_questions": 101,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -108,24 +108,25 @@
     "मेथिल, मुझे अपने प्रोजेक्ट के लिए ओपन-सोर्स डेटासेट और रिसर्च पेपर्स ऑनलाइन खोजने में मदद चाहिए। विश्वसनीय स्रोतों से सही जानकारी छांटने और पुराने या अधूरे डेटा से बचने के लिए मैं वेब रिसर्च की प्रक्रिया को कैसे व्यवस्थित करूँ?",
     "Hola Methyl, necesito investigar el mercado de vehículos eléctricos en Latinoamérica para un informe académico y no sé por dónde empezar. ¿Cómo puedo estructurar la búsqueda en la web, qué fuentes confiables debería consultar y qué datos clave conviene comparar entre países?",
     "Salut Methyl, je prépare un exposé sur l'économie circulaire dans la mode et j'ai besoin de faire une recherche web structurée : quelles sources fiables consulter, quels mots-clés utiliser et comment vérifier les allégations écologiques des marques ?",
-    "மெத்தில், எனக்கு FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான Task Manager REST API வேண்டும். பல கோப்புகளாக (multi-file `FILE: path`) பிரித்து, CRUD செயல்பாடுகள் மற்றும் SQLite டேட்டாபேஸ் இணைப்புடன் உடனே இயக்கக்கூடிய (runnable) விரிவான குறியீட்டைத் தாருங்கள்."
+    "மெத்தில், எனக்கு FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான Task Manager REST API வேண்டும். பல கோப்புகளாக (multi-file `FILE: path`) பிரித்து, CRUD செயல்பாடுகள் மற்றும் SQLite டேட்டாபேஸ் இணைப்புடன் உடனே இயக்கக்கூடிய (runnable) விரிவான குறியீட்டைத் தாருங்கள்.",
+    "メチル、来週の旅行で夜景や室内の暗いシーンをきれいに撮りたいんだけど、スマホやカメラの設定とライティングのコツを教えてくれる？"
   ],
-  "last_run_at": "2026-12-26 10:05:04",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், எனக்கு FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான Task Manager REST API வேண்டும். பல கோப்புகளாக (multi-file `FILE: path`) பிரித்து, CRUD செயல்பாடுகள் மற்றும் SQLite டேட்டாபேஸ் இணைப்புடன் உடனே இயக்கக்கூடிய (runnable) விரிவான குறியீட்டைத் தாருங்கள்.",
+  "last_run_at": "2026-12-26 10:12:03",
+  "last_cluster": "image_vision_media",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来週の旅行で夜景や室内の暗いシーンをきれいに撮りたいんだけど、スマホやカメラの設定とライティングのコツを教えてくれる？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 182,
+  "total_corpus_samples": 183,
   "total_clusters": 10,
-  "vocab_size": 7840,
+  "vocab_size": 7862,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 6,
     "coding_web_dev": 39,
     "identity_memory": 41,
     "image_vision_media": 6,
-    "general_dialogue": 33,
+    "general_dialogue": 34,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -134,10 +135,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 162,
+    "step": 163,
     "target_steps": 2000,
-    "progress_pct": 29.89,
-    "total_tokens_trained": 10880,
+    "progress_pct": 29.24,
+    "total_tokens_trained": 10951,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -147,16 +148,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2753,
+    "current_loss": 2.3847,
     "best_loss": 0.7484,
-    "perplexity": 9.73,
+    "perplexity": 10.86,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
       "coding_web_dev": 39,
       "identity_memory": 25,
       "image_vision_media": 5,
-      "general_dialogue": 33,
+      "general_dialogue": 34,
       "phone_automation": 8,
       "study_exam_qa": 6,
       "detailed_code_gen": 4,
@@ -167,17 +168,10 @@
       "english": 29,
       "hindi_devanagari": 36,
       "european_latin": 27,
-      "cjk_japanese": 10,
+      "cjk_japanese": 11,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 138,
-        "loss": 2.4888,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 27.78
-      },
       {
         "step": 139,
         "loss": 2.3856,
@@ -345,32 +339,39 @@
         "cluster": "detailed_code_gen",
         "language": "indic_regional",
         "progress_pct": 29.89
+      },
+      {
+        "step": 163,
+        "loss": 2.3847,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 29.24
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 182,
+    "current_samples": 183,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 318,
+        "remaining_samples": 317,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2818,
+        "remaining_samples": 2817,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9818,
+        "remaining_samples": 9817,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
