@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 75,
-  "samples_added": 117,
-  "ai_generated_questions": 54,
+  "cycles_completed": 76,
+  "samples_added": 118,
+  "ai_generated_questions": 55,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -63,22 +63,23 @@
     "மெத்தில், நான் என் ஸ்மார்ட்போனில் இயற்கை ஒளியை (natural light) பயன்படுத்தி கைவினைப் பொருட்களின் (handmade crafts) படங்களை எடுக்க விரும்புகிறேன். வீட்டிற்குள் சாளர ஒளியைச் சரியாகப் பயன்படுத்தி, நிழல்கள் அதிகம் இல்லாமல் தெளிவான புகைப்படங்களை எடுக்க எனக்கு சில எளிய குறிப்புகள் சொல்ல முடியுமா?",
     "メチル、スマートフォンで雨の日の街角や水たまりの反射をきれいに撮るための構図や露出のコツを教えてもらえる？",
     "मेथिल, मैं अपने स्मार्टफोन से सुनहरी शाम की रोशनी (golden hour) में पोर्ट्रेट तस्वीरें खींचना चाहता हूँ। चेहरे पर कड़े साए (harsh shadows) और बैकग्राउंड के ज़्यादा चमकने (overexposure) से बचने के लिए मुझे कैमरे की सेटिंग्स और पोज़िंग के क्या टिप्स अपनाने चाहिए?",
-    "Methyl, I want to shoot macro photos of insects and small flowers on my smartphone without buying an external clip-on lens—what camera settings, lighting tricks, and focus techniques give the sharpest results?"
+    "Methyl, I want to shoot macro photos of insects and small flowers on my smartphone without buying an external clip-on lens—what camera settings, lighting tricks, and focus techniques give the sharpest results?",
+    "Methyl, quiero tomar fotos de arquitectura urbana por la noche con mi smartphone y lograr líneas rectas y luces sin quemar. ¿Qué ajustes y técnicas me recomiendas?"
   ],
-  "last_run_at": "2026-12-26 03:18:21",
+  "last_run_at": "2026-12-26 03:20:43",
   "last_cluster": "image_vision_media",
-  "last_language": "English",
-  "last_prompt": "Methyl, I want to shoot macro photos of insects and small flowers on my smartphone without buying an external clip-on lens—what camera settings, lighting tricks, and focus techniques give the sharpest results?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, quiero tomar fotos de arquitectura urbana por la noche con mi smartphone y lograr líneas rectas y luces sin quemar. ¿Qué ajustes y técnicas me recomiendas?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 130,
+  "total_corpus_samples": 131,
   "total_clusters": 10,
-  "vocab_size": 5322,
+  "vocab_size": 5398,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 25,
+    "identity_memory": 26,
     "image_vision_media": 4,
     "general_dialogue": 24,
     "phone_automation": 8,
@@ -89,10 +90,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 117,
+    "step": 118,
     "target_steps": 2000,
-    "progress_pct": 28.19,
-    "total_tokens_trained": 7685,
+    "progress_pct": 28.36,
+    "total_tokens_trained": 7756,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -102,14 +103,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3138,
+    "current_loss": 2.2911,
     "best_loss": 0.7484,
-    "perplexity": 10.11,
+    "perplexity": 9.89,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 15,
+      "identity_memory": 16,
       "image_vision_media": 4,
       "general_dialogue": 24,
       "phone_automation": 8,
@@ -121,18 +122,11 @@
       "hinglish": 45,
       "english": 25,
       "hindi_devanagari": 24,
-      "european_latin": 12,
+      "european_latin": 13,
       "cjk_japanese": 6,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 93,
-        "loss": 2.1071,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 28.69
-      },
       {
         "step": 94,
         "loss": 1.9091,
@@ -300,32 +294,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 28.19
+      },
+      {
+        "step": 118,
+        "loss": 2.2911,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.36
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 130,
+    "current_samples": 131,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 370,
-        "estimated_days_left": 2.1,
+        "remaining_samples": 369,
+        "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2870,
+        "remaining_samples": 2869,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9870,
+        "remaining_samples": 9869,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
