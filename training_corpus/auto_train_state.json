@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 57,
-  "samples_added": 101,
-  "ai_generated_questions": 38,
+  "cycles_completed": 58,
+  "samples_added": 102,
+  "ai_generated_questions": 39,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -47,22 +47,23 @@
     "Methylさん、私は普段の仕事や日常会話で日本語、英語、ヒンディー語（やヒングリッシュ）を混ぜて使うことが多いのですが、言語を切り替えずにそのまま話しかけても大丈夫ですか？また、スマホやWebの操作自動化、Pythonでのちょっとしたツール作成、長期記憶を使ったタスク管理なども一緒に進められますか？",
     "Methyl, main apne daily work aur family chats mein English, Hindi, aur Hinglish teeno mix karke bolta hoon—jaise office ke tickets English mein, ghar ki baatein Hindi mein, aur group chat mein Hinglish. Kaise ek clean system banaoon jisse notes, reminders, aur code snippets sab ek jagah organized rahein bina language switch karte waqt confusion ke?",
     "मेथिल, मेरी आगामी प्रतियोगी परीक्षा में समय प्रबंधन और रिवीजन की रणनीति बनाने में मेरी मदद करो। मेरे पास लगभग 60 दिन बचे हैं, सिलेबस का करीब 70 प्रतिशत हिस्सा पूरा हो चुका है, और मुझे रोज़ाना पढ़ने के लिए लगभग 6 से 7 घंटे मिल पाते हैं। मैं कैसे एक व्यावहारिक टाइमटेबल बनाऊँ जिससे बचा हुआ सिलेबस भी पूरा हो जाए और पुराने विषयों का पक्का रिवीजन भी होता रहे?",
-    "How can I organize a 6-week study and mock-test schedule for a competitive exam while covering weak topics without burning out?"
+    "How can I organize a 6-week study and mock-test schedule for a competitive exam while covering weak topics without burning out?",
+    "Methyl, necesito investigar herramientas gratuitas o de código abierto para automatizar flujos de trabajo en la web y extraer datos estructurados sin que me bloqueen fácilmente. ¿Cómo me recomiendas estructurar la búsqueda y comparar opciones?"
   ],
-  "last_run_at": "2026-12-26 01:05:40",
-  "last_cluster": "study_exam_qa",
-  "last_language": "English",
-  "last_prompt": "How can I organize a 6-week study and mock-test schedule for a competitive exam while covering weak topics without burning out?",
+  "last_run_at": "2026-12-26 01:12:44",
+  "last_cluster": "web_research_task",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, necesito investigar herramientas gratuitas o de código abierto para automatizar flujos de trabajo en la web y extraer datos estructurados sin que me bloqueen fácilmente. ¿Cómo me recomiendas estructurar la búsqueda y comparar opciones?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 114,
+  "total_corpus_samples": 115,
   "total_clusters": 10,
-  "vocab_size": 3959,
+  "vocab_size": 4038,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
-    "identity_memory": 20,
+    "identity_memory": 21,
     "image_vision_media": 4,
     "general_dialogue": 14,
     "phone_automation": 8,
@@ -73,10 +74,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 101,
+    "step": 102,
     "target_steps": 2000,
-    "progress_pct": 29.45,
-    "total_tokens_trained": 6549,
+    "progress_pct": 28.83,
+    "total_tokens_trained": 6620,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -86,14 +87,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0264,
+    "current_loss": 2.1315,
     "best_loss": 0.7484,
-    "perplexity": 7.59,
+    "perplexity": 8.43,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
-      "identity_memory": 10,
+      "identity_memory": 11,
       "image_vision_media": 4,
       "general_dialogue": 14,
       "phone_automation": 8,
@@ -105,18 +106,11 @@
       "hinglish": 45,
       "english": 23,
       "hindi_devanagari": 18,
-      "european_latin": 8,
+      "european_latin": 9,
       "cjk_japanese": 4,
       "indic_regional": 3
     },
     "loss_history": [
-      {
-        "step": 77,
-        "loss": 1.6562,
-        "cluster": "identity_memory",
-        "language": "hindi_devanagari",
-        "progress_pct": 30.96
-      },
       {
         "step": 78,
         "loss": 1.6738,
@@ -284,32 +278,39 @@
         "cluster": "study_exam_qa",
         "language": "english",
         "progress_pct": 29.45
+      },
+      {
+        "step": 102,
+        "loss": 2.1315,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.83
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 114,
+    "current_samples": 115,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 386,
+        "remaining_samples": 385,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2886,
+        "remaining_samples": 2885,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9886,
+        "remaining_samples": 9885,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
