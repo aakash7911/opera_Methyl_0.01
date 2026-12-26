@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1st Sem Web Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 24px;
+    }
+    .box {
+      max-width: 360px;
+      padding: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    label, input, button {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+    }
+    input, button {
+      padding: 8px;
+      box-sizing: border-box;
+    }
+    #msg {
+      margin-top: 12px;
+      color: #1a5f2a;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Student Feedback</h2>
+    <form id="demoForm">
+      <label for="studentName">Name</label>
+      <input id="studentName" type="text" required placeholder="Enter your name" />
+      <button type="submit">Submit</button>
+    </form>
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById("demoForm");
+    const nameInput = document.getElementById("studentName");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      msg.textContent = "Hello, " + nameInput.value.trim() + "! Form validated.";
+    });
+  </script>
+</body>
+</html>
