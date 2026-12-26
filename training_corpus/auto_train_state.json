@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 89,
-  "samples_added": 127,
-  "ai_generated_questions": 63,
+  "cycles_completed": 90,
+  "samples_added": 128,
+  "ai_generated_questions": 64,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -73,24 +73,25 @@
     "Methyl, j'ai un examen de droit constitutionnel dans deux semaines et je dois maîtriser la hiérarchie des normes ainsi que le contrôle de constitutionnalité en France. Comment organiser mes révisions efficacement ?",
     "মেথিল, সামনের মাসে আমার ফিজিক্সের বোর্ড পরীক্ষা। নিউটনের গতির সূত্র আর ঘর্ষণের ধারণাগুলো সহজভাবে বুঝিয়ে দাও এবং কীভাবে দ্রুত রিভিশন দেব সেটার একটা কার্যকরী পরিকল্পনা তৈরি করে দাও।",
     "मेथिल, पुढच्या महिन्यात माझी रसायनशास्त्राची (Chemistry) परीक्षा आहे. रासायनिक समतोल (Chemical Equilibrium) आणि ले शॅटेलियर तत्त्व (Le Chatelier's Principle) सोप्या भाषेत समजावून सांगशील का? तसेच उत्तर लिहिताना कोणते महत्त्वाचे मुद्दे लक्षात ठेवायचे तेही सांग.",
-    "மெத்தில், அடுத்த மாதம் எனக்கு உயிரியல் (Biology) தேர்வு வருகிறது. செல் பிரிவு (Cell Division) பாடத்தில் மைட்டாசிஸ் (Mitosis) மற்றும் மியோசிஸ் (Meiosis) இடையிலான முக்கிய வேறுபாடுகளை எளிமையாகவும், தேர்வுக்குப் பயனுள்ளதாகவும் விளக்க முடியுமா?"
+    "மெத்தில், அடுத்த மாதம் எனக்கு உயிரியல் (Biology) தேர்வு வருகிறது. செல் பிரிவு (Cell Division) பாடத்தில் மைட்டாசிஸ் (Mitosis) மற்றும் மியோசிஸ் (Meiosis) இடையிலான முக்கிய வேறுபாடுகளை எளிமையாகவும், தேர்வுக்குப் பயனுள்ளதாகவும் விளக்க முடியுமா?",
+    "メチル、来月データベース設計の試験があるんだけど、正規化（第1正規形〜第3正規形）の違いと実際のテーブル分割の手順を分かりやすく教えてくれる？"
   ],
-  "last_run_at": "2026-12-26 04:21:04",
+  "last_run_at": "2026-12-26 04:28:08",
   "last_cluster": "study_exam_qa",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், அடுத்த மாதம் எனக்கு உயிரியல் (Biology) தேர்வு வருகிறது. செல் பிரிவு (Cell Division) பாடத்தில் மைட்டாசிஸ் (Mitosis) மற்றும் மியோசிஸ் (Meiosis) இடையிலான முக்கிய வேறுபாடுகளை எளிமையாகவும், தேர்வுக்குப் பயனுள்ளதாகவும் விளக்க முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月データベース設計の試験があるんだけど、正規化（第1正規形〜第3正規形）の違いと実際のテーブル分割の手順を分かりやすく教えてくれる？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 147,
+  "total_corpus_samples": 148,
   "total_clusters": 10,
-  "vocab_size": 6037,
+  "vocab_size": 6084,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 22,
     "identity_memory": 35,
     "image_vision_media": 5,
-    "general_dialogue": 29,
+    "general_dialogue": 30,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -99,10 +100,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 127,
+    "step": 128,
     "target_steps": 2000,
-    "progress_pct": 28.05,
-    "total_tokens_trained": 8395,
+    "progress_pct": 28.93,
+    "total_tokens_trained": 8466,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -112,16 +113,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3886,
+    "current_loss": 2.2519,
     "best_loss": 0.7484,
-    "perplexity": 10.9,
+    "perplexity": 9.51,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 22,
       "identity_memory": 19,
       "image_vision_media": 4,
-      "general_dialogue": 29,
+      "general_dialogue": 30,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -132,17 +133,10 @@
       "english": 26,
       "hindi_devanagari": 27,
       "european_latin": 17,
-      "cjk_japanese": 6,
+      "cjk_japanese": 7,
       "indic_regional": 6
     },
     "loss_history": [
-      {
-        "step": 103,
-        "loss": 2.0138,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 29.59
-      },
       {
         "step": 104,
         "loss": 2.3432,
@@ -310,32 +304,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 28.05
+      },
+      {
+        "step": 128,
+        "loss": 2.2519,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 28.93
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 147,
+    "current_samples": 148,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 353,
+        "remaining_samples": 352,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2853,
+        "remaining_samples": 2852,
         "estimated_days_left": 15.8,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9853,
+        "remaining_samples": 9852,
         "estimated_days_left": 54.7,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
