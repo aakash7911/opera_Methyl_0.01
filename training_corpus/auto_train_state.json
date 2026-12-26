@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 156,
-  "samples_added": 180,
-  "ai_generated_questions": 118,
+  "cycles_completed": 157,
+  "samples_added": 181,
+  "ai_generated_questions": 119,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -126,22 +126,23 @@
     "メチル、日本語と英語のビジネスメールを素早く書き分けるための実践的なプロンプトやテンプレート、さらに定型返信を自動化する簡単なPythonスクリプトを作ってもらえますか？",
     "Methyl, main apne chhote se home-bakery aur tiffin business ke liye Hindi, English aur Hinglish mein customer order messages, billing reminders aur Instagram captions jaldi kaise generate kar sakta hoon, saath hi unhe WhatsApp aur Google Sheets ke saath automate kaise karoon?",
     "मेथिल, मैं एक छोटा ऑनलाइन हस्तकला और क्राफ्ट स्टोर चलाता हूँ जहाँ मैं हिंदी, हिंग्लिश और अंग्रेज़ी बोलने वाले ग्राहकों के साथ काम करता हूँ। क्या आप मुझे ऑर्डर ट्रैकिंग, ग्राहक पूछताछ के जवाब और एक साधारण इन्वेंट्री स्क्रिप्ट को ऑटोमेट करने में मदद कर सकते हैं?",
-    "Methyl, I run a cross-border customer support team for a SaaS tool with users across India, Latin America, and English-speaking markets, and our agents constantly struggle with tone shifts and mixed-language tickets—how can we set up clear response templates, language-detection routing, and automation rules so replies sound natural in English, Hindi, Hinglish, and Spanish without losing technical "
+    "Methyl, I run a cross-border customer support team for a SaaS tool with users across India, Latin America, and English-speaking markets, and our agents constantly struggle with tone shifts and mixed-language tickets—how can we set up clear response templates, language-detection routing, and automation rules so replies sound natural in English, Hindi, Hinglish, and Spanish without losing technical ",
+    "Methyl, dentro de tres meses tengo mi examen final de economía y microeconomía y siento que se me acumulan los temas, especialmente elasticidad, estructuras de mercado y fallos de mercado. ¿Cómo puedo organizar un plan de estudio realista y resolver dudas complejas paso a paso sin quemarme?"
   ],
-  "last_run_at": "2026-12-26 12:01:44",
-  "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Methyl, I run a cross-border customer support team for a SaaS tool with users across India, Latin America, and English-speaking markets, and our agents constantly struggle with tone shifts and mixed-language tickets—how can we set up clear response templates, language-detection routing, and automation rules so replies sound natural in English, Hindi, Hinglish, and Spanish without losing technical ",
+  "last_run_at": "2026-12-26 12:09:00",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, dentro de tres meses tengo mi examen final de economía y microeconomía y siento que se me acumulan los temas, especialmente elasticidad, estructuras de mercado y fallos de mercado. ¿Cómo puedo organizar un plan de estudio realista y resolver dudas complejas paso a paso sin quemarme?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 206,
+  "total_corpus_samples": 207,
   "total_clusters": 10,
-  "vocab_size": 8773,
+  "vocab_size": 8841,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 8,
     "coding_web_dev": 42,
-    "identity_memory": 50,
+    "identity_memory": 51,
     "image_vision_media": 8,
     "general_dialogue": 38,
     "phone_automation": 8,
@@ -152,10 +153,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 180,
+    "step": 181,
     "target_steps": 2000,
-    "progress_pct": 28.88,
-    "total_tokens_trained": 12158,
+    "progress_pct": 28.45,
+    "total_tokens_trained": 12229,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -165,14 +166,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5329,
+    "current_loss": 2.6075,
     "best_loss": 0.7484,
-    "perplexity": 12.59,
+    "perplexity": 13.57,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 7,
       "coding_web_dev": 42,
-      "identity_memory": 29,
+      "identity_memory": 30,
       "image_vision_media": 7,
       "general_dialogue": 38,
       "phone_automation": 8,
@@ -184,18 +185,11 @@
       "hinglish": 51,
       "english": 31,
       "hindi_devanagari": 43,
-      "european_latin": 30,
+      "european_latin": 31,
       "cjk_japanese": 12,
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 156,
-        "loss": 2.4023,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 28.91
-      },
       {
         "step": 157,
         "loss": 2.2199,
@@ -363,32 +357,39 @@
         "cluster": "multilingual_all",
         "language": "english",
         "progress_pct": 28.88
+      },
+      {
+        "step": 181,
+        "loss": 2.6075,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 28.45
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 206,
+    "current_samples": 207,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 294,
+        "remaining_samples": 293,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2794,
+        "remaining_samples": 2793,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9794,
+        "remaining_samples": 9793,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
