@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 114,
-  "samples_added": 147,
-  "ai_generated_questions": 85,
+  "cycles_completed": 115,
+  "samples_added": 148,
+  "ai_generated_questions": 86,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -93,21 +93,22 @@
     "मेथिल, मुझे एक ऐसा पाइथन (Python) स्क्रिप्ट चाहिए जो हिंदी (देवनागरी), हिंग्लिश और अंग्रेज़ी में लिखी गई ग्राहक समीक्षाओं (customer reviews) की भाषा पहचान सके और उनका सकारात्मक, नकारात्मक या तटस्थ भाव (sentiment) निकालकर एक CSV फ़ाइल में सेव करे। क्या तुम पूरा कोड और समझने लायक व्याख्या दे सकते हो?",
     "Methyl, necesito organizar mis notas de estudio de programación y vocabulario en español, inglés y hinglish para repasar rápido antes de entrevistas técnicas. ¿Cómo puedo estructurar un sistema de tarjetas de repaso o una pequeña herramienta en Python que guarde todo en un archivo JSON y me permita buscar o practicar por idioma o tema?",
     "Methyl, j'ai des notes de révision en français, en hinglish et en anglais pour mon projet d'automatisation web, et je veux un petit script Python qui regroupe tout proprement par thème sans perdre les termes techniques. Peux-tu m'aider à structurer ça ?",
-    "মেথিল, আমি একটি ছোট ট্রাভেল ও কমিউনিকেশন নোটবুক অ্যাপ তৈরি করতে চাই যেখানে আমি বাংলা, হিংলিশ (রোমান হরফে লেখা হিন্দি) এবং ইংরেজিতে দরকারি বাক্যাংশ ও দৈনন্দিন কাজের নোট সাজিয়ে রাখতে পারব। একটি পরিষ্কার Python স্ক্রিপ্ট দিতে পারবে যাতে JSON ফাইলে নোট সেভ হয়, ভাষা অনুযায়ী ফিল্টার করা যায় এবং নতুন নোট যোগ বা খোঁজা যায়?"
+    "মেথিল, আমি একটি ছোট ট্রাভেল ও কমিউনিকেশন নোটবুক অ্যাপ তৈরি করতে চাই যেখানে আমি বাংলা, হিংলিশ (রোমান হরফে লেখা হিন্দি) এবং ইংরেজিতে দরকারি বাক্যাংশ ও দৈনন্দিন কাজের নোট সাজিয়ে রাখতে পারব। একটি পরিষ্কার Python স্ক্রিপ্ট দিতে পারবে যাতে JSON ফাইলে নোট সেভ হয়, ভাষা অনুযায়ী ফিল্টার করা যায় এবং নতুন নোট যোগ বা খোঁজা যায়?",
+    "मेथिल, मला माझ्या दैनंदिन कामासाठी एक साधा टू-डू (To-Do) आणि रिमाइंडर मॅनेजर बनवायचा आहे ज्यामध्ये मी मराठी, हिंग्लिश आणि इंग्रजी तिन्ही भाषांमध्ये टास्क लिहू शकेन. शिवाय, टास्क पूर्ण झाल्यावर किंवा वेळेवर अलर्ट देण्यासाठी मी माझ्या फोनवरील कॅलेंडर आणि नोटिफिकेशन ऑटोमेशनशी कसा जोडता येईल याचाही मार्ग सांग. सोप्या पायऱ्या आणि कोडसह मदत करशील का?"
   ],
-  "last_run_at": "2026-12-26 07:31:20",
+  "last_run_at": "2026-12-26 07:38:47",
   "last_cluster": "multilingual_all",
-  "last_language": "Bengali",
-  "last_prompt": "মেথিল, আমি একটি ছোট ট্রাভেল ও কমিউনিকেশন নোটবুক অ্যাপ তৈরি করতে চাই যেখানে আমি বাংলা, হিংলিশ (রোমান হরফে লেখা হিন্দি) এবং ইংরেজিতে দরকারি বাক্যাংশ ও দৈনন্দিন কাজের নোট সাজিয়ে রাখতে পারব। একটি পরিষ্কার Python স্ক্রিপ্ট দিতে পারবে যাতে JSON ফাইলে নোট সেভ হয়, ভাষা অনুযায়ী ফিল্টার করা যায় এবং নতুন নোট যোগ বা খোঁজা যায়?",
+  "last_language": "Marathi",
+  "last_prompt": "मेथिल, मला माझ्या दैनंदिन कामासाठी एक साधा टू-डू (To-Do) आणि रिमाइंडर मॅनेजर बनवायचा आहे ज्यामध्ये मी मराठी, हिंग्लिश आणि इंग्रजी तिन्ही भाषांमध्ये टास्क लिहू शकेन. शिवाय, टास्क पूर्ण झाल्यावर किंवा वेळेवर अलर्ट देण्यासाठी मी माझ्या फोनवरील कॅलेंडर आणि नोटिफिकेशन ऑटोमेशनशी कसा जोडता येईल याचाही मार्ग सांग. सोप्या पायऱ्या आणि कोडसह मदत करशील का?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 167,
+  "total_corpus_samples": 168,
   "total_clusters": 10,
-  "vocab_size": 7094,
+  "vocab_size": 7150,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
-    "coding_web_dev": 35,
+    "coding_web_dev": 36,
     "identity_memory": 36,
     "image_vision_media": 6,
     "general_dialogue": 31,
@@ -119,10 +120,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 147,
+    "step": 148,
     "target_steps": 2000,
-    "progress_pct": 28.66,
-    "total_tokens_trained": 9815,
+    "progress_pct": 28.84,
+    "total_tokens_trained": 9886,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -132,13 +133,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.394,
+    "current_loss": 2.3717,
     "best_loss": 0.7484,
-    "perplexity": 10.96,
+    "perplexity": 10.72,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
-      "coding_web_dev": 35,
+      "coding_web_dev": 36,
       "identity_memory": 20,
       "image_vision_media": 5,
       "general_dialogue": 31,
@@ -150,19 +151,12 @@
     "languages_trained": {
       "hinglish": 47,
       "english": 28,
-      "hindi_devanagari": 33,
+      "hindi_devanagari": 34,
       "european_latin": 23,
       "cjk_japanese": 8,
       "indic_regional": 8
     },
     "loss_history": [
-      {
-        "step": 123,
-        "loss": 2.4112,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 27.78
-      },
       {
         "step": 124,
         "loss": 2.4664,
@@ -330,32 +324,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.66
+      },
+      {
+        "step": 148,
+        "loss": 2.3717,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.84
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 167,
+    "current_samples": 168,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 333,
-        "estimated_days_left": 1.9,
+        "remaining_samples": 332,
+        "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2833,
+        "remaining_samples": 2832,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9833,
+        "remaining_samples": 9832,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
