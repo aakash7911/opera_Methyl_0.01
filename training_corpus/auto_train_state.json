@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 68,
-  "samples_added": 111,
-  "ai_generated_questions": 48,
+  "cycles_completed": 69,
+  "samples_added": 112,
+  "ai_generated_questions": 49,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -57,24 +57,25 @@
     "मेथिल, मुझे एक नया ई-कॉमर्स स्टोर शुरू करना है और मैं भारत के लिए सबसे उपयुक्त पेमेंट गेटवे की तुलना करना चाहता हूँ। कृपया सेटअप शुल्क, ट्रांजैक्शन फीस, सपोर्ट किए जाने वाले पेमेंट मोड्स और सेटलमेंट समय के आधार पर 3–4 प्रमुख विकल्पों पर वेब रिसर्च करके एक स्पष्ट तुलना दो।",
     "Methyl, I'm building a lightweight web dashboard for a local bike repair shop that needs to pull live weather forecasts and local transit alerts alongside basic customer appointment data. Can you research and compare practical APIs and data sources I should look into, and explain how to structure the polling and caching so I don't hit rate limits?",
     "Methyl, estoy preparando fotos de producto para una tienda en línea de joyería artesanal y quiero que las imágenes se vean nítidas, con buena iluminación y listas tanto para el catálogo web como para redes sociales. ¿Qué pasos y ajustes me recomiendas para lograr un acabado profesional sin gastar en un estudio caro?",
-    "Methyl, je prépare une série de photos culinaires avec mon smartphone pour un compte Instagram de recettes maison, mais mes plats paraissent souvent plats ou mal éclairés. Quels réglages caméra, éclairage naturel et retouches simples peux-tu me conseiller ?"
+    "Methyl, je prépare une série de photos culinaires avec mon smartphone pour un compte Instagram de recettes maison, mais mes plats paraissent souvent plats ou mal éclairés. Quels réglages caméra, éclairage naturel et retouches simples peux-tu me conseiller ?",
+    "মেথিল, আমি আমার স্মার্টফোন দিয়ে রাতের বেলা আউটডোর ফটোগ্রাফি করার সময় ছবিতে প্রচুর গ্রেইনি নয়েজ আসছে। ক্যামেরার সেটিংস, আলো আর এডিটিংয়ে কী কী পরিবর্তন আনলে ছবি আরও পরিষ্কার ও শার্প হবে?"
   ],
-  "last_run_at": "2026-12-26 02:26:21",
+  "last_run_at": "2026-12-26 02:33:27",
   "last_cluster": "image_vision_media",
-  "last_language": "French",
-  "last_prompt": "Methyl, je prépare une série de photos culinaires avec mon smartphone pour un compte Instagram de recettes maison, mais mes plats paraissent souvent plats ou mal éclairés. Quels réglages caméra, éclairage naturel et retouches simples peux-tu me conseiller ?",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি আমার স্মার্টফোন দিয়ে রাতের বেলা আউটডোর ফটোগ্রাফি করার সময় ছবিতে প্রচুর গ্রেইনি নয়েজ আসছে। ক্যামেরার সেটিংস, আলো আর এডিটিংয়ে কী কী পরিবর্তন আনলে ছবি আরও পরিষ্কার ও শার্প হবে?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 124,
+  "total_corpus_samples": 125,
   "total_clusters": 10,
-  "vocab_size": 4824,
+  "vocab_size": 4917,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 24,
     "image_vision_media": 4,
-    "general_dialogue": 19,
+    "general_dialogue": 20,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -83,10 +84,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 111,
+    "step": 112,
     "target_steps": 2000,
-    "progress_pct": 27.95,
-    "total_tokens_trained": 7259,
+    "progress_pct": 28.11,
+    "total_tokens_trained": 7330,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -96,16 +97,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3206,
+    "current_loss": 2.2991,
     "best_loss": 0.7484,
-    "perplexity": 10.18,
+    "perplexity": 9.97,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 14,
       "image_vision_media": 4,
-      "general_dialogue": 19,
+      "general_dialogue": 20,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -114,19 +115,12 @@
     "languages_trained": {
       "hinglish": 45,
       "english": 24,
-      "hindi_devanagari": 21,
+      "hindi_devanagari": 22,
       "european_latin": 12,
       "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 87,
-        "loss": 2.11,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 28.47
-      },
       {
         "step": 88,
         "loss": 1.7042,
@@ -294,32 +288,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 27.95
+      },
+      {
+        "step": 112,
+        "loss": 2.2991,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.11
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 124,
+    "current_samples": 125,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 376,
+        "remaining_samples": 375,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2876,
+        "remaining_samples": 2875,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9876,
+        "remaining_samples": 9875,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
