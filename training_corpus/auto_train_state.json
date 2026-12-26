@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 126,
-  "samples_added": 157,
-  "ai_generated_questions": 95,
+  "cycles_completed": 127,
+  "samples_added": 158,
+  "ai_generated_questions": 96,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -103,17 +103,18 @@
     "Methyl, tengo un examen de estadística descriptiva y probabilidad en diez días y me cuesta distinguir cuándo aplicar permutaciones frente a combinaciones en problemas con reposición o sin reposición. ¿Me ayudas a aclararlo con ejemplos claros y un plan rápido de repaso?",
     "Salut Methyl, j'ai un examen de droit administratif et de finances publiques dans trois semaines et je me perds entre les actes administratifs unilatéraux, les contrats administratifs et le principe de légalité. Comment organiser mes révisions efficacement et m'entraîner sur des cas pratiques ?",
     "மெத்தில், எனக்கு இன்னும் மூன்று வாரங்களில் DBMS (Database Management Systems) மற்றும் SQL தேர்வு வருகிறது. Normalization (1NF, 2NF, 3NF, BCNF), ACID properties, மற்றும் SQL joins, subqueries போன்ற முக்கியமான பகுதிகளை குறுகிய காலத்தில் நன்றாகப் படித்து, முந்தைய வினாத்தாள்களைப் பயிற்சி செய்ய ஒரு தெளிவான study plan-உம், சில practice கேள்விகளும் தர முடியுமா?",
-    "メチル、来月の情報処理試験に向けてTCPとUDPの違いを整理したいです。通信の信頼性や速度、どんな場面で使い分けるべきか分かりやすく教えてください。"
+    "メチル、来月の情報処理試験に向けてTCPとUDPの違いを整理したいです。通信の信頼性や速度、どんな場面で使い分けるべきか分かりやすく教えてください。",
+    "Methyl, agle mahine mere computer networks ke exam ke liye OSI model aur TCP/IP model ka difference clearly samjha do, aur yaad rakhne ki koi achhi trick bhi batao taaki exam mein confusion na ho."
   ],
-  "last_run_at": "2026-12-26 09:03:45",
+  "last_run_at": "2026-12-26 09:10:52",
   "last_cluster": "study_exam_qa",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、来月の情報処理試験に向けてTCPとUDPの違いを整理したいです。通信の信頼性や速度、どんな場面で使い分けるべきか分かりやすく教えてください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, agle mahine mere computer networks ke exam ke liye OSI model aur TCP/IP model ka difference clearly samjha do, aur yaad rakhne ki koi achhi trick bhi batao taaki exam mein confusion na ho.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 177,
+  "total_corpus_samples": 178,
   "total_clusters": 10,
-  "vocab_size": 7613,
+  "vocab_size": 7644,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 6,
@@ -122,17 +123,17 @@
     "image_vision_media": 6,
     "general_dialogue": 32,
     "phone_automation": 8,
-    "study_exam_qa": 5,
+    "study_exam_qa": 6,
     "detailed_code_gen": 6,
     "web_research_task": 5
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 157,
+    "step": 158,
     "target_steps": 2000,
-    "progress_pct": 30.07,
-    "total_tokens_trained": 10525,
+    "progress_pct": 29.18,
+    "total_tokens_trained": 10596,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -142,9 +143,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2199,
+    "current_loss": 2.3683,
     "best_loss": 0.7484,
-    "perplexity": 9.21,
+    "perplexity": 10.68,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
@@ -153,12 +154,12 @@
       "image_vision_media": 5,
       "general_dialogue": 32,
       "phone_automation": 8,
-      "study_exam_qa": 5,
+      "study_exam_qa": 6,
       "detailed_code_gen": 3,
       "web_research_task": 5
     },
     "languages_trained": {
-      "hinglish": 48,
+      "hinglish": 49,
       "english": 29,
       "hindi_devanagari": 35,
       "european_latin": 25,
@@ -166,13 +167,6 @@
       "indic_regional": 10
     },
     "loss_history": [
-      {
-        "step": 133,
-        "loss": 2.3735,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 28.34
-      },
       {
         "step": 134,
         "loss": 2.326,
@@ -340,32 +334,39 @@
         "cluster": "general_dialogue",
         "language": "cjk_japanese",
         "progress_pct": 30.07
+      },
+      {
+        "step": 158,
+        "loss": 2.3683,
+        "cluster": "study_exam_qa",
+        "language": "hinglish",
+        "progress_pct": 29.18
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 177,
+    "current_samples": 178,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 323,
+        "remaining_samples": 322,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2823,
+        "remaining_samples": 2822,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9823,
+        "remaining_samples": 9822,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
