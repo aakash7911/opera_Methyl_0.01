@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 140,
-  "samples_added": 166,
-  "ai_generated_questions": 104,
+  "cycles_completed": 141,
+  "samples_added": 167,
+  "ai_generated_questions": 105,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -112,24 +112,25 @@
     "メチル、来週の旅行で夜景や室内の暗いシーンをきれいに撮りたいんだけど、スマホやカメラの設定とライティングのコツを教えてくれる？",
     "Methyl, mujhe apne home studio product photography ke liye softbox lighting setup aur camera settings ke baare mein batao taaki jewelry aur matte skincare bottles mein harsh reflections na aayein.",
     "मेथिल, मुझे अपने हिंदी और हिंग्लिश कस्टमर सपोर्ट चैटबॉट के लिए एक ऐसा सिस्टम प्रॉम्प्ट और डेटा-कलेक्शन प्लान बनाने में मदद करो जो यूज़र्स के इरादे को सही समझे और ज़रूरत पड़ने पर आसान भाषा में जवाब दे सके।",
-    "Hola Methyl, estoy organizando un viaje de senderismo de tres días por los Pirineos en primavera y necesito ayuda para planificar la ruta, el equipo y un respaldo por si cambia el clima."
+    "Hola Methyl, estoy organizando un viaje de senderismo de tres días por los Pirineos en primavera y necesito ayuda para planificar la ruta, el equipo y un respaldo por si cambia el clima.",
+    "মেথিল, আমি একটি ছোট বাংলা, ইংরেজি ও বাংলিশ কাস্টমার সাপোর্ট চ্যাটবট বানাচ্ছি—কীভাবে ভাষা ডিটেকশন, উত্তর টেমপ্লেট এবং ফলব্যাক হ্যান্ডলিং সাজালে বটটি সহজেই ব্যবহারকারীর মেজাজ ও ভাষা বুঝতে পারবে?"
   ],
-  "last_run_at": "2026-12-26 10:27:21",
+  "last_run_at": "2026-12-26 10:30:55",
   "last_cluster": "multilingual_all",
-  "last_language": "French",
-  "last_prompt": "Bonjour! Peux-tu expliquer la différence entre HTTP et HTTPS en français simple?",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "Bengali",
+  "last_prompt": "মেথিল, আমি একটি ছোট বাংলা, ইংরেজি ও বাংলিশ কাস্টমার সাপোর্ট চ্যাটবট বানাচ্ছি—কীভাবে ভাষা ডিটেকশন, উত্তর টেমপ্লেট এবং ফলব্যাক হ্যান্ডলিং সাজালে বটটি সহজেই ব্যবহারকারীর মেজাজ ও ভাষা বুঝতে পারবে?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 188,
+  "total_corpus_samples": 190,
   "total_clusters": 10,
-  "vocab_size": 8023,
+  "vocab_size": 8101,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 6,
     "coding_web_dev": 40,
-    "identity_memory": 44,
+    "identity_memory": 45,
     "image_vision_media": 7,
-    "general_dialogue": 34,
+    "general_dialogue": 35,
     "phone_automation": 8,
     "study_exam_qa": 6,
     "detailed_code_gen": 7,
@@ -138,10 +139,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 166,
+    "step": 167,
     "target_steps": 2000,
-    "progress_pct": 28.56,
-    "total_tokens_trained": 11164,
+    "progress_pct": 28.95,
+    "total_tokens_trained": 11235,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -151,16 +152,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5106,
+    "current_loss": 2.4524,
     "best_loss": 0.7484,
-    "perplexity": 12.31,
+    "perplexity": 11.62,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
       "coding_web_dev": 40,
       "identity_memory": 26,
       "image_vision_media": 6,
-      "general_dialogue": 34,
+      "general_dialogue": 35,
       "phone_automation": 8,
       "study_exam_qa": 6,
       "detailed_code_gen": 4,
@@ -169,19 +170,12 @@
     "languages_trained": {
       "hinglish": 50,
       "english": 29,
-      "hindi_devanagari": 37,
+      "hindi_devanagari": 38,
       "european_latin": 28,
       "cjk_japanese": 11,
       "indic_regional": 11
     },
     "loss_history": [
-      {
-        "step": 142,
-        "loss": 2.4001,
-        "cluster": "coding_web_dev",
-        "language": "cjk_japanese",
-        "progress_pct": 28.46
-      },
       {
         "step": 143,
         "loss": 2.4047,
@@ -349,32 +343,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.56
+      },
+      {
+        "step": 167,
+        "loss": 2.4524,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.95
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 188,
+    "current_samples": 190,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 312,
+        "remaining_samples": 310,
         "estimated_days_left": 1.7,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2812,
+        "remaining_samples": 2810,
         "estimated_days_left": 15.6,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9812,
+        "remaining_samples": 9810,
         "estimated_days_left": 54.5,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
