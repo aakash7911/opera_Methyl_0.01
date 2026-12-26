@@ -1,0 +1,27 @@
+{
+  "chat_id": "9a1c9416c0",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2026-12-26 03:31:59",
+  "updated_at": "2026-12-26 03:34:26",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: kisi website se latest information nikalni ho to tum kaise laoge",
+      "timestamp": "2026-12-26 03:34:26",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Kisi website se latest information nikalne ke liye main step-by-step web research aur data extraction ka tarika apnaata hoon:\n\n- Sahi URL aur source pehchanna: Sabse pehle main dekhta hoon ki kaunsi official ya trusted website par woh update aayega (jaise news portals, documentation, ya official blogs).\n\n- Live search aur fresh pages check karna: Latest dates, announcements, ya changelogs ke hisaab se naye pages aur articles dhoondhta hoon taaki purana data na aaye.\n\n- Relevant hissa nikalna: Poore page ka kachra (ads, menus, footers) hata kar sirf kaam ki headings, dates, specs, ya updates nikalta hoon.\n\n- Cross-check karna: Agar zaroorat ho to ek se zyada bharosemand source se compare karta hoon taaki info accurate aur up-to-date rahe.\n\n- Clean summary dena: Nikali hui info ko aasaan bhasha mein organize karke seedha aapke saamne rakhta hoon.\n\nAgar aap chahein to main Python se kisi public webpage ka text fetch aur parse karne ka ek chhota script bhi de sakta hoon.\n\nFILE: fetch_latest.py\n\n```python\nimport urllib.request\nfrom bs4 import BeautifulSoup\n\ndef get_latest_headlines(url: str, limit: int = 5) -> list[str]:\n    req = urllib.request.Request(\n        url,\n        headers={\"User-Agent\": \"Mozilla/5.0\"}\n    )\n    with urllib.request.urlopen(req, timeout=10) as response:\n        html = response.read().decode(\"utf-8\", errors=\"ignore\")\n\n    soup = BeautifulSoup(html, \"html.parser\")\n    items = []\n    for tag in soup.find_all([\"h1\", \"h2\", \"h3\"]):\n        text = tag.get_text(\" \", strip=True)\n        if text and text not in items:\n            items.append(text)\n        if len(items) >= limit:\n            break\n    return items\n\nif __name__ == \"__main__\":\n    sample_url = \"https://example.com\"\n    for headline in get_latest_headlines(sample_url):\n        print(\"-\", headline)\n```",
+      "timestamp": "2026-12-26 03:34:26",
+      "files": [
+        "fetch_latest.py"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "fetch_latest.py": "fetch_latest.py: def get_latest_headlines(url, limit)"
+  },
+  "attachments": []
+}
