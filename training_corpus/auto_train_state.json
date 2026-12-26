@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 84,
-  "samples_added": 122,
-  "ai_generated_questions": 58,
+  "cycles_completed": 85,
+  "samples_added": 123,
+  "ai_generated_questions": 59,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -68,22 +68,23 @@
     "Methyl, comment puis-je réussir des photos de rue dynamiques avec mon smartphone sous un éclairage de néons et d'enseignes lumineuses la nuit ?",
     "मेथिल, मला माझ्या स्मार्टफोनवरून घरातील कमी प्रकाशात (low light) कुटुंबाचे आणि पाळीव प्राण्यांचे स्पष्ट आणि नैसर्गिक फोटो काढायचे आहेत. कॅमेरा सेटिंग्ज आणि कोनांचे कोणते सोपे उपाय तू सुचवशील?",
     "Hola amigo, explícame brevemente cómo funcionan las redes neuronales en español.",
-    "Methyl, how should I structure a bilingual English-Hindi study schedule for competitive exams without mixing up technical terms?"
+    "Methyl, how should I structure a bilingual English-Hindi study schedule for competitive exams without mixing up technical terms?",
+    "Methyl, tengo examen de biología celular la próxima semana y siempre confundo la mitosis con la meiosis. ¿Me ayudas a entender la diferencia de forma clara y cómo estudiarlas sin olvidarlas?"
   ],
-  "last_run_at": "2026-12-26 03:46:57",
-  "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Methyl, how should I structure a bilingual English-Hindi study schedule for competitive exams without mixing up technical terms?",
+  "last_run_at": "2026-12-26 03:52:23",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, tengo examen de biología celular la próxima semana y siempre confundo la mitosis con la meiosis. ¿Me ayudas a entender la diferencia de forma clara y cómo estudiarlas sin olvidarlas?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 142,
+  "total_corpus_samples": 143,
   "total_clusters": 10,
-  "vocab_size": 5630,
+  "vocab_size": 5699,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 5,
     "coding_web_dev": 22,
-    "identity_memory": 33,
+    "identity_memory": 34,
     "image_vision_media": 5,
     "general_dialogue": 26,
     "phone_automation": 8,
@@ -94,10 +95,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 122,
+    "step": 123,
     "target_steps": 2000,
-    "progress_pct": 27.92,
-    "total_tokens_trained": 8040,
+    "progress_pct": 27.78,
+    "total_tokens_trained": 8111,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -107,14 +108,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3834,
+    "current_loss": 2.4112,
     "best_loss": 0.7484,
-    "perplexity": 10.84,
+    "perplexity": 11.15,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 5,
       "coding_web_dev": 22,
-      "identity_memory": 17,
+      "identity_memory": 18,
       "image_vision_media": 4,
       "general_dialogue": 26,
       "phone_automation": 8,
@@ -126,18 +127,11 @@
       "hinglish": 45,
       "english": 26,
       "hindi_devanagari": 25,
-      "european_latin": 15,
+      "european_latin": 16,
       "cjk_japanese": 6,
       "indic_regional": 5
     },
     "loss_history": [
-      {
-        "step": 98,
-        "loss": 1.9095,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 30.07
-      },
       {
         "step": 99,
         "loss": 1.9964,
@@ -305,32 +299,39 @@
         "cluster": "multilingual_all",
         "language": "english",
         "progress_pct": 27.92
+      },
+      {
+        "step": 123,
+        "loss": 2.4112,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 27.78
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 142,
+    "current_samples": 143,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 358,
+        "remaining_samples": 357,
         "estimated_days_left": 2.0,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2858,
+        "remaining_samples": 2857,
         "estimated_days_left": 15.9,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9858,
+        "remaining_samples": 9857,
         "estimated_days_left": 54.8,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
