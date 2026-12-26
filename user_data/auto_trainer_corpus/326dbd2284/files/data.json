@@ -1,0 +1,12 @@
+{
+  "name": "methyl-todo-app",
+  "version": "1.0.0",
+  "description": "Runnable multi-file Todo application built with Express and vanilla frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
