@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-26 10:21:47",
-  "total_samples": 186,
+  "updated_at": "2026-12-26 10:23:21",
+  "total_samples": 187,
   "total_clusters": 10,
-  "vocab_size": 7956,
+  "vocab_size": 860,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -87,18 +87,18 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 42,
+      "samples": 43,
       "languages": {
         "hinglish": 8,
-        "hindi_devanagari": 16,
+        "hindi_devanagari": 17,
         "cjk_japanese": 1,
         "bengali": 1,
         "english": 3,
         "european_latin": 13
       },
       "top_tokens": [
-        "code",
         "methyl",
+        "code",
         "question",
         "ai",
         "akash",
@@ -111,7 +111,7 @@
         "user"
       ],
       "avg_quality": 0.994,
-      "updated_at": "2026-12-26 10:18:48"
+      "updated_at": "2026-12-26 10:23:21"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -450,6 +450,7 @@
     "159428111613a25505f8c622",
     "1e4115f7b7f530e15a584a9e",
     "394ff5a93457378be63981c4",
-    "8a821af536e6b34fa2356293"
+    "8a821af536e6b34fa2356293",
+    "a782c78cf66d187bac582925"
   ]
 }
