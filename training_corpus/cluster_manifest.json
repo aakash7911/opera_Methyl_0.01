@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-26 00:58:42",
-  "total_samples": 113,
+  "updated_at": "2026-12-26 01:05:40",
+  "total_samples": 114,
   "total_clusters": 10,
-  "vocab_size": 3906,
+  "vocab_size": 3959,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -188,27 +188,27 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 3,
+      "samples": 4,
       "languages": {
-        "english": 2,
+        "english": 3,
         "hinglish": 1
       },
       "top_tokens": [
         "can",
         "i",
+        "how",
+        "organize",
+        "study",
+        "6",
         "aa",
         "before",
         "bilingual",
+        "burning",
         "coding",
-        "college",
-        "ek",
-        "english",
-        "exams",
-        "gyi",
-        "h"
+        "college"
       ],
-      "avg_quality": 0.961,
-      "updated_at": "2026-12-25 20:58:18"
+      "avg_quality": 0.962,
+      "updated_at": "2026-12-26 01:05:40"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -374,6 +374,7 @@
     "f3246cb61f11e2931344fec9",
     "bb1127ad7794d0faa143485d",
     "ecd628bdf1b60b0bbcc1351c",
-    "32f54cab7a7ba340a9d1a0ea"
+    "32f54cab7a7ba340a9d1a0ea",
+    "0961dff35d05dd3d21dc1a73"
   ]
 }
