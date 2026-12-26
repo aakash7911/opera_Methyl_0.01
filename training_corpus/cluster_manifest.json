@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-26 10:32:37",
-  "total_samples": 191,
+  "updated_at": "2026-12-26 10:35:38",
+  "total_samples": 192,
   "total_clusters": 10,
-  "vocab_size": 950,
+  "vocab_size": 8191,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -190,27 +190,28 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 6,
+      "samples": 7,
       "languages": {
         "english": 3,
-        "hinglish": 3
+        "hinglish": 3,
+        "indic_regional": 1
       },
       "top_tokens": [
         "aur",
         "exam",
         "can",
         "i",
+        "study",
         "aa",
         "agle",
+        "competitive",
         "computer",
+        "exams",
         "ho",
-        "how",
-        "mahine",
-        "methyl",
-        "organize"
+        "how"
       ],
-      "avg_quality": 0.962,
-      "updated_at": "2026-12-26 09:10:52"
+      "avg_quality": 0.965,
+      "updated_at": "2026-12-26 10:35:38"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -455,6 +456,7 @@
     "15caca9c169cc5ff47006b66",
     "61e42a279fa944ca9c6deb49",
     "2adb631e25278610bd5f2895",
-    "dad731adbc3025896ee52c7f"
+    "dad731adbc3025896ee52c7f",
+    "8fc0b81c1e87949359168542"
   ]
 }
