@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 118,
-  "samples_added": 151,
-  "ai_generated_questions": 89,
+  "cycles_completed": 119,
+  "samples_added": 152,
+  "ai_generated_questions": 90,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -97,22 +97,23 @@
     "मेथिल, मला माझ्या दैनंदिन कामासाठी एक साधा टू-डू (To-Do) आणि रिमाइंडर मॅनेजर बनवायचा आहे ज्यामध्ये मी मराठी, हिंग्लिश आणि इंग्रजी तिन्ही भाषांमध्ये टास्क लिहू शकेन. शिवाय, टास्क पूर्ण झाल्यावर किंवा वेळेवर अलर्ट देण्यासाठी मी माझ्या फोनवरील कॅलेंडर आणि नोटिफिकेशन ऑटोमेशनशी कसा जोडता येईल याचाही मार्ग सांग. सोप्या पायऱ्या आणि कोडसह मदत करशील का?",
     "மெத்தில், நான் தமிழ், ஹிங்கிலிஷ் (Hinglish) மற்றும் ஆங்கிலத்தில் கலந்து எழுதும் தனிப்பட்ட குறிப்புகளை (personal notes) தேடி வகைப்படுத்த ஒரு எளிய பைதான் (Python) கருவியை உருவாக்க வேண்டும். எனது குறிப்புகளில் உள்ள மொழியை தானாகக் கண்டறிந்து (detect), முக்கிய வார்த்தைகள் மூலம் தேடவும், ஒரு குறிப்பை மறக்காமல் நினைவூட்டவும் (reminder) உதவும் ஒரு முழுமையான பைதான் தீர்வைத் தர முடியுமா? நான் உங்கள் நீண்டகா",
     "メチル、日本語、ヒングリッシュ（Hinglish）、英語のメモが混ざった学習ノートを整理して検索しやすくするPythonスクリプトを作ってもらえますか？",
-    "Methyl, mere paas Hindi, Hinglish aur English mein project meeting notes aur task reminders mix ho gaye hain—kya tu ek simple script ya workflow bana sakta hai jo inhe language aur priority ke hisaab se clean karke organize kare?"
+    "Methyl, mere paas Hindi, Hinglish aur English mein project meeting notes aur task reminders mix ho gaye hain—kya tu ek simple script ya workflow bana sakta hai jo inhe language aur priority ke hisaab se clean karke organize kare?",
+    "मेथिल, मेरी आगामी प्रतियोगी परीक्षा के लिए भारतीय संविधान के मौलिक अधिकारों और नीति निदेशक तत्वों के बीच मुख्य अंतर स्पष्ट करो, साथ ही याद रखने के लिए एक आसान तरीका भी बताओ।"
   ],
-  "last_run_at": "2026-12-26 08:02:05",
-  "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mere paas Hindi, Hinglish aur English mein project meeting notes aur task reminders mix ho gaye hain—kya tu ek simple script ya workflow bana sakta hai jo inhe language aur priority ke hisaab se clean karke organize kare?",
+  "last_run_at": "2026-12-26 08:10:54",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मेरी आगामी प्रतियोगी परीक्षा के लिए भारतीय संविधान के मौलिक अधिकारों और नीति निदेशक तत्वों के बीच मुख्य अंतर स्पष्ट करो, साथ ही याद रखने के लिए एक आसान तरीका भी बताओ।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 171,
+  "total_corpus_samples": 172,
   "total_clusters": 10,
-  "vocab_size": 7267,
+  "vocab_size": 7332,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 6,
     "coding_web_dev": 38,
-    "identity_memory": 36,
+    "identity_memory": 37,
     "image_vision_media": 6,
     "general_dialogue": 31,
     "phone_automation": 8,
@@ -123,10 +124,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 151,
+    "step": 152,
     "target_steps": 2000,
-    "progress_pct": 29.49,
-    "total_tokens_trained": 10099,
+    "progress_pct": 29.32,
+    "total_tokens_trained": 10170,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -136,14 +137,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.2817,
+    "current_loss": 2.3151,
     "best_loss": 0.7484,
-    "perplexity": 9.79,
+    "perplexity": 10.13,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
       "coding_web_dev": 38,
-      "identity_memory": 20,
+      "identity_memory": 21,
       "image_vision_media": 5,
       "general_dialogue": 31,
       "phone_automation": 8,
@@ -154,19 +155,12 @@
     "languages_trained": {
       "hinglish": 48,
       "english": 28,
-      "hindi_devanagari": 34,
+      "hindi_devanagari": 35,
       "european_latin": 23,
       "cjk_japanese": 9,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 127,
-        "loss": 2.3886,
-        "cluster": "general_dialogue",
-        "language": "indic_regional",
-        "progress_pct": 28.05
-      },
       {
         "step": 128,
         "loss": 2.2519,
@@ -334,32 +328,39 @@
         "cluster": "multilingual_all",
         "language": "hinglish",
         "progress_pct": 29.49
+      },
+      {
+        "step": 152,
+        "loss": 2.3151,
+        "cluster": "identity_memory",
+        "language": "hindi_devanagari",
+        "progress_pct": 29.32
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 171,
+    "current_samples": 172,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 329,
+        "remaining_samples": 328,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2829,
+        "remaining_samples": 2828,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9829,
+        "remaining_samples": 9828,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
