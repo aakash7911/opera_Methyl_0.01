@@ -1,0 +1,27 @@
+{
+  "chat_id": "1e921dc02b",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=stud",
+  "created_at": "2026-12-26 10:40:09",
+  "updated_at": "2026-12-26 10:41:40",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=study_exam_qa). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: 1st sem web development exam ke important questions batao",
+      "timestamp": "2026-12-26 10:41:40",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "First semester web development exam ke liye sabse important topics HTML5, CSS3, aur basic JavaScript hote hain. Exam mein aksar definitions, tags, properties, aur chhote practical snippets pooche jaate hain.\n\nHTML5 Important Questions\n\n- Semantic elements kya hote hain (jaise header, nav, main, article, section, footer) aur non-semantic tags (div, span) se kaise alag hain?\n\n- Forms aur input types mein difference batao, jaise text, email, password, radio, checkbox, aur required ya placeholder attributes ka use.\n\n- Lists, tables, aur hyperlinks mein tags ka structure samjhao (ul, ol, li, table, tr, th, td, a href, target=\"_blank\").\n\n- HTML5 media aur meta tags jaise audio, video, img alt attribute, aur viewport meta tag ka kya kaam hai?\n\nCSS3 Important Questions\n\n- CSS Box Model kya hai? Content, padding, border, aur margin ke beech ka difference samjhao.\n\n- Selectors aur specificity ka order batao: inline styles, ID selector (#), class selector (.), aur element/tag selector.\n\n- Positioning schemes (static, relative, absolute, fixed, sticky) aur display properties (block, inline, inline-block, flex, grid) mein kya farq hai?\n\n- Responsive design ke liye media queries aur relative units (%, em, rem, vw, vh) ka use kaise karte hain?\n\nJavaScript Basics Important Questions\n\n- Variables declare karne ke tarike var, let, aur const mein scope aur reassign karne ke rules mein kya fark hai?\n\n- Data types (primitive vs non-primitive), operators, aur conditional statements (if-else, switch) ya loops (for, while) ka basic use.\n\n- Functions kaise likhte hain (function declaration vs arrow function) aur DOM manipulation ke common methods (getElementById, querySelector, addEventListener).\n\n- Events aur basic form validation kaise kaam karta hai?\n\nShort Exam Tips\n\n- Har theory answer ke saath ek chhota sa HTML/CSS/JS example likhne ki aadat daalo, isse marks acche aate hain.\n\n- Differences wale questions (jaise id vs class, margin vs padding, var vs let vs const) ko table ya clear points mein likho.\n\nYahan ek chhota sa runnable example hai jo form aur basic DOM interaction dikhata hai:\n\nFILE: index.html\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>1st Sem Web Demo</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      margin: 24px;\n    }\n    .box {\n      max-width: 360px;\n      padding: 16px;\n      border: 1px solid #ccc;\n      border-radius: 6px;\n    }\n    label, input, button {\n      display: block;\n      width: 100%;\n      margin-top: 8px;\n    }\n    input, button {\n      padding: 8px;\n      box-sizing: border-box;\n    }\n    #msg {\n      margin-top: 12px;\n      color: #1a5f2a;\n    }\n  </style>\n</head>\n<body>\n  <div class=\"box\">\n    <h2>Student Feedback</h2>\n    <form id=\"demoForm\">\n      <label for=\"studentName\">Name</label>\n      <input id=\"studentName\" type=\"text\" required placeholder=\"Enter your name\" />\n      <button type=\"submit\">Submit</button>\n    </form>\n    <p id=\"msg\"></p>\n  </div>\n\n  <script>\n    const form = document.getElementById(\"demoForm\");\n    const nameInput = document.getElementById(\"studentName\");\n    const msg = document.getElementById(\"msg\");\n\n    form.addEventListener(\"submit\", function (event) {\n      event.preventDefault();\n      msg.textContent = \"Hello, \" + nameInput.value.trim() + \"! Form validated.\";\n    });\n  </script>\n</body>\n</html>\n```\nAgar tum kisi specific topic (jaise CSS Flexbox, Box Model, ya JavaScript DOM) ka detailed answer ya sample paper chahte ho, toh batao main aage aur explain kar deta hoon.",
+      "timestamp": "2026-12-26 10:41:40",
+      "files": [
+        "index.html"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "index.html": "index.html: const form = document.getElementById(\"demoForm\"); | const nameInput = document.getElementById(\"studentName\"); | const msg = document.getElementById(\"msg\");"
+  },
+  "attachments": []
+}
