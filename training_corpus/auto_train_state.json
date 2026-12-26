@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 119,
-  "samples_added": 152,
-  "ai_generated_questions": 90,
+  "cycles_completed": 120,
+  "samples_added": 153,
+  "ai_generated_questions": 91,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -98,22 +98,23 @@
     "மெத்தில், நான் தமிழ், ஹிங்கிலிஷ் (Hinglish) மற்றும் ஆங்கிலத்தில் கலந்து எழுதும் தனிப்பட்ட குறிப்புகளை (personal notes) தேடி வகைப்படுத்த ஒரு எளிய பைதான் (Python) கருவியை உருவாக்க வேண்டும். எனது குறிப்புகளில் உள்ள மொழியை தானாகக் கண்டறிந்து (detect), முக்கிய வார்த்தைகள் மூலம் தேடவும், ஒரு குறிப்பை மறக்காமல் நினைவூட்டவும் (reminder) உதவும் ஒரு முழுமையான பைதான் தீர்வைத் தர முடியுமா? நான் உங்கள் நீண்டகா",
     "メチル、日本語、ヒングリッシュ（Hinglish）、英語のメモが混ざった学習ノートを整理して検索しやすくするPythonスクリプトを作ってもらえますか？",
     "Methyl, mere paas Hindi, Hinglish aur English mein project meeting notes aur task reminders mix ho gaye hain—kya tu ek simple script ya workflow bana sakta hai jo inhe language aur priority ke hisaab se clean karke organize kare?",
-    "मेथिल, मेरी आगामी प्रतियोगी परीक्षा के लिए भारतीय संविधान के मौलिक अधिकारों और नीति निदेशक तत्वों के बीच मुख्य अंतर स्पष्ट करो, साथ ही याद रखने के लिए एक आसान तरीका भी बताओ।"
+    "मेथिल, मेरी आगामी प्रतियोगी परीक्षा के लिए भारतीय संविधान के मौलिक अधिकारों और नीति निदेशक तत्वों के बीच मुख्य अंतर स्पष्ट करो, साथ ही याद रखने के लिए एक आसान तरीका भी बताओ।",
+    "Methyl, I have about four weeks left before my operating systems exam and keep mixing up process scheduling algorithms, deadlocks, and virtual memory page replacement. How can I structure my revision and test myself effectively?"
   ],
-  "last_run_at": "2026-12-26 08:10:54",
+  "last_run_at": "2026-12-26 08:18:03",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "मेथिल, मेरी आगामी प्रतियोगी परीक्षा के लिए भारतीय संविधान के मौलिक अधिकारों और नीति निदेशक तत्वों के बीच मुख्य अंतर स्पष्ट करो, साथ ही याद रखने के लिए एक आसान तरीका भी बताओ।",
+  "last_language": "English",
+  "last_prompt": "Methyl, I have about four weeks left before my operating systems exam and keep mixing up process scheduling algorithms, deadlocks, and virtual memory page replacement. How can I structure my revision and test myself effectively?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 172,
+  "total_corpus_samples": 173,
   "total_clusters": 10,
-  "vocab_size": 7332,
+  "vocab_size": 7387,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 6,
     "coding_web_dev": 38,
-    "identity_memory": 37,
+    "identity_memory": 38,
     "image_vision_media": 6,
     "general_dialogue": 31,
     "phone_automation": 8,
@@ -124,10 +125,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 152,
+    "step": 153,
     "target_steps": 2000,
-    "progress_pct": 29.32,
-    "total_tokens_trained": 10170,
+    "progress_pct": 27.66,
+    "total_tokens_trained": 10241,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -137,14 +138,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.3151,
+    "current_loss": 2.5883,
     "best_loss": 0.7484,
-    "perplexity": 10.13,
+    "perplexity": 13.31,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 6,
       "coding_web_dev": 38,
-      "identity_memory": 21,
+      "identity_memory": 22,
       "image_vision_media": 5,
       "general_dialogue": 31,
       "phone_automation": 8,
@@ -154,20 +155,13 @@
     },
     "languages_trained": {
       "hinglish": 48,
-      "english": 28,
+      "english": 29,
       "hindi_devanagari": 35,
       "european_latin": 23,
       "cjk_japanese": 9,
       "indic_regional": 9
     },
     "loss_history": [
-      {
-        "step": 128,
-        "loss": 2.2519,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 28.93
-      },
       {
         "step": 129,
         "loss": 2.3953,
@@ -335,32 +329,39 @@
         "cluster": "identity_memory",
         "language": "hindi_devanagari",
         "progress_pct": 29.32
+      },
+      {
+        "step": 153,
+        "loss": 2.5883,
+        "cluster": "identity_memory",
+        "language": "english",
+        "progress_pct": 27.66
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 172,
+    "current_samples": 173,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 328,
+        "remaining_samples": 327,
         "estimated_days_left": 1.8,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2828,
+        "remaining_samples": 2827,
         "estimated_days_left": 15.7,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9828,
+        "remaining_samples": 9827,
         "estimated_days_left": 54.6,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
