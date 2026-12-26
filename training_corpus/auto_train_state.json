@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 62,
-  "samples_added": 106,
-  "ai_generated_questions": 43,
+  "cycles_completed": 63,
+  "samples_added": 107,
+  "ai_generated_questions": 44,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -52,24 +52,25 @@
     "Methyl, j'aimerais faire une recherche sur le web pour comparer plusieurs outils open-source d'automatisation de navigateur (comme Playwright, Puppeteer et Selenium) afin de choisir le meilleur pour scraper des pages dynamiques et lancer des tests end-to-end. Quels critères et sources dois-je privilégier pour obtenir une comparaison fiable et à jour ?",
     "মেথিল, আমি একটি নতুন ছোট ব্যবসার জন্য সস্তা কিন্তু নির্ভরযোগ্য ক্লাউড হোস্টিং এবং ডোমেইন প্রোভাইডার খুঁজছি। ওয়েব রিসার্চ করে সেরা বিকল্পগুলো, তাদের সুবিধা-অসুবিধা এবং একটি নতুন স্টার্টআপের জন্য কোনটি ভালো হবে তা গুছিয়ে বলতে পারবে?",
     "मेथिल, मला लहान घरगुती व्यवसायासाठी कमी खर्चात सुरू करता येतील अशा काही व्यावहारिक कल्पना शोधून देशील का आणि त्यांसाठी ऑनलाईन काय तपासायला हवे ते सांगशील का?",
-    "மெத்தில், என் வீட்டில் ஒரு சிறிய ஆர்கானிக் சமையலறைத் தோட்டம் (kitchen garden) தொடங்க, மலிவான மற்றும் நம்பகமான விதைகள், உரங்கள் வாங்க சிறந்த ஆன்லைன் தளங்களை இணையத்தில் தேடி ஒப்பிட்டுச் சொல்ல முடியுமா?"
+    "மெத்தில், என் வீட்டில் ஒரு சிறிய ஆர்கானிக் சமையலறைத் தோட்டம் (kitchen garden) தொடங்க, மலிவான மற்றும் நம்பகமான விதைகள், உரங்கள் வாங்க சிறந்த ஆன்லைன் தளங்களை இணையத்தில் தேடி ஒப்பிட்டுச் சொல்ல முடியுமா?",
+    "メチル、個人開発のWebアプリ向けに認証とデータベースをまとめて扱えるバックエンドサービスを比較して、それぞれの特徴と選び方のポイントを教えてくれませんか？"
   ],
-  "last_run_at": "2026-12-26 01:41:05",
+  "last_run_at": "2026-12-26 01:48:07",
   "last_cluster": "web_research_task",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், என் வீட்டில் ஒரு சிறிய ஆர்கானிக் சமையலறைத் தோட்டம் (kitchen garden) தொடங்க, மலிவான மற்றும் நம்பகமான விதைகள், உரங்கள் வாங்க சிறந்த ஆன்லைன் தளங்களை இணையத்தில் தேடி ஒப்பிட்டுச் சொல்ல முடியுமா?",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、個人開発のWebアプリ向けに認証とデータベースをまとめて扱えるバックエンドサービスを比較して、それぞれの特徴と選び方のポイントを教えてくれませんか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 119,
+  "total_corpus_samples": 120,
   "total_clusters": 10,
-  "vocab_size": 4441,
+  "vocab_size": 4493,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 4,
     "coding_web_dev": 22,
     "identity_memory": 22,
     "image_vision_media": 4,
-    "general_dialogue": 17,
+    "general_dialogue": 18,
     "phone_automation": 8,
     "study_exam_qa": 4,
     "detailed_code_gen": 5,
@@ -78,10 +79,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 106,
+    "step": 107,
     "target_steps": 2000,
-    "progress_pct": 27.75,
-    "total_tokens_trained": 6904,
+    "progress_pct": 30.17,
+    "total_tokens_trained": 6975,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -91,16 +92,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.326,
+    "current_loss": 1.9415,
     "best_loss": 0.7484,
-    "perplexity": 10.24,
+    "perplexity": 6.97,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 4,
       "coding_web_dev": 22,
       "identity_memory": 12,
       "image_vision_media": 4,
-      "general_dialogue": 17,
+      "general_dialogue": 18,
       "phone_automation": 8,
       "study_exam_qa": 4,
       "detailed_code_gen": 2,
@@ -111,17 +112,10 @@
       "english": 23,
       "hindi_devanagari": 20,
       "european_latin": 10,
-      "cjk_japanese": 4,
+      "cjk_japanese": 5,
       "indic_regional": 4
     },
     "loss_history": [
-      {
-        "step": 82,
-        "loss": 1.6873,
-        "cluster": "web_research_task",
-        "language": "english",
-        "progress_pct": 30.93
-      },
       {
         "step": 83,
         "loss": 1.9364,
@@ -289,32 +283,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 27.75
+      },
+      {
+        "step": 107,
+        "loss": 1.9415,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 30.17
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 119,
+    "current_samples": 120,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 381,
+        "remaining_samples": 380,
         "estimated_days_left": 2.1,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2881,
+        "remaining_samples": 2880,
         "estimated_days_left": 16.0,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9881,
+        "remaining_samples": 9880,
         "estimated_days_left": 54.9,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
