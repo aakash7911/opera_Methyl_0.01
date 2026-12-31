@@ -1,0 +1,1 @@
+{"schema":"methyl-tokenizer-vocab-v2","updated_at":"2026-12-31 04:37:10","vocab_size":17,"special_tokens":{"<pad>":0,"<bos>":1,"<eos>":2,"<unk>":3,"<sep>":4},"token_to_id":{"<pad>":0,"<bos>":1,"<eos>":2,"<unk>":3,"<sep>":4,"hello":5,"hey":6,"there":7,"how's":8,"your":9,"night":10,"going":11,"so":12,"far":13,"what's":14,"on":15,"mind":16}}
