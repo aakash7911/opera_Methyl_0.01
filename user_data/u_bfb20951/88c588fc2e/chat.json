@@ -3,7 +3,7 @@
   "user_id": "u_bfb20951",
   "title": "hello",
   "created_at": "2026-12-31 04:36:15",
-  "updated_at": "2026-12-31 04:41:34",
+  "updated_at": "2026-12-31 04:42:10",
   "messages": [
     {
       "role": "user",
@@ -52,6 +52,16 @@
       "extracted_text": "",
       "source": "upload",
       "uploaded_at": "2026-12-31 04:41:09"
+    },
+    {
+      "name": "Screenshot_2026-11-03_at_2.31.55_PM.png",
+      "kind": "image",
+      "mime": "image/png",
+      "size": 44892,
+      "summary": "Screenshot_2026-11-03_at_2.31.55_PM.png | 832x210 (landscape) | PNG/RGBA | 44KB | tone: bright | colors: #ffffff, #b7b7b7, #dedede, #f8f8f8",
+      "extracted_text": "",
+      "source": "upload",
+      "uploaded_at": "2026-12-31 04:42:10"
     }
   ]
 }
