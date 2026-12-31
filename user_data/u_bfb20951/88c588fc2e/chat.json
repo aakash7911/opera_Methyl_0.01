@@ -3,7 +3,7 @@
   "user_id": "u_bfb20951",
   "title": "hello",
   "created_at": "2026-12-31 04:36:15",
-  "updated_at": "2026-12-31 04:42:10",
+  "updated_at": "2026-12-31 04:43:53",
   "messages": [
     {
       "role": "user",
@@ -38,6 +38,29 @@
       "role": "assistant",
       "content": "I don't actually have the image preview in front of me right now, so I can't see what's on that screenshot yet.\n\nIf you're able to share or describe what's showing on the screen, tell me what you're looking at and I'll gladly help you figure it out.",
       "timestamp": "2026-12-31 04:41:34",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "Is attached photo/document ko padhkar aur samajhkar batao.",
+      "timestamp": "2026-12-31 04:43:53",
+      "files": [],
+      "attachments": [
+        {
+          "name": "Screenshot_2026-11-03_at_2.31.55_PM.png",
+          "kind": "image",
+          "mime": "image/png",
+          "size": 44892,
+          "summary": "Screenshot_2026-11-03_at_2.31.55_PM.png | 832x210 (landscape) | PNG/RGBA | 44KB | tone: bright | colors: #ffffff, #b7b7b7, #dedede, #f8f8f8",
+          "source": "upload",
+          "uploaded_at": "2026-12-31 04:42:10"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": "Bilkul yaar main bilkul main ek complete runnable",
+      "timestamp": "2026-12-31 04:43:53",
       "files": []
     }
   ],
