@@ -2,7 +2,7 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 304,
+  "cycles_completed": 305,
   "samples_added": 183,
   "ai_generated_questions": 121,
   "consolidated_turns": 60,
@@ -131,21 +131,21 @@
     "Methyl, j'ai mon examen de droit constitutionnel dans six semaines et j'ai du mal à distinguer le contrôle de constitutionnalité a priori et a posteriori, ainsi qu'à structurer mes dissertations juridiques. Peux-tu m'aider à clarifier ces notions et me donner une méthode concrète pour réviser efficacement ?",
     "মেথিল, আর মাত্র দুই মাস বাকি আমার বিশ্ববিদ্যালয়ের সেমিস্টার ফাইনাল পরীক্ষার। পরিসংখ্যান এবং ডেটা সায়েন্সের সিলেবাস অনেক বড়—বিশেষ করে সম্ভাব্যতা তত্ত্ব, হাইপোথিসিস টেস্টিং আর রিগ্রেশন অ্যানালাইসিস নিয়ে বেশ চাপে আছি। কম সময়ে কীভাবে গুছিয়ে পড়ে সর্বোচ্চ নম্বর তোলা যায়, তার একটি বাস্তবসম্মত স্টাডি প্ল্যান আর রিভিশন কৌশল দিতে পারবে?"
   ],
-  "last_run_at": "2026-12-31 04:36:26",
+  "last_run_at": "2026-12-31 04:44:29",
   "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
+  "last_language": "Tamil",
   "last_prompt": "1st sem web development exam ke important questions batao",
   "last_teacher": "skipped:user_busy",
   "last_error": "",
-  "total_corpus_samples": 209,
+  "total_corpus_samples": 212,
   "total_clusters": 10,
-  "vocab_size": 8981,
+  "vocab_size": 74,
   "cluster_counts": {
-    "greeting_casual": 30,
+    "greeting_casual": 31,
     "multilingual_all": 8,
     "coding_web_dev": 42,
     "identity_memory": 52,
-    "image_vision_media": 8,
+    "image_vision_media": 10,
     "general_dialogue": 39,
     "phone_automation": 8,
     "study_exam_qa": 7,
@@ -371,27 +371,27 @@
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 209,
+    "current_samples": 212,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 291,
+        "remaining_samples": 288,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2791,
+        "remaining_samples": 2788,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9791,
+        "remaining_samples": 9788,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
