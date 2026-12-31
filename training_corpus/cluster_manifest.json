@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-31 05:07:43",
-  "total_samples": 216,
+  "updated_at": "2026-12-31 05:15:36",
+  "total_samples": 217,
   "total_clusters": 10,
-  "vocab_size": 112,
+  "vocab_size": 9100,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -182,28 +182,28 @@
     },
     "study_exam_qa": {
       "shard": "clusters/study_exam_qa.jsonl",
-      "samples": 7,
+      "samples": 8,
       "languages": {
-        "english": 3,
+        "english": 4,
         "hinglish": 3,
         "indic_regional": 1
       },
       "top_tokens": [
-        "aur",
         "exam",
-        "can",
+        "aur",
         "i",
+        "can",
+        "competitive",
+        "how",
         "study",
         "aa",
         "agle",
-        "competitive",
         "computer",
-        "exams",
-        "ho",
-        "how"
+        "do",
+        "exams"
       ],
-      "avg_quality": 0.965,
-      "updated_at": "2026-12-26 10:35:38"
+      "avg_quality": 0.966,
+      "updated_at": "2026-12-31 05:15:36"
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
@@ -473,6 +473,7 @@
     "7a23b56bb25d36253c60ee04",
     "761510f2f861c80f74a1bbf4",
     "bfafeaae0e60ce494c960462",
-    "0bb3f9c6d5156521c72f7f17"
+    "0bb3f9c6d5156521c72f7f17",
+    "61bfe11220a889e38b0533a8"
   ]
 }
