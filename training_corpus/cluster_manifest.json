@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-31 05:04:39",
-  "total_samples": 215,
+  "updated_at": "2026-12-31 05:07:43",
+  "total_samples": 216,
   "total_clusters": 10,
-  "vocab_size": 9056,
+  "vocab_size": 112,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -106,24 +106,28 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 10,
+      "samples": 11,
       "languages": {
         "english": 2,
-        "hinglish": 7,
+        "hinglish": 8,
         "european_latin": 1
       },
       "top_tokens": [
+        "kiay",
         "attached",
         "aur",
         "batao",
+        "bheja",
         "document",
-        "kiay",
+        "explane",
+        "krna",
+        "mene",
+        "nhi",
         "padhkar",
-        "photo",
-        "samajhkar"
+        "photo"
       ],
-      "avg_quality": 0.867,
-      "updated_at": "2026-12-31 04:43:53"
+      "avg_quality": 0.906,
+      "updated_at": "2026-12-31 05:07:43"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -468,6 +472,7 @@
     "c0eb83847dedfcaf49b9c576",
     "7a23b56bb25d36253c60ee04",
     "761510f2f861c80f74a1bbf4",
-    "bfafeaae0e60ce494c960462"
+    "bfafeaae0e60ce494c960462",
+    "0bb3f9c6d5156521c72f7f17"
   ]
 }
