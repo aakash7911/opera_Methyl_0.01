@@ -3,7 +3,7 @@
   "user_id": "u_bfb20951",
   "title": "hello",
   "created_at": "2026-12-31 04:36:15",
-  "updated_at": "2026-12-31 04:37:10",
+  "updated_at": "2026-12-31 04:41:09",
   "messages": [
     {
       "role": "user",
@@ -19,5 +19,16 @@
     }
   ],
   "file_summaries": {},
-  "attachments": []
+  "attachments": [
+    {
+      "name": "Screenshot_2026-12-31_at_9.54.08_AM.png",
+      "kind": "image",
+      "mime": "image/png",
+      "size": 363077,
+      "summary": "Screenshot_2026-12-31_at_9.54.08_AM.png | 1910x1200 (landscape) | PNG/RGBA | 355KB | tone: bright | colors: #e1e0e0, #ffffff, #f0f2f6, #958690",
+      "extracted_text": "",
+      "source": "upload",
+      "uploaded_at": "2026-12-31 04:41:09"
+    }
+  ]
 }
