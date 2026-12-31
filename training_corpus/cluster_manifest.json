@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-31 04:37:10",
-  "total_samples": 210,
+  "updated_at": "2026-12-31 04:41:35",
+  "total_samples": 211,
   "total_clusters": 10,
-  "vocab_size": 17,
+  "vocab_size": 59,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -104,28 +104,17 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 8,
+      "samples": 9,
       "languages": {
         "english": 2,
-        "hinglish": 5,
+        "hinglish": 6,
         "european_latin": 1
       },
       "top_tokens": [
-        "methyl",
-        "photo",
-        "aur",
-        "ek",
-        "et",
-        "ho",
-        "i",
-        "image",
-        "aayein",
-        "analysis",
-        "apne",
-        "avant"
+        "kiay"
       ],
-      "avg_quality": 0.98,
-      "updated_at": "2026-12-26 11:09:57"
+      "avg_quality": 0.969,
+      "updated_at": "2026-12-31 04:41:35"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -465,6 +454,7 @@
     "09a8fdb9ccd8b9bcdffad137",
     "3d9483606a9e63a47d446fe4",
     "a3a964055015268e9fe5ed68",
-    "d99c7dcc76d909aca71caa68"
+    "d99c7dcc76d909aca71caa68",
+    "83630fd86218218a0efbf3b6"
   ]
 }
