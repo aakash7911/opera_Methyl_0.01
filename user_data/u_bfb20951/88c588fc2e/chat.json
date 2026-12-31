@@ -3,7 +3,7 @@
   "user_id": "u_bfb20951",
   "title": "hello",
   "created_at": "2026-12-31 04:36:15",
-  "updated_at": "2026-12-31 04:49:22",
+  "updated_at": "2026-12-31 05:07:43",
   "messages": [
     {
       "role": "user",
@@ -73,6 +73,18 @@
       "role": "assistant",
       "content": "Kya hua yaar? You said \"kitya hua\" \u2014 did something happen, or are you trying to show me something that didn't come through?\n\nIf there's an image or code you meant to share, drop it here and we'll sort it out. I'm listening.",
       "timestamp": "2026-12-31 04:49:22",
+      "files": []
+    },
+    {
+      "role": "user",
+      "content": "mene phto bheja he use explane nhi krna kiay",
+      "timestamp": "2026-12-31 05:07:43",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "I can search for you at the moment you might be signed out or image creation",
+      "timestamp": "2026-12-31 05:07:43",
       "files": []
     }
   ],
