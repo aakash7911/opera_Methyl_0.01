@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 308,
-  "samples_added": 185,
-  "ai_generated_questions": 123,
+  "cycles_completed": 309,
+  "samples_added": 186,
+  "ai_generated_questions": 124,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -131,36 +131,37 @@
     "Methyl, j'ai mon examen de droit constitutionnel dans six semaines et j'ai du mal à distinguer le contrôle de constitutionnalité a priori et a posteriori, ainsi qu'à structurer mes dissertations juridiques. Peux-tu m'aider à clarifier ces notions et me donner une méthode concrète pour réviser efficacement ?",
     "মেথিল, আর মাত্র দুই মাস বাকি আমার বিশ্ববিদ্যালয়ের সেমিস্টার ফাইনাল পরীক্ষার। পরিসংখ্যান এবং ডেটা সায়েন্সের সিলেবাস অনেক বড়—বিশেষ করে সম্ভাব্যতা তত্ত্ব, হাইপোথিসিস টেস্টিং আর রিগ্রেশন অ্যানালাইসিস নিয়ে বেশ চাপে আছি। কম সময়ে কীভাবে গুছিয়ে পড়ে সর্বোচ্চ নম্বর তোলা যায়, তার একটি বাস্তবসম্মত স্টাডি প্ল্যান আর রিভিশন কৌশল দিতে পারবে?",
     "大学の定期試験まであと1か月半しかありません。歴史と法律の暗記科目が重なっていて、限られた時間で効率よく点数を伸ばす勉強法と復習スケジュールを教えてください。",
-    "Methyl, mera UPSC prelims ka exam 6 hafte mein hai aur Indian Polity ke articles, constitutional amendments aur Supreme Court judgements yaad rakhne mein bohot confusion ho raha hai. Revision ko structured aur fast kaise banaun taaki exam mein statements galat na hon?"
+    "Methyl, mera UPSC prelims ka exam 6 hafte mein hai aur Indian Polity ke articles, constitutional amendments aur Supreme Court judgements yaad rakhne mein bohot confusion ho raha hai. Revision ko structured aur fast kaise banaun taaki exam mein statements galat na hon?",
+    "I have my AP Biology exam in five weeks and struggle to tell competitive inhibition from noncompetitive inhibition on free-response questions. How do I distinguish them cleanly and write a strong explanation under exam pressure?"
   ],
-  "last_run_at": "2026-12-31 05:05:55",
+  "last_run_at": "2026-12-31 05:15:37",
   "last_cluster": "study_exam_qa",
-  "last_language": "Hindi (Devanagari)",
-  "last_prompt": "1st sem web development exam ke important questions batao",
-  "last_teacher": "skipped:user_busy",
+  "last_language": "English",
+  "last_prompt": "I have my AP Biology exam in five weeks and struggle to tell competitive inhibition from noncompetitive inhibition on free-response questions. How do I distinguish them cleanly and write a strong explanation under exam pressure?",
+  "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 215,
+  "total_corpus_samples": 217,
   "total_clusters": 10,
-  "vocab_size": 9056,
+  "vocab_size": 9100,
   "cluster_counts": {
     "greeting_casual": 32,
     "multilingual_all": 8,
     "coding_web_dev": 42,
     "identity_memory": 53,
-    "image_vision_media": 10,
+    "image_vision_media": 11,
     "general_dialogue": 40,
     "phone_automation": 8,
-    "study_exam_qa": 7,
+    "study_exam_qa": 8,
     "detailed_code_gen": 8,
     "web_research_task": 7
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 183,
+    "step": 184,
     "target_steps": 2000,
-    "progress_pct": 28.68,
-    "total_tokens_trained": 12371,
+    "progress_pct": 28.14,
+    "total_tokens_trained": 12442,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -170,9 +171,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.5811,
+    "current_loss": 2.6724,
     "best_loss": 0.7484,
-    "perplexity": 13.21,
+    "perplexity": 14.47,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 7,
@@ -181,26 +182,19 @@
       "image_vision_media": 7,
       "general_dialogue": 39,
       "phone_automation": 8,
-      "study_exam_qa": 7,
+      "study_exam_qa": 8,
       "detailed_code_gen": 5,
       "web_research_task": 7
     },
     "languages_trained": {
       "hinglish": 51,
-      "english": 31,
+      "english": 32,
       "hindi_devanagari": 44,
       "european_latin": 32,
       "cjk_japanese": 12,
       "indic_regional": 13
     },
     "loss_history": [
-      {
-        "step": 159,
-        "loss": 2.3183,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 29.52
-      },
       {
         "step": 160,
         "loss": 2.4393,
@@ -368,32 +362,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 28.68
+      },
+      {
+        "step": 184,
+        "loss": 2.6724,
+        "cluster": "study_exam_qa",
+        "language": "english",
+        "progress_pct": 28.14
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 215,
+    "current_samples": 217,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 285,
+        "remaining_samples": 283,
         "estimated_days_left": 1.6,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2785,
+        "remaining_samples": 2783,
         "estimated_days_left": 15.5,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9785,
+        "remaining_samples": 9783,
         "estimated_days_left": 54.4,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
