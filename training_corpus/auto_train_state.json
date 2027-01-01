@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 40,
-  "samples_added": 89,
-  "ai_generated_questions": 27,
+  "cycles_completed": 41,
+  "samples_added": 90,
+  "ai_generated_questions": 28,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -35,17 +35,18 @@
     "メチル、来月京都と大阪へ5日間の旅行に行く予定なのですが、効率的な回り方とおすすめのグルメスポットを教えてもらえますか？",
     "Methyl, mujhe agle mahine Delhi se Jaipur aur Udaipur ke 5-din ke road trip ke liye ek practical itinerary aur budget breakdown chahiye, saath hi kaise main apne travel expenses aur bookings ko smoothly track kar sakun?",
     "Methyl, I'm hosting a small dinner party next weekend with friends who speak English, Hindi, and Hinglish, and I want to mix fusion snacks, set up a shared music playlist, and automate a quick reminder for everyone—how should I organize everything?",
-    "Methyl, estoy preparando un viaje de 4 días a Oaxaca y quiero hacer una ruta bien organizada entre el centro histórico, las zonas arqueológicas y la comida tradicional. ¿Qué lugares me recomiendas priorizar y cómo conviene distribuir los días?"
+    "Methyl, estoy preparando un viaje de 4 días a Oaxaca y quiero hacer una ruta bien organizada entre el centro histórico, las zonas arqueológicas y la comida tradicional. ¿Qué lugares me recomiendas priorizar y cómo conviene distribuir los días?",
+    "Methyl, je dois comparer trois outils open-source d'automatisation web (Playwright, Puppeteer et Selenium) pour un projet de collecte de données. Peux-tu faire une recherche rapide sur leurs points forts, leurs limites actuelles et m'aider à choisir le plus adapté ?"
   ],
-  "last_run_at": "2027-01-01 12:25:06",
+  "last_run_at": "2027-01-01 12:32:07",
   "last_cluster": "web_research_task",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, estoy preparando un viaje de 4 días a Oaxaca y quiero hacer una ruta bien organizada entre el centro histórico, las zonas arqueológicas y la comida tradicional. ¿Qué lugares me recomiendas priorizar y cómo conviene distribuir los días?",
+  "last_language": "French",
+  "last_prompt": "Methyl, je dois comparer trois outils open-source d'automatisation web (Playwright, Puppeteer et Selenium) pour un projet de collecte de données. Peux-tu faire une recherche rapide sur leurs points forts, leurs limites actuelles et m'aider à choisir le plus adapté ?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 97,
+  "total_corpus_samples": 98,
   "total_clusters": 10,
-  "vocab_size": 3504,
+  "vocab_size": 3593,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
@@ -56,15 +57,15 @@
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 2,
-    "web_research_task": 1
+    "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 89,
+    "step": 90,
     "target_steps": 2000,
-    "progress_pct": 28.86,
-    "total_tokens_trained": 5697,
+    "progress_pct": 29.46,
+    "total_tokens_trained": 5768,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -74,9 +75,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0579,
+    "current_loss": 1.9667,
     "best_loss": 0.8037,
-    "perplexity": 7.83,
+    "perplexity": 7.15,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
@@ -87,24 +88,17 @@
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
-      "web_research_task": 1
+      "web_research_task": 2
     },
     "languages_trained": {
       "hinglish": 44,
       "english": 23,
       "hindi_devanagari": 10,
-      "european_latin": 6,
+      "european_latin": 7,
       "indic_regional": 3,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 65,
-        "loss": 1.209,
-        "cluster": "coding_web_dev",
-        "language": "indic_regional",
-        "progress_pct": 33.34
-      },
       {
         "step": 66,
         "loss": 0.8037,
@@ -272,32 +266,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 28.86
+      },
+      {
+        "step": 90,
+        "loss": 1.9667,
+        "cluster": "web_research_task",
+        "language": "european_latin",
+        "progress_pct": 29.46
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 97,
+    "current_samples": 98,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 403,
+        "remaining_samples": 402,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2903,
+        "remaining_samples": 2902,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9903,
+        "remaining_samples": 9902,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
