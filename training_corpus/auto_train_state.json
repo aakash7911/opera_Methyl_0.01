@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 48,
-  "samples_added": 97,
-  "ai_generated_questions": 35,
+  "cycles_completed": 49,
+  "samples_added": 98,
+  "ai_generated_questions": 36,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -43,21 +43,22 @@
     "メチル、SQLiteとPython標準ライブラリだけを使って、習慣トラッカーとポモドーロ集中セッションの記録ができる、そのまま実行可能なマルチファイルCLIツールを作成してください。`FILE: パス` 形式とコードブロックを使って、全ファイルの詳細なコードを提示してください。",
     "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, runnable multi-file CLI expense aur monthly budget tracker bana ke do jisme expenses add karna, category-wise summary dekhna, budget set karna, aur JSON export karna include ho.",
     "मिथाइल, मुझे Python के मानक पुस्तकालय (standard library) और SQLite का उपयोग करके एक पूरा, चलाने योग्य (runnable) खर्च और मासिक बजट ट्रैकर CLI एप्लिकेशन बनाओ। इसमें खर्च जोड़ने, सूची देखने, मासिक बजट सेट करने और बजट सीमा पार होने पर चेतावनी दिखाने की सुविधा हो, साथ ही यूनिट टेस्ट भी हों। कृपया इसे कई फ़ाइलों में `FILE: path` और कोड ब्लॉक के साथ दो।",
-    "Methyl, can you build a complete, runnable Python CLI expense tracker and monthly budget analyzer using only the Python standard library and SQLite, split across multiple clean files with `FILE: path` headers?"
+    "Methyl, can you build a complete, runnable Python CLI expense tracker and monthly budget analyzer using only the Python standard library and SQLite, split across multiple clean files with `FILE: path` headers?",
+    "Methyl, ¿puedes ayudarme a organizar un flujo de trabajo rápido en Python para revisar y limpiar archivos CSV grandes sin que se bloquee mi computadora, y explicarme cómo automatizar la revisión diaria de una carpeta?"
   ],
-  "last_run_at": "2027-01-01 13:21:11",
-  "last_cluster": "detailed_code_gen",
-  "last_language": "English",
-  "last_prompt": "Methyl, can you build a complete, runnable Python CLI expense tracker and monthly budget analyzer using only the Python standard library and SQLite, split across multiple clean files with `FILE: path` headers?",
+  "last_run_at": "2027-01-01 13:27:36",
+  "last_cluster": "multilingual_all",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, ¿puedes ayudarme a organizar un flujo de trabajo rápido en Python para revisar y limpiar archivos CSV grandes sin que se bloquee mi computadora, y explicarme cómo automatizar la revisión diaria de una carpeta?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 105,
+  "total_corpus_samples": 106,
   "total_clusters": 10,
-  "vocab_size": 3793,
+  "vocab_size": 3878,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
-    "coding_web_dev": 19,
+    "coding_web_dev": 20,
     "identity_memory": 18,
     "image_vision_media": 5,
     "general_dialogue": 14,
@@ -69,10 +70,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 97,
+    "step": 98,
     "target_steps": 2000,
-    "progress_pct": 30.27,
-    "total_tokens_trained": 6265,
+    "progress_pct": 29.7,
+    "total_tokens_trained": 6336,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -82,13 +83,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8717,
+    "current_loss": 1.9703,
     "best_loss": 0.8037,
-    "perplexity": 6.5,
+    "perplexity": 7.17,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 19,
+      "coding_web_dev": 20,
       "identity_memory": 11,
       "image_vision_media": 5,
       "general_dialogue": 14,
@@ -101,18 +102,11 @@
       "hinglish": 45,
       "english": 24,
       "hindi_devanagari": 13,
-      "european_latin": 7,
+      "european_latin": 8,
       "indic_regional": 4,
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 73,
-        "loss": 1.4364,
-        "cluster": "identity_memory",
-        "language": "european_latin",
-        "progress_pct": 32.19
-      },
       {
         "step": 74,
         "loss": 1.5638,
@@ -280,32 +274,39 @@
         "cluster": "detailed_code_gen",
         "language": "english",
         "progress_pct": 30.27
+      },
+      {
+        "step": 98,
+        "loss": 1.9703,
+        "cluster": "coding_web_dev",
+        "language": "european_latin",
+        "progress_pct": 29.7
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 105,
+    "current_samples": 106,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 395,
+        "remaining_samples": 394,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2895,
+        "remaining_samples": 2894,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9895,
+        "remaining_samples": 9894,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
