@@ -1,0 +1,27 @@
+{
+  "chat_id": "e2cb5f7b5e",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj (cluster=web_",
+  "created_at": "2027-01-01 09:13:32",
+  "updated_at": "2027-01-01 09:14:56",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj (cluster=web_research_task). Reply in the user's language (Hindi/Hinglish/English/world languages). Provide a clear, thorough, helpful answer. No ** markdown clutter. User asked: agar kisi website par login aur session verification chahiye to safely kaise kaam hota hai",
+      "timestamp": "2027-01-01 09:14:56",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Website par login aur session verification safely kaam karne ke liye identity confirm karna aur har request ko authenticate karna zaroori hota hai.\n\nKaise kaam karta hai:\n\n- Login aur credential check: User email ya username aur password bhejta hai. Server password ko plain text mein store nahi karta, balki strong hashing (jaise bcrypt ya Argon2) se verify karta hai.\n\n- Session creation: Verification ke baad server ek unpredictable session ID banata hai aur usay server-side store ya signed token mein rakhta hai.\n\n- Cookie security: Session ID browser ko `HttpOnly`, `Secure`, aur `SameSite` flags ke saath cookie mein bheji jaati hai taaki JavaScript aur cross-site attacks se bachav rahe.\n\n- Session verification: Har agle request par browser cookie bhejta hai, server expire time aur token/session validity check karta hai, aur tabhi protected data deta hai.\n\n- Extra protection: Brute-force rokne ke liye rate limiting, sensitive actions ke liye MFA, aur logout ya password change par purana session invalidate karna best practice hai.\n\nYahan ek chhota Node.js aur Express example hai jisme session verification dikhaya gaya hai:\n\nFILE: server.js\n\n```javascript\nconst crypto = require(\"crypto\");\nconst express = require(\"express\");\n\nconst app = express();\napp.use(express.json());\n\nconst sessions = new Map();\n\napp.post(\"/login\", (req, res) => {\n  const { username, password } = req.body;\n  if (!username || !password) {\n    return res.status(400).json({ error: \"Username and password required\" });\n  }\n\n  const sessionId = crypto.randomBytes(32).toString(\"hex\");\n  sessions.set(sessionId, {\n    username,\n    expiresAt: Date.now() + 1000 * 60 * 60\n  });\n\n  res.setHeader(\n    \"Set-Cookie\",\n    `sid=${sessionId}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=3600`\n  );\n  return res.json({ message: \"Logged in\", user: username });\n});\n\nfunction requireSession(req, res, next) {\n  const cookieHeader = req.headers.cookie || \"\";\n  const match = cookieHeader.match(/(?:^|;\\s*)sid=([a-f0-9]+)/);\n  const sessionId = match ? match[1] : null;\n  const session = sessionId ? sessions.get(sessionId) : null;\n\n  if (!session || session.expiresAt < Date.now()) {\n    if (sessionId) sessions.delete(sessionId);\n    return res.status(401).json({ error: \"Invalid or expired session\" });\n  }\n\n  req.user = session.username;\n  next();\n}\n\napp.get(\"/profile\", requireSession, (req, res) => {\n  return res.json({ user: req.user, verified: true });\n});\n\napp.post(\"/logout\", requireSession, (req, res) => {\n  const cookieHeader = req.headers.cookie || \"\";\n  const match = cookieHeader.match(/(?:^|;\\s*)sid=([a-f0-9]+)/);\n  if (match) sessions.delete(match[1]);\n  res.setHeader(\"Set-Cookie\", \"sid=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0\");\n  return res.json({ message: \"Logged out\" });\n});\n\napp.listen(3000, () => {\n  console.log(\"Server running on http://localhost:3000\");\n});\n```",
+      "timestamp": "2027-01-01 09:14:56",
+      "files": [
+        "server.js"
+      ]
+    }
+  ],
+  "file_summaries": {
+    "server.js": "server.js: const crypto = require(\"crypto\"); | const express = require(\"express\"); | const app = express(); | const sessions = new Map(); | const sessionId = crypto.randomBytes(32).toString(\"hex\"); | function requireSession(req, res, next) { | const cookieHeader = req.headers.cookie || \"\"; | const match = cookieHeader.match(/(?:^|;\\s*)sid=([a-f0-9]+)/); | const sessionId = match ? match[1] : null; | const session = sessionId ? sessions.get(sessionId) : null; | const cookieHeader = req.headers.cookie || \"\"; | const match = cookieHeader.match(/(?:^|;\\s*)sid=([a-f0-9]+)/);"
+  },
+  "attachments": []
+}
