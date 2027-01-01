@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 35,
-  "samples_added": 85,
-  "ai_generated_questions": 23,
+  "cycles_completed": 36,
+  "samples_added": 86,
+  "ai_generated_questions": 24,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -31,24 +31,25 @@
     "Methyl, je pars m'installer dans un nouvel appartement la semaine prochaine et j'ai un budget de déménagement assez serré. Comment puis-je organiser l'emballage, le transport et les premières démarches sans me ruiner ?",
     "মেথিল, আমি পরের মাসে উত্তরবঙ্গে ৪ দিনের একটি বাজেট ট্রিপের পরিকল্পনা করছি। দার্জিলিং, কালিম্পং এবং ডুয়ার্সের মধ্যে কীভাবে কম খরচে সহজে যাতায়াত করে স্থানীয় খাবার ও প্রকৃতি উপভোগ করা যায়, তার একটি বাস্তবসম্মত রুট প্ল্যান ও টিপস দাও।",
     "मेथिल, मला पुढच्या आठवड्यात पुण्याहून कोकणात ३ दिवसांच्या प्रवासाचे नियोजन करायचे आहे आणि मला गाडी चालवायला आवडते. कोणता मार्ग चांगला राहील, वाटेत कोणती ठिकाणे पाहण्यासारखी आहेत आणि पावसाळ्यानंतरच्या हिवाळ्यातील हवामानासाठी काय तयारी करावी?",
-    "மெத்தில், அடுத்த வாரம் சென்னையிலிருந்து மகாபலிபுரம் மற்றும் பாண்டிச்சேரிக்கு 3 நாள் பயணத் திட்டம் உருவாக்க முடியுமா? குறைந்த செலவில் முக்கிய இடங்களைப் பார்க்க உதவு."
+    "மெத்தில், அடுத்த வாரம் சென்னையிலிருந்து மகாபலிபுரம் மற்றும் பாண்டிச்சேரிக்கு 3 நாள் பயணத் திட்டம் உருவாக்க முடியுமா? குறைந்த செலவில் முக்கிய இடங்களைப் பார்க்க உதவு.",
+    "メチル、来月京都と大阪へ5日間の旅行に行く予定なのですが、効率的な回り方とおすすめのグルメスポットを教えてもらえますか？"
   ],
-  "last_run_at": "2027-01-01 11:48:51",
+  "last_run_at": "2027-01-01 11:57:20",
   "last_cluster": "multilingual_all",
-  "last_language": "Tamil",
-  "last_prompt": "மெத்தில், அடுத்த வாரம் சென்னையிலிருந்து மகாபலிபுரம் மற்றும் பாண்டிச்சேரிக்கு 3 நாள் பயணத் திட்டம் உருவாக்க முடியுமா? குறைந்த செலவில் முக்கிய இடங்களைப் பார்க்க உதவு.",
+  "last_language": "Japanese",
+  "last_prompt": "メチル、来月京都と大阪へ5日間の旅行に行く予定なのですが、効率的な回り方とおすすめのグルメスポットを教えてもらえますか？",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 93,
+  "total_corpus_samples": 94,
   "total_clusters": 10,
-  "vocab_size": 3268,
+  "vocab_size": 3315,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 13,
     "identity_memory": 17,
     "image_vision_media": 5,
-    "general_dialogue": 13,
+    "general_dialogue": 14,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 2,
@@ -57,10 +58,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 85,
+    "step": 86,
     "target_steps": 2000,
-    "progress_pct": 29.34,
-    "total_tokens_trained": 5413,
+    "progress_pct": 31.91,
+    "total_tokens_trained": 5484,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -70,16 +71,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9593,
+    "current_loss": 1.5495,
     "best_loss": 0.8037,
-    "perplexity": 7.09,
+    "perplexity": 4.71,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 13,
       "identity_memory": 10,
       "image_vision_media": 5,
-      "general_dialogue": 13,
+      "general_dialogue": 14,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -91,16 +92,9 @@
       "hindi_devanagari": 10,
       "european_latin": 5,
       "indic_regional": 3,
-      "cjk_japanese": 2
+      "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 61,
-        "loss": 6.2083,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 2.24
-      },
       {
         "step": 62,
         "loss": 6.2414,
@@ -268,32 +262,39 @@
         "cluster": "general_dialogue",
         "language": "indic_regional",
         "progress_pct": 29.34
+      },
+      {
+        "step": 86,
+        "loss": 1.5495,
+        "cluster": "general_dialogue",
+        "language": "cjk_japanese",
+        "progress_pct": 31.91
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 93,
+    "current_samples": 94,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 407,
+        "remaining_samples": 406,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2907,
+        "remaining_samples": 2906,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9907,
+        "remaining_samples": 9906,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
