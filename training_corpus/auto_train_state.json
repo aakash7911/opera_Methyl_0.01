@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 30,
-  "samples_added": 80,
-  "ai_generated_questions": 18,
+  "cycles_completed": 31,
+  "samples_added": 81,
+  "ai_generated_questions": 19,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -26,22 +26,23 @@
     "メチル、来月京都と大阪を5日間で巡る旅行を計画しています。予算を抑えつつ、効率よく移動してグルメや観光も楽しめるモデルコースと、スマホやWebで役立つ準備のコツを教えてください。",
     "Methyl, mujhe ghar par hi basic ingredients se fresh sourdough starter banana seekhna hai aur samajhna hai ki isse kab rotis/bread banani chahiye. Ek clear step-by-step guide de do, aur batana ki agar starter mein thoda khata smell aaye ya upar halka liquid dikhe toh kya karna chahiye.",
     "मेथिल, मुझे घर पर ही साधारण सामग्री से बिना ईस्ट के ब्रेड या बन बनाने का आसान तरीका बताओ, साथ ही यह भी समझाओ कि आटा अच्छे से क्यों फूलता है।",
-    "Methyl, I'm hosting a small dinner party this weekend and want to make a simple three-course menu where most of the prep can be done a day ahead. Can you suggest ideas and a quick prep timeline?"
+    "Methyl, I'm hosting a small dinner party this weekend and want to make a simple three-course menu where most of the prep can be done a day ahead. Can you suggest ideas and a quick prep timeline?",
+    "Methyl, voy a hacer un viaje en tren de cuatro días por el norte de España y quiero organizar un itinerario práctico combinando ciudades históricas, buena comida y trayectos cómodos sin gastar de más. ¿Cómo me recomiendas estructurarlo?"
   ],
-  "last_run_at": "2027-01-01 11:16:11",
+  "last_run_at": "2027-01-01 11:22:22",
   "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "Methyl, I'm hosting a small dinner party this weekend and want to make a simple three-course menu where most of the prep can be done a day ahead. Can you suggest ideas and a quick prep timeline?",
+  "last_language": "Spanish",
+  "last_prompt": "Methyl, voy a hacer un viaje en tren de cuatro días por el norte de España y quiero organizar un itinerario práctico combinando ciudades históricas, buena comida y trayectos cómodos sin gastar de más. ¿Cómo me recomiendas estructurarlo?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 88,
+  "total_corpus_samples": 89,
   "total_clusters": 10,
-  "vocab_size": 2736,
+  "vocab_size": 2825,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 13,
-    "identity_memory": 15,
+    "identity_memory": 16,
     "image_vision_media": 5,
     "general_dialogue": 10,
     "phone_automation": 8,
@@ -52,11 +53,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 80,
+    "step": 81,
     "target_steps": 2000,
-    "progress_pct": 32.33,
-    "total_tokens_trained": 5058,
-    "vocab_size": 513,
+    "progress_pct": 31.33,
+    "total_tokens_trained": 5129,
+    "vocab_size": 517,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -65,14 +66,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4511,
+    "current_loss": 1.6181,
     "best_loss": 0.8037,
-    "perplexity": 4.27,
+    "perplexity": 5.04,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 13,
-      "identity_memory": 8,
+      "identity_memory": 9,
       "image_vision_media": 5,
       "general_dialogue": 10,
       "phone_automation": 8,
@@ -84,18 +85,11 @@
       "hinglish": 43,
       "english": 22,
       "hindi_devanagari": 8,
-      "european_latin": 3,
+      "european_latin": 4,
       "indic_regional": 2,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 56,
-        "loss": 6.2048,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.1
-      },
       {
         "step": 57,
         "loss": 6.2021,
@@ -263,32 +257,39 @@
         "cluster": "identity_memory",
         "language": "english",
         "progress_pct": 32.33
+      },
+      {
+        "step": 81,
+        "loss": 1.6181,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 31.33
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 88,
+    "current_samples": 89,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 412,
+        "remaining_samples": 411,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2912,
+        "remaining_samples": 2911,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9912,
+        "remaining_samples": 9911,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
