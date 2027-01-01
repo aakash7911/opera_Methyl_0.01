@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 34,
-  "samples_added": 80,
-  "ai_generated_questions": 21,
+  "cycles_completed": 35,
+  "samples_added": 81,
+  "ai_generated_questions": 22,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -26,24 +26,25 @@
     "Estoy organizando un viaje de dos semanas por la India y también quiero practicar un poco de hindi y hinglish básico para moverme mejor, además de automatizar recordatorios y reservas desde mi teléfono. ¿Cómo me recomiendas planificar el itinerario, las frases clave y la automatización?",
     "Comment combiner la répétition espacée et le rappel actif pour préparer efficacement un examen chargé dans les deux prochaines semaines ?",
     "পরীক্ষায় কম সময়ে বেশি সিলেবাস রিভিশন করার জন্য স্পেসড রিপিটিশন (Spaced Repetition) এবং অ্যাক্টিভ রিকল (Active Recall) কীভাবে একসাথে ব্যবহার করব? একটি বাস্তব উদাহরণসহ বুঝিয়ে বলো।",
-    "स्पर्धा परीक्षांसाठी वेळेचे व्यवस्थापन करून मॉक टेस्टचे विश्लेषण कसे करावे, जेणेकरून स्कोअर झपाट्याने वाढेल?"
+    "स्पर्धा परीक्षांसाठी वेळेचे व्यवस्थापन करून मॉक टेस्टचे विश्लेषण कसे करावे, जेणेकरून स्कोअर झपाट्याने वाढेल?",
+    "தேர்வு நேரத்தில் பதற்றத்தைக் குறைத்து, படித்த பாடங்களை நீண்ட காலம் நினைவில் வைத்துக்கொள்ள எளிய படிப்புத் திட்டம் மற்றும் நினைவாற்றல் உத்திகளைச் சொல்ல முடியுமா?"
   ],
-  "last_run_at": "2027-01-01 04:45:41",
+  "last_run_at": "2027-01-01 04:54:27",
   "last_cluster": "study_exam_qa",
-  "last_language": "Marathi",
-  "last_prompt": "स्पर्धा परीक्षांसाठी वेळेचे व्यवस्थापन करून मॉक टेस्टचे विश्लेषण कसे करावे, जेणेकरून स्कोअर झपाट्याने वाढेल?",
+  "last_language": "Tamil",
+  "last_prompt": "தேர்வு நேரத்தில் பதற்றத்தைக் குறைத்து, படித்த பாடங்களை நீண்ட காலம் நினைவில் வைத்துக்கொள்ள எளிய படிப்புத் திட்டம் மற்றும் நினைவாற்றல் உத்திகளைச் சொல்ல முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 86,
+  "total_corpus_samples": 87,
   "total_clusters": 10,
-  "vocab_size": 2704,
+  "vocab_size": 2845,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
     "coding_web_dev": 12,
     "identity_memory": 10,
     "image_vision_media": 4,
-    "general_dialogue": 12,
+    "general_dialogue": 13,
     "phone_automation": 8,
     "study_exam_qa": 2,
     "detailed_code_gen": 3,
@@ -52,11 +53,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 80,
+    "step": 81,
     "target_steps": 2000,
-    "progress_pct": 30.23,
-    "total_tokens_trained": 5058,
-    "vocab_size": 513,
+    "progress_pct": 31.12,
+    "total_tokens_trained": 5129,
+    "vocab_size": 517,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -65,16 +66,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.79,
+    "current_loss": 1.6506,
     "best_loss": 0.7913,
-    "perplexity": 5.99,
+    "perplexity": 5.21,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
       "coding_web_dev": 12,
       "identity_memory": 5,
       "image_vision_media": 4,
-      "general_dialogue": 12,
+      "general_dialogue": 13,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -85,16 +86,10 @@
       "english": 21,
       "hindi_devanagari": 10,
       "european_latin": 5,
-      "cjk_japanese": 1
+      "cjk_japanese": 1,
+      "indic_regional": 1
     },
     "loss_history": [
-      {
-        "step": 56,
-        "loss": 6.2048,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 2.1
-      },
       {
         "step": 57,
         "loss": 6.2021,
@@ -262,32 +257,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.23
+      },
+      {
+        "step": 81,
+        "loss": 1.6506,
+        "cluster": "general_dialogue",
+        "language": "indic_regional",
+        "progress_pct": 31.12
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 86,
+    "current_samples": 87,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 414,
+        "remaining_samples": 413,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2914,
+        "remaining_samples": 2913,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9914,
+        "remaining_samples": 9913,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
