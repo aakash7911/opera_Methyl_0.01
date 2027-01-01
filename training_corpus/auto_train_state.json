@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 22,
-  "samples_added": 72,
-  "ai_generated_questions": 10,
+  "cycles_completed": 23,
+  "samples_added": 73,
+  "ai_generated_questions": 11,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -18,22 +18,23 @@
     "メチル、JSONファイルに保存できる完全で詳細なマルチファイルのPythonタスク管理CLIアプリを作ってください。タスクの追加、一覧表示、完了切り替え、削除、フィルタリングができるようにし、`FILE: パス` 形式で複数ファイルのコードを書いてください。",
     "मेथिल, मुझे एक पूरा, विस्तृत और सीधे चलने वाला मल्टी-फ़ाइल Python CLI हैबिट और स्ट्रीक ट्रैकर ऐप बनाकर दो। इसमें आदतें जोड़ने, पूरा करने, दिन बदलने पर स्ट्रीक गिनने और JSON फ़ाइल में डेटा सहेजने की सुविधा हो।",
     "Methyl, can you write a complete, detailed, and runnable multi-file FastAPI application with SQLite persistence for tracking daily habits and completion streaks, including CRUD endpoints, streak calculation logic, and Pydantic validation?",
-    "Methyl, estoy organizando un viaje de 5 días a la Ciudad de México y quiero equilibrar comida callejera, museos y caminatas sin agotarme. ¿Cómo estructurarías un itinerario práctico día por día y qué consejos rápidos me darías sobre transporte y pagos?"
+    "Methyl, estoy organizando un viaje de 5 días a la Ciudad de México y quiero equilibrar comida callejera, museos y caminatas sin agotarme. ¿Cómo estructurarías un itinerario práctico día por día y qué consejos rápidos me darías sobre transporte y pagos?",
+    "Methyl, j'organise un voyage de 4 jours à Lyon en train et je veux un itinéraire équilibré entre gastronomie, histoire et balades à pied, avec des conseils pratiques sur les transports locaux et les réservations à anticiper."
   ],
-  "last_run_at": "2027-01-01 10:19:05",
+  "last_run_at": "2027-01-01 10:26:03",
   "last_cluster": "multilingual_all",
-  "last_language": "Spanish",
-  "last_prompt": "Methyl, estoy organizando un viaje de 5 días a la Ciudad de México y quiero equilibrar comida callejera, museos y caminatas sin agotarme. ¿Cómo estructurarías un itinerario práctico día por día y qué consejos rápidos me darías sobre transporte y pagos?",
+  "last_language": "French",
+  "last_prompt": "Methyl, j'organise un voyage de 4 jours à Lyon en train et je veux un itinéraire équilibré entre gastronomie, histoire et balades à pied, avec des conseils pratiques sur les transports locaux et les réservations à anticiper.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 80,
+  "total_corpus_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 1980,
+  "vocab_size": 2096,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 12,
-    "identity_memory": 13,
+    "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 6,
     "phone_automation": 8,
@@ -44,11 +45,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 72,
+    "step": 73,
     "target_steps": 2000,
-    "progress_pct": 32.47,
-    "total_tokens_trained": 4490,
-    "vocab_size": 481,
+    "progress_pct": 32.19,
+    "total_tokens_trained": 4561,
+    "vocab_size": 485,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -57,14 +58,14 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.3862,
+    "current_loss": 1.4364,
     "best_loss": 0.8037,
-    "perplexity": 4.0,
+    "perplexity": 4.21,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 12,
-      "identity_memory": 6,
+      "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 6,
       "phone_automation": 8,
@@ -76,18 +77,11 @@
       "hinglish": 42,
       "english": 21,
       "hindi_devanagari": 5,
-      "european_latin": 2,
+      "european_latin": 3,
       "indic_regional": 1,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 48,
-        "loss": 6.204,
-        "cluster": "general_dialogue",
-        "language": "hinglish",
-        "progress_pct": 1.85
-      },
       {
         "step": 49,
         "loss": 6.2191,
@@ -255,32 +249,39 @@
         "cluster": "identity_memory",
         "language": "european_latin",
         "progress_pct": 32.47
+      },
+      {
+        "step": 73,
+        "loss": 1.4364,
+        "cluster": "identity_memory",
+        "language": "european_latin",
+        "progress_pct": 32.19
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 80,
+    "current_samples": 81,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 420,
+        "remaining_samples": 419,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2920,
+        "remaining_samples": 2919,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9920,
+        "remaining_samples": 9919,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
