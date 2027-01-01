@@ -1,11 +1,11 @@
 {
   "schema": "methyl-transformer-llm-v1",
   "backend": "pure_python",
-  "step": 77,
+  "step": 78,
   "target_steps": 2000,
-  "progress_pct": 32.08,
-  "total_tokens_trained": 4845,
-  "vocab_size": 501,
+  "progress_pct": 32.79,
+  "total_tokens_trained": 4916,
+  "vocab_size": 505,
   "max_vocab": 521,
   "architecture": {
     "d_model": 48,
@@ -14,15 +14,15 @@
     "ctx_len": 72
   },
   "initial_loss": 6.2502,
-  "current_loss": 1.4754,
+  "current_loss": 1.3663,
   "best_loss": 0.8037,
-  "perplexity": 4.37,
+  "perplexity": 3.92,
   "clusters_trained": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 13,
     "identity_memory": 7,
-    "image_vision_media": 4,
+    "image_vision_media": 5,
     "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
@@ -30,7 +30,7 @@
     "web_research_task": 1
   },
   "languages_trained": {
-    "hinglish": 42,
+    "hinglish": 43,
     "english": 21,
     "hindi_devanagari": 7,
     "european_latin": 3,
@@ -38,13 +38,6 @@
     "cjk_japanese": 2
   },
   "loss_history": [
-    {
-      "step": 53,
-      "loss": 6.1889,
-      "cluster": "greeting_casual",
-      "language": "english",
-      "progress_pct": 2.1
-    },
     {
       "step": 54,
       "loss": 6.1845,
@@ -212,6 +205,13 @@
       "cluster": "general_dialogue",
       "language": "cjk_japanese",
       "progress_pct": 32.08
+    },
+    {
+      "step": 78,
+      "loss": 1.3663,
+      "cluster": "image_vision_media",
+      "language": "hinglish",
+      "progress_pct": 32.79
     }
   ],
   "updated_at": "2026-12-16 15:57:45",
@@ -228,7 +228,7 @@
       "<code_end>"
     ],
     "base_vocab_size": 265,
-    "vocab_size": 501,
+    "vocab_size": 505,
     "merges": [
       [
         110,
@@ -1409,6 +1409,26 @@
         497,
         138,
         500
+      ],
+      [
+        130,
+        110,
+        501
+      ],
+      [
+        121,
+        301,
+        502
+      ],
+      [
+        473,
+        273,
+        503
+      ],
+      [
+        503,
+        125,
+        504
       ]
     ]
   }
