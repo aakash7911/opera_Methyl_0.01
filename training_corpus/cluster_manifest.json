@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 10:19:04",
-  "total_samples": 80,
+  "updated_at": "2027-01-01 10:26:02",
+  "total_samples": 81,
   "total_clusters": 10,
-  "vocab_size": 1980,
+  "vocab_size": 2096,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -83,28 +83,28 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 13,
+      "samples": 14,
       "languages": {
         "hinglish": 6,
         "hindi_devanagari": 6,
-        "european_latin": 1
+        "european_latin": 2
       },
       "top_tokens": [
         "kiya",
-        "y",
-        "name",
-        "de",
-        "día",
         "un",
+        "y",
+        "de",
+        "et",
+        "name",
+        "día",
+        "methyl",
         "अलग",
         "के",
-        "5",
-        "acha",
-        "agotarme",
-        "callejera"
+        "4",
+        "5"
       ],
-      "avg_quality": 0.971,
-      "updated_at": "2027-01-01 10:19:04"
+      "avg_quality": 0.968,
+      "updated_at": "2027-01-01 10:26:02"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -330,6 +330,7 @@
     "8933f8f67c174e778f9047f9",
     "4a2dd86a6bd27429dbea38b9",
     "9e2bb4a1bfb37170ffad89ef",
-    "325b4bd507a7cff744b1f7ca"
+    "325b4bd507a7cff744b1f7ca",
+    "164d63e805ffcd980917dcb6"
   ]
 }
