@@ -1,36 +1,36 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 11:57:19",
-  "total_samples": 94,
+  "updated_at": "2027-01-01 12:03:36",
+  "total_samples": 95,
   "total_clusters": 10,
-  "vocab_size": 3315,
+  "vocab_size": 3374,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "greeting_casual": {
       "shard": "clusters/greeting_casual.jsonl",
-      "samples": 30,
+      "samples": 31,
       "languages": {
-        "hinglish": 15,
+        "hinglish": 16,
         "english": 15
       },
       "top_tokens": [
         "hello",
         "nhi",
         "hii",
+        "aur",
+        "hi",
         "aa",
         "btao",
+        "ek",
         "h",
-        "hi",
         "ho",
         "kam",
-        "kese",
-        "kiya",
-        "koi"
+        "kese"
       ],
-      "avg_quality": 0.936,
-      "updated_at": "2026-12-16 15:28:44"
+      "avg_quality": 0.937,
+      "updated_at": "2027-01-01 12:03:36"
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
@@ -347,6 +347,7 @@
     "8e0c90702d3580d122fb7ec6",
     "7d3b3c08e9461a98c1e801cf",
     "dcf5bac6962b7002d51286c5",
-    "e0203a05c573f1d220bc5a48"
+    "e0203a05c573f1d220bc5a48",
+    "ad264483e6e1d0196475d9b3"
   ]
 }
