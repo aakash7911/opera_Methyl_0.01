@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 42,
-  "samples_added": 91,
-  "ai_generated_questions": 29,
+  "cycles_completed": 43,
+  "samples_added": 92,
+  "ai_generated_questions": 30,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -37,21 +37,22 @@
     "Methyl, I'm hosting a small dinner party next weekend with friends who speak English, Hindi, and Hinglish, and I want to mix fusion snacks, set up a shared music playlist, and automate a quick reminder for everyone—how should I organize everything?",
     "Methyl, estoy preparando un viaje de 4 días a Oaxaca y quiero hacer una ruta bien organizada entre el centro histórico, las zonas arqueológicas y la comida tradicional. ¿Qué lugares me recomiendas priorizar y cómo conviene distribuir los días?",
     "Methyl, je dois comparer trois outils open-source d'automatisation web (Playwright, Puppeteer et Selenium) pour un projet de collecte de données. Peux-tu faire une recherche rapide sur leurs points forts, leurs limites actuelles et m'aider à choisir le plus adapté ?",
-    "মিথাইল, আমাকে পাইথন (Python) ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) কমান্ড-লাইন ব্যক্তিগত খরচের হিসাব রাখার (CLI Expense Tracker) প্রজেক্ট তৈরি করে দাও, যেখানে SQLite ডাটাবেস ব্যবহার করা হবে এবং মাসিক খরচের সারসংক্ষেপ দেখা যাবে। একাধিক ফাইলে `FILE: path` ফরম্যাটে কোড দাও।"
+    "মিথাইল, আমাকে পাইথন (Python) ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) কমান্ড-লাইন ব্যক্তিগত খরচের হিসাব রাখার (CLI Expense Tracker) প্রজেক্ট তৈরি করে দাও, যেখানে SQLite ডাটাবেস ব্যবহার করা হবে এবং মাসিক খরচের সারসংক্ষেপ দেখা যাবে। একাধিক ফাইলে `FILE: path` ফরম্যাটে কোড দাও।",
+    "मिथाइल, मला Python वापरून एक संपूर्ण, चालवता येणारा (runnable) मल्टी-फाइल खर्च आणि बजेट ट्रॅकर (Expense & Budget Tracker) CLI प्रकल्प तयार करून देशील का? यामध्ये SQLite डेटाबेसमध्ये खर्च नोंदवणे, श्रेणीनुसार (category) मासिक सारांश पाहणे आणि CSV फाइलमध्ये डेटा एक्सपोर्ट करण्याची सुविधा असावी."
   ],
-  "last_run_at": "2027-01-01 12:39:58",
+  "last_run_at": "2027-01-01 12:46:30",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Bengali",
-  "last_prompt": "মিথাইল, আমাকে পাইথন (Python) ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) কমান্ড-লাইন ব্যক্তিগত খরচের হিসাব রাখার (CLI Expense Tracker) প্রজেক্ট তৈরি করে দাও, যেখানে SQLite ডাটাবেস ব্যবহার করা হবে এবং মাসিক খরচের সারসংক্ষেপ দেখা যাবে। একাধিক ফাইলে `FILE: path` ফরম্যাটে কোড দাও।",
+  "last_language": "Marathi",
+  "last_prompt": "मिथाइल, मला Python वापरून एक संपूर्ण, चालवता येणारा (runnable) मल्टी-फाइल खर्च आणि बजेट ट्रॅकर (Expense & Budget Tracker) CLI प्रकल्प तयार करून देशील का? यामध्ये SQLite डेटाबेसमध्ये खर्च नोंदवणे, श्रेणीनुसार (category) मासिक सारांश पाहणे आणि CSV फाइलमध्ये डेटा एक्सपोर्ट करण्याची सुविधा असावी.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 99,
+  "total_corpus_samples": 100,
   "total_clusters": 10,
-  "vocab_size": 3628,
+  "vocab_size": 3660,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
-    "coding_web_dev": 14,
+    "coding_web_dev": 15,
     "identity_memory": 18,
     "image_vision_media": 5,
     "general_dialogue": 14,
@@ -63,10 +64,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 91,
+    "step": 92,
     "target_steps": 2000,
-    "progress_pct": 28.95,
-    "total_tokens_trained": 5839,
+    "progress_pct": 28.65,
+    "total_tokens_trained": 5910,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -76,13 +77,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.0547,
+    "current_loss": 2.1073,
     "best_loss": 0.8037,
-    "perplexity": 7.8,
+    "perplexity": 8.23,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 14,
+      "coding_web_dev": 15,
       "identity_memory": 11,
       "image_vision_media": 5,
       "general_dialogue": 14,
@@ -94,19 +95,12 @@
     "languages_trained": {
       "hinglish": 44,
       "english": 23,
-      "hindi_devanagari": 11,
+      "hindi_devanagari": 12,
       "european_latin": 7,
       "indic_regional": 3,
       "cjk_japanese": 3
     },
     "loss_history": [
-      {
-        "step": 67,
-        "loss": 0.9206,
-        "cluster": "coding_web_dev",
-        "language": "hinglish",
-        "progress_pct": 35.19
-      },
       {
         "step": 68,
         "loss": 1.2027,
@@ -274,32 +268,39 @@
         "cluster": "coding_web_dev",
         "language": "hindi_devanagari",
         "progress_pct": 28.95
+      },
+      {
+        "step": 92,
+        "loss": 2.1073,
+        "cluster": "coding_web_dev",
+        "language": "hindi_devanagari",
+        "progress_pct": 28.65
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 99,
+    "current_samples": 100,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 401,
+        "remaining_samples": 400,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2901,
+        "remaining_samples": 2900,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9901,
+        "remaining_samples": 9900,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
