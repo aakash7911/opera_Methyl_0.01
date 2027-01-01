@@ -1,19 +1,19 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 06:30:42",
-  "total_samples": 99,
+  "updated_at": "2027-01-01 08:59:06",
+  "total_samples": 104,
   "total_clusters": 10,
-  "vocab_size": 3867,
+  "vocab_size": 3894,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "greeting_casual": {
       "shard": "clusters/greeting_casual.jsonl",
-      "samples": 30,
+      "samples": 32,
       "languages": {
-        "hinglish": 15,
-        "english": 15
+        "hinglish": 16,
+        "english": 16
       },
       "top_tokens": [
         "hello",
@@ -29,8 +29,8 @@
         "kiya",
         "koi"
       ],
-      "avg_quality": 0.936,
-      "updated_at": "2026-12-16 15:28:44"
+      "avg_quality": 0.937,
+      "updated_at": "2027-01-01 08:59:06"
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
@@ -111,27 +111,27 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 4,
+      "samples": 7,
       "languages": {
         "english": 1,
-        "hinglish": 3
+        "hinglish": 6
       },
       "top_tokens": [
         "ek",
         "ho",
         "image",
+        "kiay",
+        "mene",
+        "nhi",
+        "photo",
+        "attached",
+        "aur",
         "banao",
-        "betha",
-        "bola",
-        "boy",
-        "breanch",
-        "city",
-        "cosmic",
-        "creat",
-        "cyberpunk"
+        "batao",
+        "betha"
       ],
-      "avg_quality": 0.984,
-      "updated_at": "2026-12-16 15:28:43"
+      "avg_quality": 0.951,
+      "updated_at": "2027-01-01 08:59:06"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -358,6 +358,11 @@
     "aea1bff3a6c8d1d36a0633fb",
     "204f4403f6fe2eaf4483013a",
     "82d8c12e3e479a0d902f2c6b",
-    "90e1e66376c90a58c3fdcb96"
+    "90e1e66376c90a58c3fdcb96",
+    "d99c7dcc76d909aca71caa68",
+    "83630fd86218218a0efbf3b6",
+    "c0eb83847dedfcaf49b9c576",
+    "7a23b56bb25d36253c60ee04",
+    "0bb3f9c6d5156521c72f7f17"
   ]
 }

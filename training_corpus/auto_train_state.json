@@ -2,10 +2,10 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 48,
-  "samples_added": 93,
+  "cycles_completed": 49,
+  "samples_added": 98,
   "ai_generated_questions": 34,
-  "consolidated_turns": 60,
+  "consolidated_turns": 65,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
     "अलग-अलग वेबसाइटों से सही और भरोसेमंद जानकारी इकट्ठा करने के लिए वेब रिसर्च के दौरान किन बातों का ध्यान रखना चाहिए?",
@@ -41,21 +41,21 @@
     "मुझे FastAPI और SQLite के साथ एक पूरा, चलने योग्य (runnable) पर्सनल खर्च ट्रैकर API चाहिए जिसमें फ़िल्टरिंग और कुल खर्च की गणना हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना और पूरा कोड दें।",
     "I am planning a 4-day trip across northern India next month and want to switch smoothly between English, Hindi, and Hinglish while keeping track of my train bookings, hotel options, and packing notes. How can we organize this together, and what should I keep in mind for traveling across different states with varying languages and local conditions?"
   ],
-  "last_run_at": "2027-01-01 06:30:42",
-  "last_cluster": "multilingual_all",
-  "last_language": "English",
-  "last_prompt": "I am planning a 4-day trip across northern India next month and want to switch smoothly between English, Hindi, and Hinglish while keeping track of my train bookings, hotel options, and packing notes. How can we organize this together, and what should I keep in mind for traveling across different states with varying languages and local conditions?",
-  "last_teacher": "browser_teacher",
-  "last_error": "",
-  "total_corpus_samples": 99,
+  "last_run_at": "2027-01-01 08:59:51",
+  "last_cluster": "study_exam_qa",
+  "last_language": "Spanish",
+  "last_prompt": "1st sem web development exam ke important questions batao",
+  "last_teacher": "consolidation_only",
+  "last_error": "The read operation timed out",
+  "total_corpus_samples": 104,
   "total_clusters": 10,
-  "vocab_size": 3867,
+  "vocab_size": 3894,
   "cluster_counts": {
-    "greeting_casual": 30,
+    "greeting_casual": 32,
     "multilingual_all": 4,
     "coding_web_dev": 12,
     "identity_memory": 11,
-    "image_vision_media": 4,
+    "image_vision_media": 7,
     "general_dialogue": 20,
     "phone_automation": 8,
     "study_exam_qa": 3,
@@ -64,11 +64,11 @@
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
-    "backend": "pure_python",
-    "step": 93,
+    "backend": "numpy",
+    "step": 98,
     "target_steps": 2000,
-    "progress_pct": 28.47,
-    "total_tokens_trained": 5981,
+    "progress_pct": 3.43,
+    "total_tokens_trained": 6277,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -78,15 +78,15 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 2.1416,
+    "current_loss": 6.2104,
     "best_loss": 0.7913,
-    "perplexity": 8.51,
+    "perplexity": 497.9,
     "clusters_trained": {
-      "greeting_casual": 30,
+      "greeting_casual": 32,
       "multilingual_all": 4,
       "coding_web_dev": 12,
       "identity_memory": 6,
-      "image_vision_media": 4,
+      "image_vision_media": 7,
       "general_dialogue": 20,
       "phone_automation": 8,
       "study_exam_qa": 3,
@@ -94,49 +94,14 @@
       "web_research_task": 3
     },
     "languages_trained": {
-      "hinglish": 45,
-      "english": 23,
+      "hinglish": 49,
+      "english": 24,
       "hindi_devanagari": 14,
       "european_latin": 6,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 69,
-        "loss": 1.5237,
-        "cluster": "general_dialogue",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.52
-      },
-      {
-        "step": 70,
-        "loss": 1.1346,
-        "cluster": "general_dialogue",
-        "language": "cjk_japanese",
-        "progress_pct": 33.96
-      },
-      {
-        "step": 71,
-        "loss": 1.2657,
-        "cluster": "web_research_task",
-        "language": "hinglish",
-        "progress_pct": 33.18
-      },
-      {
-        "step": 72,
-        "loss": 1.484,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 31.86
-      },
-      {
-        "step": 73,
-        "loss": 1.4013,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 32.41
-      },
       {
         "step": 74,
         "loss": 1.7527,
@@ -276,32 +241,67 @@
         "cluster": "multilingual_all",
         "language": "english",
         "progress_pct": 28.47
+      },
+      {
+        "step": 94,
+        "loss": 6.2008,
+        "cluster": "greeting_casual",
+        "language": "english",
+        "progress_pct": 3.36
+      },
+      {
+        "step": 95,
+        "loss": 6.1905,
+        "cluster": "image_vision_media",
+        "language": "hinglish",
+        "progress_pct": 3.46
+      },
+      {
+        "step": 96,
+        "loss": 6.2134,
+        "cluster": "image_vision_media",
+        "language": "hinglish",
+        "progress_pct": 3.35
+      },
+      {
+        "step": 97,
+        "loss": 6.1856,
+        "cluster": "greeting_casual",
+        "language": "hinglish",
+        "progress_pct": 3.55
+      },
+      {
+        "step": 98,
+        "loss": 6.2104,
+        "cluster": "image_vision_media",
+        "language": "hinglish",
+        "progress_pct": 3.43
       }
     ],
-    "updated_at": "2026-12-16 15:57:45"
+    "updated_at": "2027-01-01 08:59:06"
   },
   "roadmap": {
-    "current_samples": 99,
+    "current_samples": 104,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 401,
+        "remaining_samples": 396,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2901,
+        "remaining_samples": 2896,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9901,
+        "remaining_samples": 9896,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
