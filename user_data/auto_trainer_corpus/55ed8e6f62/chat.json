@@ -1,0 +1,23 @@
+{
+  "chat_id": "55ed8e6f62",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2027-01-01 09:11:46",
+  "updated_at": "2027-01-01 09:13:39",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'study_exam_qa'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [\u092e\u0932\u093e \u092a\u0941\u0923\u094d\u092f\u093e\u0939\u0942\u0928 \u092e\u0939\u093e\u092c\u0933\u0947\u0936\u094d\u0935\u0930\u0932\u093e \u091c\u093e\u0924\u093e\u0928\u093e \u0935\u093e\u091f\u0947\u0924 \u0932\u093e\u0917\u0923\u093e\u0931\u094d\u092f\u093e \u0925\u0902\u0921 \u0939\u0935\u0947\u091a\u0940 ; \u0b85\u0b9f\u0bc1\u0ba4\u0bcd\u0ba4 \u0bae\u0bbe\u0ba4\u0bae\u0bcd \u0ba8\u0bbe\u0ba9\u0bcd \u0baa\u0bc6\u0b99\u0bcd\u0b95\u0bb3\u0bc2\u0bb0\u0bc1\u0bb5\u0bbf\u0bb2\u0bbf\u0bb0\u0bc1\u0ba8\u0bcd\u0ba4\u0bc1 \u0b95\u0bca\u0b9f\u0bc8\u0b95\u0bcd\u0b95\u0bbe\u0ba9\u0bb2\u0bc1\u0b95\u0bcd\u0b95\u0bc1 \u0b95\u0bbe\u0bb0\u0bcd \u0baa; \u6765\u67083\u65e5\u9593\u3067\u4eac\u90fd\u3092\u5de1\u308b\u30e2\u30c7\u30eb\u30b3\u30fc\u30b9\u3068\u3001\u6df7\u96d1\u3092\u907f\u3051\u3066\u52b9\u7387\u3088\u304f\u56de\u308b\u305f\u3081\u306eWeb\u30ea\u30b5\u30fc\u30c1\u306e\u30b3\u30c4\u3092\u6559\u3048\u3066\u304f\u3060\u3055\u3044\u3002\u521d\u3081\u3066\u884c\u304f\u306e\u3067; Main next month Bengaluru se Coorg 3 din ke liye budget frie; \u092e\u0941\u091d\u0947 FastAPI \u0914\u0930 SQLite \u0915\u0947 \u0938\u093e\u0925 \u090f\u0915 \u092a\u0942\u0930\u093e, \u091a\u0932\u0928\u0947 \u092f\u094b\u0917\u094d\u092f (runnable); I am planning a 4-day trip across northern India next month ]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2027-01-01 09:13:39",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfC\u00f3mo puedo estructurar un plan de repaso efectivo de tres semanas para un examen final de biolog\u00eda celular y evitar quedarme atr\u00e1s en los temas m\u00e1s densos? || ANSWER: Para preparar un examen final de biolog\u00eda celular en tres semanas sin saturarte, conviene dividir el tiempo seg\u00fan el peso del temario y la dificultad real de cada bloque, priorizando la comprensi\u00f3n de procesos sobre la memorizaci\u00f3n aislada.\n\n- Semana 1 (Bases y estructura): Repasa composici\u00f3n de membranas, transporte pasivo y activo, citoesqueleto y organizaci\u00f3n de org\u00e1nulos. Al terminar cada tema, dibuja de memoria los componentes y anota qu\u00e9 ocurrir\u00eda si falla una prote\u00edna clave.\n\n- Semana 2 (Bioenerg\u00e9tica y se\u00f1alizaci\u00f3n): Concentra el esfuerzo en respiraci\u00f3n celular, fotos\u00edntesis, rutas metab\u00f3licas centrales y transducci\u00f3n de se\u00f1ales. Aqu\u00ed suele estar la mayor parte de los problemas de aplicaci\u00f3n en examen, as\u00ed que haz ejercicios pr\u00e1cticos cada dos d\u00edas.\n\n- Semana 3 (Ciclo celular, expresi\u00f3n g\u00e9nica y simulacros): Revisa mitosis, meiosis, puntos de control, replicaci\u00f3n, transcripci\u00f3n y traducci\u00f3n. Reserva los \u00faltimos cuatro o cinco d\u00edas para ex\u00e1menes de pr\u00e1ctica cronometrados y para corregir errores espec\u00edficos.\n\nUn h\u00e1bito muy \u00fatil durante todo el proceso es aplicar el recuerdo activo al final de cada sesi\u00f3n: cierra los apuntes y explica en voz alta c\u00f3mo se conecta un proceso con otro, por ejemplo c\u00f3mo una se\u00f1al extracelular termina modificando la expresi\u00f3n de un gen. Si un concepto sigue sin quedar claro tras intentarlo dos veces, m\u00e1rcalo para repasarlo al d\u00eda siguiente en vez de quedarte atascado horas en el mismo punto.",
+      "timestamp": "2027-01-01 09:13:39",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
