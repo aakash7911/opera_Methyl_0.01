@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 13:14:21",
-  "total_samples": 104,
+  "updated_at": "2027-01-01 13:21:11",
+  "total_samples": 105,
   "total_clusters": 10,
-  "vocab_size": 3769,
+  "vocab_size": 3793,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -209,27 +209,27 @@
     },
     "detailed_code_gen": {
       "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 2,
+      "samples": 3,
       "languages": {
         "hinglish": 1,
-        "english": 1
+        "english": 2
       },
       "top_tokens": [
         "y",
         "x",
         "b",
+        "can",
+        "complete",
+        "file",
+        "methyl",
         "point",
         "2",
         "2d",
         "aa",
-        "application",
-        "bhi",
-        "calculation",
-        "can",
-        "complete"
+        "across"
       ],
-      "avg_quality": 0.974,
-      "updated_at": "2027-01-01 10:12:52"
+      "avg_quality": 0.983,
+      "updated_at": "2027-01-01 13:21:11"
     },
     "web_research_task": {
       "shard": "clusters/web_research_task.jsonl",
@@ -359,6 +359,7 @@
     "746691a4f375be0770ae0f1a",
     "a13ed966df4f8dc8ed982a29",
     "5de0affdc2f49eccf3ae7d72",
-    "01207e181500f957170c2472"
+    "01207e181500f957170c2472",
+    "ab7f93c88a0b222d53c6e98b"
   ]
 }
