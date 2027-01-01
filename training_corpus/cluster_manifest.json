@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 02:12:33",
-  "total_samples": 72,
+  "updated_at": "2027-01-01 02:20:11",
+  "total_samples": 73,
   "total_clusters": 10,
-  "vocab_size": 1579,
+  "vocab_size": 1681,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -56,11 +56,12 @@
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
-      "samples": 7,
+      "samples": 8,
       "languages": {
         "hinglish": 5,
         "english": 1,
-        "hindi_devanagari": 1
+        "hindi_devanagari": 1,
+        "european_latin": 1
       },
       "top_tokens": [
         "aa",
@@ -72,12 +73,12 @@
         "এবং",
         "ane",
         "aur",
+        "automatiser",
         "banao",
-        "bhi",
-        "code"
+        "bhi"
       ],
-      "avg_quality": 0.983,
-      "updated_at": "2027-01-01 01:59:08"
+      "avg_quality": 0.98,
+      "updated_at": "2027-01-01 02:20:11"
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
@@ -318,6 +319,7 @@
     "ca179ba222dca1b7a777d42b",
     "e4202afb6e20269718177fed",
     "0fc13648dbb23afefde7efb9",
-    "460a5732d71fe70fd585bc53"
+    "460a5732d71fe70fd585bc53",
+    "6ccf449f07a9c3cb91ec3a3e"
   ]
 }
