@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 45,
-  "samples_added": 94,
-  "ai_generated_questions": 32,
+  "cycles_completed": 46,
+  "samples_added": 95,
+  "ai_generated_questions": 33,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -40,21 +40,22 @@
     "মিথাইল, আমাকে পাইথন (Python) ব্যবহার করে একটি সম্পূর্ণ, বিস্তারিত এবং চালানো যায় এমন (runnable) কমান্ড-লাইন ব্যক্তিগত খরচের হিসাব রাখার (CLI Expense Tracker) প্রজেক্ট তৈরি করে দাও, যেখানে SQLite ডাটাবেস ব্যবহার করা হবে এবং মাসিক খরচের সারসংক্ষেপ দেখা যাবে। একাধিক ফাইলে `FILE: path` ফরম্যাটে কোড দাও।",
     "मिथाइल, मला Python वापरून एक संपूर्ण, चालवता येणारा (runnable) मल्टी-फाइल खर्च आणि बजेट ट्रॅकर (Expense & Budget Tracker) CLI प्रकल्प तयार करून देशील का? यामध्ये SQLite डेटाबेसमध्ये खर्च नोंदवणे, श्रेणीनुसार (category) मासिक सारांश पाहणे आणि CSV फाइलमध्ये डेटा एक्सपोर्ट करण्याची सुविधा असावी.",
     "மீதைல், எனக்கு FastAPI மற்றும் SQLite பயன்படுத்தி ஒரு முழுமையான, இயக்கக்கூடிய (runnable) பணி மேலாண்மை (Task Manager) REST API செயலியை உருவாக்கிக் கொடுங்கள். இதில் பல கோப்புகள் இருக்க வேண்டும்; ஒவ்வொரு கோப்பையும் `FILE: path` வடிவத்தில் குறிப்பிட்டு விரிவான குறியீட்டைத் தாருங்கள்.",
-    "メチル、SQLiteとPython標準ライブラリだけを使って、習慣トラッカーとポモドーロ集中セッションの記録ができる、そのまま実行可能なマルチファイルCLIツールを作成してください。`FILE: パス` 形式とコードブロックを使って、全ファイルの詳細なコードを提示してください。"
+    "メチル、SQLiteとPython標準ライブラリだけを使って、習慣トラッカーとポモドーロ集中セッションの記録ができる、そのまま実行可能なマルチファイルCLIツールを作成してください。`FILE: パス` 形式とコードブロックを使って、全ファイルの詳細なコードを提示してください。",
+    "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, runnable multi-file CLI expense aur monthly budget tracker bana ke do jisme expenses add karna, category-wise summary dekhna, budget set karna, aur JSON export karna include ho."
   ],
-  "last_run_at": "2027-01-01 13:00:38",
+  "last_run_at": "2027-01-01 13:07:18",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Japanese",
-  "last_prompt": "メチル、SQLiteとPython標準ライブラリだけを使って、習慣トラッカーとポモドーロ集中セッションの記録ができる、そのまま実行可能なマルチファイルCLIツールを作成してください。`FILE: パス` 形式とコードブロックを使って、全ファイルの詳細なコードを提示してください。",
+  "last_language": "Hinglish",
+  "last_prompt": "Methyl, mujhe Python standard library aur SQLite ka use karke ek complete, runnable multi-file CLI expense aur monthly budget tracker bana ke do jisme expenses add karna, category-wise summary dekhna, budget set karna, aur JSON export karna include ho.",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 102,
+  "total_corpus_samples": 103,
   "total_clusters": 10,
-  "vocab_size": 3731,
+  "vocab_size": 3738,
   "cluster_counts": {
     "greeting_casual": 31,
     "multilingual_all": 2,
-    "coding_web_dev": 17,
+    "coding_web_dev": 18,
     "identity_memory": 18,
     "image_vision_media": 5,
     "general_dialogue": 14,
@@ -66,10 +67,10 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 94,
+    "step": 95,
     "target_steps": 2000,
-    "progress_pct": 30.39,
-    "total_tokens_trained": 6052,
+    "progress_pct": 30.74,
+    "total_tokens_trained": 6123,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -79,13 +80,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.8369,
+    "current_loss": 1.7854,
     "best_loss": 0.8037,
-    "perplexity": 6.28,
+    "perplexity": 5.96,
     "clusters_trained": {
       "greeting_casual": 31,
       "multilingual_all": 2,
-      "coding_web_dev": 17,
+      "coding_web_dev": 18,
       "identity_memory": 11,
       "image_vision_media": 5,
       "general_dialogue": 14,
@@ -95,7 +96,7 @@
       "web_research_task": 2
     },
     "languages_trained": {
-      "hinglish": 44,
+      "hinglish": 45,
       "english": 23,
       "hindi_devanagari": 12,
       "european_latin": 7,
@@ -103,13 +104,6 @@
       "cjk_japanese": 4
     },
     "loss_history": [
-      {
-        "step": 70,
-        "loss": 1.5203,
-        "cluster": "coding_web_dev",
-        "language": "hindi_devanagari",
-        "progress_pct": 31.57
-      },
       {
         "step": 71,
         "loss": 1.1424,
@@ -277,32 +271,39 @@
         "cluster": "coding_web_dev",
         "language": "cjk_japanese",
         "progress_pct": 30.39
+      },
+      {
+        "step": 95,
+        "loss": 1.7854,
+        "cluster": "coding_web_dev",
+        "language": "hinglish",
+        "progress_pct": 30.74
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 102,
+    "current_samples": 103,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 398,
+        "remaining_samples": 397,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2898,
+        "remaining_samples": 2897,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9898,
+        "remaining_samples": 9897,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
