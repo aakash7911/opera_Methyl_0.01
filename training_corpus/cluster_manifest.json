@@ -1,19 +1,19 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 13:27:36",
-  "total_samples": 106,
+  "updated_at": "2027-01-01 17:15:10",
+  "total_samples": 111,
   "total_clusters": 10,
-  "vocab_size": 3878,
+  "vocab_size": 3906,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "greeting_casual": {
       "shard": "clusters/greeting_casual.jsonl",
-      "samples": 31,
+      "samples": 33,
       "languages": {
-        "hinglish": 16,
-        "english": 15
+        "hinglish": 17,
+        "english": 16
       },
       "top_tokens": [
         "hello",
@@ -29,8 +29,8 @@
         "kam",
         "kese"
       ],
-      "avg_quality": 0.937,
-      "updated_at": "2027-01-01 12:03:36"
+      "avg_quality": 0.938,
+      "updated_at": "2027-01-01 17:15:10"
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
@@ -112,27 +112,27 @@
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
-      "samples": 5,
+      "samples": 8,
       "languages": {
         "english": 1,
-        "hinglish": 4
+        "hinglish": 7
       },
       "top_tokens": [
-        "ek",
         "aur",
+        "ek",
         "ho",
         "image",
         "aaye",
         "agar",
+        "attached",
         "banana",
         "banani",
         "banao",
         "basic",
-        "batana",
-        "betha"
+        "batana"
       ],
-      "avg_quality": 0.981,
-      "updated_at": "2027-01-01 11:01:20"
+      "avg_quality": 0.953,
+      "updated_at": "2027-01-01 17:15:10"
     },
     "general_dialogue": {
       "shard": "clusters/general_dialogue.jsonl",
@@ -362,6 +362,11 @@
     "5de0affdc2f49eccf3ae7d72",
     "01207e181500f957170c2472",
     "ab7f93c88a0b222d53c6e98b",
-    "1b967ed4b2004c16a26502ce"
+    "1b967ed4b2004c16a26502ce",
+    "d99c7dcc76d909aca71caa68",
+    "83630fd86218218a0efbf3b6",
+    "c0eb83847dedfcaf49b9c576",
+    "7a23b56bb25d36253c60ee04",
+    "0bb3f9c6d5156521c72f7f17"
   ]
 }
