@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 28,
-  "samples_added": 75,
-  "ai_generated_questions": 15,
+  "cycles_completed": 30,
+  "samples_added": 76,
+  "ai_generated_questions": 17,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -21,17 +21,18 @@
     "Peux-tu me fournir un code complet, détaillé et exécutable en Python (avec plusieurs fichiers) pour gérer des tâches quotidiennes avec persistance SQLite en ligne de commande, incluant l'ajout, la liste, la complétion, la suppression et des tests unitaires ?",
     "একটি সম্পূর্ণ, বিস্তারিত এবং চালানোর মতো (runnable) Python CLI Expense Tracker অ্যাপ্লিকেশন তৈরি করে দাও, যেখানে SQLite ডাটাবেস ব্যবহার করা হবে এবং ফাইলগুলো আলাদা মডিউলে ভাগ করা থাকবে (`FILE: path` ফরম্যাটে প্রতিটি ফাইল দেখাতে হবে)। এতে খরচ যোগ করা, তালিকা দেখা, ক্যাটাগরি অনুযায়ী সামারি দেখা এবং CSV ফাইলে এক্সপোর্ট করার সুবিধা থাকতে হবে।",
     "मला Python वापरून एक पूर्ण, तपशीलवार आणि थेट चालवता येण्याजोगे (runnable) CLI खर्च व्यवस्थापन (Expense Tracker) ॲप तयार करून दे. त्यात JSON मध्ये डेटा सेव्ह करणे, नवीन खर्च जोडणे, श्रेणी (category) नुसार एकूण खर्च पाहणे आणि सर्व नोंदी दाखवणे हे पर्याय हवेत. मल्टी-फाइल रचनेत (`FILE: path` आणि कोड ब्लॉक्ससह) संपूर्ण कोड दे.",
-    "Mujhe Python mein ek complete, detailed aur runnable multi-file CLI Expense & Budget Tracker bana kar do jisme SQLite database, category-wise summary, aur CSV export ho. `FILE: path` format mein saari files aur unka full code share karo."
+    "Mujhe Python mein ek complete, detailed aur runnable multi-file CLI Expense & Budget Tracker bana kar do jisme SQLite database, category-wise summary, aur CSV export ho. `FILE: path` format mein saari files aur unka full code share karo.",
+    "Can you build a complete, detailed, and runnable multi-file Python service using asyncio and SQLite that implements a persistent job queue with exponential backoff retries, dead-letter handling, and a clean CLI interface?"
   ],
-  "last_run_at": "2027-01-01 04:01:04",
+  "last_run_at": "2027-01-01 04:16:41",
   "last_cluster": "detailed_code_gen",
-  "last_language": "Hinglish",
-  "last_prompt": "Mujhe Python mein ek complete, detailed aur runnable multi-file CLI Expense & Budget Tracker bana kar do jisme SQLite database, category-wise summary, aur CSV export ho. `FILE: path` format mein saari files aur unka full code share karo.",
+  "last_language": "English",
+  "last_prompt": "Can you build a complete, detailed, and runnable multi-file Python service using asyncio and SQLite that implements a persistent job queue with exponential backoff retries, dead-letter handling, and a clean CLI interface?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 81,
+  "total_corpus_samples": 82,
   "total_clusters": 10,
-  "vocab_size": 2243,
+  "vocab_size": 2277,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 2,
@@ -41,17 +42,17 @@
     "general_dialogue": 9,
     "phone_automation": 8,
     "study_exam_qa": 2,
-    "detailed_code_gen": 2,
+    "detailed_code_gen": 3,
     "web_research_task": 2
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 75,
+    "step": 76,
     "target_steps": 2000,
-    "progress_pct": 31.89,
-    "total_tokens_trained": 4703,
-    "vocab_size": 493,
+    "progress_pct": 30.98,
+    "total_tokens_trained": 4774,
+    "vocab_size": 497,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -60,9 +61,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.4957,
+    "current_loss": 1.6481,
     "best_loss": 0.7913,
-    "perplexity": 4.46,
+    "perplexity": 5.2,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 2,
@@ -72,24 +73,17 @@
       "general_dialogue": 9,
       "phone_automation": 8,
       "study_exam_qa": 2,
-      "detailed_code_gen": 1,
+      "detailed_code_gen": 2,
       "web_research_task": 2
     },
     "languages_trained": {
       "hinglish": 43,
-      "english": 20,
+      "english": 21,
       "hindi_devanagari": 8,
       "european_latin": 3,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 51,
-        "loss": 6.2139,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 1.88
-      },
       {
         "step": 52,
         "loss": 6.186,
@@ -257,32 +251,39 @@
         "cluster": "coding_web_dev",
         "language": "hinglish",
         "progress_pct": 31.89
+      },
+      {
+        "step": 76,
+        "loss": 1.6481,
+        "cluster": "detailed_code_gen",
+        "language": "english",
+        "progress_pct": 30.98
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 81,
+    "current_samples": 82,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 419,
+        "remaining_samples": 418,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2919,
+        "remaining_samples": 2918,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9919,
+        "remaining_samples": 9918,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
