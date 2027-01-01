@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 02:04:32",
-  "total_samples": 68,
+  "updated_at": "2027-01-01 02:06:18",
+  "total_samples": 69,
   "total_clusters": 10,
-  "vocab_size": 244,
+  "vocab_size": 287,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -81,28 +81,28 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 8,
+      "samples": 9,
       "languages": {
         "hinglish": 5,
-        "hindi_devanagari": 1,
+        "hindi_devanagari": 2,
         "bengali": 2
       },
       "top_tokens": [
         "methyl",
-        "de",
-        "examen",
         "question",
+        "code",
+        "de",
         "ai",
         "akash",
+        "answer",
         "by",
+        "examen",
         "founded",
         "raj",
-        "thorough",
-        "user",
         "you"
       ],
-      "avg_quality": 0.977,
-      "updated_at": "2027-01-01 02:04:32"
+      "avg_quality": 0.983,
+      "updated_at": "2027-01-01 02:06:18"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -313,6 +313,7 @@
     "8e969fba3fa19c487b91e868",
     "3302b7afe817794340f982cc",
     "4b6aa5a69b54976353cc9748",
-    "acacff0741b9222e560c2b55"
+    "acacff0741b9222e560c2b55",
+    "ca179ba222dca1b7a777d42b"
   ]
 }
