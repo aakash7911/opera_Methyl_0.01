@@ -1,0 +1,23 @@
+{
+  "chat_id": "486faa6afb",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2027-01-01 01:53:54",
+  "updated_at": "2027-01-01 02:00:54",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Hindi (Devanagari) for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [Methyl, dentro de tres meses tengo mi examen final de econom; Methyl, j'ai mon examen de droit constitutionnel dans six se; \u09ae\u09c7\u09a5\u09bf\u09b2, \u0986\u09b0 \u09ae\u09be\u09a4\u09cd\u09b0 \u09a6\u09c1\u0987 \u09ae\u09be\u09b8 \u09ac\u09be\u0995\u09bf \u0986\u09ae\u09be\u09b0 \u09ac\u09bf\u09b6\u09cd\u09ac\u09ac\u09bf\u09a6\u09cd\u09af\u09be\u09b2\u09df\u09c7\u09b0 \u09b8\u09c7\u09ae\u09bf\u09b8\u09cd\u099f\u09be\u09b0 ; \u5927\u5b66\u306e\u5b9a\u671f\u8a66\u9a13\u307e\u3067\u3042\u30681\u304b\u6708\u534a\u3057\u304b\u3042\u308a\u307e\u305b\u3093\u3002\u6b74\u53f2\u3068\u6cd5\u5f8b\u306e\u6697\u8a18\u79d1\u76ee\u304c\u91cd\u306a\u3063\u3066\u3044\u3066\u3001\u9650\u3089\u308c\u305f\u6642\u9593\u3067\u52b9\u7387\u3088\u304f\u70b9\u6570\u3092\u4f38\u3070\u3059\u52c9\u5f37; Methyl, mera UPSC prelims ka exam 6 hafte mein hai aur India; I have my AP Biology exam in five weeks and struggle to tell]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2027-01-01 02:00:54",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "Question c\u00f3mo puedo verificar si la informaci\u00f3n de un art\u00edculo o p\u00e1gina web es confiable antes",
+      "timestamp": "2027-01-01 02:00:54",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
