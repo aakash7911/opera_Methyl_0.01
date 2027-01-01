@@ -1,0 +1,23 @@
+{
+  "chat_id": "9ce9394e01",
+  "user_id": "auto_trainer_corpus",
+  "title": "You are Methyl AI founded by Akash Raj. Create 1 uni",
+  "created_at": "2027-01-01 09:17:56",
+  "updated_at": "2027-01-01 09:20:29",
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are Methyl AI founded by Akash Raj. Create 1 unique training pair in Spanish for domain 'web_research_task'. Make QUESTION a realistic helpful user question and write a thorough, natural ANSWER. Avoid: [kisi website se latest information nikalni ho to tum kaise l; \u092e\u0941\u091d\u0947 \u0915\u093f\u0938\u0940 \u0935\u093f\u0937\u092f \u092a\u0930 \u0911\u0928\u0932\u093e\u0907\u0928 \u0936\u094b\u0927 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0905\u0932\u0917-\u0905\u0932\u0917 \u0938\u094d\u0930\u094b\u0924\u094b\u0902 \u0938\u0947 ]. Format strictly as -> QUESTION: <question> || ANSWER: <detailed answer>",
+      "timestamp": "2027-01-01 09:20:29",
+      "files": []
+    },
+    {
+      "role": "assistant",
+      "content": "QUESTION: \u00bfPodr\u00edas ayudarme a comparar las especificaciones t\u00e9cnicas y el precio actual de dos c\u00e1maras mirrorless de entrada en distintas tiendas en l\u00ednea para decidir cu\u00e1l comprar? || ANSWER: Claro que s\u00ed, con gusto te ayudo a compararlas. Para darte informaci\u00f3n confiable y actualizada, primero revisar\u00eda sitios oficiales de los fabricantes para confirmar las fichas t\u00e9cnicas exactas, como el tipo de sensor, el rango de enfoque autom\u00e1tico, la estabilizaci\u00f3n y las opciones de video. Luego consultar\u00eda rese\u00f1as especializadas y foros de usuarios para detectar detalles pr\u00e1cticos, como el rendimiento con poca luz, la ergonom\u00eda o problemas comunes que no siempre se notan en la hoja de datos. Finalmente, contrastar\u00eda precios y disponibilidad en tiendas en l\u00ednea reconocidas, fij\u00e1ndome en si incluyen lente de kit, garant\u00eda local y costos de env\u00edo o impuestos. Al final te presentar\u00eda un resumen claro con las diferencias clave y qu\u00e9 opci\u00f3n conviene m\u00e1s seg\u00fan el uso que le quieras dar, ya sea fotograf\u00eda urbana, viajes o grabaci\u00f3n de video.",
+      "timestamp": "2027-01-01 09:20:29",
+      "files": []
+    }
+  ],
+  "file_summaries": {},
+  "attachments": []
+}
