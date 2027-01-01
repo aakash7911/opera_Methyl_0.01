@@ -1,136 +1,38 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2026-12-26 10:47:43",
-  "total_samples": 26,
-  "total_clusters": 4,
-  "vocab_size": 1011,
+  "updated_at": "2027-01-01 02:00:54",
+  "total_samples": 1,
+  "total_clusters": 1,
+  "vocab_size": 76,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 21,
+      "samples": 1,
       "languages": {
-        "hindi_devanagari": 15,
-        "hinglish": 4,
-        "bengali": 1,
-        "english": 1
+        "bengali": 1
       },
       "top_tokens": [
-        "question",
         "methyl",
-        "ai",
-        "akash",
-        "by",
-        "code",
-        "founded",
-        "raj",
-        "you",
-        "answer",
-        "thorough",
-        "user"
-      ],
-      "avg_quality": 0.981,
-      "updated_at": "2026-12-26 10:47:43"
-    },
-    "detailed_code_gen": {
-      "shard": "clusters/detailed_code_gen.jsonl",
-      "samples": 3,
-      "languages": {
-        "european_latin": 2,
-        "hindi_devanagari": 1
-      },
-      "top_tokens": [
-        "detailed",
-        "code",
-        "complete",
-        "file",
+        "de",
+        "examen",
         "question",
-        "write",
         "1",
         "ai",
         "akash",
         "answer",
         "avoid",
-        "banao"
-      ],
-      "avg_quality": 0.981,
-      "updated_at": "2026-12-26 00:05:16"
-    },
-    "image_vision_media": {
-      "shard": "clusters/image_vision_media.jsonl",
-      "samples": 1,
-      "languages": {
-        "hinglish": 1
-      },
-      "top_tokens": [
-        "ai",
-        "akash",
-        "answer",
-        "asked",
-        "banao",
         "by",
-        "city",
-        "clear",
-        "cluster",
-        "clutter",
-        "cyberpunk",
-        "ek"
+        "create",
+        "dentro"
       ],
       "avg_quality": 1.0,
-      "updated_at": "2026-12-26 03:22:48"
-    },
-    "multilingual_all": {
-      "shard": "clusters/multilingual_all.jsonl",
-      "samples": 1,
-      "languages": {
-        "hinglish": 1
-      },
-      "top_tokens": [
-        "hindi",
-        "hinglish",
-        "you",
-        "ai",
-        "akash",
-        "answer",
-        "asked",
-        "bengali",
-        "by",
-        "clear",
-        "cluster",
-        "clutter"
-      ],
-      "avg_quality": 1.0,
-      "updated_at": "2026-12-26 10:32:37"
+      "updated_at": "2027-01-01 02:00:54"
     }
   },
   "dedup_hashes": [
-    "b9b2df066b5eb61dcfaedbc3",
-    "4ad5bbed6da324c2b1b1f105",
-    "acacff0741b9222e560c2b55",
-    "58b1db494d6be5cf2bd56923",
-    "492b719f99c2db14d2558077",
-    "e7b93d00657c0e1b7832f9c7",
-    "bb26152aa1f043f5d818eb7d",
-    "0cffd07a67a1e34269ec8c91",
-    "ecd92be72a4685caee0f3b84",
-    "e3982c309c62e9ec947f538d",
-    "d4451ae733205812820ee663",
-    "540d899cb26750bfc9e18d5d",
-    "dfeb2bd05c2baeab3a0ab594",
-    "2e035d72efa4dfd7b43d7c0f",
-    "c8511a014f80d03c5d277685",
-    "c3b5058024f18f2f3a87de2c",
-    "82edda591504a09bcafc6ac2",
-    "508045a575975ba1fff390fa",
-    "85184170010eaebbbc93484c",
-    "75b2e9fc4dc51e44b4c75b27",
-    "394ff5a93457378be63981c4",
-    "a782c78cf66d187bac582925",
-    "61e42a279fa944ca9c6deb49",
-    "dad731adbc3025896ee52c7f",
-    "74bacd0505b98e8f8d8a3400",
-    "8dcc2b9ff152124e4edfadb7"
+    "3302b7afe817794340f982cc"
   ]
 }
