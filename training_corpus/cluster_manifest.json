@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 12:18:51",
-  "total_samples": 96,
+  "updated_at": "2027-01-01 12:25:06",
+  "total_samples": 97,
   "total_clusters": 10,
-  "vocab_size": 3444,
+  "vocab_size": 3504,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -85,29 +85,29 @@
     },
     "identity_memory": {
       "shard": "clusters/identity_memory.jsonl",
-      "samples": 17,
+      "samples": 18,
       "languages": {
         "hinglish": 6,
         "hindi_devanagari": 6,
-        "european_latin": 4,
+        "european_latin": 5,
         "english": 1
       },
       "top_tokens": [
         "un",
-        "de",
         "y",
-        "et",
+        "de",
         "methyl",
+        "et",
+        "días",
         "kiya",
-        "name",
-        "can",
         "comida",
         "cómo",
-        "día",
-        "días"
+        "name",
+        "4",
+        "can"
       ],
       "avg_quality": 0.965,
-      "updated_at": "2027-01-01 11:29:19"
+      "updated_at": "2027-01-01 12:25:06"
     },
     "image_vision_media": {
       "shard": "clusters/image_vision_media.jsonl",
@@ -351,6 +351,7 @@
     "dcf5bac6962b7002d51286c5",
     "e0203a05c573f1d220bc5a48",
     "ad264483e6e1d0196475d9b3",
-    "8eefa8eb1e67e06dc5914808"
+    "8eefa8eb1e67e06dc5914808",
+    "7b24e7e3dc17b93ef888ab1e"
   ]
 }
