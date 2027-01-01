@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 46,
-  "samples_added": 91,
-  "ai_generated_questions": 32,
+  "cycles_completed": 47,
+  "samples_added": 92,
+  "ai_generated_questions": 33,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -37,17 +37,18 @@
     "मला पुण्याहून महाबळेश्वरला जाताना वाटेत लागणाऱ्या थंड हवेची ठिकाणे, पाहण्यासारखी ठिकाणे आणि स्थानिक खाण्यापिण्याच्या पर्यायांची सविस्तर माहिती शोधून द्या.",
     "அடுத்த மாதம் நான் பெங்களூருவிலிருந்து கொடைக்கானலுக்கு கார் பயணமாகச் செல்லத் திட்டமிட்டுள்ளேன். வழியில் எந்தெந்த இடங்களைப் பார்க்கலாம், எங்கே உணவருந்தலாம், சாலை நிலை எப்படி இருக்கும் என்பது குறித்து விரிவான இணையத் தேடல் அடிப்படையில் எனக்கு ஒரு திட்டம் தயார் செய்து தர முடியுமா?",
     "来月3日間で京都を巡るモデルコースと、混雑を避けて効率よく回るためのWebリサーチのコツを教えてください。初めて行くので、寺院とグルメの両方をバランスよく楽しみたいです。",
-    "Main next month Bengaluru se Coorg 3 din ke liye budget friendly trip plan kar raha hoon aur homestays, local buses, aur coffee plantations ki live details ke liye web research kaise karoon taaki scam ya outdated info na mile?"
+    "Main next month Bengaluru se Coorg 3 din ke liye budget friendly trip plan kar raha hoon aur homestays, local buses, aur coffee plantations ki live details ke liye web research kaise karoon taaki scam ya outdated info na mile?",
+    "मुझे FastAPI और SQLite के साथ एक पूरा, चलने योग्य (runnable) पर्सनल खर्च ट्रैकर API चाहिए जिसमें फ़िल्टरिंग और कुल खर्च की गणना हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना और पूरा कोड दें।"
   ],
-  "last_run_at": "2027-01-01 06:15:59",
-  "last_cluster": "web_research_task",
-  "last_language": "Hinglish",
-  "last_prompt": "Main next month Bengaluru se Coorg 3 din ke liye budget friendly trip plan kar raha hoon aur homestays, local buses, aur coffee plantations ki live details ke liye web research kaise karoon taaki scam ya outdated info na mile?",
+  "last_run_at": "2027-01-01 06:23:36",
+  "last_cluster": "detailed_code_gen",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मुझे FastAPI और SQLite के साथ एक पूरा, चलने योग्य (runnable) पर्सनल खर्च ट्रैकर API चाहिए जिसमें फ़िल्टरिंग और कुल खर्च की गणना हो। कृपया मल्टी-फ़ाइल (`FILE: path`) संरचना और पूरा कोड दें।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 97,
+  "total_corpus_samples": 98,
   "total_clusters": 10,
-  "vocab_size": 3755,
+  "vocab_size": 3809,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 3,
@@ -57,16 +58,16 @@
     "general_dialogue": 20,
     "phone_automation": 8,
     "study_exam_qa": 3,
-    "detailed_code_gen": 3,
+    "detailed_code_gen": 4,
     "web_research_task": 3
   },
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 91,
+    "step": 92,
     "target_steps": 2000,
-    "progress_pct": 29.53,
-    "total_tokens_trained": 5839,
+    "progress_pct": 27.74,
+    "total_tokens_trained": 5910,
     "vocab_size": 521,
     "max_vocab": 521,
     "architecture": {
@@ -76,9 +77,9 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.9605,
+    "current_loss": 2.254,
     "best_loss": 0.7913,
-    "perplexity": 7.1,
+    "perplexity": 9.53,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 3,
@@ -88,25 +89,18 @@
       "general_dialogue": 20,
       "phone_automation": 8,
       "study_exam_qa": 3,
-      "detailed_code_gen": 2,
+      "detailed_code_gen": 3,
       "web_research_task": 3
     },
     "languages_trained": {
       "hinglish": 45,
       "english": 22,
-      "hindi_devanagari": 13,
+      "hindi_devanagari": 14,
       "european_latin": 6,
       "cjk_japanese": 3,
       "indic_regional": 2
     },
     "loss_history": [
-      {
-        "step": 67,
-        "loss": 0.9273,
-        "cluster": "coding_web_dev",
-        "language": "european_latin",
-        "progress_pct": 35.15
-      },
       {
         "step": 68,
         "loss": 1.1593,
@@ -274,32 +268,39 @@
         "cluster": "web_research_task",
         "language": "hinglish",
         "progress_pct": 29.53
+      },
+      {
+        "step": 92,
+        "loss": 2.254,
+        "cluster": "detailed_code_gen",
+        "language": "hindi_devanagari",
+        "progress_pct": 27.74
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 97,
+    "current_samples": 98,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 403,
+        "remaining_samples": 402,
         "estimated_days_left": 2.2,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2903,
+        "remaining_samples": 2902,
         "estimated_days_left": 16.1,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9903,
+        "remaining_samples": 9902,
         "estimated_days_left": 55.0,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
