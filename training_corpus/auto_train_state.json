@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 25,
-  "samples_added": 75,
-  "ai_generated_questions": 13,
+  "cycles_completed": 26,
+  "samples_added": 76,
+  "ai_generated_questions": 14,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -21,21 +21,22 @@
     "Methyl, estoy organizando un viaje de 5 días a la Ciudad de México y quiero equilibrar comida callejera, museos y caminatas sin agotarme. ¿Cómo estructurarías un itinerario práctico día por día y qué consejos rápidos me darías sobre transporte y pagos?",
     "Methyl, j'organise un voyage de 4 jours à Lyon en train et je veux un itinéraire équilibré entre gastronomie, histoire et balades à pied, avec des conseils pratiques sur les transports locaux et les réservations à anticiper.",
     "মেথিল, আমি কলকাতায় ৪ দিনের একটি ভ্রমণের পরিকল্পনা করছি—বাজেট, দেখার জায়গা এবং স্থানীয় যাতায়াতের জন্য একটি পরিষ্কার ও বাস্তবসম্মত গাইড তৈরি করে দাও।",
-    "मेथिल, मला कोकणात ३ दिवसांच्या बजेट ट्रिपचा प्लॅन तयार करून देशील का? प्रवास, राहणे, जेवण आणि पाहण्यासारखी ठिकाणे याबद्दल सविस्तर माहिती दे."
+    "मेथिल, मला कोकणात ३ दिवसांच्या बजेट ट्रिपचा प्लॅन तयार करून देशील का? प्रवास, राहणे, जेवण आणि पाहण्यासारखी ठिकाणे याबद्दल सविस्तर माहिती दे.",
+    "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் கடை நடத்துகிறேன். வாடிக்கையாளர்களிடம் இருந்து வரும் ஆர்டர்கள், டெலிவரி நிலை, மற்றும் பேமெண்ட் கேள்விகளை தமிழிலும் ஆங்கிலத்திலும் சுலபமாக கையாள ஒரு எளிய பைதான் (Python) உதவியாளர் ஸ்கிரிப்ட் மற்றும் வாடிக்கையாளர் பதில் டெம்ப்ளேட்கள் தர முடியுமா?"
   ],
-  "last_run_at": "2027-01-01 10:40:44",
+  "last_run_at": "2027-01-01 10:46:48",
   "last_cluster": "multilingual_all",
-  "last_language": "Marathi",
-  "last_prompt": "मेथिल, मला कोकणात ३ दिवसांच्या बजेट ट्रिपचा प्लॅन तयार करून देशील का? प्रवास, राहणे, जेवण आणि पाहण्यासारखी ठिकाणे याबद्दल सविस्तर माहिती दे.",
+  "last_language": "Tamil",
+  "last_prompt": "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் கடை நடத்துகிறேன். வாடிக்கையாளர்களிடம் இருந்து வரும் ஆர்டர்கள், டெலிவரி நிலை, மற்றும் பேமெண்ட் கேள்விகளை தமிழிலும் ஆங்கிலத்திலும் சுலபமாக கையாள ஒரு எளிய பைதான் (Python) உதவியாளர் ஸ்கிரிப்ட் மற்றும் வாடிக்கையாளர் பதில் டெம்ப்ளேட்கள் தர முடியுமா?",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 83,
+  "total_corpus_samples": 84,
   "total_clusters": 10,
-  "vocab_size": 2339,
+  "vocab_size": 2428,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
-    "coding_web_dev": 12,
+    "coding_web_dev": 13,
     "identity_memory": 14,
     "image_vision_media": 4,
     "general_dialogue": 8,
@@ -47,11 +48,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 75,
+    "step": 76,
     "target_steps": 2000,
-    "progress_pct": 30.56,
-    "total_tokens_trained": 4703,
-    "vocab_size": 493,
+    "progress_pct": 30.13,
+    "total_tokens_trained": 4774,
+    "vocab_size": 497,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -60,13 +61,13 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.71,
+    "current_loss": 1.7845,
     "best_loss": 0.8037,
-    "perplexity": 5.53,
+    "perplexity": 5.96,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
-      "coding_web_dev": 12,
+      "coding_web_dev": 13,
       "identity_memory": 7,
       "image_vision_media": 4,
       "general_dialogue": 8,
@@ -80,17 +81,10 @@
       "english": 21,
       "hindi_devanagari": 7,
       "european_latin": 3,
-      "indic_regional": 1,
+      "indic_regional": 2,
       "cjk_japanese": 1
     },
     "loss_history": [
-      {
-        "step": 51,
-        "loss": 6.2139,
-        "cluster": "phone_automation",
-        "language": "hinglish",
-        "progress_pct": 1.88
-      },
       {
         "step": 52,
         "loss": 6.186,
@@ -258,32 +252,39 @@
         "cluster": "general_dialogue",
         "language": "hindi_devanagari",
         "progress_pct": 30.56
+      },
+      {
+        "step": 76,
+        "loss": 1.7845,
+        "cluster": "coding_web_dev",
+        "language": "indic_regional",
+        "progress_pct": 30.13
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 83,
+    "current_samples": 84,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 417,
+        "remaining_samples": 416,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2917,
+        "remaining_samples": 2916,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9917,
+        "remaining_samples": 9916,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
