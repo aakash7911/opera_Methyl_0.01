@@ -1,10 +1,10 @@
 {
   "schema": "methyl-sft-cluster-v2",
   "format": "chatml-jsonl",
-  "updated_at": "2027-01-01 06:23:35",
-  "total_samples": 98,
+  "updated_at": "2027-01-01 06:30:42",
+  "total_samples": 99,
   "total_clusters": 10,
-  "vocab_size": 3809,
+  "vocab_size": 3867,
   "dataset_file": "sft_dataset.jsonl",
   "vocab_file": "tokenizer_vocab.json",
   "clusters": {
@@ -34,28 +34,29 @@
     },
     "multilingual_all": {
       "shard": "clusters/multilingual_all.jsonl",
-      "samples": 3,
+      "samples": 4,
       "languages": {
         "hinglish": 1,
         "hindi_devanagari": 1,
-        "european_latin": 1
+        "european_latin": 1,
+        "english": 1
       },
       "top_tokens": [
+        "hindi",
         "y",
         "de",
-        "hindi",
         "hinglish",
+        "day",
+        "i",
+        "india",
         "la",
         "un",
         "yarr",
         "1",
-        "2",
-        "además",
-        "ati",
-        "automatización"
+        "2"
       ],
       "avg_quality": 0.974,
-      "updated_at": "2027-01-01 04:24:04"
+      "updated_at": "2027-01-01 06:30:42"
     },
     "coding_web_dev": {
       "shard": "clusters/coding_web_dev.jsonl",
@@ -356,6 +357,7 @@
     "2f3383f3c6a84cf5692e3fcc",
     "aea1bff3a6c8d1d36a0633fb",
     "204f4403f6fe2eaf4483013a",
-    "82d8c12e3e479a0d902f2c6b"
+    "82d8c12e3e479a0d902f2c6b",
+    "90e1e66376c90a58c3fdcb96"
   ]
 }
