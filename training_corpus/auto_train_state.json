@@ -2,9 +2,9 @@
   "enabled": true,
   "started_from_zero": true,
   "reset_at": "2026-12-16 15:28:42",
-  "cycles_completed": 28,
-  "samples_added": 78,
-  "ai_generated_questions": 16,
+  "cycles_completed": 29,
+  "samples_added": 79,
+  "ai_generated_questions": 17,
   "consolidated_turns": 60,
   "used_prompts": [
     "kisi website se latest information nikalni ho to tum kaise laoge",
@@ -24,24 +24,25 @@
     "मेथिल, मला कोकणात ३ दिवसांच्या बजेट ट्रिपचा प्लॅन तयार करून देशील का? प्रवास, राहणे, जेवण आणि पाहण्यासारखी ठिकाणे याबद्दल सविस्तर माहिती दे.",
     "மெத்தில், நான் ஒரு சின்ன ஆன்லைன் கடை நடத்துகிறேன். வாடிக்கையாளர்களிடம் இருந்து வரும் ஆர்டர்கள், டெலிவரி நிலை, மற்றும் பேமெண்ட் கேள்விகளை தமிழிலும் ஆங்கிலத்திலும் சுலபமாக கையாள ஒரு எளிய பைதான் (Python) உதவியாளர் ஸ்கிரிப்ட் மற்றும் வாடிக்கையாளர் பதில் டெம்ப்ளேட்கள் தர முடியுமா?",
     "メチル、来月京都と大阪を5日間で巡る旅行を計画しています。予算を抑えつつ、効率よく移動してグルメや観光も楽しめるモデルコースと、スマホやWebで役立つ準備のコツを教えてください。",
-    "Methyl, mujhe ghar par hi basic ingredients se fresh sourdough starter banana seekhna hai aur samajhna hai ki isse kab rotis/bread banani chahiye. Ek clear step-by-step guide de do, aur batana ki agar starter mein thoda khata smell aaye ya upar halka liquid dikhe toh kya karna chahiye."
+    "Methyl, mujhe ghar par hi basic ingredients se fresh sourdough starter banana seekhna hai aur samajhna hai ki isse kab rotis/bread banani chahiye. Ek clear step-by-step guide de do, aur batana ki agar starter mein thoda khata smell aaye ya upar halka liquid dikhe toh kya karna chahiye.",
+    "मेथिल, मुझे घर पर ही साधारण सामग्री से बिना ईस्ट के ब्रेड या बन बनाने का आसान तरीका बताओ, साथ ही यह भी समझाओ कि आटा अच्छे से क्यों फूलता है।"
   ],
-  "last_run_at": "2027-01-01 11:01:22",
+  "last_run_at": "2027-01-01 11:07:49",
   "last_cluster": "multilingual_all",
-  "last_language": "Hinglish",
-  "last_prompt": "Methyl, mujhe ghar par hi basic ingredients se fresh sourdough starter banana seekhna hai aur samajhna hai ki isse kab rotis/bread banani chahiye. Ek clear step-by-step guide de do, aur batana ki agar starter mein thoda khata smell aaye ya upar halka liquid dikhe toh kya karna chahiye.",
+  "last_language": "Hindi (Devanagari)",
+  "last_prompt": "मेथिल, मुझे घर पर ही साधारण सामग्री से बिना ईस्ट के ब्रेड या बन बनाने का आसान तरीका बताओ, साथ ही यह भी समझाओ कि आटा अच्छे से क्यों फूलता है।",
   "last_teacher": "browser_teacher",
   "last_error": "",
-  "total_corpus_samples": 86,
+  "total_corpus_samples": 87,
   "total_clusters": 10,
-  "vocab_size": 2582,
+  "vocab_size": 2659,
   "cluster_counts": {
     "greeting_casual": 30,
     "multilingual_all": 1,
     "coding_web_dev": 13,
     "identity_memory": 14,
     "image_vision_media": 5,
-    "general_dialogue": 9,
+    "general_dialogue": 10,
     "phone_automation": 8,
     "study_exam_qa": 3,
     "detailed_code_gen": 2,
@@ -50,11 +51,11 @@
   "llm_progress": {
     "schema": "methyl-transformer-llm-v1",
     "backend": "pure_python",
-    "step": 78,
+    "step": 79,
     "target_steps": 2000,
-    "progress_pct": 32.79,
-    "total_tokens_trained": 4916,
-    "vocab_size": 505,
+    "progress_pct": 30.9,
+    "total_tokens_trained": 4987,
+    "vocab_size": 509,
     "max_vocab": 521,
     "architecture": {
       "d_model": 48,
@@ -63,16 +64,16 @@
       "ctx_len": 72
     },
     "initial_loss": 6.2502,
-    "current_loss": 1.3663,
+    "current_loss": 1.676,
     "best_loss": 0.8037,
-    "perplexity": 3.92,
+    "perplexity": 5.34,
     "clusters_trained": {
       "greeting_casual": 30,
       "multilingual_all": 1,
       "coding_web_dev": 13,
       "identity_memory": 7,
       "image_vision_media": 5,
-      "general_dialogue": 9,
+      "general_dialogue": 10,
       "phone_automation": 8,
       "study_exam_qa": 2,
       "detailed_code_gen": 2,
@@ -81,19 +82,12 @@
     "languages_trained": {
       "hinglish": 43,
       "english": 21,
-      "hindi_devanagari": 7,
+      "hindi_devanagari": 8,
       "european_latin": 3,
       "indic_regional": 2,
       "cjk_japanese": 2
     },
     "loss_history": [
-      {
-        "step": 54,
-        "loss": 6.1845,
-        "cluster": "greeting_casual",
-        "language": "english",
-        "progress_pct": 2.16
-      },
       {
         "step": 55,
         "loss": 6.2329,
@@ -261,32 +255,39 @@
         "cluster": "image_vision_media",
         "language": "hinglish",
         "progress_pct": 32.79
+      },
+      {
+        "step": 79,
+        "loss": 1.676,
+        "cluster": "general_dialogue",
+        "language": "hindi_devanagari",
+        "progress_pct": 30.9
       }
     ],
     "updated_at": "2026-12-16 15:57:45"
   },
   "roadmap": {
-    "current_samples": 86,
+    "current_samples": 87,
     "assumed_daily_samples": 180,
     "stages": [
       {
         "stage": "basic_hinglish_chat",
         "target_samples": 500,
-        "remaining_samples": 414,
+        "remaining_samples": 413,
         "estimated_days_left": 2.3,
         "description": "Rozmarra Hindi/Hinglish/English chat, greetings & phone commands"
       },
       {
         "stage": "balanced_multidomain_sft",
         "target_samples": 3000,
-        "remaining_samples": 2914,
+        "remaining_samples": 2913,
         "estimated_days_left": 16.2,
         "description": "Sabhi 10 clusters & languages me balanced SFT dataset + local recall"
       },
       {
         "stage": "lora_finetune_ready",
         "target_samples": 10000,
-        "remaining_samples": 9914,
+        "remaining_samples": 9913,
         "estimated_days_left": 55.1,
         "description": "Open-weight LLM (1.5B-3B Qwen/Gemma) ki full GPU LoRA/SFT training ready"
       }
